@@ -1,0 +1,6 @@
+/* The logo is wide, so let it use the width of the sidebar. */
+#documenter .docs-sidebar .docs-logo > img {
+    width: 13rem;
+    max-width: 100%;
+    max-height: none;
+}

@@ -16,7 +16,9 @@ makedocs(
     remotes = nothing,
     warnonly = false,
     format = Documenter.HTML(
+        sidebar_sitename = false,
         edit_link = nothing,
+        assets = ["assets/logo.css"],
         repolink = REPO,
         prettyurls = !("local" in ARGS),
         footer = nothing,
