@@ -37,6 +37,7 @@ makedocs(
             "Conventions" => "TensorCategory/Conventions.md",
             "Duals" => "TensorCategory/Duals.md",
             "Fusion categories" => "TensorCategory/Fusion.md",
+            "Ribbon categories" => "TensorCategory/Ribbon.md",
             "The center" => "TensorCategory/Center.md",
         ],
         "References" => "References.md",
