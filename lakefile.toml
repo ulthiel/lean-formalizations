@@ -1,0 +1,18 @@
+name = "lean-formalizations"
+version = "0.1.0"
+defaultTargets = ["Common", "Papers"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "Common"
+
+[[lean_lib]]
+name = "Papers"
+
+[[lean_lib]]
+name = "Internal"
+globs = ["Internal.+"]
