@@ -1,6 +1,7 @@
 # Lean formalizations
 
-Formalizations of definitions and results we use, based on
+This is the personal Lean library of [Ulrich Thiel](https://ulthiel.com/math). It is
+developed with AI and is based on
 [Mathlib](https://github.com/leanprover-community/mathlib4). See
 [OVERVIEW.md](OVERVIEW.md) for the main definitions and theorems, their
 references, and the differences to the literature.
