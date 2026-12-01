@@ -14,8 +14,10 @@ composition and the tensor product, such that `f† f` is positive, and such tha
 
 Usually one requires that the endomorphism algebras are `C*`-algebras and that `f† f` is a positive element, which is
 nonzero if `f ≠ 0`. For a morphism `f ≠ 0` from a simple object `T` with scalar endomorphisms this means that `f† f` is
-a positive multiple of the identity of `T`. We only require this condition.
-
+a positive multiple of the identity of `T`. We only require this condition. In a semisimple split category with
+finite-dimensional morphism spaces both are equivalent: the spaces `T ⟶ P` are Hermitian spaces, the endomorphism
+algebra of `P` is the product of their endomorphism algebras, and `dag` corresponds to the adjoint. The equivalence is
+not formalized.
 -/
 
 @[expose] public noncomputable section

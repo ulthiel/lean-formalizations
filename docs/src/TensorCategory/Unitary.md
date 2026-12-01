@@ -19,7 +19,14 @@ TensorCategory.UnitaryBraided
 ```
 
 Usually one requires that the endomorphism algebras are $C^*$-algebras and that $f^\dagger f$ is a positive
-element, which is nonzero if $f\ne0$, for all morphisms $f$. We only use the condition above.
+element, which is nonzero if $f\ne0$, for all morphisms $f$. For a fusion category this is equivalent to the
+condition above. Indeed, suppose that the latter holds. Then $f^\dagger g=\langle f,g\rangle\operatorname{id}_T$ defines a positive definite
+Hermitian form on $\operatorname{Hom}(T,P)$ for every simple object $T$ and every object $P$. A morphism
+$f\colon P\to Q$ induces linear maps $f_*\colon\operatorname{Hom}(T,P)\to\operatorname{Hom}(T,Q)$, and the adjoint of
+$f_*$ is $(f^\dagger)_*$. By semisimplicity, $\operatorname{End}(P)$ is the product of the algebras
+$\operatorname{End}(\operatorname{Hom}(T,P))$, where $T$ runs over the simple objects up to isomorphism, and $\dagger$ corresponds to the adjoint. So, $\operatorname{End}(P)$
+is a $C^*$-algebra. The element $f^\dagger f$ corresponds to the operators $(f_*)^*f_*$, so it is positive, and it is
+zero only if all $f_*$ are zero, i.e., if $f=0$. This equivalence is not formalized.
 
 ## The ribbon structure
 
