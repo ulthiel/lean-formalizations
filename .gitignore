@@ -1,2 +1,5 @@
 /.lake/
 /Internal/
+/docs/build/
+/docs/generated/
+/docs/Manifest.toml

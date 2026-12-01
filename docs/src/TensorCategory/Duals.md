@@ -1,0 +1,59 @@
+# Duals
+
+Let $\mathcal C$ be a monoidal category.
+
+## Left duals
+
+A *left dual* of an object $X$ is an object $X^*$ together with morphisms
+```math
+\operatorname{ev}_X\colon X^*\otimes X\longrightarrow\mathbf 1,\qquad
+\operatorname{coev}_X\colon\mathbf 1\longrightarrow X\otimes X^*,
+```
+the *evaluation* and the *coevaluation*, such that the triangle identities below
+hold [EGNO; Definition 2.10.1](@cite).
+
+```lean-decl
+TensorCategory.leftDual
+TensorCategory.ev
+TensorCategory.coev
+```
+
+The triangle identities are
+```math
+(\operatorname{id}_X\otimes\operatorname{ev}_X)\circ a_{X,X^*,X}\circ
+(\operatorname{coev}_X\otimes\operatorname{id}_X)=r_X^{-1}\circ l_X
+```
+and
+```math
+(\operatorname{ev}_X\otimes\operatorname{id}_{X^*})\circ a^{-1}_{X^*,X,X^*}\circ
+(\operatorname{id}_{X^*}\otimes\operatorname{coev}_X)=l_{X^*}^{-1}\circ r_{X^*}.
+```
+If the units are strict, the right hand sides are the identity.
+
+```lean-decl
+TensorCategory.coev_ev
+TensorCategory.ev_coev
+```
+
+## Right duals
+
+A *right dual* of $X$ is an object ${}^*X$ together with morphisms
+```math
+X\otimes{}^*X\longrightarrow\mathbf 1,\qquad
+\mathbf 1\longrightarrow{}^*X\otimes X
+```
+satisfying the analogous identities [EGNO; Definition 2.10.2](@cite).
+
+```lean-decl
+TensorCategory.rightDual
+TensorCategory.rightEv
+TensorCategory.rightCoev
+```
+
+A monoidal category is *rigid* if every object has a left and a right dual
+[EGNO; Definition 2.10.11](@cite). In Lean, duals are chosen. This is no restriction,
+since duals are unique up to unique isomorphism.
+
+!!! warning "Difference to Mathlib"
+    Mathlib calls $X^*$ the right dual of $X$, and it calls ${}^*X$ the left dual. The
+    objects are the same, only the names are different.

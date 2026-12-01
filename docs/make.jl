@@ -1,0 +1,42 @@
+using Documenter, DocumenterCitations
+
+include("lean.jl")
+
+n = expand_pages(joinpath(@__DIR__, "src"), joinpath(@__DIR__, "generated"))
+@info "Checked $n Lean declarations."
+
+bib = CitationBibliography(joinpath(@__DIR__, "src", "references.bib"); style=:authoryear)
+
+makedocs(
+    root = @__DIR__,
+    source = "generated",
+    plugins = [bib],
+    sitename = "Lean formalizations",
+    authors = "Ulrich Thiel",
+    remotes = nothing,
+    warnonly = false,
+    format = Documenter.HTML(
+        edit_link = nothing,
+        repolink = REPO,
+        prettyurls = !("local" in ARGS),
+        footer = nothing,
+        inventory_version = "",
+        mathengine = MathJax3(Dict(
+            :tex => Dict(
+                "inlineMath" => [["\$", "\$"], ["\\(", "\\)"]],
+                "tags" => "all",
+                "packages" => ["base", "ams", "autoload"],
+            ),
+        )),
+    ),
+    pages = [
+        "Home" => "index.md",
+        "Tensor categories" => [
+            "Conventions" => "TensorCategory/Conventions.md",
+            "Duals" => "TensorCategory/Duals.md",
+            "Fusion categories" => "TensorCategory/Fusion.md",
+            "The center" => "TensorCategory/Center.md",
+        ],
+        "References" => "References.md",
+    ],
+)

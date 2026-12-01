@@ -1,0 +1,103 @@
+# Fusion categories
+
+Let $k$ be a field and let $\mathcal C$ be a $k$-linear abelian category.
+
+## Semisimple and split categories
+
+The category $\mathcal C$ is *semisimple* if every object is a finite direct sum of
+simple objects [EGNO; Definition 1.5.1](@cite).
+
+```lean-decl
+TensorCategory.IsSemisimple
+```
+
+We will also need that there are only finitely many simple objects up to isomorphism.
+
+```lean-decl
+TensorCategory.HasFinitelyManySimples
+```
+
+An object $X$ is *scalar* if the canonical map
+```math
+k\longrightarrow\operatorname{End}(X),\qquad a\longmapsto a\cdot\operatorname{id}_X,
+```
+is bijective. The category is *split* if all simple objects are scalar
+[maurer2024computing; Section 2.1](@cite).
+
+```lean-decl
+TensorCategory.IsScalar
+TensorCategory.IsSplit
+```
+
+**Lemma.** In a semisimple category every scalar object is simple.
+
+```lean-decl
+TensorCategory.IsScalar.simple
+```
+
+## Definitions
+
+Now, suppose that $\mathcal C$ is in addition a rigid monoidal category and that the
+tensor product is $k$-bilinear on morphisms. Then $\mathcal C$ is called
+
+- *weak multifusion* if it is semisimple, has only finitely many simple objects up to
+  isomorphism, and all Hom-spaces are finite-dimensional;
+- *weak fusion* if it is weak multifusion and the unit object $\mathbf 1$ is simple;
+- *multifusion* if it is weak multifusion and split;
+- *fusion* if it is weak fusion and split.
+
+The notions of weak fusion and fusion categories are those of
+[maurer2024computing; Section 2.1](@citet). The word weak refers to splitness: the
+Grothendieck ring of a weak fusion category is a weak fusion ring, see
+[EGNO; Section 3.8](@citet).
+
+```lean-decl
+TensorCategory.IsWeakMultifusion
+TensorCategory.IsWeakFusion
+TensorCategory.IsMultifusion
+TensorCategory.IsFusion
+```
+
+**Example.** The category of finite-dimensional vector spaces over $k$ is a fusion
+category [EGNO; Example 4.1.2](@cite).
+
+```lean-decl
+TensorCategory.Vec.isFusion
+```
+
+## Comparison with the literature
+
+[EGNO; Definition 4.1.1](@citet) define a multifusion category as a finite semisimple
+multitensor category, and a fusion category as a multifusion category with
+$\operatorname{End}(\mathbf 1)\cong k$. They assume that $k$ is algebraically closed. In
+this case the definitions agree with ours by the following two theorems.
+
+**Theorem.** If $k$ is algebraically closed, then $\mathcal C$ is weak fusion if and
+only if it is fusion.
+
+```lean-decl
+TensorCategory.isWeakFusion_iff_isFusion
+```
+
+**Theorem.** The category $\mathcal C$ is fusion if and only if it is multifusion and
+$\mathbf 1$ is scalar.
+
+```lean-decl
+TensorCategory.isFusion_iff
+```
+
+Over an arbitrary field, there are the following differences.
+
+- [EGNO; Section 4.16](@citet) use the wording of their Definition 4.1.1. So, there a
+  fusion category need not be split. In our terminology, this is a weak fusion category
+  in which $\mathbf 1$ is scalar. For example, the category of real representations of a
+  cyclic group of order three is of this kind, and it is not a fusion category in our
+  sense.
+- In a weak fusion category, $\mathbf 1$ need not be scalar. For example, let $L/k$ be a
+  finite separable field extension with $L\ne k$. The finite-dimensional $L$-bimodules on
+  which $k$ acts in the same way from both sides form a weak fusion category with the
+  tensor product over $L$, and $\operatorname{End}(\mathbf 1)=L$.
+- Over an imperfect field, some authors require in addition that the category is
+  separable, see [sanford2025fusion; Definition 2.9](@citet). We do not.
+
+The examples in this list are not formalized.
