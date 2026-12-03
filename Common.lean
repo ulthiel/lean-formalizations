@@ -3,6 +3,9 @@ module
 -- General results, independent of any paper.
 public import Common.LinearAlgebra.Perron
 public import Common.TensorCategory.Center
+public import Common.TensorCategory.CenterAbelian
+public import Common.TensorCategory.CenterPivotal
+public import Common.TensorCategory.CenterRigid
 public import Common.TensorCategory.Duals
 public import Common.TensorCategory.FPdim
 public import Common.TensorCategory.FPdimCategory
