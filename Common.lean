@@ -1,8 +1,11 @@
 module
 
 -- General results, independent of any paper.
+public import Common.LinearAlgebra.Perron
 public import Common.TensorCategory.Center
 public import Common.TensorCategory.Duals
+public import Common.TensorCategory.FPdim
+public import Common.TensorCategory.FPdimCategory
 public import Common.TensorCategory.Fusion
 public import Common.TensorCategory.FusionRing
 public import Common.TensorCategory.GrothendieckRing

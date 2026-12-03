@@ -38,6 +38,7 @@ makedocs(
             "Duals" => "TensorCategory/Duals.md",
             "Fusion categories" => "TensorCategory/Fusion.md",
             "The Grothendieck ring" => "TensorCategory/GrothendieckRing.md",
+            "Frobenius–Perron dimension" => "TensorCategory/FPdim.md",
             "Ribbon categories" => "TensorCategory/Ribbon.md",
             "Unitary categories" => "TensorCategory/Unitary.md",
             "The center" => "TensorCategory/Center.md",

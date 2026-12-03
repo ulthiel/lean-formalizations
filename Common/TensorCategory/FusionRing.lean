@@ -227,6 +227,22 @@ theorem coeff_basis_mul_basis (i j l : I) : R.coeff (R.basis i * R.basis j) l = 
   rw [coeff_mul]
   simp [coeff_basis]
 
+theorem eq_sum_basis (a : R.Elem) : a = ∑ i, R.coeff a i • R.basis i :=
+  R.ext fun j => by
+    rw [map_sum, Finset.sum_apply]
+    simp only [map_zsmul, Pi.smul_apply, coeff_basis, smul_eq_mul, mul_ite, mul_one, mul_zero,
+      sum_ite_eq, mem_univ, ite_true]
+
+theorem basis_mul_basis (i j : I) : R.basis i * R.basis j = ∑ m, (R.N i j m : ℤ) • R.basis m :=
+  R.ext fun l => by
+    rw [coeff_basis_mul_basis, map_sum, Finset.sum_apply]
+    simp only [map_zsmul, Pi.smul_apply, coeff_basis, smul_eq_mul, mul_ite, mul_one, mul_zero,
+      sum_ite_eq, mem_univ, ite_true]
+
+theorem one_eq_sum_basis : (1 : R.Elem) = ∑ i, (R.unit i : ℤ) • R.basis i := by
+  conv_lhs => rw [R.eq_sum_basis 1]
+  simp [coeff_one]
+
 end MultifusionRing
 
 end TensorCategory
