@@ -456,6 +456,13 @@ theorem average_comp_left {V X Y : C} (ω : HalfBraiding V) (γ : HalfBraiding X
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [loop_comp_left ω γ δ g hg]
 
+/-- The average is the identity on morphisms of the center. -/
+theorem average_eq_self (hD : globalDim (k := k) (C := C) ≠ 0) {X Y : C} (γ : HalfBraiding X)
+    (δ : HalfBraiding Y) (g : X ⟶ Y) (hg : ∀ U, g ▷ U ≫ (δ.β U).hom = (γ.β U).hom ≫ U ◁ g) :
+    average (k := k) γ δ g = g := by
+  have h := average_comp_left (k := k) γ δ δ g hg (𝟙 Y)
+  rwa [Category.comp_id, average_id hD, Category.comp_id] at h
+
 end Average
 
 /-! ### Semisimplicity of the center -/

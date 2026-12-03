@@ -1,0 +1,124 @@
+# Computing the center of a fusion category
+
+This page certifies [maurer2024computing](@cite). It lists the statements, explicit formulas and
+algorithms of the paper on which the paper and its implementation in TensorCategories.jl rely,
+together with their status. A statement is *formalized* if Lean checks it in the form of the paper,
+and *formalized with correction* if the form in the paper had to be changed.
+
+Below each statement are the Lean declarations that formalize it; each links to its source, at the
+commit from which this manual was built. The objects and conventions used here are explained in
+[Duals](../TensorCategory/Duals.md), [Pivotal and spherical categories](../TensorCategory/Pivotal.md)
+and [The center](../TensorCategory/Center.md), which also sketches the proofs. In the code, the
+center is in `Common/TensorCategory/Center*.lean` and the induction functor in
+`Common/TensorCategory/Induction.lean`.
+
+Let $\mathcal C$ be a pivotal fusion category over a field $k$ with $\dim(\mathcal C)\neq0$, as in
+[maurer2024computing; Assumption 4.1](@cite). Let $X_1,\dots,X_n$ be its simple objects up to
+isomorphism, $F\colon\mathcal Z(\mathcal C)\to\mathcal C$ the forgetful functor and $I$ the induction
+functor.
+
+## Results of the paper
+
+**Equation (4.3)** (formalized). The half-braiding of $I(V)$ at $W$ has the component
+$\sum(f\otimes\operatorname{id}_V)\otimes g$ from the summand $i$ to the summand $j$, with
+associators, where $f$ runs through a basis of $\operatorname{Hom}(X_i,W\otimes X_j)$ and $g$
+corresponds to the dual basis of $\operatorname{Hom}(W\otimes X_j,X_i)$ under
+$\operatorname{Hom}(W\otimes X_j,X_i)\cong\operatorname{Hom}(X_i^*\otimes W,X_j^*)$. The basis may
+come from any decomposition of $W\otimes X_j$ into simple objects. [bruguieres2013center; Section 2](@citet)
+give the formula without associators.
+
+```lean-decl
+TensorCategory.Induction.induced_halfBraiding_component
+TensorCategory.Induction.inductionFunctor
+```
+
+Not yet formalized:
+
+* the explicit formulas (4.4)/(4.5) and (4.6)/(4.7) for the two adjunction bijections; only the
+  bijections and their inverses are formalized, see below;
+* Definition 4.3 and Lemma 4.4 (center-generating simples);
+* the correctness of Algorithms 1, 2 and 3;
+* Section 5: Remark 5.1, Algorithms 4 and 5, Proposition 5.2;
+* Theorem 1.1, which is a computer calculation.
+
+## Results from the literature used in the paper
+
+**Theorem 2.1** (formalized with correction), after [bruguieres2013center](@cite).
+$\mathcal Z(\mathcal C)$ is a braided pivotal weak fusion category, and it is spherical if
+$\mathcal C$ is. In particular $\mathcal Z(\mathcal C)$ is semisimple
+[bruguieres2013center; Corollary 2.3](@cite).
+
+```lean-decl
+TensorCategory.Induction.isWeakFusion_center
+TensorCategory.Center.isSpherical
+```
+
+Not formalized: $\dim(\mathcal Z(\mathcal C))=\dim(\mathcal C)^2$, and that $\mathcal Z(\mathcal C)$
+is modular if $\mathcal C$ is spherical and $\mathcal Z(\mathcal C)$ splits.
+
+**Lemma 3.1** [mueger2003subfactors2; Lemma 3.3](@cite): a half-braiding is determined by its values
+on the simple objects. Not yet formalized.
+
+**Lemma 4.2** (formalized). Every simple object of $\mathcal Z(\mathcal C)$ is a subobject of
+$I(X_i)$ for some $i$. This holds for every fusion category $\mathcal C$.
+
+```lean-decl
+TensorCategory.Induction.exists_mono_induced
+```
+
+**Adjunctions** (formalized with correction). $F$ is left adjoint to $I$
+[EGNO; Section 9.2](@cite); the inverse of the bijection
+$\operatorname{Hom}_{\mathcal C}(F(Z),V)\to\operatorname{Hom}_{\mathcal Z(\mathcal C)}(Z,I(V))$ of
+(4.6) is $g\mapsto p_1\circ g$, the projection to the summand of $\mathbf 1$. $I$ is left adjoint to
+$F$ [bruguieres2013center; Theorem 2.1](@cite); the inverse of the bijection
+$\operatorname{Hom}_{\mathcal C}(V,F(Z))\to\operatorname{Hom}_{\mathcal Z(\mathcal C)}(I(V),Z)$ of
+(4.4) is $g\mapsto g\circ\iota_1$, the restriction to the summand of $\mathbf 1$.
+
+```lean-decl
+TensorCategory.Induction.adjunction
+TensorCategory.Induction.adjunction_homEquiv_symm_apply
+TensorCategory.Induction.adjunctionLeft
+TensorCategory.Induction.adjunctionLeft_homEquiv_apply
+```
+
+**Lemma 4.5** (formalized with correction). For objects $(X,\gamma_X)$ and $(Y,\gamma_Y)$ of
+$\mathcal Z(\mathcal C)$, the averaging operator
+```math
+E(f)=\frac1{\dim(\mathcal C)}\sum_i\dim(X_i^*)\,
+\operatorname{ptr}_{X_i}\bigl(\gamma_{Y,X_i}^{-1}\circ(\operatorname{id}_{X_i}\otimes f)\circ
+\gamma_{X,X_i}\bigr)
+```
+maps $\operatorname{Hom}_{\mathcal C}(X,Y)$ onto $\operatorname{Hom}_{\mathcal Z(\mathcal C)}(X,Y)$ and
+is the identity on $\operatorname{Hom}_{\mathcal Z(\mathcal C)}(X,Y)$.
+
+```lean-decl
+TensorCategory.Center.average
+TensorCategory.Center.average_comm
+TensorCategory.Center.average_eq_self
+```
+
+## Corrections
+
+!!! note "Theorem 2.1"
+    The paper states that $\mathcal Z(\mathcal C)$ is pre-modular, which includes that its pivotal
+    structure is spherical. For the pivotal structure inherited from $\mathcal C$ this holds if
+    $\mathcal C$ is spherical, but not otherwise: $I(X)$ and its dual have the dimensions
+    $\dim(X)\dim(\mathcal C)$ and $\dim(X^*)\dim(\mathcal C)$. This argument is not formalized. The
+    paper does not use that $\mathcal Z(\mathcal C)$ is pre-modular. Relatedly, Section 2.7 assumes
+    $\mathcal C$ spherical and Assumption 4.1 only pivotal; the results above hold under
+    Assumption 4.1.
+
+!!! note "Lemma 4.5"
+    The paper uses the weights $\dim(X_i)$. Unless $\mathcal C$ is spherical, the weights have
+    to be the right dimensions $\dim(X_i^*)$. Applied to the identity of a central object, the
+    $i$-th summand is $\dim(X_i)$ times the identity, so $E(\operatorname{id})=\operatorname{id}$
+    needs $\sum_iw_i\dim(X_i)=\dim(\mathcal C)=\sum_i\dim(X_i)\dim(X_i^*)$. For the pivotal
+    structure on $\operatorname{Vec}_{\mathbb Z/3}$ with dimensions $1,\zeta,\zeta^2$, $\zeta$ a
+    primitive third root of unity, the weights $\dim(X_i)$ give $E(\operatorname{id})=0$. The
+    corrected weights are those of (4.4). Our $E$ is built from partial traces; we have not
+    checked that its summands agree with the maps $\varphi_i$ of the paper term by term.
+
+!!! note "Inverses after (4.4) and (4.6)"
+    The paper gives the inverses as $g\mapsto p_1\circ g$ after (4.4) and $g\mapsto\iota_1\circ g$
+    after (4.6). The projection $p_1$ and the inclusion $\iota_1$ are interchanged; the correct
+    inverses are stated above.

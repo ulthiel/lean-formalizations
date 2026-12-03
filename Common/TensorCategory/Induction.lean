@@ -39,6 +39,8 @@ semisimple:
 * `TensorCategory.Induction.induced`, `TensorCategory.Induction.inductionFunctor`: the induction
   functor.
 * `TensorCategory.Induction.adjunction`: `F ⊣ I`.
+* `TensorCategory.Induction.exists_mono_induced`: every simple object of `Z(C)` is a subobject of
+  some `I(X_j)` [MT, Lemma 4.2].
 * `TensorCategory.Induction.hasFinitelyManySimples_center`.
 * `TensorCategory.Induction.isWeakFusion_center`: the center of a pivotal fusion category with
   `dim(C) ≠ 0` is a weak fusion category.
@@ -423,6 +425,13 @@ variable (k) in
 /-- The induced object `I(V)` in the center [EGNO, Section 9.2], [MT, (4.2), (4.3)]. -/
 def induced : CategoryTheory.Center C := ⟨obj V, halfBraiding k V⟩
 
+/-- The components of the half-braiding of `I(V)` at `W`, for an arbitrary decomposition of
+`W ⊗ X_j` into simple objects [MT, (4.3)]. -/
+theorem induced_halfBraiding_component (W : C) (i j : SimpleClass C) (D : Decomp (W ⊗ j.rep)) :
+    biproduct.ι (summand V) i ▷ W ≫ ((induced k V).2.β W).hom ≫ W ◁ biproduct.π (summand V) j =
+      ∑ a, comp' V (D.v i a) (D.u i a) := by
+  rw [← comp_eq (k := k) V W i j D]
+  exact ι_σ_π V W i j
 
 /-! ### Functoriality -/
 
@@ -965,6 +974,23 @@ theorem hasFinitelyManySimples_center [IsSemisimple (CategoryTheory.Center C)] :
   rw [Equiv.symm_apply_apply]
   exact @asIso _ _ _ _ _ (isIso_of_hom_simple hm)
 
+variable (k) in
+include k in
+/-- Every simple object of the center is a subobject of `I(X_j)` for some simple object `X_j`
+[MT, Lemma 4.2]. -/
+theorem exists_mono_induced (Z : CategoryTheory.Center C) [Simple Z] :
+    ∃ (j : SimpleClass C) (f : Z ⟶ induced k j.rep), Mono f := by
+  classical
+  have hZ1 : 𝟙 Z.1 ≠ 0 := fun h => id_ne_zero Z (CategoryTheory.Center.ext _ _ h)
+  obtain ⟨i, a, hp⟩ : ∃ i a, (Decomp.choose Z.1).u i a ≠ 0 := by
+    by_contra h
+    push Not at h
+    apply hZ1
+    rw [← (Decomp.choose Z.1).sum_eq]
+    simp [h]
+  exact ⟨i, phiHom (k := k) i.rep Z ((Decomp.choose Z.1).u i a), mono_of_ne_zero_from_simple
+    fun h0 => phi_ne_zero k Z.2 i.rep _ hp (congrArg CategoryTheory.Center.Hom.f h0)⟩
+
 end Finite
 
 /-! ### The adjunction bijection -/
@@ -1007,6 +1033,13 @@ def adjunction : CategoryTheory.Center.forget C ⊣ inductionFunctor k :=
         change (f ≫ g).f ≫ _ ≫ _ = f.f ≫ g.f ≫ _ ≫ _
         rw [CategoryTheory.Center.comp_f, Category.assoc]
       homEquiv_naturality_right := fun f g => CategoryTheory.Center.ext _ _ (phi_comp_imap _ _ f g) }
+
+/-- The inverse of the adjunction bijection takes the component at the summand of `𝟙`. -/
+theorem adjunction_homEquiv_symm_apply (Z : CategoryTheory.Center C) (V : C)
+    (φ : Z ⟶ induced k V) :
+    ((adjunction k).homEquiv Z V).symm φ = φ.f ≫ biproduct.π (summand V) unitClass ≫ cu V := by
+  rw [adjunction, Adjunction.mkOfHomEquiv_homEquiv]
+  rfl
 
 end Bijection
 
@@ -1251,6 +1284,14 @@ def adjunctionLeft (hD : Center.globalDim (k := k) (C := C) ≠ 0) :
         exact (congrArg (f ≫ ·) (Equiv.ofBijective_apply_symm_apply _
           (res_bijective k V' hD Y) g)).symm.trans (res_imap V f Y _).symm
       homEquiv_naturality_right := fun {V Y Y'} g h => res_comp V Y Y' g h }
+
+/-- The bijection of `adjunctionLeft` is the restriction to the summand of `𝟙`. -/
+theorem adjunctionLeft_homEquiv_apply (hD : Center.globalDim (k := k) (C := C) ≠ 0) (V : C)
+    (Z : CategoryTheory.Center C) (g : induced k V ⟶ Z) :
+    (adjunctionLeft k hD).homEquiv V Z g =
+      inv (cu V) ≫ biproduct.ι (summand V) unitClass ≫ g.f := by
+  rw [adjunctionLeft, Adjunction.mkOfHomEquiv_homEquiv]
+  rfl
 
 end LeftAdjoint
 
