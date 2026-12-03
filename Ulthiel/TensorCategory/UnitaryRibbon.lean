@@ -1,9 +1,9 @@
 module
 
-public import Common.TensorCategory.Duals
-public import Common.TensorCategory.Kink
-public import Common.TensorCategory.RibbonSimple
-public import Common.TensorCategory.Unitary
+public import Ulthiel.TensorCategory.Duals
+public import Ulthiel.TensorCategory.Kink
+public import Ulthiel.TensorCategory.RibbonSimple
+public import Ulthiel.TensorCategory.Unitary
 
 /-!
 # The ribbon structure of a unitary braided fusion category

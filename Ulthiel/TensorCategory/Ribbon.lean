@@ -13,7 +13,7 @@ ribbon structure if `(θ_X)* = θ_{X*}`.
 In EGNO a pre-modular category is a ribbon fusion category [EGNO, Definition 8.13.1]. In Lean, these are the two
 assumptions `IsFusion k C` and `RibbonStructure C`.
 
-The left dual `X*` in EGNO is Mathlib's right dual, see `Common.TensorCategory.Duals`.
+The left dual `X*` in EGNO is Mathlib's right dual, see `Ulthiel.TensorCategory.Duals`.
 
 ## Reference
 

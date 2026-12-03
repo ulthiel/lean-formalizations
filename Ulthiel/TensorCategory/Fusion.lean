@@ -36,7 +36,7 @@ a left and a right dual. Being (weak, multi-) fusion is a property of this struc
 * Unit constraints are arbitrary. TensorCategories.jl works with categories in which
   `𝟙 ⊗ X = X = X ⊗ 𝟙` and the unit constraints are identities. Every monoidal category is
   monoidally equivalent to one of this kind.
-* EGNO says left dual for what Mathlib calls right dual, see `Common.TensorCategory.Duals`.
+* EGNO says left dual for what Mathlib calls right dual, see `Ulthiel.TensorCategory.Duals`.
 
 ## References
 

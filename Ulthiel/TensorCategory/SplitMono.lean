@@ -1,6 +1,6 @@
 module
 
-public import Common.TensorCategory.Multiplicity
+public import Ulthiel.TensorCategory.Multiplicity
 
 /-!
 # Monomorphisms split in semisimple categories

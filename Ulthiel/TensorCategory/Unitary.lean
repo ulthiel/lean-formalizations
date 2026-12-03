@@ -1,6 +1,6 @@
 module
 
-public import Common.TensorCategory.Fusion
+public import Ulthiel.TensorCategory.Fusion
 public import Mathlib.CategoryTheory.Monoidal.Braided.Basic
 public import Mathlib.Analysis.Complex.Basic
 

@@ -1,7 +1,7 @@
 module
 
-public import Common.TensorCategory.Vec
-public import Common.TensorCategory.PivotalFusion
+public import Ulthiel.TensorCategory.Vec
+public import Ulthiel.TensorCategory.PivotalFusion
 
 /-!
 # The pivotal structure on vector spaces

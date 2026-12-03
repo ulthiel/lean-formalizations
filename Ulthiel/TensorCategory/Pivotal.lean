@@ -1,7 +1,7 @@
 module
 
-public import Common.TensorCategory.Duals
-public import Common.TensorCategory.Fusion
+public import Ulthiel.TensorCategory.Duals
+public import Ulthiel.TensorCategory.Fusion
 public import Mathlib.CategoryTheory.Monoidal.Linear
 
 /-!
@@ -13,7 +13,7 @@ in `End(𝟙)`, and every object has a left and a right dimension [EGNO, Definit
 
 ## Conventions
 
-* `X*` is the left dual of EGNO, which is Mathlib's `Xᘁ`, see `Common.TensorCategory.Duals`.
+* `X*` is the left dual of EGNO, which is Mathlib's `Xᘁ`, see `Ulthiel.TensorCategory.Duals`.
 * The monoidal structure `X** ⊗ Y** ≅ (X ⊗ Y)**` of the double dual functor is the mate of the
   canonical isomorphism `(X ⊗ Y)* ≅ Y* ⊗ X*`, see `doubleDualTensorHom`.
 * As in TensorCategories.jl, the traces are defined for endomorphisms `f : X ⟶ X`:
@@ -35,7 +35,7 @@ in `End(𝟙)`, and every object has a left and a right dimension [EGNO, Definit
   `End(𝟙) = k`: in a multifusion category, the trace of `g` stays inside the loop of `f` in
   `Tr(f ⊗ g)`.
 * By [EGNO, Remark 2.4.9], `a_𝟙` is always the canonical isomorphism. We assume this where it is
-  needed, and prove it for fusion categories in `Common.TensorCategory.PivotalFusion`.
+  needed, and prove it for fusion categories in `Ulthiel.TensorCategory.PivotalFusion`.
 
 ## Reference
 

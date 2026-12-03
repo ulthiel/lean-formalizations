@@ -1,9 +1,9 @@
 module
 
-public import Common.TensorCategory.CenterRigid
-public import Common.TensorCategory.CenterPivotal
-public import Common.TensorCategory.CenterSemisimple
-public import Common.TensorCategory.SplitMono
+public import Ulthiel.TensorCategory.CenterRigid
+public import Ulthiel.TensorCategory.CenterPivotal
+public import Ulthiel.TensorCategory.CenterSemisimple
+public import Ulthiel.TensorCategory.SplitMono
 
 /-!
 # The induction functor
@@ -51,7 +51,7 @@ semisimple:
 [MT, (4.3)] is stated with explicit associators, as here, and refers to [BV, Section 2]. EGNO
 define `I` as a right adjoint and do not give the half-braiding; MT call `I` a two-sided adjoint and
 write down the other adjunction. The half-braidings in EGNO are inverse to ours, see
-`Common.TensorCategory.Center`.
+`Ulthiel.TensorCategory.Center`.
 
 [BV, Theorem 2.1] show that `I` is left adjoint to `F` for every pivotal fusion category, and
 [MT, (4.4)] give the bijection `Hom_C(V, F(Y)) ⟶ Hom_{Z(C)}(I(V), Y)` explicitly, with weights

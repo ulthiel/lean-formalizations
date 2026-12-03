@@ -1,7 +1,7 @@
 module
 
-public import Common.TensorCategory.CenterRigid
-public import Common.TensorCategory.PivotalFusion
+public import Ulthiel.TensorCategory.CenterRigid
+public import Ulthiel.TensorCategory.PivotalFusion
 
 /-!
 # The pivotal structure of the center

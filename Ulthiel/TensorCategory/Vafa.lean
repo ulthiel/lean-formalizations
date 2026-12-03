@@ -1,9 +1,9 @@
 module
 
-public import Common.TensorCategory.Fusion
-public import Common.TensorCategory.Ribbon
-public import Common.TensorCategory.Duals
-public import Common.TensorCategory.Multiplicity
+public import Ulthiel.TensorCategory.Fusion
+public import Ulthiel.TensorCategory.Ribbon
+public import Ulthiel.TensorCategory.Duals
+public import Ulthiel.TensorCategory.Multiplicity
 public import Mathlib.LinearAlgebra.Determinant
 public import Mathlib.Algebra.Category.Grp.Injective
 public import Mathlib.Algebra.Order.Ring.Rat

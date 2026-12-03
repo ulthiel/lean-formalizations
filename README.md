@@ -6,11 +6,10 @@ developed with AI and is based on
 [manual](https://ulthiel.github.io/lean-formalizations/) states the main
 definitions and theorems, with references and the differences to the literature.
 
-- `Common/`: general results, independent of any paper.
-- `Papers/`: formalizations belonging to papers, one directory per paper.
-
-`Papers` may import `Common`, but not conversely, and papers do not import
-each other. A paper refers to a fixed commit or tag.
+The Lean code is in `Ulthiel/`, sorted by topic (`TensorCategory`,
+`LinearAlgebra`, …). Formalized papers have a page in the manual, under
+*Papers*, which lists their results with status and corrections and links into
+the code.
 
 Build with
 

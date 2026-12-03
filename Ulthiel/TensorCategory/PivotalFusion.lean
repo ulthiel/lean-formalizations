@@ -1,7 +1,7 @@
 module
 
-public import Common.TensorCategory.Pivotal
-public import Common.TensorCategory.GrothendieckRing
+public import Ulthiel.TensorCategory.Pivotal
+public import Ulthiel.TensorCategory.GrothendieckRing
 
 /-!
 # Dimensions in pivotal fusion categories

@@ -1,9 +1,9 @@
 module
 
-public import Common.TensorCategory.CenterRigid
-public import Common.TensorCategory.PartialTrace
-public import Common.TensorCategory.PivotalFusion
-public import Common.TensorCategory.SplitMono
+public import Ulthiel.TensorCategory.CenterRigid
+public import Ulthiel.TensorCategory.PartialTrace
+public import Ulthiel.TensorCategory.PivotalFusion
+public import Ulthiel.TensorCategory.SplitMono
 
 /-!
 # Semisimplicity of the center

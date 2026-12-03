@@ -1,8 +1,8 @@
 module
 
-public import Common.TensorCategory.Duals
-public import Common.TensorCategory.FusionRing
-public import Common.TensorCategory.Multiplicity
+public import Ulthiel.TensorCategory.Duals
+public import Ulthiel.TensorCategory.FusionRing
+public import Ulthiel.TensorCategory.Multiplicity
 public import Mathlib.CategoryTheory.Monoidal.CoherenceLemmas
 
 /-!
@@ -35,7 +35,7 @@ see [EGNO, Section 4.5]. The coefficients are the *fusion rules* of `C` [EGNO, R
 * EGNO defines the Grothendieck ring for every multiring category, through composition series.
   We only consider multifusion categories, where `[X : X l] = dim_k Hom(X l, X)`.
 * The involution uses the dual `Xᘁ` of Mathlib, which is the left dual `X*` of EGNO, see
-  `Common.TensorCategory.Duals`. By [EGNO, Proposition 4.8.1] the other dual gives the same
+  `Ulthiel.TensorCategory.Duals`. By [EGNO, Proposition 4.8.1] the other dual gives the same
   involution.
 
 ## Reference

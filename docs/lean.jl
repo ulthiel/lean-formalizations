@@ -27,8 +27,7 @@ end
 function lean_query(names)
     list = join(("``" * n for n in names), ", ")
     return """
-    import Common
-    import Papers
+    import Ulthiel
     import Lean
     open Lean in
     #eval show CoreM Unit from do

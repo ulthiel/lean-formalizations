@@ -9,8 +9,8 @@ Below each statement are the Lean declarations that formalize it; each links to 
 commit from which this manual was built. The objects and conventions used here are explained in
 [Duals](../TensorCategory/Duals.md), [Pivotal and spherical categories](../TensorCategory/Pivotal.md)
 and [The center](../TensorCategory/Center.md), which also sketches the proofs. In the code, the
-center is in `Common/TensorCategory/Center*.lean` and the induction functor in
-`Common/TensorCategory/Induction.lean`.
+center is in `Ulthiel/TensorCategory/Center*.lean` and the induction functor in
+`Ulthiel/TensorCategory/Induction.lean`.
 
 Let $\mathcal C$ be a pivotal fusion category over a field $k$ with $\dim(\mathcal C)\neq0$, as in
 [maurer2024computing; Assumption 4.1](@cite). Let $X_1,\dots,X_n$ be its simple objects up to

@@ -1,6 +1,6 @@
 module
 
-public import Common.TensorCategory.CenterAbelian
+public import Ulthiel.TensorCategory.CenterAbelian
 
 /-!
 # Duals in the center
@@ -35,7 +35,7 @@ the center. The zigzag identities hold since they hold in `C`.
 at `U*`, and states without proof that the center of a rigid category is rigid. We use the
 formula above, which needs no dual of `U`, and obtain invertibility separately. That the two
 definitions agree is `TensorCategory.Center.dualσ_rightDual` in
-`Common.TensorCategory.CenterPivotal`. As everywhere in this project, Mathlib's right dual is
+`Ulthiel.TensorCategory.CenterPivotal`. As everywhere in this project, Mathlib's right dual is
 EGNO's left dual.
 
 ## References

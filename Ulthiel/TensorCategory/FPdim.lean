@@ -1,7 +1,7 @@
 module
 
-public import Common.TensorCategory.FusionRing
-public import Common.LinearAlgebra.Perron
+public import Ulthiel.TensorCategory.FusionRing
+public import Ulthiel.LinearAlgebra.Perron
 public import Mathlib.LinearAlgebra.Eigenspace.Minpoly
 
 /-!
@@ -41,7 +41,7 @@ it is an eigenvalue, and every complex eigenvalue has absolute value at most `FP
 * EGNO prove `FPdim(b i) ≥ 1` with the norm of the algebraic integer `FPdim(b i)`. We use
   `FPdim(b i)² = FPdim(b i b i*) ≥ FPdim(1) = 1` instead.
 * EGNO deduce the existence of the Perron vector from the Brouwer fixed point theorem. We use that
-  the relevant matrix is symmetric, see `Common.LinearAlgebra.Perron`.
+  the relevant matrix is symmetric, see `Ulthiel.LinearAlgebra.Perron`.
 
 ## Reference
 

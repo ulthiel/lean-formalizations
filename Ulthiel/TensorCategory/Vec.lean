@@ -1,6 +1,6 @@
 module
 
-public import Common.TensorCategory.Fusion
+public import Ulthiel.TensorCategory.Fusion
 public import Mathlib.Algebra.Category.FGModuleCat.Abelian
 public import Mathlib.Algebra.Category.FGModuleCat.Colimits
 public import Mathlib.CategoryTheory.Monoidal.Rigid.Braided

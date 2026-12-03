@@ -1,8 +1,8 @@
 module
 
-public import Common.TensorCategory.Duals
-public import Common.TensorCategory.Fusion
-public import Common.TensorCategory.Ribbon
+public import Ulthiel.TensorCategory.Duals
+public import Ulthiel.TensorCategory.Fusion
+public import Ulthiel.TensorCategory.Ribbon
 
 /-!
 # Ribbon structures from simple objects

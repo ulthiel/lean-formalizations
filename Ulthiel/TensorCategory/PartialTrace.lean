@@ -1,6 +1,6 @@
 module
 
-public import Common.TensorCategory.Pivotal
+public import Ulthiel.TensorCategory.Pivotal
 
 /-!
 # Partial traces

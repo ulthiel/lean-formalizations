@@ -1,6 +1,6 @@
 module
 
-public import Common.TensorCategory.Fusion
+public import Ulthiel.TensorCategory.Fusion
 public import Mathlib.CategoryTheory.IsomorphismClasses
 public import Mathlib.CategoryTheory.Linear.Basic
 public import Mathlib.LinearAlgebra.Dimension.Finite

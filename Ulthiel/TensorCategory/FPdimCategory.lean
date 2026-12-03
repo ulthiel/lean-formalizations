@@ -1,7 +1,7 @@
 module
 
-public import Common.TensorCategory.FPdim
-public import Common.TensorCategory.GrothendieckRing
+public import Ulthiel.TensorCategory.FPdim
+public import Ulthiel.TensorCategory.GrothendieckRing
 
 /-!
 # Frobenius–Perron dimensions in fusion categories
@@ -22,7 +22,7 @@ is the Frobenius–Perron dimension of its class `[X]` in the Grothendieck ring 
 
 * EGNO define `FPdim` for every ring category with left duals and finitely many simple objects.
   We only consider fusion categories, but over an arbitrary field, see
-  `Common.TensorCategory.GrothendieckRing`.
+  `Ulthiel.TensorCategory.GrothendieckRing`.
 
 ## Reference
 
