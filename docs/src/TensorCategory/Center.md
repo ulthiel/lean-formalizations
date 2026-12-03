@@ -134,3 +134,63 @@ For the proof, apply the formula $\gamma^*_{U^*}=(\gamma_U)^*$ twice: the half-b
 $X^{**}$ at $U^{**}$ is $\gamma_U^{**}$, up to the monoidal structure of $X\mapsto X^{**}$. Since
 $a$ is natural and monoidal, $a_X\otimes a_U$ intertwines $\gamma_U$ and the half-braiding of
 $X^{**}$ at $U^{**}$. Naturality of this half-braiding with respect to $a_U$ gives the claim.
+
+## Semisimplicity
+
+In an abelian category with finite-dimensional morphism spaces in which every monomorphism has a
+left inverse, every object is a finite direct sum of simple objects. In a semisimple category every
+monomorphism has a left inverse.
+
+```lean-decl
+TensorCategory.isSemisimple_of_exists_retraction
+TensorCategory.exists_retraction
+```
+
+Let $\mathcal C$ be a pivotal fusion category over a field $k$ with simple objects
+$X_1,\dots,X_n$ up to isomorphism. Its dimension is
+$\dim(\mathcal C)=\sum_i\dim(X_i)\dim(X_i^*)$ [EGNO; Definition 7.21.3](@cite),
+[maurer2024computing; (2.4)](@cite). Let $(X,\gamma)$ and $(Y,\delta)$ be objects of
+$\mathcal Z(\mathcal C)$. If $\dim(\mathcal C)\neq0$, the average of $f\colon X\to Y$ is
+```math
+E(f)=\frac1{\dim(\mathcal C)}\sum_i\dim(X_i)\,
+\operatorname{ptr}_{X_i}\bigl(\delta_{X_i}^{-1}\circ(\operatorname{id}_{X_i}\otimes f)\circ
+\gamma_{X_i}\bigr),
+```
+where $\operatorname{ptr}_{X_i}$ is the partial trace over $X_i$.
+
+**Theorem.** Let $\mathcal C$ be a spherical fusion category over a field $k$ with
+$\dim(\mathcal C)\neq0$.
+
+1. $E(f)$ is a morphism in $\mathcal Z(\mathcal C)$, $E(\operatorname{id})=\operatorname{id}$, and
+   $E(f\circ g)=E(f)\circ g$ for morphisms $g$ in $\mathcal Z(\mathcal C)$.
+2. $\mathcal Z(\mathcal C)$ is semisimple, its morphism spaces are finite-dimensional, and its
+   unit object is simple [bruguieres2013center; Corollary 2.3](@cite).
+
+```lean-decl
+TensorCategory.Center.globalDim
+TensorCategory.Center.average
+TensorCategory.Center.average_comm
+TensorCategory.Center.average_id
+TensorCategory.Center.average_comp_left
+TensorCategory.Center.isSemisimple_center
+TensorCategory.Center.finiteDimensional_hom
+TensorCategory.Center.simple_unit_center
+```
+
+The second statement follows from the first: a monomorphism $\iota$ in
+$\mathcal Z(\mathcal C)$ has a left inverse $r$ in $\mathcal C$, and $E(r)$ is a left inverse in
+$\mathcal Z(\mathcal C)$. The first statement rests on a sliding lemma: the loop
+$\sum_i\dim(X_i)X_i$ around $f$ can be moved across any strand $U$. For the proof, decompose
+$U\otimes X_j$ into simple objects and move each summand across by Frobenius reciprocity. The
+resulting families of morphisms are dual up to the factor $\dim(X_i)/\dim(X_j)$, which is computed
+with traces. Here sphericality is used.
+
+```lean-decl
+TensorCategory.Center.sum_sandwich_eq
+```
+
+!!! note "Comparison with the literature"
+    [bruguieres2013center; Corollary 2.3](@citet) prove semisimplicity for pivotal fusion
+    categories, with Hopf monads and a Maschke criterion. We only treat spherical fusion
+    categories and average directly. That $\mathcal Z(\mathcal C)$ has only finitely many simple
+    objects, and is hence a weak fusion category, is not yet formalized.
