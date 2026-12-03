@@ -11,9 +11,12 @@ public import Common.TensorCategory.FusionRing
 public import Common.TensorCategory.GrothendieckRing
 public import Common.TensorCategory.Kink
 public import Common.TensorCategory.Multiplicity
+public import Common.TensorCategory.Pivotal
+public import Common.TensorCategory.PivotalFusion
 public import Common.TensorCategory.Ribbon
 public import Common.TensorCategory.RibbonSimple
 public import Common.TensorCategory.Unitary
 public import Common.TensorCategory.UnitaryRibbon
 public import Common.TensorCategory.Vafa
 public import Common.TensorCategory.Vec
+public import Common.TensorCategory.VecPivotal

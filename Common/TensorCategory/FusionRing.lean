@@ -5,6 +5,7 @@ public import Mathlib.Algebra.BigOperators.Pi
 public import Mathlib.Data.Fintype.BigOperators
 public import Mathlib.Logic.Equiv.Defs
 public import Mathlib.Tactic.Ring
+public import Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic
 
 /-!
 # Multifusion rings
@@ -242,6 +243,40 @@ theorem basis_mul_basis (i j : I) : R.basis i * R.basis j = ∑ m, (R.N i j m : 
 theorem one_eq_sum_basis : (1 : R.Elem) = ∑ i, (R.unit i : ℤ) • R.basis i := by
   conv_lhs => rw [R.eq_sum_basis 1]
   simp [coeff_one]
+
+/-- The ring homomorphism to a commutative ring given by values `d i` on the basis which are
+compatible with the unit and the structure constants. -/
+def liftHom {S : Type*} [CommRing S] (d : I → S) (h1 : ∑ i, (R.unit i : S) * d i = 1)
+    (hm : ∀ i j, ∑ m, (R.N i j m : S) * d m = d i * d j) : R.Elem →+* S where
+  toFun a := ∑ i, (R.coeff a i : S) * d i
+  map_one' := by simpa [coeff_one] using h1
+  map_mul' a b := by
+    simp only [coeff_mul]
+    push_cast
+    calc ∑ l, (∑ i, ∑ j, (R.coeff a i : S) * R.coeff b j * R.N i j l) * d l
+        = ∑ i, ∑ j, (R.coeff a i : S) * R.coeff b j * ∑ l, (R.N i j l : S) * d l := by
+          simp_rw [sum_mul, mul_sum]
+          rw [sum_comm]
+          refine sum_congr rfl fun i _ => ?_
+          rw [sum_comm]
+          exact sum_congr rfl fun _ _ => sum_congr rfl fun _ _ => by ring
+      _ = _ := by
+          simp_rw [hm, sum_mul, mul_sum]
+          exact sum_congr rfl fun _ _ => sum_congr rfl fun _ _ => by ring
+  map_zero' := by simp
+  map_add' a b := by simp [add_mul, sum_add_distrib]
+
+theorem liftHom_apply {S : Type*} [CommRing S] (d : I → S) (h1 hm) (a : R.Elem) :
+    R.liftHom d h1 hm a = ∑ i, (R.coeff a i : S) * d i := rfl
+
+theorem liftHom_basis {S : Type*} [CommRing S] (d : I → S) (h1 hm) (i : I) :
+    R.liftHom d h1 hm (R.basis i) = d i := by
+  simp [liftHom_apply, coeff_basis]
+
+instance : Module.Finite ℤ R.Elem := Module.Finite.equiv R.coeff.toIntLinearEquiv.symm
+
+/-- Every element of a multifusion ring is integral over `ℤ`. -/
+theorem isIntegral (a : R.Elem) : IsIntegral ℤ a := Algebra.IsIntegral.isIntegral a
 
 end MultifusionRing
 

@@ -334,26 +334,8 @@ theorem N_self_dual_of_fpdim_eq_one {e : I} (he : ∀ i, R.unit i = if i = e the
 /-! ### `FPdim` as a ring homomorphism -/
 
 /-- `FPdim` as a ring homomorphism `A → ℝ` [EGNO, Proposition 3.3.6(1)]. -/
-def fpdimHom : R.Elem →+* ℝ where
-  toFun a := ∑ i, (R.coeff a i : ℝ) * fpdim hU i
-  map_one' := by
-    simp only [coeff_one, Int.cast_natCast]
-    exact (isCharacter_fpdim hU).1
-  map_mul' a b := by
-    simp only [coeff_mul]
-    push_cast
-    calc ∑ l, (∑ i, ∑ j, (R.coeff a i : ℝ) * R.coeff b j * R.N i j l) * fpdim hU l
-        = ∑ i, ∑ j, (R.coeff a i : ℝ) * R.coeff b j * ∑ l, (R.N i j l : ℝ) * fpdim hU l := by
-          simp_rw [sum_mul, mul_sum]
-          rw [sum_comm]
-          refine sum_congr rfl fun i _ => ?_
-          rw [sum_comm]
-          exact sum_congr rfl fun _ _ => sum_congr rfl fun _ _ => by ring
-      _ = _ := by
-          simp_rw [fpdim_mul, sum_mul, mul_sum]
-          exact sum_congr rfl fun _ _ => sum_congr rfl fun _ _ => by ring
-  map_zero' := by simp
-  map_add' a b := by simp [add_mul, sum_add_distrib]
+def fpdimHom : R.Elem →+* ℝ :=
+  R.liftHom (fpdim hU) (isCharacter_fpdim hU).1 (isCharacter_fpdim hU).2
 
 theorem fpdimHom_apply (a : R.Elem) : fpdimHom hU a = ∑ i, (R.coeff a i : ℝ) * fpdim hU i := rfl
 
