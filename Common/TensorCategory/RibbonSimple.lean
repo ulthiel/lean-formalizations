@@ -1,5 +1,6 @@
 module
 
+public import Common.TensorCategory.Duals
 public import Common.TensorCategory.Fusion
 public import Common.TensorCategory.Ribbon
 
@@ -86,14 +87,14 @@ theorem mate_sum [RightRigidCategory C] {ι : Type*} (s : Finset ι) {X Y : C} (
     (∑ i ∈ s, f i)ᘁ = ∑ i ∈ s, (f i)ᘁ := by
   simp only [rightAdjointMate, sum_whiskerRight, whiskerLeft_sum, Preadditive.sum_comp, Preadditive.comp_sum]
 
-variable [BraidedCategory C] [RightRigidCategory C] (t : C → k)
+variable [BraidedCategory C] [RigidCategory C] (t : C → k)
 
 /-- A ribbon structure is determined by the twists of simple objects. -/
 theorem exists_ribbon [IsSemisimple C] (h0 : ∀ S : C, Simple S → t S ≠ 0)
     (hiso : ∀ S T : C, Simple S → Simple T → Nonempty (S ≅ T) → t S = t T)
     (htensor : ∀ S X Y : C, Simple S → Simple X → Simple Y → ∀ f : S ⟶ X ⊗ Y,
       (t X * t Y) • (f ≫ (β_ X Y).hom ≫ (β_ Y X).hom) = t S • f)
-    (hsimple : ∀ X : C, Simple X → Simple Xᘁ) (hdual : ∀ X : C, Simple X → t Xᘁ = t X) :
+    (hdual : ∀ X : C, Simple X → t Xᘁ = t X) :
     ∃ r : RibbonStructure C, ∀ X : C, Simple X → (r.twist X).hom = t X • 𝟙 X := by
   choose θ hθ using exists_actsBy t hiso
   have hinv : ∀ S T : C, Simple S → Simple T → Nonempty (S ≅ T) → (t S)⁻¹ = (t T)⁻¹ :=
@@ -150,7 +151,6 @@ theorem exists_ribbon [IsSemisimple C] (h0 : ∀ S : C, Simple S → t S ≠ 0)
     have key : ∀ i, ((s ≫ (j i)ᘁ) ≫ (p i)ᘁ) ≫ (θ X)ᘁ = t S • ((s ≫ (j i)ᘁ) ≫ (p i)ᘁ) := by
       intro i
       have := hA i
-      have := hsimple (A i) inferInstance
       have h2 : (p i)ᘁ ≫ (θ X)ᘁ = t (A i) • (p i)ᘁ := by
         have hA' : θ (A i) = t (A i) • 𝟙 (A i) := by simpa using hθ (A i) (A i) (𝟙 _)
         rw [← comp_rightAdjointMate, ← hnat, hA', Linear.comp_smul, Category.comp_id, mate_smul]

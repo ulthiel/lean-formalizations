@@ -163,38 +163,6 @@ theorem exists_nonneg {T P : C} [Simple T] (f : T ⟶ P) : ∃ r : ℝ, 0 ≤ r 
   · obtain ⟨r, hr, h⟩ := Dagger.pos f hf
     exact ⟨r, hr.le, h⟩
 
-/-- The dual of a simple object is simple. -/
-theorem simple_dual [IsSemisimple C] (T : C) [Simple T] : Simple Tᘁ := by
-  apply IsScalar.simple ℂ
-  have hev : ε_ T Tᘁ ≠ 0 := by
-    intro h
-    have := mate_eq (Z := T) (W := Tᘁ) 0
-    have h2 : (𝟙 T : T ⟶ T) = 0 := by
-      have h3 := ExactPairing.evaluation_coevaluation T Tᘁ
-      rw [h] at h3
-      simp at h3
-      rw [← cancel_epi (λ_ T).hom, ← cancel_mono (ρ_ T).inv]
-      simp [← h3]
-    exact id_ne_zero T h2
-  have hinj : ∀ n n' : Tᘁ ⟶ Tᘁ, n ▷ T ≫ ε_ T Tᘁ = n' ▷ T ≫ ε_ T Tᘁ → n = n' := by
-    intro n n' h
-    have e := (tensorRightHomEquiv Tᘁ T Tᘁ (𝟙_ C))
-    have h1 : ∀ m : Tᘁ ⟶ Tᘁ, (tensorRightHomEquiv Tᘁ T Tᘁ (𝟙_ C)) (m ▷ T ≫ ε_ T Tᘁ) = m ≫ (λ_ _).inv :=
-      fun m => tensorRightHomEquiv_whiskerRight_comp_evaluation m
-    have := h1 n
-    rw [h, h1 n'] at this
-    simpa using this.symm
-  refine ⟨fun a b hab => ?_, fun n => ?_⟩
-  · have h1 : (a • 𝟙 Tᘁ) ▷ T ≫ ε_ T Tᘁ = (b • 𝟙 Tᘁ) ▷ T ≫ ε_ T Tᘁ := by
-      change a • 𝟙 Tᘁ = b • 𝟙 Tᘁ at hab
-      rw [hab]
-    simp at h1
-    exact smul_left_injective ℂ hev h1
-  · obtain ⟨c, hc⟩ := exists_scalar (mate (n ▷ T ≫ ε_ T Tᘁ))
-    refine ⟨c, hinj _ _ ?_⟩
-    rw [eq_smul_of_mate hc]
-    simp
-
 /-- The scalar by which the kink of a simple object acts. -/
 theorem exists_kinkScalar (T : C) [Simple T] : ∃ c : ℂ, kink (η_ T Tᘁ) (dag (η_ T Tᘁ)) = c • 𝟙 T :=
   exists_scalar _
@@ -238,7 +206,6 @@ theorem kinkScalar_ne_zero (T : C) [Simple T] : kinkScalar T ≠ 0 := by
 /-- For every morphism `𝟙 ⟶ T ⊗ W`, the corresponding kink is a nonnegative multiple of the kink of `T`. -/
 theorem kink_nonneg [IsSemisimple C] (T : C) [Simple T] {W : C} (ω : 𝟙_ C ⟶ T ⊗ W) :
     ∃ γ : ℝ, 0 ≤ γ ∧ kink ω (dag ω) = ((γ : ℂ) * kinkScalar T) • 𝟙 T := by
-  have := simple_dual T
   let g : Tᘁ ⟶ W := (ρ_ _).inv ≫ (tensorLeftHomEquiv (𝟙_ C) T Tᘁ W).symm ω
   have hg : ω = η_ T Tᘁ ≫ T ◁ g := by
     have h := (tensorLeftHomEquiv (𝟙_ C) T Tᘁ W).apply_symm_apply ω
@@ -367,7 +334,7 @@ theorem double_braiding_twistScalar [IsSemisimple C] {S X Y : C} [Simple S] [Sim
     _ = _ := by rw [key]
 
 /-- The twist of the dual. -/
-theorem twistScalar_dual [IsSemisimple C] (X : C) [Simple X] [Simple (𝟙_ C)] [Simple Xᘁ] :
+theorem twistScalar_dual [IsSemisimple C] (X : C) [Simple X] [Simple (𝟙_ C)] :
     twistScalar Xᘁ = twistScalar X := by
   let P : ExactPairing Xᘁ X := daggerPairing X Xᘁ
   have hη : η_ Xᘁ X = dag (ε_ X Xᘁ) := rfl
@@ -407,9 +374,7 @@ end Split
 theorem exists_ribbonStructure [IsFusion ℂ C] : Nonempty (RibbonStructure C) := by
   obtain ⟨r, -⟩ := exists_ribbon (k := ℂ) (twistScalar (C := C)) (fun S _ => twistScalar_ne_zero S)
     (fun S T _ _ ⟨e⟩ => twistScalar_iso e) (fun S X Y _ _ _ f => double_braiding_twistScalar f)
-    (fun X _ => simple_dual X) (fun X _ => by
-      have := simple_dual X
-      exact twistScalar_dual X)
+    (fun X _ => twistScalar_dual X)
   exact ⟨r⟩
 
 end Unitary

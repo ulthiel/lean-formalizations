@@ -57,3 +57,28 @@ since duals are unique up to unique isomorphism.
 !!! warning "Difference to Mathlib"
     Mathlib calls $X^*$ the right dual of $X$, and it calls ${}^*X$ the left dual. The
     objects are the same, only the names are different.
+
+## Duals of simple objects
+
+**Theorem.** Let $\mathcal C$ be a rigid monoidal category which is abelian and in which the
+tensor product is additive. Let $X^*$ be a left dual of $X$. Then $X$ is simple if and only if
+$X^*$ is simple. In particular, both duals of a simple object are simple.
+
+```lean-decl
+TensorCategory.simple_iff_of_exactPairing
+TensorCategory.simple_leftDual
+TensorCategory.simple_rightDual
+```
+
+The proof uses mates. If $X^*$ and $Y^*$ are left duals of $X$ and $Y$, then every morphism
+$f\colon X\to Y$ has a mate $f^*\colon Y^*\to X^*$, and $(g\circ f)^*=f^*\circ g^*$. The map
+$f\mapsto f^*$ is bijective. Its inverse is given by mates with respect to right duals, since $X$
+is a right dual of $X^*$. Hence, a subobject $Z\hookrightarrow X^*$ is the mate of an epimorphism
+$X\to{}^*Z$, and a subobject $Z\hookrightarrow X$ has as mate an epimorphism $X^*\to Z^*$.
+
+```lean-decl
+TensorCategory.pairingMate
+TensorCategory.pairingMate_comp
+TensorCategory.pairingMate_injective
+TensorCategory.pairingMate_surjective
+```
