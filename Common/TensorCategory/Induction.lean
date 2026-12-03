@@ -26,6 +26,14 @@ determined by this component (`eq_zero_of_unit_component`), as one sees from the
 `X_j`. Consequently every simple object of `Z(C)` is a summand of some `I(X_i)` once `Z(C)` is
 semisimple, so `Z(C)` has only finitely many simple objects.
 
+If `C` is spherical with `dim(C) ≠ 0`, then `I` is also left adjoint to `F` (`adjunctionLeft`). The
+bijection `Hom_{Z(C)}(I(V), Y) ⟶ Hom_C(V, F(Y))` restricts a morphism to the summand of `𝟙`
+(`res`). It is injective, since a morphism of central objects out of `I(V)` is determined by its
+restriction to the summand of `𝟙`, as one sees from the half-braiding at the left dual `ᘁX_j`
+(`eq_zero_of_unit_component_left`). Both sides have the same dimension, because `C` and `Z(C)` are
+semisimple:
+`dim Hom_{Z(C)}(I(V), Y) = dim Hom_{Z(C)}(Y, I(V)) = dim Hom_C(F(Y), V) = dim Hom_C(V, F(Y))`.
+
 ## Main results
 
 * `TensorCategory.Induction.induced`, `TensorCategory.Induction.inductionFunctor`: the induction
@@ -34,6 +42,7 @@ semisimple, so `Z(C)` has only finitely many simple objects.
 * `TensorCategory.Induction.hasFinitelyManySimples_center`.
 * `TensorCategory.Induction.isWeakFusion_center`: the center of a spherical fusion category with
   `dim(C) ≠ 0` is a weak fusion category.
+* `TensorCategory.Induction.adjunctionLeft`: `I ⊣ F` for spherical `C` with `dim(C) ≠ 0`.
 
 ## Comparison with the literature
 
@@ -41,6 +50,11 @@ semisimple, so `Z(C)` has only finitely many simple objects.
 define `I` as a right adjoint and do not give the half-braiding; MT call `I` a two-sided adjoint and
 write down the other adjunction. The half-braidings in EGNO are inverse to ours, see
 `Common.TensorCategory.Center`.
+
+[BV, Theorem 2.1] show that `I` is left adjoint to `F` for every pivotal fusion category, and
+[MT, (4.4)] give the bijection `Hom_C(V, F(Y)) ⟶ Hom_{Z(C)}(I(V), Y)` explicitly, with weights
+`dim_R(X_i)`. We do not use this formula. Our proof needs the semisimplicity of `Z(C)`, hence the
+assumptions that `C` is spherical and `dim(C) ≠ 0`.
 
 ## References
 
@@ -562,6 +576,37 @@ theorem frobGen_sum (A : C) {W L : C} {ι : Type*} (s : Finset ι) (t : ι → (
   simp only [h, CategoryTheory.sum_whiskerRight, CategoryTheory.whiskerLeft_sum,
     Preadditive.sum_comp, Preadditive.comp_sum]
 
+omit [HasFinitelyManySimples C] in
+/-- A morphism `t` is recovered from `frobGen t`. -/
+theorem eq_of_frobGen (A : C) {W L : C} (t : W ⊗ L ⟶ A) :
+    t = 𝟙 _ ⊗≫ η_ A Aᵛ ▷ (W ⊗ L) ⊗≫ A ◁ frobGen A t ▷ L ⊗≫ A ◁ ε_ L Lᵛ ⊗≫ 𝟙 _ := by
+  calc t = 𝟙 _ ⊗≫ W ◁ (η_ L Lᵛ ▷ L ⊗≫ L ◁ ε_ L Lᵛ) ⊗≫ t := by
+          rw [ExactPairing.evaluation_coevaluation'']; monoidal
+    _ = 𝟙 _ ⊗≫ W ◁ η_ L Lᵛ ▷ L ⊗≫ ((W ⊗ L) ◁ ε_ L Lᵛ ≫ t ▷ 𝟙_ C) ⊗≫ 𝟙 _ := by monoidal
+    _ = 𝟙 _ ⊗≫ W ◁ η_ L Lᵛ ▷ L ⊗≫ t ▷ (Lᵛ ⊗ L) ⊗≫
+          (η_ A Aᵛ ▷ A ⊗≫ A ◁ ε_ A Aᵛ) ▷ (Lᵛ ⊗ L) ⊗≫ A ◁ ε_ L Lᵛ ⊗≫ 𝟙 _ := by
+          rw [whisker_exchange, ExactPairing.evaluation_coevaluation'']; monoidal
+    _ = 𝟙 _ ⊗≫ W ◁ η_ L Lᵛ ▷ L ⊗≫
+          (𝟙_ C ◁ (t ▷ (Lᵛ ⊗ L)) ≫ η_ A Aᵛ ▷ (A ⊗ (Lᵛ ⊗ L))) ⊗≫
+          A ◁ ε_ A Aᵛ ▷ (Lᵛ ⊗ L) ⊗≫ A ◁ ε_ L Lᵛ ⊗≫ 𝟙 _ := by monoidal
+    _ = 𝟙 _ ⊗≫ (𝟙_ C ◁ (W ◁ η_ L Lᵛ ▷ L) ≫ η_ A Aᵛ ▷ (W ⊗ ((L ⊗ Lᵛ) ⊗ L))) ⊗≫
+          (A ⊗ Aᵛ) ◁ (t ▷ (Lᵛ ⊗ L)) ⊗≫
+          A ◁ ε_ A Aᵛ ▷ (Lᵛ ⊗ L) ⊗≫ A ◁ ε_ L Lᵛ ⊗≫ 𝟙 _ := by
+          conv_lhs => rw [whisker_exchange]
+          monoidal
+    _ = _ := by
+      conv_lhs => rw [whisker_exchange]
+      unfold frobGen
+      monoidal
+
+omit [HasFinitelyManySimples C] in
+/-- `frobGen` is injective on nonzero morphisms. -/
+theorem frobGen_ne_zero (A : C) {W L : C} (t : W ⊗ L ⟶ A) (ht : t ≠ 0) : frobGen A t ≠ 0 := by
+  intro h
+  apply ht
+  rw [eq_of_frobGen A t, h]
+  simp [monoidalComp]
+
 /-- The key identity for the adjunction. -/
 theorem pre_frobGen (W L : C) :
     (𝟙 _ ⊗≫ pre γ (W ⊗ L) ▷ W ⊗≫ ((W ⊗ L) ⊗ Z) ◁ frobGen (W ⊗ L) (𝟙 (W ⊗ L)) ⊗≫ 𝟙 _ :
@@ -982,5 +1027,234 @@ theorem isWeakFusion_center (hsph : IsSpherical C)
           simple_unit := Center.simple_unit_center k }
 
 end WeakFusion
+
+/-! ### Induction as a left adjoint -/
+
+section LeftAdjunction
+
+variable [Simple (𝟙_ C)] (V : C)
+
+/-- The left dual `ᘁX_j` of a representative. -/
+abbrev ldual (j : SimpleClass C) : C := HasLeftDual.leftDual j.rep
+
+/-- The coevaluation `X_𝟙 ≅ 𝟙 ⟶ ᘁX_j ⊗ X_j`. -/
+def vL (j : SimpleClass C) : (unitClass (C := C)).rep ⟶ ldual j ⊗ j.rep :=
+  (SimpleClass.repIso (𝟙_ C)).hom ≫ η_ (ldual j) j.rep
+
+/-- Morphisms `X_𝟙 ⟶ ᘁX_j ⊗ X_l` correspond to morphisms `X_j ⟶ X_l`. -/
+theorem hom_unit_ldual (j l : SimpleClass C) (v : (unitClass (C := C)).rep ⟶ ldual j ⊗ l.rep) :
+    v = (SimpleClass.repIso (𝟙_ C)).hom ≫ tensorLeftHomEquiv _ _ _ _ ((ρ_ j.rep).hom ≫
+      ((ρ_ j.rep).inv ≫ (tensorLeftHomEquiv _ _ _ _).symm ((SimpleClass.repIso (𝟙_ C)).inv ≫ v))) := by
+  simp
+
+/-- `Hom(X_𝟙, ᘁX_j ⊗ X_j)` is spanned by `vL j`. -/
+theorem eq_smul_vL (j : SimpleClass C) (v : (unitClass (C := C)).rep ⟶ ldual j ⊗ j.rep) :
+    ∃ c : k, v = c • vL j := by
+  have h := hom_unit_ldual j j v
+  set m := (ρ_ j.rep).inv ≫ (tensorLeftHomEquiv _ _ _ _).symm ((SimpleClass.repIso (𝟙_ C)).inv ≫ v)
+  refine ⟨scal k m, ?_⟩
+  rw [h]
+  conv_lhs => rw [← scal_smul k m]
+  simp only [tensorLeftHomEquiv, Equiv.coe_fn_mk, Linear.comp_smul, Category.comp_id,
+    MonoidalLinear.whiskerLeft_smul, vL]
+  congr 1
+  monoidal
+
+/-- `Hom(X_𝟙, ᘁX_j ⊗ X_l) = 0` for `l ≠ j`. -/
+theorem hom_unit_ldual_eq_zero {j l : SimpleClass C} (hlj : l ≠ j)
+    (v : (unitClass (C := C)).rep ⟶ ldual j ⊗ l.rep) : v = 0 := by
+  have h := hom_unit_ldual j l v
+  set m := (ρ_ j.rep).inv ≫ (tensorLeftHomEquiv _ _ _ _).symm ((SimpleClass.repIso (𝟙_ C)).inv ≫ v)
+  have hm : m = 0 := by
+    by_contra hne
+    exact hlj ((SimpleClass.eq_iff l j).2 ⟨(@asIso _ _ _ _ _ (isIso_of_hom_simple hne)).symm⟩)
+  rw [h, hm]
+  simp [tensorLeftHomEquiv]
+
+/-- The components at `W = ᘁX_j` from the class of `𝟙` to `l ≠ j` vanish. -/
+theorem comp_ldual_ne {j l : SimpleClass C} (hlj : l ≠ j) :
+    comp k V (ldual j) unitClass l = 0 := by
+  refine Finset.sum_eq_zero fun a _ => ?_
+  change compBilin (k := k) V unitClass l (ldual j) (ldual j) _ _ = 0
+  rw [hom_unit_ldual_eq_zero hlj ((Decomp.choose _).v _ a), map_zero, LinearMap.zero_apply]
+
+variable (k) in
+include k in
+/-- `vL j` is nonzero. -/
+theorem vL_ne_zero (j : SimpleClass C) : vL j ≠ 0 := by
+  intro h0
+  have h1 : η_ (ldual j) j.rep = 0 := by
+    rw [← cancel_epi (SimpleClass.repIso (𝟙_ C)).hom, comp_zero]; exact h0
+  have := ExactPairing.coevaluation_evaluation (ldual j) j.rep
+  rw [h1, MonoidalPreadditive.whiskerLeft_zero, zero_comp] at this
+  apply id_ne_zero j.rep
+  rw [← cancel_mono (λ_ j.rep).inv, ← cancel_epi (ρ_ j.rep).hom]
+  simp [← this]
+
+variable (k) in
+include k in
+/-- The component at `W = ᘁX_j` from the class of `𝟙` to `j`. -/
+theorem exists_comp_ldual (j : SimpleClass C) :
+    ∃ u₀, vL j ≫ u₀ = 𝟙 _ ∧ comp k V (ldual j) unitClass j = comp' V (vL j) u₀ := by
+  have := mono_of_ne_zero_from_simple (vL_ne_zero k j)
+  obtain ⟨u₀, hu⟩ := exists_retraction (vL j)
+  refine ⟨u₀, hu, ?_⟩
+  rw [comp_eq V (ldual j) unitClass j (Decomp.choose _)]
+  change ∑ a, compBilin (k := k) V unitClass j (ldual j) (ldual j) _ _ = _
+  rw [Decomp.sum_bilin_eq_of_line k _ _ (vL j) u₀ hu (eq_smul_vL j)]
+  rfl
+
+/-- The component `comp' (vL j) u₀`, moved across the duality `ᘁX_j ⊣ X_j`. -/
+theorem symm_comp'_vL (j : SimpleClass C) (u₀ : ldual j ⊗ j.rep ⟶ (unitClass (C := C)).rep) :
+    (tensorLeftHomEquiv _ (ldual j) j.rep _).symm (comp' V (vL j) u₀) =
+      𝟙 _ ⊗≫ ((j.rep ◁ (SimpleClass.repIso (𝟙_ C)).hom) ▷ V) ▷
+        ((unitClass (C := C)).repᵛ ⊗ ldual j) ⊗≫ (j.rep ⊗ V) ◁ frobG u₀ ⊗≫ 𝟙 _ := by
+  calc
+    _ = 𝟙 _ ⊗≫ j.rep ◁ (((SimpleClass.repIso (𝟙_ C)).hom ▷ V) ▷
+          ((unitClass (C := C)).repᵛ ⊗ ldual j)) ⊗≫
+          ((j.rep ◁ η_ (ldual j) j.rep) ▷ V) ▷ ((unitClass (C := C)).repᵛ ⊗ ldual j) ⊗≫
+          (((j.rep ⊗ ldual j) ⊗ (j.rep ⊗ V)) ◁ frobG u₀ ≫
+            (ε_ (ldual j) j.rep ▷ (j.rep ⊗ V)) ▷ j.repᵛ) ⊗≫ 𝟙 _ := by
+      simp only [tensorLeftHomEquiv, Equiv.coe_fn_symm_mk, comp', vL, comp_whiskerRight]
+      monoidal
+    _ = 𝟙 _ ⊗≫ j.rep ◁ (((SimpleClass.repIso (𝟙_ C)).hom ▷ V) ▷
+          ((unitClass (C := C)).repᵛ ⊗ ldual j)) ⊗≫
+          ((j.rep ◁ η_ (ldual j) j.rep ⊗≫ ε_ (ldual j) j.rep ▷ j.rep) ▷ V) ▷
+            ((unitClass (C := C)).repᵛ ⊗ ldual j) ⊗≫ (j.rep ⊗ V) ◁ frobG u₀ ⊗≫ 𝟙 _ := by
+      rw [whisker_exchange]; monoidal
+    _ = _ := by rw [ExactPairing.coevaluation_evaluation'']; monoidal
+
+variable (k) in
+include k in
+/-- Composition with the component `comp' (vL j) u₀` is injective. -/
+theorem eq_zero_of_comp'_vL (j : SimpleClass C) (u₀ : ldual j ⊗ j.rep ⟶ (unitClass (C := C)).rep)
+    (h₀ : vL j ≫ u₀ = 𝟙 _) {Y : C} (y : summand V j ⟶ Y)
+    (h : comp' V (vL j) u₀ ≫ ldual j ◁ y = 0) : y = 0 := by
+  set f := (tensorLeftHomEquiv _ (ldual j) j.rep _).symm (comp' V (vL j) u₀) with hf
+  have hu : u₀ ≠ 0 := fun h0 => id_ne_zero (unitClass (C := C)).rep (by rw [← h₀, h0, comp_zero])
+  have : Epi (frobG u₀) := epi_of_ne_zero_to_simple (frobGen_ne_zero _ u₀ hu)
+  have : Epi f := by rw [hf, symm_comp'_vL]; simp only [monoidalComp]; infer_instance
+  have hfy : tensorLeftHomEquiv _ (ldual j) j.rep _ (f ≫ y) = 0 := by
+    rw [tensorLeftHomEquiv_naturality, hf, Equiv.apply_symm_apply, h]
+  have h0 : f ≫ y = 0 := by
+    rw [← (tensorLeftHomEquiv _ (ldual j) j.rep _).symm_apply_apply (f ≫ y), hfy]
+    simp [tensorLeftHomEquiv]
+  rwa [← cancel_epi f, comp_zero]
+
+variable (k) in
+include k in
+/-- A morphism out of `I(V)` commuting with the half-braidings vanishes if it vanishes on the
+summand of `𝟙`. -/
+theorem eq_zero_of_unit_component_left {Y : C} (δ : HalfBraiding Y) (g : obj V ⟶ Y)
+    (hg : ∀ W, σ k V W ≫ W ◁ g = g ▷ W ≫ (δ.β W).hom)
+    (h : biproduct.ι (summand V) unitClass ≫ g = 0) : g = 0 := by
+  refine biproduct.hom_ext' _ _ fun j => ?_
+  rw [comp_zero]
+  obtain ⟨u₀, hu, hc⟩ := exists_comp_ldual k V j
+  refine eq_zero_of_comp'_vL k V j u₀ hu _ ?_
+  have h1 : biproduct.ι (summand V) unitClass ▷ ldual j ≫ σ k V (ldual j) ≫ ldual j ◁ g = 0 := by
+    rw [hg, ← comp_whiskerRight_assoc, h, MonoidalPreadditive.zero_whiskerRight, zero_comp]
+  have hg' : g = ∑ l, biproduct.π (summand V) l ≫ biproduct.ι (summand V) l ≫ g := by
+    conv_lhs => rw [← Category.id_comp g, ← biproduct.total]
+    simp only [Preadditive.sum_comp, Category.assoc]
+  rw [hg'] at h1
+  simp only [CategoryTheory.whiskerLeft_sum, Preadditive.comp_sum,
+    MonoidalCategory.whiskerLeft_comp] at h1
+  simp only [← Category.assoc] at h1
+  simp only [Category.assoc, ι_σ_π'_assoc] at h1
+  rw [Fintype.sum_eq_single j (fun l hl => by rw [comp_ldual_ne V hl, zero_comp])] at h1
+  rw [← hc, MonoidalCategory.whiskerLeft_comp]; exact h1
+
+/-- `cu` is natural in `V`. -/
+@[reassoc]
+theorem cu_natural {V V' : C} (f : V ⟶ V') :
+    ((unitClass (C := C)).rep ◁ f) ▷ (unitClass (C := C)).repᵛ ≫ cu V' = cu V ≫ f := by
+  simp only [cu, collapse_eq, Category.assoc]
+  rw [← comp_whiskerRight_assoc, whisker_exchange, comp_whiskerRight_assoc]
+  rw [← whisker_exchange_assoc]
+  rw [← comp_whiskerRight_assoc, leftUnitor_naturality, comp_whiskerRight_assoc]
+  rw [← whisker_exchange_assoc f, rightUnitor_naturality]
+
+/-- Restriction of a morphism `I(V) ⟶ Y` of central objects to the summand of `𝟙`. -/
+def res (Y : CategoryTheory.Center C) (g : induced k V ⟶ Y) : V ⟶ Y.1 :=
+  inv (cu V) ≫ biproduct.ι (summand V) unitClass ≫ g.f
+
+variable (k) in
+/-- `res` as a linear map. -/
+def resLinear (Y : CategoryTheory.Center C) : (induced k V ⟶ Y) →ₗ[k] (V ⟶ Y.1) where
+  toFun := res V Y
+  map_add' a b := by
+    simp only [res, TensorCategory.Center.add_f]
+    erw [Preadditive.comp_add, Preadditive.comp_add]
+  map_smul' c a := by
+    simp only [res, TensorCategory.Center.smul_f]
+    erw [Linear.comp_smul, Linear.comp_smul]
+    rfl
+
+variable (k) in
+include k in
+/-- `res` is injective (`eq_zero_of_unit_component_left`). -/
+theorem res_injective (Y : CategoryTheory.Center C) : Function.Injective (res (k := k) V Y) := by
+  intro g g' h
+  refine sub_eq_zero.mp (CategoryTheory.Center.ext _ _ ?_)
+  refine eq_zero_of_unit_component_left k V Y.2 (g - g').f (fun W => ((g - g').comm W).symm) ?_
+  simp only [res, cancel_epi] at h
+  simp only [TensorCategory.Center.sub_f]
+  erw [Preadditive.comp_sub, h, sub_self]
+
+/-- `res` is natural in the central object. -/
+theorem res_comp (Y Y' : CategoryTheory.Center C) (g : induced k V ⟶ Y) (h : Y ⟶ Y') :
+    res V Y' (g ≫ h) = res V Y g ≫ h.f := by
+  simp only [res, CategoryTheory.Center.comp_f, Category.assoc]
+  erw [Category.assoc]
+  rfl
+
+/-- `res` is natural in `V`. -/
+theorem res_imap {V' : C} (f : V ⟶ V') (Y : CategoryTheory.Center C) (g : induced k V' ⟶ Y) :
+    res V Y ((inductionFunctor k).map f ≫ g) = f ≫ res V' Y g := by
+  change inv (cu V) ≫ biproduct.ι (summand V) unitClass ≫ imap f ≫ g.f = _
+  erw [imap, biproduct.ι_map_assoc]
+  rw [res, IsIso.inv_comp_eq, ← cu_natural_assoc, IsIso.hom_inv_id_assoc]
+
+/-- The adjunction bijection as a linear equivalence. -/
+def adjLinearEquiv (Zc : CategoryTheory.Center C) : (Zc ⟶ induced k V) ≃ₗ[k] (Zc.1 ⟶ V) :=
+  { adjEquiv V Zc with
+    map_add' a b := by simp [adjEquiv, Preadditive.add_comp]
+    map_smul' c a := by simp [adjEquiv, Linear.smul_comp] }
+
+section Spherical
+
+variable [PivotalCategory C]
+
+variable (k) in
+include k in
+/-- `res` is bijective: it is injective, and both sides have the same dimension. -/
+theorem res_bijective (hsph : IsSpherical C) (hD : Center.globalDim (k := k) (C := C) ≠ 0)
+    (Y : CategoryTheory.Center C) : Function.Bijective (res (k := k) V Y) := by
+  have := Center.isSemisimple_center k hsph hD
+  have := isSemisimple_of_isFusion k (C := C)
+  refine ⟨res_injective k V Y, ?_⟩
+  have h : Module.finrank k (induced k V ⟶ Y) = Module.finrank k (V ⟶ Y.1) := by
+    rw [finrank_hom_symm k, (adjLinearEquiv V Y).finrank_eq, finrank_hom_symm k]
+  exact (LinearMap.injective_iff_surjective_of_finrank_eq_finrank (f := resLinear k V Y) h).mp
+    (res_injective k V Y)
+
+variable (k) in
+/-- Induction is left adjoint to the forgetful functor. -/
+def adjunctionLeft (hsph : IsSpherical C) (hD : Center.globalDim (k := k) (C := C) ≠ 0) :
+    inductionFunctor k ⊣ CategoryTheory.Center.forget C :=
+  Adjunction.mkOfHomEquiv
+    { homEquiv := fun V Y => Equiv.ofBijective _ (res_bijective k V hsph hD Y)
+      homEquiv_naturality_left_symm := fun {V V' Y} f g => by
+        rw [Equiv.symm_apply_eq]
+        change f ≫ g = res V Y (_ ≫ (Equiv.ofBijective _ (res_bijective k V' hsph hD Y)).symm g)
+        exact (congrArg (f ≫ ·) (Equiv.ofBijective_apply_symm_apply _
+          (res_bijective k V' hsph hD Y) g)).symm.trans (res_imap V f Y _).symm
+      homEquiv_naturality_right := fun {V Y Y'} g h => res_comp V Y Y' g h }
+
+end Spherical
+
+end LeftAdjunction
+
 
 end TensorCategory.Induction

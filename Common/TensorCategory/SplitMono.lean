@@ -13,6 +13,10 @@ The proof is by induction on the number of simple summands of the source. A fami
 `g p = 0` for all `p`. We construct `r q : X ⟶ S q` with `v p ≫ r q = δ_{pq}`. The last morphism
 `v n` has a left inverse `a`; the other morphisms, composed with the idempotent `1 - a ≫ v n`, form
 a jointly monomorphic family with one member less.
+
+If moreover the category is `k`-linear with finite-dimensional Hom spaces, then
+`dim Hom(A, B) = dim Hom(B, A)` (`finrank_hom_symm`): both sides are sums over pairs of simple
+summands, and for simple `S`, `T` both `Hom(S, T)` and `Hom(T, S)` are zero unless `S ≅ T`.
 -/
 
 @[expose] public noncomputable section
@@ -382,6 +386,23 @@ theorem Decomp.sum_bilin_eq_of_iso {P : C} (D : Decomp P) (i : SimpleClass C) (�
   simp only [map_smul, LinearMap.smul_apply, smul_smul, ← Finset.sum_smul]
   simp_rw [mul_comm (scal k (θ.hom ≫ _)), h1, one_smul]
 
+variable (k) in
+/-- If `Hom(X_i, P)` is spanned by `v₀` and `v₀ ≫ u₀ = 𝟙`, the sum over dual bases is given by
+`v₀` and `u₀`. -/
+theorem Decomp.sum_bilin_eq_of_line {P : C} (D : Decomp P)
+    (i : SimpleClass C) (v₀ : i.rep ⟶ P) (u₀ : P ⟶ i.rep) (h₀ : v₀ ≫ u₀ = 𝟙 _)
+    (hv : ∀ v : i.rep ⟶ P, ∃ c : k, v = c • v₀) {M : Type*} [AddCommGroup M] [Module k M]
+    (F : (i.rep ⟶ P) →ₗ[k] (P ⟶ i.rep) →ₗ[k] M) :
+    ∑ a, F (D.v i a) (D.u i a) = F v₀ u₀ := by
+  choose c hc using fun a => hv (D.v i a)
+  have hs : ∀ a, scal k (D.v i a ≫ u₀) = c a := fun a =>
+    scal_eq k _ _ (by rw [hc a, Linear.smul_comp, h₀])
+  conv_rhs => rw [D.eq_sum_u k i u₀]
+  simp only [map_sum, map_smul, hs]
+  refine Finset.sum_congr rfl fun a _ => ?_
+  conv_lhs => rw [hc a]
+  rw [map_smul, LinearMap.smul_apply]
+
 end Decomp
 
 section Criterion
@@ -503,5 +524,41 @@ theorem isSemisimple_of_exists_retraction
       simp [reassoc_of% hkp, h0Q b b' (fun e => h (by rw [e]))]
 
 end Criterion
+
+section Symmetry
+
+variable {C : Type u} [Category.{v} C] [Abelian C] (k : Type*) [Field k] [Linear k C]
+  [∀ X Y : C, FiniteDimensional k (X ⟶ Y)]
+
+attribute [local instance] Abelian.hasFiniteBiproducts
+
+omit [∀ X Y : C, FiniteDimensional k (X ⟶ Y)] in
+/-- For simple objects `S`, `T`, `dim Hom(S, T) = dim Hom(T, S)`. -/
+theorem finrank_hom_simple_symm (S T : C) [Simple S] [Simple T] :
+    Module.finrank k (S ⟶ T) = Module.finrank k (T ⟶ S) := by
+  by_cases h : Nonempty (S ≅ T)
+  · obtain ⟨e⟩ := h
+    rw [(Linear.homCongr k (Iso.refl S) e.symm).finrank_eq,
+      (Linear.homCongr k e.symm (Iso.refl S)).finrank_eq]
+  · have h1 : ∀ f : S ⟶ T, f = 0 := fun f => by
+      by_contra hf; exact h ⟨@asIso _ _ _ _ f (isIso_of_hom_simple hf)⟩
+    have h2 : ∀ f : T ⟶ S, f = 0 := fun f => by
+      by_contra hf; exact h ⟨(@asIso _ _ _ _ f (isIso_of_hom_simple hf)).symm⟩
+    have : Subsingleton (S ⟶ T) := ⟨fun a b => (h1 a).trans (h1 b).symm⟩
+    have : Subsingleton (T ⟶ S) := ⟨fun a b => (h2 a).trans (h2 b).symm⟩
+    rw [Module.finrank_zero_of_subsingleton, Module.finrank_zero_of_subsingleton]
+
+/-- In a semisimple category, `dim Hom(A, B) = dim Hom(B, A)`. -/
+theorem finrank_hom_symm [IsSemisimple C] (A B : C) :
+    Module.finrank k (A ⟶ B) = Module.finrank k (B ⟶ A) := by
+  obtain ⟨n, S, hS, ⟨eA⟩⟩ := IsSemisimple.exists_iso_biproduct A
+  obtain ⟨m, T, hT, ⟨eB⟩⟩ := IsSemisimple.exists_iso_biproduct B
+  rw [(Linear.homCongr k eA eB).finrank_eq, (Linear.homCongr k eB eA).finrank_eq,
+    finrank_biproduct, finrank_biproduct_left]
+  have h : ∀ p q, Module.finrank k (S p ⟶ T q) = Module.finrank k (T q ⟶ S p) :=
+    fun p q => @finrank_hom_simple_symm C _ _ k _ _ (S p) (T q) (hS p) (hT q)
+  simp only [finrank_biproduct, finrank_biproduct_left, h]
+
+end Symmetry
 
 end TensorCategory

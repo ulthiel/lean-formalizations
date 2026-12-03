@@ -248,7 +248,44 @@ TensorCategory.Induction.hasFinitelyManySimples_center
 TensorCategory.Induction.isWeakFusion_center
 ```
 
+**Theorem.** Let $\mathcal C$ be a spherical fusion category with $\dim(\mathcal C)\neq0$. Then
+$I$ is also left adjoint to $F$ [bruguieres2013center; Theorem 2.1](@cite). The bijection
+$\operatorname{Hom}_{\mathcal Z(\mathcal C)}(I(V),Y)\to\operatorname{Hom}_{\mathcal C}(V,F(Y))$
+restricts a morphism to the summand of $\mathbf 1$.
+
+```lean-decl
+TensorCategory.Induction.res
+TensorCategory.Induction.res_bijective
+TensorCategory.Induction.adjunctionLeft
+```
+
+A morphism $I(V)\to Y$ in $\mathcal Z(\mathcal C)$ is determined by its restriction to the summand
+of $\mathbf 1$. This follows from the half-braiding at the left dual ${}^*X_j$. Since
+$\operatorname{Hom}(\mathbf 1,{}^*X_j\otimes X_l)$ is one-dimensional for $l=j$ and zero otherwise,
+its component from the summand of $\mathbf 1$ to the summand $j$ is a single term
+$(f\otimes\operatorname{id}_V)\otimes g$, with $f$ the coevaluation of ${}^*X_j$, and its
+components to the other summands vanish. Hence the restriction is injective. Both
+sides have the same dimension, since $\mathcal C$ and $\mathcal Z(\mathcal C)$ are semisimple and
+$\dim\operatorname{Hom}(A,B)=\dim\operatorname{Hom}(B,A)$ in a semisimple category:
+```math
+\dim\operatorname{Hom}_{\mathcal Z(\mathcal C)}(I(V),Y)
+=\dim\operatorname{Hom}_{\mathcal Z(\mathcal C)}(Y,I(V))
+=\dim\operatorname{Hom}_{\mathcal C}(F(Y),V)
+=\dim\operatorname{Hom}_{\mathcal C}(V,F(Y)).
+```
+
+```lean-decl
+TensorCategory.Induction.eq_zero_of_unit_component_left
+TensorCategory.finrank_hom_symm
+```
+
 !!! note "Comparison with the literature"
     [EGNO; Section 9.2](@citet) define $I$ as a right adjoint and do not write down its
     half-braiding. [maurer2024computing; Section 4.1](@citet) use $I$ as a two-sided adjoint and give
     the other adjunction. The half-braidings of EGNO are inverse to ours.
+    [bruguieres2013center; Theorem 2.1](@citet) show that $I$ is left adjoint to $F$ for every
+    pivotal fusion category, and [maurer2024computing; (4.4)](@citet) give the bijection
+    $\operatorname{Hom}_{\mathcal C}(V,F(Y))\to\operatorname{Hom}_{\mathcal Z(\mathcal C)}(I(V),Y)$
+    explicitly, with weights $\dim_R(X_i)$. We do not use this formula. Our proof needs the
+    semisimplicity of $\mathcal Z(\mathcal C)$, hence the assumptions that $\mathcal C$ is
+    spherical and $\dim(\mathcal C)\neq0$.
