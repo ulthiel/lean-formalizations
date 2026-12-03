@@ -192,5 +192,63 @@ TensorCategory.Center.sum_sandwich_eq
 !!! note "Comparison with the literature"
     [bruguieres2013center; Corollary 2.3](@citet) prove semisimplicity for pivotal fusion
     categories, with Hopf monads and a Maschke criterion. We only treat spherical fusion
-    categories and average directly. That $\mathcal Z(\mathcal C)$ has only finitely many simple
-    objects, and is hence a weak fusion category, is not yet formalized.
+    categories and average directly.
+
+## The induction functor
+
+Let $\mathcal C$ be a fusion category over a field $k$. The forgetful functor
+$F\colon\mathcal Z(\mathcal C)\to\mathcal C$ has a right adjoint $I$, the induction functor
+[EGNO; Section 9.2](@cite), with
+```math
+F(I(V))=\bigoplus_j(X_j\otimes V)\otimes X_j^*
+```
+[EGNO; Proposition 9.2.2](@cite). We define $I(V)$ with the half-braiding of
+[maurer2024computing; (4.3)](@cite): its component from the summand $i$ to the summand $j$ at $W$ is
+$\sum(f\otimes\operatorname{id}_V)\otimes g$, where $f$ runs through a basis of
+$\operatorname{Hom}(X_i,W\otimes X_j)$ and $g$ corresponds to the dual basis of
+$\operatorname{Hom}(W\otimes X_j,X_i)$ under
+$\operatorname{Hom}(W\otimes X_j,X_i)\cong\operatorname{Hom}(X_i^*\otimes W,X_j^*)$. The sum does not
+depend on the bases.
+
+```lean-decl
+TensorCategory.Decomp.sum_bilin_eq
+TensorCategory.Induction.halfBraiding
+TensorCategory.Induction.induced
+```
+
+**Theorem.** $I$ is a functor, and it is right adjoint to $F$ [EGNO; Section 9.2](@cite). For an
+object $(Z,\gamma)$ of $\mathcal Z(\mathcal C)$, the bijection
+$\operatorname{Hom}_{\mathcal C}(Z,V)\to\operatorname{Hom}_{\mathcal Z(\mathcal C)}(Z,I(V))$ sends $p$
+to the morphism with components
+$Z\to X_j\otimes X_j^*\otimes Z\to X_j\otimes Z\otimes X_j^*\to X_j\otimes V\otimes X_j^*$, built
+from the coevaluation, $\gamma_{X_j^*}^{-1}$ and $p$. Its inverse takes the component at the summand
+of $\mathbf 1$.
+
+```lean-decl
+TensorCategory.Induction.inductionFunctor
+TensorCategory.Induction.adjEquiv
+TensorCategory.Induction.adjunction
+```
+
+The main point is that a morphism $Z\to I(V)$ in $\mathcal Z(\mathcal C)$ is determined by its
+component at $\mathbf 1$. This follows from the half-braiding at $X_j$: its component from the summand
+$j$ to the summand $\mathbf 1$ is, up to isomorphisms, the evaluation of $X_j$.
+
+```lean-decl
+TensorCategory.Induction.eq_zero_of_unit_component
+```
+
+**Theorem.** If $\mathcal Z(\mathcal C)$ is semisimple, it has only finitely many simple objects up
+to isomorphism: every simple object is a summand of some $I(X_i)$. Hence, if $\mathcal C$ is a
+spherical fusion category with $\dim(\mathcal C)\neq0$, then $\mathcal Z(\mathcal C)$ is a weak
+fusion category [maurer2024computing; Theorem 2.1](@cite), [bruguieres2013center; Corollary 2.3](@cite).
+
+```lean-decl
+TensorCategory.Induction.hasFinitelyManySimples_center
+TensorCategory.Induction.isWeakFusion_center
+```
+
+!!! note "Comparison with the literature"
+    [EGNO; Section 9.2](@citet) define $I$ as a right adjoint and do not write down its
+    half-braiding. [maurer2024computing; Section 4.1](@citet) use $I$ as a two-sided adjoint and give
+    the other adjunction. The half-braidings of EGNO are inverse to ours.

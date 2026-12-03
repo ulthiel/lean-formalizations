@@ -210,6 +210,180 @@ theorem exists_eq_sum_of_decomposition [HasFinitelyManySimples C] [IsSplit k C] 
 
 end Complete
 
+/-! ### Decompositions into representatives -/
+
+section Decomp
+
+set_option linter.unusedSectionVars false
+
+variable (k : Type*) [Field k] [Linear k C] [HasFinitelyManySimples C]
+
+/-- A decomposition of `P` into the representatives of the simple objects, given by dual families
+of morphisms. -/
+structure Decomp (P : C) where
+  /-- The index set of the summands isomorphic to `i.rep`. -/
+  ι : SimpleClass C → Type
+  [fintype : ∀ i, Fintype (ι i)]
+  [decEq : ∀ i, DecidableEq (ι i)]
+  /-- The projections. -/
+  u : ∀ i, ι i → (P ⟶ i.rep)
+  /-- The inclusions. -/
+  v : ∀ i, ι i → (i.rep ⟶ P)
+  sum_eq : ∑ i, ∑ a, u i a ≫ v i a = 𝟙 P
+  v_u : ∀ i a b, v i a ≫ u i b = if a = b then 𝟙 _ else 0
+
+attribute [instance] Decomp.fintype Decomp.decEq
+
+/-- A chosen decomposition. -/
+noncomputable def Decomp.choose (P : C) : Decomp P :=
+  let h := exists_decomposition P
+  { ι := h.choose, fintype := h.choose_spec.choose, decEq := h.choose_spec.choose_spec.choose
+    u := h.choose_spec.choose_spec.choose_spec.choose
+    v := h.choose_spec.choose_spec.choose_spec.choose_spec.choose
+    sum_eq := h.choose_spec.choose_spec.choose_spec.choose_spec.choose_spec.1
+    v_u := h.choose_spec.choose_spec.choose_spec.choose_spec.choose_spec.2 }
+
+variable [IsSplit k C]
+
+/-- The scalar of an endomorphism of a simple object. -/
+noncomputable def scal {X : C} [Simple X] (x : X ⟶ X) : k :=
+  ((IsSplit.isScalar (k := k) X).2 x).choose
+
+theorem scal_smul {X : C} [Simple X] (x : X ⟶ X) : scal k x • 𝟙 X = x :=
+  ((IsSplit.isScalar (k := k) X).2 x).choose_spec
+
+theorem scal_eq {X : C} [Simple X] (x : X ⟶ X) (c : k) (h : c • 𝟙 X = x) : scal k x = c :=
+  (IsSplit.isScalar (k := k) X).1 ((scal_smul k x).trans h.symm)
+
+theorem scal_comp {X : C} [Simple X] (x y : X ⟶ X) : scal k (x ≫ y) = scal k x * scal k y := by
+  apply scal_eq
+  conv_rhs => rw [← scal_smul k x, ← scal_smul k y]
+  simp [smul_smul, mul_comm]
+
+theorem scal_sum {X : C} [Simple X] {ι : Type*} (s : Finset ι) (x : ι → (X ⟶ X)) :
+    scal k (∑ j ∈ s, x j) = ∑ j ∈ s, scal k (x j) := by
+  apply scal_eq
+  conv_rhs => rw [Finset.sum_congr rfl fun j _ => (scal_smul k (x j)).symm]
+  rw [Finset.sum_smul]
+
+theorem scal_id {X : C} [Simple X] : scal k (𝟙 X) = 1 := scal_eq k _ _ (one_smul _ _)
+
+theorem scal_zero {X : C} [Simple X] : scal k (0 : X ⟶ X) = 0 := scal_eq k _ _ (zero_smul _ _)
+
+variable {k}
+
+omit [IsSplit k C] in
+theorem Decomp.comp_u_eq_zero {P : C} (D : Decomp P) {i j : SimpleClass C} (hij : i ≠ j)
+    (h : i.rep ⟶ P) (a : D.ι j) : h ≫ D.u j a = 0 := by
+  by_contra hne
+  exact hij ((SimpleClass.eq_iff i j).2 ⟨@asIso _ _ _ _ _ (isIso_of_hom_simple hne)⟩)
+
+omit [IsSplit k C] in
+theorem Decomp.v_comp_eq_zero {P : C} (D : Decomp P) {i j : SimpleClass C} (hij : i ≠ j)
+    (a : D.ι i) (h : P ⟶ j.rep) : D.v i a ≫ h = 0 := by
+  by_contra hne
+  exact hij ((SimpleClass.eq_iff i j).2 ⟨@asIso _ _ _ _ _ (isIso_of_hom_simple hne)⟩)
+
+variable (k) in
+theorem Decomp.eq_sum_v {P : C} (D : Decomp P) (i : SimpleClass C) (h : i.rep ⟶ P) :
+    h = ∑ a, scal k (h ≫ D.u i a) • D.v i a := by
+  calc h = h ≫ 𝟙 P := (Category.comp_id h).symm
+    _ = ∑ j, ∑ a, (h ≫ D.u j a) ≫ D.v j a := by
+      rw [← D.sum_eq, Preadditive.comp_sum]; simp [Preadditive.comp_sum]
+    _ = ∑ a, (h ≫ D.u i a) ≫ D.v i a := by
+      refine Fintype.sum_eq_single i fun j hj => Finset.sum_eq_zero fun a _ => ?_
+      rw [D.comp_u_eq_zero (Ne.symm hj), zero_comp]
+    _ = _ := Finset.sum_congr rfl fun a _ => by
+      conv_lhs => rw [← scal_smul k (h ≫ D.u i a)]
+      simp
+
+variable (k) in
+theorem Decomp.eq_sum_u {P : C} (D : Decomp P) (i : SimpleClass C) (g : P ⟶ i.rep) :
+    g = ∑ a, scal k (D.v i a ≫ g) • D.u i a := by
+  calc g = 𝟙 P ≫ g := (Category.id_comp g).symm
+    _ = ∑ j, ∑ a, D.u j a ≫ (D.v j a ≫ g) := by
+      rw [← D.sum_eq, Preadditive.sum_comp]; simp [Preadditive.sum_comp]
+    _ = ∑ a, D.u i a ≫ (D.v i a ≫ g) := by
+      refine Fintype.sum_eq_single i fun j hj => Finset.sum_eq_zero fun a _ => ?_
+      rw [D.v_comp_eq_zero hj, comp_zero]
+    _ = _ := Finset.sum_congr rfl fun a _ => by
+      conv_lhs => rw [← scal_smul k (D.v i a ≫ g)]
+      simp
+
+/-- Sums over dual bases do not depend on the decomposition. -/
+theorem Decomp.sum_bilin_eq {P : C} (D D' : Decomp P) (i : SimpleClass C) {M : Type*}
+    [AddCommGroup M] [Module k M] (F : (i.rep ⟶ P) →ₗ[k] (P ⟶ i.rep) →ₗ[k] M) :
+    ∑ b, F (D'.v i b) (D'.u i b) = ∑ a, F (D.v i a) (D.u i a) := by
+  have hcoef : ∀ a a', ∑ b, scal k (D'.v i b ≫ D.u i a) * scal k (D.v i a' ≫ D'.u i b) =
+      if a' = a then 1 else 0 := by
+    intro a a'
+    simp_rw [mul_comm (scal k (D'.v i _ ≫ D.u i a)), ← scal_comp]
+    have : ∑ b, (D.v i a' ≫ D'.u i b) ≫ (D'.v i b ≫ D.u i a) = D.v i a' ≫ D.u i a := by
+      have h1 := congrArg (fun x => D.v i a' ≫ x ≫ D.u i a) D'.sum_eq
+      simp only [Preadditive.sum_comp, Preadditive.comp_sum, Category.id_comp] at h1
+      rw [← h1, Fintype.sum_eq_single i (fun j hj => Finset.sum_eq_zero fun b _ => by
+        rw [Category.assoc, reassoc_of% (D'.comp_u_eq_zero (Ne.symm hj) (D.v i a') b),
+          zero_comp])]
+      simp only [Category.assoc]
+    rw [← scal_sum, this, D.v_u]
+    split_ifs with h
+    · exact scal_id k
+    · exact scal_zero k
+  conv_lhs =>
+    arg 2; ext b
+    rw [D.eq_sum_v k i (D'.v i b), D.eq_sum_u k i (D'.u i b)]
+  simp only [map_sum, map_smul, LinearMap.sum_apply, LinearMap.smul_apply, Finset.smul_sum,
+    smul_smul]
+  rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl fun a _ => ?_
+  rw [Finset.sum_comm]
+  simp_rw [← Finset.sum_smul, mul_comm (scal k (D.v i a ≫ _)), hcoef, ite_smul, one_smul,
+    zero_smul]
+  simp
+
+/-- Sums over dual bases are dinatural: for decompositions of `P` and `P'` and `φ : P ⟶ P'`,
+moving `φ` from one side of the dual pair to the other does not change the sum. -/
+theorem Decomp.sum_bilin_dinat {P P' : C} (D : Decomp P) (D' : Decomp P') (φ : P ⟶ P')
+    (i : SimpleClass C) {M : Type*} [AddCommGroup M] [Module k M]
+    (F : (i.rep ⟶ P') →ₗ[k] (P ⟶ i.rep) →ₗ[k] M) :
+    ∑ b, F (D'.v i b) (φ ≫ D'.u i b) = ∑ a, F (D.v i a ≫ φ) (D.u i a) := by
+  conv_lhs =>
+    arg 2; ext b
+    rw [D.eq_sum_u k i (φ ≫ D'.u i b)]
+  conv_rhs =>
+    arg 2; ext a
+    rw [D'.eq_sum_v k i (D.v i a ≫ φ)]
+  simp only [map_sum, map_smul, LinearMap.sum_apply, LinearMap.smul_apply, Category.assoc]
+  rw [Finset.sum_comm]
+
+/-- For `P` isomorphic to a representative, the sum over dual bases is given by the isomorphism. -/
+theorem Decomp.sum_bilin_eq_of_iso {P : C} (D : Decomp P) (i : SimpleClass C) (θ : i.rep ≅ P)
+    {M : Type*} [AddCommGroup M] [Module k M] (F : (i.rep ⟶ P) →ₗ[k] (P ⟶ i.rep) →ₗ[k] M) :
+    ∑ a, F (D.v i a) (D.u i a) = F θ.hom θ.inv := by
+  have h1 : ∑ a, scal k (D.v i a ≫ θ.inv) * scal k (θ.hom ≫ D.u i a) = 1 := by
+    simp_rw [mul_comm (scal k (D.v i _ ≫ θ.inv)), ← scal_comp, ← scal_sum]
+    have : ∑ a, (θ.hom ≫ D.u i a) ≫ (D.v i a ≫ θ.inv) = 𝟙 _ := by
+      have h := congrArg (fun x => θ.hom ≫ x ≫ θ.inv) D.sum_eq
+      simp only [Preadditive.sum_comp, Preadditive.comp_sum, Category.id_comp,
+        Iso.hom_inv_id] at h
+      rw [← h, Fintype.sum_eq_single i (fun j hj => Finset.sum_eq_zero fun b _ => by
+        rw [Category.assoc, reassoc_of% (D.comp_u_eq_zero (Ne.symm hj) θ.hom b), zero_comp])]
+      simp only [Category.assoc]
+    rw [this, scal_id]
+  have hv : ∀ a, D.v i a = scal k (D.v i a ≫ θ.inv) • θ.hom := fun a => by
+    conv_lhs => rw [← Category.comp_id (D.v i a), ← θ.inv_hom_id, ← Category.assoc,
+      ← scal_smul k (D.v i a ≫ θ.inv)]
+    simp
+  have hu : ∀ a, D.u i a = scal k (θ.hom ≫ D.u i a) • θ.inv := fun a => by
+    conv_lhs => rw [← Category.id_comp (D.u i a), ← θ.inv_hom_id, Category.assoc,
+      ← scal_smul k (θ.hom ≫ D.u i a)]
+    simp
+  conv_lhs => arg 2; ext a; rw [hv a, hu a]
+  simp only [map_smul, LinearMap.smul_apply, smul_smul, ← Finset.sum_smul]
+  simp_rw [mul_comm (scal k (θ.hom ≫ _)), h1, one_smul]
+
+end Decomp
+
 section Criterion
 
 variable {C : Type u} [Category.{v} C] [Abelian C]

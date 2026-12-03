@@ -13,6 +13,7 @@ public import Common.TensorCategory.FPdimCategory
 public import Common.TensorCategory.Fusion
 public import Common.TensorCategory.FusionRing
 public import Common.TensorCategory.GrothendieckRing
+public import Common.TensorCategory.Induction
 public import Common.TensorCategory.Kink
 public import Common.TensorCategory.Multiplicity
 public import Common.TensorCategory.PartialTrace
