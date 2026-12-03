@@ -29,8 +29,8 @@ a left and a right dual. Being (weak, multi-) fusion is a property of this struc
   equivalent over every field, see `isFusion_iff`.
 * Splitness of a multifusion category is a condition on simple objects. In general, `𝟙` is not
   simple and not scalar in a multifusion category.
-* Over an imperfect field some authors require in addition that the category is separable. We do
-  not.
+* Over an imperfect field some authors require in addition that the category is separable, see
+  [S, Definition 2.9]. We do not.
 * Duals are chosen as part of `RigidCategory`. In EGNO they are only required to exist. This is no
   restriction, since duals are unique up to unique isomorphism.
 * Unit constraints are arbitrary. TensorCategories.jl works with categories in which
@@ -42,6 +42,8 @@ a left and a right dual. Being (weak, multi-) fusion is a property of this struc
 
 * [EGNO] P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor categories*, AMS, 2015.
 * [MT] F. Mäurer, U. Thiel, *Computing the center of a fusion category*, arXiv:2406.13438.
+* [S] S. Sanford, *Fusion categories over non-algebraically closed fields*, J. Algebra 663 (2025),
+  316–351.
 -/
 
 @[expose] public noncomputable section
