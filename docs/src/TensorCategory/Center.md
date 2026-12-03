@@ -152,13 +152,14 @@ $\dim(\mathcal C)=\sum_i\dim(X_i)\dim(X_i^*)$ [EGNO; Definition 7.21.3](@cite),
 [maurer2024computing; (2.4)](@cite). Let $(X,\gamma)$ and $(Y,\delta)$ be objects of
 $\mathcal Z(\mathcal C)$. If $\dim(\mathcal C)\neq0$, the average of $f\colon X\to Y$ is
 ```math
-E(f)=\frac1{\dim(\mathcal C)}\sum_i\dim(X_i)\,
+E(f)=\frac1{\dim(\mathcal C)}\sum_i\dim(X_i^*)\,
 \operatorname{ptr}_{X_i}\bigl(\delta_{X_i}^{-1}\circ(\operatorname{id}_{X_i}\otimes f)\circ
 \gamma_{X_i}\bigr),
 ```
-where $\operatorname{ptr}_{X_i}$ is the partial trace over $X_i$.
+where $\operatorname{ptr}_{X_i}$ is the partial trace over $X_i$. The weight $\dim(X_i^*)$ is the
+right dimension of $X_i$.
 
-**Theorem.** Let $\mathcal C$ be a spherical fusion category over a field $k$ with
+**Theorem.** Let $\mathcal C$ be a pivotal fusion category over a field $k$ with
 $\dim(\mathcal C)\neq0$.
 
 1. $E(f)$ is a morphism in $\mathcal Z(\mathcal C)$, $E(\operatorname{id})=\operatorname{id}$, and
@@ -180,10 +181,12 @@ TensorCategory.Center.simple_unit_center
 The second statement follows from the first: a monomorphism $\iota$ in
 $\mathcal Z(\mathcal C)$ has a left inverse $r$ in $\mathcal C$, and $E(r)$ is a left inverse in
 $\mathcal Z(\mathcal C)$. The first statement rests on a sliding lemma: the loop
-$\sum_i\dim(X_i)X_i$ around $f$ can be moved across any strand $U$. For the proof, decompose
+$\sum_i\dim(X_i^*)X_i$ around $f$ can be moved across any strand $U$. For the proof, decompose
 $U\otimes X_j$ into simple objects and move each summand across by Frobenius reciprocity. The
-resulting families of morphisms are dual up to the factor $\dim(X_i)/\dim(X_j)$, which is computed
-with traces. Here sphericality is used.
+resulting families of morphisms are dual up to the factor $\dim(X_i^*)/\dim(X_j^*)$, which is
+computed with traces and matches the weights. Since the partial trace of $\operatorname{id}_{X_i}$
+is $\dim(X_i)$, we get $E(\operatorname{id})=\operatorname{id}$ from
+$\dim(\mathcal C)=\sum_i\dim(X_i)\dim(X_i^*)$.
 
 ```lean-decl
 TensorCategory.Center.sum_sandwich_eq
@@ -191,8 +194,16 @@ TensorCategory.Center.sum_sandwich_eq
 
 !!! note "Comparison with the literature"
     [bruguieres2013center; Corollary 2.3](@citet) prove semisimplicity for pivotal fusion
-    categories, with Hopf monads and a Maschke criterion. We only treat spherical fusion
-    categories and average directly.
+    categories, with Hopf monads and a Maschke criterion. We average directly.
+    [maurer2024computing; Lemma 4.5](@citet) state an averaging operator for pivotal
+    $\mathcal C$ with weights $\dim(X_i)$. Unless $\mathcal C$ is spherical, this is not correct:
+    the weights have to be the right dimensions $\dim(X_i^*)$. In both versions each summand,
+    applied to the identity of a central object, is $\dim(X_i)$ times the identity. For instance, the
+    pivotal structure on $\operatorname{Vec}_{\mathbb Z/3}$ with dimensions $1,\zeta,\zeta^2$, for a
+    primitive third root of unity $\zeta$, gives $\sum_i\dim(X_i)^2=1+\zeta^2+\zeta^4=0$, so with
+    the weights $\dim(X_i)$ the average of the identity is $0$, while $\dim(\mathcal C)=3$. The
+    right dimensions agree with the weights $\dim_R(X_i)$ in
+    [maurer2024computing; (4.4)](@citet).
 
 ## The induction functor
 
@@ -240,7 +251,7 @@ TensorCategory.Induction.eq_zero_of_unit_component
 
 **Theorem.** If $\mathcal Z(\mathcal C)$ is semisimple, it has only finitely many simple objects up
 to isomorphism: every simple object is a summand of some $I(X_i)$. Hence, if $\mathcal C$ is a
-spherical fusion category with $\dim(\mathcal C)\neq0$, then $\mathcal Z(\mathcal C)$ is a weak
+pivotal fusion category with $\dim(\mathcal C)\neq0$, then $\mathcal Z(\mathcal C)$ is a weak
 fusion category [maurer2024computing; Theorem 2.1](@cite), [bruguieres2013center; Corollary 2.3](@cite).
 
 ```lean-decl
@@ -248,7 +259,7 @@ TensorCategory.Induction.hasFinitelyManySimples_center
 TensorCategory.Induction.isWeakFusion_center
 ```
 
-**Theorem.** Let $\mathcal C$ be a spherical fusion category with $\dim(\mathcal C)\neq0$. Then
+**Theorem.** Let $\mathcal C$ be a pivotal fusion category with $\dim(\mathcal C)\neq0$. Then
 $I$ is also left adjoint to $F$ [bruguieres2013center; Theorem 2.1](@cite). The bijection
 $\operatorname{Hom}_{\mathcal Z(\mathcal C)}(I(V),Y)\to\operatorname{Hom}_{\mathcal C}(V,F(Y))$
 restricts a morphism to the summand of $\mathbf 1$.
@@ -287,5 +298,4 @@ TensorCategory.finrank_hom_symm
     pivotal fusion category, and [maurer2024computing; (4.4)](@citet) give the bijection
     $\operatorname{Hom}_{\mathcal C}(V,F(Y))\to\operatorname{Hom}_{\mathcal Z(\mathcal C)}(I(V),Y)$
     explicitly, with weights $\dim_R(X_i)$. We do not use this formula. Our proof needs the
-    semisimplicity of $\mathcal Z(\mathcal C)$, hence the assumptions that $\mathcal C$ is
-    spherical and $\dim(\mathcal C)\neq0$.
+    semisimplicity of $\mathcal Z(\mathcal C)$, hence the assumption $\dim(\mathcal C)\neq0$.

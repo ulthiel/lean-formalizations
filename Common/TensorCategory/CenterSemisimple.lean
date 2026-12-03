@@ -8,7 +8,7 @@ public import Common.TensorCategory.SplitMono
 /-!
 # Semisimplicity of the center
 
-Let `C` be a spherical fusion category over a field `k` with `dim(C) ≠ 0`. We show that the
+Let `C` be a pivotal fusion category over a field `k` with `dim(C) ≠ 0`. We show that the
 Drinfeld center `Center C` is semisimple, has finite-dimensional morphism spaces and a simple unit
 object [BV, Corollary 2.3].
 
@@ -16,15 +16,17 @@ Every monomorphism `ι : K ⟶ Z` of central objects has a left inverse in `C`, 
 semisimple. It is averaged to a morphism of central objects. For a morphism `f : X ⟶ Y` between
 central objects `(X, γ)` and `(Y, δ)` set
 ```
-E(f) = dim(C)⁻¹ ∑ᵢ dim(Xᵢ) ptr_{Xᵢ}(γ_{Xᵢ} ∘ (id ⊗ f) ∘ δ_{Xᵢ}⁻¹),
+E(f) = dim(C)⁻¹ ∑ᵢ dim(Xᵢ*) ptr_{Xᵢ}(γ_{Xᵢ} ∘ (id ⊗ f) ∘ δ_{Xᵢ}⁻¹),
 ```
-the sum over the simple objects up to isomorphism, see `average`. Then `E(id) = id`, and
+the sum over the simple objects up to isomorphism, see `average`. The weight `dim(Xᵢ*)` is the right
+dimension of `Xᵢ`. Since the partial trace of `id_{Xᵢ}` is `dim(Xᵢ)` and
+`dim(C) = ∑ᵢ dim(Xᵢ) dim(Xᵢ*)`, we get `E(id) = id`, and
 `E(g ≫ f) = g ≫ E(f)` for morphisms `g` of central objects. The main point is that `E(f)`
 commutes with the half-braidings, see `average_comm`. Both sides of this equation are sums of
 morphisms of the form `sandwich` and are compared in `sum_sandwich_eq`: one side is decomposed
 along `U ⊗ Xⱼ ≅ ⨁ Xᵢ`, and Frobenius reciprocity moves each summand to the other side. The
-resulting families of morphisms are dual up to the factor `dim(Xᵢ)/dim(Xⱼ)`, computed with traces
-in `frobB_comp_frobA`; this is where sphericality is used.
+resulting families of morphisms are dual up to the factor `dim(Xᵢ*)/dim(Xⱼ*)`, computed with traces
+in `frobB_comp_frobA`. This factor matches the weights, so no sphericality is needed.
 
 ## Main results
 
@@ -36,8 +38,14 @@ in `frobB_comp_frobA`; this is where sphericality is used.
 ## Comparison with the literature
 
 [BV, Corollary 2.3] proves semisimplicity for pivotal fusion categories over any field with Hopf
-monads and a Maschke criterion. We only treat spherical fusion categories and use a direct averaging
-argument. That the center has only finitely many simple objects is not shown here.
+monads and a Maschke criterion. We use a direct averaging argument instead. [MT, Lemma 4.5] state an
+averaging operator for pivotal `C` with weights `dim(Xᵢ)`. Unless `C` is spherical, this is not
+correct: the weights have to be the right dimensions `dim(Xᵢ*)`. In both versions each summand,
+applied to the identity of a central object, is `dim(Xᵢ)` times the identity. Hence, with the
+weights `dim(Xᵢ)`, `E(id) = id` fails for the pivotal structure on `Vec_{ℤ/3}` with dimensions `1, ζ, ζ²` (`ζ` a primitive third root of unity):
+then `∑ᵢ dim(Xᵢ)² = 1 + ζ² + ζ⁴ = 0`, while `dim(C) = 3`. The right dimensions agree with the
+weights `dim_R(Xᵢ)` of [MT, (4.4)] and with [BV, Section 2]. That the center has only finitely many
+simple objects is not shown here.
 
 ## References
 
@@ -284,10 +292,10 @@ variable {k}
 
 /-- The composite of the two Frobenius transforms is scalar, with the scalar given by
 dimensions. -/
-theorem frobB_comp_frobA (hsph : IsSpherical C) (A T U : C) [Simple A] [Simple T]
+theorem frobB_comp_frobA (A T U : C) [Simple A] [Simple T]
     (u : U ⊗ T ⟶ A) (v : A ⟶ U ⊗ T) (c : k) (hc : v ≫ u = c • 𝟙 A) :
     frobB A (v ▷ Tᘁ ≫ capR T U) ≫ frobA A (cupR T U ≫ u ▷ Tᘁ) =
-      (c * dim k C A / dim k C T) • 𝟙 _ := by
+      (c * dim k C Aᘁ / dim k C Tᘁ) • 𝟙 _ := by
   obtain ⟨x, hx⟩ := (IsSplit.isScalar (k := k) (C := C) Tᘁ).2
     (frobB A (v ▷ Tᘁ ≫ capR T U) ≫ frobA A (cupR T U ≫ u ▷ Tᘁ))
   rw [← hx]
@@ -296,20 +304,20 @@ theorem frobB_comp_frobA (hsph : IsSpherical C) (A T U : C) [Simple A] [Simple T
   rw [← hx, hc, MonoidalLinear.whiskerLeft_smul, MonoidalCategory.whiskerLeft_id, Linear.smul_comp,
     Linear.comp_smul, Category.id_comp, leftTrace_smul, leftTrace_smul, leftTrace_unit k,
     ← rightDim_eq_pcoev_comp, ← leftDim] at h1
-  have hT : leftDim C Tᘁ = dim k C T • 𝟙 _ := by rw [← hsph T, dim, toScalar_smul]
-  have hA : rightDim C A = dim k C A • 𝟙 _ := by
-    rw [rightDim, ← leftTrace_eq_rightTrace k hsph, ← leftDim, dim, toScalar_smul]
+  have hT : leftDim C Tᘁ = dim k C Tᘁ • 𝟙 _ := by rw [dim, toScalar_smul]
+  have hA : rightDim C A = dim k C Aᘁ • 𝟙 _ := by
+    rw [rightDim_eq_leftDim_dual_of_isFusion k, dim, toScalar_smul]
   rw [hT, hA, smul_smul, smul_smul] at h1
-  have h2 : x * dim k C T = c * dim k C A := (unitEquiv k).injective h1
-  rw [eq_div_iff (dim_ne_zero k T), h2]
+  have h2 : x * dim k C Tᘁ = c * dim k C Aᘁ := (unitEquiv k).injective h1
+  rw [eq_div_iff (dim_ne_zero k Tᘁ), h2]
 
 variable {X Y : C} (γ : HalfBraiding X) (δ : HalfBraiding Y) (f : X ⟶ Y)
 
-/-- The sliding lemma: the loop `∑ dim(X_i) X_i` can be slid across a strand `U`. -/
-theorem sum_sandwich_eq (hsph : IsSpherical C) (U : C) :
-    ∑ T : SimpleClass C, dim k C T.rep •
+/-- The sliding lemma: the loop `∑ dim(X_i*) X_i` can be slid across a strand `U`. -/
+theorem sum_sandwich_eq (U : C) :
+    ∑ T : SimpleClass C, dim k C T.repᘁ •
         sandwich γ δ f (U ⊗ T.rep) T.repᘁ (cupR T.rep U) (capR T.rep U) =
-      ∑ i : SimpleClass C, dim k C i.rep •
+      ∑ i : SimpleClass C, dim k C i.repᘁ •
         sandwich γ δ f i.rep (i.repᘁ ⊗ U) (cupL i.rep U) (capL i.rep U) := by
   classical
   have := isSemisimple_of_isFusion k (C := C)
@@ -331,15 +339,15 @@ theorem sum_sandwich_eq (hsph : IsSpherical C) (U : C) :
     rw [comp_whiskerRight, Category.assoc, ← sandwich_dinat_left, sandwich_frob]
   -- The dual families.
   have hdual : ∀ (T i : SimpleClass C) (a b : ι T i),
-      α T i a ≫ β T i b = if a = b then (dim k C i.rep / dim k C T.rep) • 𝟙 _ else 0 := by
+      α T i a ≫ β T i b = if a = b then (dim k C i.repᘁ / dim k C T.repᘁ) • 𝟙 _ else 0 := by
     intro T i a b
     have hc : v T i a ≫ u T i b = (if a = b then (1 : k) else 0) • 𝟙 _ := by
       rw [horth]; split_ifs <;> simp
     rw [hα, hβ]; dsimp only
-    rw [frobB_comp_frobA hsph i.rep T.rep U (u T i b) (v T i a) _ hc]
+    rw [frobB_comp_frobA i.rep T.rep U (u T i b) (v T i a) _ hc]
     split_ifs <;> simp
   have hΨ : ∀ i : SimpleClass C,
-      ∑ T, ∑ a, dim k C T.rep • (β T i a ≫ α T i a) = dim k C i.rep • 𝟙 (i.repᘁ ⊗ U) := by
+      ∑ T, ∑ a, dim k C T.repᘁ • (β T i a ≫ α T i a) = dim k C i.repᘁ • 𝟙 (i.repᘁ ⊗ U) := by
     intro i
     have hcomp := sum_comp_eq_id k (J := SimpleClass C) (fun T => T.repᘁ)
       (fun T T' ⟨e⟩ => by
@@ -350,11 +358,11 @@ theorem sum_sandwich_eq (hsph : IsSpherical C) (U : C) :
         obtain ⟨e1⟩ := nonempty_iso_dual_dual k S
         exact ⟨SimpleClass.mk Sᘁ, ⟨e1 ≪≫ (dualIso (SimpleClass.repIso Sᘁ)).symm⟩⟩)
       (ι := fun T => ι T i) (v := fun T a => α T i a)
-      (u := fun T a => (dim k C T.rep / dim k C i.rep) • β T i a)
+      (u := fun T a => (dim k C T.repᘁ / dim k C i.repᘁ) • β T i a)
       (fun T a b => by
         rw [Linear.comp_smul, hdual]
         split_ifs
-        · rw [smul_smul, div_mul_div_cancel₀ (dim_ne_zero k i.rep), div_self (dim_ne_zero k T.rep),
+        · rw [smul_smul, div_mul_div_cancel₀ (dim_ne_zero k i.repᘁ), div_self (dim_ne_zero k T.repᘁ),
             one_smul]
         · rw [smul_zero])
       (fun T h => by
@@ -367,17 +375,17 @@ theorem sum_sandwich_eq (hsph : IsSpherical C) (U : C) :
           CategoryTheory.whiskerLeft_sum, Preadditive.comp_sum, MonoidalLinear.smul_whiskerRight,
           Linear.smul_comp, MonoidalLinear.whiskerLeft_smul, Linear.comp_smul])
     simp only [Linear.smul_comp] at hcomp
-    calc ∑ T, ∑ a, dim k C T.rep • (β T i a ≫ α T i a)
-        = dim k C i.rep • ∑ T, ∑ a, (dim k C T.rep / dim k C i.rep) • (β T i a ≫ α T i a) := by
+    calc ∑ T, ∑ a, dim k C T.repᘁ • (β T i a ≫ α T i a)
+        = dim k C i.repᘁ • ∑ T, ∑ a, (dim k C T.repᘁ / dim k C i.repᘁ) • (β T i a ≫ α T i a) := by
           simp only [Finset.smul_sum, smul_smul]
           refine Finset.sum_congr rfl fun T _ => Finset.sum_congr rfl fun a _ => ?_
-          rw [mul_div_cancel₀ _ (dim_ne_zero k i.rep)]
+          rw [mul_div_cancel₀ _ (dim_ne_zero k i.repᘁ)]
       _ = _ := by rw [hcomp]
-  calc _ = ∑ T, ∑ i, ∑ a, dim k C T.rep • sandwich γ δ f i.rep (i.repᘁ ⊗ U) (cupL i.rep U)
+  calc _ = ∑ T, ∑ i, ∑ a, dim k C T.repᘁ • sandwich γ δ f i.rep (i.repᘁ ⊗ U) (cupL i.rep U)
         (i.rep ◁ (β T i a ≫ α T i a) ≫ capL i.rep U) := by
         simp only [hR, Finset.smul_sum]
     _ = ∑ i, sandwich γ δ f i.rep (i.repᘁ ⊗ U) (cupL i.rep U)
-        (i.rep ◁ (∑ T, ∑ a, dim k C T.rep • (β T i a ≫ α T i a)) ≫ capL i.rep U) := by
+        (i.rep ◁ (∑ T, ∑ a, dim k C T.repᘁ • (β T i a ≫ α T i a)) ≫ capL i.rep U) := by
         rw [Finset.sum_comm]
         refine Finset.sum_congr rfl fun i _ => ?_
         simp only [CategoryTheory.whiskerLeft_sum, Preadditive.sum_comp, sandwich_sum,
@@ -400,10 +408,6 @@ variable (C) in
 [EGNO, Definition 7.21.3], [MT, (2.4)]. -/
 def globalDim : k := ∑ i : SimpleClass C, dim k C i.rep * dim k C i.repᘁ
 
-/-- In a spherical fusion category `dim(X*) = dim(X)`. -/
-theorem dim_rightDual (hsph : IsSpherical C) (X : C) : dim k C Xᘁ = dim k C X := by
-  rw [dim, dim, hsph X]
-
 /-- The loop of the identity is the dimension. -/
 theorem loop_id {X : C} (γ : HalfBraiding X) (A : C) : loop γ γ (𝟙 X) A = dim k C A • 𝟙 X := by
   rw [loop, MonoidalCategory.whiskerLeft_id, Category.id_comp, Iso.hom_inv_id, ← id_whiskerRight,
@@ -423,23 +427,23 @@ variable {k}
 
 /-- The averaging operator `Hom_C(X, Y) ⟶ Hom_{Z(C)}(X, Y)`. -/
 def average {X Y : C} (γ : HalfBraiding X) (δ : HalfBraiding Y) (f : X ⟶ Y) : X ⟶ Y :=
-  (globalDim (k := k) (C := C))⁻¹ • ∑ i : SimpleClass C, dim k C i.rep • loop γ δ f i.rep
+  (globalDim (k := k) (C := C))⁻¹ • ∑ i : SimpleClass C, dim k C i.repᘁ • loop γ δ f i.rep
 
 /-- The average of a morphism commutes with the half-braidings. -/
-theorem average_comm (hsph : IsSpherical C) {X Y : C} (γ : HalfBraiding X) (δ : HalfBraiding Y)
+theorem average_comm {X Y : C} (γ : HalfBraiding X) (δ : HalfBraiding Y)
     (f : X ⟶ Y) (U : C) :
     average (k := k) γ δ f ▷ U ≫ (δ.β U).hom = (γ.β U).hom ≫ U ◁ average (k := k) γ δ f := by
   simp only [average, MonoidalLinear.smul_whiskerRight, CategoryTheory.sum_whiskerRight,
     Linear.smul_comp, Preadditive.sum_comp, loop_whiskerRight_comp, MonoidalLinear.whiskerLeft_smul,
     CategoryTheory.whiskerLeft_sum, Linear.comp_smul, Preadditive.comp_sum,
     halfBraiding_comp_whiskerLeft_loop]
-  rw [sum_sandwich_eq (k := k) γ δ f hsph U]
+  rw [sum_sandwich_eq (k := k) γ δ f U]
 
 /-- The average of the identity is the identity. -/
-theorem average_id (hsph : IsSpherical C) (hD : globalDim (k := k) (C := C) ≠ 0) {X : C}
+theorem average_id (hD : globalDim (k := k) (C := C) ≠ 0) {X : C}
     (γ : HalfBraiding X) : average (k := k) γ γ (𝟙 X) = 𝟙 X := by
-  have hD' : globalDim (k := k) (C := C) = ∑ i : SimpleClass C, dim k C i.rep * dim k C i.rep := by
-    simp [globalDim, dim_rightDual k hsph]
+  have hD' : globalDim (k := k) (C := C) = ∑ i : SimpleClass C, dim k C i.repᘁ * dim k C i.rep := by
+    simp [globalDim, mul_comm]
   simp only [average, loop_id k, smul_smul, ← Finset.sum_smul]
   rw [← hD', inv_mul_cancel₀ hD, one_smul]
 
@@ -471,23 +475,23 @@ instance finiteDimensional_hom (Z W : CategoryTheory.Center C) : FiniteDimension
 variable {k}
 
 /-- If `dim(C) ≠ 0`, every monomorphism in the center has a left inverse. -/
-theorem exists_retraction_center (hsph : IsSpherical C) (hD : globalDim (k := k) (C := C) ≠ 0)
+theorem exists_retraction_center (hD : globalDim (k := k) (C := C) ≠ 0)
     {K Z : CategoryTheory.Center C} (ι : K ⟶ Z) [Mono ι] : ∃ r : Z ⟶ K, ι ≫ r = 𝟙 K := by
   have := isSemisimple_of_isFusion k (C := C)
   have : Mono ι.f := mono_f ι
   obtain ⟨r, hr⟩ := exists_retraction ι.f
   refine ⟨CategoryTheory.Center.Hom.mk (average (k := k) Z.2 K.2 r)
-    (fun U => average_comm hsph Z.2 K.2 r U), ?_⟩
+    (fun U => average_comm Z.2 K.2 r U), ?_⟩
   ext
   change ι.f ≫ average (k := k) Z.2 K.2 r = 𝟙 K.1
-  rw [← average_comp_left K.2 Z.2 K.2 ι.f (fun U => ι.comm U) r, hr, average_id hsph hD]
+  rw [← average_comp_left K.2 Z.2 K.2 ι.f (fun U => ι.comm U) r, hr, average_id hD]
 
 variable (k) in
-/-- The center of a spherical fusion category `C` with `dim(C) ≠ 0` is semisimple
+/-- The center of a pivotal fusion category `C` with `dim(C) ≠ 0` is semisimple
 [BV, Corollary 2.3]. -/
-theorem isSemisimple_center (hsph : IsSpherical C) (hD : globalDim (k := k) (C := C) ≠ 0) :
+theorem isSemisimple_center (hD : globalDim (k := k) (C := C) ≠ 0) :
     IsSemisimple (CategoryTheory.Center C) :=
-  isSemisimple_of_exists_retraction k (fun ι _ => exists_retraction_center hsph hD ι)
+  isSemisimple_of_exists_retraction k (fun ι _ => exists_retraction_center hD ι)
 
 omit [PivotalCategory C] in
 variable (k) in

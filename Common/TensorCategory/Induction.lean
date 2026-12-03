@@ -26,7 +26,7 @@ determined by this component (`eq_zero_of_unit_component`), as one sees from the
 `X_j`. Consequently every simple object of `Z(C)` is a summand of some `I(X_i)` once `Z(C)` is
 semisimple, so `Z(C)` has only finitely many simple objects.
 
-If `C` is spherical with `dim(C) ≠ 0`, then `I` is also left adjoint to `F` (`adjunctionLeft`). The
+If `C` is pivotal with `dim(C) ≠ 0`, then `I` is also left adjoint to `F` (`adjunctionLeft`). The
 bijection `Hom_{Z(C)}(I(V), Y) ⟶ Hom_C(V, F(Y))` restricts a morphism to the summand of `𝟙`
 (`res`). It is injective, since a morphism of central objects out of `I(V)` is determined by its
 restriction to the summand of `𝟙`, as one sees from the half-braiding at the left dual `ᘁX_j`
@@ -40,9 +40,9 @@ semisimple:
   functor.
 * `TensorCategory.Induction.adjunction`: `F ⊣ I`.
 * `TensorCategory.Induction.hasFinitelyManySimples_center`.
-* `TensorCategory.Induction.isWeakFusion_center`: the center of a spherical fusion category with
+* `TensorCategory.Induction.isWeakFusion_center`: the center of a pivotal fusion category with
   `dim(C) ≠ 0` is a weak fusion category.
-* `TensorCategory.Induction.adjunctionLeft`: `I ⊣ F` for spherical `C` with `dim(C) ≠ 0`.
+* `TensorCategory.Induction.adjunctionLeft`: `I ⊣ F` for pivotal `C` with `dim(C) ≠ 0`.
 
 ## Comparison with the literature
 
@@ -54,7 +54,7 @@ write down the other adjunction. The half-braidings in EGNO are inverse to ours,
 [BV, Theorem 2.1] show that `I` is left adjoint to `F` for every pivotal fusion category, and
 [MT, (4.4)] give the bijection `Hom_C(V, F(Y)) ⟶ Hom_{Z(C)}(I(V), Y)` explicitly, with weights
 `dim_R(X_i)`. We do not use this formula. Our proof needs the semisimplicity of `Z(C)`, hence the
-assumptions that `C` is spherical and `dim(C) ≠ 0`.
+assumption `dim(C) ≠ 0`.
 
 ## References
 
@@ -422,6 +422,7 @@ def halfBraiding : HalfBraiding (obj V) where
 variable (k) in
 /-- The induced object `I(V)` in the center [EGNO, Section 9.2], [MT, (4.2), (4.3)]. -/
 def induced : CategoryTheory.Center C := ⟨obj V, halfBraiding k V⟩
+
 
 /-! ### Functoriality -/
 
@@ -1015,12 +1016,11 @@ variable [PivotalCategory C]
 
 omit [HasFinitelyManySimples C] in
 variable (k) in
-/-- The center of a spherical fusion category `C` with `dim(C) ≠ 0` is a weak fusion category
+/-- The center of a pivotal fusion category `C` with `dim(C) ≠ 0` is a weak fusion category
 [MT, Theorem 2.1], [BV, Corollary 2.3]. -/
-theorem isWeakFusion_center (hsph : IsSpherical C)
-    (hD : Center.globalDim (k := k) (C := C) ≠ 0) : IsWeakFusion k (CategoryTheory.Center C) := by
+theorem isWeakFusion_center (hD : Center.globalDim (k := k) (C := C) ≠ 0) : IsWeakFusion k (CategoryTheory.Center C) := by
   have : HasFinitelyManySimples C := (inferInstance : IsWeakMultifusion k C).toHasFinitelyManySimples
-  have := Center.isSemisimple_center k hsph hD
+  have := Center.isSemisimple_center k hD
   exact { toIsSemisimple := this
           toHasFinitelyManySimples := hasFinitelyManySimples_center k
           finiteDimensional_hom := fun X Y => inferInstance
@@ -1222,16 +1222,16 @@ def adjLinearEquiv (Zc : CategoryTheory.Center C) : (Zc ⟶ induced k V) ≃ₗ[
     map_add' a b := by simp [adjEquiv, Preadditive.add_comp]
     map_smul' c a := by simp [adjEquiv, Linear.smul_comp] }
 
-section Spherical
+section LeftAdjoint
 
 variable [PivotalCategory C]
 
 variable (k) in
 include k in
 /-- `res` is bijective: it is injective, and both sides have the same dimension. -/
-theorem res_bijective (hsph : IsSpherical C) (hD : Center.globalDim (k := k) (C := C) ≠ 0)
+theorem res_bijective (hD : Center.globalDim (k := k) (C := C) ≠ 0)
     (Y : CategoryTheory.Center C) : Function.Bijective (res (k := k) V Y) := by
-  have := Center.isSemisimple_center k hsph hD
+  have := Center.isSemisimple_center k hD
   have := isSemisimple_of_isFusion k (C := C)
   refine ⟨res_injective k V Y, ?_⟩
   have h : Module.finrank k (induced k V ⟶ Y) = Module.finrank k (V ⟶ Y.1) := by
@@ -1241,18 +1241,18 @@ theorem res_bijective (hsph : IsSpherical C) (hD : Center.globalDim (k := k) (C 
 
 variable (k) in
 /-- Induction is left adjoint to the forgetful functor. -/
-def adjunctionLeft (hsph : IsSpherical C) (hD : Center.globalDim (k := k) (C := C) ≠ 0) :
+def adjunctionLeft (hD : Center.globalDim (k := k) (C := C) ≠ 0) :
     inductionFunctor k ⊣ CategoryTheory.Center.forget C :=
   Adjunction.mkOfHomEquiv
-    { homEquiv := fun V Y => Equiv.ofBijective _ (res_bijective k V hsph hD Y)
+    { homEquiv := fun V Y => Equiv.ofBijective _ (res_bijective k V hD Y)
       homEquiv_naturality_left_symm := fun {V V' Y} f g => by
         rw [Equiv.symm_apply_eq]
-        change f ≫ g = res V Y (_ ≫ (Equiv.ofBijective _ (res_bijective k V' hsph hD Y)).symm g)
+        change f ≫ g = res V Y (_ ≫ (Equiv.ofBijective _ (res_bijective k V' hD Y)).symm g)
         exact (congrArg (f ≫ ·) (Equiv.ofBijective_apply_symm_apply _
-          (res_bijective k V' hsph hD Y) g)).symm.trans (res_imap V f Y _).symm
+          (res_bijective k V' hD Y) g)).symm.trans (res_imap V f Y _).symm
       homEquiv_naturality_right := fun {V Y Y'} g h => res_comp V Y Y' g h }
 
-end Spherical
+end LeftAdjoint
 
 end LeftAdjunction
 
