@@ -4,7 +4,10 @@ module
 public import Common.TensorCategory.Center
 public import Common.TensorCategory.Duals
 public import Common.TensorCategory.Fusion
+public import Common.TensorCategory.FusionRing
+public import Common.TensorCategory.GrothendieckRing
 public import Common.TensorCategory.Kink
+public import Common.TensorCategory.Multiplicity
 public import Common.TensorCategory.Ribbon
 public import Common.TensorCategory.RibbonSimple
 public import Common.TensorCategory.Unitary

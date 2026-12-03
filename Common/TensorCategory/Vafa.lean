@@ -3,6 +3,7 @@ module
 public import Common.TensorCategory.Fusion
 public import Common.TensorCategory.Ribbon
 public import Common.TensorCategory.Duals
+public import Common.TensorCategory.Multiplicity
 public import Mathlib.LinearAlgebra.Determinant
 public import Mathlib.Algebra.Category.Grp.Injective
 public import Mathlib.Algebra.Order.Ring.Rat
@@ -106,15 +107,6 @@ theorem homDet_id : homDet k R (𝟙 P) = 1 := by
   have : Linear.rightComp k R (𝟙 P) = LinearMap.id := by ext f; simp
   rw [homDet, this, LinearMap.det_id]
 
-/-- The morphisms to a biproduct. -/
-def homBiproduct {n : ℕ} (S : Fin n → C) : (R ⟶ ⨁ S) ≃ₗ[k] (∀ i, R ⟶ S i) where
-  toFun f i := f ≫ biproduct.π S i
-  invFun f := biproduct.lift f
-  map_add' f g := by ext i; simp
-  map_smul' c f := by ext i; simp
-  left_inv f := by apply biproduct.hom_ext; simp
-  right_inv f := by ext i; simp
-
 /-- The determinant of an endomorphism which acts by scalars on the summands of a direct sum, and the dimension of
 the space. -/
 theorem homDet_biproduct [∀ X Y : C, FiniteDimensional k (X ⟶ Y)] {n : ℕ} (S : Fin n → C) (t : Fin n → k)
@@ -146,10 +138,6 @@ theorem homDet_biproduct [∀ X Y : C, FiniteDimensional k (X ⟶ Y)] {n : ℕ} 
     · simp [hxy]
   rw [← LinearMap.det_toMatrix b, hM, Matrix.det_diagonal, Fintype.prod_sigma]
   simp
-
-theorem finrank_biproduct [∀ X Y : C, FiniteDimensional k (X ⟶ Y)] {n : ℕ} (S : Fin n → C) :
-    Module.finrank k (R ⟶ ⨁ S) = ∑ i, Module.finrank k (R ⟶ S i) := by
-  rw [(homBiproduct k R S).finrank_eq, Module.finrank_pi_fintype]
 
 end Determinant
 
