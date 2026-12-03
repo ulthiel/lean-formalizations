@@ -143,7 +143,7 @@ theorem homDet_biproduct [∀ X Y : C, FiniteDimensional k (X ⟶ Y)] {n : ℕ} 
     rw [LinearMap.toMatrix_apply, hy, map_smul, Module.Basis.repr_self, Matrix.diagonal_apply]
     by_cases hxy : x = y
     · subst hxy; simp
-    · simp [hxy, Finsupp.single_apply, Ne.symm hxy]
+    · simp [hxy]
   rw [← LinearMap.det_toMatrix b, hM, Matrix.det_diagonal, Fintype.prod_sigma]
   simp
 
