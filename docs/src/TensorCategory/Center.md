@@ -357,6 +357,66 @@ Since $I(X_i)=\bigoplus_jX_j\otimes X_i\otimes X_j^*$, its right dimension is
 $\sum_jd^*(X_j)\,d^*(X_i)\dim(X_j)=\dim(\mathcal C)\,d^*(X_i)$, and the sum is
 $\dim(\mathcal C)\sum_i\dim(X_i)\,d^*(X_i)=\dim(\mathcal C)^2$.
 
-The dimension of a fusion category is defined only if it is split. If $\mathcal Z(\mathcal C)$ is
-not split, the second statement applies; $\mathcal Z(\mathcal C)\boxtimes K$ is equivalent to
-$\mathcal Z(\mathcal C\boxtimes K)$, see [Scalar extension](ScalarExtension.md).
+The formula $\sum_i\dim(X_i)\dim(X_i^*)$ defines the dimension only for split categories. For
+an arbitrary pivotal category with a coend, the dimension is the left dimension of the coend, see
+below; for a fusion category the two agree.
+
+### The dimension via the coend
+
+The *coend* of a rigid category $\mathcal D$ is the coend of the functor
+$(X,Y)\mapsto X^*\otimes Y$ [bruguieres2013center; Section 3C](@cite): an object $C$ with morphisms
+$\iota_X\colon X^*\otimes X\to C$ such that $(f^*\otimes1)\iota_X=(1\otimes f)\iota_Y$ for every
+$f\colon X\to Y$, universal with this property. If $\mathcal D$ is pivotal and has a coend, its
+dimension is $\dim(\mathcal D)=\dim(C)$ [bruguieres2013center; Section 3D](@cite),
+[maurer2024computing; (2.3)](@cite).
+
+**Theorem.** Let $\mathcal D$ be a semisimple rigid category with finitely many simple objects
+$X_i$ and finite-dimensional morphism spaces, for instance a weak fusion category.
+1. $\bigoplus_iX_i^*\otimes_{\operatorname{End}(X_i)}X_i$ is a coend of $\mathcal D$. Here
+   $X_i^*\otimes_{\operatorname{End}(X_i)}X_i$ is the cokernel of the relations $b^*\otimes1-1\otimes b$ on
+   $X_i^*\otimes X_i$, for $b$ in a basis of $\operatorname{End}(X_i)$. If $\mathcal D$ is split, the
+   coend is $\bigoplus_iX_i^*\otimes X_i$ [maurer2024computing; (2.2)](@cite), and the dimension is
+   $\sum_i\dim(X_i)\dim(X_i^*)$ [maurer2024computing; (2.4)](@cite).
+2. For a field extension $K/k$ with $\mathcal D\boxtimes K$ abelian, for instance $k$ perfect, the
+   image of the coend of $\mathcal D$ is a coend of $\mathcal D\boxtimes K$. Hence the dimension of
+   $\mathcal D\boxtimes K$ is the image of that of $\mathcal D$.
+3. Let $\mathcal C$ be a spherical fusion category over a perfect field with $\dim(\mathcal C)\neq0$.
+   Then $\dim(\mathcal Z(\mathcal C))=\dim(\mathcal C)^2$ [bruguieres2013center; Theorem 2.1](@cite).
+
+```lean-decl
+TensorCategory.dualTensor
+TensorCategory.coendDim
+TensorCategory.coendDim_eq
+TensorCategory.Weak.isColimitCowedge
+TensorCategory.Weak.hasCoend
+TensorCategory.Split.isColimitCowedge
+TensorCategory.Split.coendDim_eq_globalDim
+TensorCategory.ScalarExt.isColimitCowedgeK
+TensorCategory.ScalarExt.coendDim_scalarExt
+TensorCategory.globalDim_eq_of_equivalence
+TensorCategory.coendDim_center
+```
+
+The structure morphism at an object $X$ is $\sum_{i,a}(v_a^*\otimes u_a)$ followed by the projection
+to the summand $i$, for dual bases $v_a\colon X_i\to X$, $u_a\colon X\to X_i$ from a decomposition of
+$X$. It satisfies the coend condition because the relations make $(v,u)\mapsto v^*\otimes u$
+balanced over $\operatorname{End}(X_i)$. A cowedge $(E,\kappa)$ factors through the coend by the
+maps induced by $\kappa_{X_i}$, which kill the relations. For part 2, the projections onto
+$X_i^*\otimes_{\operatorname{End}(X_i)}X_i$ split in $\mathcal D$, and the complement of the splitting
+factors through the relations, which every cowedge of $\mathcal D\boxtimes K$ kills. For part 3,
+let $K$ be an algebraic closure of $k$. By part 2, $\dim(\mathcal Z(\mathcal C))$ maps to
+$\dim(\mathcal Z(\mathcal C)\boxtimes K)$. This category is split, and by part 1 its dimension is
+$\sum_i\dim(X_i)^2$ over its simple objects. The equivalence
+$\mathcal Z(\mathcal C)\boxtimes K\simeq\mathcal Z(\mathcal C\boxtimes K)$ preserves dimensions of
+objects, so this is $\dim(\mathcal Z(\mathcal C\boxtimes K))=\dim(\mathcal C)^2$ by the theorem
+above.
+
+!!! note "Comparison with the literature"
+    [bruguieres2013center; Section 3C](@citet) use the functor $(X,Y)\mapsto{}^\vee X\otimes Y$ with
+    EGNO's right dual, and [maurer2024computing; (2.2)](@citet) write the coend of a fusion category
+    as $\bigoplus_iX_i\otimes X_i^*$. We use Mathlib's right dual $X^*$, which is EGNO's left dual.
+    The coends are isomorphic via the pivotal structure, and the dimension is the same. MT define
+    the dimension through the coend for spherical categories; part 3 assumes $\mathcal C$ spherical
+    for this reason and because the proof uses that $\mathcal Z(\mathcal C)\boxtimes K$ is
+    spherical. [bruguieres2013center; Theorem 2.1](@citet) prove part 3 for pivotal fusion
+    categories over any commutative ring, without a condition on $\dim(\mathcal C)$.

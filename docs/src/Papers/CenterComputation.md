@@ -34,6 +34,19 @@ TensorCategory.Induction.induced_halfBraiding_component
 TensorCategory.Induction.inductionFunctor
 ```
 
+**Sections 2.2 and 2.3** (formalized). Every weak fusion category has a coend; MT cite this
+from the literature. For a fusion category, $\bigoplus_iX_i\otimes X_i^*$ is a coend (2.2). The
+dimension of a spherical category with a coend is the left dimension of the coend (2.3); for a
+pivotal fusion category it is $\sum_i\dim(X_i)\dim(X_i^*)$ (2.4). The coend of a weak fusion
+category is formalized explicitly as $\bigoplus_iX_i^*\otimes_{\operatorname{End}(X_i)}X_i$.
+
+```lean-decl
+TensorCategory.coendDim
+TensorCategory.Weak.hasCoend
+TensorCategory.Split.isColimitCowedge
+TensorCategory.Split.coendDim_eq_globalDim
+```
+
 **Section 2.4** (formalized). A braided spherical fusion category is modular if its S-matrix
 $S_{ij}=\operatorname{Tr}(c_{X_j,X_i}c_{X_i,X_j})$ is invertible. The paper uses the same definition
 for weak fusion categories. For these we use weak modularity instead: the trace pairing
@@ -116,11 +129,13 @@ TensorCategory.Center.isWeakModular_center
 TensorCategory.Center.isModular_scalarExt_center
 ```
 
-Moreover $\dim(\mathcal Z(\mathcal C))=\dim(\mathcal C)^2$ if $\mathcal Z(\mathcal C)$ splits, and
-$\dim(\mathcal Z(\mathcal C\boxtimes K))=\dim(\mathcal C)^2$ for algebraically closed $K$; see
+Moreover $\dim(\mathcal Z(\mathcal C))=\dim(\mathcal C)^2$, with the dimension defined by the
+coend as in (2.3), for spherical $\mathcal C$ over a perfect field. For split
+$\mathcal Z(\mathcal C)$ this also holds for pivotal $\mathcal C$ and any field; see
 [The center](../TensorCategory/Center.md).
 
 ```lean-decl
+TensorCategory.coendDim_center
 TensorCategory.Center.globalDim_center
 TensorCategory.Center.globalDim_center_scalarExt
 ```

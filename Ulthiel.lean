@@ -20,6 +20,9 @@ public import Ulthiel.TensorCategory.CenterModular
 public import Ulthiel.TensorCategory.CenterPivotal
 public import Ulthiel.TensorCategory.CenterRigid
 public import Ulthiel.TensorCategory.CenterSemisimple
+public import Ulthiel.TensorCategory.Coend
+public import Ulthiel.TensorCategory.CoendCenter
+public import Ulthiel.TensorCategory.CoendScalarExt
 public import Ulthiel.TensorCategory.Duals
 public import Ulthiel.TensorCategory.FPdim
 public import Ulthiel.TensorCategory.FPdimCategory
