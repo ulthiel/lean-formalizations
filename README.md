@@ -1,7 +1,8 @@
 # Lean formalizations
 
-The personal Lean library of [Ulrich Thiel](https://ulthiel.com/math), based on
-[Mathlib](https://github.com/leanprover-community/mathlib4). The
+The personal Lean library of [Ulrich Thiel](https://ulthiel.com/math). It builds on
+[Mathlib](https://github.com/leanprover-community/mathlib4) and extends it by topics of my
+interest. The
 [manual](https://ulthiel.github.io/lean-formalizations/) is the entry point into the
 formalization, with references, comments and corrections; under *Papers* it contains my papers.
 

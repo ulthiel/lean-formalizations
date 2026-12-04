@@ -1,9 +1,9 @@
 # Lean formalizations
 
 This is the manual of the personal [Lean](https://lean-lang.org) library of
-[Ulrich Thiel](https://ulthiel.com/math), based on
-[Mathlib](https://github.com/leanprover-community/mathlib4). It is the entry point into the
-formalization: it states the main definitions and theorems with references, comments and
+[Ulrich Thiel](https://ulthiel.com/math). The library builds on
+[Mathlib](https://github.com/leanprover-community/mathlib4) and extends it by topics of my
+interest. The manual is the entry point into the formalization: it states the main definitions and theorems with references, comments and
 corrections, and links them to my Lean code.
 
 *Papers* contains my papers.
