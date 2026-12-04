@@ -2,6 +2,7 @@ module
 
 public import Ulthiel.TensorCategory.ScalarExtensionCenter
 public import Ulthiel.TensorCategory.ScalarExtensionPivotal
+public import Ulthiel.TensorCategory.GlobalDimension
 
 /-!
 # The center of a scalar extension is the scalar extension of the center
@@ -241,5 +242,11 @@ theorem centerScalarExt_isEquivalence (hD : Center.globalDim (k := k) (C := C) �
     (centerScalarExt k K C).IsEquivalence :=
   have : HasFinitelyManySimples C := (IsFusion.toIsWeakFusion (k := k)).toHasFinitelyManySimples
   centerScalarExt_isEquivalence_of_retract k K C (exists_retract k K hD)
+
+variable [PivotalCategory C] [IsSemisimple C] [CharZero k] in
+/-- In characteristic zero, `Z(C) ⊠ K ⥤ Z(C ⊠ K)` is an equivalence for every pivotal fusion
+category `C`. -/
+theorem centerScalarExt_isEquivalence_of_charZero : (centerScalarExt k K C).IsEquivalence :=
+  centerScalarExt_isEquivalence (globalDim_ne_zero k)
 
 end TensorCategory

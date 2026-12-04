@@ -92,6 +92,15 @@ TensorCategory.Center.isSpherical
 Not formalized: $\dim(\mathcal Z(\mathcal C))=\dim(\mathcal C)^2$, and that $\mathcal Z(\mathcal C)$
 is modular if $\mathcal C$ is spherical and $\mathcal Z(\mathcal C)$ splits.
 
+**Dimension in characteristic zero** (formalized). Section 2.5 notes that $\dim(\mathcal C)\neq0$
+in characteristic zero, citing Etingof–Nikshych–Ostrik; see also [EGNO; Theorem 7.21.12](@cite).
+Formalized for pivotal fusion categories over any field of characteristic zero, so Assumption 4.1
+holds automatically there.
+
+```lean-decl
+TensorCategory.globalDim_ne_zero
+```
+
 **Lemma 3.1** [mueger2003subfactors2; Lemma 3.3](@cite): a half-braiding is determined by its values
 on the simple objects. Not yet formalized.
 

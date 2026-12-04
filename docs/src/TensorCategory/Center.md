@@ -205,6 +205,39 @@ TensorCategory.Center.sum_sandwich_eq
     right dimensions agree with the weights $\dim_R(X_i)$ in
     [maurer2024computing; (4.4)](@citet).
 
+### The dimension in characteristic zero
+
+**Theorem.** Let $\mathcal C$ be a pivotal fusion category over a field $k$ of characteristic
+zero. Then $\dim(\mathcal C)\neq0$ [EGNO; Theorem 7.21.12](@cite). More precisely, for every
+simple object $X$ and every embedding into $\mathbb C$ of the algebraic numbers in $k$, the image
+of $\dim(X)\dim(X^*)$ is a positive real number. Hence the results of this section hold for every
+pivotal fusion category in characteristic zero.
+
+```lean-decl
+TensorCategory.fusionMatrix
+TensorCategory.fusionMatrix_eigen
+TensorCategory.fusionMatrix_dual
+TensorCategory.squaredNorm_pos
+TensorCategory.globalDim_ne_zero
+TensorCategory.isWeakFusion_center_of_charZero
+```
+
+Let $N_X$ be the matrix of multiplicities of $X_l$ in $X\otimes X_j$ and $d$ the vector of the
+dimensions $\dim(X_j)$. Then $N_Xd=\dim(X)d$, and $N_{X^*}$ is the transpose of $N_X$ by
+Frobenius reciprocity. The dimensions are algebraic integers, so we can apply an embedding into
+$\mathbb C$. There $d\neq0$ is an eigenvector of the positive semidefinite matrix $N_XN_X^{t}$ with
+eigenvalue $\dim(X)\dim(X^*)$, which is therefore a non-negative real number, and it is nonzero
+since $\dim(X)\neq0$ for simple $X$. So $\dim(\mathcal C)$ is a sum of positive real numbers.
+
+!!! note "Comparison with the literature"
+    [EGNO; Theorem 7.21.12](@citet) state the result for every fusion category over an
+    algebraically closed field of characteristic zero. They prove the pivotal case as above, after
+    realizing $\mathcal C$ over a subfield of $\mathbb C$, and reduce the general case to it by
+    pivotalization. We treat pivotal fusion categories over any field of characteristic zero and
+    only embed the dimensions, which are algebraic, into $\mathbb C$. In positive characteristic
+    $\dim(\mathcal C)$ can vanish, for instance for $\operatorname{Vec}_{\mathbb Z/p}$ in
+    characteristic $p$.
+
 ## The induction functor
 
 Let $\mathcal C$ be a fusion category over a field $k$. The forgetful functor

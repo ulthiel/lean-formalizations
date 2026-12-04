@@ -200,7 +200,11 @@ TensorCategory.centerScalarExt
 TensorCategory.centerScalarExtFullyFaithful
 TensorCategory.centerScalarExtBraided
 TensorCategory.centerScalarExt_isEquivalence
+TensorCategory.centerScalarExt_isEquivalence_of_charZero
 ```
+
+In characteristic zero the assumption $\dim(\mathcal C)\neq0$ always holds, see
+[The center](Center.md).
 
 A morphism $\sum_ib_i\otimes f_i$ of $\mathcal C\otimes K$, with $(b_i)$ a basis of $K$ over $k$,
 commutes with the half-braidings if and only if every $f_i$ does; this gives full faithfulness.
