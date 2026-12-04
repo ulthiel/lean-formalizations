@@ -132,4 +132,49 @@ theorem conj_pow_apply_of_root (r g : V ≃ₗᵢ[ℂ] V) {a : V} (ha : ‖a‖ 
   rw [← LinearIsometryEquiv.inner_map_map g a, LinearIsometryEquiv.coe_inv,
     LinearIsometryEquiv.apply_symm_apply]
 
+theorem linMapHom_injective : Function.Injective (linMapHom : (V ≃ₗᵢ[ℂ] V) →* End ℂ V) :=
+  fun _ _ e => LinearIsometryEquiv.ext fun v => LinearMap.congr_fun e v
+
+theorem isOfFinOrder_linMap_iff (g : V ≃ₗᵢ[ℂ] V) : IsOfFinOrder (linMap g) ↔ IsOfFinOrder g := by
+  rw [← orderOf_pos_iff, ← orderOf_pos_iff]
+  exact iff_of_eq (congrArg _ (orderOf_injective linMapHom linMapHom_injective g))
+
+/-- A conjugate of a reflection by a unitary transformation is a reflection. -/
+theorem isReflection_conj (g : V ≃ₗᵢ[ℂ] V) {r : V ≃ₗᵢ[ℂ] V} (hr : IsReflection (linMap r)) :
+    IsReflection (linMap (g * r * g⁻¹)) := by
+  refine ⟨(isOfFinOrder_linMap_iff _).mpr ?_, ?_⟩
+  · have := (isOfFinOrder_linMap_iff r).mp hr.1
+    exact (isConj_iff.mpr ⟨g, rfl⟩ : IsConj r (g * r * g⁻¹)).isOfFinOrder this
+  · have : LinearMap.range (1 - linMap (g * r * g⁻¹)) =
+        (LinearMap.range (1 - linMap r)).map (linMap g) := by
+      ext y
+      constructor
+      · rintro ⟨x, rfl⟩
+        refine ⟨g⁻¹ x - r (g⁻¹ x), ⟨g⁻¹ x, rfl⟩, ?_⟩
+        simp [LinearIsometryEquiv.coe_inv]
+      · rintro ⟨z, ⟨x, rfl⟩, rfl⟩
+        refine ⟨g x, ?_⟩
+        simp [LinearIsometryEquiv.coe_inv]
+    rw [this, show linMap g = (g.toLinearEquiv : V →ₗ[ℂ] V) from rfl,
+      LinearEquiv.finrank_map_eq, hr.2]
+
+/-- The inverse of a reflection is a reflection. -/
+theorem isReflection_inv {r : V ≃ₗᵢ[ℂ] V} (hr : IsReflection (linMap r)) :
+    IsReflection (linMap r⁻¹) := by
+  refine ⟨(isOfFinOrder_linMap_iff _).mpr ((isOfFinOrder_linMap_iff r).mp hr.1).inv, ?_⟩
+  have : LinearMap.range (1 - linMap r⁻¹) =
+      (LinearMap.range (1 - linMap r)).map (linMap r⁻¹) := by
+    ext y
+    constructor
+    · rintro ⟨x, rfl⟩
+      refine ⟨-x - r (-x), ⟨-x, rfl⟩, ?_⟩
+      simp [LinearIsometryEquiv.coe_inv]
+      abel
+    · rintro ⟨z, ⟨x, rfl⟩, rfl⟩
+      refine ⟨-x, ?_⟩
+      simp [LinearIsometryEquiv.coe_inv]
+      abel
+  rw [this, show linMap r⁻¹ = (r⁻¹.toLinearEquiv : V →ₗ[ℂ] V) from rfl,
+    LinearEquiv.finrank_map_eq, hr.2]
+
 end ComplexReflectionGroup

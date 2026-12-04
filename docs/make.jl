@@ -47,8 +47,8 @@ makedocs(
             "Scalar extension" => "TensorCategory/ScalarExtension.md",
             "Modular categories" => "TensorCategory/Modular.md",
         ],
-        "Complex reflection groups" => [
-            "Unitary reflection groups" => "ComplexReflectionGroup/Unitary.md",
+        "Various topics" => [
+            "Complex reflection groups" => "ComplexReflectionGroups.md",
         ],
         "Papers" => [
             "Computing the center" => "Papers/CenterComputation.md",

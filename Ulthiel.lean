@@ -5,6 +5,7 @@ public import Ulthiel.CategoryTheory.KaroubiExtension
 public import Ulthiel.CategoryTheory.RegularAbelian
 public import Ulthiel.RingTheory.SemisimpleBaseChange
 public import Ulthiel.LinearAlgebra.FiniteOrder
+public import Ulthiel.LinearAlgebra.Irreducible
 public import Ulthiel.LinearAlgebra.Perron
 public import Ulthiel.LinearAlgebra.Primitive
 public import Ulthiel.LinearAlgebra.Reflection
@@ -13,6 +14,8 @@ public import Ulthiel.LinearAlgebra.UnitaryGroup.Blichfeldt
 public import Ulthiel.LinearAlgebra.UnitaryGroup.Primitive
 public import Ulthiel.ComplexReflectionGroup.Basic
 public import Ulthiel.ComplexReflectionGroup.Consequences
+public import Ulthiel.ComplexReflectionGroup.Imprimitive
+public import Ulthiel.ComplexReflectionGroup.Monomial
 public import Ulthiel.TensorCategory.Center
 public import Ulthiel.TensorCategory.CenterAbelian
 public import Ulthiel.TensorCategory.CenterDimension
