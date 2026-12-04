@@ -35,7 +35,6 @@ public import Ulthiel.TensorCategory.FusionRing
 public import Ulthiel.TensorCategory.GrothendieckRing
 public import Ulthiel.TensorCategory.GlobalDimension
 public import Ulthiel.TensorCategory.Induction
-public import Ulthiel.TensorCategory.InductionFormulas
 public import Ulthiel.TensorCategory.KaroubiBraided
 public import Ulthiel.TensorCategory.KaroubiCenter
 public import Ulthiel.TensorCategory.KaroubiMonoidal
