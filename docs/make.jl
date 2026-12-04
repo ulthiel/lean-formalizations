@@ -48,7 +48,7 @@ makedocs(
             "Modular categories" => "TensorCategory/Modular.md",
         ],
         "Various topics" => [
-            "Complex reflection groups" => "ComplexReflectionGroups.md",
+            "The Shephard–Todd classification" => "ShephardTodd.md",
         ],
         "Papers" => [
             "Computing the center" => "Papers/CenterComputation.md",

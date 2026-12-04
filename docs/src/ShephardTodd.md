@@ -1,7 +1,14 @@
-# Complex reflection groups
+# The Shephard–Todd classification
 
 Let $V$ be a complex vector space of dimension $n$ with a positive definite hermitian form, and
 let $U(V)$ be the group of unitary transformations of $V$. In Lean, $U(V)$ is `V ≃ₗᵢ[ℂ] V`.
+
+Shephard and Todd classified the finite irreducible unitary reflection groups up to conjugacy in
+$U(V)$ [lehrer2009unitary; Theorem 8.29](@cite). Such a group is cyclic if $n=1$; otherwise it
+is one of the groups $G(m,p,n)$, the symmetric group $\mathrm{Sym}(n+1)$ in its reflection
+representation with $n\ge4$, or one of $34$ further primitive groups of rank $2$ to $8$. We follow the proof of Lehrer and
+Taylor. So far the imprimitive case and several consequences of Blichfeldt's theorem for the
+primitive case are formalized. The classification itself is not yet formalized.
 
 ## Reflections, irreducibility and primitivity
 
