@@ -163,7 +163,9 @@ right dimension of $X_i$.
 $\dim(\mathcal C)\neq0$.
 
 1. $E(f)$ is a morphism in $\mathcal Z(\mathcal C)$, $E(\operatorname{id})=\operatorname{id}$, and
-   $E(f\circ g)=E(f)\circ g$ for morphisms $g$ in $\mathcal Z(\mathcal C)$.
+   $E(f\circ g)=E(f)\circ g$ for morphisms $g$ in $\mathcal Z(\mathcal C)$. Hence $E$ is a
+   projection onto $\operatorname{Hom}_{\mathcal Z(\mathcal C)}(X,Y)$
+   [maurer2024computing; Lemma 4.5](@cite), with corrected weights.
 2. $\mathcal Z(\mathcal C)$ is semisimple, its morphism spaces are finite-dimensional, and its
    unit object is simple [bruguieres2013center; Corollary 2.3](@cite).
 
@@ -173,6 +175,7 @@ TensorCategory.Center.average
 TensorCategory.Center.average_comm
 TensorCategory.Center.average_id
 TensorCategory.Center.average_comp_left
+TensorCategory.Center.average_eq_self
 TensorCategory.Center.isSemisimple_center
 TensorCategory.Center.finiteDimensional_hom
 TensorCategory.Center.simple_unit_center
@@ -252,12 +255,14 @@ $\sum(f\otimes\operatorname{id}_V)\otimes g$, where $f$ runs through a basis of
 $\operatorname{Hom}(X_i,W\otimes X_j)$ and $g$ corresponds to the dual basis of
 $\operatorname{Hom}(W\otimes X_j,X_i)$ under
 $\operatorname{Hom}(W\otimes X_j,X_i)\cong\operatorname{Hom}(X_i^*\otimes W,X_j^*)$. The sum does not
-depend on the bases.
+depend on the bases, and the bases may come from any decomposition of $W\otimes X_j$ into simple
+objects.
 
 ```lean-decl
 TensorCategory.Decomp.sum_bilin_eq
 TensorCategory.Induction.halfBraiding
 TensorCategory.Induction.induced
+TensorCategory.Induction.induced_halfBraiding_component
 ```
 
 **Theorem.** $I$ is a functor, and it is right adjoint to $F$ [EGNO; Section 9.2](@cite). For an
@@ -272,6 +277,7 @@ of $\mathbf 1$.
 TensorCategory.Induction.inductionFunctor
 TensorCategory.Induction.adjEquiv
 TensorCategory.Induction.adjunction
+TensorCategory.Induction.adjunction_homEquiv_symm_apply
 ```
 
 The main point is that a morphism $Z\to I(V)$ in $\mathcal Z(\mathcal C)$ is determined by its
@@ -281,6 +287,16 @@ $j$ to the summand $\mathbf 1$ is, up to isomorphisms, the evaluation of $X_j$.
 ```lean-decl
 TensorCategory.Induction.eq_zero_of_unit_component
 ```
+
+**Theorem.** Every simple object of $\mathcal Z(\mathcal C)$ is a subobject of $I(X_i)$ for some
+$i$ [maurer2024computing; Lemma 4.2](@cite).
+
+```lean-decl
+TensorCategory.Induction.exists_mono_induced
+```
+
+For a simple object $Z$, the object $F(Z)$ has a simple quotient $X_i$, and the adjunction turns
+$F(Z)\to X_i$ into a nonzero morphism $Z\to I(X_i)$, which is a monomorphism since $Z$ is simple.
 
 **Theorem.** If $\mathcal Z(\mathcal C)$ is semisimple, it has only finitely many simple objects up
 to isomorphism: every simple object is a summand of some $I(X_i)$. Hence, if $\mathcal C$ is a
@@ -301,6 +317,7 @@ restricts a morphism to the summand of $\mathbf 1$.
 TensorCategory.Induction.res
 TensorCategory.Induction.res_bijective
 TensorCategory.Induction.adjunctionLeft
+TensorCategory.Induction.adjunctionLeft_homEquiv_apply
 ```
 
 A morphism $I(V)\to Y$ in $\mathcal Z(\mathcal C)$ is determined by its restriction to the summand
@@ -330,8 +347,183 @@ TensorCategory.finrank_hom_symm
     [bruguieres2013center; Theorem 2.1](@citet) show that $I$ is left adjoint to $F$ for every
     pivotal fusion category, and [maurer2024computing; (4.4)](@citet) give the bijection
     $\operatorname{Hom}_{\mathcal C}(V,F(Y))\to\operatorname{Hom}_{\mathcal Z(\mathcal C)}(I(V),Y)$
-    explicitly, with weights $\dim_R(X_i)$. We do not use this formula. Our proof needs the
-    semisimplicity of $\mathcal Z(\mathcal C)$, hence the assumption $\dim(\mathcal C)\neq0$.
+    explicitly, with weights $\dim_R(X_i)$. Our proof of the adjunction does not use this formula;
+    the formula is proved in the next subsection. Our proof needs the semisimplicity of
+    $\mathcal Z(\mathcal C)$, hence the assumption $\dim(\mathcal C)\neq0$.
+
+### Explicit formulas for the adjunctions
+
+Let $\iota_i$ and $p_i$ be the inclusion and projection of the summand $(X_i\otimes V)\otimes X_i^*$
+of $F(I(V))$, let $X_1=\mathbf 1$, so that $p_1$ is the projection onto the summand of $\mathbf 1$,
+identified with $V$, and let $(Z,\gamma)$ be an object of $\mathcal Z(\mathcal C)$. For $f\colon Z\to V$ let
+```math
+\sigma_i(f)\colon Z\to Z\otimes(X_i\otimes X_i^*)\to(Z\otimes X_i)\otimes X_i^*
+\to(X_i\otimes Z)\otimes X_i^*\to(X_i\otimes V)\otimes X_i^*
+```
+be built from the coevaluation of $X_i$, the associator, $\gamma_{X_i}$ and $f$. If $\mathcal C$ is
+pivotal, for $f\colon V\to Z$ let
+```math
+\varphi_i(f)\colon(X_i\otimes V)\otimes X_i^*\to(X_i\otimes Z)\otimes X_i^*
+\to(Z\otimes X_i)\otimes X_i^*\to Z\otimes(X_i\otimes X_i^*)\to Z
+```
+be built from $f$, $\gamma_{X_i}^{-1}$, the associator and the pivotal evaluation of $X_i$.
+
+**Theorem.** Let $\mathcal C$ be a fusion category.
+
+1. The bijection $\operatorname{Hom}_{\mathcal C}(Z,V)\to\operatorname{Hom}_{\mathcal Z(\mathcal C)}(Z,I(V))$
+   of $F\dashv I$ is $f\mapsto\sum_i\iota_i\circ\sigma_i(f)$ [maurer2024computing; (4.6), (4.7)](@cite).
+2. If $\mathcal C$ is pivotal with $\dim(\mathcal C)\neq0$, the bijection
+   $\operatorname{Hom}_{\mathcal C}(V,Z)\to\operatorname{Hom}_{\mathcal Z(\mathcal C)}(I(V),Z)$ of
+   $I\dashv F$ is $f\mapsto\sum_i\dim(X_i^*)\,\varphi_i(f)\circ p_i$
+   [maurer2024computing; (4.4), (4.5)](@cite).
+
+```lean-decl
+TensorCategory.Induction.sigmaMT
+TensorCategory.Induction.adjunction_homEquiv_f
+TensorCategory.Induction.phiMT
+TensorCategory.Induction.adjunctionLeft_homEquiv_symm_f
+```
+
+Part 1 unfolds the construction of the bijection. For part 2, the morphism
+$\sum_i\dim(X_i^*)\,\varphi_i(f)\circ p_i$ is $\dim(\mathcal C)\,E(f\circ p_1)$, with $E$ the
+average of the section on semisimplicity, so it is a morphism in $\mathcal Z(\mathcal C)$. The
+$i$-th summand of $E(f\circ p_1)$ vanishes on the summands $j\neq i$ and is
+$\dim(\mathcal C)^{-1}\dim(X_i^*)\,\varphi_i(f)$ on the summand $i$. Restricted to the summand of
+$\mathbf 1$ the morphism is $f$, so it is the image of $f$.
+
+```lean-decl
+TensorCategory.Induction.globalDim_smul_average
+TensorCategory.Induction.ι_loop_self
+```
+
+## Computing the simple objects
+
+Let $\mathcal C$ be a fusion category. Every simple object of $\mathcal Z(\mathcal C)$ is a
+subobject of some $I(X_i)$, see the section on the induction functor, so the simple objects of
+$\mathcal Z(\mathcal C)$ can be found among the simple subobjects of the objects $I(X_i)$.
+[maurer2024computing; Section 4](@citet) turn this into algorithms. We prove that they are correct.
+Their subroutines, the decomposition of $I(X_i)$ into simple subobjects and bases of Hom-spaces,
+are not formalized; their results are inputs.
+
+A list $S_1,\dots,S_l$ of objects of $\mathcal C$ is *center-generating* if every simple object of
+$\mathcal Z(\mathcal C)$ is a subobject of some $I(S_i)$ [maurer2024computing; Definition 4.3](@cite).
+A simple object $Z$ of $\mathcal Z(\mathcal C)$ is a subobject of $I(V)$ if and only if
+$\operatorname{Hom}_{\mathcal C}(F(Z),V)\neq0$, by the adjunction $F\dashv I$.
+
+**Theorem.** Suppose that for each $i$ we are given a list of pairwise non-isomorphic simple
+subobjects of $I(X_i)$, respectively $I(S_i)$ for a center-generating list $S$, that contains every
+simple subobject up to isomorphism.
+
+1. Algorithm 1 runs through the $X_i$ and keeps a simple subobject of $I(X_i)$ unless it is
+   isomorphic to one kept before [maurer2024computing; Algorithm 1](@cite).
+2. Algorithm 2 runs through the $S_i$ and keeps a simple subobject $Z$ of $I(S_i)$ if
+   $\operatorname{Hom}_{\mathcal C}(F(Z),S_t)=0$ for all $t<i$ [maurer2024computing; Algorithm 2](@cite).
+
+In both cases the output is a list of pairwise non-isomorphic simple objects of
+$\mathcal Z(\mathcal C)$ that contains every simple object up to isomorphism.
+
+```lean-decl
+TensorCategory.CenterAlgorithm.algorithm1
+TensorCategory.CenterAlgorithm.algorithm1_correct
+TensorCategory.CenterAlgorithm.IsCenterGenerating
+TensorCategory.CenterAlgorithm.algorithm2
+TensorCategory.CenterAlgorithm.algorithm2_correct
+TensorCategory.CenterAlgorithm.exists_mono_induced_iff
+```
+
+The algorithms are modelled as functions on lists, and the theorem is about these functions. They
+need neither a pivotal structure nor $\dim(\mathcal C)\neq0$. The decomposition of $I(X_i)$,
+however, is computed from its endomorphism algebra, which needs $\mathcal Z(\mathcal C)$ to be
+semisimple, for instance $\mathcal C$ pivotal with $\dim(\mathcal C)\neq0$.
+
+An object $J$ of $\mathcal C$ is *invertible* if its evaluation and coevaluation are isomorphisms
+[EGNO; Definition 2.11.1](@cite).
+
+**Theorem.** If $J$ is invertible and $W\cong J\otimes V\otimes J^*$, then $I(V)\cong I(W)$
+[maurer2024computing; Lemma 4.4](@cite). Hence, if every simple object of $\mathcal C$ is isomorphic
+to $J\otimes S_t\otimes J^*$ for some invertible $J$ and some $t$, then $S$ is center-generating.
+
+```lean-decl
+TensorCategory.CenterAlgorithm.IsInvertible
+TensorCategory.CenterAlgorithm.inducedIsoOfConj
+TensorCategory.CenterAlgorithm.isCenterGenerating_of_conj
+```
+
+By the adjunction $F\dashv I$ and the Yoneda lemma it suffices to give bijections
+$\operatorname{Hom}_{\mathcal C}(F(Z),V)\cong\operatorname{Hom}_{\mathcal C}(F(Z),J\otimes V\otimes J^*)$
+natural in $Z$. They come from the isomorphism $F(Z)\cong J\otimes F(Z)\otimes J^*$ given by
+the coevaluation of $J$ and the half-braiding at $J$, and from $J\otimes-\otimes J^*$ being
+bijective on morphisms.
+
+**Theorem.** Let $\mathcal Z(\mathcal C)$ be semisimple and $S$ center-generating, and for each $j$
+let $A_j$ and $B_j$ span $\operatorname{Hom}_{\mathcal Z(\mathcal C)}(X,I(S_j))$ and
+$\operatorname{Hom}_{\mathcal Z(\mathcal C)}(I(S_j),Y)$. Then the composites $b\circ a$ with
+$a\in A_j$ and $b\in B_j$ span $\operatorname{Hom}_{\mathcal Z(\mathcal C)}(X,Y)$
+[maurer2024computing; Algorithm 3](@cite).
+
+```lean-decl
+TensorCategory.CenterAlgorithm.algorithm3_correct
+```
+
+Write $X$ as a direct sum of simple objects. Each simple summand embeds into some $I(S_j)$, and the
+embedding has a left inverse, so the component of a morphism $X\to Y$ at the summand factors through
+$I(S_j)$.
+
+!!! note "Comparison with the literature"
+    [maurer2024computing; Definition 4.3](@citet) ask for subquotients instead of subobjects. If
+    $\mathcal Z(\mathcal C)$ is semisimple, a simple subquotient is a subobject; this is not
+    formalized. They call $J$ invertible if $J\otimes J^*\cong\mathbf 1$; we have not formalized
+    that this agrees with [EGNO; Definition 2.11.1](@citet) in a fusion category. Their proof of
+    Lemma 4.4 compares the half-braidings of $I(V)$ and $I(J\otimes V\otimes J^*)$ summand by
+    summand.
+
+## A certificate for the simple objects
+
+The simple objects of $\mathcal Z(\mathcal C)$ can be certified by linear algebra in
+$\mathcal Z(\mathcal C)$ and integer arithmetic in $\mathcal C$. Let $\mathcal C$ be a pivotal fusion
+category over $k$ with $\dim(\mathcal C)\neq0$ and simple objects $X_1,\dots,X_n$. For an object $A$
+of $\mathcal C$ write $[A:X_i]=\dim_k\operatorname{Hom}_{\mathcal C}(X_i,A)$.
+
+**Theorem.** Let $Z_1,\dots,Z_m$ be objects of $\mathcal Z(\mathcal C)$ such that
+
+1. $\dim_k\operatorname{End}_{\mathcal Z(\mathcal C)}(Z_a)=1$ for all $a$;
+2. $\operatorname{Hom}_{\mathcal Z(\mathcal C)}(Z_a,Z_b)=0$ for $a\neq b$;
+3. $\sum_a\sum_i[F(Z_a):X_i]^2=\sum_i[F(I(X_i)):X_i]$.
+
+Then $Z_1,\dots,Z_m$ are representatives of the isomorphism classes of simple objects of
+$\mathcal Z(\mathcal C)$. In particular $\mathcal Z(\mathcal C)$ is split.
+
+```lean-decl
+TensorCategory.Induction.certificate
+```
+
+The right side of 3 depends only on $\mathcal C$:
+$[F(I(X_i)):X_i]=\sum_j[(X_j\otimes X_i)\otimes X_j^*:X_i]$.
+
+```lean-decl
+TensorCategory.Induction.mult_obj
+```
+
+By 1 and the semisimplicity of $\mathcal Z(\mathcal C)$ each $Z_a$ is simple, and by 2 the $Z_a$
+are pairwise non-isomorphic. By the adjunction $F\dashv I$,
+$\dim\operatorname{Hom}_{\mathcal Z(\mathcal C)}(Z_a,I(X_i))=[F(Z_a):X_i]$ and
+$\dim\operatorname{End}_{\mathcal Z(\mathcal C)}(I(X_i))=[F(I(X_i)):X_i]$. For every object $X$ of
+$\mathcal Z(\mathcal C)$,
+$\sum_a\dim\operatorname{Hom}(Z_a,X)^2\le\dim\operatorname{End}(X)$, with strict inequality if $X$
+has a simple summand that is not isomorphic to any $Z_a$. Every simple object of
+$\mathcal Z(\mathcal C)$ is a summand of some $I(X_i)$, so 3 excludes a simple object that is not
+isomorphic to any $Z_a$.
+
+```lean-decl
+TensorCategory.simple_of_finrank_end_eq_one
+TensorCategory.sum_sq_finrank_le
+TensorCategory.Induction.finrank_hom_induced
+```
+
+The theorem takes the $Z_a$ as objects of $\mathcal Z(\mathcal C)$. A half-braiding is determined
+by its values on the simple objects of $\mathcal C$, and values satisfying the equations (3.3) of
+[maurer2024computing](@cite) define a half-braiding [maurer2024computing; Lemma 3.1](@cite),
+[mueger2003subfactors2; Lemma 3.3](@cite). This is not yet formalized.
 
 ## The dimension of the center
 

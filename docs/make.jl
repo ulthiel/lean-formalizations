@@ -53,9 +53,6 @@ makedocs(
         "Papers" => [
             "Computing the center" => "Papers/CenterComputation.md",
         ],
-        "TensorCategories.jl" => [
-            "The center" => "TensorCategoriesJl/Center.md",
-        ],
         "References" => "References.md",
     ],
 )
