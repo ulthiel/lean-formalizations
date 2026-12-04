@@ -62,7 +62,8 @@ the S-matrix is invertible (`isNondegenerate_iff_det_sMatrix_ne_zero`).
   `Ulthiel.TensorCategory.ScalarExtensionModular`.
 * [BV, Section 3E] define modularity over any commutative ring by nondegeneracy of a Hopf pairing
   on the coend, after [Lyubashenko 1995]; for fusion categories this is equivalent to the
-  invertibility of `S` [BV, Remark 3.4]. We do not formalize coends.
+  invertibility of `S` [BV, Remark 3.4]. The coend is formalized in
+  `Ulthiel.TensorCategory.Coend`, but not its Hopf algebra structure or this pairing.
 * EGNO call a pivotal structure spherical if `dim(X) = dim(X*)` for all `X` [EGNO, Definition
   4.7.14]; for fusion categories this is equivalent to `Tr^L = Tr^R` [EGNO, Theorem 4.7.15], see
   `isTraceSpherical_iff_isSpherical`. For weak fusion categories we use `Tr^L = Tr^R`, as

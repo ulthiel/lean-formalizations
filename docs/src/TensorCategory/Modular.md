@@ -185,4 +185,5 @@ TensorCategory.ScalarExt.unitTrace_traceMul_nondegenerate_of_scalarExt
     [bruguieres2013center; Section 3E](@citet) define modularity over any commutative ring by the
     nondegeneracy of a Hopf pairing on the coend, following Lyubashenko. For fusion categories this
     is equivalent to the invertibility of the S-matrix [bruguieres2013center; Remark 3.4](@cite).
-    We do not formalize coends.
+    The coend is formalized, see [The center](Center.md), but not its Hopf algebra structure or
+    this pairing.
