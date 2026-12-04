@@ -5,6 +5,7 @@ public import Ulthiel.TensorCategory.Induction
 public import Ulthiel.TensorCategory.CenterPivotal
 public import Ulthiel.TensorCategory.CenterSemisimple
 public import Ulthiel.TensorCategory.Center
+public import Ulthiel.TensorCategory.GlobalDimension
 
 /-!
 # The center is weak modular
@@ -40,7 +41,8 @@ Let `x` be in the radical of the trace pairing of `Z(C)`.
   category over any commutative ring and without a condition on `dim(C)`, that `Z(C)` is modular in
   the sense of a nondegenerate Hopf pairing on the coend.
 * We assume `C` spherical, since weak modularity includes trace sphericity, `dim(C) ≠ 0`, so that
-  `Z(C)` is semisimple, and `k` perfect. Perfectness is used only in step 4.
+  `Z(C)` is semisimple, and `k` perfect. Perfectness is used only in step 4. In characteristic zero
+  both assumptions hold automatically (`isWeakModular_center_of_charZero`).
 * [MT, Theorem 2.1] states that `Z(C)` is modular if it splits; this is `isModular_center`.
 
 ## References
@@ -460,6 +462,14 @@ theorem isModular_scalarExt_center (hC : IsSpherical C) (hD : globalDim (k := k)
   let _ := Induction.isWeakFusion_center k hD
   let _ := isSemisimple_center k hD
   exact ScalarExt.isWeakModular_iff_isModular_of_isAlgClosed.1 (isWeakModular_center hC hD)
+
+omit [PerfectField k] in
+/-- In characteristic zero, the center of every spherical fusion category is weak modular: `k` is
+perfect and `dim(C) ≠ 0` by `globalDim_ne_zero`. -/
+theorem isWeakModular_center_of_charZero [CharZero k] (hC : IsSpherical C) :
+    letI := isWeakFusion_center_of_charZero k (C := C)
+    IsWeakModular k (CategoryTheory.Center C) :=
+  isWeakModular_center hC (globalDim_ne_zero k)
 
 end Main
 

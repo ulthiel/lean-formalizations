@@ -128,6 +128,13 @@ TensorCategory.Center.isModular_center
 TensorCategory.Center.isModular_scalarExt_center
 ```
 
+In characteristic zero both assumptions hold automatically, since $\dim(\mathcal C)\neq0$ there
+(see [The center](Center.md)): the center of every spherical fusion category is weak modular.
+
+```lean-decl
+TensorCategory.Center.isWeakModular_center_of_charZero
+```
+
 For algebraically closed $k$ this is due to [mueger2003subfactors2; Theorem 1.2](@citet).
 [bruguieres2013center; Theorem 2.1](@citet) prove it for pivotal fusion categories over any
 commutative ring, without a condition on $\dim(\mathcal C)$, with modularity defined by the coend.
