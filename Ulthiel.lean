@@ -15,6 +15,7 @@ public import Ulthiel.LinearAlgebra.UnitaryGroup.Primitive
 public import Ulthiel.ComplexReflectionGroup.Basic
 public import Ulthiel.ComplexReflectionGroup.Consequences
 public import Ulthiel.ComplexReflectionGroup.Imprimitive
+public import Ulthiel.ComplexReflectionGroup.LineSystem
 public import Ulthiel.ComplexReflectionGroup.Monomial
 public import Ulthiel.TensorCategory.Center
 public import Ulthiel.TensorCategory.CenterAbelian
@@ -34,6 +35,7 @@ public import Ulthiel.TensorCategory.FusionRing
 public import Ulthiel.TensorCategory.GrothendieckRing
 public import Ulthiel.TensorCategory.GlobalDimension
 public import Ulthiel.TensorCategory.Induction
+public import Ulthiel.TensorCategory.InductionFormulas
 public import Ulthiel.TensorCategory.KaroubiBraided
 public import Ulthiel.TensorCategory.KaroubiCenter
 public import Ulthiel.TensorCategory.KaroubiMonoidal

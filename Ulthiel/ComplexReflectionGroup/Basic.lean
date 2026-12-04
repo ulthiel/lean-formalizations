@@ -139,23 +139,26 @@ theorem isOfFinOrder_linMap_iff (g : V ≃ₗᵢ[ℂ] V) : IsOfFinOrder (linMap 
   rw [← orderOf_pos_iff, ← orderOf_pos_iff]
   exact iff_of_eq (congrArg _ (orderOf_injective linMapHom linMapHom_injective g))
 
+/-- The image of `1 - g r g⁻¹` is the image under `g` of the image of `1 - r`. -/
+theorem range_one_sub_conj (g r : V ≃ₗᵢ[ℂ] V) :
+    LinearMap.range (1 - linMap (g * r * g⁻¹)) =
+      (LinearMap.range (1 - linMap r)).map (linMap g) := by
+  ext y
+  constructor
+  · rintro ⟨x, rfl⟩
+    refine ⟨g⁻¹ x - r (g⁻¹ x), ⟨g⁻¹ x, rfl⟩, ?_⟩
+    simp [LinearIsometryEquiv.coe_inv]
+  · rintro ⟨z, ⟨x, rfl⟩, rfl⟩
+    refine ⟨g x, ?_⟩
+    simp [LinearIsometryEquiv.coe_inv]
+
 /-- A conjugate of a reflection by a unitary transformation is a reflection. -/
 theorem isReflection_conj (g : V ≃ₗᵢ[ℂ] V) {r : V ≃ₗᵢ[ℂ] V} (hr : IsReflection (linMap r)) :
     IsReflection (linMap (g * r * g⁻¹)) := by
   refine ⟨(isOfFinOrder_linMap_iff _).mpr ?_, ?_⟩
   · have := (isOfFinOrder_linMap_iff r).mp hr.1
     exact (isConj_iff.mpr ⟨g, rfl⟩ : IsConj r (g * r * g⁻¹)).isOfFinOrder this
-  · have : LinearMap.range (1 - linMap (g * r * g⁻¹)) =
-        (LinearMap.range (1 - linMap r)).map (linMap g) := by
-      ext y
-      constructor
-      · rintro ⟨x, rfl⟩
-        refine ⟨g⁻¹ x - r (g⁻¹ x), ⟨g⁻¹ x, rfl⟩, ?_⟩
-        simp [LinearIsometryEquiv.coe_inv]
-      · rintro ⟨z, ⟨x, rfl⟩, rfl⟩
-        refine ⟨g x, ?_⟩
-        simp [LinearIsometryEquiv.coe_inv]
-    rw [this, show linMap g = (g.toLinearEquiv : V →ₗ[ℂ] V) from rfl,
+  · rw [range_one_sub_conj, show linMap g = (g.toLinearEquiv : V →ₗ[ℂ] V) from rfl,
       LinearEquiv.finrank_map_eq, hr.2]
 
 /-- The inverse of a reflection is a reflection. -/
