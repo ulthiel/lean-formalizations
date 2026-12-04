@@ -34,6 +34,24 @@ TensorCategory.Induction.induced_halfBraiding_component
 TensorCategory.Induction.inductionFunctor
 ```
 
+**Formulas (4.4)–(4.7)** (formalized). Let $\iota_i$ and $p_i$ be the inclusion and projection of
+the summand $(X_i\otimes V)\otimes X_i^*$ of $F(I(V))$. The bijection
+$\operatorname{Hom}_{\mathcal C}(F(Z),V)\to\operatorname{Hom}_{\mathcal Z(\mathcal C)}(Z,I(V))$ of
+the adjunction $F\dashv I$ is $f\mapsto\sum_i\iota_i\circ\sigma_i(f)$ (4.6), with $\sigma_i(f)$ as
+in (4.7). The bijection
+$\operatorname{Hom}_{\mathcal C}(V,F(Z))\to\operatorname{Hom}_{\mathcal Z(\mathcal C)}(I(V),Z)$ of
+the adjunction $I\dashv F$ is $f\mapsto\sum_i\dim_R(X_i)\,\varphi_i(f)\circ p_i$ (4.4), with
+$\varphi_i(f)$ as in (4.5). Here $\dim_R(X_i)=\dim(X_i^*)$, and
+$\operatorname{ev}_{X_i^*}\circ(\psi_{X_i}\otimes\operatorname{id})$ in (4.5) is the pivotal
+evaluation of $X_i$.
+
+```lean-decl
+TensorCategory.Induction.sigmaMT
+TensorCategory.Induction.adjunction_homEquiv_f
+TensorCategory.Induction.phiMT
+TensorCategory.Induction.adjunctionLeft_homEquiv_symm_f
+```
+
 **Sections 2.2 and 2.3** (formalized). Every weak fusion category has a coend; MT cite this
 from the literature. For a fusion category, $\bigoplus_iX_i\otimes X_i^*$ is a coend (2.2). The
 dimension of a spherical category with a coend is the left dimension of the coend (2.3); for a
@@ -97,8 +115,6 @@ TensorCategory.centerScalarExt_isEquivalence
 
 Not yet formalized:
 
-* the explicit formulas (4.4)/(4.5) and (4.6)/(4.7) for the two adjunction bijections; only the
-  bijections and their inverses are formalized, see below;
 * Definition 4.3 and Lemma 4.4 (center-generating simples);
 * the correctness of Algorithms 1, 2 and 3;
 * in Section 5.1, that summands of non-isomorphic simple objects of a non-split $\mathcal D$
@@ -190,6 +206,15 @@ TensorCategory.Center.average_comm
 TensorCategory.Center.average_eq_self
 ```
 
+For $X=I(V)$ and a morphism $f\colon V\to Y$, the morphism (4.4) is
+$\dim(\mathcal C)\,E(f\circ p_1)$, and the $i$-th summand of $E(f\circ p_1)$, restricted to
+$(X_i\otimes V)\otimes X_i^*$, is $\dim(\mathcal C)^{-1}\dim(X_i^*)\,\varphi_i(f)$.
+
+```lean-decl
+TensorCategory.Induction.globalDim_smul_average
+TensorCategory.Induction.ι_loop_self
+```
+
 ## Corrections
 
 !!! note "Theorem 2.1"
@@ -208,8 +233,7 @@ TensorCategory.Center.average_eq_self
     needs $\sum_iw_i\dim(X_i)=\dim(\mathcal C)=\sum_i\dim(X_i)\dim(X_i^*)$. For the pivotal
     structure on $\operatorname{Vec}_{\mathbb Z/3}$ with dimensions $1,\zeta,\zeta^2$, $\zeta$ a
     primitive third root of unity, the weights $\dim(X_i)$ give $E(\operatorname{id})=0$. The
-    corrected weights are those of (4.4). Our $E$ is built from partial traces; we have not
-    checked that its summands agree with the maps $\varphi_i$ of the paper term by term.
+    corrected weights are those of (4.4).
 
 !!! note "Section 2.1"
     The definition of a weak fusion category requires that $\mathbf 1$ is simple. Section 5.3
