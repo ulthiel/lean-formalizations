@@ -63,6 +63,28 @@ ComplexReflectionGroup.monomialGroup
 ComplexReflectionGroup.monomialGroup_reindex
 ```
 
+**Proposition.** Let $m\ge2$, $n\ge2$ and $(m,p,n)\neq(2,2,2)$. Then $G(m,p,n)$ is an irreducible
+imprimitive unitary reflection group [lehrer2009unitary; Proposition 2.10](@cite). The lines
+$\mathbb C e_1,\dots,\mathbb C e_n$ form a system of imprimitivity.
+
+```lean-decl
+ComplexReflectionGroup.monomialGroup_spec
+ComplexReflectionGroup.isUnitaryReflectionGroup_monomialGroup
+ComplexReflectionGroup.isIrreducible_monomialGroup
+ComplexReflectionGroup.isSystemOfImprimitivity_monomialGroup
+```
+
+Lehrer and Taylor state that $G(m,p,n)$ is imprimitive for every $m>1$. For $n=1$ this fails:
+$G(m,p,1)$ is cyclic and acts on a line, which has no system of imprimitivity. The group is a
+unitary reflection group for every $m\ge1$, and it is irreducible for $m\ge2$ and
+$(m,p,n)\neq(2,2,2)$, also when $n=1$.
+
+For the irreducibility we do not follow Lehrer and Taylor, who use that a reflection preserves a
+subspace only if its root lies in the subspace or in its orthogonal complement. A nonzero
+invariant subspace contains a vector $w$ with $(w,e_i)\neq0$ for some $i$. Applying elements
+$\operatorname{diag}(\zeta,\zeta^{-1})$ of $G(m,p,n)$ at suitable positions to $w$ and taking
+differences gives $e_i$, and the permutation matrices then give every $e_j$.
+
 ### Classification
 
 **Theorem** (Shephard–Todd). Let $G$ be an irreducible imprimitive unitary reflection group in
@@ -99,10 +121,9 @@ ComplexReflectionGroup.apply_basis_of_map_ne
 ComplexReflectionGroup.exists_isReflection_map_eq
 ```
 
-The following results of [lehrer2009unitary; Chapter 2](@cite) are not formalized yet: that
-$G(m,p,n)$ is an irreducible imprimitive reflection group except for $G(1,1,n)$ and $G(2,2,2)$
-(Proposition 2.10), the description of its reflections (Lemma 2.8), and the results on primitive
-reflection subgroups and systems of imprimitivity (Theorems 2.15 and 2.16).
+The following results of [lehrer2009unitary; Chapter 2](@cite) are not formalized yet: the
+description of the reflections of $G(m,p,n)$ (Lemma 2.8), and the results on primitive reflection
+subgroups and systems of imprimitivity (Theorems 2.15 and 2.16).
 
 ## Blichfeldt's theorem
 

@@ -519,19 +519,7 @@ theorem exists_basis_perm (hG : IsUnitaryReflectionGroup G)
     · subst hUW; rw [Equiv.swap_apply_right, hθ', hθ1, inv_one, one_smul]
     · rw [Equiv.swap_apply_of_ne_of_ne hU₁ hUW, hfix U hU₁ hUW]
   -- The permutations realized by elements of `G` form a subgroup containing all transpositions.
-  let S : Subgroup (Equiv.Perm 𝒲) :=
-    { carrier := {σ | ∃ P ∈ G, ∀ U, P (b U) = b (σ U)}
-      one_mem' := ⟨1, G.one_mem, fun U => rfl⟩
-      mul_mem' := by
-        rintro σ τ ⟨P, hP, hPσ⟩ ⟨Q, hQ, hQτ⟩
-        exact ⟨P * Q, G.mul_mem hP hQ, fun U => by
-          rw [LinearIsometryEquiv.coe_mul, Function.comp_apply, hQτ, hPσ]; rfl⟩
-      inv_mem' := by
-        rintro σ ⟨P, hP, hPσ⟩
-        refine ⟨P⁻¹, G.inv_mem hP, fun U => ?_⟩
-        have := hPσ (σ⁻¹ U)
-        rw [show σ (σ⁻¹ U) = U from σ.apply_symm_apply U] at this
-        rw [← this, LinearIsometryEquiv.coe_inv, LinearIsometryEquiv.symm_apply_apply] }
+  let S := permSubgroup b G
   have hS₁ : ∀ W, Equiv.swap W₁ W ∈ S := by
     intro W
     by_cases hW : W = W₁
@@ -546,9 +534,7 @@ theorem exists_basis_perm (hG : IsUnitaryReflectionGroup G)
     rw [← Equiv.swap_mul_swap_mul_swap (x := U') (y := W₁) (z := U) hU' (Ne.symm hUU'),
       Equiv.swap_comm U' W₁]
     exact S.mul_mem (S.mul_mem (hS₁ U) (hS₁ U')) (hS₁ U)
-  have htop : S = ⊤ := by
-    rw [eq_top_iff, ← Equiv.Perm.closure_isSwap, Subgroup.closure_le]
-    exact fun σ hσ => hS σ hσ
+  have htop : S = ⊤ := permSubgroup_eq_top fun i j hij => hS _ ⟨i, j, hij, rfl⟩
   exact ⟨b, hb, fun σ => (htop ▸ Subgroup.mem_top σ : σ ∈ S)⟩
 
 /-- A finite subgroup of `ℂˣ` of order `k` consists of the `k`-th roots of unity. -/
@@ -593,22 +579,7 @@ theorem exists_eq_monomialGroup_of_basis (hG : IsUnitaryReflectionGroup G)
   classical
   have : Finite G := hG.1
   -- The diagonal elements of `G`, as a subgroup of `𝒲 → ℂˣ`.
-  let Dg : Subgroup (𝒲 → ℂˣ) :=
-    { carrier := {t | ∃ g ∈ G, ∀ U, g (b U) = (t U : ℂ) • b U}
-      one_mem' := ⟨1, G.one_mem, fun U => by simp⟩
-      mul_mem' := by
-        rintro t t' ⟨g, hg, hgt⟩ ⟨g', hg', hgt'⟩
-        refine ⟨g * g', G.mul_mem hg hg', fun U => ?_⟩
-        rw [LinearIsometryEquiv.coe_mul, Function.comp_apply, hgt', map_smul, hgt, smul_smul,
-          Pi.mul_apply, Units.val_mul, mul_comm]
-      inv_mem' := by
-        rintro t ⟨g, hg, hgt⟩
-        refine ⟨g⁻¹, G.inv_mem hg, fun U => ?_⟩
-        have := congrArg g.symm (hgt U)
-        rw [LinearIsometryEquiv.symm_apply_apply, map_smul] at this
-        rw [LinearIsometryEquiv.coe_inv]
-        conv_rhs => rw [this]
-        rw [smul_smul, Pi.inv_apply, ← Units.val_mul, inv_mul_cancel, Units.val_one, one_smul] }
+  let Dg := diagSubgroup b G
   have hDg : ∀ t, t ∈ Dg ↔ ∃ g ∈ G, ∀ U, g (b U) = (t U : ℂ) • b U := fun t => Iff.rfl
   -- Conjugating by permutations permutes the diagonal entries.
   have hconj : ∀ t ∈ Dg, ∀ σ : Equiv.Perm 𝒲, (fun U => t (σ.symm U)) ∈ Dg := by
@@ -769,14 +740,7 @@ theorem exists_eq_monomialGroup_of_basis (hG : IsUnitaryReflectionGroup G)
     have htm : ∀ U, t U ^ m = 1 := fun U => Units.ext (by simp [t, hθ U])
     have hprodq : (∏ U, t U) ^ q = 1 := Units.ext (by simp [t, hprod])
     have ht : t ∈ Dg := by
-      have hsingle : (∏ U, (Pi.mulSingle W₁ (t U)⁻¹ : 𝒲 → ℂˣ)) =
-          (Pi.mulSingle W₁ (∏ U, (t U)⁻¹) : 𝒲 → ℂˣ) :=
-        (map_prod (MonoidHom.mulSingle (fun _ : 𝒲 => ℂˣ) W₁) (fun U => (t U)⁻¹) Finset.univ).symm
-      have hdecomp : Pi.mulSingle W₁ (∏ U, t U) *
-          ∏ U, (Pi.mulSingle W₁ (t U)⁻¹ * Pi.mulSingle U (t U)) = t := by
-        rw [Finset.prod_mul_distrib, Finset.univ_prod_mulSingle, hsingle, ← mul_assoc,
-          ← Pi.mulSingle_mul, Finset.prod_inv_distrib, mul_inv_cancel, Pi.mulSingle_one, one_mul]
-      rw [← hdecomp]
+      rw [← mulSingle_prod_mul_prod W₁ t]
       exact Dg.mul_mem ((hH₁ _).mp ((hq _).mpr hprodq))
         (Dg.prod_mem fun U _ => hK2 (t U) (htm U) U)
     obtain ⟨h, hhG, hht⟩ := ht
