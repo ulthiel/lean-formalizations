@@ -100,8 +100,16 @@ TensorCategory.dimHom_toElem
 TensorCategory.isIntegral_dim
 ```
 
-A pivotal structure is *spherical* if $\dim(X)=\dim(X^*)$ for all objects $X$
-[EGNO; Definition 4.7.14](@cite).
+!!! note "Differences to EGNO"
+    EGNO assume that $k$ is algebraically closed in Section 4.8. We only assume that
+    $\mathcal C$ is split. By [EGNO; Remark 2.4.9](@cite), $a_{\mathbf 1}$ is always the
+    canonical isomorphism; we prove this only for fusion categories, from the fact that
+    $\dim(\mathbf 1)$ is a nonzero idempotent of $k$.
+
+## Spherical structures
+
+Let $\mathcal C$ be a pivotal fusion category over a field $k$. The pivotal structure is
+*spherical* if $\dim(X)=\dim(X^*)$ for all objects $X$ [EGNO; Definition 4.7.14](@cite).
 
 **Theorem.** In a spherical fusion category,
 $\operatorname{Tr}^L(f)=\operatorname{Tr}^R(f)$ for every endomorphism $f$
@@ -112,12 +120,9 @@ TensorCategory.IsSpherical
 TensorCategory.leftTrace_eq_rightTrace
 ```
 
-!!! note "Differences to EGNO"
-    EGNO assume that $k$ is algebraically closed in Section 4.8. We only assume that
-    $\mathcal C$ is split. By [EGNO; Remark 2.4.9](@cite), $a_{\mathbf 1}$ is always the
-    canonical isomorphism; we prove this only for fusion categories, from the fact that
-    $\dim(\mathbf 1)$ is a nonzero idempotent of $k$. EGNO prove Theorem 4.7.15 for all tensor
-    categories, using the socle filtration; we only treat fusion categories.
+!!! note "Difference to EGNO"
+    EGNO prove Theorem 4.7.15 for all tensor categories, using the socle filtration; we only
+    treat fusion categories.
 
 ## Example: vector spaces
 
