@@ -52,6 +52,63 @@ TensorCategory.Induction.phiMT
 TensorCategory.Induction.adjunctionLeft_homEquiv_symm_f
 ```
 
+**Algorithms 1 and 2** (formalized). A list $S_1,\dots,S_l$ of objects of $\mathcal C$ is
+*center-generating* if every simple object of $\mathcal Z(\mathcal C)$ is a subobject of some
+$I(S_i)$ (Definition 4.3). Algorithm 1 runs through the simple objects $X_i$ and keeps a simple
+subobject of $I(X_i)$ unless it is isomorphic to one kept before. Algorithm 2 runs through a
+center-generating list and keeps a simple subobject $Z$ of $I(S_i)$ if
+$\operatorname{Hom}_{\mathcal C}(F(Z),S_t)=0$ for all $t<i$. We model both algorithms as functions
+on lists. The decomposition of $I(X_i)$, respectively $I(S_i)$, is an input: a list of pairwise
+non-isomorphic simple subobjects that contains every simple subobject up to isomorphism. The output
+is then a list of pairwise non-isomorphic simple objects that contains every simple object of
+$\mathcal Z(\mathcal C)$ up to isomorphism. The test in Algorithm 2 is correct because a simple
+object $Z$ is a subobject of $I(V)$ if and only if $\operatorname{Hom}_{\mathcal C}(F(Z),V)\neq0$.
+Neither algorithm needs a pivotal structure or $\dim(\mathcal C)\neq0$. The decomposition of
+$I(X_i)$ is computed in the paper from its endomorphism algebra, which needs
+$\mathcal Z(\mathcal C)$ to be semisimple; this holds under Assumption 4.1.
+
+```lean-decl
+TensorCategory.CenterAlgorithm.algorithm1
+TensorCategory.CenterAlgorithm.algorithm1_correct
+TensorCategory.CenterAlgorithm.IsCenterGenerating
+TensorCategory.CenterAlgorithm.algorithm2
+TensorCategory.CenterAlgorithm.algorithm2_correct
+TensorCategory.CenterAlgorithm.exists_mono_induced_iff
+```
+
+Definition 4.3 asks for subquotients instead of subobjects. Under Assumption 4.1 the center is
+semisimple, and then a simple subquotient is a subobject; this is not formalized.
+
+**Lemma 4.4** (formalized). If $J$ is invertible and $W\cong J\otimes V\otimes J^*$, then
+$I(V)\cong I(W)$. Hence representatives of the simple objects of $\mathcal C$ up to conjugation
+$X\mapsto J\otimes X\otimes J^*$ by invertible objects form a center-generating list, as used in
+Algorithm 2. We call $J$ invertible if its evaluation and coevaluation are isomorphisms
+[EGNO; Definition 2.11.1]; the paper requires $J\otimes J^*\cong\mathbf 1$. We have not formalized
+that the two definitions agree in a fusion category. The proof differs from the paper's: by the
+adjunction $F\dashv I$ and the Yoneda lemma it suffices to give bijections
+$\operatorname{Hom}_{\mathcal C}(F(Z),V)\cong\operatorname{Hom}_{\mathcal C}(F(Z),J\otimes V\otimes J^*)$
+natural in $Z$, and these come from the isomorphism $F(Z)\cong J\otimes F(Z)\otimes J^*$ given by
+the half-braiding.
+
+```lean-decl
+TensorCategory.CenterAlgorithm.IsInvertible
+TensorCategory.CenterAlgorithm.inducedIsoOfConj
+TensorCategory.CenterAlgorithm.isCenterGenerating_of_conj
+```
+
+**Algorithm 3** (formalized). Let $S_1,\dots,S_l$ be center-generating, and for each $j$ let
+$A_j$ and $B_j$ span $\operatorname{Hom}_{\mathcal Z(\mathcal C)}(X,I(S_j))$ and
+$\operatorname{Hom}_{\mathcal Z(\mathcal C)}(I(S_j),Y)$. Then the composites $b\circ a$ with
+$a\in A_j$ and $b\in B_j$ span $\operatorname{Hom}_{\mathcal Z(\mathcal C)}(X,Y)$. This uses that
+$\mathcal Z(\mathcal C)$ is semisimple, which holds under Assumption 4.1.
+
+```lean-decl
+TensorCategory.CenterAlgorithm.algorithm3_correct
+```
+
+The output of the implementation in TensorCategories.jl can be checked independently of these
+algorithms by the recipe on [The center in TensorCategories.jl](../TensorCategoriesJl/Center.md).
+
 **Sections 2.2 and 2.3** (formalized). Every weak fusion category has a coend; MT cite this
 from the literature. For a fusion category, $\bigoplus_iX_i\otimes X_i^*$ is a coend (2.2). The
 dimension of a spherical category with a coend is the left dimension of the coend (2.3); for a
@@ -115,8 +172,6 @@ TensorCategory.centerScalarExt_isEquivalence
 
 Not yet formalized:
 
-* Definition 4.3 and Lemma 4.4 (center-generating simples);
-* the correctness of Algorithms 1, 2 and 3;
 * in Section 5.1, that summands of non-isomorphic simple objects of a non-split $\mathcal D$
   are non-isomorphic in $\mathcal D\boxtimes K$;
 * Remark 5.1, Algorithms 4 and 5, Proposition 5.2;

@@ -19,6 +19,8 @@ public import Ulthiel.ComplexReflectionGroup.LineSystem
 public import Ulthiel.ComplexReflectionGroup.Monomial
 public import Ulthiel.TensorCategory.Center
 public import Ulthiel.TensorCategory.CenterAbelian
+public import Ulthiel.TensorCategory.CenterAlgorithm
+public import Ulthiel.TensorCategory.CenterCertificate
 public import Ulthiel.TensorCategory.CenterDimension
 public import Ulthiel.TensorCategory.CenterModular
 public import Ulthiel.TensorCategory.CenterPivotal
