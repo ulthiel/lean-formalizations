@@ -45,6 +45,7 @@ makedocs(
             "Unitary categories" => "TensorCategory/Unitary.md",
             "The center" => "TensorCategory/Center.md",
             "Scalar extension" => "TensorCategory/ScalarExtension.md",
+            "Modular categories" => "TensorCategory/Modular.md",
         ],
         "Papers" => [
             "Computing the center" => "Papers/CenterComputation.md",

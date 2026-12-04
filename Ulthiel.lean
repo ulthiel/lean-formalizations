@@ -7,6 +7,7 @@ public import Ulthiel.RingTheory.SemisimpleBaseChange
 public import Ulthiel.LinearAlgebra.Perron
 public import Ulthiel.TensorCategory.Center
 public import Ulthiel.TensorCategory.CenterAbelian
+public import Ulthiel.TensorCategory.CenterModular
 public import Ulthiel.TensorCategory.CenterPivotal
 public import Ulthiel.TensorCategory.CenterRigid
 public import Ulthiel.TensorCategory.CenterSemisimple
@@ -23,6 +24,7 @@ public import Ulthiel.TensorCategory.KaroubiCenter
 public import Ulthiel.TensorCategory.KaroubiMonoidal
 public import Ulthiel.TensorCategory.KaroubiPivotal
 public import Ulthiel.TensorCategory.Kink
+public import Ulthiel.TensorCategory.Modular
 public import Ulthiel.TensorCategory.Multiplicity
 public import Ulthiel.TensorCategory.PartialTrace
 public import Ulthiel.TensorCategory.Pivotal
@@ -33,6 +35,7 @@ public import Ulthiel.TensorCategory.ScalarExtension
 public import Ulthiel.TensorCategory.ScalarExtensionCenter
 public import Ulthiel.TensorCategory.ScalarExtensionCenterEquiv
 public import Ulthiel.TensorCategory.ScalarExtensionFusion
+public import Ulthiel.TensorCategory.ScalarExtensionModular
 public import Ulthiel.TensorCategory.ScalarExtensionPivotal
 public import Ulthiel.TensorCategory.ScalarExtensionRegular
 public import Ulthiel.TensorCategory.SplitMono

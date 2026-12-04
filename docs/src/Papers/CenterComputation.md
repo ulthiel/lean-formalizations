@@ -34,6 +34,22 @@ TensorCategory.Induction.induced_halfBraiding_component
 TensorCategory.Induction.inductionFunctor
 ```
 
+**Section 2.4** (formalized). A braided spherical fusion category is modular if its S-matrix
+$S_{ij}=\operatorname{Tr}(c_{X_j,X_i}c_{X_i,X_j})$ is invertible. The paper uses the same definition
+for weak fusion categories. For these we use weak modularity instead: the trace pairing
+$s([f],[g])=\operatorname{Tr}(c_{Y,X}c_{X,Y}(f\otimes g))$ on the space spanned by the classes of
+all endomorphisms modulo commutators is nondegenerate. For fusion categories the two notions agree.
+Over perfect $k$, a weak fusion category is weak modular if and only if its scalar extension to a
+splitting field is modular. See [Modular categories](../TensorCategory/Modular.md).
+
+```lean-decl
+TensorCategory.sMatrix
+TensorCategory.IsModular
+TensorCategory.IsWeakModular
+TensorCategory.isWeakModular_iff_isModular
+TensorCategory.ScalarExt.isWeakModular_iff_isModular
+```
+
 **Section 5.1** (formalized with correction). Let $K/k$ be a field extension and $\mathcal D$ a
 weak fusion category over $k$. If $k$ is perfect, the scalar extension
 $\mathcal D\boxtimes K=\operatorname{Kar}(\mathcal D\otimes K)$ is a weak fusion category over
@@ -89,8 +105,18 @@ TensorCategory.Induction.isWeakFusion_center
 TensorCategory.Center.isSpherical
 ```
 
-Not formalized: $\dim(\mathcal Z(\mathcal C))=\dim(\mathcal C)^2$, and that $\mathcal Z(\mathcal C)$
-is modular if $\mathcal C$ is spherical and $\mathcal Z(\mathcal C)$ splits.
+If $\mathcal C$ is spherical and $\mathcal Z(\mathcal C)$ splits, then $\mathcal Z(\mathcal C)$ is
+modular (formalized for perfect $k$). Without splitting, $\mathcal Z(\mathcal C)$ is weak modular,
+and $\mathcal Z(\mathcal C)\boxtimes K$ is modular for algebraically closed $K$; see
+[Modular categories](../TensorCategory/Modular.md).
+
+```lean-decl
+TensorCategory.Center.isModular_center
+TensorCategory.Center.isWeakModular_center
+TensorCategory.Center.isModular_scalarExt_center
+```
+
+Not formalized: $\dim(\mathcal Z(\mathcal C))=\dim(\mathcal C)^2$.
 
 **Dimension in characteristic zero** (formalized). Section 2.5 notes that $\dim(\mathcal C)\neq0$
 in characteristic zero, citing Etingof–Nikshych–Ostrik; see also [EGNO; Theorem 7.21.12](@cite).
@@ -183,6 +209,17 @@ TensorCategory.Center.average_eq_self
     $\operatorname{End}(\mathbf 1)\otimes_kL=L\otimes_kL$ has nonzero nilpotent elements. The
     statement holds for perfect $k$, and for arbitrary $k$ if $\mathcal C$ is split; both cases
     are formalized.
+
+!!! note "Section 2.4"
+    For a weak fusion category, the n×n matrix $S$ is the Gram matrix of the trace pairing on the
+    span of the classes $[\operatorname{id}_{X_i}]$, which is a proper subspace if the center of some
+    $\operatorname{End}(X_i)$ is larger than $k$. For the center of the Ising category over
+    $\mathbb Q(\sqrt2)$ in Theorem 1.1, $S$ is a 5×5 matrix, while the center has nine simple
+    objects over $\mathbb Q(\xi_{16})$ and hence a nine-dimensional trace space. We do not know whether the
+    invertibility of $S$ is equivalent to modularity after scalar extension. The paper's statement
+    after (2.5) that a modular category in its sense is modular in the sense of
+    [bruguieres2013center; Section 3E](@citet) is covered by [bruguieres2013center; Remark 3.4](@cite)
+    only for split categories.
 
 !!! note "Inverses after (4.4) and (4.6)"
     The paper gives the inverses as $g\mapsto p_1\circ g$ after (4.4) and $g\mapsto\iota_1\circ g$
