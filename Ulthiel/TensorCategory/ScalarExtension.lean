@@ -492,6 +492,15 @@ instance [PivotalCategory C] : PivotalCategory (ExtendScalars k K C) where
     simp only [pureIso_hom, tensorHom_def', pure_whiskerRight, whiskerLeft_pure, pure_comp]
     exact congrArg _ ((pivot_tensor X.as Y.as).trans (by rw [tensorHom_def]; rfl))
 
+/-- The left trace of `a ⊗ f` in `C ⊗ K` is `a ⊗ Tr^L(f)`. -/
+theorem leftTrace_tmul [PivotalCategory C] {X : ExtendScalars k K C} (a : K) (f : X.as ⟶ X.as) :
+    leftTrace (show X ⟶ X from a ⊗ₜ[k] f) =
+      (show 𝟙_ (ExtendScalars k K C) ⟶ 𝟙_ _ from a ⊗ₜ[k] leftTrace f) := by
+  change pure _ ≫ ((show X ⟶ X from a ⊗ₜ[k] f) ≫ pure (pivot X.as).hom) ▷ _ ≫ pure _ = _
+  rw [tmul_comp_pure, tmul_whiskerRight]
+  simp [pure_def, leftTrace, qtrace]
+  rfl
+
 end Rigid
 
 end ExtendScalars

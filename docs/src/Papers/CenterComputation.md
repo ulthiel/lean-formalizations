@@ -7,10 +7,12 @@ and *formalized with correction* if the form in the paper had to be changed.
 
 Below each statement are the Lean declarations that formalize it; each links to its source, at the
 commit from which this manual was built. The objects and conventions used here are explained in
-[Duals](../TensorCategory/Duals.md), [Pivotal and spherical categories](../TensorCategory/Pivotal.md)
-and [The center](../TensorCategory/Center.md), which also sketches the proofs. In the code, the
-center is in `Ulthiel/TensorCategory/Center*.lean` and the induction functor in
-`Ulthiel/TensorCategory/Induction.lean`.
+[Duals](../TensorCategory/Duals.md), [Pivotal and spherical categories](../TensorCategory/Pivotal.md),
+[The center](../TensorCategory/Center.md) and [Scalar extension](../TensorCategory/ScalarExtension.md),
+which also sketch the proofs. In the code, the center is in `Ulthiel/TensorCategory/Center*.lean`,
+the induction functor in `Ulthiel/TensorCategory/Induction.lean`, and scalar extension in
+`Ulthiel/TensorCategory/ScalarExtension*.lean`, `Ulthiel/TensorCategory/Karoubi*.lean` and
+`Ulthiel/RingTheory/SemisimpleBaseChange.lean`.
 
 Let $\mathcal C$ be a pivotal fusion category over a field $k$ with $\dim(\mathcal C)\neq0$, as in
 [maurer2024computing; Assumption 4.1](@cite). Let $X_1,\dots,X_n$ be its simple objects up to
@@ -32,14 +34,30 @@ TensorCategory.Induction.induced_halfBraiding_component
 TensorCategory.Induction.inductionFunctor
 ```
 
-**Section 5.1** (formalized with correction, split case). For a fusion category $\mathcal C$ over
-$k$ and a field extension $K/k$, the scalar extension
-$\mathcal C\boxtimes K=\operatorname{Kar}(\mathcal C\otimes K)$ is a fusion category over $K$.
+**Section 5.1** (formalized with correction). Let $K/k$ be a field extension and $\mathcal D$ a
+weak fusion category over $k$. If $k$ is perfect, the scalar extension
+$\mathcal D\boxtimes K=\operatorname{Kar}(\mathcal D\otimes K)$ is a weak fusion category over
+$K$. If $\mathcal D$ is fusion, $\mathcal D\boxtimes K$ is fusion for any $k$, and non-isomorphic
+simple objects of $\mathcal D$ remain non-isomorphic in $\mathcal D\boxtimes K$. If $K$ is a
+splitting field, that is, $\mathcal D\boxtimes K$ is split, then $\mathcal D\boxtimes K$ is fusion;
+an algebraically closed $K$ is a splitting field. For perfect $k$ this applies to
+$\mathcal D=\mathcal Z(\mathcal C)$, so $\mathcal Z(\mathcal C)\boxtimes K$, the category computed
+by Algorithm 4, is weak fusion over $K$.
 
 ```lean-decl
 TensorCategory.ScalarExt
+TensorCategory.ScalarExt.isWeakFusion_of_perfectField
 TensorCategory.ScalarExt.isFusion
+TensorCategory.ScalarExt.isFusion_of_isSplit
+TensorCategory.ScalarExt.isFusion_of_perfectField_of_isAlgClosed
+TensorCategory.ScalarExt.simpleClassMap_bijective
+TensorCategory.ScalarExt.isWeakFusion_scalarExtCenter
 ```
+
+The paper does not discuss pivotal structures on $\mathcal C\boxtimes K$. The pivotal structure
+of $\mathcal C$ gives one on $\mathcal C\boxtimes K$, spherical if that of $\mathcal C$ is, with
+$\dim(\mathcal C\boxtimes K)=\dim(\mathcal C)$. So Theorem 2.1 applies to $\mathcal C\boxtimes K$,
+see [Scalar extension](../TensorCategory/ScalarExtension.md).
 
 Not yet formalized:
 
@@ -47,8 +65,9 @@ Not yet formalized:
   bijections and their inverses are formalized, see below;
 * Definition 4.3 and Lemma 4.4 (center-generating simples);
 * the correctness of Algorithms 1, 2 and 3;
-* Section 5.1 for weak fusion categories (in particular for $\mathcal Z(\mathcal C)$), the
-  pivotal structure on $\mathcal C\boxtimes K$, Remark 5.1, Algorithms 4 and 5, Proposition 5.2;
+* in Section 5.1, that summands of non-isomorphic simple objects of a non-split $\mathcal D$
+  are non-isomorphic in $\mathcal D\boxtimes K$;
+* Remark 5.1, Algorithms 4 and 5, Proposition 5.2;
 * Theorem 1.1, which is a computer calculation.
 
 ## Results from the literature used in the paper
@@ -129,13 +148,16 @@ TensorCategory.Center.average_eq_self
     checked that its summands agree with the maps $\varphi_i$ of the paper term by term.
 
 !!! note "Section 2.1"
-    The definition of a weak fusion category requires that $\mathbf 1$ is simple. The paper uses
-    $\operatorname{End}(\mathbf 1)\cong k$ in (2.4), and Section 5.1 needs it: for
+    The definition of a weak fusion category requires that $\mathbf 1$ is simple. Section 5.3
+    uses $\operatorname{End}(\mathbf 1)=k$ for weak fusion categories in (5.3), and Section 5.1
+    needs it: for
     $\mathcal C=\operatorname{Vec}_{\mathbb Q(i)}$ over $\mathbb Q$ the unit is simple with
     $\operatorname{End}(\mathbf 1)=\mathbb Q(i)$, and $\mathcal C\boxtimes\mathbb Q(i)$ has a
     unit with two simple summands, since $\mathbb Q(i)\otimes_{\mathbb Q}\mathbb Q(i)\cong
-    \mathbb Q(i)^2$. The definition should require $\operatorname{End}(\mathbf 1)=k$, as EGNO
-    and [bruguieres2013center](@citet) do; this is the definition used here.
+    \mathbb Q(i)^2$. The definition should require $\operatorname{End}(\mathbf 1)=k$, as
+    [EGNO; Section 4.16](@citet) and [bruguieres2013center; Section 1G](@citet) do; this is the
+    definition used here. It does not exclude non-split categories such as the representations
+    of a finite group over $\mathbb Q$.
 
 !!! note "Section 5.1"
     The paper states that $\operatorname{Kar}(\mathcal C\otimes K)$ is semisimple for every
@@ -143,7 +165,8 @@ TensorCategory.Center.average_eq_self
     semisimple under base change, which holds if $k$ is perfect but not in general: for
     $k=\mathbb F_p(t)$, $L=k(t^{1/p})$ and $\mathcal C=\operatorname{Vec}_L$, the algebra
     $\operatorname{End}(\mathbf 1)\otimes_kL=L\otimes_kL$ has nonzero nilpotent elements. The
-    statement holds for perfect $k$; formalized is the split case.
+    statement holds for perfect $k$, and for arbitrary $k$ if $\mathcal C$ is split; both cases
+    are formalized.
 
 !!! note "Inverses after (4.4) and (4.6)"
     The paper gives the inverses as $g\mapsto p_1\circ g$ after (4.4) and $g\mapsto\iota_1\circ g$

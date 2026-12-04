@@ -32,6 +32,22 @@ Karoubi envelope; the right dual of $(X,p)$ is $(X^*,p^*)$.
 TensorCategory.KaroubiMonoidal.exactPairing
 ```
 
+Mates in the Karoubi envelope are computed in $\mathcal D$: the mate of a morphism
+$f\colon(X,p)\to(Y,q)$ is $f^*$. The monoidal structure
+$(X,p)^{**}\otimes(Y,q)^{**}\to((X,p)\otimes(Y,q))^{**}$ of the double dual functor is that of
+$\mathcal D$ followed by $(p\otimes q)^{**}$. Hence a pivotal structure $a$ on $\mathcal D$ gives
+the pivotal structure $a_{(X,p)}=a_X\circ p$ on the Karoubi envelope, and the left trace of an
+endomorphism of $(X,p)$ is its left trace in $\mathcal D$. In particular, the left dimension of
+$(X,p)$ is the left trace of $p$.
+
+```lean-decl
+TensorCategory.KaroubiMonoidal.pairingMate_f
+TensorCategory.KaroubiMonoidal.rightAdjointMate_f
+TensorCategory.KaroubiMonoidal.doubleDualTensorHom_f
+TensorCategory.KaroubiMonoidal.pivotIso
+TensorCategory.KaroubiMonoidal.leftTrace_f
+```
+
 ## Abelian categories from regular morphisms
 
 A morphism $f\colon X\to Y$ is *regular* if $fgf=f$ for some $g\colon Y\to X$.
@@ -78,6 +94,85 @@ objects $X_i$ of $\mathcal C$, there are no nonzero morphisms between different 
 $\operatorname{End}_{\mathcal C\otimes K}(X_i)=K$. So an endomorphism is a block diagonal matrix
 over $K$, and matrix rings over fields are semisimple.
 
+## Non-split categories over a perfect field
+
+If $\mathcal C$ is not split, the rings $\operatorname{End}_{\mathcal C\otimes K}(X_i)$ are
+quotients of $K\otimes_k\operatorname{End}_{\mathcal C}(X_i)$, where
+$\operatorname{End}_{\mathcal C}(X_i)$ is a finite-dimensional division algebra over $k$. The
+argument above goes through as soon as these rings are semisimple.
+
+**Theorem.** Let $k$ be perfect, $A$ a finite-dimensional semisimple $k$-algebra and $K/k$ a field
+extension. Then $K\otimes_kA$ is semisimple.
+
+```lean-decl
+Ulthiel.isSimpleRing_tensorProduct_of_isCentral
+Ulthiel.isSemisimpleRing_tensorProduct
+```
+
+By the Wedderburn–Artin theorem it suffices to treat a division algebra $D$. Its center $L$ is a
+finite extension of $k$, separable since $k$ is perfect. So $L\otimes_kK$ is reduced and Artinian,
+hence a finite product of fields $F_j$, and $K\otimes_kD\cong D\otimes_L(L\otimes_kK)$ is the
+product of the rings $D\otimes_LF_j$. Since $D$ is central over $L$, each $D\otimes_LF_j$ is a
+simple ring: a nonzero element of an ideal with the fewest terms in a basis of $F_j$ over $L$ can
+be scaled to have central coefficients, and is then a unit. Being finite-dimensional over $F_j$,
+it is semisimple.
+
+**Theorem.** Let $k$ be perfect and let $\mathcal C$ be a weak fusion category over $k$.
+
+1. $\mathcal C\boxtimes K$ is a weak fusion category over $K$.
+2. If $\mathcal C\boxtimes K$ is split, it is a fusion category over $K$. This holds if $K$ is
+   algebraically closed.
+
+```lean-decl
+TensorCategory.ExtendScalars.IsRegular
+TensorCategory.ScalarExt.isWeakFusion_of_perfectField
+TensorCategory.ScalarExt.isFusion_of_isSplit
+TensorCategory.ScalarExt.isFusion_of_perfectField_of_isAlgClosed
+```
+
+Every simple object of $\mathcal C\boxtimes K$ is a summand of some $X_i$, so there are finitely
+many, and $\operatorname{End}(\mathbf 1)=K$ since $\operatorname{End}(\mathbf 1)=k$ in
+$\mathcal C$. A field $K$ for which $\mathcal C\boxtimes K$ is split is a *splitting field* for
+$\mathcal C$ in the sense of [maurer2024computing; Section 5.1](@citet).
+
+## Pivotal structures on $\mathcal C\boxtimes K$
+
+Let $\mathcal C$ be a pivotal fusion category over $k$. By the two previous sections,
+$\mathcal C\boxtimes K$ is pivotal, with the pivotal structure $1\otimes a$ on the objects of
+$\mathcal C$.
+
+**Theorem.** Let $\mathcal C$ be a pivotal fusion category over $k$.
+
+1. The left trace of $a\otimes f$ in $\mathcal C\otimes K$ is $a\otimes\operatorname{Tr}^L(f)$.
+   The dimension of an object $X$ of $\mathcal C$ in $\mathcal C\boxtimes K$ is its dimension in
+   $\mathcal C$.
+2. Non-isomorphic simple objects of $\mathcal C$ remain non-isomorphic in
+   $\mathcal C\boxtimes K$, so the simple objects of $\mathcal C\boxtimes K$ correspond to those
+   of $\mathcal C$, and $\dim(\mathcal C\boxtimes K)=\dim(\mathcal C)$.
+3. If $\mathcal C$ is spherical, so is $\mathcal C\boxtimes K$.
+4. If $\dim(\mathcal C)\neq0$, then $\mathcal Z(\mathcal C\boxtimes K)$ is a weak fusion category
+   over $K$. If moreover $k$ is perfect, then $\mathcal Z(\mathcal C)\boxtimes K$ is a weak fusion
+   category over $K$.
+
+```lean-decl
+TensorCategory.ExtendScalars.leftTrace_tmul
+TensorCategory.ScalarExt.dim_ofExt
+TensorCategory.ScalarExt.simpleClassMap_bijective
+TensorCategory.ScalarExt.globalDim_eq
+TensorCategory.ScalarExt.isSpherical
+TensorCategory.ScalarExt.isWeakFusion_center
+TensorCategory.ScalarExt.isWeakFusion_scalarExtCenter
+```
+
+For the third statement, the dimension of an object $(X,p)$ is the left trace of $p$ in
+$\mathcal C\otimes K$, and that of its dual is the left trace of $p^*$. Write
+$p=\sum_ja_j\otimes f_j$. In a spherical fusion category, the left and the right trace agree
+[EGNO; Theorem 4.7.15](@cite), and the right trace of $f$ is the left trace of $f^*$
+[EGNO; Proposition 4.7.3](@cite). So both traces are
+$\sum_ja_j\otimes\operatorname{Tr}^L(f_j)$. The fourth statement is Theorem 2.1 of
+[maurer2024computing](@cite) applied to $\mathcal C\boxtimes K$, see
+[Computing the center of a fusion category](../Papers/CenterComputation.md).
+
 !!! note "Comparison with the literature"
     [maurer2024computing; Section 5.1](@citet) state that $\mathcal C\boxtimes K$ is semisimple for
     every semisimple $\mathcal C$ and that it is weak fusion if $\mathcal C$ is. The first statement
@@ -85,5 +180,5 @@ over $K$, and matrix rings over fields are semisimple.
     holds if $k$ is perfect; compare the separability condition of
     [sanford2025fusion; Definition 2.9](@citet). The second statement needs in addition
     $\operatorname{End}(\mathbf 1)=k$, which is part of our definition of a weak fusion category.
-    Only the split case is formalized here. The pivotal structure on $\mathcal C\boxtimes K$ is
-    not yet formalized.
+    Both statements are formalized here for perfect $k$, and for arbitrary $k$ if $\mathcal C$
+    is split.

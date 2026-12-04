@@ -26,7 +26,7 @@ a left and a right dual. Being (weak, multi-) fusion is a property of this struc
   category that is weak fusion but not fusion.
 * [MT, Section 2.1] and [S, Definition 2.9] only require that `𝟙` is simple. Then `End(𝟙)` is a
   division algebra, by Eckmann–Hilton a field, which may be larger than `k`. We require
-  `End(𝟙) = k`, as EGNO and [BV, Section 1G] do. [MT] use `End(𝟙) ≃ k` in (2.4). Sanford's choice
+  `End(𝟙) = k`, as EGNO and [BV, Section 1G] do. [MT, Section 5.3] use `End(𝟙) = k` for weak fusion categories in (5.3). Sanford's choice
   admits examples such as the category of `(ℂ, ℂ)`-bimodules over `ℝ` [S, Example 2.13], but then
   scalar extension and Deligne products of fusion categories are in general only multifusion.
 * Splitness of a multifusion category is a condition on simple objects. In general, `𝟙` is not

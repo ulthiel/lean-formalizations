@@ -101,8 +101,8 @@ Over an arbitrary field, there are the following differences.
   both sides form such a category with the tensor product over $L$, and
   $\operatorname{End}(\mathbf 1)=L$. We exclude this, as EGNO and
   [bruguieres2013center; Section 1G](@citet) do; with it, scalar extension does not
-  preserve the simplicity of $\mathbf 1$. [maurer2024computing](@citet) use
-  $\operatorname{End}(\mathbf 1)\cong k$ in (2.4).
+  preserve the simplicity of $\mathbf 1$. [maurer2024computing; Section 5.3](@citet) use
+  $\operatorname{End}(\mathbf 1)=k$ for weak fusion categories in (5.3).
 - Over an imperfect field, some authors require in addition that the category is
   separable, see [sanford2025fusion; Definition 2.9](@citet). We do not.
 
