@@ -7,6 +7,7 @@ public import Ulthiel.RingTheory.SemisimpleBaseChange
 public import Ulthiel.LinearAlgebra.Perron
 public import Ulthiel.TensorCategory.Center
 public import Ulthiel.TensorCategory.CenterAbelian
+public import Ulthiel.TensorCategory.CenterDimension
 public import Ulthiel.TensorCategory.CenterModular
 public import Ulthiel.TensorCategory.CenterPivotal
 public import Ulthiel.TensorCategory.CenterRigid

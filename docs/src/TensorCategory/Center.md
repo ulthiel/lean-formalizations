@@ -332,3 +332,31 @@ TensorCategory.finrank_hom_symm
     $\operatorname{Hom}_{\mathcal C}(V,F(Y))\to\operatorname{Hom}_{\mathcal Z(\mathcal C)}(I(V),Y)$
     explicitly, with weights $\dim_R(X_i)$. We do not use this formula. Our proof needs the
     semisimplicity of $\mathcal Z(\mathcal C)$, hence the assumption $\dim(\mathcal C)\neq0$.
+
+## The dimension of the center
+
+**Theorem.** Let $\mathcal C$ be a pivotal fusion category with $\dim(\mathcal C)\neq0$. If
+$\mathcal Z(\mathcal C)$ is split, then $\dim(\mathcal Z(\mathcal C))=\dim(\mathcal C)^2$
+[bruguieres2013center; Theorem 2.1](@cite). For every algebraically closed field $K\supseteq k$,
+$\dim(\mathcal Z(\mathcal C\boxtimes K))=\dim(\mathcal C)^2$.
+
+```lean-decl
+TensorCategory.Center.globalDim_center
+TensorCategory.Center.globalDim_center_scalarExt
+```
+
+Write $d^*(X)=\dim(X^*)$ for the right dimension. Dimensions and right dimensions in
+$\mathcal Z(\mathcal C)$ are computed in $\mathcal C$. Let $R$ run through the simple objects of
+$\mathcal Z(\mathcal C)$. By the adjunction $\operatorname{Hom}(R,I(X_i))\cong\operatorname{Hom}(F(R),X_i)$
+and semisimplicity, the multiplicity of $R$ in $I(X_i)$ is that of $X_i$ in $F(R)$. Hence
+```math
+\dim(\mathcal Z(\mathcal C))=\sum_R\dim(R)\,d^*(R)
+=\sum_i\dim(X_i)\sum_R[I(X_i):R]\,d^*(R)=\sum_i\dim(X_i)\,d^*(I(X_i)).
+```
+Since $I(X_i)=\bigoplus_jX_j\otimes X_i\otimes X_j^*$, its right dimension is
+$\sum_jd^*(X_j)\,d^*(X_i)\dim(X_j)=\dim(\mathcal C)\,d^*(X_i)$, and the sum is
+$\dim(\mathcal C)\sum_i\dim(X_i)\,d^*(X_i)=\dim(\mathcal C)^2$.
+
+The dimension of a fusion category is defined only if it is split. If $\mathcal Z(\mathcal C)$ is
+not split, the second statement applies; $\mathcal Z(\mathcal C)\boxtimes K$ is equivalent to
+$\mathcal Z(\mathcal C\boxtimes K)$, see [Scalar extension](ScalarExtension.md).

@@ -116,7 +116,14 @@ TensorCategory.Center.isWeakModular_center
 TensorCategory.Center.isModular_scalarExt_center
 ```
 
-Not formalized: $\dim(\mathcal Z(\mathcal C))=\dim(\mathcal C)^2$.
+Moreover $\dim(\mathcal Z(\mathcal C))=\dim(\mathcal C)^2$ if $\mathcal Z(\mathcal C)$ splits, and
+$\dim(\mathcal Z(\mathcal C\boxtimes K))=\dim(\mathcal C)^2$ for algebraically closed $K$; see
+[The center](../TensorCategory/Center.md).
+
+```lean-decl
+TensorCategory.Center.globalDim_center
+TensorCategory.Center.globalDim_center_scalarExt
+```
 
 **Dimension in characteristic zero** (formalized). Section 2.5 notes that $\dim(\mathcal C)\neq0$
 in characteristic zero, citing Etingof–Nikshych–Ostrik; see also [EGNO; Theorem 7.21.12](@cite).
