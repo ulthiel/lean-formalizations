@@ -43,6 +43,7 @@ makedocs(
             "Ribbon categories" => "TensorCategory/Ribbon.md",
             "Unitary categories" => "TensorCategory/Unitary.md",
             "The center" => "TensorCategory/Center.md",
+            "Scalar extension" => "TensorCategory/ScalarExtension.md",
         ],
         "Papers" => [
             "Computing the center" => "Papers/CenterComputation.md",

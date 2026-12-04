@@ -32,13 +32,23 @@ TensorCategory.Induction.induced_halfBraiding_component
 TensorCategory.Induction.inductionFunctor
 ```
 
+**Section 5.1** (formalized with correction, split case). For a fusion category $\mathcal C$ over
+$k$ and a field extension $K/k$, the scalar extension
+$\mathcal C\boxtimes K=\operatorname{Kar}(\mathcal C\otimes K)$ is a fusion category over $K$.
+
+```lean-decl
+TensorCategory.ScalarExt
+TensorCategory.ScalarExt.isFusion
+```
+
 Not yet formalized:
 
 * the explicit formulas (4.4)/(4.5) and (4.6)/(4.7) for the two adjunction bijections; only the
   bijections and their inverses are formalized, see below;
 * Definition 4.3 and Lemma 4.4 (center-generating simples);
 * the correctness of Algorithms 1, 2 and 3;
-* Section 5: Remark 5.1, Algorithms 4 and 5, Proposition 5.2;
+* Section 5.1 for weak fusion categories (in particular for $\mathcal Z(\mathcal C)$), the
+  pivotal structure on $\mathcal C\boxtimes K$, Remark 5.1, Algorithms 4 and 5, Proposition 5.2;
 * Theorem 1.1, which is a computer calculation.
 
 ## Results from the literature used in the paper
@@ -117,6 +127,23 @@ TensorCategory.Center.average_eq_self
     primitive third root of unity, the weights $\dim(X_i)$ give $E(\operatorname{id})=0$. The
     corrected weights are those of (4.4). Our $E$ is built from partial traces; we have not
     checked that its summands agree with the maps $\varphi_i$ of the paper term by term.
+
+!!! note "Section 2.1"
+    The definition of a weak fusion category requires that $\mathbf 1$ is simple. The paper uses
+    $\operatorname{End}(\mathbf 1)\cong k$ in (2.4), and Section 5.1 needs it: for
+    $\mathcal C=\operatorname{Vec}_{\mathbb Q(i)}$ over $\mathbb Q$ the unit is simple with
+    $\operatorname{End}(\mathbf 1)=\mathbb Q(i)$, and $\mathcal C\boxtimes\mathbb Q(i)$ has a
+    unit with two simple summands, since $\mathbb Q(i)\otimes_{\mathbb Q}\mathbb Q(i)\cong
+    \mathbb Q(i)^2$. The definition should require $\operatorname{End}(\mathbf 1)=k$, as EGNO
+    and [bruguieres2013center](@citet) do; this is the definition used here.
+
+!!! note "Section 5.1"
+    The paper states that $\operatorname{Kar}(\mathcal C\otimes K)$ is semisimple for every
+    semisimple $\mathcal C$. This needs that the endomorphism algebras of $\mathcal C$ remain
+    semisimple under base change, which holds if $k$ is perfect but not in general: for
+    $k=\mathbb F_p(t)$, $L=k(t^{1/p})$ and $\mathcal C=\operatorname{Vec}_L$, the algebra
+    $\operatorname{End}(\mathbf 1)\otimes_kL=L\otimes_kL$ has nonzero nilpotent elements. The
+    statement holds for perfect $k$; formalized is the split case.
 
 !!! note "Inverses after (4.4) and (4.6)"
     The paper gives the inverses as $g\mapsto p_1\circ g$ after (4.4) and $g\mapsto\iota_1\circ g$

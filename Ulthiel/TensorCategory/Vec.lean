@@ -139,7 +139,7 @@ instance isFusion : IsFusion k (Vec k) where
     exact ⟨n, _, fun _ => simple_unit, h⟩
   exists_simples := ⟨1, fun _ => 𝟙_ _, fun X _ => ⟨0, nonempty_iso_unit X⟩⟩
   finiteDimensional_hom X Y := inferInstance
-  simple_unit := simple_unit
+  isScalar_unit := isScalar_unit
   isScalar X _ := by
     obtain ⟨e⟩ := nonempty_iso_unit X
     exact isScalar_unit.of_iso e.symm

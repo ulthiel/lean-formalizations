@@ -42,12 +42,14 @@ tensor product is $k$-bilinear on morphisms. Then $\mathcal C$ is called
 
 - *weak multifusion* if it is semisimple, has only finitely many simple objects up to
   isomorphism, and all Hom-spaces are finite-dimensional;
-- *weak fusion* if it is weak multifusion and the unit object $\mathbf 1$ is simple;
+- *weak fusion* if it is weak multifusion and the unit object $\mathbf 1$ is scalar, that is,
+  $\operatorname{End}(\mathbf 1)=k$;
 - *multifusion* if it is weak multifusion and split;
 - *fusion* if it is weak fusion and split.
 
-The notions of weak fusion and fusion categories are those of
-[maurer2024computing; Section 2.1](@citet). The word weak refers to splitness: the
+A weak fusion category is a fusion category in the sense of [EGNO; Section 4.16](@citet), a
+fusion category is one in the sense of [bruguieres2013center; Section 1G](@citet). The word
+weak refers to splitness: the
 Grothendieck ring of a weak fusion category is a weak fusion ring, see
 [EGNO; Section 3.8](@citet).
 
@@ -89,14 +91,18 @@ TensorCategory.isFusion_iff
 Over an arbitrary field, there are the following differences.
 
 - [EGNO; Section 4.16](@citet) use the wording of their Definition 4.1.1. So, there a
-  fusion category need not be split. In our terminology, this is a weak fusion category
-  in which $\mathbf 1$ is scalar. For example, the category of real representations of a
-  cyclic group of order three is of this kind, and it is not a fusion category in our
-  sense.
-- In a weak fusion category, $\mathbf 1$ need not be scalar. For example, let $L/k$ be a
-  finite separable field extension with $L\ne k$. The finite-dimensional $L$-bimodules on
-  which $k$ acts in the same way from both sides form a weak fusion category with the
-  tensor product over $L$, and $\operatorname{End}(\mathbf 1)=L$.
+  fusion category need not be split. In our terminology, this is a weak fusion category.
+  For example, the category of real representations of a cyclic group of order three is
+  of this kind, and it is not a fusion category in our sense.
+- [maurer2024computing; Section 2.1](@citet) and [sanford2025fusion; Definition 2.9](@citet)
+  only require that $\mathbf 1$ is simple. Then $\operatorname{End}(\mathbf 1)$ is a field
+  that may be larger than $k$. For example, let $L/k$ be a finite separable field extension
+  with $L\ne k$. The finite-dimensional $L$-bimodules on which $k$ acts in the same way from
+  both sides form such a category with the tensor product over $L$, and
+  $\operatorname{End}(\mathbf 1)=L$. We exclude this, as EGNO and
+  [bruguieres2013center; Section 1G](@citet) do; with it, scalar extension does not
+  preserve the simplicity of $\mathbf 1$. [maurer2024computing](@citet) use
+  $\operatorname{End}(\mathbf 1)\cong k$ in (2.4).
 - Over an imperfect field, some authors require in addition that the category is
   separable, see [sanford2025fusion; Definition 2.9](@citet). We do not.
 

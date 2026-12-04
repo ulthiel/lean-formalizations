@@ -1051,13 +1051,14 @@ omit [HasFinitelyManySimples C] in
 variable (k) in
 /-- The center of a pivotal fusion category `C` with `dim(C) ≠ 0` is a weak fusion category
 [MT, Theorem 2.1], [BV, Corollary 2.3]. -/
-theorem isWeakFusion_center (hD : Center.globalDim (k := k) (C := C) ≠ 0) : IsWeakFusion k (CategoryTheory.Center C) := by
+theorem isWeakFusion_center (hD : Center.globalDim (k := k) (C := C) ≠ 0) :
+    IsWeakFusion k (CategoryTheory.Center C) := by
   have : HasFinitelyManySimples C := (inferInstance : IsWeakMultifusion k C).toHasFinitelyManySimples
   have := Center.isSemisimple_center k hD
   exact { toIsSemisimple := this
           toHasFinitelyManySimples := hasFinitelyManySimples_center k
           finiteDimensional_hom := fun X Y => inferInstance
-          simple_unit := Center.simple_unit_center k }
+          isScalar_unit := Center.isScalar_unit_center k }
 
 end WeakFusion
 

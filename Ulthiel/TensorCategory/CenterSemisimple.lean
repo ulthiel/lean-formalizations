@@ -517,6 +517,21 @@ theorem simple_unit_center : Simple (𝟙_ (CategoryTheory.Center C)) := by
     have : IsIso f.f := h.2 (fun h0 => hf (hom_f_injective h0))
     exact CategoryTheory.Center.isIso_of_f_isIso f
 
+omit [PivotalCategory C] in
+variable (k) in
+include k in
+/-- The unit object of the center is scalar. -/
+theorem isScalar_unit_center : IsScalar k (𝟙_ (CategoryTheory.Center C)) := by
+  have h : IsScalar k (𝟙_ C) := IsWeakFusion.isScalar_unit
+  refine ⟨fun a b hab => h.1 ?_, fun f => ?_⟩
+  · have := congrArg CategoryTheory.Center.Hom.f hab
+    simp only [smul_f, CategoryTheory.Center.id_f] at this
+    exact this
+  · obtain ⟨a, ha⟩ := h.2 f.f
+    refine ⟨a, CategoryTheory.Center.ext _ _ ?_⟩
+    simp only [smul_f, CategoryTheory.Center.id_f]
+    exact ha
+
 end Semisimple
 
 end TensorCategory.Center

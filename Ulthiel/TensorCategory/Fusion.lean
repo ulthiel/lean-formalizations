@@ -21,12 +21,14 @@ a left and a right dual. Being (weak, multi-) fusion is a property of this struc
 * [EGNO, Definition 4.1.1] assumes that `k` is algebraically closed. Over such a field, weak fusion
   and fusion are the same, see `isWeakFusion_iff_isFusion`, and both agree with EGNO.
 * Over an arbitrary field, [EGNO, Section 4.16] keeps the wording of Definition 4.1.1. Then a fusion
-  category satisfies `End(𝟙) = k` but need not be split. For us a fusion category is split. A weak
-  fusion category need not even satisfy `End(𝟙) = k`. Hence, the condition of EGNO lies between our
-  two notions. The real representations of a cyclic group of order three form a category that is
-  fusion in the sense of EGNO and weak fusion but not fusion for us.
-* EGNO requires `End(𝟙) = k`. We require that `𝟙` is simple. Given splitness, these conditions are
-  equivalent over every field, see `isFusion_iff`.
+  category satisfies `End(𝟙) = k` but need not be split. This is our weak fusion category; for us a
+  fusion category is split. The real representations of a cyclic group of order three form a
+  category that is weak fusion but not fusion.
+* [MT, Section 2.1] and [S, Definition 2.9] only require that `𝟙` is simple. Then `End(𝟙)` is a
+  division algebra, by Eckmann–Hilton a field, which may be larger than `k`. We require
+  `End(𝟙) = k`, as EGNO and [BV, Section 1G] do. [MT] use `End(𝟙) ≃ k` in (2.4). Sanford's choice
+  admits examples such as the category of `(ℂ, ℂ)`-bimodules over `ℝ` [S, Example 2.13], but then
+  scalar extension and Deligne products of fusion categories are in general only multifusion.
 * Splitness of a multifusion category is a condition on simple objects. In general, `𝟙` is not
   simple and not scalar in a multifusion category.
 * Over an imperfect field some authors require in addition that the category is separable, see
@@ -40,6 +42,8 @@ a left and a right dual. Being (weak, multi-) fusion is a property of this struc
 
 ## References
 
+* [BV] A. Bruguières, A. Virelizier, *On the center of fusion categories*, Pacific J. Math. 264
+  (2013), 1–30.
 * [EGNO] P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor categories*, AMS, 2015.
 * [MT] F. Mäurer, U. Thiel, *Computing the center of a fusion category*, arXiv:2406.13438.
 * [S] S. Sanford, *Fusion categories over non-algebraically closed fields*, J. Algebra 663 (2025),
@@ -154,12 +158,16 @@ class IsWeakMultifusion (k : Type w) [Field k] (C : Type u) [Category.{v} C] [Ab
     extends IsSemisimple C, HasFinitelyManySimples C where
   finiteDimensional_hom (X Y : C) : FiniteDimensional k (X ⟶ Y)
 
-/-- A weak fusion category over `k` is a weak multifusion category with simple unit. -/
+/-- A weak fusion category over `k` is a weak multifusion category whose unit is scalar, that is,
+`End(𝟙) = k` [EGNO, Definition 4.1.1, Section 4.16]. -/
 class IsWeakFusion (k : Type w) [Field k] (C : Type u) [Category.{v} C] [Abelian C]
     [Linear k C] [MonoidalCategory C] [MonoidalPreadditive C] [MonoidalLinear k C]
     [RigidCategory C] : Prop
     extends IsWeakMultifusion k C where
-  simple_unit : Simple (𝟙_ C)
+  isScalar_unit : IsScalar k (𝟙_ C)
+  /-- The unit is simple. This follows from `isScalar_unit` by `IsScalar.simple` and is filled in
+  automatically; it is a field so that it is available as an instance. -/
+  simple_unit : Simple (𝟙_ C) := isScalar_unit.simple k
 
 /-- A multifusion category over `k` is a split weak multifusion category. -/
 class IsMultifusion (k : Type w) [Field k] (C : Type u) [Category.{v} C] [Abelian C]
@@ -180,14 +188,13 @@ variable (k : Type w) [Field k] (C : Type u) [Category.{v} C] [Abelian C] [Linea
 
 instance (priority := 100) [IsFusion k C] : IsMultifusion k C where
 
-/-- A multifusion category is fusion if and only if the unit is scalar. So, in the split case our
-definition agrees with the condition `End(𝟙) = k` in [EGNO, Definition 4.1.1]. -/
+/-- A multifusion category is fusion if and only if the unit is scalar. -/
 theorem isFusion_iff : IsFusion k C ↔ IsMultifusion k C ∧ IsScalar k (𝟙_ C) := by
   constructor
   · intro h
-    exact ⟨inferInstance, IsSplit.isScalar (𝟙_ C)⟩
+    exact ⟨inferInstance, IsWeakFusion.isScalar_unit⟩
   · rintro ⟨h, h1⟩
-    exact { simple_unit := h1.simple k }
+    exact { isScalar_unit := h1, simple_unit := h1.simple k }
 
 /-- Over an algebraically closed field weak fusion and fusion are the same. -/
 theorem isWeakFusion_iff_isFusion [IsAlgClosed k] : IsWeakFusion k C ↔ IsFusion k C :=
