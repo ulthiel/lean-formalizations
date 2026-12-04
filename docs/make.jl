@@ -17,6 +17,7 @@ makedocs(
     warnonly = false,
     format = Documenter.HTML(
         sidebar_sitename = false,
+        collapselevel = 1,
         edit_link = nothing,
         assets = ["assets/logo.css"],
         repolink = REPO,
