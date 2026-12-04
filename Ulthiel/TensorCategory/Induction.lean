@@ -694,6 +694,15 @@ theorem comp_eq_zero_whisker {X W : C} {f g : X ⟶ W ⊗ obj V}
 /-- The morphism `Z ⟶ I(V)` attached to `p : F(Z) ⟶ V`. -/
 def phi (p : Z ⟶ V) : Z ⟶ obj V := biproduct.lift fun j => psi γ V j.rep p
 
+/-- The components of `phi`. -/
+theorem phi_π (p : Z ⟶ V) (j : SimpleClass C) :
+    phi γ V p ≫ biproduct.π (summand V) j = psi γ V j.rep p := biproduct.lift_π _ _
+
+/-- Morphisms into `I(V)` are determined by their components. -/
+theorem obj_hom_ext {X : C} {f g : X ⟶ obj V}
+    (h : ∀ j, f ≫ biproduct.π (summand V) j = g ≫ biproduct.π (summand V) j) : f = g :=
+  biproduct.hom_ext _ _ h
+
 /-- `phi` commutes with the half-braidings. -/
 theorem phi_comm (p : Z ⟶ V) (W : C) :
     phi γ V p ▷ W ≫ σ k V W = (γ.β W).hom ≫ W ◁ phi γ V p := by

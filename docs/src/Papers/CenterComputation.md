@@ -57,7 +57,14 @@ TensorCategory.ScalarExt.isWeakFusion_scalarExtCenter
 The paper does not discuss pivotal structures on $\mathcal C\boxtimes K$. The pivotal structure
 of $\mathcal C$ gives one on $\mathcal C\boxtimes K$, spherical if that of $\mathcal C$ is, with
 $\dim(\mathcal C\boxtimes K)=\dim(\mathcal C)$. So Theorem 2.1 applies to $\mathcal C\boxtimes K$,
-see [Scalar extension](../TensorCategory/ScalarExtension.md).
+see [Scalar extension](../TensorCategory/ScalarExtension.md). Moreover
+$\mathcal Z(\mathcal C)\boxtimes K\simeq\mathcal Z(\mathcal C\boxtimes K)$ as braided monoidal
+categories for $\dim(\mathcal C)\neq0$, so the category computed by Algorithm 4 is the center of
+$\mathcal C\boxtimes K$.
+
+```lean-decl
+TensorCategory.centerScalarExt_isEquivalence
+```
 
 Not yet formalized:
 

@@ -74,16 +74,6 @@ theorem pairingMate_f {A A' B B' : Karoubi C} [ExactPairing A A'] [ExactPairing 
       ← whisker_exchange_assoc, hB.2, ← MonoidalCategory.whiskerLeft_comp_assoc, Karoubi.comp_p]
   rw [this]
 
-omit [MonoidalCategory C] in
-/-- Every morphism of `Karoubi C` is given by its underlying morphism. -/
-theorem isGiven_self {P Q : Karoubi C} (f : P ⟶ Q) : IsGiven f f.f :=
-  ⟨(Karoubi.p_comp f).symm, by rw [Karoubi.comp_p, Karoubi.p_comp]⟩
-
-omit [MonoidalCategory C] in
-/-- If the target idempotent is the identity, a morphism is equal to any morphism it is given by. -/
-theorem IsGiven.eq_of_unit {P : Karoubi C} {Q : Karoubi C} (hQ : Q.p = 𝟙 _) {f : P ⟶ Q}
-    {c : P.X ⟶ Q.X} (h : IsGiven f c) : f.f = c := by
-  rw [h.1, ← h.2, hQ, Category.comp_id]
 
 
 section TensorPairing

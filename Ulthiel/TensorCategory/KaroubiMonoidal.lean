@@ -128,6 +128,27 @@ theorem IsGiven.comp {P Q R : Karoubi C} {f : P ⟶ Q} {g : Q ⟶ R} {c : P.X �
       P.idem]
   · rw [Category.assoc, hg.2, reassoc_of% hf.2]
 
+omit [MonoidalCategory C] in
+/-- Every morphism of `Karoubi C` is given by its underlying morphism. -/
+theorem isGiven_self {P Q : Karoubi C} (f : P ⟶ Q) : IsGiven f f.f :=
+  ⟨(Karoubi.p_comp f).symm, by rw [Karoubi.comp_p, Karoubi.p_comp]⟩
+
+omit [MonoidalCategory C] in
+/-- If the target idempotent is the identity, a morphism is equal to any morphism it is given by. -/
+theorem IsGiven.eq_of_unit {P : Karoubi C} {Q : Karoubi C} (hQ : Q.p = 𝟙 _) {f : P ⟶ Q}
+    {c : P.X ⟶ Q.X} (h : IsGiven f c) : f.f = c := by
+  rw [h.1, ← h.2, hQ, Category.comp_id]
+
+omit [MonoidalCategory C] in
+/-- Two morphisms given by the same morphism of the underlying category are equal. -/
+theorem IsGiven.eq {P Q : Karoubi C} {f g : P ⟶ Q} {c : P.X ⟶ Q.X} (hf : IsGiven f c)
+    (hg : IsGiven g c) : f = g := Karoubi.hom_ext _ _ (hf.1.trans hg.1.symm)
+
+omit [MonoidalCategory C] in
+/-- The identity of `(X, p)` is given by the identity of `X`. -/
+theorem isGiven_id (P : Karoubi C) : IsGiven (𝟙 P) (𝟙 P.X) :=
+  ⟨by rw [Category.comp_id]; rfl, by rw [Category.id_comp, Category.comp_id]⟩
+
 theorem isGiven_associator_hom (P Q R : Karoubi C) :
     IsGiven (α_ P Q R).hom (α_ P.X Q.X R.X).hom :=
   ⟨rfl, (associator_naturality _ _ _).symm⟩

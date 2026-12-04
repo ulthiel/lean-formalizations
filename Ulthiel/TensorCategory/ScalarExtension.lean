@@ -9,6 +9,7 @@ public import Mathlib.CategoryTheory.Preadditive.AdditiveFunctor
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Biproducts
 public import Mathlib.Tactic.Ring
 public import Ulthiel.TensorCategory.Pivotal
+public import Mathlib.CategoryTheory.Monoidal.Braided.Basic
 
 /-!
 # Scalar extension of linear categories
@@ -502,6 +503,44 @@ theorem leftTrace_tmul [PivotalCategory C] {X : ExtendScalars k K C} (a : K) (f 
   rfl
 
 end Rigid
+
+section Braided
+
+variable [MonoidalCategory C] [MonoidalPreadditive C] [MonoidalLinear k C] [BraidedCategory C]
+
+open MonoidalCategory
+
+open BraidedCategory in
+/-- If `C` is braided, so is `C ⊗ K`, with the braiding `1 ⊗ β`. -/
+instance : BraidedCategory (ExtendScalars k K C) where
+  braiding X Y := pureIso (X := X ⊗ Y) (Y := Y ⊗ X) (β_ X.as Y.as)
+  braiding_naturality_right X {Y Z} f := by
+    induction f using hom_induction with
+    | tmul a g =>
+      simp only [pureIso_hom, whiskerLeft_tmul, tmul_whiskerRight, pure_def, tmul_comp_tmul,
+        mul_one, one_mul]
+      exact congrArg _ (braiding_naturality_right X.as g)
+    | add f g hf hg => rw [whiskerLeft_add', Preadditive.add_comp, hf, hg, add_whiskerRight',
+        Preadditive.comp_add]
+  braiding_naturality_left {X Y} f Z := by
+    induction f using hom_induction with
+    | tmul a g =>
+      simp only [pureIso_hom, whiskerLeft_tmul, tmul_whiskerRight, pure_def, tmul_comp_tmul,
+        mul_one, one_mul]
+      exact congrArg _ (braiding_naturality_left g Z.as)
+    | add f g hf hg => rw [add_whiskerRight', Preadditive.add_comp, hf, hg, whiskerLeft_add',
+        Preadditive.comp_add]
+  hexagon_forward X Y Z := by
+    simp only [pureIso_hom, associator_hom_def, pure_whiskerRight, whiskerLeft_pure, pure_comp]
+    exact congrArg _ (hexagon_forward X.as Y.as Z.as)
+  hexagon_reverse X Y Z := by
+    simp only [pureIso_hom, associator_inv_def, pure_whiskerRight, whiskerLeft_pure, pure_comp]
+    exact congrArg _ (hexagon_reverse X.as Y.as Z.as)
+
+theorem braiding_hom_def (X Y : ExtendScalars k K C) :
+    (β_ X Y).hom = pure (X := X ⊗ Y) (Y := Y ⊗ X) (β_ X.as Y.as).hom := rfl
+
+end Braided
 
 end ExtendScalars
 

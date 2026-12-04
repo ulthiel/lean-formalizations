@@ -1,6 +1,7 @@
 module
 
 -- Ulrich Thiel's Lean library, sorted by topic.
+public import Ulthiel.CategoryTheory.KaroubiExtension
 public import Ulthiel.CategoryTheory.RegularAbelian
 public import Ulthiel.RingTheory.SemisimpleBaseChange
 public import Ulthiel.LinearAlgebra.Perron
@@ -16,6 +17,8 @@ public import Ulthiel.TensorCategory.Fusion
 public import Ulthiel.TensorCategory.FusionRing
 public import Ulthiel.TensorCategory.GrothendieckRing
 public import Ulthiel.TensorCategory.Induction
+public import Ulthiel.TensorCategory.KaroubiBraided
+public import Ulthiel.TensorCategory.KaroubiCenter
 public import Ulthiel.TensorCategory.KaroubiMonoidal
 public import Ulthiel.TensorCategory.KaroubiPivotal
 public import Ulthiel.TensorCategory.Kink
@@ -26,6 +29,8 @@ public import Ulthiel.TensorCategory.PivotalFusion
 public import Ulthiel.TensorCategory.Ribbon
 public import Ulthiel.TensorCategory.RibbonSimple
 public import Ulthiel.TensorCategory.ScalarExtension
+public import Ulthiel.TensorCategory.ScalarExtensionCenter
+public import Ulthiel.TensorCategory.ScalarExtensionCenterEquiv
 public import Ulthiel.TensorCategory.ScalarExtensionFusion
 public import Ulthiel.TensorCategory.ScalarExtensionPivotal
 public import Ulthiel.TensorCategory.ScalarExtensionRegular

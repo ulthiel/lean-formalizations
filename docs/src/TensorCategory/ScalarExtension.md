@@ -173,6 +173,54 @@ $\sum_ja_j\otimes\operatorname{Tr}^L(f_j)$. The fourth statement is Theorem 2.1 
 [maurer2024computing](@cite) applied to $\mathcal C\boxtimes K$, see
 [Computing the center of a fusion category](../Papers/CenterComputation.md).
 
+## The center of $\mathcal C\boxtimes K$
+
+A half-braiding $\gamma$ of an object $X$ of $\mathcal C$ gives the half-braiding $1\otimes\gamma$
+of $X$ in $\mathcal C\otimes K$; this is a functor
+$\mathcal Z(\mathcal C)\otimes K\to\mathcal Z(\mathcal C\otimes K)$. For a monoidal category
+$\mathcal D$, an object $(X,\gamma)$ of $\mathcal Z(\mathcal D)$ with an idempotent $e$ gives the
+object $(X,e)$ of $\operatorname{Kar}(\mathcal D)$ with the half-braiding $\gamma_Y$ followed by
+$q\otimes e$ at $(Y,q)$; this is a functor
+$\operatorname{Kar}(\mathcal Z(\mathcal D))\to\mathcal Z(\operatorname{Kar}(\mathcal D))$.
+Extending the first functor to Karoubi envelopes and composing with the second for
+$\mathcal D=\mathcal C\otimes K$ gives a functor
+$\Phi\colon\mathcal Z(\mathcal C)\boxtimes K\to\mathcal Z(\mathcal C\boxtimes K)$. The Karoubi
+envelope of a braided category is braided, and so is $\mathcal C\otimes K$ for braided
+$\mathcal C$; in particular $\mathcal Z(\mathcal C)\boxtimes K$ is braided.
+
+**Theorem.** $\Phi$ is a fully faithful braided monoidal functor. If $\mathcal C$ is a pivotal
+fusion category over $k$ with $\dim(\mathcal C)\neq0$, then $\Phi$ is an equivalence, so
+$\mathcal Z(\mathcal C)\boxtimes K\simeq\mathcal Z(\mathcal C\boxtimes K)$ as braided monoidal
+categories.
+
+```lean-decl
+TensorCategory.KaroubiMonoidal.centerKaroubiExtFullyFaithful
+TensorCategory.ExtendScalars.centerExtendFullyFaithful
+TensorCategory.centerScalarExt
+TensorCategory.centerScalarExtFullyFaithful
+TensorCategory.centerScalarExtBraided
+TensorCategory.centerScalarExt_isEquivalence
+```
+
+A morphism $\sum_ib_i\otimes f_i$ of $\mathcal C\otimes K$, with $(b_i)$ a basis of $K$ over $k$,
+commutes with the half-braidings if and only if every $f_i$ does; this gives full faithfulness.
+For the equivalence, let $Z$ be an object of $\mathcal Z(\mathcal C\boxtimes K)$. Since
+$\mathcal Z(\mathcal C\boxtimes K)$ is semisimple, $Z$ is a summand of the induced object
+$I(F(Z))$, and $F(Z)$ is a summand of an object $Y$ of $\mathcal C$, so $Z$ is a summand of
+$I(Y)$. The two adjunctions between $F$ and $I$ over $K$ give morphisms between $I(Y)$ and the image
+$A$ of the induced object $I(Y)$ of $\mathcal Z(\mathcal C)$, built from the unit and the counit of
+$F\dashv I$ over $k$, which exhibit $I(Y)$ as a summand of $A$. To check this one compares the
+components of the induced objects over $K$ and over $k$; they agree because the maps defining the
+adjunction are compatible with scalar extension.
+
+!!! note "The assumption $\dim(\mathcal C)\neq0$"
+    Full faithfulness and the braided monoidal structure of $\Phi$ hold without assumptions on
+    $\dim(\mathcal C)$. The assumption $\dim(\mathcal C)\neq0$ enters only through the
+    semisimplicity of $\mathcal Z(\mathcal C\boxtimes K)$ and the adjunction $I\dashv F$ over $K$.
+    If $\dim(\mathcal C)=0$, which can only happen in positive characteristic, then
+    $\mathcal Z(\mathcal C)$ need not be semisimple; an example is $\operatorname{Vec}_{\mathbb Z/p}$
+    in characteristic $p$. We do not know whether $\Phi$ is an equivalence in this case.
+
 !!! note "Comparison with the literature"
     [maurer2024computing; Section 5.1](@citet) state that $\mathcal C\boxtimes K$ is semisimple for
     every semisimple $\mathcal C$ and that it is weak fusion if $\mathcal C$ is. The first statement
