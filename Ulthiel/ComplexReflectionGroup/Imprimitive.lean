@@ -810,4 +810,128 @@ theorem exists_eq_monomialGroup (hG : IsUnitaryReflectionGroup G)
   refine ⟨hn, b.reindex (Fintype.equivFinOfCardEq hcard), m, p, hm, hpm, ?_⟩
   rw [monomialGroup_reindex, hGeq]
 
+omit [FiniteDimensional ℂ V] in
+/-- If `g (b k) = θ • b (σ k)` and `g (b k) = c • b l` with `θ ≠ 0`, then `σ k = l` and `θ = c`. -/
+theorem eq_of_apply_basis_eq {ι : Type*} [Fintype ι] (b : OrthonormalBasis ι ℂ V)
+    {σ : Equiv.Perm ι} {k l : ι} {θ c : ℂ} (hθ : θ ≠ 0) (h : θ • b (σ k) = c • b l) :
+    σ k = l ∧ θ = c := by
+  classical
+  have hbb : ∀ i j, inner ℂ (b i) (b j) = if i = j then (1 : ℂ) else 0 := fun i j =>
+    orthonormal_iff_ite.mp b.orthonormal i j
+  have hσ : σ k = l := by
+    by_contra hne
+    have := congrArg (inner ℂ (b (σ k))) h
+    simp [inner_smul_right, hbb, hne] at this
+    exact hθ this
+  refine ⟨hσ, ?_⟩
+  rw [hσ] at h
+  exact smul_left_injective ℂ (b.orthonormal.ne_zero l) h
+
+omit [FiniteDimensional ℂ V] in
+/-- [LT, Lemma 2.8] The reflections of `G(m, p, n)` are the maps `diag(1, …, θ, …, 1)` with
+`θ ≠ 1`, `θ ^ (m / p) = 1`, and the maps `b i ↦ θ b j`, `b j ↦ θ⁻¹ b i` (`i ≠ j`), fixing the
+other basis vectors, with `θ ^ m = 1`. -/
+theorem isReflection_iff_of_mem_monomialGroup {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (b : OrthonormalBasis ι ℂ V) {m p : ℕ} (hm : 0 < m) {r : V ≃ₗᵢ[ℂ] V}
+    (hrM : r ∈ monomialGroup b m p) :
+    IsReflection (linMap r) ↔
+      (∃ i, ∃ θ : ℂ, θ ≠ 1 ∧ θ ^ (m / p) = 1 ∧ r (b i) = θ • b i ∧ ∀ k, k ≠ i → r (b k) = b k) ∨
+      (∃ i j, ∃ θ : ℂ, i ≠ j ∧ θ ^ m = 1 ∧ r (b i) = θ • b j ∧ r (b j) = θ⁻¹ • b i ∧
+        ∀ k, k ≠ i → k ≠ j → r (b k) = b k) := by
+  have hfin : IsOfFinOrder r := (monomialGroup b m p).subtype.isOfFinOrder
+    (@isOfFinOrder_of_finite _ _ (finite_monomialGroup b hm p) ⟨r, hrM⟩)
+  obtain ⟨σ, θ, hθ, hprod, hrb⟩ := hrM
+  have hθ0 : ∀ k, θ k ≠ 0 := fun k => ne_zero_of_apply_basis_eq b (hrb k)
+  constructor
+  · intro hr
+    -- Index the coordinate lines by themselves and apply Lemma 2.7.
+    let 𝒲 : Set (Submodule ℂ V) := Set.range fun i => ℂ ∙ b i
+    have hinj : Function.Injective fun i => ℂ ∙ b i := by
+      intro i j h
+      by_contra hij
+      have h' : ℂ ∙ b i = ℂ ∙ b j := h
+      have : b i ∈ ℂ ∙ b j := by rw [← h']; exact Submodule.mem_span_singleton_self _
+      obtain ⟨c, hc⟩ := Submodule.mem_span_singleton.mp this
+      have := eq_of_apply_basis_eq b (σ := 1) (k := i) (l := j) (θ := 1) (c := c) one_ne_zero
+        (by simpa using hc.symm)
+      exact hij this.1
+    let e : ι ≃ 𝒲 := Equiv.ofInjective _ hinj
+    have : Fintype 𝒲 := Fintype.ofEquiv ι e
+    set b' := b.reindex e
+    have hb'e : ∀ i, b' (e i) = b i := fun i => by
+      simp [b', OrthonormalBasis.reindex_apply]
+    have hb' : ∀ U : 𝒲, (U : Submodule ℂ V) = ℂ ∙ b' U := by
+      intro U
+      obtain ⟨i, rfl⟩ := e.surjective U
+      rw [hb'e]; rfl
+    by_cases hfix : ∀ U : 𝒲, (U : Submodule ℂ V).map (linMap r) = U
+    · left
+      obtain ⟨U₀, ζ, hζ1, hrU₀, hrU⟩ := exists_apply_basis_of_forall_map_eq b' hb' hr hfix
+      obtain ⟨i, rfl⟩ := e.surjective U₀
+      rw [hb'e] at hrU₀
+      have hk : ∀ k, k ≠ i → r (b k) = b k := fun k hk => by
+        have := hrU (e k) (fun h => hk (e.injective h))
+        rwa [hb'e] at this
+      -- The diagonal entries of `r` are `ζ` at `i` and `1` elsewhere.
+      have hθk : ∀ k, θ k = if k = i then ζ else 1 := fun k => by
+        split_ifs with h
+        · subst h
+          exact (eq_of_apply_basis_eq b (hθ0 k) ((hrb k).symm.trans hrU₀)).2
+        · exact (eq_of_apply_basis_eq b (hθ0 k)
+            ((hrb k).symm.trans ((hk k h).trans (one_smul ℂ _).symm))).2
+      refine ⟨i, ζ, hζ1, ?_, hrU₀, hk⟩
+      have : ∏ k, θ k = ζ := by
+        rw [Finset.prod_congr rfl fun k _ => hθk k, Finset.prod_ite_eq']; simp
+      rwa [this] at hprod
+    · right
+      push Not at hfix
+      obtain ⟨W, hW⟩ := hfix
+      have hn : 1 < Fintype.card ι := by
+        rw [Fintype.card_congr e]
+        exact Fintype.one_lt_card_iff_nontrivial.mpr
+          ⟨W, ⟨_, map_mem_of_mem (isSystemOfImprimitivity_monomialGroup b m p (by
+            by_contra! h1
+            have : Subsingleton ι := Fintype.card_le_one_iff_subsingleton.mp h1
+            apply hW
+            obtain ⟨i, hi⟩ := W.2
+            have hσi : σ i = i := Subsingleton.elim _ _
+            rw [← hi, Submodule.map_span, Set.image_singleton, linMap_apply, hrb, hσi,
+              Submodule.span_singleton_smul_eq (IsUnit.mk0 _ (hθ0 i))])) ⟨σ, θ, hθ, hprod, hrb⟩
+              W.2⟩, fun h => hW (congrArg Subtype.val h).symm⟩
+      have h𝒲 := isSystemOfImprimitivity_monomialGroup b m p hn
+      set W' : 𝒲 := ⟨_, map_mem_of_mem h𝒲 ⟨σ, θ, hθ, hprod, hrb⟩ W.2⟩
+      have hWW' : W ≠ W' := fun h => hW (congrArg Subtype.val h).symm
+      obtain ⟨c, hc0, hcW, hcW', hcfix⟩ :=
+        apply_basis_of_map_ne b' h𝒲 hb' ⟨σ, θ, hθ, hprod, hrb⟩ hr (W' := W') rfl hWW'
+      obtain ⟨i, hi⟩ := e.surjective W
+      obtain ⟨j, hj⟩ := e.surjective W'
+      rw [← hi, ← hj, hb'e, hb'e] at hcW hcW'
+      have hij : i ≠ j := fun h => hWW' (hi ▸ hj ▸ congrArg e h)
+      refine ⟨i, j, c, hij, ?_, hcW, hcW', fun k hki hkj => ?_⟩
+      · have := (eq_of_apply_basis_eq b (hθ0 i) ((hrb i).symm.trans hcW)).2
+        rw [← this]; exact hθ i
+      · have := hcfix (e k) (fun h => hki (e.injective (h.trans hi.symm)))
+          (fun h => hkj (e.injective (h.trans hj.symm)))
+        rwa [hb'e] at this
+  · rintro (⟨i, η, hη1, -, hri, hrk⟩ | ⟨i, j, η, hij, -, hri, hrj, hrk⟩)
+    · refine isReflection_of_sub_mem b hfin (v := b i) (fun k => ?_) ⟨i, ?_⟩
+      · by_cases hk : k = i
+        · subst hk; rw [hri]
+          exact Submodule.mem_span_singleton.mpr ⟨1 - η, by rw [sub_smul, one_smul]⟩
+        · rw [hrk k hk, sub_self]; exact Submodule.zero_mem _
+      · rw [hri]; intro h
+        exact hη1 (smul_left_injective ℂ (b.orthonormal.ne_zero i) (by simpa using h))
+    · have hη0 : η ≠ 0 := ne_zero_of_apply_basis_eq b hri
+      refine isReflection_of_sub_mem b hfin (v := b i - η • b j) (fun k => ?_) ⟨i, ?_⟩
+      · by_cases hki : k = i
+        · subst hki; rw [hri]; exact Submodule.mem_span_singleton_self _
+        by_cases hkj : k = j
+        · subst hkj; rw [hrj]
+          exact Submodule.mem_span_singleton.mpr ⟨-η⁻¹, by
+            rw [smul_sub, smul_smul, neg_mul, inv_mul_cancel₀ hη0]; module⟩
+        · rw [hrk k hki hkj, sub_self]; exact Submodule.zero_mem _
+      · rw [hri]; intro h
+        exact hij (eq_of_apply_basis_eq b (σ := 1) (k := j) (l := i) (c := 1) hη0
+          (by simpa using h)).1.symm
+
 end ComplexReflectionGroup

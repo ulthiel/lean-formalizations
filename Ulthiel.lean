@@ -16,6 +16,7 @@ public import Ulthiel.ComplexReflectionGroup.Basic
 public import Ulthiel.ComplexReflectionGroup.Consequences
 public import Ulthiel.ComplexReflectionGroup.Imprimitive
 public import Ulthiel.ComplexReflectionGroup.LineSystem
+public import Ulthiel.ComplexReflectionGroup.LowDimension
 public import Ulthiel.ComplexReflectionGroup.Monomial
 public import Ulthiel.TensorCategory.Center
 public import Ulthiel.TensorCategory.CenterAbelian
