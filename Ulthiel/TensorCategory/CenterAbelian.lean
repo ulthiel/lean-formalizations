@@ -154,6 +154,7 @@ instance preadditive : Preadditive (Center C) where
 
 instance : (forget C).Additive where
 
+/-- The forgetful functor `Z(C) ⥤ C` is faithful [BV, Section 1J]. -/
 instance faithful_forget : (forget C).Faithful where
   map_injective h := Center.ext _ _ h
 
@@ -170,12 +171,15 @@ instance (X Y : Center C) : SMul R (X ⟶ Y) := ⟨fun r f => Hom.mk (r • f.f)
 instance (X Y : Center C) : Module R (X ⟶ Y) :=
   Function.Injective.module R ⟨⟨Hom.f, rfl⟩, fun _ _ => rfl⟩ hom_f_injective (fun _ _ => rfl)
 
+/-- `Z(C)` is `R`-linear [BV, Section 1J]. -/
 instance linear : Linear R (Center C) where
   smul_comp _ _ _ _ _ _ := by ext; simp
   comp_smul _ _ _ _ _ _ := by ext; simp
 
+/-- The forgetful functor `Z(C) ⥤ C` is `R`-linear [BV, Section 1J]. -/
 instance linear_forget : (forget C).Linear R where
 
+/-- `Z(C)` is `R`-linear monoidal [BV, Section 1J]. -/
 instance monoidalLinear : MonoidalLinear R (Center C) := MonoidalLinear.ofFaithful R (forget C)
 
 end Linear
@@ -466,7 +470,8 @@ instance : HasBinaryBiproducts (Center C) where
 
 instance : HasFiniteProducts (Center C) := hasFiniteProducts_of_has_binary_and_terminal
 
-/-- The center of a rigid abelian monoidal category is abelian. -/
+/-- The center of a rigid abelian monoidal category is abelian [BV, Section 1J],
+[EGNO, Exercise 7.13.7]. -/
 instance abelian : Abelian (Center C) where
 
 /-! ### Exactness of the forgetful functor -/
@@ -479,10 +484,10 @@ instance {X Y : Center C} (f : X ⟶ Y) : PreservesColimit (parallelPair f 0) (f
   preservesColimit_of_preserves_colimit_cocone (cokernelIsColimit f)
     ((CokernelCofork.isColimitMapCoconeEquiv _ _).symm (cokernelIsCokernel f.f))
 
-/-- The forgetful functor `Z(C) ⥤ C` is left exact. -/
+/-- The forgetful functor `Z(C) ⥤ C` is left exact [BV, Section 1J]. -/
 instance preservesFiniteLimits_forget : PreservesFiniteLimits (forget C) := Functor.preservesFiniteLimits_of_preservesKernels _
 
-/-- The forgetful functor `Z(C) ⥤ C` is right exact. -/
+/-- The forgetful functor `Z(C) ⥤ C` is right exact [BV, Section 1J]. -/
 instance preservesFiniteColimits_forget : PreservesFiniteColimits (forget C) := Functor.preservesFiniteColimits_of_preservesCokernels _
 
 end Abelian

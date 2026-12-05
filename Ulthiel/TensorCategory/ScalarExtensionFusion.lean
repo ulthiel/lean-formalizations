@@ -40,7 +40,7 @@ namespace TensorCategory
 variable (k : Type w₁) [Field k] (K : Type w₂) [Field K] [Algebra k K]
   (C : Type u) [Category.{v} C] [Abelian C] [Linear k C]
 
-/-- The scalar extension `C ⊠ K`: the Karoubi envelope of `C ⊗ K`. -/
+/-- The scalar extension `C ⊠ K`: the Karoubi envelope of `C ⊗ K` [MT, Section 5.1]. -/
 abbrev ScalarExt := Karoubi (ExtendScalars k K C)
 
 attribute [local instance] Abelian.hasFiniteBiproducts

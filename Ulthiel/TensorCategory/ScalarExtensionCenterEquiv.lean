@@ -10,7 +10,9 @@ public import Ulthiel.TensorCategory.GlobalDimension
 Let `C` be a pivotal fusion category over `k` with `dim(C) ≠ 0` and `K/k` a field extension. The
 fully faithful braided monoidal functor `Z(C) ⊠ K ⥤ Z(C ⊠ K)` of
 `Ulthiel.TensorCategory.ScalarExtensionCenter` is an equivalence (`centerScalarExt_isEquivalence`),
-so `Z(C) ⊠ K` and `Z(C ⊠ K)` are equivalent as braided monoidal categories.
+so `Z(C) ⊠ K` and `Z(C ⊠ K)` are equivalent as braided monoidal categories. [MT, Algorithm 4]
+computes the center over an extension field and relies on this equivalence; the paper does not
+discuss it.
 
 It remains to show that every object `Z` of `Z(C ⊠ K)` is a retract of an object coming from
 `Z(C)`. The category `C ⊠ K` is a pivotal fusion category over `K` with `dim(C ⊠ K) = dim(C) ≠ 0`,
@@ -22,6 +24,10 @@ so `Z(C ⊠ K)` is semisimple, and `Z` is a retract of the induced object `I(F(Z
 `v ≫ u = 𝟙` is checked on the components of `I(Y)`. At the summand of `𝟙` this is `η ≫ ε = 𝟙`; at
 the other summands it reduces to `C`, since the maps `psi` of the induction are compatible with
 scalar extension (`ExtendScalars.psi_ofExt`).
+
+## References
+
+* [MT] F. Mäurer, U. Thiel, *Computing the center of a fusion category*, arXiv:2406.13438.
 -/
 
 @[expose] public noncomputable section
@@ -237,7 +243,7 @@ end Retract
 
 variable [PivotalCategory C] [IsSemisimple C] in
 /-- For a pivotal fusion category `C` with `dim(C) ≠ 0`, the braided monoidal functor
-`Z(C) ⊠ K ⥤ Z(C ⊠ K)` is an equivalence. -/
+`Z(C) ⊠ K ⥤ Z(C ⊠ K)` is an equivalence. [MT, Algorithm 4] relies on this. -/
 theorem centerScalarExt_isEquivalence (hD : Center.globalDim (k := k) (C := C) ≠ 0) :
     (centerScalarExt k K C).IsEquivalence :=
   have : HasFinitelyManySimples C := (IsFusion.toIsWeakFusion (k := k)).toHasFinitelyManySimples

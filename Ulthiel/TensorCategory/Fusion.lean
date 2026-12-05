@@ -64,7 +64,7 @@ section Abelian
 
 variable (C : Type u) [Category.{v} C] [Abelian C]
 
-/-- Every object is a finite direct sum of simple objects. -/
+/-- Every object is a finite direct sum of simple objects [EGNO, Definition 1.5.1]. -/
 class IsSemisimple : Prop where
   exists_iso_biproduct (X : C) : ∃ (n : ℕ) (S : Fin n → C), (∀ i, Simple (S i)) ∧
     Nonempty (X ≅ ⨁ S)
@@ -79,7 +79,7 @@ section Scalar
 
 variable (k : Type w) [Field k] {C : Type u} [Category.{v} C] [Abelian C] [Linear k C]
 
-/-- An object `X` is scalar if the canonical map `k → End(X)` is bijective. -/
+/-- An object `X` is scalar if the canonical map `k → End(X)` is bijective [MT, Section 2.1]. -/
 def IsScalar (X : C) : Prop := Function.Bijective fun a : k => a • 𝟙 X
 
 variable {k} in
@@ -99,7 +99,7 @@ theorem IsScalar.of_iso {X Y : C} (e : X ≅ Y) (h : IsScalar k X) : IsScalar k 
 
 variable (C)
 
-/-- A category is split if every simple object is scalar. -/
+/-- A category is split if every simple object is scalar [MT, Section 2.1]. -/
 class IsSplit : Prop where
   isScalar (X : C) [Simple X] : IsScalar k X
 
@@ -159,7 +159,7 @@ class IsWeakMultifusion (k : Type w) [Field k] (C : Type u) [Category.{v} C] [Ab
   finiteDimensional_hom (X Y : C) : FiniteDimensional k (X ⟶ Y)
 
 /-- A weak fusion category over `k` is a weak multifusion category whose unit is scalar, that is,
-`End(𝟙) = k` [EGNO, Definition 4.1.1, Section 4.16]. -/
+`End(𝟙) = k` [MT, Section 2.1], [EGNO, Definition 4.1.1, Section 4.16]. -/
 class IsWeakFusion (k : Type w) [Field k] (C : Type u) [Category.{v} C] [Abelian C]
     [Linear k C] [MonoidalCategory C] [MonoidalPreadditive C] [MonoidalLinear k C]
     [RigidCategory C] : Prop
@@ -169,13 +169,15 @@ class IsWeakFusion (k : Type w) [Field k] (C : Type u) [Category.{v} C] [Abelian
   automatically; it is a field so that it is available as an instance. -/
   simple_unit : Simple (𝟙_ C) := isScalar_unit.simple k
 
-/-- A multifusion category over `k` is a split weak multifusion category. -/
+/-- A multifusion category over `k` is a split weak multifusion category. Over an algebraically
+closed field this is [EGNO, Definition 4.1.1]. -/
 class IsMultifusion (k : Type w) [Field k] (C : Type u) [Category.{v} C] [Abelian C]
     [Linear k C] [MonoidalCategory C] [MonoidalPreadditive C] [MonoidalLinear k C]
     [RigidCategory C] : Prop
     extends IsWeakMultifusion k C, IsSplit k C
 
-/-- A fusion category over `k` is a split weak fusion category. -/
+/-- A fusion category over `k` is a split weak fusion category [MT, Section 2.1]. Over an
+algebraically closed field this is [EGNO, Definition 4.1.1]. -/
 class IsFusion (k : Type w) [Field k] (C : Type u) [Category.{v} C] [Abelian C]
     [Linear k C] [MonoidalCategory C] [MonoidalPreadditive C] [MonoidalLinear k C]
     [RigidCategory C] : Prop
@@ -196,7 +198,7 @@ theorem isFusion_iff : IsFusion k C ↔ IsMultifusion k C ∧ IsScalar k (𝟙_ 
   · rintro ⟨h, h1⟩
     exact { isScalar_unit := h1, simple_unit := h1.simple k }
 
-/-- Over an algebraically closed field weak fusion and fusion are the same. -/
+/-- Over an algebraically closed field weak fusion and fusion are the same [MT, Section 2.1]. -/
 theorem isWeakFusion_iff_isFusion [IsAlgClosed k] : IsWeakFusion k C ↔ IsFusion k C :=
   ⟨fun _ => { toIsSplit := isSplit_of_isAlgClosed k C }, fun _ => inferInstance⟩
 

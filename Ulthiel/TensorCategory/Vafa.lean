@@ -224,7 +224,8 @@ theorem homDet_double_braiding : homDet k R ((β_ (A ⊗ B) D).hom ≫ (β_ D (A
     simp [e]
   rw [h, homDet_comp, homDet_conj, homDet_conj k R (α_ A B D)]
 
-/-- The formula of Anderson–Moore–Vafa, before it is expressed in terms of simple objects. -/
+/-- The formula of Anderson–Moore–Vafa [EGNO, Theorem 8.18.1], before it is expressed in terms of
+simple objects. -/
 theorem anderson_moore_vafa [∀ X Y : C, FiniteDimensional k (X ⟶ Y)] {r a b d : kˣ}
     (hr : HasTwist k R (r : k)) (ha : HasTwist k A (a : k))
     (hb : HasTwist k B (b : k)) (hd : HasTwist k D (d : k)) :
@@ -364,7 +365,8 @@ theorem isOfFinOrder_twist (X : C) [Simple X] {t : kˣ} (ht : HasTwist k X (t : 
   have h7 : |x t| ≤ 0 := (hbound X t ht).trans h6
   exact hφ (by simpa [x] using abs_nonpos_iff.mp h7)
 
-/-- **Vafa's theorem.** The twists of the simple objects are roots of unity, of bounded order. -/
+/-- **Vafa's theorem.** The twists of the simple objects are roots of unity, of bounded order
+[EGNO, Corollary 8.18.2(i)]. -/
 theorem vafa : ∃ N : ℕ, 0 < N ∧ ∀ (X : C) [Simple X] (t : k), HasTwist k X t → t ^ N = 1 := by
   classical
   obtain ⟨n, S, hS⟩ := HasFinitelyManySimples.exists_simples (C := C)

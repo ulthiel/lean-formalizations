@@ -14,7 +14,8 @@ We follow [EGNO, Definition 2.10.1]: a left dual of `X` is an object `X*` with m
 **Difference to Mathlib.** Mathlib calls the same object the *right* dual of `X` and writes `Xᘁ`.
 Here we only introduce names; `leftDual X` is by definition Mathlib's `Xᘁ`. Conversely,
 `rightDual X` is Mathlib's left dual `ᘁX`, with `rightEv : X ⊗ *X ⟶ 𝟙` and
-`rightCoev : 𝟙 ⟶ *X ⊗ X` as in [EGNO, Definition 2.10.2].
+`rightCoev : 𝟙 ⟶ *X ⊗ X` as in [EGNO, Definition 2.10.2]. Mathlib's `RigidCategory` is a rigid
+monoidal category in the sense of [EGNO, Definition 2.10.11], with chosen duals.
 
 Compositions in diagrammatic order `f ≫ g` are written `g ∘ f` in EGNO.
 
@@ -42,7 +43,7 @@ section Left
 
 variable (X : C) [HasRightDual X]
 
-/-- The chosen left dual `X*` in the sense of EGNO. Mathlib calls it the right dual. -/
+/-- The chosen left dual `X*` [EGNO, Definition 2.10.1]. Mathlib calls it the right dual. -/
 abbrev leftDual : C := HasRightDual.rightDual X
 
 /-- The evaluation `X* ⊗ X ⟶ 𝟙`. -/
@@ -70,7 +71,7 @@ section Right
 
 variable (X : C) [HasLeftDual X]
 
-/-- The chosen right dual `*X` in the sense of EGNO. Mathlib calls it the left dual. -/
+/-- The chosen right dual `*X` [EGNO, Definition 2.10.2]. Mathlib calls it the left dual. -/
 abbrev rightDual : C := HasLeftDual.leftDual X
 
 /-- The evaluation `X ⊗ *X ⟶ 𝟙`. -/

@@ -54,7 +54,8 @@ section Coend
 
 variable (C : Type u) [Category.{v} C] [MonoidalCategory C] [RightRigidCategory C]
 
-/-- The functor `(X, Y) ↦ X* ⊗ Y`, whose coend is the coend of `C`. -/
+/-- The functor `(X, Y) ↦ X* ⊗ Y`, whose coend is the coend of `C` [BV, Section 3C],
+[MT, Section 2.2]. -/
 abbrev dualTensor : Cᵒᵖ ⥤ C ⥤ C where
   obj X :=
     { obj := fun Y => HasRightDual.rightDual (unop X) ⊗ Y

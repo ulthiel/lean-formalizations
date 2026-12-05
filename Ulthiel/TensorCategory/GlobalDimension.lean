@@ -29,6 +29,7 @@ a subfield of `ℂ`: it suffices to embed the dimensions, which are algebraic.
 ## References
 
 * [EGNO] P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor categories*, AMS, 2015.
+* [MT] F. Mäurer, U. Thiel, *Computing the center of a fusion category*, arXiv:2406.13438.
 -/
 
 @[expose] public noncomputable section
@@ -148,7 +149,7 @@ theorem squaredNorm_pos (σ : algebraicClosure ℚ k →+* ℂ) (X : C) [Simple 
   · exact fun h => dim_ne_zero k Xᘁ (congrArg Subtype.val h)
 
 /-- In characteristic zero, the dimension of a pivotal fusion category is nonzero
-[EGNO, Theorem 7.21.12]. -/
+[EGNO, Theorem 7.21.12], [MT, Section 2.5]. -/
 theorem globalDim_ne_zero : Center.globalDim (k := k) (C := C) ≠ 0 := by
   have : Simple (𝟙_ C) := IsWeakFusion.simple_unit (k := k)
   let σ : algebraicClosure ℚ k →+* ℂ := (IsAlgClosed.lift : algebraicClosure ℚ k →ₐ[ℚ] ℂ)

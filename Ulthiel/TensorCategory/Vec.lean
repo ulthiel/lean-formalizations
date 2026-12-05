@@ -11,8 +11,13 @@ public import Mathlib.LinearAlgebra.Dimension.Constructions
 /-!
 # Vector spaces
 
-The category of finite-dimensional vector spaces over a field is a fusion category.
-Mathlib only chooses duals on one side; the duals on the other side come from the symmetric braiding.
+The category of finite-dimensional vector spaces over a field is a fusion category
+[EGNO, Example 4.1.2]. Mathlib only chooses duals on one side; the duals on the other side come from
+the symmetric braiding.
+
+## References
+
+* [EGNO] P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor categories*, AMS, 2015.
 -/
 
 @[expose] public noncomputable section
@@ -133,6 +138,7 @@ theorem nonempty_iso_unit (X : Vec k) [Simple X] : Nonempty (X ≅ 𝟙_ (Vec k)
   have := isIso_of_hom_simple hi
   exact ⟨asIso (e.hom ≫ biproduct.π _ i)⟩
 
+/-- Finite-dimensional vector spaces form a fusion category [EGNO, Example 4.1.2]. -/
 instance isFusion : IsFusion k (Vec k) where
   exists_iso_biproduct X := by
     obtain ⟨n, h⟩ := exists_iso_biproduct_unit X

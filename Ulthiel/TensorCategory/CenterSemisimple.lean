@@ -425,7 +425,8 @@ theorem loop_comp_left {V X Y : C} (ω : HalfBraiding V) (γ : HalfBraiding X)
 
 variable {k}
 
-/-- The averaging operator `Hom_C(X, Y) ⟶ Hom_{Z(C)}(X, Y)`. -/
+/-- The averaging operator `Hom_C(X, Y) ⟶ Hom_{Z(C)}(X, Y)` [MT, Lemma 4.5], with the weights
+corrected to the right dimensions (see the module docstring). -/
 def average {X Y : C} (γ : HalfBraiding X) (δ : HalfBraiding Y) (f : X ⟶ Y) : X ⟶ Y :=
   (globalDim (k := k) (C := C))⁻¹ • ∑ i : SimpleClass C, dim k C i.repᘁ • loop γ δ f i.rep
 

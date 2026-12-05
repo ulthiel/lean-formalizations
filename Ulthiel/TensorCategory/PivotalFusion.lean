@@ -172,6 +172,7 @@ theorem qtrace_ne_zero (X : C) [Simple X] (b : X ⟶ (Xᘁ)ᘁ) [IsIso b] : qtra
   change t • qtrace b = 0
   rw [h0, smul_zero]
 
+/-- The left dimension of a simple object is nonzero [EGNO, Proposition 4.8.4]. -/
 theorem leftDim_ne_zero (X : C) [Simple X] : leftDim C X ≠ 0 := by
   rw [leftDim, leftTrace, Category.id_comp]
   exact qtrace_ne_zero k X _
@@ -237,6 +238,7 @@ theorem dim_biproduct {n : ℕ} (S : Fin n → C) : dim k C (⨁ S) = ∑ q, dim
   rw [dim, leftDim_biproduct, toScalar_sum]
   rfl
 
+/-- The dimension of a simple object is nonzero [EGNO, Proposition 4.8.4]. -/
 theorem dim_ne_zero (X : C) [Simple X] : dim k C X ≠ 0 := by
   rw [dim, Ne, toScalar_eq_iff, zero_smul]
   exact leftDim_ne_zero k X

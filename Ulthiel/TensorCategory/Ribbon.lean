@@ -28,7 +28,7 @@ universe v u
 
 namespace TensorCategory
 
-/-- A twist on a braided monoidal category. -/
+/-- A twist on a braided monoidal category [EGNO, Definition 8.10.1]. -/
 class TwistStructure (C : Type u) [Category.{v} C] [MonoidalCategory C] [BraidedCategory C] where
   /-- The twist of an object. -/
   twist (X : C) : X ≅ X
@@ -38,7 +38,7 @@ class TwistStructure (C : Type u) [Category.{v} C] [MonoidalCategory C] [Braided
 
 export TwistStructure (twist twist_naturality twist_tensor)
 
-/-- A ribbon structure on a rigid braided monoidal category. -/
+/-- A ribbon structure on a rigid braided monoidal category [EGNO, Definition 8.10.1]. -/
 class RibbonStructure (C : Type u) [Category.{v} C] [MonoidalCategory C] [BraidedCategory C]
     [RightRigidCategory C] extends TwistStructure C where
   twist_dual (X : C) : (twist X).homᘁ = (twist Xᘁ).hom

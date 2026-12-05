@@ -44,7 +44,7 @@ theorem rightAdjointMate_eq {X Y : Vec k} (f : X ⟶ Y) :
   intro φ x
   rfl
 
-/-- The canonical isomorphism `X ≅ X**`. -/
+/-- The canonical isomorphism `X ≅ X**` [EGNO, Example 4.7.10]. -/
 def pivotIso (X : Vec k) : X ≅ (Xᘁ)ᘁ := (Module.evalEquiv k X).toFGModuleCatIso
 
 theorem pivotIso_naturality {X Y : Vec k} (f : X ⟶ Y) :
@@ -92,6 +92,7 @@ theorem pivotIso_tensor (X Y : Vec k) :
   rw [key, ← Category.assoc, tensorHom_comp_tensorHom, Iso.hom_inv_id, Iso.hom_inv_id,
     id_tensorHom_id, Category.id_comp]
 
+/-- The canonical pivotal structure on `Vec k` [EGNO, Example 4.7.10]. -/
 instance : PivotalCategory (Vec k) where
   pivot := pivotIso
   pivot_naturality := pivotIso_naturality

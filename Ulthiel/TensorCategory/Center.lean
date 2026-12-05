@@ -31,13 +31,16 @@ namespace TensorCategory.Center
 
 variable {C : Type u} [Category.{v} C] [MonoidalCategory C]
 
-/-- The hexagon [MT, (1.3)] for a half-braiding. -/
+/-- The hexagon [MT, (1.3)] for a half-braiding. Half-braidings are the inverses of those of
+[EGNO, Definition 7.13.1]. -/
 theorem halfBraiding_hexagon {X : C} (γ : HalfBraiding X) (Y Z : C) :
     (α_ X Y Z).hom ≫ (γ.β (Y ⊗ Z)).hom ≫ (α_ Y Z X).hom =
       (γ.β Y).hom ▷ Z ≫ (α_ Y X Z).hom ≫ Y ◁ (γ.β Z).hom := by
   simp
 
-/-- The braiding of the center is given by the half-braiding of the first object. -/
+/-- The braiding of the center is given by the half-braiding of the first object [MT, (1.4)]. Under
+the identification of the half-braidings it is the reverse of the braiding of
+[EGNO, Proposition 8.5.1]. -/
 theorem braiding_hom_f (X Y : CategoryTheory.Center C) : (β_ X Y).hom.f = (X.2.β Y.1).hom := rfl
 
 end TensorCategory.Center

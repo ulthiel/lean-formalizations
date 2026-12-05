@@ -591,7 +591,7 @@ instance (X : Center C) : HasLeftDual X := ⟨leftObj X⟩
 /-- The center of a rigid category is left rigid. -/
 instance leftRigidCategory : LeftRigidCategory (Center C) where
 
-/-- The center of a rigid category is rigid. -/
+/-- The center of a rigid category is rigid [EGNO, Section 7.13]. -/
 instance rigidCategory : RigidCategory (Center C) where
 
 end Rigid

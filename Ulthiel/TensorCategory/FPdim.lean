@@ -256,7 +256,7 @@ theorem character_unique {d d' : I → ℝ} (hd : R.IsCharacter d) (hd0 : ∀ i,
   have : t = t' := mul_right_cancel₀ (hv e).ne' (h1.trans h2.symm)
   rw [this]
 
-/-- The Frobenius–Perron dimensions of the basis elements of a fusion ring. -/
+/-- The Frobenius–Perron dimensions of the basis elements of a fusion ring [EGNO, Definition 3.3.3]. -/
 def fpdim : I → ℝ := (exists_character hU).choose
 
 theorem isCharacter_fpdim : R.IsCharacter (fpdim hU) := (exists_character hU).choose_spec.1
