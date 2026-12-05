@@ -723,6 +723,130 @@ theorem inner_mem_of_goethalsSeidel {L : Set (Submodule ℂ V)} {k : ℕ} (hk : 
       (by rw [show 1 + -μ = -(μ - 1) by ring, norm_neg]; exact h')
     linear_combination this
 
+/-- A root of `μ² - μ + 1` (that is, `-ω` or `-ω²`) satisfies `μ̄ = 1 - μ`. -/
+theorem conj_eq_one_sub_of_sq_sub_add_one {μ : ℂ} (h : μ ^ 2 - μ + 1 = 0) :
+    starRingEnd ℂ μ = 1 - μ := by
+  have hre := congrArg Complex.re h
+  have him := congrArg Complex.im h
+  simp only [sq, Complex.add_re, Complex.sub_re, Complex.mul_re, Complex.one_re, Complex.zero_re,
+    Complex.add_im, Complex.sub_im, Complex.mul_im, Complex.one_im, Complex.zero_im] at hre him
+  have hs : μ.re = 1 / 2 := by
+    have : μ.im * (2 * μ.re - 1) = 0 := by linarith
+    rcases mul_eq_zero.mp this with h0 | h0
+    · rw [h0] at hre; nlinarith [sq_nonneg (μ.re - 1 / 2)]
+    · linarith
+  apply Complex.ext <;> simp [hs] <;> norm_num
+
+set_option linter.unusedSimpArgs false in
+/-- [LT, Lemma 7.19 (i)–(iii)] The roots produced from two distinct roots `x`, `y ∈ Γ_a` with
+`μ = (x, y)`:
+(i) if `μ = 0`, then `z = a + 2b - x - y` (that is, `b - c - x - y`) is a root in `Γ_a`
+orthogonal to `x` and `y`;
+(ii) if `μ = 1`, then `x - y` is a root orthogonal to `a` and `b`;
+(iii) if `μ² - μ + 1 = 0`, then `μ x + μ̄ y` is a root in `Γ_a`, and `a + b - μ x - y` is a root
+with `(a, ·) = 1` and `(b, ·) = -μ̄`, hence in `Λ`. -/
+theorem goethalsSeidel_roots {L : Set (Submodule ℂ V)} (hL : IsStarClosed L) {a b x y : V}
+    (haa : inner ℂ a a = (2 : ℂ)) (hbb : inner ℂ b b = (2 : ℂ)) (hab : inner ℂ b a = (-1 : ℂ))
+    (hxx : inner ℂ x x = (2 : ℂ)) (hyy : inner ℂ y y = (2 : ℂ))
+    (hxa : inner ℂ x a = 0) (hxb : inner ℂ x b = 1) (hya : inner ℂ y a = 0)
+    (hyb : inner ℂ y b = 1) (haL : ℂ ∙ a ∈ L) (hbL : ℂ ∙ b ∈ L) (hxL : ℂ ∙ x ∈ L)
+    (hyL : ℂ ∙ y ∈ L) :
+    (inner ℂ y x = 0 → ℂ ∙ (a + (2 : ℂ) • b - x - y) ∈ L ∧
+      inner ℂ (a + (2 : ℂ) • b - x - y) a = 0 ∧ inner ℂ (a + (2 : ℂ) • b - x - y) b = 1 ∧
+      inner ℂ (a + (2 : ℂ) • b - x - y) x = 0 ∧ inner ℂ (a + (2 : ℂ) • b - x - y) y = 0) ∧
+    (inner ℂ y x = 1 → ℂ ∙ (x - y) ∈ L ∧ inner ℂ (x - y) a = 0 ∧ inner ℂ (x - y) b = 0) ∧
+    (inner ℂ y x ^ 2 - inner ℂ y x + 1 = 0 →
+      ℂ ∙ (inner ℂ y x • x + starRingEnd ℂ (inner ℂ y x) • y) ∈ L ∧
+      inner ℂ (inner ℂ y x • x + starRingEnd ℂ (inner ℂ y x) • y) a = 0 ∧
+      inner ℂ (inner ℂ y x • x + starRingEnd ℂ (inner ℂ y x) • y) b = 1 ∧
+      ℂ ∙ (a + b - inner ℂ y x • x - y) ∈ L ∧ inner ℂ (a + b - inner ℂ y x • x - y) a = 1 ∧
+      inner ℂ (a + b - inner ℂ y x • x - y) b = -starRingEnd ℂ (inner ℂ y x)) := by
+  set μ := inner ℂ y x with hμ
+  have conj' : ∀ u v : V, ∀ z : ℂ, inner ℂ u v = z → inner ℂ v u = starRingEnd ℂ z :=
+    fun u v z h => by rw [← inner_conj_symm, h]
+  have hba := conj' _ _ _ hab
+  have hax := conj' _ _ _ hxa
+  have hbx := conj' _ _ _ hxb
+  have hay := conj' _ _ _ hya
+  have hby := conj' _ _ _ hyb
+  have hxy := conj' _ _ _ hμ.symm
+  simp only [map_neg, map_one, map_zero] at hba hax hbx hay hby
+  -- `c = -a - b` and its line.
+  have hcL : ℂ ∙ (-a - b) ∈ L := by
+    have := span_reflect_mem hL haa haL hbL
+    rw [hba, show b - (-1 : ℂ) • a = a + b by module] at this
+    rw [show -a - b = (-1 : ℂ) • (a + b) by module]
+    exact span_smul_mem (by norm_num) this
+  have hcc : inner ℂ (-a - b) (-a - b) = (2 : ℂ) := by
+    simp only [inner_sub_left, inner_sub_right, inner_neg_left, inner_neg_right, haa, hbb, hab,
+      hba]; norm_num
+  -- `x + c`, `y + c` and `y - b` are roots.
+  have hxcL : ℂ ∙ (x - a - b) ∈ L := by
+    have := span_reflect_mem hL hcc hcL hxL
+    have hcx : inner ℂ (-a - b) x = -1 := by
+      simp only [inner_sub_left, inner_neg_left, hax, hbx]; norm_num
+    rwa [hcx, show x - (-1 : ℂ) • (-a - b) = x - a - b by module] at this
+  have hycL : ℂ ∙ (y - a - b) ∈ L := by
+    have := span_reflect_mem hL hcc hcL hyL
+    have hcy : inner ℂ (-a - b) y = -1 := by
+      simp only [inner_sub_left, inner_neg_left, hay, hby]; norm_num
+    rwa [hcy, show y - (-1 : ℂ) • (-a - b) = y - a - b by module] at this
+  have hybL : ℂ ∙ (y - b) ∈ L := by
+    have := span_reflect_mem hL hbb hbL hyL
+    rwa [hby, one_smul] at this
+  refine ⟨fun h0 => ?_, fun h1 => ?_, fun h2 => ?_⟩
+  · rw [h0] at hxy
+    simp only [map_zero] at hxy
+    refine ⟨?_, ?_, ?_, ?_, ?_⟩
+    · have huu : inner ℂ (x - a - b) (x - a - b) = (2 : ℂ) := by
+        simp only [inner_sub_left, inner_sub_right, hxx, hax, hbx, hxa, hxb, haa, hab, hba, hbb]
+        norm_num
+      have := span_reflect_mem hL huu hxcL hybL
+      have huv : inner ℂ (x - a - b) (y - b) = -1 := by
+        simp only [inner_sub_left, inner_sub_right, hxy, hxb, hay, hab, hba, hby, hbb, haa]
+        norm_num
+      rw [huv, show y - b - (-1 : ℂ) • (x - a - b) = (-1 : ℂ) • (a + (2 : ℂ) • b - x - y) by
+        module] at this
+      rwa [Submodule.span_singleton_smul_eq (IsUnit.mk0 _ (by norm_num))] at this
+    all_goals simp only [inner_sub_left, inner_add_left, inner_smul_left, inner_neg_left, map_ofNat,
+      map_one, haa, hab, hba, hbb, hxa, hax, hxb, hbx, hya, hay, hyb, hby, hxx, hyy, hxy, ← hμ, h0]
+    all_goals norm_num
+  · rw [h1] at hxy
+    simp only [map_one] at hxy
+    refine ⟨?_, ?_, ?_⟩
+    · have := span_reflect_mem hL hyy hyL hxL
+      rwa [← hμ, h1, one_smul] at this
+    · simp only [inner_sub_left, hxa, hya]; norm_num
+    · simp only [inner_sub_left, hxb, hyb]; norm_num
+  · have hc := conj_eq_one_sub_of_sq_sub_add_one h2
+    have hμμ : starRingEnd ℂ μ * μ = 1 := by rw [hc]; linear_combination -h2
+    have hμ0 : μ ≠ 0 := by rintro h; rw [h] at h2; norm_num at h2
+    refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+    · have := span_reflect_mem hL hyy hyL hxL
+      rw [← hμ] at this
+      have := span_smul_mem hμ0 this
+      rwa [show μ • (x - μ • y) = μ • x + starRingEnd ℂ μ • y by
+        rw [hc]; linear_combination (norm := module) h2 • (-y)] at this
+    · simp only [inner_add_left, inner_smul_left, hxa, hya]; norm_num
+    · simp only [inner_add_left, inner_smul_left, hxb, hyb, hc, map_sub, map_one,
+        Complex.conj_conj]; ring
+    · have hww : inner ℂ (y - a - b) (y - a - b) = (2 : ℂ) := by
+        simp only [inner_sub_left, inner_sub_right, hyy, hay, hby, hya, hyb, haa, hab, hba, hbb]
+        norm_num
+      have := span_reflect_mem hL hww hycL hxL
+      have hwx : inner ℂ (y - a - b) x = -starRingEnd ℂ μ := by
+        simp only [inner_sub_left, ← hμ, hax, hbx, hc]; ring
+      rw [hwx] at this
+      have := span_smul_mem (neg_ne_zero.mpr hμ0) this
+      rwa [show -μ • (x - -starRingEnd ℂ μ • (y - a - b)) = a + b - μ • x - y by
+        linear_combination (norm := module) hμμ • (a + b - y)] at this
+    · simp only [inner_sub_left, inner_add_left, inner_smul_left, inner_neg_left, map_ofNat, map_one,
+        haa, hab, hba, hbb, hxa, hax, hxb, hbx, hya, hay, hyb, hby, hxx, hyy]
+      norm_num
+    · simp only [inner_sub_left, inner_add_left, inner_smul_left, inner_neg_left, map_ofNat, map_one,
+        haa, hab, hba, hbb, hxa, hax, hxb, hbx, hya, hay, hyb, hby, hxx, hyy]
+      ring
+
 end GoethalsSeidel
 
 end ComplexReflectionGroup

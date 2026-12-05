@@ -254,6 +254,124 @@ theorem orderOf_lineReflection_mul {a b : V} (ha : ‖a‖ = 1) (hb : ‖b‖ = 
     · intro h; exact_mod_cast h
     · intro h; exact_mod_cast h
 
+section Powers
+
+variable {a b : V}
+
+/-- For unit vectors `a`, `b` and `u = r_a r_b`, the images `u a`, `u b` lie in the span of `a`
+and `b`, and so does `u x - x` for every `x`. -/
+theorem lineReflection_mul_apply_left (ha : ‖a‖ = 1) (hb : ‖b‖ = 1) :
+    (lineReflection (ℂ ∙ a) * lineReflection (ℂ ∙ b)) a =
+      (4 * (inner ℂ a b * starRingEnd ℂ (inner ℂ a b)) - 1) • a -
+        (2 * starRingEnd ℂ (inner ℂ a b)) • b := by
+  have hp := lineReflection_apply_of_eq_span ha rfl
+  have hq := lineReflection_apply_of_eq_span hb rfl
+  have haa : inner ℂ a a = (1 : ℂ) := by rw [inner_self_eq_norm_sq_to_K, ha]; simp
+  have hba : inner ℂ b a = starRingEnd ℂ (inner ℂ a b) := (inner_conj_symm b a).symm
+  change lineReflection (ℂ ∙ a) (lineReflection (ℂ ∙ b) a) = _
+  rw [hq, hba, hp, inner_sub_right, inner_smul_right, haa]
+  module
+
+theorem lineReflection_mul_apply_right (ha : ‖a‖ = 1) (hb : ‖b‖ = 1) :
+    (lineReflection (ℂ ∙ a) * lineReflection (ℂ ∙ b)) b = -b + (2 * inner ℂ a b) • a := by
+  have hp := lineReflection_apply_of_eq_span ha rfl
+  have hq := lineReflection_apply_of_eq_span hb rfl
+  have hbb : inner ℂ b b = (1 : ℂ) := by rw [inner_self_eq_norm_sq_to_K, hb]; simp
+  change lineReflection (ℂ ∙ a) (lineReflection (ℂ ∙ b) b) = _
+  rw [hq, hbb, hp, inner_sub_right, inner_smul_right]
+  module
+
+theorem lineReflection_mul_apply_sub (ha : ‖a‖ = 1) (hb : ‖b‖ = 1) (x : V) :
+    ∃ s t : ℂ, (lineReflection (ℂ ∙ a) * lineReflection (ℂ ∙ b)) x - x = s • a + t • b := by
+  have hp := lineReflection_apply_of_eq_span ha rfl
+  have hq := lineReflection_apply_of_eq_span hb rfl
+  refine ⟨-2 * inner ℂ a (lineReflection (ℂ ∙ b) x), -2 * inner ℂ b x, ?_⟩
+  change lineReflection (ℂ ∙ a) (lineReflection (ℂ ∙ b) x) - x = _
+  rw [hp, hq]; module
+
+/-- `u = r_a r_b` satisfies `(u² - T u + 1)(u - 1) = 0` with `T = 4 |(a, b)|² - 2`: the operator
+`u - 1` maps into the span of `a` and `b`, on which `u` has trace `T` and determinant `1`. -/
+theorem lineReflection_mul_cayley (ha : ‖a‖ = 1) (hb : ‖b‖ = 1) (x : V) :
+    let u := lineReflection (ℂ ∙ a) * lineReflection (ℂ ∙ b)
+    u (u (u x)) - ((4 * ‖inner ℂ a b‖ ^ 2 - 1 : ℝ) : ℂ) • u (u x) +
+      ((4 * ‖inner ℂ a b‖ ^ 2 - 1 : ℝ) : ℂ) • u x - x = 0 := by
+  intro u
+  have hk : ((‖inner ℂ a b‖ : ℂ)) ^ 2 = inner ℂ a b * starRingEnd ℂ (inner ℂ a b) :=
+    (RCLike.mul_conj _).symm
+  obtain ⟨s, t, hst⟩ := lineReflection_mul_apply_sub ha hb x
+  have hua : u a = (4 * (inner ℂ a b * starRingEnd ℂ (inner ℂ a b)) - 1) • a -
+      (2 * starRingEnd ℂ (inner ℂ a b)) • b := lineReflection_mul_apply_left ha hb
+  have hub : u b = -b + (2 * inner ℂ a b) • a := lineReflection_mul_apply_right ha hb
+  have hux : u x = x + (s • a + t • b) := sub_eq_iff_eq_add'.mp hst
+  simp only [hux, map_add, map_smul, map_sub, map_neg, hua, hub]
+  push_cast
+  rw [hk]
+  module
+
+/-- If `a ⟂ b`, then `(r_a r_b)² = 1`. -/
+theorem lineReflection_mul_sq_of_inner_eq_zero (ha : ‖a‖ = 1) (hb : ‖b‖ = 1)
+    (h : inner ℂ a b = 0) : (lineReflection (ℂ ∙ a) * lineReflection (ℂ ∙ b)) ^ 2 = 1 := by
+  ext x
+  obtain ⟨s, t, hst⟩ := lineReflection_mul_apply_sub ha hb x
+  have hua := lineReflection_mul_apply_left ha hb
+  have hub := lineReflection_mul_apply_right ha hb
+  rw [h] at hua hub
+  have hux := sub_eq_iff_eq_add'.mp hst
+  change (lineReflection (ℂ ∙ a) * lineReflection (ℂ ∙ b))
+    ((lineReflection (ℂ ∙ a) * lineReflection (ℂ ∙ b)) x) = x
+  rw [hux]
+  simp only [map_add, map_smul, hua, hub, hux]
+  simp only [map_zero, mul_zero, zero_sub, zero_smul, sub_zero]
+  module
+
+/-- The powers of `u = r_a r_b` that are `1`, determined by `|(a, b)|²` (compare
+`orderOf_lineReflection_mul`, which assumes that `u` has finite order). -/
+theorem lineReflection_mul_pow_eq_one (ha : ‖a‖ = 1) (hb : ‖b‖ = 1) :
+    (‖inner ℂ a b‖ ^ 2 = 0 →
+      (lineReflection (ℂ ∙ a) * lineReflection (ℂ ∙ b)) ^ 2 = 1) ∧
+    (‖inner ℂ a b‖ ^ 2 = 1 / 4 →
+      (lineReflection (ℂ ∙ a) * lineReflection (ℂ ∙ b)) ^ 3 = 1) ∧
+    (‖inner ℂ a b‖ ^ 2 = 1 / 2 →
+      (lineReflection (ℂ ∙ a) * lineReflection (ℂ ∙ b)) ^ 4 = 1) ∧
+    (‖inner ℂ a b‖ ^ 2 = (3 + √5) / 8 ∨ ‖inner ℂ a b‖ ^ 2 = (3 - √5) / 8 →
+      (lineReflection (ℂ ∙ a) * lineReflection (ℂ ∙ b)) ^ 5 = 1) := by
+  set u := lineReflection (ℂ ∙ a) * lineReflection (ℂ ∙ b)
+  set S : ℂ := ((4 * ‖inner ℂ a b‖ ^ 2 - 1 : ℝ) : ℂ) with hSdef
+  have Z : ∀ x, u (u (u x)) - S • u (u x) + S • u x - x = 0 := lineReflection_mul_cayley ha hb
+  have h3 : ∀ x, (u ^ 3) x = u (u (u x)) := fun x => by
+    simp only [pow_succ, pow_zero, one_mul]; rfl
+  have h4 : ∀ x, (u ^ 4) x = u (u (u (u x))) := fun x => by
+    simp only [pow_succ, pow_zero, one_mul]; rfl
+  have h5 : ∀ x, (u ^ 5) x = u (u (u (u (u x)))) := fun x => by
+    simp only [pow_succ, pow_zero, one_mul]; rfl
+  refine ⟨fun h => lineReflection_mul_sq_of_inner_eq_zero ha hb (by simpa using h), ?_, ?_, ?_⟩
+  · intro h
+    have hS : S = 0 := by rw [hSdef, h]; norm_num
+    ext x
+    rw [h3]
+    change _ = x
+    linear_combination (norm := module) Z x + hS • (u (u x) - u x)
+  · intro h
+    have hS : S = 1 := by rw [hSdef, h]; norm_num
+    ext x
+    rw [h4]
+    change _ = x
+    linear_combination (norm := module) Z x + Z (u x) +
+      hS • (u (u (u x)) - u (u x) + u (u x) - u x)
+  · intro h
+    have hS : S ^ 2 - S - 1 = 0 := by
+      have hs : √5 ^ 2 = 5 := Real.sq_sqrt (by norm_num)
+      have : (4 * ‖inner ℂ a b‖ ^ 2 - 1) ^ 2 - (4 * ‖inner ℂ a b‖ ^ 2 - 1) - 1 = 0 := by
+        rcases h with h | h <;> rw [h] <;> nlinarith
+      rw [hSdef]; exact_mod_cast this
+    ext x
+    rw [h5]
+    change _ = x
+    linear_combination (norm := module) Z (u (u x)) + S • Z (u x) + Z x +
+      hS • (u (u (u x)) - u (u x))
+
+end Powers
+
 section LineSystems
 
 /-- A *line system*: a set of one-dimensional subspaces [LT, Definition 7.1]. -/

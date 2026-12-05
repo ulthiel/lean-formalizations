@@ -114,6 +114,163 @@ theorem finite_latticeRoots (hΛ : IsIntegralLattice O Λ)
         _ = 1 := by norm_num
     linarith
 
+section KSystems
+
+omit [FiniteDimensional ℂ V] in
+/-- Scaling by `1/√2` turns vectors of norm `√2` into unit vectors spanning the same lines. -/
+theorem scale_inv_sqrt_two :
+    (∀ v : V, inner ℂ v v = (2 : ℂ) → ‖((√2 : ℝ) : ℂ)⁻¹ • v‖ = 1) ∧
+    (∀ v : V, (ℂ ∙ ((√2 : ℝ) : ℂ)⁻¹ • v) = ℂ ∙ v) ∧
+    (∀ a b : V, ‖inner ℂ (((√2 : ℝ) : ℂ)⁻¹ • a) (((√2 : ℝ) : ℂ)⁻¹ • b)‖ ^ 2 =
+      ‖inner ℂ a b‖ ^ 2 / 4) := by
+  have hs : √2 ^ 2 = 2 := Real.sq_sqrt (by norm_num)
+  have hs0 : (√2 : ℝ) ≠ 0 := by positivity
+  refine ⟨fun v hv => ?_, fun v => ?_, fun a b => ?_⟩
+  · have hv' : ‖v‖ ^ 2 = 2 := by
+      have := congrArg Complex.re hv
+      rw [inner_self_eq_norm_sq_to_K] at this
+      simpa [← Complex.ofReal_pow] using this
+    rw [norm_smul, norm_inv, Complex.norm_real, Real.norm_of_nonneg (Real.sqrt_nonneg 2),
+      show ‖v‖ = √2 by rw [← Real.sqrt_sq (norm_nonneg v), hv']]
+    field_simp
+  · exact Submodule.span_singleton_smul_eq (IsUnit.mk0 _ (by simpa using hs0)) v
+  · rw [inner_smul_left, inner_smul_right, norm_mul, norm_mul, RCLike.norm_conj]
+    simp only [norm_inv, Complex.norm_real, Real.norm_of_nonneg (Real.sqrt_nonneg 2)]
+    field_simp
+    rw [show √2 ^ 4 = (√2 ^ 2) ^ 2 by ring, hs]; ring
+
+/-- For vectors `a`, `b` of norm `√2`, the power of `r_a r_b` that is `1` is determined by
+`|(a, b)|²` ([LT, Lemma 7.7], for roots of norm `√2`). -/
+theorem lineReflection_mul_pow_of_inner_self_eq_two {a b : V} (ha : inner ℂ a a = (2 : ℂ))
+    (hb : inner ℂ b b = (2 : ℂ)) :
+    (‖inner ℂ a b‖ ^ 2 = 0 → (lineReflection (ℂ ∙ a) * lineReflection (ℂ ∙ b)) ^ 2 = 1) ∧
+    (‖inner ℂ a b‖ ^ 2 = 1 → (lineReflection (ℂ ∙ a) * lineReflection (ℂ ∙ b)) ^ 3 = 1) ∧
+    (‖inner ℂ a b‖ ^ 2 = 2 → (lineReflection (ℂ ∙ a) * lineReflection (ℂ ∙ b)) ^ 4 = 1) ∧
+    (‖inner ℂ a b‖ ^ 2 = (3 + √5) / 2 ∨ ‖inner ℂ a b‖ ^ 2 = (3 - √5) / 2 →
+      (lineReflection (ℂ ∙ a) * lineReflection (ℂ ∙ b)) ^ 5 = 1) := by
+  obtain ⟨hnorm, hspan, hinner⟩ := scale_inv_sqrt_two (V := V)
+  have key := lineReflection_mul_pow_eq_one (hnorm a ha) (hnorm b hb)
+  rw [hspan, hspan, hinner] at key
+  refine ⟨fun h => key.1 (by simp [h]), fun h => key.2.1 (by rw [h]),
+    fun h => key.2.2.1 (by rw [h]; norm_num), fun h => key.2.2.2 ?_⟩
+  rcases h with h | h
+  · left; rw [h]; ring
+  · right; rw [h]; ring
+
+/-- For vectors `a`, `b` of norm `√2`, the order of `r_a r_b` is `3`, `4` or `5` if `|(a, b)|²`
+is `1`, `2` or `(3 ± √5)/2` ([LT, Lemma 7.7]). -/
+theorem orderOf_lineReflection_mul_of_inner_self_eq_two {a b : V}
+    (ha : inner ℂ a a = (2 : ℂ)) (hb : inner ℂ b b = (2 : ℂ)) :
+    (‖inner ℂ a b‖ ^ 2 = 1 → orderOf (lineReflection (ℂ ∙ a) * lineReflection (ℂ ∙ b)) = 3) ∧
+    (‖inner ℂ a b‖ ^ 2 = 2 → orderOf (lineReflection (ℂ ∙ a) * lineReflection (ℂ ∙ b)) = 4) ∧
+    (‖inner ℂ a b‖ ^ 2 = (3 + √5) / 2 ∨ ‖inner ℂ a b‖ ^ 2 = (3 - √5) / 2 →
+      orderOf (lineReflection (ℂ ∙ a) * lineReflection (ℂ ∙ b)) = 5) := by
+  obtain ⟨hnorm, hspan, hinner⟩ := scale_inv_sqrt_two (V := V)
+  have hpow := lineReflection_mul_pow_of_inner_self_eq_two ha hb
+  have h77 := fun hfin => orderOf_lineReflection_mul (hnorm a ha) (hnorm b hb) hfin
+  simp only [hspan, hinner] at h77
+  refine ⟨fun h => ?_, fun h => ?_, fun h => ?_⟩
+  · exact ((h77 (isOfFinOrder_iff_pow_eq_one.mpr ⟨3, by norm_num, hpow.2.1 h⟩)).2.1).mpr
+      (by rw [h])
+  · exact ((h77 (isOfFinOrder_iff_pow_eq_one.mpr ⟨4, by norm_num, hpow.2.2.1 h⟩)).2.2.1).mpr
+      (by rw [h]; norm_num)
+  · refine ((h77 (isOfFinOrder_iff_pow_eq_one.mpr ⟨5, by norm_num, hpow.2.2.2 h⟩)).2.2.2).mpr ?_
+    rcases h with h | h
+    · left; rw [h]; ring
+    · right; rw [h]; ring
+
+omit [FiniteDimensional ℂ V] in
+/-- Cauchy–Schwarz for vectors of norm `√2`: `|(a, b)|² ≤ 4`, with equality only if `a` and `b`
+span the same line. -/
+theorem norm_inner_sq_le_four {a b : V} (ha : inner ℂ a a = (2 : ℂ)) (hb : inner ℂ b b = (2 : ℂ)) :
+    ‖inner ℂ a b‖ ^ 2 ≤ 4 ∧ (‖inner ℂ a b‖ ^ 2 = 4 → (ℂ ∙ a) = ℂ ∙ b) := by
+  have hn : ∀ v : V, inner ℂ v v = (2 : ℂ) → ‖v‖ ^ 2 = 2 := fun v hv => by
+    have := congrArg Complex.re hv
+    rw [inner_self_eq_norm_sq_to_K] at this
+    simpa [← Complex.ofReal_pow] using this
+  have ha' := hn a ha
+  have hb' := hn b hb
+  have hab : ‖a‖ * ‖b‖ = 2 := by
+    rw [← Real.sqrt_sq (norm_nonneg a), ← Real.sqrt_sq (norm_nonneg b), ha', hb',
+      ← Real.sqrt_mul (by norm_num)]
+    rw [show (2 : ℝ) * 2 = 2 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
+  have hcs := norm_inner_le_norm (𝕜 := ℂ) a b
+  refine ⟨by nlinarith [norm_nonneg (inner ℂ a b)], fun h => ?_⟩
+  have h2 : ‖inner ℂ a b‖ = ‖a‖ * ‖b‖ := by
+    rw [hab]; nlinarith [norm_nonneg (inner ℂ a b)]
+  have ha0 : a ≠ 0 := by rintro rfl; simp at ha
+  have hb0 : b ≠ 0 := by rintro rfl; simp at hb
+  obtain ⟨r, hr, rfl⟩ := (norm_inner_eq_norm_iff ha0 hb0).mp h2
+  exact (Submodule.span_singleton_smul_eq (IsUnit.mk0 _ hr) a).symm
+
+/-- The line system of an integral lattice is a `k`-system as soon as, for all roots `a`, `b`,
+some power `(r_a r_b)^m` with `0 < m ≤ k` is `1`, and `r_a r_b` has order `k` for some pair. -/
+theorem isKSystem_latticeLines {O : Subring ℂ} {Λ : Set V} (hΛ : IsIntegralLattice O Λ) (k : ℕ)
+    (hpow : ∀ a ∈ latticeRoots Λ, ∀ b ∈ latticeRoots Λ, ∃ m, 0 < m ∧ m ≤ k ∧
+      (lineReflection (ℂ ∙ a) * lineReflection (ℂ ∙ b)) ^ m = 1)
+    (hex : ∃ a ∈ latticeRoots Λ, ∃ b ∈ latticeRoots Λ,
+      orderOf (lineReflection (ℂ ∙ a) * lineReflection (ℂ ∙ b)) = k) :
+    IsKSystem k (latticeLines Λ) := by
+  refine ⟨isLineSystem_latticeLines, isStarClosed_latticeLines hΛ, ?_, ?_⟩
+  · rintro _ ⟨a, ha, rfl⟩ _ ⟨b, hb, rfl⟩
+    obtain ⟨m, hm, hmk, hpm⟩ := hpow a ha b hb
+    exact ⟨isOfFinOrder_iff_pow_eq_one.mpr ⟨m, hm, hpm⟩, (orderOf_le_of_pow_eq_one hm hpm).trans hmk⟩
+  · obtain ⟨a, ha, b, hb, h⟩ := hex
+    exact ⟨_, ⟨a, ha, rfl⟩, _, ⟨b, hb, rfl⟩, h⟩
+
+/-- For roots `a`, `b` of an integral lattice, the possible values `0`, `1`, `4` of `|(a, b)|²`
+give a power `(r_a r_b)^m = 1` with `0 < m ≤ 3`. -/
+theorem exists_pow_eq_one_of_three {a b : V} (ha : inner ℂ a a = (2 : ℂ))
+    (hb : inner ℂ b b = (2 : ℂ))
+    (h : ‖inner ℂ a b‖ ^ 2 = 0 ∨ ‖inner ℂ a b‖ ^ 2 = 1 ∨ ‖inner ℂ a b‖ ^ 2 = 4) :
+    ∃ m, 0 < m ∧ m ≤ 3 ∧ (lineReflection (ℂ ∙ a) * lineReflection (ℂ ∙ b)) ^ m = 1 := by
+  have key := lineReflection_mul_pow_of_inner_self_eq_two ha hb
+  rcases h with h | h | h
+  · exact ⟨2, by norm_num, by norm_num, key.1 h⟩
+  · exact ⟨3, by norm_num, le_rfl, key.2.1 h⟩
+  · refine ⟨1, by norm_num, by norm_num, ?_⟩
+    rw [(norm_inner_sq_le_four ha hb).2 h, pow_one]
+    exact mul_eq_one_iff_eq_inv.mpr (lineReflection_inv _).symm
+
+/-- Over `ℤ`, the line system of an integral lattice is a `3`-system as soon as two roots have
+inner product `±1`: the inner product of two roots is an integer of absolute value at most `2`. -/
+theorem isKSystem_three_of_bot {Λ : Set V} (hΛ : IsIntegralLattice ⊥ Λ)
+    (hex : ∃ a ∈ latticeRoots Λ, ∃ b ∈ latticeRoots Λ, ‖inner ℂ a b‖ ^ 2 = 1) :
+    IsKSystem 3 (latticeLines Λ) := by
+  refine isKSystem_latticeLines hΛ 3 ?_ ?_
+  · rintro a ⟨haΛ, ha⟩ b ⟨hbΛ, hb⟩
+    refine exists_pow_eq_one_of_three ha hb ?_
+    obtain ⟨n, hn⟩ := Subring.mem_bot.mp (hΛ.inner_mem _ haΛ _ hbΛ)
+    have hle := (norm_inner_sq_le_four ha hb).1
+    rw [← hn, Complex.norm_intCast] at hle ⊢
+    have hle' : n ^ 2 ≤ 4 := by
+      have : ((n : ℝ)) ^ 2 ≤ 4 := by simpa [sq_abs] using hle
+      exact_mod_cast this
+    have : -2 ≤ n ∧ n ≤ 2 := ⟨by nlinarith, by nlinarith⟩
+    obtain ⟨h1, h2⟩ := this
+    simp only [sq_abs]
+    interval_cases n <;> norm_num
+  · obtain ⟨a, ha, b, hb, h⟩ := hex
+    exact ⟨a, ha, b, hb, (orderOf_lineReflection_mul_of_inner_self_eq_two ha.2 hb.2).1 h⟩
+
+/-- For roots `a`, `b` of an integral lattice, the values `0`, `1`, `2`, `4` of `|(a, b)|²`
+give a power `(r_a r_b)^m = 1` with `0 < m ≤ 4`. -/
+theorem exists_pow_eq_one_of_four {a b : V} (ha : inner ℂ a a = (2 : ℂ))
+    (hb : inner ℂ b b = (2 : ℂ))
+    (h : ‖inner ℂ a b‖ ^ 2 = 0 ∨ ‖inner ℂ a b‖ ^ 2 = 1 ∨ ‖inner ℂ a b‖ ^ 2 = 2 ∨
+      ‖inner ℂ a b‖ ^ 2 = 4) :
+    ∃ m, 0 < m ∧ m ≤ 4 ∧ (lineReflection (ℂ ∙ a) * lineReflection (ℂ ∙ b)) ^ m = 1 := by
+  have key := lineReflection_mul_pow_of_inner_self_eq_two ha hb
+  rcases h with h | h | h | h
+  · exact ⟨2, by norm_num, by norm_num, key.1 h⟩
+  · exact ⟨3, by norm_num, by norm_num, key.2.1 h⟩
+  · exact ⟨4, by norm_num, le_rfl, key.2.2.1 h⟩
+  · refine ⟨1, by norm_num, by norm_num, ?_⟩
+    rw [(norm_inner_sq_le_four ha hb).2 h, pow_one]
+    exact mul_eq_one_iff_eq_inv.mpr (lineReflection_inv _).symm
+
+end KSystems
+
 section Constructions
 
 /-- Positive real integers are at least `1`. -/
@@ -795,6 +952,187 @@ theorem h3Lines_spec {e : Fin 4 → V} (he : Orthonormal ℂ e) :
   ⟨isLineSystem_latticeLines,
     isStarClosed_latticeLines ((isIntegralLattice_h4Lattice he).orthLattice _),
     (finite_latticeRoots_h4Lattice he).subset fun _ hv => ⟨hv.1.1, hv.2⟩⟩
+
+omit [FiniteDimensional ℂ V] in
+/-- For an orthonormal family and `i ≠ j`, the vector `e i - e j` lies in every lattice
+`dLattice O π e`. -/
+theorem sub_mem_dLattice {ι : Type*} [Fintype ι] [DecidableEq ι] {O : Subring ℂ} (π : ℂ)
+    (e : ι → V) (i j : ι) : e i - e j ∈ dLattice O π e := by
+  refine ⟨Pi.single i 1 + Pi.single j (-1), fun k => ?_, ⟨0, O.zero_mem, ?_⟩, ?_⟩
+  · refine O.add_mem ?_ ?_ <;> rw [Pi.single_apply] <;> split_ifs
+    exacts [O.one_mem, O.zero_mem, O.neg_mem O.one_mem, O.zero_mem]
+  · simp [Finset.sum_add_distrib, Finset.sum_pi_single']
+  · simp [add_smul, Finset.sum_add_distrib, Pi.single_apply, ite_smul, sub_eq_add_neg]
+
+omit [FiniteDimensional ℂ V] in
+theorem inner_sub_sub_of_orthonormal {ι : Type*} [DecidableEq ι] {e : ι → V} (he : Orthonormal ℂ e) (i j k l : ι) :
+    inner ℂ (e i - e j) (e k - e l) = (if i = k then 1 else 0) - (if i = l then 1 else 0) -
+      (if j = k then 1 else 0) + (if j = l then 1 else 0) := by
+  have hee : ∀ i j, inner ℂ (e i) (e j) = if i = j then (1 : ℂ) else 0 := fun i j =>
+    orthonormal_iff_ite.mp he i j
+  rw [inner_sub_left, inner_sub_right, inner_sub_right, hee, hee, hee, hee]
+  ring
+
+/-- [LT, §7.6.1] `E_8` is a `3`-system. -/
+theorem isKSystem_e8Lines {e : Fin 8 → V} (he : Orthonormal ℂ e) :
+    IsKSystem 3 (latticeLines (e8Lattice e)) := by
+  refine isKSystem_three_of_bot (isIntegralLattice_e8Lattice he) ?_
+  have hmem : ∀ i j : Fin 8, e i - e j ∈ e8Lattice e := fun i j =>
+    ⟨_, sub_mem_dLattice 2 e i j, 0, Subring.zero_mem _, by simp⟩
+  refine ⟨e 0 - e 1, ⟨hmem 0 1, ?_⟩, e 1 - e 2, ⟨hmem 1 2, ?_⟩, ?_⟩ <;>
+    rw [inner_sub_sub_of_orthonormal he] <;> norm_num
+
+/-- [LT, §7.6.1] `E_7` is a `3`-system. -/
+theorem isKSystem_e7Lines {e : Fin 8 → V} (he : Orthonormal ℂ e) :
+    IsKSystem 3 (latticeLines (e7Lattice e)) := by
+  refine isKSystem_three_of_bot ((isIntegralLattice_e8Lattice he).orthLattice _) ?_
+  have hmem : ∀ i j : Fin 8, e i - e j ∈ e7Lattice e := fun i j => by
+    refine ⟨⟨_, sub_mem_dLattice 2 e i j, 0, Subring.zero_mem _, by simp⟩, ?_⟩
+    rintro _ rfl
+    have hee : ∀ i j, inner ℂ (e i) (e j) = if i = j then (1 : ℂ) else 0 := fun i j =>
+      orthonormal_iff_ite.mp he i j
+    rw [sum_inner]
+    simp [inner_smul_left, inner_sub_right, hee, Finset.sum_sub_distrib]
+  refine ⟨e 0 - e 1, ⟨hmem 0 1, ?_⟩, e 1 - e 2, ⟨hmem 1 2, ?_⟩, ?_⟩ <;>
+    rw [inner_sub_sub_of_orthonormal he] <;> norm_num
+
+/-- [LT, §7.6.1] `E_6` is a `3`-system. -/
+theorem isKSystem_e6Lines {e : Fin 8 → V} (he : Orthonormal ℂ e) :
+    IsKSystem 3 (latticeLines (e6Lattice e)) := by
+  refine isKSystem_three_of_bot ((isIntegralLattice_e8Lattice he).orthLattice _) ?_
+  have hmem : ∀ i j : Fin 8, 2 < i → 2 < j → e i - e j ∈ e6Lattice e := fun i j hi hj => by
+    refine ⟨⟨_, sub_mem_dLattice 2 e i j, 0, Subring.zero_mem _, by simp⟩, ?_⟩
+    have h0i : (0 : Fin 8) ≠ i := fun h => by subst h; exact absurd hi (by decide)
+    have h1i : (1 : Fin 8) ≠ i := fun h => by subst h; exact absurd hi (by decide)
+    have h2i : (2 : Fin 8) ≠ i := fun h => by subst h; exact absurd hi (by decide)
+    have h0j : (0 : Fin 8) ≠ j := fun h => by subst h; exact absurd hj (by decide)
+    have h1j : (1 : Fin 8) ≠ j := fun h => by subst h; exact absurd hj (by decide)
+    have h2j : (2 : Fin 8) ≠ j := fun h => by subst h; exact absurd hj (by decide)
+    rintro _ (rfl | rfl) <;> rw [inner_sub_sub_of_orthonormal he] <;>
+      simp [h0i, h1i, h2i, h0j, h1j, h2j]
+  refine ⟨e 3 - e 4, ⟨hmem 3 4 (by decide) (by decide), ?_⟩, e 4 - e 5,
+    ⟨hmem 4 5 (by decide) (by decide), ?_⟩, ?_⟩ <;>
+    rw [inner_sub_sub_of_orthonormal he] <;> norm_num
+
+/-- The squared absolute value of `a + b α ∈ ℤ[α]` is the integer `a² + p a b - q b²`. -/
+theorem norm_sq_quadraticInt {α : ℂ} {p q : ℤ} (hα : α ^ 2 = p * α + q)
+    (hc : starRingEnd ℂ α = p - α) (a b : ℤ) :
+    ‖(a : ℂ) + b * α‖ ^ 2 = ((a ^ 2 + p * a * b - q * b ^ 2 : ℤ) : ℝ) := by
+  have h : ((‖(a : ℂ) + b * α‖ ^ 2 : ℝ) : ℂ) = ((a ^ 2 + p * a * b - q * b ^ 2 : ℤ) : ℂ) := by
+    push_cast
+    rw [← Complex.conj_mul']
+    simp only [map_add, map_mul, map_intCast, hc]
+    linear_combination (-(b : ℂ) ^ 2) * hα
+  exact_mod_cast h
+
+/-- Over `ℤ[α]` with `α` not real, the line system of an integral lattice is a `4`-system if
+`3` is not a value of the norm form and two roots have `|(a, b)|² = 2`. -/
+theorem isKSystem_four_of_quadraticInt {α : ℂ} {p q : ℤ} {hα : α ^ 2 = p * α + q}
+    (hc : starRingEnd ℂ α = p - α) {Λ : Set V}
+    (hΛ : IsIntegralLattice (quadraticInt α p q hα) Λ)
+    (h3 : ∀ a b : ℤ, a ^ 2 + p * a * b - q * b ^ 2 ≠ 3)
+    (hex : ∃ a ∈ latticeRoots Λ, ∃ b ∈ latticeRoots Λ, ‖inner ℂ a b‖ ^ 2 = 2) :
+    IsKSystem 4 (latticeLines Λ) := by
+  refine isKSystem_latticeLines hΛ 4 ?_ ?_
+  · rintro a ⟨haΛ, ha⟩ b ⟨hbΛ, hb⟩
+    refine exists_pow_eq_one_of_four ha hb ?_
+    obtain ⟨x, y, hxy⟩ := hΛ.inner_mem _ haΛ _ hbΛ
+    have hle := (norm_inner_sq_le_four ha hb).1
+    rw [hxy, norm_sq_quadraticInt hα hc] at hle ⊢
+    set n := x ^ 2 + p * x * y - q * y ^ 2
+    have hn0 : (0 : ℝ) ≤ n := by
+      rw [← norm_sq_quadraticInt hα hc]; positivity
+    have h0 : 0 ≤ n := by exact_mod_cast hn0
+    have h4 : n ≤ 4 := by exact_mod_cast hle
+    have hn3 : n ≠ 3 := h3 x y
+    interval_cases n <;> first | exact absurd rfl hn3 | norm_num
+  · obtain ⟨a, ha, b, hb, h⟩ := hex
+    exact ⟨a, ha, b, hb, (orderOf_lineReflection_mul_of_inner_self_eq_two ha.2 hb.2).2.1 h⟩
+
+/-- [LT, §7.6.2] `O_4` is a `4`-system. -/
+theorem isKSystem_o4Lines {e : Fin 4 → V} (he : Orthonormal ℂ e) :
+    IsKSystem 4 (latticeLines (o4Lattice e)) := by
+  have hee : ∀ i j, inner ℂ (e i) (e j) = if i = j then (1 : ℂ) else 0 := fun i j =>
+    orthonormal_iff_ite.mp he i j
+  refine isKSystem_four_of_quadraticInt (by simp) (isIntegralLattice_o4Lattice he) ?_ ?_
+  · intro a b h0
+    have h : a ^ 2 + b ^ 2 = 3 := by linear_combination h0
+    have ha : -1 ≤ a ∧ a ≤ 1 := ⟨by nlinarith, by nlinarith⟩
+    have hb : -1 ≤ b ∧ b ≤ 1 := ⟨by nlinarith, by nlinarith⟩
+    obtain ⟨ha1, ha2⟩ := ha
+    obtain ⟨hb1, hb2⟩ := hb
+    interval_cases a <;> interval_cases b <;> omega
+  · -- The roots `e₀ - e₁` and `(1 + i) e₀`.
+    have hI : (1 + Complex.I) ∈ gaussian := gaussian.add_mem gaussian.one_mem self_mem_quadraticInt
+    refine ⟨e 0 - e 1, ⟨⟨_, sub_mem_dLattice _ e 0 1, 0, gaussian.zero_mem, by simp⟩, ?_⟩,
+      (1 + Complex.I) • e 0, ⟨⟨(1 + Complex.I) • e 0, ⟨Pi.single 0 (1 + Complex.I), fun k => ?_,
+        ⟨1, gaussian.one_mem, by simp [Finset.sum_pi_single']⟩, by
+          simp [Pi.single_apply, ite_smul]⟩, 0, gaussian.zero_mem, by simp⟩, ?_⟩, ?_⟩
+    · rw [inner_sub_sub_of_orthonormal he]; norm_num
+    · rw [Pi.single_apply]; split_ifs
+      exacts [hI, gaussian.zero_mem]
+    · rw [inner_smul_left, inner_smul_right, hee]
+      simp only [ite_true, mul_one, map_add, map_one, Complex.conj_I]
+      linear_combination (-1 : ℂ) * Complex.I_sq
+    · rw [inner_smul_right, inner_sub_left, hee, hee]
+      simp only [ite_true, show (1 : Fin 4) ≠ 0 by decide, ite_false, sub_zero, mul_one]
+      rw [Complex.sq_norm, Complex.normSq_apply]
+      norm_num
+
+/-- [LT, §7.6.2] `J_3^{(4)}` is a `4`-system. -/
+theorem isKSystem_j3Lines {e : Fin 3 → V} (he : Orthonormal ℂ e) :
+    IsKSystem 4 (latticeLines (j3Lattice e)) := by
+  have hee : ∀ i j, inner ℂ (e i) (e j) = if i = j then (1 : ℂ) else 0 := fun i j =>
+    orthonormal_iff_ite.mp he i j
+  have hlm := lam_mul_conj
+  refine isKSystem_four_of_quadraticInt (by rw [conj_lam]; push_cast; ring)
+    (isIntegralLattice_j3Lattice he) ?_ ?_
+  · intro a b h0
+    -- `4 (a² - a b + 2 b²) = (2a - b)² + 7 b²`, and `12` is not of this form.
+    have h : (2 * a - b) ^ 2 + 7 * b ^ 2 = 12 := by linear_combination 4 * h0
+    have hb : -1 ≤ b ∧ b ≤ 1 := ⟨by nlinarith, by nlinarith⟩
+    have ha : -2 ≤ a ∧ a ≤ 2 := ⟨by nlinarith, by nlinarith⟩
+    obtain ⟨hb1, hb2⟩ := hb
+    obtain ⟨ha1, ha2⟩ := ha
+    interval_cases a <;> interval_cases b <;> omega
+  · -- The roots `(λ² / 2) (e₀ - e₂)` and `½ (λ e₀ + λ e₁ + 2 e₂)`.
+    set c : ℂ := lam ^ 2 / 2
+    set h : V := (lam / 2) • e 0 + (lam / 2) • e 1 + e 2
+    have hc : starRingEnd ℂ c * c = 1 := by
+      simp only [c, map_div₀, map_pow, conj_lam, map_ofNat]
+      rw [div_mul_div_comm, ← mul_pow, mul_comm (-1 - lam), hlm]; norm_num
+    have hr : c • e 0 - c • e 2 ∈ j3Lattice e :=
+      ⟨_, sub_mem_dLattice (-1 - lam) (fun i => c • e i) 0 2, 0, lamRing.zero_mem, by simp⟩
+    have hh : h ∈ j3Lattice e :=
+      ⟨0, ⟨0, fun _ => lamRing.zero_mem, ⟨0, lamRing.zero_mem, by simp⟩, by simp⟩, 1,
+        lamRing.one_mem, by simp [h]⟩
+    have h01 : (0 : Fin 3) ≠ 1 := by decide
+    have h02 : (0 : Fin 3) ≠ 2 := by decide
+    have h12 : (1 : Fin 3) ≠ 2 := by decide
+    refine ⟨c • e 0 - c • e 2, ⟨hr, ?_⟩, h, ⟨hh, ?_⟩, ?_⟩
+    · simp only [inner_sub_left, inner_sub_right, inner_smul_left, inner_smul_right, hee,
+        h01, h02, h01.symm, h02.symm, ite_true, ite_false]
+      linear_combination 2 * hc
+    · simp only [h, inner_add_left, inner_add_right, inner_smul_left, inner_smul_right, hee,
+        h01, h02, h12, h01.symm, h02.symm, h12.symm, ite_true, ite_false, map_div₀, conj_lam,
+        map_ofNat]
+      linear_combination (1 / 2 : ℂ) * hlm
+    · have hval : inner ℂ (c • e 0 - c • e 2) h = starRingEnd ℂ c * (lam / 2 - 1) := by
+        simp only [h, inner_sub_left, inner_add_right, inner_smul_left, inner_smul_right, hee,
+          h01, h02, h12, h01.symm, h02.symm, h12.symm, ite_true, ite_false]
+        ring
+      rw [hval, norm_mul, RCLike.norm_conj, mul_pow]
+      have hc1 : ‖c‖ ^ 2 = 1 := by
+        have : ((‖c‖ ^ 2 : ℝ) : ℂ) = 1 := by push_cast; rw [← Complex.conj_mul', hc]
+        exact_mod_cast this
+      have hl : ‖lam / 2 - 1‖ ^ 2 = 2 := by
+        have : ((‖lam / 2 - 1‖ ^ 2 : ℝ) : ℂ) = 2 := by
+          push_cast
+          rw [← Complex.conj_mul']
+          simp only [map_sub, map_div₀, conj_lam, map_ofNat, map_one]
+          linear_combination (1 / 4 : ℂ) * hlm
+        exact_mod_cast this
+      rw [hc1, hl, one_mul]
 
 end Constructions
 

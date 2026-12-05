@@ -318,7 +318,13 @@ The order of $r_ar_b$ in terms of $|(a,b)|^2$.
 
 Lehrer and Taylor normalize roots to $(a,a)=2$, for which these values are multiplied by $4$.
 They state the lemma for a "given integer" as the order of $r_ar_b$; we assume that the order is
-finite.
+finite. Conversely, if $|(a,b)|^2$ is one of these values, then $r_ar_b$ has finite order: the
+operator $u=r_ar_b$ satisfies $(u^2-Tu+1)(u-1)=0$ with $T=4|(a,b)|^2-2$, because $u-1$ maps into
+the span of $a$ and $b$, on which $u$ has trace $T$ and determinant $1$.
+
+```lean-decl
+ComplexReflectionGroup.lineReflection_mul_pow_eq_one
+```
 
 For a reflection $r$, the line spanned by its roots is the image of $1-r$. Let $L(G)$ be the set
 of these lines for the reflections of a group $G$.
@@ -568,11 +574,17 @@ with $(a,x)=0$ and $(b,x)=1$; $\Gamma_b$ and $\Gamma_c$ are defined by cyclic pe
 $x\in\Gamma_a$, the reflection $r_c$ maps $x$ to $x+c\in\Gamma_b$ and $r_b$ maps $x$ to
 $x-b\in\Gamma_c$ [lehrer2009unitary; Lemma 7.15](@cite). If a $3$-system contains the lines of
 $a$, $b$ and of distinct roots $x,y\in\Gamma_a$, then $(x,y)\in\{0,1,-\omega,-\omega^2\}$ for a
-primitive cube root of unity $\omega$ [lehrer2009unitary; Lemma 7.19](@cite).
+primitive cube root of unity $\omega$ [lehrer2009unitary; Lemma 7.19](@cite). Put $\mu=(x,y)$.
+If $\mu=0$, then $b-c-x-y$ is a root in $\Gamma_a$ orthogonal to $x$ and $y$; if $\mu=1$, then
+$x-y$ is a root orthogonal to $a$ and $b$; if $\mu\in\{-\omega,-\omega^2\}$, then
+$\mu x+\bar\mu y$ is a root in $\Gamma_a$, and $a+b-\mu x-y$ is a root with inner products $1$,
+$-\bar\mu$, $-\mu$ with $a$, $b$, $c$. Each of these roots arises from $x$, $y$, $a$, $b$ by at
+most two reflections.
 
 ```lean-decl
 ComplexReflectionGroup.goethalsSeidel_rc_rb
 ComplexReflectionGroup.inner_mem_of_goethalsSeidel
+ComplexReflectionGroup.goethalsSeidel_roots
 ```
 
 ```result
@@ -588,8 +600,8 @@ source: lehrer2009unitary
 item: Lemma 7.19
 status: partly formalized
 
-The inner products of roots in $\Gamma_a$. The statement on the star-closure of $a,b,x,y$ is not
-formalized.
+The inner products of roots in $\Gamma_a$ and the roots in (i)–(iii). Not formalized: the linear
+independence of $a,b,x,y$ and the identification of their star-closure.
 ```
 
 Lehrer and Taylor use a form that is linear in the first argument; in the Lean statements
@@ -703,12 +715,29 @@ ComplexReflectionGroup.h4Lines_spec
 ComplexReflectionGroup.h3Lines_spec
 ```
 
+For two roots $a,b$ of an integral lattice, $(a,b)\in O$ and $|(a,b)|^2\le4$, with equality
+only if $a$ and $b$ span the same line. Over $\mathbb Z$ this leaves $|(a,b)|^2\in\{0,1,4\}$, so
+the line systems $E_6$, $E_7$ and $E_8$ are $3$-systems. Over $\mathbb Z[i]$ and
+$\mathbb Z[\lambda]$, $|a+b\alpha|^2$ is the value of the integral quadratic form
+$a^2+b^2$, respectively $a^2-ab+2b^2$, which does not take the value $3$; so $O_4$ and
+$J_3^{(4)}$ are $4$-systems.
+
+```lean-decl
+ComplexReflectionGroup.isKSystem_latticeLines
+ComplexReflectionGroup.isKSystem_e8Lines
+ComplexReflectionGroup.isKSystem_e7Lines
+ComplexReflectionGroup.isKSystem_e6Lines
+ComplexReflectionGroup.isKSystem_o4Lines
+ComplexReflectionGroup.isKSystem_j3Lines
+```
+
 ```result
 source: lehrer2009unitary
 item: Section 7.6.1
 status: formalized with changes
 
-The line systems $E_6$, $E_7$, $E_8$, $K_5$ and $K_6$, defined by lattices, are star-closed.
+The line systems $E_6$, $E_7$, $E_8$, $K_5$ and $K_6$, defined by lattices, are star-closed;
+$E_6$, $E_7$ and $E_8$ are $3$-systems.
 ```
 
 ```result
@@ -717,7 +746,7 @@ item: Section 7.6.1
 status: not formalized
 
 The line systems $E_6$, $E_7$, $E_8$, $K_5$ and $K_6$ have $36$, $63$, $120$, $45$ and $126$ lines
-and are indecomposable.
+and are indecomposable; $K_5$ and $K_6$ are $3$-systems.
 ```
 
 ```result
@@ -726,7 +755,7 @@ item: Section 7.6.2
 status: formalized with changes
 
 The line systems $J_3^{(4)}$ and $O_4$, defined by lattices, and $F_4$ and $N_4$, defined as
-star-closures inside $O_4$, are star-closed.
+star-closures inside $O_4$, are star-closed; $J_3^{(4)}$ and $O_4$ are $4$-systems.
 ```
 
 ```result
@@ -735,7 +764,7 @@ item: Section 7.6.2
 status: not formalized
 
 The line systems $J_3^{(4)}$, $F_4$, $N_4$ and $O_4$ have $21$, $24$, $40$ and $60$ lines and are
-indecomposable.
+indecomposable; $F_4$ and $N_4$ are $4$-systems.
 ```
 
 ```result
@@ -751,7 +780,8 @@ source: lehrer2009unitary
 item: Section 7.6.3
 status: not formalized
 
-The line systems $H_3$ and $H_4$ have $15$ and $60$ lines and are indecomposable.
+The line systems $H_3$ and $H_4$ have $15$ and $60$ lines, are indecomposable and are
+$5$-systems.
 ```
 
 ```result
@@ -770,6 +800,74 @@ The line system $J_3^{(5)}$.
     the line system and the line from which Lehrer and Taylor construct them, so they are
     star-closed by definition. That these line systems agree with the lists of Lehrer and Taylor
     is not formalized.
+
+## Extensions of $D_n^{(2)}$
+
+Let $f_1,\dots,f_n$ be an orthonormal family, $L$ an $m$-system containing $D_n^{(k)}(f)$, and
+$x$ a root of $L$ outside $D_n^{(k)}(f)$ with coordinates $\alpha_h=(x,f_h)$.
+
+**Lemma.** Let $2\le k\le m\le 5$, and suppose that the star-closure of $D_n^{(k)}(f)$ and $x$ is
+indecomposable. If some $\alpha_s$ vanishes, then up to a scalar either $x=f_j$ and
+$k\in\{2,4\}$, or $x=f_j-g$ for a unit vector $g$ orthogonal to $f$, or $k=2$, $m\ge4$ and
+$x=f_h\mp if_j$ [lehrer2009unitary; Lemma 7.20](@cite).
+
+```lean-decl
+ComplexReflectionGroup.dLines_extension_of_inner_eq_zero
+ComplexReflectionGroup.eq_dLines_extendFamily
+```
+
+```result
+source: lehrer2009unitary
+item: Lemma 7.20
+status: formalized
+
+The simple extensions of $D_n^{(k)}$ by a root with a vanishing coordinate.
+```
+
+Lehrer and Taylor treat the cases by inner products with roots $f_h-\zeta f_j$ for particular
+roots of unity $\zeta$. We sum over all $k$-th roots of unity instead: for a primitive $k$-th
+root of unity $\zeta$ and any $c$,
+```math
+\sum_{i=0}^{k-1}|1+\bar\zeta^i c|^2=k(1+|c|^2),
+```
+and each term is one of the values $0,1,2,4,\tfrac12(3\pm\sqrt5)$ allowed by Lemma 7.7. Since
+$\sqrt5$ is irrational, comparing the coefficients of $1$ and $\sqrt5$ excludes all cases at once.
+
+**Theorem.** Let $L$ be an indecomposable $3$-system which is the star-closure of
+$D_n^{(2)}(f)$, $n\ge3$, and a root $x$. After changing the signs of the $f_h$, $L$ is one of
+the following [lehrer2009unitary; Theorem 7.21](@cite):
+
+1. $D_{n+1}^{(2)}$ with respect to $f$ and a unit vector orthogonal to $f$;
+2. the line system of the lattice $D_n+\mathbb Z h$, $h=\tfrac12\sum f_h+w$ with $w\perp f$,
+   $|w|^2=2-\tfrac n4$, $n\le8$; this is $A_4$, $D_5$, $E_6$, $E_7$, $E_8$, $E_8$ for
+   $n=3,\dots,8$;
+3. the line system of the lattice $D_n^{\mathbb Z[\omega]}+\mathbb Z[\omega]h$ over the
+   Eisenstein integers, $h=\tfrac12(1,\dots,1,\theta,1,\dots,1)+w$ with $\theta=i\sqrt3$,
+   $w\perp f$, $|w|^2=\tfrac14(6-n)$, $n\le6$; this is $D_4^{(3)}$, $K_5$, $K_6$, $K_6$ for
+   $n=3,\dots,6$.
+
+```lean-decl
+ComplexReflectionGroup.dTwo_extension
+ComplexReflectionGroup.dPlusLattice
+ComplexReflectionGroup.eq_latticeLines_dPlusLattice
+ComplexReflectionGroup.dThetaLattice
+ComplexReflectionGroup.eq_latticeLines_dThetaLattice
+```
+
+```result
+source: lehrer2009unitary
+item: Theorem 7.21
+status: formalized with changes
+
+The indecomposable simple extensions of $D_n^{(2)}$ in $3$-systems, described by lattices.
+```
+
+The proof follows Lehrer and Taylor up to the normal form of $x$. Lehrer and Taylor then identify
+each star-closure with an explicit list of lines. We show instead that the roots of the lattice
+are exactly the vectors listed above and that the reflections in $D_n^{(2)}$ and $h$ generate all
+of them; hence the star-closure is the line system of the lattice. The identification of these
+lattices with the line systems $A_4$, $D_5$, $D_4^{(3)}$, $K_5$, $K_6$, $E_6$, $E_7$, $E_8$ of
+Lehrer and Taylor is not formalized.
 
 ## Blichfeldt's theorem
 
