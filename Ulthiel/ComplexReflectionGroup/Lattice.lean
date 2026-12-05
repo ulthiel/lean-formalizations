@@ -1,6 +1,7 @@
 module
 
 public import Ulthiel.ComplexReflectionGroup.LineSystem
+public import Mathlib.NumberTheory.Real.Irrational
 
 /-!
 # Line systems from integral lattices
@@ -646,6 +647,154 @@ theorem n4Lines_spec {e : Fin 4 → V} (he : Orthonormal ℂ e) :
   rintro ℓ (hℓ | rfl)
   · exact dLines_four_subset_o4 he hℓ
   · exact span_sum_mem_o4 he
+
+/-- The golden ratio `τ = ½ (1 + √5)`. -/
+noncomputable def tau : ℂ := ((1 + √5) / 2 : ℝ)
+
+theorem tau_sq : tau ^ 2 = tau + 1 := by
+  have h5 : ((√5 : ℝ) : ℂ) ^ 2 = 5 := by
+    rw [← Complex.ofReal_pow, Real.sq_sqrt (by norm_num)]; push_cast; rfl
+  simp only [tau]
+  push_cast
+  linear_combination (1 / 4 : ℂ) * h5
+
+theorem conj_tau : starRingEnd ℂ tau = tau := Complex.conj_ofReal _
+
+/-- `1, τ` are linearly independent over `ℤ`, since `√5` is irrational. -/
+theorem eq_of_add_mul_tau {A B C D : ℤ} (h : (A : ℂ) + B * tau = C + D * tau) : A = C ∧ B = D := by
+  have h5 : Irrational √5 := by simpa using Nat.prime_five.irrational_sqrt
+  have hr : (A : ℝ) + B * ((1 + √5) / 2) = C + D * ((1 + √5) / 2) := by
+    have := congrArg Complex.re h
+    simpa [tau] using this
+  have hBD : B = D := by
+    by_contra hne
+    have hne' : ((B - D : ℤ) : ℝ) ≠ 0 := by exact_mod_cast sub_ne_zero.mpr hne
+    apply h5
+    refine ⟨2 * (C - A) / (B - D) - 1, ?_⟩
+    push_cast at hne' ⊢
+    field_simp
+    linear_combination (-2) * hr
+  subst hBD
+  refine ⟨?_, rfl⟩
+  have : (A : ℝ) = C := by linarith
+  exact_mod_cast this
+
+/-- The ring `ℤ[τ]`. -/
+noncomputable def tauRing : Subring ℂ := quadraticInt tau 1 1 (by rw [tau_sq]; push_cast; ring)
+
+theorem tau_mem_tauRing : tau ∈ tauRing := self_mem_quadraticInt
+
+theorem int_mem_tauRing (n : ℤ) : (n : ℂ) ∈ tauRing := int_mem_quadraticInt n
+
+theorem conj_mem_tauRing : ∀ z ∈ tauRing, starRingEnd ℂ z ∈ tauRing := by
+  rintro _ ⟨a, b, rfl⟩
+  exact ⟨a, b, by simp [conj_tau]⟩
+
+omit [FiniteDimensional ℂ V] in
+/-- `ℤ[τ]` is dense in `ℝ`, so `finite_latticeRoots` does not apply. Instead: a set of vectors of
+norm `2` whose coordinates with respect to an orthonormal family lie in `½ ℤ[τ]` is finite.
+Writing `2 c_i = a_i + b_i τ`, the equation `∑ (a_i + b_i τ)² = 8` gives `∑ (a_i² + b_i²) = 8`
+by comparing coefficients, so `|a_i|, |b_i| ≤ 2`. -/
+theorem finite_of_coord_mem_tauRing {ι : Type*} [Fintype ι] {e : ι → V} (he : Orthonormal ℂ e)
+    {R : Set V}
+    (hR : ∀ v ∈ R, inner ℂ v v = 2 ∧ ∃ c : ι → ℂ, (∀ i, 2 * c i ∈ tauRing) ∧ v = ∑ i, c i • e i) :
+    R.Finite := by
+  classical
+  let f : (ι → ℤ × ℤ) → V := fun ab => ∑ i, ((((ab i).1 : ℂ) + (ab i).2 * tau) / 2) • e i
+  let box : Set (ℤ × ℤ) := Set.Icc (-2) 2 ×ˢ Set.Icc (-2) 2
+  have hbox : box.Finite := (Set.finite_Icc _ _).prod (Set.finite_Icc _ _)
+  refine ((Set.Finite.pi (t := fun _ : ι => box) fun _ => hbox).image f).subset ?_
+  intro v hv
+  obtain ⟨hvv, c, hc, rfl⟩ := hR v hv
+  choose a b hab using hc
+  have hci : ∀ i, c i = ((a i : ℂ) + b i * tau) / 2 := fun i => by linear_combination (hab i) / 2
+  refine ⟨fun i => (a i, b i), ?_, by simp only [f, hci]⟩
+  rw [he.inner_sum] at hvv
+  have key : ∀ i, starRingEnd ℂ (c i) * c i =
+      (((a i : ℂ) ^ 2 + (b i : ℂ) ^ 2) + (2 * a i * b i + (b i : ℂ) ^ 2) * tau) / 4 := fun i => by
+    rw [hci]
+    simp only [map_div₀, map_add, map_mul, map_intCast, conj_tau, map_ofNat]
+    linear_combination ((b i : ℂ) ^ 2 / 4) * tau_sq
+  rw [Finset.sum_congr rfl fun i _ => key i, ← Finset.sum_div, Finset.sum_add_distrib,
+    ← Finset.sum_mul] at hvv
+  have hexp : (((∑ i, (a i ^ 2 + b i ^ 2) : ℤ) : ℂ) + ((∑ i, (2 * a i * b i + b i ^ 2) : ℤ) : ℂ) *
+      tau) = ((8 : ℤ) : ℂ) + ((0 : ℤ) : ℂ) * tau := by
+    push_cast
+    linear_combination 4 * hvv
+  obtain ⟨hA, -⟩ := eq_of_add_mul_tau hexp
+  intro i _
+  have hi : a i ^ 2 + b i ^ 2 ≤ 8 := by
+    rw [← hA]
+    exact Finset.single_le_sum (f := fun j => a j ^ 2 + b j ^ 2) (fun j _ => by positivity)
+      (Finset.mem_univ i)
+  simp only [box, Set.mem_prod, Set.mem_Icc]
+  refine ⟨⟨?_, ?_⟩, ?_, ?_⟩ <;> nlinarith [sq_nonneg (a i), sq_nonneg (b i)]
+
+/-- [LT, §7.6.3] The lattice `H_4` over `ℤ[τ]` with respect to an orthonormal family
+`e₀, …, e₃`: the lattice of `D_4` over `ℤ[τ]` (`π = 2`) glued with `½ (-1, 1, √5, -1)`, where
+`√5 = 2τ - 1`. -/
+noncomputable def h4Lattice (e : Fin 4 → V) : Set V :=
+  glue tauRing (dLattice tauRing 2 e) (∑ i, ![-1 / 2, 1 / 2, tau - 1 / 2, -1 / 2] i • e i)
+
+omit [FiniteDimensional ℂ V] in
+theorem isIntegralLattice_h4Lattice {e : Fin 4 → V} (he : Orthonormal ℂ e) :
+    IsIntegralLattice tauRing (h4Lattice e) := by
+  refine isIntegralLattice_glue conj_mem_tauRing
+    (isIntegralLattice_dLattice conj_mem_tauRing _ he) ?_ ?_
+  · rintro _ ⟨x, hx, ⟨c, hc, hxc⟩, rfl⟩
+    rw [he.inner_sum, Fin.sum_univ_four]
+    rw [Fin.sum_univ_four] at hxc
+    simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.cons_val_three,
+      Matrix.head_cons, Matrix.tail_cons, map_div₀, map_neg, map_one, map_sub, conj_tau,
+      map_ofNat]
+    -- The inner product is `c - x₀ - x₃ + (τ - 1) x₂`.
+    convert tauRing.add_mem (tauRing.sub_mem (tauRing.sub_mem hc (hx 0)) (hx 3))
+      (tauRing.mul_mem (tauRing.sub_mem tau_mem_tauRing tauRing.one_mem) (hx 2)) using 1
+    linear_combination (1 / 2 : ℂ) * hxc
+  · rw [he.inner_sum, Fin.sum_univ_four]
+    simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.cons_val_three,
+      Matrix.head_cons, Matrix.tail_cons, map_div₀, map_neg, map_one, map_sub, conj_tau,
+      map_ofNat]
+    convert int_mem_tauRing 2 using 1
+    push_cast
+    linear_combination tau_sq
+
+omit [FiniteDimensional ℂ V] in
+theorem finite_latticeRoots_h4Lattice {e : Fin 4 → V} (he : Orthonormal ℂ e) :
+    (latticeRoots (h4Lattice e)).Finite := by
+  refine finite_of_coord_mem_tauRing he ?_
+  rintro _ ⟨⟨_, ⟨x, hx, -, rfl⟩, c, hc, rfl⟩, hvv⟩
+  refine ⟨hvv, fun i => x i + c * ![-1 / 2, 1 / 2, tau - 1 / 2, -1 / 2] i, fun i => ?_, ?_⟩
+  · rw [mul_add, ← mul_assoc, mul_comm 2 c, mul_assoc]
+    refine tauRing.add_mem (tauRing.mul_mem (int_mem_tauRing 2) (hx i)) (tauRing.mul_mem hc ?_)
+    fin_cases i
+    · convert tauRing.neg_mem tauRing.one_mem using 1; norm_num
+    · convert tauRing.one_mem using 1; norm_num
+    · convert tauRing.sub_mem (tauRing.mul_mem (int_mem_tauRing 2) tau_mem_tauRing)
+        tauRing.one_mem using 1
+      simp; ring
+    · convert tauRing.neg_mem tauRing.one_mem using 1; norm_num
+  · simp only [add_smul, Finset.sum_add_distrib, Finset.smul_sum, smul_smul]
+
+/-- [LT, §7.6.3] The line system `H_4` of the roots of the lattice `H_4` is star-closed and
+finite. -/
+theorem h4Lines_spec {e : Fin 4 → V} (he : Orthonormal ℂ e) :
+    IsLineSystem (latticeLines (h4Lattice e)) ∧ IsStarClosed (latticeLines (h4Lattice e)) ∧
+      (latticeRoots (h4Lattice e)).Finite :=
+  ⟨isLineSystem_latticeLines, isStarClosed_latticeLines (isIntegralLattice_h4Lattice he),
+    finite_latticeRoots_h4Lattice he⟩
+
+/-- [LT, §7.6.3] The lattice `H_3`: the vectors of `H_4` orthogonal to the root `e₀ + e₁`. -/
+noncomputable def h3Lattice (e : Fin 4 → V) : Set V := orthLattice (h4Lattice e) {e 0 + e 1}
+
+/-- [LT, §7.6.3] The line system `H_3`, the lines of `H_4` orthogonal to `e₀ + e₁`, is
+star-closed and finite. -/
+theorem h3Lines_spec {e : Fin 4 → V} (he : Orthonormal ℂ e) :
+    IsLineSystem (latticeLines (h3Lattice e)) ∧ IsStarClosed (latticeLines (h3Lattice e)) ∧
+      (latticeRoots (h3Lattice e)).Finite :=
+  ⟨isLineSystem_latticeLines,
+    isStarClosed_latticeLines ((isIntegralLattice_h4Lattice he).orthLattice _),
+    (finite_latticeRoots_h4Lattice he).subset fun _ hv => ⟨hv.1.1, hv.2⟩⟩
 
 end Constructions
 

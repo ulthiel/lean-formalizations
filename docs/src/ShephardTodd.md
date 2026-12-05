@@ -685,6 +685,24 @@ ComplexReflectionGroup.f4Lines_spec
 ComplexReflectionGroup.n4Lines_spec
 ```
 
+Over $\mathbb Z[\tau]$, with $\tau=\tfrac12(1+\sqrt5)$, take $\pi=2$ and $n=4$, and glue with
+$\tfrac12(-1,1,\sqrt5,-1)$, where $\sqrt5=2\tau-1$; this is the lattice $H_4$. The vectors of $H_4$
+orthogonal to the root $e_1+e_2$ form the lattice $H_3$. Their roots span star-closed line
+systems, the line systems $H_4$ and $H_3$ of [lehrer2009unitary; §7.6.3](@cite). Lehrer and
+Taylor normalize the roots of these line systems to $(a,a)=1$; the lines are the same. Since
+$\mathbb Z[\tau]$ is dense in $\mathbb R$, finiteness needs a different argument: the
+coordinates of a root lie in $\tfrac12\mathbb Z[\tau]$, and writing them as
+$\tfrac12(a_h+b_h\tau)$ with $a_h,b_h\in\mathbb Z$, the equation $\sum_h(a_h+b_h\tau)^2=8$ gives
+$\sum_h(a_h^2+b_h^2)=8$, because $1$ and $\tau$ are linearly independent over $\mathbb Q$.
+
+```lean-decl
+ComplexReflectionGroup.h4Lattice
+ComplexReflectionGroup.h3Lattice
+ComplexReflectionGroup.finite_of_coord_mem_tauRing
+ComplexReflectionGroup.h4Lines_spec
+ComplexReflectionGroup.h3Lines_spec
+```
+
 ```result
 source: lehrer2009unitary
 item: Section 7.6.1
@@ -720,9 +738,33 @@ The line systems $J_3^{(4)}$, $F_4$, $N_4$ and $O_4$ have $21$, $24$, $40$ and $
 indecomposable.
 ```
 
+```result
+source: lehrer2009unitary
+item: Section 7.6.3
+status: formalized with changes
+
+The line systems $H_3$ and $H_4$, defined by lattices, are star-closed.
+```
+
+```result
+source: lehrer2009unitary
+item: Section 7.6.3
+status: not formalized
+
+The line systems $H_3$ and $H_4$ have $15$ and $60$ lines and are indecomposable.
+```
+
+```result
+source: lehrer2009unitary
+item: Section 7.6.3
+status: not formalized
+
+The line system $J_3^{(5)}$.
+```
+
 !!! note "Differences to Lehrer–Taylor"
     Lehrer and Taylor define the exceptional line systems by lists of vectors and check
-    star-closedness by computation. Here $E_6$, $E_7$, $E_8$, $K_5$, $K_6$, $J_3^{(4)}$ and $O_4$
+    star-closedness by computation. Here $E_6$, $E_7$, $E_8$, $K_5$, $K_6$, $J_3^{(4)}$, $O_4$, $H_3$ and $H_4$
     are defined as the lines of the roots of lattices, and star-closedness follows because
     reflections in roots preserve the lattice. $F_4$ and $N_4$ are defined as star-closures of
     the line system and the line from which Lehrer and Taylor construct them, so they are
