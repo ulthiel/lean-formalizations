@@ -221,7 +221,7 @@ function literature_page(key, entries, bib, intro)
         print(io, "\n## Results\n\n")
         for e in results
             body = join(split(e.body, '\n'), "\n  ")
-            print(io, "* **$(e.item)** ($(e.status)). ", relink(body, e.page, page), " ", link(e), "\n")
+            print(io, "* **$(e.item)** ($(e.status)). ", relink(body, e.page, page), " (", link(e), ")\n")
         end
     end
     if !isempty(corrections)
