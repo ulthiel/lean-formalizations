@@ -18,6 +18,7 @@ public import Ulthiel.ComplexReflectionGroup.DOmegaLattice
 public import Ulthiel.ComplexReflectionGroup.DPlusLattice
 public import Ulthiel.ComplexReflectionGroup.DThetaLattice
 public import Ulthiel.ComplexReflectionGroup.Extensions
+public import Ulthiel.ComplexReflectionGroup.FourSystems
 public import Ulthiel.ComplexReflectionGroup.Imprimitive
 public import Ulthiel.ComplexReflectionGroup.Lattice
 public import Ulthiel.ComplexReflectionGroup.LineSystem
