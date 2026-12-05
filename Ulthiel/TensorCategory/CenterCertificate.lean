@@ -1,6 +1,7 @@
 module
 
 public import Ulthiel.TensorCategory.Induction
+public import Ulthiel.TensorCategory.HalfBraidingSimple
 
 /-!
 # A certificate for the simple objects of the center
@@ -13,6 +14,10 @@ are representatives of the isomorphism classes of simple objects of `Z(C)` (`cer
 1. `dim_k End_{Z(C)}(Z_a) = 1` for all `a`;
 2. `Hom_{Z(C)}(Z_a, Z_b) = 0` for `a ≠ b`;
 3. `∑_a ∑_i [F(Z_a) : X_i]² = ∑_i [F(I(X_i)) : X_i]`, where `[A : X_i] = dim_k Hom_C(X_i, A)`.
+
+`certificate_of_families` states the same in terms of objects `Z_a` of `C` and the values of
+their half-braidings on the simple objects, as produced by a computer program; it rests on
+[MT, Lemma 3.1] (`halfBraidingEquiv`).
 
 The right side of 3 is computed from the fusion rules of `C`, since
 `F(I(X_i)) = ⨁_j (X_j ⊗ X_i) ⊗ X_j*` (`mult_obj`). The conditions imply in particular that
@@ -231,6 +236,43 @@ theorem certificate (hD : Center.globalDim (k := k) (C := C) ≠ 0) {m : ℕ}
     change ∑ a, ∑ i : SimpleClass C, mult k (Z a).1 i ^ 2 <
       ∑ i : SimpleClass C, mult k (obj i.rep) i at hlt
     omega
+
+/-- The certificate in terms of the data that a computer program produces. Let `X i` be objects of
+`C` such that every simple object is isomorphic to one of them, with `X i₀ ≅ 𝟙`, and let `B i j l`
+span `Hom(X l, X i ⊗ X j)`. Let `Z_1, …, Z_m` be objects of `C` with morphisms
+`γ a i : Z_a ⊗ X i ⟶ X i ⊗ Z_a` such that
+1. the hexagon (3.2) of [MT] holds for all `t` in `B i j l`, and `γ a i₀` is given by the unitors;
+2. the morphisms `Z_a ⟶ Z_a` intertwining `γ a` with itself form a space of dimension `1`;
+3. the only morphism `Z_a ⟶ Z_b` intertwining `γ a` and `γ b` is zero, for `a ≠ b`;
+4. `∑_a ∑_i [Z_a : X_i]² = ∑_i [F(I(X_i)) : X_i]`.
+Then there are unique half-braidings on the `Z_a` extending the `γ a`, and the resulting objects
+of `Z(C)` are representatives of the isomorphism classes of simple objects of `Z(C)`. -/
+theorem certificate_of_families (hD : Center.globalDim (k := k) (C := C) ≠ 0) {ι : Type*}
+    (X : ι → C) (hX : ∀ S : C, Simple S → ∃ i, Nonempty (S ≅ X i)) {i₀ : ι} (e : X i₀ ≅ 𝟙_ C)
+    (B : ∀ i j l, Set (X l ⟶ X i ⊗ X j)) (hB : ∀ i j l, Submodule.span k (B i j l) = ⊤)
+    {m : ℕ} (Z : Fin m → C) (γ : ∀ a i, Z a ⊗ X i ⟶ X i ⊗ Z a)
+    (hhex : ∀ a i j l, ∀ t ∈ B i j l, Z a ◁ t ≫ (α_ (Z a) (X i) (X j)).inv ≫ γ a i ▷ X j ≫
+      (α_ (X i) (Z a) (X j)).hom ≫ X i ◁ γ a j = γ a l ≫ t ▷ Z a ≫ (α_ (X i) (X j) (Z a)).hom)
+    (hunit : ∀ a, UnitalFamily X (γ a) e)
+    (hEnd : ∀ a, finrank k (compatSubmodule X k (γ a) (γ a)) = 1)
+    (hHom : ∀ a b, a ≠ b → compatSubmodule X k (γ a) (γ b) = ⊥)
+    (hcount : ∑ a, ∑ i : SimpleClass C, mult k (Z a) i ^ 2 =
+      ∑ i : SimpleClass C, mult k (obj i.rep) i) :
+    ∃ b : ∀ a, HalfBraiding (Z a), (∀ a i, ((b a).β (X i)).hom = γ a i) ∧
+      (∀ a, Simple (centerObj (b a))) ∧
+      (∀ a a', a ≠ a' → IsEmpty (centerObj (b a) ≅ centerObj (b a'))) ∧
+      ∀ R : CategoryTheory.Center C, Simple R → ∃ a, Nonempty (R ≅ centerObj (b a)) := by
+  have := isSemisimple_of_isFusion k (C := C)
+  have hgen := familyDecomp_of_simples hX
+  have hhex' a := hexagonFamily_of_span k B hB (hhex a)
+  let b a := halfBraidingOfFamily hgen (hhex' a) (hunit a)
+  have hb a : (fun i => ((b a).β (X i)).hom) = γ a :=
+    funext fun i => sigma_family hgen (hhex' a) (hunit a) i
+  have hfin a a' : finrank k (centerObj (b a) ⟶ centerObj (b a')) =
+      finrank k (compatSubmodule X k (γ a) (γ a')) := by
+    rw [(centerHomEquiv k hgen (b a) (b a')).finrank_eq, hb, hb]
+  refine ⟨b, fun a => congrFun (hb a), certificate hD (fun a => centerObj (b a))
+    (fun a => by rw [hfin, hEnd]) (fun a a' h => by rw [hfin, hHom a a' h, finrank_bot]) hcount⟩
 
 end Induction
 

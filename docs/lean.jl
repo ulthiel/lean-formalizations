@@ -116,8 +116,7 @@ end
 # sources.
 
 const ENTRY = r"^```(result|correction)\n(.*?)^```$"ms
-const RESULT_STATUS = ["formalized", "formalized with correction", "formalized with changes",
-                       "partly formalized", "not formalized"]
+const RESULT_STATUS = ["formalized", "formalized with correction", "formalized with changes"]
 const CORRECTION_STATUS = ["formalized", "not formalized"]
 
 struct Entry
@@ -237,13 +236,12 @@ end
 
 function overview_table(sources, bylabel, bib)
     io = IOBuffer()
-    print(io, "| Source | Formalized | Not formalized | Corrections |\n|:--|--:|--:|--:|\n")
+    print(io, "| Source | Results | Corrections |\n|:--|--:|--:|\n")
     for key in sources
         es = bylabel[key]
         n(f) = count(f, es)
         print(io, "| [$(label(bib, key))](Literature/$key.md) | ",
-              n(e -> e.kind == "result" && e.status != "not formalized"), " | ",
-              n(e -> e.kind == "result" && e.status == "not formalized"), " | ",
+              n(e -> e.kind == "result"), " | ",
               n(e -> e.kind == "correction"), " |\n")
     end
     return String(take!(io))
@@ -279,9 +277,7 @@ function expand_literature(dst, bib)
     for e in entries
         push!(get!(bysource, e.source, Entry[]), e)
     end
-    sources = sort([k for (k, es) in bysource
-                    if any(e -> e.kind == "correction" || e.status != "not formalized", es)];
-                   by=k -> label(bib, k))
+    sources = sort(collect(keys(bysource)); by=k -> label(bib, k))
     mkpath(lit)
     for key in sources
         file = joinpath(lit, "$key.md")

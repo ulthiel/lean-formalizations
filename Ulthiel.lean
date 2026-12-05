@@ -41,6 +41,7 @@ public import Ulthiel.TensorCategory.FPdimCategory
 public import Ulthiel.TensorCategory.Fusion
 public import Ulthiel.TensorCategory.FusionRing
 public import Ulthiel.TensorCategory.GrothendieckRing
+public import Ulthiel.TensorCategory.HalfBraidingSimple
 public import Ulthiel.TensorCategory.GlobalDimension
 public import Ulthiel.TensorCategory.Induction
 public import Ulthiel.TensorCategory.InductionFormulas

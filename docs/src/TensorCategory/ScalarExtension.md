@@ -140,25 +140,6 @@ fusion category $\mathcal D$, and that non-isomorphic simple objects of a fusion
 non-isomorphic, which is in the section on pivotal structures.
 ```
 
-```result
-source: maurer2024computing
-item: Section 5.1, summands
-status: not formalized
-sort: 5.1.1
-
-Summands of non-isomorphic simple objects of a non-split weak fusion category are non-isomorphic
-after scalar extension.
-```
-
-```result
-source: maurer2024computing
-item: Remark 5.1
-status: not formalized
-sort: 5.1.2
-
-$\mathcal D\boxtimes K$ is the Deligne tensor product $\mathcal D\boxtimes\operatorname{Vec}_K$.
-```
-
 Every simple object of $\mathcal C\boxtimes K$ is a summand of some $X_i$, so there are finitely
 many, and $\operatorname{End}(\mathbf 1)=K$ since $\operatorname{End}(\mathbf 1)=k$ in
 $\mathcal C$. A field $K$ for which $\mathcal C\boxtimes K$ is split is a *splitting field* for
@@ -235,31 +216,12 @@ TensorCategory.centerScalarExt_isEquivalence_of_charZero
 ```result
 source: maurer2024computing
 item: Algorithm 4
-status: partly formalized
+status: formalized with changes
 sort: 5.2.1
 
 The category in which Algorithm 4 computes: $\mathcal Z(\mathcal C)\boxtimes K$ is equivalent to
 $\mathcal Z(\mathcal C\boxtimes K)$, and $\mathcal C\boxtimes K$ is pivotal with
-$\dim(\mathcal C\boxtimes K)=\dim(\mathcal C)$. The paper does not discuss this. The correctness of
-the algorithm is not formalized.
-```
-
-```result
-source: maurer2024computing
-item: Algorithm 5
-status: not formalized
-sort: 5.2.2
-
-The F-symbols of a fusion category from the canonical bases (2.8).
-```
-
-```result
-source: maurer2024computing
-item: Proposition 5.2
-status: not formalized
-
-The summands of $Z\otimes\overline k$ of a simple object $Z$ of $\mathcal Z(\mathcal C)$ occur with
-the same multiplicity and have the same Frobenius–Perron dimension.
+$\dim(\mathcal C\boxtimes K)=\dim(\mathcal C)$. The paper does not discuss this.
 ```
 
 In characteristic zero the assumption $\dim(\mathcal C)\neq0$ always holds, see

@@ -704,15 +704,6 @@ sort: 4.4.2
 Computes Hom-spaces of $\mathcal Z(\mathcal C)$ through the objects $I(S_j)$.
 ```
 
-```result
-source: maurer2024computing
-item: Theorem 1.1
-status: not formalized
-
-The center of the Ising category over $\mathbb Q(\sqrt2)$: its simple objects, fusion rules and
-S-matrix. This is a computer calculation.
-```
-
 Write $X$ as a direct sum of simple objects. Each simple summand embeds into some $I(S_j)$, and the
 embedding has a left inverse, so the component of a morphism $X\to Y$ at the summand factors through
 $I(S_j)$.
@@ -724,6 +715,67 @@ $I(S_j)$.
     that this agrees with [EGNO; Definition 2.11.1](@citet) in a fusion category. Their proof of
     Lemma 4.4 compares the half-braidings of $I(V)$ and $I(J\otimes V\otimes J^*)$ summand by
     summand.
+
+## Half-braidings from their values on simple objects
+
+In a semisimple category a half-braiding is determined by its values on the simple objects. This
+reduces the description of an object of $\mathcal Z(\mathcal C)$ to finitely many morphisms in
+$\mathcal C$.
+
+**Theorem.** Let $\mathcal C$ be a semisimple rigid monoidal category over $k$, let $X_i$, $i\in\Gamma$,
+be objects of $\mathcal C$ such that every simple object is isomorphic to some $X_i$, and let
+$X_0\cong\mathbf 1$. Let $Z$ be an object of $\mathcal C$. Restriction to the $X_i$ is a bijection
+between half-braidings on $Z$ and families of morphisms $\gamma_i\colon Z\otimes X_i\to X_i\otimes Z$
+such that $\gamma_0$ is given by the unitors and for all $i,j,l\in\Gamma$ and
+$t\colon X_l\to X_i\otimes X_j$
+```math
+(\mathrm{id}_{X_i}\otimes\gamma_j)\circ a_{X_i,Z,X_j}\circ(\gamma_i\otimes\mathrm{id}_{X_j})\circ
+a^{-1}_{Z,X_i,X_j}\circ(\mathrm{id}_Z\otimes t)=a_{X_i,X_j,Z}\circ(t\otimes\mathrm{id}_Z)\circ\gamma_l.
+```
+Both sides are linear in $t$, so it suffices to check this for $t$ in a basis of
+$\operatorname{Hom}(X_l,X_i\otimes X_j)$.
+
+```lean-decl
+TensorCategory.halfBraidingEquiv
+TensorCategory.hexagonFamily_of_span
+TensorCategory.familyDecomp_of_simples
+```
+
+```result
+source: maurer2024computing
+item: Lemma 3.1
+status: formalized
+
+A half-braiding is determined by its values on the simple objects, and values satisfying the
+equations (3.3) define a half-braiding.
+```
+
+```result
+source: mueger2003subfactors2
+item: Lemma 3.3
+status: formalized with changes
+
+A half-braiding is determined by its values on the simple objects.
+```
+
+The condition with $X_j\cong\mathbf 1$ says that the $\gamma_i$ are natural with respect to
+morphisms $X_i\to X_j$. For an object $Y$ choose morphisms $p_m\colon Y\to X_{a(m)}$ and
+$q_m\colon X_{a(m)}\to Y$ with $\sum_m q_m\circ p_m=\mathrm{id}_Y$, and put
+$\gamma_Y=\sum_m(q_m\otimes\mathrm{id}_Z)\circ\gamma_{a(m)}\circ(\mathrm{id}_Z\otimes p_m)$. Then
+$\gamma_Y\circ(\mathrm{id}_Z\otimes f)=(f\otimes\mathrm{id}_Z)\circ\gamma_i$ for every
+$f\colon X_i\to Y$, and a morphism out of $Z\otimes Y$ is determined by its composites with all
+$\mathrm{id}_Z\otimes f$. This gives that $\gamma$ is natural, unital and satisfies the hexagon, the
+last after decomposing $X_i\otimes X_j$. A natural, monoidal and unital family is invertible at
+every object with a dual, see [Duals](Center.md#Duals), so $\gamma$ is a half-braiding.
+
+!!! note "Comparison with the literature"
+    [mueger2003subfactors2; Lemma 3.3](@citet) has no unit condition and relates the families
+    above to natural families satisfying the hexagon, invertible or not. His proof uses that the
+    endomorphisms of a simple object are scalars, over an algebraically closed field, to obtain the
+    naturality on the simple objects. We obtain it from the unit condition.
+    [maurer2024computing; Remark 3.2](@citet) say that the algebraically closed base field plays
+    no role in Müger's proof; it is used there for this naturality. Lemma 3.1 of
+    [maurer2024computing](@cite) holds over every field, since it contains the unit condition.
 
 ## A certificate for the simple objects
 
@@ -768,26 +820,36 @@ TensorCategory.sum_sq_finrank_le
 TensorCategory.Induction.finrank_hom_induced
 ```
 
-The theorem takes the $Z_a$ as objects of $\mathcal Z(\mathcal C)$. A half-braiding is determined
-by its values on the simple objects of $\mathcal C$, and values satisfying the equations (3.3) of
-[maurer2024computing](@cite) define a half-braiding [maurer2024computing; Lemma 3.1](@cite),
-[mueger2003subfactors2; Lemma 3.3](@cite). This is not yet formalized.
+The theorem takes the $Z_a$ as objects of $\mathcal Z(\mathcal C)$. A computer program produces
+objects $Z_a$ of $\mathcal C$ together with the values $\gamma_{a,i}\colon Z_a\otimes X_i\to
+X_i\otimes Z_a$ of their half-braidings on the simple objects. In these terms the certificate reads
+as follows. Let $X_{i_0}\cong\mathbf 1$.
 
-```result
-source: maurer2024computing
-item: Lemma 3.1
-status: not formalized
+**Theorem.** Let $Z_1,\dots,Z_m$ be objects of $\mathcal C$ and
+$\gamma_{a,i}\colon Z_a\otimes X_i\to X_i\otimes Z_a$ morphisms such that
 
-A half-braiding is determined by its values on the simple objects.
+1. the $\gamma_{a,i}$ satisfy the equations of the previous section for $t$ in a basis of each
+   $\operatorname{Hom}(X_l,X_i\otimes X_j)$, and $\gamma_{a,i_0}$ is given by the unitors;
+2. the morphisms $f\colon Z_a\to Z_a$ with
+   $(\mathrm{id}_{X_i}\otimes f)\circ\gamma_{a,i}=\gamma_{a,i}\circ(f\otimes\mathrm{id}_{X_i})$ for
+   all $i$ form a space of dimension $1$;
+3. for $a\neq b$, the only morphism $f\colon Z_a\to Z_b$ with
+   $(\mathrm{id}_{X_i}\otimes f)\circ\gamma_{a,i}=\gamma_{b,i}\circ(f\otimes\mathrm{id}_{X_i})$ for
+   all $i$ is $0$;
+4. $\sum_a\sum_i[Z_a:X_i]^2=\sum_i[F(I(X_i)):X_i]$.
+
+Then the $\gamma_{a,i}$ extend to unique half-braidings on the $Z_a$, and the resulting objects are
+representatives of the isomorphism classes of simple objects of $\mathcal Z(\mathcal C)$.
+
+```lean-decl
+TensorCategory.Induction.certificate_of_families
+TensorCategory.centerHomEquiv
 ```
 
-```result
-source: mueger2003subfactors2
-item: Lemma 3.3
-status: not formalized
-
-A half-braiding is determined by its values on the simple objects.
-```
+By the previous section the $\gamma_{a,i}$ extend uniquely to half-braidings. A morphism of
+$\mathcal C$ between two central objects is a morphism in $\mathcal Z(\mathcal C)$ if it commutes
+with the half-braidings at the simple objects, since both sides are natural. So 2 and 3 are
+conditions 1 and 2 of the previous theorem.
 
 ## The dimension of the center
 

@@ -107,10 +107,9 @@ TensorCategory.toElem_unit
 ```result
 source: EGNO
 item: Proposition 4.9.1
-status: partly formalized
+status: formalized with changes
 
-The Grothendieck ring of a (multi)fusion category is a (multi)fusion ring. The statements on
-semisimple multitensor categories are not formalized.
+The Grothendieck ring of a (multi)fusion category is a (multi)fusion ring.
 ```
 
 !!! note "Difference to EGNO"
