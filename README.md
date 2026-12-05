@@ -4,8 +4,8 @@ The personal Lean library of [Ulrich Thiel](https://ulthiel.com/math). It builds
 [Mathlib](https://github.com/leanprover-community/mathlib4) and extends it by topics of my
 interest. The
 [manual](https://ulthiel.github.io/lean-formalizations/) is the entry point into the
-formalization, with references, comments and corrections; *Papers* concerns Lean formalizations
-of (parts of) my papers.
+formalization, with references, comments and corrections; *Literature* lists, for each source,
+which of its results are formalized and the corrections to it.
 
     lake exe cache get
     lake build

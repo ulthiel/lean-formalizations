@@ -28,6 +28,15 @@ TensorCategory.MultifusionRing.Elem
 TensorCategory.MultifusionRing.IsUnital
 ```
 
+```result
+source: EGNO
+item: Definitions 3.1.1, 3.1.3 and 3.1.7
+status: formalized
+sort: 3.1.1
+
+Multifusion and fusion rings.
+```
+
 **Proposition.** In a multifusion ring, every $u_i$ is $0$ or $1$
 [EGNO; Proposition 3.1.4](@cite), and $N_{ij}^{k^*}$ is invariant under cyclic permutations of
 $i,j,k$ [EGNO; Proposition 3.1.6](@cite).
@@ -35,6 +44,22 @@ $i,j,k$ [EGNO; Proposition 3.1.6](@cite).
 ```lean-decl
 TensorCategory.MultifusionRing.unit_eq
 TensorCategory.MultifusionRing.N_cyclic
+```
+
+```result
+source: EGNO
+item: Proposition 3.1.4
+status: formalized
+
+In a multifusion ring every $u_i$ is $0$ or $1$.
+```
+
+```result
+source: EGNO
+item: Proposition 3.1.6
+status: formalized
+
+$N_{ij}^{k^*}$ is invariant under cyclic permutations.
 ```
 
 ## Multiplicities
@@ -79,6 +104,15 @@ TensorCategory.toElem_tensor
 TensorCategory.toElem_unit
 ```
 
+```result
+source: EGNO
+item: Proposition 4.9.1
+status: partly formalized
+
+The Grothendieck ring of a (multi)fusion category is a (multi)fusion ring. The statements on
+semisimple multitensor categories are not formalized.
+```
+
 !!! note "Difference to EGNO"
     EGNO assume that $k$ is algebraically closed. We only assume that $\mathcal C$ is split.
     The characteristic of $k$ is arbitrary. EGNO define the Grothendieck ring for every
@@ -100,4 +134,12 @@ TensorCategory.tensorLeftHomLinearEquiv
 TensorCategory.tensorRightHomLinearEquiv
 TensorCategory.nonempty_iso_dual_dual
 TensorCategory.finrank_hom_unit_le_one
+```
+
+```result
+source: EGNO
+item: Proposition 4.8.1
+status: formalized with changes
+
+$X^{**}\cong X$ for simple $X$, for multifusion categories.
 ```

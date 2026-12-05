@@ -11,6 +11,14 @@ simple objects [EGNO; Definition 1.5.1](@cite).
 TensorCategory.IsSemisimple
 ```
 
+```result
+source: EGNO
+item: Definition 1.5.1
+status: formalized
+
+Semisimple categories.
+```
+
 We will also need that there are only finitely many simple objects up to isomorphism.
 
 ```lean-decl
@@ -60,11 +68,35 @@ TensorCategory.IsMultifusion
 TensorCategory.IsFusion
 ```
 
+```result
+source: maurer2024computing
+item: Section 2.1
+status: formalized with correction
+
+Split categories and (weak) fusion categories.
+```
+
+```result
+source: EGNO
+item: Section 4.16
+status: formalized
+
+Fusion categories over an arbitrary field; these are our weak fusion categories.
+```
+
 **Example.** The category of finite-dimensional vector spaces over $k$ is a fusion
 category [EGNO; Example 4.1.2](@cite).
 
 ```lean-decl
 TensorCategory.Vec.isFusion
+```
+
+```result
+source: EGNO
+item: Example 4.1.2
+status: formalized
+
+Finite-dimensional vector spaces form a fusion category.
 ```
 
 ## Comparison with the literature
@@ -88,22 +120,44 @@ $\mathbf 1$ is scalar.
 TensorCategory.isFusion_iff
 ```
 
+```result
+source: EGNO
+item: Definition 4.1.1
+status: formalized
+
+Multifusion and fusion categories; over an algebraically closed field they agree with ours.
+```
+
 Over an arbitrary field, there are the following differences.
 
 - [EGNO; Section 4.16](@citet) use the wording of their Definition 4.1.1. So, there a
   fusion category need not be split. In our terminology, this is a weak fusion category.
   For example, the category of real representations of a cyclic group of order three is
   of this kind, and it is not a fusion category in our sense.
-- [maurer2024computing; Section 2.1](@citet) and [sanford2025fusion; Definition 2.9](@citet)
-  only require that $\mathbf 1$ is simple. Then $\operatorname{End}(\mathbf 1)$ is a field
+- [sanford2025fusion; Definition 2.9](@citet) only requires that $\mathbf 1$ is simple. Then $\operatorname{End}(\mathbf 1)$ is a field
   that may be larger than $k$. For example, let $L/k$ be a finite separable field extension
   with $L\ne k$. The finite-dimensional $L$-bimodules on which $k$ acts in the same way from
   both sides form such a category with the tensor product over $L$, and
   $\operatorname{End}(\mathbf 1)=L$. We exclude this, as EGNO and
   [bruguieres2013center; Section 1G](@citet) do; with it, scalar extension does not
-  preserve the simplicity of $\mathbf 1$. [maurer2024computing; Section 5.3](@citet) use
-  $\operatorname{End}(\mathbf 1)=k$ for weak fusion categories in (5.3).
+  preserve the simplicity of $\mathbf 1$.
 - Over an imperfect field, some authors require in addition that the category is
   separable, see [sanford2025fusion; Definition 2.9](@citet). We do not.
 
 The examples in this list are not formalized.
+
+```correction
+source: maurer2024computing
+item: Section 2.1
+status: formalized
+
+The definition of a weak fusion category requires that $\mathbf 1$ is simple. Section 5.3 uses
+$\operatorname{End}(\mathbf 1)=k$ for weak fusion categories in (5.3), and Section 5.1 needs it: for
+$\mathcal C=\operatorname{Vec}_{\mathbb Q(i)}$ over $\mathbb Q$ the unit is simple with
+$\operatorname{End}(\mathbf 1)=\mathbb Q(i)$, and $\mathcal C\boxtimes\mathbb Q(i)$ has a unit with
+two simple summands, since $\mathbb Q(i)\otimes_{\mathbb Q}\mathbb Q(i)\cong\mathbb Q(i)^2$. The
+definition should require $\operatorname{End}(\mathbf 1)=k$, as [EGNO; Section 4.16](@citet) and
+[bruguieres2013center; Section 1G](@citet) do; this is the definition used here. It does not exclude
+non-split categories such as the representations of a finite group over $\mathbb Q$. The example is
+not formalized.
+```

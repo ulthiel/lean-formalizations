@@ -43,6 +43,55 @@ TensorCategory.MultifusionRing.sum_N_fpdim
 TensorCategory.MultifusionRing.N_self_dual_of_fpdim_eq_one
 ```
 
+```result
+source: EGNO
+item: Definition 3.3.3
+status: formalized with changes
+
+The Frobenius–Perron dimension, for fusion rings.
+```
+
+```result
+source: EGNO
+item: Proposition 3.3.4
+status: formalized with changes
+
+$\operatorname{FPdim}(b_i)\ge1$ is an algebraic integer, for fusion rings.
+```
+
+```result
+source: EGNO
+item: Proposition 3.3.6
+status: formalized with changes
+
+$\operatorname{FPdim}$ is the unique ring homomorphism to $\mathbb R$ that is nonnegative on the
+basis, for fusion rings.
+```
+
+```result
+source: EGNO
+item: Proposition 3.3.9
+status: formalized with changes
+
+$\operatorname{FPdim}(b_{i^*})=\operatorname{FPdim}(b_i)$, for fusion rings.
+```
+
+```result
+source: EGNO
+item: Corollary 3.3.10
+status: formalized with changes
+
+If $\operatorname{FPdim}(b_i)=1$, then $b_ib_{i^*}=1$, for fusion rings.
+```
+
+```result
+source: EGNO
+item: Proposition 3.3.11
+status: formalized with changes
+
+The regular element is an eigenvector of left multiplication, for fusion rings.
+```
+
 !!! note "Differences to EGNO"
     EGNO define $\operatorname{FPdim}$ for transitive unital $\mathbb Z_+$-rings. We only
     consider fusion rings. EGNO prove $\operatorname{FPdim}(b_i)\ge1$ with the norm of the
@@ -62,6 +111,14 @@ nonnegative entries has eigenvalue $r$.
 Matrix.exists_pos_eigenvector_of_isSymm
 Matrix.eq_smul_of_mulVec_eq
 Matrix.eigenvalue_eq_of_nonneg
+```
+
+```result
+source: EGNO
+item: Theorem 3.2.1
+status: formalized with changes
+
+The Frobenius–Perron theorem, for real symmetric matrices with strictly positive entries.
 ```
 
 For a fusion ring, the matrix of right multiplication by $\sum_i b_i$ is symmetric. So this case
@@ -93,6 +150,14 @@ TensorCategory.fpdim_eq_sum
 TensorCategory.one_le_fpdim
 TensorCategory.isIntegral_fpdim
 TensorCategory.fpdim_dual
+```
+
+```result
+source: EGNO
+item: Definition 3.3.12
+status: formalized
+
+The Frobenius–Perron dimension of a fusion category.
 ```
 
 !!! note "Difference to EGNO"

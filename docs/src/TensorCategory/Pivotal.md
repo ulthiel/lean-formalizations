@@ -19,6 +19,14 @@ TensorCategory.doubleDualTensorHom
 TensorCategory.PivotalCategory
 ```
 
+```result
+source: EGNO
+item: Definition 4.7.7
+status: formalized
+
+Pivotal structures.
+```
+
 ## Traces and dimensions
 
 Let $a$ be a pivotal structure and $f\colon X\to X$ an endomorphism. The *left trace* of $f$ is
@@ -46,6 +54,22 @@ TensorCategory.leftDim
 TensorCategory.rightDim
 ```
 
+```result
+source: EGNO
+item: Definition 4.7.1
+status: formalized
+
+Left and right traces.
+```
+
+```result
+source: EGNO
+item: Definition 4.7.11
+status: formalized
+
+Left and right dimensions.
+```
+
 **Proposition.** Let $f\colon X\to Y$ and $g\colon Y\to X$.
 
 1. $\operatorname{Tr}^L(fg)=\operatorname{Tr}^L(gf)$ and
@@ -67,13 +91,46 @@ TensorCategory.rightTrace_eq_leftTrace_dual
 TensorCategory.rightDim_eq_leftDim_dual
 ```
 
-!!! note "Difference to EGNO"
-    EGNO state the multiplicativity of traces in every rigid monoidal category. It needs
-    $\operatorname{End}(\mathbf 1)=k$. In a multifusion category with
-    $\operatorname{End}(\mathbf 1)=k^n$, the trace of $g$ remains inside the loop of $f$. For
-    instance, if $X\in\mathcal C_{ij}$ and $Y\in\mathcal C_{jk}$ with $i\ne j$, then
-    $\operatorname{Tr}^L(\operatorname{id}_X)\operatorname{Tr}^L(\operatorname{id}_Y)=0$,
-    while $\operatorname{Tr}^L(\operatorname{id}_{X\otimes Y})$ need not vanish.
+```result
+source: EGNO
+item: Proposition 4.7.3 (1), (4)
+status: formalized with changes
+sort: 4.7.3
+
+Cyclicity of traces, and $\operatorname{Tr}^R(f)=\operatorname{Tr}^L(f^*)$, for traces with respect
+to a pivotal structure.
+```
+
+```result
+source: EGNO
+item: Proposition 4.7.3 (3)
+status: formalized with correction
+sort: 4.7.3
+
+Multiplicativity of traces.
+```
+
+```result
+source: EGNO
+item: Exercise 4.7.9
+status: formalized
+
+$a_{X^*}=(a_X^*)^{-1}$ if $a_{\mathbf 1}$ is canonical.
+```
+
+```correction
+source: EGNO
+item: Proposition 4.7.3 (3)
+status: formalized
+
+EGNO state the multiplicativity of traces in every rigid monoidal category. It needs
+$\operatorname{End}(\mathbf 1)=k$. In a multifusion category with
+$\operatorname{End}(\mathbf 1)=k^n$, the trace of $g$ remains inside the loop of $f$. For instance,
+if $X\in\mathcal C_{ij}$ and $Y\in\mathcal C_{jk}$ with $i\ne j$, then
+$\operatorname{Tr}^L(\operatorname{id}_X)\operatorname{Tr}^L(\operatorname{id}_Y)=0$, while
+$\operatorname{Tr}^L(\operatorname{id}_{X\otimes Y})$ need not vanish. If
+$\operatorname{End}(\mathbf 1)=k$, the statement holds; this is part 2 of the proposition on traces.
+```
 
 ## Pivotal fusion categories
 
@@ -100,6 +157,30 @@ TensorCategory.dimHom_toElem
 TensorCategory.isIntegral_dim
 ```
 
+```result
+source: EGNO
+item: Proposition 4.8.4
+status: formalized with changes
+
+$\dim(X)\neq0$ for simple $X$, for pivotal fusion categories.
+```
+
+```result
+source: EGNO
+item: Proposition 4.7.12
+status: formalized with changes
+
+The dimension is a character of the Grothendieck ring, for pivotal fusion categories.
+```
+
+```result
+source: EGNO
+item: Corollary 4.7.13
+status: formalized with changes
+
+Dimensions are algebraic integers, for pivotal fusion categories.
+```
+
 !!! note "Differences to EGNO"
     EGNO assume that $k$ is algebraically closed in Section 4.8. We only assume that
     $\mathcal C$ is split. By [EGNO; Remark 2.4.9](@cite), $a_{\mathbf 1}$ is always the
@@ -120,6 +201,22 @@ TensorCategory.IsSpherical
 TensorCategory.leftTrace_eq_rightTrace
 ```
 
+```result
+source: EGNO
+item: Definition 4.7.14
+status: formalized
+
+Spherical structures.
+```
+
+```result
+source: EGNO
+item: Theorem 4.7.15
+status: formalized with changes
+
+In a spherical category left and right traces agree, for fusion categories.
+```
+
 !!! note "Difference to EGNO"
     EGNO prove Theorem 4.7.15 for all tensor categories, using the socle filtration; we only
     treat fusion categories.
@@ -135,4 +232,12 @@ TensorCategory.Vec.rightAdjointMate_eq
 TensorCategory.Vec.pivotIso
 TensorCategory.Vec.dim_eq
 TensorCategory.Vec.isSpherical
+```
+
+```result
+source: EGNO
+item: Example 4.7.10
+status: formalized
+
+The canonical pivotal structure on finite-dimensional vector spaces.
 ```

@@ -17,8 +17,24 @@ TensorCategory.TwistStructure
 TensorCategory.RibbonStructure
 ```
 
+```result
+source: EGNO
+item: Definition 8.10.1
+status: formalized
+
+Twists and ribbon structures.
+```
+
 A *pre-modular category* is a fusion category with a braiding and a ribbon structure
 [EGNO; Definition 8.13.1](@cite). In Lean, these are separate assumptions.
+
+```result
+source: EGNO
+item: Definition 8.13.1
+status: formalized
+
+Pre-modular categories.
+```
 
 ## Vafa's theorem
 
@@ -35,6 +51,15 @@ TensorCategory.vafa
 
 ```lean-decl
 TensorCategory.exists_braiding_pow
+```
+
+```result
+source: EGNO
+item: Corollary 8.18.2 (i)
+status: formalized with changes
+
+Vafa's theorem: the twists of the simple objects are roots of unity. Formalized over an arbitrary
+field without a bound on the order.
 ```
 
 The theorem is part of [EGNO; Corollary 8.18.2(i)](@citet). There, the ground field is
@@ -56,6 +81,14 @@ objects this is the formula of Anderson, Moore, and Vafa
 
 ```lean-decl
 TensorCategory.anderson_moore_vafa
+```
+
+```result
+source: EGNO
+item: Theorem 8.18.1
+status: formalized
+
+The formula of Anderson, Moore and Vafa.
 ```
 
 We apply it to $\operatorname{Hom}(X,(X\otimes X^*)\otimes X)$. The space is nonzero and the left hand side is

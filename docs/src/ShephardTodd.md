@@ -10,6 +10,14 @@ representation with $n\ge4$, or one of $34$ further primitive groups of rank $2$
 Taylor. So far the imprimitive case and several consequences of Blichfeldt's theorem for the
 primitive case are formalized. The classification itself is not yet formalized.
 
+```result
+source: lehrer2009unitary
+item: Theorem 8.29
+status: not formalized
+
+The Shephard–Todd classification of the finite irreducible unitary reflection groups.
+```
+
 ## Reflections, irreducibility and primitivity
 
 A linear map $g$ of a vector space $V$ over a field $K$ is a *reflection* if $g$ has finite order
@@ -39,6 +47,38 @@ Module.End.IsPrimitive
 UnitaryGroup.isImprimitive_of_map_eq
 ```
 
+```result
+source: lehrer2009unitary
+item: Definition 1.7
+status: formalized
+
+Reflections.
+```
+
+```result
+source: lehrer2009unitary
+item: Definition 1.10
+status: formalized
+
+Unitary reflection groups.
+```
+
+```result
+source: lehrer2009unitary
+item: Theorem 1.25
+status: formalized
+
+Schur's lemma.
+```
+
+```result
+source: lehrer2009unitary
+item: Definition 2.1
+status: formalized
+
+Systems of imprimitivity, imprimitive and primitive actions.
+```
+
 A unitary reflection $r$ has a root: a unit vector $a$ with $ra=\zeta a$ for some $\zeta\neq1$,
 such that $r$ fixes $a^\perp$ pointwise. Then $rv=v-(1-\zeta)(v,a)\,a$ for all $v$, where the
 form is linear in the first argument [lehrer2009unitary; Corollary 1.16](@cite). In Lean the
@@ -47,6 +87,14 @@ inner product is linear in the second argument, so $(v,a)$ is written `inner ℂ
 ```lean-decl
 ComplexReflectionGroup.exists_root
 ComplexReflectionGroup.pow_apply_of_root
+```
+
+```result
+source: lehrer2009unitary
+item: Corollary 1.16
+status: formalized
+
+The formula for a unitary reflection in terms of a root.
 ```
 
 ## Imprimitive reflection groups
@@ -63,6 +111,14 @@ ComplexReflectionGroup.monomialGroup
 ComplexReflectionGroup.monomialGroup_reindex
 ```
 
+```result
+source: lehrer2009unitary
+item: Definition 2.6
+status: formalized
+
+The groups $G(m,p,n)$.
+```
+
 **Proposition.** Let $m\ge2$, $n\ge2$ and $(m,p,n)\neq(2,2,2)$. Then $G(m,p,n)$ is an irreducible
 imprimitive unitary reflection group [lehrer2009unitary; Proposition 2.10](@cite). The lines
 $\mathbb C e_1,\dots,\mathbb C e_n$ form a system of imprimitivity.
@@ -76,6 +132,14 @@ $e_j\mapsto\theta^{-1}e_i$ for some $i\neq j$ and $\theta^m=1$ which fix all oth
 ComplexReflectionGroup.isReflection_iff_of_mem_monomialGroup
 ```
 
+```result
+source: lehrer2009unitary
+item: Lemma 2.8
+status: formalized
+
+The reflections of $G(m,p,n)$.
+```
+
 ```lean-decl
 ComplexReflectionGroup.monomialGroup_spec
 ComplexReflectionGroup.isUnitaryReflectionGroup_monomialGroup
@@ -83,10 +147,24 @@ ComplexReflectionGroup.isIrreducible_monomialGroup
 ComplexReflectionGroup.isSystemOfImprimitivity_monomialGroup
 ```
 
-Lehrer and Taylor state that $G(m,p,n)$ is imprimitive for every $m>1$. For $n=1$ this fails:
-$G(m,p,1)$ is cyclic and acts on a line, which has no system of imprimitivity. The group is a
-unitary reflection group for every $m\ge1$, and it is irreducible for $m\ge2$ and
-$(m,p,n)\neq(2,2,2)$, also when $n=1$.
+```result
+source: lehrer2009unitary
+item: Proposition 2.10
+status: formalized with correction
+
+$G(m,p,n)$ is an irreducible imprimitive unitary reflection group.
+```
+
+```correction
+source: lehrer2009unitary
+item: Proposition 2.10
+status: formalized
+
+Lehrer and Taylor state that $G(m,p,n)$ is an imprimitive unitary reflection group for every $m>1$.
+For $n=1$ this fails: $G(m,p,1)$ is cyclic and acts on a line, which has no system of imprimitivity.
+The statement holds for $n\ge2$. The group is a unitary reflection group for every $m\ge1$, and it
+is irreducible for $m\ge2$ and $(m,p,n)\neq(2,2,2)$, also when $n=1$.
+```
 
 For the irreducibility we do not follow Lehrer and Taylor, who use that a reflection preserves a
 subspace only if its root lies in the subspace or in its orthogonal complement. A nonzero
@@ -104,6 +182,14 @@ and some divisor $p$ of $m$ [lehrer2009unitary; Theorem 2.14](@cite).
 ComplexReflectionGroup.exists_eq_monomialGroup
 ```
 
+```result
+source: lehrer2009unitary
+item: Theorem 2.14
+status: formalized
+
+Every irreducible imprimitive unitary reflection group is $G(m,p,n)$ for some orthonormal basis.
+```
+
 The proof follows Lehrer and Taylor. Let $\mathcal W$ be a system of imprimitivity for $G$. The
 subspaces in $\mathcal W$ are lines [lehrer2009unitary; Lemma 2.12](@cite), and they are pairwise
 orthogonal. A reflection of $G$ either maps every line onto itself, or it interchanges two lines
@@ -116,13 +202,36 @@ ComplexReflectionGroup.exists_apply_basis_of_forall_map_eq
 ComplexReflectionGroup.apply_basis_of_map_ne
 ```
 
-!!! note "Differences to Lehrer–Taylor"
-    Lehrer and Taylor choose, for a fixed line $V_1$ and every other line $V_i$, a reflection
-    interchanging $V_1$ and $V_i$. They justify this by showing that $G$ induces the full
-    symmetric group on $\mathcal W$. This shows that some element of $G$ interchanges $V_1$ and
-    $V_i$, but not that a reflection does. We show instead that the lines which a reflection maps
-    $V_1$ to, together with $V_1$, form a $G$-invariant set, hence all of $\mathcal W$.
+```result
+source: lehrer2009unitary
+item: Lemma 2.12
+status: formalized
 
+The subspaces of a system of imprimitivity of an irreducible reflection group are lines.
+```
+
+```result
+source: lehrer2009unitary
+item: Lemma 2.7
+status: formalized
+
+A reflection either maps every line of a system of imprimitivity onto itself, or it interchanges two
+lines and fixes all other lines pointwise.
+```
+
+```correction
+source: lehrer2009unitary
+item: Theorem 2.14, proof
+status: formalized
+
+The proof chooses, for a fixed line $V_1$ and every other line $V_i$, a reflection interchanging
+$V_1$ and $V_i$, and justifies this by showing that $G$ induces the full symmetric group on
+$\mathcal W$. This shows that some element of $G$ interchanges $V_1$ and $V_i$, but not that a
+reflection does. The choice is possible: the lines to which a reflection maps $V_1$, together with
+$V_1$, form a $G$-invariant set, hence all of $\mathcal W$.
+```
+
+!!! note "Differences to Lehrer–Taylor"
     For the orthogonality of the lines, Lehrer and Taylor apply Schur's lemma to a $G$-invariant
     hermitian form. We apply it to the sum of the orthogonal projections onto the lines.
 
@@ -132,6 +241,22 @@ ComplexReflectionGroup.exists_isReflection_map_eq
 
 The results of [lehrer2009unitary; Chapter 2](@cite) on primitive reflection subgroups and on
 systems of imprimitivity (Theorems 2.15 and 2.16) are not formalized yet.
+
+```result
+source: lehrer2009unitary
+item: Theorem 2.15
+status: not formalized
+
+Primitive reflection subgroups of imprimitive groups.
+```
+
+```result
+source: lehrer2009unitary
+item: Theorem 2.16
+status: not formalized
+
+Systems of imprimitivity of the groups $G(m,p,n)$.
+```
 
 ## Line systems
 
@@ -151,12 +276,44 @@ ComplexReflectionGroup.IsKSystem
 ComplexReflectionGroup.lineReflectionGroup
 ```
 
+```result
+source: lehrer2009unitary
+item: Definition 7.1
+status: formalized
+
+Line systems.
+```
+
+```result
+source: lehrer2009unitary
+item: Definition 7.4
+status: formalized
+
+Star-closed line systems.
+```
+
+```result
+source: lehrer2009unitary
+item: Definition 7.6
+status: formalized
+
+$k$-systems.
+```
+
 **Lemma.** Let $a,b$ be unit vectors such that $r_ar_b$ has finite order. Then this order is
 $2$, $3$, $4$ or $5$ if and only if $|(a,b)|^2$ is $0$, $1/4$, $1/2$ or $(3\pm\sqrt5)/8$,
 respectively [lehrer2009unitary; Lemma 7.7](@cite).
 
 ```lean-decl
 ComplexReflectionGroup.orderOf_lineReflection_mul
+```
+
+```result
+source: lehrer2009unitary
+item: Lemma 7.7
+status: formalized
+
+The order of $r_ar_b$ in terms of $|(a,b)|^2$.
 ```
 
 Lehrer and Taylor normalize roots to $(a,a)=2$, for which these values are multiplied by $4$.
@@ -175,6 +332,15 @@ ComplexReflectionGroup.rootLines
 ComplexReflectionGroup.isStarClosed_rootLines
 ComplexReflectionGroup.lineReflectionGroup_rootLines
 ComplexReflectionGroup.isKSystem_rootLines_iff
+```
+
+```result
+source: lehrer2009unitary
+item: Theorem 7.9
+status: formalized with changes
+
+The root lines of a reflection group form a star-closed $k$-system. Formalized for groups all of
+whose reflections have order $2$.
 ```
 
 Lehrer and Taylor assume only that $G$ is generated by reflections of order $2$. We assume that
@@ -197,6 +363,30 @@ ComplexReflectionGroup.map_lineReflection_third
 ComplexReflectionGroup.not_isDecomposable_iff_isTransitive
 ```
 
+```result
+source: lehrer2009unitary
+item: Definition 7.8
+status: formalized
+
+Decomposable line systems.
+```
+
+```result
+source: lehrer2009unitary
+item: Lemma 7.5
+status: formalized
+
+Two lines at $60^\circ$ lie in a star.
+```
+
+```result
+source: lehrer2009unitary
+item: Theorem 7.10
+status: formalized
+
+A $3$-system is indecomposable if and only if $W(L)$ acts transitively on it.
+```
+
 The *star-closure* in $M$ of a subset $X$ of a star-closed line system $M$ is the intersection of
 all star-closed subsets of $M$ containing $X$ [lehrer2009unitary; Definition 7.11](@cite). A
 star-closed line system $M$ is a *simple extension* of a star-closed line system $L\subsetneq M$
@@ -214,10 +404,43 @@ ComplexReflectionGroup.IsSimpleExtension
 ComplexReflectionGroup.reflTransGen_isSimpleExtension
 ```
 
+```result
+source: lehrer2009unitary
+item: Definition 7.11
+status: formalized
+
+Star-closures.
+```
+
+```result
+source: lehrer2009unitary
+item: Definition 7.12
+status: formalized
+
+Simple extensions and equivalent line systems.
+```
+
+```result
+source: lehrer2009unitary
+item: Theorem 7.13
+status: formalized with changes
+
+Chains of simple extensions between indecomposable star-closed line systems. Formalized for finite
+$M$.
+```
+
 Lehrer and Taylor state the last theorem for $k$-systems and obtain the finiteness of $M$ from
 their bound on the size of line systems with few angles
 [lehrer2009unitary; Theorem 7.2](@cite), which is not formalized yet. We assume that $M$ is
 finite. This holds for the root lines of a finite reflection group.
+
+```result
+source: lehrer2009unitary
+item: Theorem 7.2
+status: not formalized
+
+A bound on the size of line systems with few angles.
+```
 
 Two line systems are *equivalent* if a unitary transformation maps one onto the other
 [lehrer2009unitary; Definition 7.12](@cite). Lehrer and Taylor ask for a unitary map between the
@@ -235,6 +458,14 @@ ComplexReflectionGroup.IsEquivalent
 ComplexReflectionGroup.dLines
 ComplexReflectionGroup.rootLines_monomialGroup
 ComplexReflectionGroup.dLines_spec
+```
+
+```result
+source: lehrer2009unitary
+item: Section 7.5
+status: formalized
+
+The line systems $D_n^{(m)}$ are the root lines of $G(m,m,n)$.
 ```
 
 For any orthonormal family $e_1,\dots,e_n$ in $V$, not necessarily a basis, $D_n^{(m)}$ is
@@ -264,6 +495,14 @@ ComplexReflectionGroup.dLines_two_subset
 ComplexReflectionGroup.dLines_three_subset
 ```
 
+```result
+source: lehrer2009unitary
+item: Lemma 7.16
+status: formalized
+
+Coordinates for a star and a line at $60^\circ$ to its lines.
+```
+
 In the notation of Lehrer and Taylor, whose form is linear in the first argument, $\gamma=(b,v)$,
 so the coordinates agree with theirs. Lehrer and Taylor obtain the coordinates through an
 auxiliary basis and a unitary correction; we write down $f_1,f_2,f_3$ directly in terms of
@@ -274,8 +513,10 @@ extensions in a $3$-system: no nonzero vector $v$ of the span is at $60^\circ$ o
 all their lines [lehrer2009unitary; proof of Theorem 7.18](@cite). Lehrer and Taylor show this
 by a computation in coordinates. We use instead that, for the coordinates $x_h=(v,f_h)$ and
 $n=\|v\|^2$,
-$$|x_h-x_j|^2+|x_h+x_j|^2=2(|x_h|^2+|x_j|^2),\qquad
-\sum_{\zeta^3=1}|x_h-\zeta x_j|^2=3(|x_h|^2+|x_j|^2).$$
+```math
+|x_h-x_j|^2+|x_h+x_j|^2=2(|x_h|^2+|x_j|^2),\qquad
+\sum_{\zeta^3=1}|x_h-\zeta x_j|^2=3(|x_h|^2+|x_j|^2).
+```
 Each term on the left is $0$ or $n/2$. Summing over the three pairs $h<j$ gives $4n\le3n$,
 respectively $2n\le\tfrac32n$, hence $v=0$.
 
@@ -297,6 +538,14 @@ ComplexReflectionGroup.false_of_dLines_three
 ComplexReflectionGroup.eq_singleton_of_finrank_eq_one
 ComplexReflectionGroup.eq_of_finrank_eq_two
 ComplexReflectionGroup.eq_of_finrank_eq_three
+```
+
+```result
+source: lehrer2009unitary
+item: Theorem 7.18
+status: formalized
+
+The $2$- and $3$-systems of dimension at most $3$.
 ```
 
 We state the theorem by describing $L$ directly instead of up to equivalence. The line system
@@ -324,6 +573,23 @@ primitive cube root of unity $\omega$ [lehrer2009unitary; Lemma 7.19](@cite).
 ```lean-decl
 ComplexReflectionGroup.goethalsSeidel_rc_rb
 ComplexReflectionGroup.inner_mem_of_goethalsSeidel
+```
+
+```result
+source: lehrer2009unitary
+item: Lemma 7.15
+status: formalized
+
+The Goethals–Seidel decomposition (7.14) and the action of $r_b$, $r_c$ on it.
+```
+
+```result
+source: lehrer2009unitary
+item: Lemma 7.19
+status: partly formalized
+
+The inner products of roots in $\Gamma_a$. The statement on the star-closure of $a,b,x,y$ is not
+formalized.
 ```
 
 Lehrer and Taylor use a form that is linear in the first argument; in the Lean statements
@@ -398,6 +664,15 @@ ComplexReflectionGroup.k6Lines_spec
 ComplexReflectionGroup.k5Lines_spec
 ```
 
+```result
+source: lehrer2009unitary
+item: Section 7.6.1
+status: partly formalized
+
+The line systems $E_6$, $E_7$, $E_8$, $K_5$ and $K_6$, constructed from lattices. Their numbers of
+lines, their indecomposability and their agreement with the lists of the book are not formalized.
+```
+
 Not yet formalized: that these line systems have $120$, $63$, $36$, $126$ and $45$ lines, are
 indecomposable, and coincide with the line systems listed in
 [lehrer2009unitary; §7.6.1](@cite).
@@ -418,6 +693,22 @@ UnitaryGroup.blichfeldt
 ComplexReflectionGroup.orderOf_isReflection
 ```
 
+```result
+source: lehrer2009unitary
+item: Theorem 8.1
+status: formalized
+
+Blichfeldt's theorem.
+```
+
+```result
+source: lehrer2009unitary
+item: Theorem 8.3
+status: formalized
+
+Every reflection in a primitive group of rank at least $2$ has order $2$, $3$, $4$ or $5$.
+```
+
 The proof of the second theorem uses that an element commuting with a primitive group of unitary
 transformations is a scalar.
 
@@ -425,15 +716,18 @@ transformations is a scalar.
 UnitaryGroup.apply_eq_smul_of_commute
 ```
 
-!!! note "Differences to Lehrer–Taylor"
-    In the proof of Blichfeldt's theorem, Lehrer and Taylor need a conjugate of $s$ which does
-    not leave the eigenspace $V_\lambda$ invariant. They argue that otherwise $V_\lambda$ is
-    invariant under the normal closure of $s$, and that then the images of $V_\lambda$ under $G$
-    form a system of imprimitivity. They do not explain why these images are independent
-    subspaces of $V$. We use instead that the orthogonal projections onto the subspaces $gV_\lambda$
-    then commute pairwise. The joint eigenspaces of these projections are permuted by $G$, and
-    if $V_\lambda\neq0,V$ there are at least two nonzero ones. This gives a system of
-    imprimitivity.
+```correction
+source: lehrer2009unitary
+item: Theorem 8.1, proof
+status: formalized
+
+The proof needs a conjugate of $s$ which does not leave the eigenspace $V_\lambda$ invariant. It
+argues that otherwise $V_\lambda$ is invariant under the normal closure of $s$, and that then the
+images of $V_\lambda$ under $G$ form a system of imprimitivity. It does not show that these images
+are independent subspaces of $V$. The conclusion holds: the orthogonal projections onto the
+subspaces $gV_\lambda$ commute pairwise, their joint eigenspaces are permuted by $G$, and if
+$V_\lambda\neq0,V$ there are at least two nonzero ones. This gives a system of imprimitivity.
+```
 
 ```lean-decl
 UnitaryGroup.eq_bot_or_eq_top_of_commute
@@ -471,6 +765,23 @@ the previous section.
 ComplexReflectionGroup.exists_isKSystem_rootLines
 ```
 
+```result
+source: lehrer2009unitary
+item: Theorem 8.4 (ii)
+status: formalized
+
+Every reflection in a primitive group of rank at least $3$ has order $2$ or $3$.
+```
+
+```result
+source: lehrer2009unitary
+item: Corollary 8.6
+status: formalized
+
+The root lines of a primitive reflection group of rank at least $3$ without reflections of order $3$
+form a $k$-system with $k\le5$.
+```
+
 Both parts rest on the following computation. Let $v,w$ be unit vectors, and let $p,q\in G$ act by
 $p x=x+\alpha(x,v)\,v$ and $q x=x+\beta(x,w)\,w$ with $(1+\alpha)(1+\beta)=1$. Then $pq$ is the
 identity on $\{v,w\}^\perp$, which is nonzero since $\dim V\ge3$. Every eigenvalue $\mu\neq1$ of
@@ -505,3 +816,27 @@ $G_4$; Theorem 8.5, on imprimitive reflection subgroups of rank $2$; and Theorem
 $|Z(H)|\le3$ for a primitive reflection subgroup $H$ of smaller rank. The proofs of Theorems 8.4 (i)
 and 8.7 use the classification of the reflection groups of rank $2$
 [lehrer2009unitary; Chapter 6](@cite).
+
+```result
+source: lehrer2009unitary
+item: Theorem 8.4 (i)
+status: not formalized
+
+A reflection subgroup of rank $2$ acting primitively on its support is $G_4$.
+```
+
+```result
+source: lehrer2009unitary
+item: Theorem 8.5
+status: not formalized
+
+Imprimitive reflection subgroups of rank $2$.
+```
+
+```result
+source: lehrer2009unitary
+item: Theorem 8.7
+status: not formalized
+
+$|Z(H)|\le3$ for a primitive reflection subgroup $H$ of smaller rank.
+```

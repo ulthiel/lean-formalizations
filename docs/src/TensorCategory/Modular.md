@@ -81,6 +81,38 @@ TensorCategory.isNondegenerate_iff_det_sMatrix_ne_zero
 TensorCategory.isWeakModular_iff_isModular
 ```
 
+```result
+source: bruguieres2013center
+item: Section 1E
+status: formalized
+
+Trace spherical pivotal structures.
+```
+
+```result
+source: EGNO
+item: Definition 8.13.2
+status: formalized
+
+The S-matrix of a braided pivotal fusion category.
+```
+
+```result
+source: EGNO
+item: Definition 8.14.1
+status: formalized
+
+Modular categories.
+```
+
+```result
+source: maurer2024computing
+item: Section 2.4
+status: formalized with correction
+
+Modular categories; for weak fusion categories we use weak modularity.
+```
+
 ## Scalar extension
 
 Let $K/k$ be a field extension and let $\mathcal C$ be a braided pivotal weak fusion category such
@@ -139,6 +171,15 @@ For algebraically closed $k$ this is due to [mueger2003subfactors2; Theorem 1.2]
 [bruguieres2013center; Theorem 2.1](@citet) prove it for pivotal fusion categories over any
 commutative ring, without a condition on $\dim(\mathcal C)$, with modularity defined by the coend.
 
+```result
+source: mueger2003subfactors2
+item: Theorem 1.2
+status: formalized
+
+The center of a spherical fusion category with $\dim(\mathcal C)\neq0$ over an algebraically closed
+field is modular.
+```
+
 The proof uses neither splitting nor the S-matrix. Let $x$ be in the radical of the trace pairing.
 
 1. The trace space is a commutative algebra under $[f]\cdot[g]=[f\otimes g]$, and
@@ -153,7 +194,7 @@ The proof uses neither splitting nor the S-matrix. Let $x$ be in the radical of 
    $b'_a\colon U\to\mathbf 1$. For $x=[g]$ with $g\in\operatorname{End}(Z)$, the trace of the
    component is $\sum_ab_a\,g\,\ell_V(b'_a)$. Here $\ell_V(b')\colon Z\to\mathbf 1$ is the partial
    trace over $V$ of $\gamma_{Z,V}$ followed by $\operatorname{id}_V\otimes b'$, the $V$-summand of the
-   averaging operator of [Lemma 4.5](../Papers/CenterComputation.md).
+   averaging operator of [The center](Center.md#Semisimplicity).
 3. Summing over the simple objects $X_i$ with weights $\dim(X_i^*)$ turns the loops into the averaging
    operator $E$, and gives $\dim(\mathcal C)$ times the trace $t(x)$ of $h\mapsto gh$ on
    $\operatorname{Hom}_{\mathcal Z(\mathcal C)}(Z,\mathbf 1)$. So $t(x)=0$.
@@ -172,16 +213,28 @@ TensorCategory.unitTrace_traceMul_nondegenerate
 TensorCategory.ScalarExt.unitTrace_traceMul_nondegenerate_of_scalarExt
 ```
 
-!!! note "Comparison with the literature"
-    [maurer2024computing; Section 2.4](@citet) define a modular category as a pre-modular weak
-    fusion category with invertible S-matrix. For a weak fusion category, this n×n matrix is the
-    Gram matrix of the trace pairing on the span of the classes $[\operatorname{id}_{X_i}]$. This
-    span is all of $\operatorname{HH}_0(\mathcal C)$ only if the center of every
-    $\operatorname{End}(X_i)$ is $k$. We use the full trace pairing, so that weak modularity is
-    modularity after scalar extension to a splitting field. We do not know whether the
-    invertibility of the n×n matrix is equivalent to weak modularity. For us a modular category is
-    split, as fusion categories are.
+```correction
+source: maurer2024computing
+item: Section 2.4
+status: formalized
 
+The paper defines a modular category as a pre-modular weak fusion category with invertible S-matrix
+$S$. For a weak fusion category, this n×n matrix is the Gram matrix of the trace pairing on the span
+of the classes $[\operatorname{id}_{X_i}]$, which is a proper subspace of
+$\operatorname{HH}_0(\mathcal C)$ if the center of some $\operatorname{End}(X_i)$ is larger than
+$k$. For the center of the Ising category over $\mathbb Q(\sqrt2)$ in Theorem 1.1, $S$ is a 5×5
+matrix, while the center has nine simple objects over $\mathbb Q(\xi_{16})$ and hence a
+nine-dimensional trace space. We do not know whether the invertibility of $S$ is equivalent to weak
+modularity. The statement after (2.5) that a modular category in the sense of the paper is modular
+in the sense of [bruguieres2013center; Section 3E](@citet) is covered by [bruguieres2013center;
+Remark 3.4](@cite) only for split categories.
+
+We use the full trace pairing. Weak modularity is modularity after scalar extension to a splitting
+field, by the theorem in the section on scalar extension, and for a fusion category it is modularity.
+```
+
+!!! note "Comparison with the literature"
+    For us a modular category is split, as fusion categories are.
     [bruguieres2013center; Section 3E](@citet) define modularity over any commutative ring by the
     nondegeneracy of a Hopf pairing on the coend, following Lyubashenko. For fusion categories this
     is equivalent to the invertibility of the S-matrix [bruguieres2013center; Remark 3.4](@cite).

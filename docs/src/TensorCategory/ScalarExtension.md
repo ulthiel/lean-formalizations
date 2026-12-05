@@ -130,6 +130,35 @@ TensorCategory.ScalarExt.isFusion_of_isSplit
 TensorCategory.ScalarExt.isFusion_of_perfectField_of_isAlgClosed
 ```
 
+```result
+source: maurer2024computing
+item: Section 5.1
+status: formalized with correction
+
+The scalar extension $\mathcal D\boxtimes K=\operatorname{Kar}(\mathcal D\otimes K)$ of a weak
+fusion category $\mathcal D$, and that non-isomorphic simple objects of a fusion category remain
+non-isomorphic, which is in the section on pivotal structures.
+```
+
+```result
+source: maurer2024computing
+item: Section 5.1, summands
+status: not formalized
+sort: 5.1.1
+
+Summands of non-isomorphic simple objects of a non-split weak fusion category are non-isomorphic
+after scalar extension.
+```
+
+```result
+source: maurer2024computing
+item: Remark 5.1
+status: not formalized
+sort: 5.1.2
+
+$\mathcal D\boxtimes K$ is the Deligne tensor product $\mathcal D\boxtimes\operatorname{Vec}_K$.
+```
+
 Every simple object of $\mathcal C\boxtimes K$ is a summand of some $X_i$, so there are finitely
 many, and $\operatorname{End}(\mathbf 1)=K$ since $\operatorname{End}(\mathbf 1)=k$ in
 $\mathcal C$. A field $K$ for which $\mathcal C\boxtimes K$ is split is a *splitting field* for
@@ -171,7 +200,7 @@ $p=\sum_ja_j\otimes f_j$. In a spherical fusion category, the left and the right
 [EGNO; Proposition 4.7.3](@cite). So both traces are
 $\sum_ja_j\otimes\operatorname{Tr}^L(f_j)$. The fourth statement is Theorem 2.1 of
 [maurer2024computing](@cite) applied to $\mathcal C\boxtimes K$, see
-[Computing the center of a fusion category](../Papers/CenterComputation.md).
+[The center](Center.md#The-induction-functor).
 
 ## The center of $\mathcal C\boxtimes K$
 
@@ -203,6 +232,36 @@ TensorCategory.centerScalarExt_isEquivalence
 TensorCategory.centerScalarExt_isEquivalence_of_charZero
 ```
 
+```result
+source: maurer2024computing
+item: Algorithm 4
+status: partly formalized
+sort: 5.2.1
+
+The category in which Algorithm 4 computes: $\mathcal Z(\mathcal C)\boxtimes K$ is equivalent to
+$\mathcal Z(\mathcal C\boxtimes K)$, and $\mathcal C\boxtimes K$ is pivotal with
+$\dim(\mathcal C\boxtimes K)=\dim(\mathcal C)$. The paper does not discuss this. The correctness of
+the algorithm is not formalized.
+```
+
+```result
+source: maurer2024computing
+item: Algorithm 5
+status: not formalized
+sort: 5.2.2
+
+The F-symbols of a fusion category from the canonical bases (2.8).
+```
+
+```result
+source: maurer2024computing
+item: Proposition 5.2
+status: not formalized
+
+The summands of $Z\otimes\overline k$ of a simple object $Z$ of $\mathcal Z(\mathcal C)$ occur with
+the same multiplicity and have the same Frobenius–Perron dimension.
+```
+
 In characteristic zero the assumption $\dim(\mathcal C)\neq0$ always holds, see
 [The center](Center.md).
 
@@ -225,12 +284,22 @@ adjunction are compatible with scalar extension.
     $\mathcal Z(\mathcal C)$ need not be semisimple; an example is $\operatorname{Vec}_{\mathbb Z/p}$
     in characteristic $p$. We do not know whether $\Phi$ is an equivalence in this case.
 
+```correction
+source: maurer2024computing
+item: Section 5.1
+status: formalized
+
+The paper states that $\operatorname{Kar}(\mathcal C\otimes K)$ is semisimple for every semisimple
+$\mathcal C$, and that it is weak fusion if $\mathcal C$ is. The first statement needs that the
+endomorphism algebras of $\mathcal C$ remain semisimple under base change, which holds if $k$ is
+perfect but not in general: for $k=\mathbb F_p(t)$, $L=k(t^{1/p})$ and
+$\mathcal C=\operatorname{Vec}_L$, the algebra $\operatorname{End}(\mathbf 1)\otimes_kL=L\otimes_kL$
+has nonzero nilpotent elements. The second statement needs in addition
+$\operatorname{End}(\mathbf 1)=k$, see the correction to Section 2.1 in [Fusion
+categories](Fusion.md#Comparison-with-the-literature). Both statements hold for perfect $k$, and for
+arbitrary $k$ if $\mathcal C$ is split; both cases are formalized.
+```
+
 !!! note "Comparison with the literature"
-    [maurer2024computing; Section 5.1](@citet) state that $\mathcal C\boxtimes K$ is semisimple for
-    every semisimple $\mathcal C$ and that it is weak fusion if $\mathcal C$ is. The first statement
-    needs that the endomorphism algebras of $\mathcal C$ stay semisimple under base change, which
-    holds if $k$ is perfect; compare the separability condition of
-    [sanford2025fusion; Definition 2.9](@citet). The second statement needs in addition
-    $\operatorname{End}(\mathbf 1)=k$, which is part of our definition of a weak fusion category.
-    Both statements are formalized here for perfect $k$, and for arbitrary $k$ if $\mathcal C$
-    is split.
+    The condition that the endomorphism algebras remain semisimple is related to the separability
+    condition of [sanford2025fusion; Definition 2.9](@citet).

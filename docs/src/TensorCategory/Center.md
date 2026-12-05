@@ -32,6 +32,23 @@ TensorCategory.Center.braiding_hom_f
     of ours. Our convention is the one of TensorCategories.jl and of
     [maurer2024computing](@citet).
 
+```result
+source: EGNO
+item: Definition 7.13.1
+status: formalized
+
+The Drinfeld center $\mathcal Z(\mathcal C)$. Our half-braidings are the inverses of those of EGNO.
+```
+
+```result
+source: EGNO
+item: Proposition 8.5.1
+status: formalized
+
+The braiding of $\mathcal Z(\mathcal C)$. Under the identification of the half-braidings it is the
+reverse of ours.
+```
+
 ## Linear and abelian structure
 
 Let $\mathcal C$ be a $k$-linear abelian monoidal category in which every object has a left and
@@ -49,6 +66,15 @@ TensorCategory.Center.faithful_forget
 TensorCategory.Center.linear_forget
 TensorCategory.Center.preservesFiniteLimits_forget
 TensorCategory.Center.preservesFiniteColimits_forget
+```
+
+```result
+source: bruguieres2013center
+item: Section 1J
+status: formalized
+
+$\mathcal Z(\mathcal C)$ is a $k$-linear abelian monoidal category, the forgetful functor is
+$k$-linear, faithful and exact, and it preserves traces and dimensions.
 ```
 
 Sums and scalar multiples of morphisms are formed in $\mathcal C$. Let
@@ -77,6 +103,14 @@ TensorCategory.Center.biprodObj
     multitensor category is abelian. We need neither finiteness nor
     $\operatorname{End}(\mathbf 1)=k$.
 
+```result
+source: EGNO
+item: Exercise 7.13.7
+status: formalized
+
+The center of an indecomposable multitensor category is abelian.
+```
+
 ## Duals
 
 Let $\mathcal C$ be a monoidal category in which every object has a left and a right dual, and
@@ -100,6 +134,14 @@ $\mathcal Z(\mathcal C)$ to those of $\mathcal C$.
 TensorCategory.Center.dualHalfBraiding
 TensorCategory.Center.leftHalfBraiding
 TensorCategory.Center.rigidCategory
+```
+
+```result
+source: EGNO
+item: Section 7.13
+status: formalized
+
+$\mathcal Z(\mathcal C)$ is rigid.
 ```
 
 !!! note "Comparison with the literature"
@@ -130,10 +172,31 @@ TensorCategory.Center.leftDim_f
 TensorCategory.Center.isSpherical
 ```
 
+```result
+source: EGNO
+item: Exercise 7.13.6
+status: formalized
+
+A pivotal structure on $\mathcal C$ gives a pivotal structure on $\mathcal Z(\mathcal C)$.
+```
+
 For the proof, apply the formula $\gamma^*_{U^*}=(\gamma_U)^*$ twice: the half-braiding of
 $X^{**}$ at $U^{**}$ is $\gamma_U^{**}$, up to the monoidal structure of $X\mapsto X^{**}$. Since
 $a$ is natural and monoidal, $a_X\otimes a_U$ intertwines $\gamma_U$ and the half-braiding of
 $X^{**}$ at $U^{**}$. Naturality of this half-braiding with respect to $a_U$ gives the claim.
+
+```correction
+source: maurer2024computing
+item: Theorem 2.1
+status: not formalized
+
+The paper states that $\mathcal Z(\mathcal C)$ is pre-modular, which includes that its pivotal
+structure is spherical. For the pivotal structure inherited from $\mathcal C$ this holds if
+$\mathcal C$ is spherical, by the theorem on the pivotal structure of $\mathcal Z(\mathcal C)$, but not otherwise: $I(X)$ and its dual have the
+dimensions $\dim(X)\dim(\mathcal C)$ and $\dim(X^*)\dim(\mathcal C)$. The paper does not use that
+$\mathcal Z(\mathcal C)$ is pre-modular. Relatedly, Section 2.7 assumes $\mathcal C$ spherical and
+Assumption 4.1 only pivotal; the results of Section 4 hold under Assumption 4.1.
+```
 
 ## Semisimplicity
 
@@ -181,6 +244,31 @@ TensorCategory.Center.finiteDimensional_hom
 TensorCategory.Center.simple_unit_center
 ```
 
+```result
+source: EGNO
+item: Definition 7.21.3
+status: formalized
+
+The dimension $\dim(\mathcal C)=\sum_i\dim(X_i)\dim(X_i^*)$ of a pivotal fusion category.
+```
+
+```result
+source: maurer2024computing
+item: Lemma 4.5
+status: formalized with correction
+
+The averaging operator onto $\operatorname{Hom}_{\mathcal Z(\mathcal C)}(X,Y)$.
+```
+
+```result
+source: bruguieres2013center
+item: Corollary 2.3
+status: formalized
+
+The center of a pivotal fusion category with $\dim(\mathcal C)\neq0$ is semisimple, with
+finite-dimensional morphism spaces and simple unit object.
+```
+
 The second statement follows from the first: a monomorphism $\iota$ in
 $\mathcal Z(\mathcal C)$ has a left inverse $r$ in $\mathcal C$, and $E(r)$ is a left inverse in
 $\mathcal Z(\mathcal C)$. The first statement rests on a sliding lemma: the loop
@@ -198,15 +286,22 @@ TensorCategory.Center.sum_sandwich_eq
 !!! note "Comparison with the literature"
     [bruguieres2013center; Corollary 2.3](@citet) prove semisimplicity for pivotal fusion
     categories, with Hopf monads and a Maschke criterion. We average directly.
-    [maurer2024computing; Lemma 4.5](@citet) state an averaging operator for pivotal
-    $\mathcal C$ with weights $\dim(X_i)$. Unless $\mathcal C$ is spherical, this is not correct:
-    the weights have to be the right dimensions $\dim(X_i^*)$. In both versions each summand,
-    applied to the identity of a central object, is $\dim(X_i)$ times the identity. For instance, the
-    pivotal structure on $\operatorname{Vec}_{\mathbb Z/3}$ with dimensions $1,\zeta,\zeta^2$, for a
-    primitive third root of unity $\zeta$, gives $\sum_i\dim(X_i)^2=1+\zeta^2+\zeta^4=0$, so with
-    the weights $\dim(X_i)$ the average of the identity is $0$, while $\dim(\mathcal C)=3$. The
-    right dimensions agree with the weights $\dim_R(X_i)$ in
-    [maurer2024computing; (4.4)](@citet).
+
+```correction
+source: maurer2024computing
+item: Lemma 4.5
+status: formalized
+
+The paper states the averaging operator for pivotal $\mathcal C$ with the weights $\dim(X_i)$.
+Unless $\mathcal C$ is spherical, the weights have to be the right dimensions $\dim(X_i^*)$. In both
+versions each summand, applied to the identity of a central object, is $\dim(X_i)$ times the
+identity, so $E(\operatorname{id})=\operatorname{id}$ needs
+$\sum_iw_i\dim(X_i)=\dim(\mathcal C)=\sum_i\dim(X_i)\dim(X_i^*)$ for the weights $w_i$. For the
+pivotal structure on $\operatorname{Vec}_{\mathbb Z/3}$ with dimensions $1,\zeta,\zeta^2$, for a
+primitive third root of unity $\zeta$, the weights $\dim(X_i)$ give
+$\sum_i\dim(X_i)^2=1+\zeta^2+\zeta^4=0$, so the average of the identity is $0$, while
+$\dim(\mathcal C)=3$. The right dimensions are the weights $\dim_R(X_i)$ of (4.4).
+```
 
 ### The dimension in characteristic zero
 
@@ -223,6 +318,23 @@ TensorCategory.fusionMatrix_dual
 TensorCategory.squaredNorm_pos
 TensorCategory.globalDim_ne_zero
 TensorCategory.isWeakFusion_center_of_charZero
+```
+
+```result
+source: EGNO
+item: Theorem 7.21.12
+status: formalized with changes
+
+$\dim(\mathcal C)\neq0$ for a fusion category in characteristic zero. Formalized for pivotal fusion
+categories over any field of characteristic zero.
+```
+
+```result
+source: maurer2024computing
+item: Section 2.5
+status: formalized
+
+$\dim(\mathcal C)\neq0$ in characteristic zero.
 ```
 
 Let $N_X$ be the matrix of multiplicities of $X_l$ in $X\otimes X_j$ and $d$ the vector of the
@@ -265,6 +377,22 @@ TensorCategory.Induction.induced
 TensorCategory.Induction.induced_halfBraiding_component
 ```
 
+```result
+source: EGNO
+item: Proposition 9.2.2
+status: formalized
+
+$F(I(V))=\bigoplus_j(X_j\otimes V)\otimes X_j^*$.
+```
+
+```result
+source: maurer2024computing
+item: (4.3)
+status: formalized
+
+The half-braiding of $I(V)$.
+```
+
 **Theorem.** $I$ is a functor, and it is right adjoint to $F$ [EGNO; Section 9.2](@cite). For an
 object $(Z,\gamma)$ of $\mathcal Z(\mathcal C)$, the bijection
 $\operatorname{Hom}_{\mathcal C}(Z,V)\to\operatorname{Hom}_{\mathcal Z(\mathcal C)}(Z,I(V))$ sends $p$
@@ -278,6 +406,14 @@ TensorCategory.Induction.inductionFunctor
 TensorCategory.Induction.adjEquiv
 TensorCategory.Induction.adjunction
 TensorCategory.Induction.adjunction_homEquiv_symm_apply
+```
+
+```result
+source: EGNO
+item: Section 9.2
+status: formalized
+
+The induction functor $I$ is right adjoint to the forgetful functor $F$.
 ```
 
 The main point is that a morphism $Z\to I(V)$ in $\mathcal Z(\mathcal C)$ is determined by its
@@ -295,6 +431,14 @@ $i$ [maurer2024computing; Lemma 4.2](@cite).
 TensorCategory.Induction.exists_mono_induced
 ```
 
+```result
+source: maurer2024computing
+item: Lemma 4.2
+status: formalized
+
+Every simple object of $\mathcal Z(\mathcal C)$ is a subobject of some $I(X_i)$.
+```
+
 For a simple object $Z$, the object $F(Z)$ has a simple quotient $X_i$, and the adjunction turns
 $F(Z)\to X_i$ into a nonzero morphism $Z\to I(X_i)$, which is a monomorphism since $Z$ is simple.
 
@@ -308,6 +452,17 @@ TensorCategory.Induction.hasFinitelyManySimples_center
 TensorCategory.Induction.isWeakFusion_center
 ```
 
+```result
+source: maurer2024computing
+item: Theorem 2.1
+status: formalized with correction
+
+$\mathcal Z(\mathcal C)$ is a braided pivotal weak fusion category, spherical if $\mathcal C$ is, of
+dimension $\dim(\mathcal C)^2$; it is modular if $\mathcal C$ is spherical and
+$\mathcal Z(\mathcal C)$ splits, and weak modular in general. The other parts are in the sections on
+the pivotal structure, the dimension of the center and modular categories.
+```
+
 **Theorem.** Let $\mathcal C$ be a pivotal fusion category with $\dim(\mathcal C)\neq0$. Then
 $I$ is also left adjoint to $F$ [bruguieres2013center; Theorem 2.1](@cite). The bijection
 $\operatorname{Hom}_{\mathcal Z(\mathcal C)}(I(V),Y)\to\operatorname{Hom}_{\mathcal C}(V,F(Y))$
@@ -318,6 +473,18 @@ TensorCategory.Induction.res
 TensorCategory.Induction.res_bijective
 TensorCategory.Induction.adjunctionLeft
 TensorCategory.Induction.adjunctionLeft_homEquiv_apply
+```
+
+```result
+source: bruguieres2013center
+item: Theorem 2.1
+status: formalized with changes
+
+$I$ is left adjoint to $F$, $\dim(\mathcal Z(\mathcal C))=\dim(\mathcal C)^2$, and
+$\mathcal Z(\mathcal C)$ is modular, for pivotal fusion categories over a commutative ring.
+Formalized over a field with $\dim(\mathcal C)\neq0$, with modularity in the sense of the trace
+pairing, for spherical $\mathcal C$ over a perfect field; see also the sections on the dimension of
+the center and on modular categories.
 ```
 
 A morphism $I(V)\to Y$ in $\mathcal Z(\mathcal C)$ is determined by its restriction to the summand
@@ -351,6 +518,18 @@ TensorCategory.finrank_hom_symm
     the formula is proved in the next subsection. Our proof needs the semisimplicity of
     $\mathcal Z(\mathcal C)$, hence the assumption $\dim(\mathcal C)\neq0$.
 
+```correction
+source: maurer2024computing
+item: Inverses after (4.4) and (4.6)
+status: formalized
+
+The paper gives the inverses of the bijections (4.4) and (4.6) as $g\mapsto p_1\circ g$ and
+$g\mapsto\iota_1\circ g$. The projection $p_1$ and the inclusion $\iota_1$ are interchanged: the
+inverse of (4.4) restricts a morphism $I(V)\to Y$ to the summand of $\mathbf 1$, and the inverse of
+(4.6) takes the component of a morphism $Z\to I(V)$ at this summand, as in the theorems on the
+induction functor.
+```
+
 ### Explicit formulas for the adjunctions
 
 Let $\iota_i$ and $p_i$ be the inclusion and projection of the summand $(X_i\otimes V)\otimes X_i^*$
@@ -382,6 +561,14 @@ TensorCategory.Induction.sigmaMT
 TensorCategory.Induction.adjunction_homEquiv_f
 TensorCategory.Induction.phiMT
 TensorCategory.Induction.adjunctionLeft_homEquiv_symm_f
+```
+
+```result
+source: maurer2024computing
+item: (4.4)–(4.7)
+status: formalized
+
+The bijections of the adjunctions $F\dashv I$ and $I\dashv F$.
 ```
 
 Part 1 unfolds the construction of the bijection. For part 2, the morphism
@@ -431,6 +618,32 @@ TensorCategory.CenterAlgorithm.algorithm2_correct
 TensorCategory.CenterAlgorithm.exists_mono_induced_iff
 ```
 
+```result
+source: maurer2024computing
+item: Algorithm 1
+status: formalized
+sort: 4.2.1
+
+Computes the simple objects of $\mathcal Z(\mathcal C)$ from the simple subobjects of the $I(X_i)$.
+```
+
+```result
+source: maurer2024computing
+item: Definition 4.3
+status: formalized with changes
+
+Center-generating lists, with subobjects instead of subquotients.
+```
+
+```result
+source: maurer2024computing
+item: Algorithm 2
+status: formalized
+sort: 4.4.1
+
+Computes the simple objects of $\mathcal Z(\mathcal C)$ from a center-generating list.
+```
+
 The algorithms are modelled as functions on lists, and the theorem is about these functions. They
 need neither a pivotal structure nor $\dim(\mathcal C)\neq0$. The decomposition of $I(X_i)$,
 however, is computed from its endomorphism algebra, which needs $\mathcal Z(\mathcal C)$ to be
@@ -449,6 +662,23 @@ TensorCategory.CenterAlgorithm.inducedIsoOfConj
 TensorCategory.CenterAlgorithm.isCenterGenerating_of_conj
 ```
 
+```result
+source: EGNO
+item: Definition 2.11.1
+status: formalized
+
+Invertible objects.
+```
+
+```result
+source: maurer2024computing
+item: Lemma 4.4
+status: formalized with changes
+
+$I(V)\cong I(J\otimes V\otimes J^*)$ for invertible $J$, with the definition of invertibility of
+EGNO.
+```
+
 By the adjunction $F\dashv I$ and the Yoneda lemma it suffices to give bijections
 $\operatorname{Hom}_{\mathcal C}(F(Z),V)\cong\operatorname{Hom}_{\mathcal C}(F(Z),J\otimes V\otimes J^*)$
 natural in $Z$. They come from the isomorphism $F(Z)\cong J\otimes F(Z)\otimes J^*$ given by
@@ -463,6 +693,24 @@ $a\in A_j$ and $b\in B_j$ span $\operatorname{Hom}_{\mathcal Z(\mathcal C)}(X,Y)
 
 ```lean-decl
 TensorCategory.CenterAlgorithm.algorithm3_correct
+```
+
+```result
+source: maurer2024computing
+item: Algorithm 3
+status: formalized
+sort: 4.4.2
+
+Computes Hom-spaces of $\mathcal Z(\mathcal C)$ through the objects $I(S_j)$.
+```
+
+```result
+source: maurer2024computing
+item: Theorem 1.1
+status: not formalized
+
+The center of the Ising category over $\mathbb Q(\sqrt2)$: its simple objects, fusion rules and
+S-matrix. This is a computer calculation.
 ```
 
 Write $X$ as a direct sum of simple objects. Each simple summand embeds into some $I(S_j)$, and the
@@ -524,6 +772,22 @@ The theorem takes the $Z_a$ as objects of $\mathcal Z(\mathcal C)$. A half-braid
 by its values on the simple objects of $\mathcal C$, and values satisfying the equations (3.3) of
 [maurer2024computing](@cite) define a half-braiding [maurer2024computing; Lemma 3.1](@cite),
 [mueger2003subfactors2; Lemma 3.3](@cite). This is not yet formalized.
+
+```result
+source: maurer2024computing
+item: Lemma 3.1
+status: not formalized
+
+A half-braiding is determined by its values on the simple objects.
+```
+
+```result
+source: mueger2003subfactors2
+item: Lemma 3.3
+status: not formalized
+
+A half-braiding is determined by its values on the simple objects.
+```
 
 ## The dimension of the center
 
@@ -587,6 +851,23 @@ TensorCategory.ScalarExt.isColimitCowedgeK
 TensorCategory.ScalarExt.coendDim_scalarExt
 TensorCategory.globalDim_eq_of_equivalence
 TensorCategory.coendDim_center
+```
+
+```result
+source: bruguieres2013center
+item: Sections 3C and 3D
+status: formalized
+
+The coend of a rigid category and the dimension of a pivotal category with a coend.
+```
+
+```result
+source: maurer2024computing
+item: Sections 2.2 and 2.3
+status: formalized
+
+The coend of a fusion category and of a weak fusion category, and the dimension defined by the
+coend.
 ```
 
 The structure morphism at an object $X$ is $\sum_{i,a}(v_a^*\otimes u_a)$ followed by the projection

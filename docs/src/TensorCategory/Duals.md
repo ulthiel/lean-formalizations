@@ -35,6 +35,14 @@ TensorCategory.coev_ev
 TensorCategory.ev_coev
 ```
 
+```result
+source: EGNO
+item: Definition 2.10.1
+status: formalized
+
+Left duals.
+```
+
 ## Right duals
 
 A *right dual* of $X$ is an object ${}^*X$ together with morphisms
@@ -50,9 +58,25 @@ TensorCategory.rightEv
 TensorCategory.rightCoev
 ```
 
+```result
+source: EGNO
+item: Definition 2.10.2
+status: formalized
+
+Right duals.
+```
+
 A monoidal category is *rigid* if every object has a left and a right dual
 [EGNO; Definition 2.10.11](@cite). In Lean, duals are chosen. This is no restriction,
 since duals are unique up to unique isomorphism.
+
+```result
+source: EGNO
+item: Definition 2.10.11
+status: formalized
+
+Rigid monoidal categories.
+```
 
 !!! warning "Difference to Mathlib"
     Mathlib calls $X^*$ the right dual of $X$, and it calls ${}^*X$ the left dual. The

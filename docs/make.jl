@@ -2,10 +2,10 @@ using Documenter, DocumenterCitations
 
 include("lean.jl")
 
-n = expand_pages(joinpath(@__DIR__, "src"), joinpath(@__DIR__, "generated"))
-@info "Checked $n Lean declarations."
-
 bib = CitationBibliography(joinpath(@__DIR__, "src", "references.bib"); style=:authoryear)
+
+n, literature = expand_pages(joinpath(@__DIR__, "src"), joinpath(@__DIR__, "generated"), bib)
+@info "Checked $n Lean declarations."
 
 makedocs(
     root = @__DIR__,
@@ -50,9 +50,7 @@ makedocs(
         "Various topics" => [
             "The Shephard–Todd classification" => "ShephardTodd.md",
         ],
-        "Papers" => [
-            "Computing the center" => "Papers/CenterComputation.md",
-        ],
+        "Literature" => ["Overview" => "Literature.md", literature...],
         "References" => "References.md",
     ],
 )
