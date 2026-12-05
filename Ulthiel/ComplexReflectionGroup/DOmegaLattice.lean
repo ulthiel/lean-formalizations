@@ -734,6 +734,43 @@ theorem latticeLines_dOmegaLattice_subset (hf : Orthonormal ℂ f)
       linear_combination (norm := module) h1 • f a + h2 • w] at this
     rwa [Submodule.span_singleton_smul_eq (IsUnit.mk0 _ hza0)] at this
 
+/-- `D_n^{(3)}` and `h = θ⁻¹ ∑ f i + w` are lines of `dOmegaLattice`. -/
+theorem seeds_subset_latticeLines_dOmegaLattice (hf : Orthonormal ℂ f)
+    (hfw : ∀ i, inner ℂ (f i) w = 0) (hw : inner ℂ w w = ((6 - Fintype.card ι : ℝ) / 3 : ℝ)) :
+    dLines f 3 ∪ {ℂ ∙ dOmegaCoset f w (fun _ => 1)} ⊆ latticeLines (dOmegaLattice f w) := by
+  have hω := omega_sq
+  rintro _ (⟨a, b, hab, η, hη, rfl⟩ | rfl)
+  · have hηn : starRingEnd ℂ η * η = 1 := by
+      rw [Complex.conj_mul', norm_eq_one_of_pow (by norm_num) hη]; simp
+    have hηO : η ∈ eisenstein := by
+      rcases cube_root_cases hη with rfl | rfl | rfl
+      · exact eisenstein.one_mem
+      · exact omega_mem_eisenstein
+      · rw [sq]; exact eisenstein.mul_mem omega_mem_eisenstein omega_mem_eisenstein
+    have hc : ∃ c ∈ eisenstein, 1 - η = theta * c := by
+      rcases cube_root_cases hη with rfl | rfl | rfl
+      · exact ⟨0, eisenstein.zero_mem, by ring⟩
+      · have h2 : omega ^ 2 ∈ eisenstein := by
+          rw [sq]; exact eisenstein.mul_mem omega_mem_eisenstein omega_mem_eisenstein
+        refine ⟨omega ^ 2, h2, ?_⟩
+        simp only [theta]; linear_combination (1 - 2 * omega) * hω
+      · refine ⟨-omega, eisenstein.neg_mem omega_mem_eisenstein, ?_⟩
+        simp only [theta]; linear_combination hω
+    obtain ⟨c, hcO, hcη⟩ := hc
+    refine ⟨f a - η • f b, ⟨⟨f a - η • f b, ⟨Pi.single a 1 + Pi.single b (-η), fun k => ?_,
+      ⟨c, hcO, ?_⟩, ?_⟩, 0, eisenstein.zero_mem, by simp⟩,
+      inner_self_sub_smul hf hab hηn⟩, rfl⟩
+    · refine eisenstein.add_mem ?_ ?_ <;> rw [Pi.single_apply] <;> split_ifs
+      exacts [eisenstein.one_mem, eisenstein.zero_mem, eisenstein.neg_mem hηO,
+        eisenstein.zero_mem]
+    · simp [Finset.sum_add_distrib, Finset.sum_pi_single']; linear_combination hcη
+    · simp [add_smul, Finset.sum_add_distrib, Pi.single_apply, ite_smul, sub_eq_add_neg]
+  · refine ⟨_, ⟨⟨0, ⟨0, fun _ => eisenstein.zero_mem, ⟨0, eisenstein.zero_mem, by simp⟩,
+      by simp⟩, 1, eisenstein.one_mem, by simp⟩, ?_⟩, rfl⟩
+    rw [inner_dOmegaCoset_dOmegaCoset hf hfw, hw]
+    simp only [map_one, mul_one, Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
+    push_cast; ring
+
 /-- [LT, proof of Theorem 7.22] If `L` is the star-closure of `D_n^{(3)}` and
 `h = θ⁻¹ ∑ f i + w`, then `L` is the line system of `dOmegaLattice`. -/
 theorem eq_latticeLines_dOmegaLattice (hf : Orthonormal ℂ f) (hfw : ∀ i, inner ℂ (f i) w = 0)
@@ -742,40 +779,7 @@ theorem eq_latticeLines_dOmegaLattice (hf : Orthonormal ℂ f) (hfw : ∀ i, inn
     (hL : L = starClosure L (dLines f 3 ∪ {ℂ ∙ dOmegaCoset f w (fun _ => 1)})) :
     L = latticeLines (dOmegaLattice f w) := by
   have hΛ := isIntegralLattice_dOmegaLattice hf hfw hw
-  have hω := omega_sq
-  have hseeds : dLines f 3 ∪ {ℂ ∙ dOmegaCoset f w (fun _ => 1)} ⊆
-      latticeLines (dOmegaLattice f w) := by
-    rintro _ (⟨a, b, hab, η, hη, rfl⟩ | rfl)
-    · have hηn : starRingEnd ℂ η * η = 1 := by
-        rw [Complex.conj_mul', norm_eq_one_of_pow (by norm_num) hη]; simp
-      have hηO : η ∈ eisenstein := by
-        rcases cube_root_cases hη with rfl | rfl | rfl
-        · exact eisenstein.one_mem
-        · exact omega_mem_eisenstein
-        · rw [sq]; exact eisenstein.mul_mem omega_mem_eisenstein omega_mem_eisenstein
-      have hc : ∃ c ∈ eisenstein, 1 - η = theta * c := by
-        rcases cube_root_cases hη with rfl | rfl | rfl
-        · exact ⟨0, eisenstein.zero_mem, by ring⟩
-        · have h2 : omega ^ 2 ∈ eisenstein := by
-            rw [sq]; exact eisenstein.mul_mem omega_mem_eisenstein omega_mem_eisenstein
-          refine ⟨omega ^ 2, h2, ?_⟩
-          simp only [theta]; linear_combination (1 - 2 * omega) * hω
-        · refine ⟨-omega, eisenstein.neg_mem omega_mem_eisenstein, ?_⟩
-          simp only [theta]; linear_combination hω
-      obtain ⟨c, hcO, hcη⟩ := hc
-      refine ⟨f a - η • f b, ⟨⟨f a - η • f b, ⟨Pi.single a 1 + Pi.single b (-η), fun k => ?_,
-        ⟨c, hcO, ?_⟩, ?_⟩, 0, eisenstein.zero_mem, by simp⟩,
-        inner_self_sub_smul hf hab hηn⟩, rfl⟩
-      · refine eisenstein.add_mem ?_ ?_ <;> rw [Pi.single_apply] <;> split_ifs
-        exacts [eisenstein.one_mem, eisenstein.zero_mem, eisenstein.neg_mem hηO,
-          eisenstein.zero_mem]
-      · simp [Finset.sum_add_distrib, Finset.sum_pi_single']; linear_combination hcη
-      · simp [add_smul, Finset.sum_add_distrib, Pi.single_apply, ite_smul, sub_eq_add_neg]
-    · refine ⟨_, ⟨⟨0, ⟨0, fun _ => eisenstein.zero_mem, ⟨0, eisenstein.zero_mem, by simp⟩,
-        by simp⟩, 1, eisenstein.one_mem, by simp⟩, ?_⟩, rfl⟩
-      rw [inner_dOmegaCoset_dOmegaCoset hf hfw, hw]
-      simp only [map_one, mul_one, Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
-      push_cast; ring
+  have hseeds := seeds_subset_latticeLines_dOmegaLattice hf hfw hw
   refine eq_of_eq_starClosure hL hLs (isStarClosed_latticeLines hΛ) hseeds ?_
   exact latticeLines_dOmegaLattice_subset hf hfw hw hn6 hn2 isStarClosed_starClosure
     (fun ℓ hℓ => subset_starClosure (Or.inl hℓ)) (subset_starClosure (Or.inr rfl))

@@ -79,8 +79,8 @@ following steps.
    $W(M_3)$ (not formalized).
 5. If all reflections have order $2$, their lines form an indecomposable star-closed $k$-system
    $L$ with $k\le5$, and $G=W(L)$ (formalized).
-6. The indecomposable $k$-systems are classified. This is the bulk of the proof and is in
-   progress.
+6. The indecomposable $k$-systems are classified. This is the bulk of the proof. The
+   $3$-systems are classified (formalized); the $4$- and $5$-systems are not yet.
 
 ## Imprimitive groups
 
@@ -402,9 +402,9 @@ and their indecomposability are not formalized; $J_3^{(5)}$ is not constructed y
 ## Classification of the $3$-systems
 
 The indecomposable $3$-systems are $A_n$, $D_n^{(2)}$, $D_n^{(3)}$, $E_6$, $E_7$, $E_8$, $K_5$
-and $K_6$ [lehrer2009unitary; Theorem 7.31](@cite); this is not yet formalized. The proof builds
-the system by simple extensions (Theorem 7.13) and determines the possible extensions. The
-following steps are formalized.
+and $K_6$ [lehrer2009unitary; Theorem 7.31](@cite). The proof builds the system by simple
+extensions (Theorem 7.13) and determines the possible extensions. The following steps are
+formalized.
 
 **Theorem.** The $2$- and $3$-systems of dimension at most $3$ are a line, two orthogonal lines,
 a star, three orthogonal lines, a star and an orthogonal line, $D_3^{(2)}$ and $D_3^{(3)}$
@@ -427,6 +427,54 @@ ComplexReflectionGroup.eq_of_finrank_eq_three
 ComplexReflectionGroup.dTwo_extension
 ComplexReflectionGroup.dThree_extension
 ```
+
+**Theorem.** A finite indecomposable $3$-system $L$ is one of the following line systems:
+$A_n$ ($n\ge2$), given by vectors $b_0,\dots,b_n$ with $(b_i,b_j)=\delta_{ij}-\tfrac1{n+1}$ and the
+lines of $b_i-b_j$; $D_m^{(2)}$ ($m\ge4$); $D_m^{(3)}$ ($m\ge3$); the lattice systems of
+Theorem 7.21 for $n=5,6,8$ ($E_6$, $E_7$, $E_8$); the lattice systems of Theorem 7.22 for
+$n=4,6$ ($K_5$, $K_6$) [lehrer2009unitary; Theorem 7.31](@cite).
+
+*Proof sketch.* If $L$ contains $D_3^{(3)}$, let $m$ be maximal with $D_m^{(3)}\subseteq L$, and
+suppose $L\ne D_m^{(3)}$. Some indecomposable simple extension of $D_m^{(3)}$ lies in $L$
+(Theorem 7.13); by Theorem 7.22 and the maximality of $m$ it is the lattice system with $n=m\le6$.
+For $m=3$ and $m=5$ this system contains $D_4^{(3)}$ and $D_6^{(3)}$, which contradicts the choice
+of $m$. For $m=4$ and $m=6$ let $\langle x\rangle$ be a line of $L$ outside the lattice system;
+after a reflection, $x$ is not orthogonal to $D_m^{(3)}$, and $D_m^{(3)}$ and $x$ generate a second
+copy of the lattice system. The $3$-system condition on the inner products between roots of the
+two copies forces them to coincide, or, for $m=4$, it produces a $D_5^{(3)}$ in $L$. So $x$ lies in
+the lattice system after all.
+
+If $L$ contains $D_4^{(2)}$ but no $D_3^{(3)}$, the same argument with Theorem 7.21 applies to a
+maximal $D_m^{(2)}$, $m\ge4$. The lattice systems of Theorem 7.21 with entries $i\sqrt3$ contain
+$D_3^{(3)}$; for $m=4$ and $m=7$ the lattice system contains $D_5^{(2)}$ and $D_8^{(2)}$; for
+$m=5,6,8$ the comparison of two copies gives $E_6$, $E_7$, $E_8$, or $D_{m+1}^{(2)}$ in $L$.
+
+If $L$ contains neither $D_3^{(3)}$ nor $D_4^{(2)}$, let $n$ be maximal with $A_n\subseteq L$
+($L$ contains $A_2$). A root $x$ of $L$ outside $A_n$ and not orthogonal to it has at most two
+distinct values $(b_i,x)$, at distance $1$, since three values give $D_3^{(3)}$. After scaling,
+the values are $a$ and $a+1$; as $\sum_i b_i=0$, $a=-k/(n+1)$, where $k$ is the number of
+values $a+1$, and we may assume $2k\le n+1$. The component of $x$ orthogonal to the $b_i$ has norm
+$2-k+k^2/(n+1)\ge0$, so $k\le4$. For $k=1$, $L$ contains $A_{n+1}$; for $k=2,3,4$ it contains
+$D_4^{(2)}$, with the frame $\tfrac12(b_0-b_1+b_2-b_3)$, $\tfrac12(b_0-b_1-b_2+b_3)$,
+$\tfrac12(b_0+b_1-b_2-b_3)$, $\tfrac12(b_0+b_1+b_2+b_3)+\sum_{p\in P}b_p+z$, $|P|=k-2$.
+
+```lean-decl
+ComplexReflectionGroup.threeSystem_classification
+```
+
+```result
+source: lehrer2009unitary
+item: Theorem 7.31
+status: formalized with changes
+
+The indecomposable $3$-systems, described by simplex families, orthonormal families and lattices.
+```
+
+Lehrer and Taylor follow a chain of simple extensions that starts at a $3$-star; they treat the
+Euclidean systems separately (Theorems 7.26–7.30) and identify every system with an explicit list of
+lines. We start from a maximal $D_m^{(k)}$ or $A_n$ and describe the systems by models. That the
+lattice systems for $n=5,6,8$ and $n=4,6$ agree with the lists of $E_6$, $E_7$, $E_8$, $K_5$,
+$K_6$ in Lehrer and Taylor is not formalized. The theorem assumes $L$ finite.
 
 ```result
 source: lehrer2009unitary
