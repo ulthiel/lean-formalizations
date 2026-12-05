@@ -593,8 +593,7 @@ formalized.
 ```
 
 Lehrer and Taylor use a form that is linear in the first argument; in the Lean statements
-$(u,v)$ is written `inner ℂ v u`. The rest of Lemma 7.19, on the star-closure of $a,b,x,y$, is
-not formalized yet.
+$(u,v)$ is written `inner ℂ v u`.
 
 ## Line systems from lattices
 
@@ -605,8 +604,7 @@ $u,v\in\Lambda$. Its *roots* are the vectors $v\in\Lambda$ with $(v,v)=2$. The r
 root $v$ maps $u\in\Lambda$ to $u-(u,v)v\in\Lambda$ and preserves norms, so the lines spanned by
 the roots form a star-closed line system. If every positive real element of $O$ is at least
 $1$, as for $\mathbb Z$, $\mathbb Z[i]$ and $\mathbb Z[\omega]$, then distinct roots have
-distance at least $1$, and there are only finitely many roots. This approach is close to the
-root systems over rings of definition in [lehrer2009unitary; §8.8](@cite).
+distance at least $1$, and there are only finitely many roots.
 
 ```lean-decl
 ComplexReflectionGroup.IsIntegralLattice
@@ -640,8 +638,6 @@ finite star-closed line systems, the line systems $E_7$ and $E_6$.
 
 ```lean-decl
 ComplexReflectionGroup.orthLattice
-ComplexReflectionGroup.IsIntegralLattice.orthLattice
-ComplexReflectionGroup.latticeLines_orthLattice
 ComplexReflectionGroup.e7Lattice
 ComplexReflectionGroup.e6Lattice
 ComplexReflectionGroup.e7Lines_spec
@@ -657,7 +653,6 @@ holds because a positive real Eisenstein integer $a+b\omega$ has $b=0$ and $a\ge
 
 ```lean-decl
 ComplexReflectionGroup.eisenstein
-ComplexReflectionGroup.one_le_of_mem_eisenstein
 ComplexReflectionGroup.k6Lattice
 ComplexReflectionGroup.k5Lattice
 ComplexReflectionGroup.k6Lines_spec
@@ -667,15 +662,26 @@ ComplexReflectionGroup.k5Lines_spec
 ```result
 source: lehrer2009unitary
 item: Section 7.6.1
-status: partly formalized
+status: formalized with changes
 
-The line systems $E_6$, $E_7$, $E_8$, $K_5$ and $K_6$, constructed from lattices. Their numbers of
-lines, their indecomposability and their agreement with the lists of the book are not formalized.
+The line systems $E_6$, $E_7$, $E_8$, $K_5$ and $K_6$, defined by lattices, are star-closed.
 ```
 
-Not yet formalized: that these line systems have $120$, $63$, $36$, $126$ and $45$ lines, are
-indecomposable, and coincide with the line systems listed in
-[lehrer2009unitary; §7.6.1](@cite).
+```result
+source: lehrer2009unitary
+item: Section 7.6.1
+status: not formalized
+
+The line systems $E_6$, $E_7$, $E_8$, $K_5$ and $K_6$ have $36$, $63$, $120$, $45$ and $126$ lines
+and are indecomposable.
+```
+
+!!! note "Differences to Lehrer–Taylor"
+    Lehrer and Taylor define $E_8$ and $K_6$ by lists of vectors and check star-closedness by a
+    computation with the orbits of a line stabiliser. Here the line systems are defined as the
+    lines of the roots of lattices, and star-closedness follows because reflections in roots
+    preserve the lattice. That these line systems agree with the lists of Lehrer and Taylor is
+    not formalized.
 
 ## Blichfeldt's theorem
 
