@@ -603,7 +603,7 @@ $\Lambda\subseteq V$ closed under addition and multiplication by $O$ with $(u,v)
 $u,v\in\Lambda$. Its *roots* are the vectors $v\in\Lambda$ with $(v,v)=2$. The reflection in a
 root $v$ maps $u\in\Lambda$ to $u-(u,v)v\in\Lambda$ and preserves norms, so the lines spanned by
 the roots form a star-closed line system. If every positive real element of $O$ is at least
-$1$, as for $\mathbb Z$, $\mathbb Z[i]$ and $\mathbb Z[\omega]$, then distinct roots have
+$1$, as for $\mathbb Z$, $\mathbb Z[i]$, $\mathbb Z[\omega]$ and $\mathbb Z[\lambda]$ below, then distinct roots have
 distance at least $1$, and there are only finitely many roots.
 
 ```lean-decl
@@ -659,6 +659,32 @@ ComplexReflectionGroup.k6Lines_spec
 ComplexReflectionGroup.k5Lines_spec
 ```
 
+Over the Gaussian integers $\mathbb Z[i]$, take $\pi=1+i$ and $n=4$; the roots of this lattice span
+the line system $B_4^{(4)}$. Glued with $\tfrac12(1+i)(e_1+\dots+e_4)$, it becomes the lattice
+$O_4$. Over $\mathbb Z[\lambda]$, with $\lambda=-\tfrac12(1+i\sqrt7)$, take the orthonormal family
+$\tfrac12\lambda^2e_1,\tfrac12\lambda^2e_2,\tfrac12\lambda^2e_3$ and $\pi=\bar\lambda$, and glue
+with $\tfrac12(\lambda,\lambda,2)$; this is the lattice $J_3^{(4)}$. Their roots span finite
+star-closed line systems, the line systems $O_4$ and $J_3^{(4)}$ of
+[lehrer2009unitary; §7.6.2](@cite). The line systems $F_4$ and $N_4$ are not the lines of all
+roots of a lattice invariant under their reflection groups: for $N_4$, such a lattice contains
+the roots $e_1-e_2$ and $e_1-ie_2$, hence $(i-1)e_2$, whose line is not in $N_4$. We define them as
+Lehrer and Taylor construct them, from a line system and one further line, as star-closures
+inside $O_4$. Then $F_4$ is the star-closure of $B_4^{(2)}$ and $\langle e_1+\dots+e_4\rangle$, and
+$N_4$ is the star-closure of $D_4^{(4)}$ and $\langle e_1+\dots+e_4\rangle$; both are finite
+star-closed line systems containing these lines.
+
+```lean-decl
+ComplexReflectionGroup.quadraticInt
+ComplexReflectionGroup.o4Lattice
+ComplexReflectionGroup.j3Lattice
+ComplexReflectionGroup.o4Lines_spec
+ComplexReflectionGroup.j3Lines_spec
+ComplexReflectionGroup.f4Lines
+ComplexReflectionGroup.n4Lines
+ComplexReflectionGroup.f4Lines_spec
+ComplexReflectionGroup.n4Lines_spec
+```
+
 ```result
 source: lehrer2009unitary
 item: Section 7.6.1
@@ -676,12 +702,32 @@ The line systems $E_6$, $E_7$, $E_8$, $K_5$ and $K_6$ have $36$, $63$, $120$, $4
 and are indecomposable.
 ```
 
+```result
+source: lehrer2009unitary
+item: Section 7.6.2
+status: formalized with changes
+
+The line systems $J_3^{(4)}$ and $O_4$, defined by lattices, and $F_4$ and $N_4$, defined as
+star-closures inside $O_4$, are star-closed.
+```
+
+```result
+source: lehrer2009unitary
+item: Section 7.6.2
+status: not formalized
+
+The line systems $J_3^{(4)}$, $F_4$, $N_4$ and $O_4$ have $21$, $24$, $40$ and $60$ lines and are
+indecomposable.
+```
+
 !!! note "Differences to Lehrer–Taylor"
-    Lehrer and Taylor define $E_8$ and $K_6$ by lists of vectors and check star-closedness by a
-    computation with the orbits of a line stabiliser. Here the line systems are defined as the
-    lines of the roots of lattices, and star-closedness follows because reflections in roots
-    preserve the lattice. That these line systems agree with the lists of Lehrer and Taylor is
-    not formalized.
+    Lehrer and Taylor define the exceptional line systems by lists of vectors and check
+    star-closedness by computation. Here $E_6$, $E_7$, $E_8$, $K_5$, $K_6$, $J_3^{(4)}$ and $O_4$
+    are defined as the lines of the roots of lattices, and star-closedness follows because
+    reflections in roots preserve the lattice. $F_4$ and $N_4$ are defined as star-closures of
+    the line system and the line from which Lehrer and Taylor construct them, so they are
+    star-closed by definition. That these line systems agree with the lists of Lehrer and Taylor
+    is not formalized.
 
 ## Blichfeldt's theorem
 

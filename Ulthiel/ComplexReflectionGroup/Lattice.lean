@@ -9,7 +9,7 @@ Let `O ⊆ ℂ` be a subring. An *integral lattice* over `O` is a subset `Λ ⊆
 addition and under multiplication by `O`, such that `(u, v) ∈ O` for all `u, v ∈ Λ`. Its *roots*
 are the vectors `v ∈ Λ` with `(v, v) = 2`. The reflection in a root `v` maps `u ∈ Λ` to
 `u - (v, u) v ∈ Λ` and preserves norms. Hence the lines spanned by the roots form a star-closed
-line system. If every positive real element of `O` is at least `1`, as for `ℤ`, `ℤ[i]` and
+line system. If every positive real element of `O` is at least `1`, as for `ℤ`, `ℤ[i]`, `ℤ[λ]` and
 `ℤ[ω]`, then distinct roots have distance at least `1`, and there are only finitely many roots.
 
 This is how we construct the exceptional line systems of [LT, Chapter 7] without enumerating
@@ -196,6 +196,52 @@ theorem isIntegralLattice_e8Lattice {e : Fin 8 → V} (he : Orthonormal ℂ e) :
     convert int_mem_bot 2 using 1
     norm_num
 
+/-- The ring `ℤ[α] = {a + b α : a, b ∈ ℤ}` for a root `α` of `X² - p X - q`. -/
+def quadraticInt (α : ℂ) (p q : ℤ) (hα : α ^ 2 = p * α + q) : Subring ℂ where
+  carrier := {z | ∃ a b : ℤ, z = a + b * α}
+  mul_mem' := by
+    rintro _ _ ⟨a, b, rfl⟩ ⟨c, d, rfl⟩
+    exact ⟨a * c + b * d * q, a * d + b * c + b * d * p, by
+      push_cast; linear_combination (b * d : ℂ) * hα⟩
+  one_mem' := ⟨1, 0, by simp⟩
+  add_mem' := by
+    rintro _ _ ⟨a, b, rfl⟩ ⟨c, d, rfl⟩
+    exact ⟨a + c, b + d, by push_cast; ring⟩
+  zero_mem' := ⟨0, 0, by simp⟩
+  neg_mem' := by
+    rintro _ ⟨a, b, rfl⟩
+    exact ⟨-a, -b, by push_cast; ring⟩
+
+section QuadraticInt
+
+variable {α : ℂ} {p q : ℤ} {hα : α ^ 2 = p * α + q}
+
+theorem int_mem_quadraticInt (n : ℤ) : (n : ℂ) ∈ quadraticInt α p q hα := ⟨n, 0, by simp⟩
+
+theorem self_mem_quadraticInt : α ∈ quadraticInt α p q hα := ⟨0, 1, by simp⟩
+
+/-- If `ᾱ = p - α`, then `ℤ[α]` is closed under complex conjugation. -/
+theorem conj_mem_quadraticInt (hc : starRingEnd ℂ α = p - α) :
+    ∀ z ∈ quadraticInt α p q hα, starRingEnd ℂ z ∈ quadraticInt α p q hα := by
+  rintro _ ⟨a, b, rfl⟩
+  exact ⟨a + b * p, -b, by simp only [map_add, map_mul, map_intCast, hc]; push_cast; ring⟩
+
+/-- If `α` is not real, then positive real elements of `ℤ[α]` are at least `1`. -/
+theorem one_le_of_mem_quadraticInt (him : α.im ≠ 0) :
+    ∀ z ∈ quadraticInt α p q hα, ∀ r : ℝ, (r : ℂ) = z → 0 < r → 1 ≤ r := by
+  rintro _ ⟨a, b, rfl⟩ r hr hpos
+  have him' := congrArg Complex.im hr
+  have hre := congrArg Complex.re hr
+  simp at him' hre
+  rcases him' with rfl | h
+  · simp at hre
+    rw [hre] at hpos ⊢
+    have : (0 : ℤ) < a := by exact_mod_cast hpos
+    exact_mod_cast this
+  · exact absurd h him
+
+end QuadraticInt
+
 /-- The primitive cube root of unity `ω = ½ (-1 + i √3)`. -/
 noncomputable def omega : ℂ := ⟨-1 / 2, √3 / 2⟩
 
@@ -208,48 +254,21 @@ theorem conj_omega : starRingEnd ℂ omega = -1 - omega := by
   ring
 
 /-- The ring `ℤ[ω]` of Eisenstein integers. -/
-noncomputable def eisenstein : Subring ℂ where
-  carrier := {z | ∃ a b : ℤ, z = a + b * omega}
-  mul_mem' := by
-    rintro _ _ ⟨a, b, rfl⟩ ⟨c, d, rfl⟩
-    exact ⟨a * c - b * d, a * d + b * c - b * d, by
-      push_cast; linear_combination (b * d : ℂ) * omega_sq⟩
-  one_mem' := ⟨1, 0, by simp⟩
-  add_mem' := by
-    rintro _ _ ⟨a, b, rfl⟩ ⟨c, d, rfl⟩
-    exact ⟨a + c, b + d, by push_cast; ring⟩
-  zero_mem' := ⟨0, 0, by simp⟩
-  neg_mem' := by
-    rintro _ ⟨a, b, rfl⟩
-    exact ⟨-a, -b, by push_cast; ring⟩
+noncomputable def eisenstein : Subring ℂ :=
+  quadraticInt omega (-1) (-1) (by rw [omega_sq]; push_cast; ring)
 
-theorem mem_eisenstein {z : ℂ} : z ∈ eisenstein ↔ ∃ a b : ℤ, z = a + b * omega := Iff.rfl
+theorem int_mem_eisenstein (n : ℤ) : (n : ℂ) ∈ eisenstein := int_mem_quadraticInt n
 
-theorem int_mem_eisenstein (n : ℤ) : (n : ℂ) ∈ eisenstein := ⟨n, 0, by simp⟩
-
-theorem conj_mem_eisenstein : ∀ z ∈ eisenstein, starRingEnd ℂ z ∈ eisenstein := by
-  rintro _ ⟨a, b, rfl⟩
-  refine ⟨a - b, -b, ?_⟩
-  simp only [map_add, map_mul, map_intCast, conj_omega]
-  push_cast; ring
+theorem conj_mem_eisenstein : ∀ z ∈ eisenstein, starRingEnd ℂ z ∈ eisenstein :=
+  conj_mem_quadraticInt (by rw [conj_omega]; push_cast; ring)
 
 /-- Positive real Eisenstein integers are at least `1`. -/
 theorem one_le_of_mem_eisenstein :
-    ∀ z ∈ eisenstein, ∀ r : ℝ, (r : ℂ) = z → 0 < r → 1 ≤ r := by
-  rintro _ ⟨a, b, rfl⟩ r hr hpos
-  have him := congrArg Complex.im hr
-  have hre := congrArg Complex.re hr
-  simp [omega] at him hre
-  subst him
-  simp at hre
-  rw [hre] at hpos ⊢
-  have : (0 : ℤ) < a := by exact_mod_cast hpos
-  exact_mod_cast this
+    ∀ z ∈ eisenstein, ∀ r : ℝ, (r : ℂ) = z → 0 < r → 1 ≤ r :=
+  one_le_of_mem_quadraticInt (by simp [omega])
 
 /-- `θ = ω - ω² = 1 + 2ω = i √3`. -/
 noncomputable def theta : ℂ := 1 + 2 * omega
-
-theorem theta_mem_eisenstein : theta ∈ eisenstein := ⟨1, 2, by simp [theta]⟩
 
 theorem conj_theta : starRingEnd ℂ theta = -theta := by
   simp only [theta, map_add, map_one, map_mul, map_ofNat, conj_omega]; ring
@@ -280,6 +299,129 @@ theorem isIntegralLattice_k6Lattice {e : Fin 6 → V} (he : Orthonormal ℂ e) :
     convert int_mem_eisenstein 2 using 1
     rw [inv_neg, neg_mul, ← mul_inv, theta_mul_theta]
     norm_num
+
+/-- The ring `ℤ[i]` of Gaussian integers. -/
+noncomputable def gaussian : Subring ℂ := quadraticInt Complex.I 0 (-1) (by simp)
+
+theorem int_mem_gaussian (n : ℤ) : (n : ℂ) ∈ gaussian := int_mem_quadraticInt n
+
+theorem conj_mem_gaussian : ∀ z ∈ gaussian, starRingEnd ℂ z ∈ gaussian :=
+  conj_mem_quadraticInt (by simp)
+
+/-- Positive real Gaussian integers are at least `1`. -/
+theorem one_le_of_mem_gaussian : ∀ z ∈ gaussian, ∀ r : ℝ, (r : ℂ) = z → 0 < r → 1 ≤ r :=
+  one_le_of_mem_quadraticInt (by simp)
+
+/-- [LT, §7.6.2] The lattice `O_4` over `ℤ[i]` with respect to an orthonormal family
+`e₀, …, e₃`: the lattice of `B_4^{(4)}` (`π = 1 + i`) glued with `½ (1 + i) (e₀ + ⋯ + e₃)`. -/
+noncomputable def o4Lattice (e : Fin 4 → V) : Set V :=
+  glue gaussian (dLattice gaussian (1 + Complex.I) e) (∑ i, ((1 + Complex.I) / 2) • e i)
+
+omit [FiniteDimensional ℂ V] in
+theorem isIntegralLattice_o4Lattice {e : Fin 4 → V} (he : Orthonormal ℂ e) :
+    IsIntegralLattice gaussian (o4Lattice e) := by
+  have hconj : starRingEnd ℂ ((1 + Complex.I) / 2) = (1 - Complex.I) / 2 := by
+    simp [map_div₀, Complex.conj_I, sub_eq_add_neg, map_ofNat]
+  refine isIntegralLattice_glue conj_mem_gaussian
+    (isIntegralLattice_dLattice conj_mem_gaussian _ he) ?_ ?_
+  · rintro _ ⟨x, -, ⟨c, hc, hxc⟩, rfl⟩
+    rw [he.inner_sum, ← Finset.mul_sum, hxc, hconj]
+    convert hc using 1
+    linear_combination (-c / 2) * Complex.I_sq
+  · rw [he.inner_sum]
+    simp only [hconj, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+    convert int_mem_gaussian 2 using 1
+    push_cast
+    linear_combination (-1 : ℂ) * Complex.I_sq
+
+/-- `λ = -½ (1 + i √7)`, a root of `X² + X + 2` [LT, §7.6.2]. -/
+noncomputable def lam : ℂ := ⟨-1 / 2, -√7 / 2⟩
+
+theorem lam_sq : lam ^ 2 = -lam - 2 := by
+  have h7 : √7 * √7 = 7 := Real.mul_self_sqrt (by norm_num)
+  apply Complex.ext <;> simp [lam, sq] <;> nlinarith
+
+theorem conj_lam : starRingEnd ℂ lam = -1 - lam := by
+  apply Complex.ext <;> simp [lam]
+  ring
+
+theorem lam_mul_conj : lam * (-1 - lam) = 2 := by linear_combination (-1 : ℂ) * lam_sq
+
+theorem lam_ne_zero : lam ≠ 0 := by
+  intro h; have := lam_mul_conj; rw [h] at this; norm_num at this
+
+theorem conj_lam_ne_zero : -1 - lam ≠ 0 := by
+  intro h; have := lam_mul_conj; rw [h] at this; norm_num at this
+
+/-- The ring `ℤ[λ]`. -/
+noncomputable def lamRing : Subring ℂ :=
+  quadraticInt lam (-1) (-2) (by rw [lam_sq]; push_cast; ring)
+
+theorem int_mem_lamRing (n : ℤ) : (n : ℂ) ∈ lamRing := int_mem_quadraticInt n
+
+theorem lam_mem_lamRing : lam ∈ lamRing := self_mem_quadraticInt
+
+theorem conj_mem_lamRing : ∀ z ∈ lamRing, starRingEnd ℂ z ∈ lamRing :=
+  conj_mem_quadraticInt (by rw [conj_lam]; push_cast; ring)
+
+/-- Positive real elements of `ℤ[λ]` are at least `1`. -/
+theorem one_le_of_mem_lamRing : ∀ z ∈ lamRing, ∀ r : ℝ, (r : ℂ) = z → 0 < r → 1 ≤ r :=
+  one_le_of_mem_quadraticInt (by simp [lam])
+
+omit [FiniteDimensional ℂ V] in
+/-- Multiplying an orthonormal family by a scalar of absolute value `1` keeps it orthonormal. -/
+theorem orthonormal_const_smul {ι : Type*} {e : ι → V} (he : Orthonormal ℂ e) {c : ℂ}
+    (hc : starRingEnd ℂ c * c = 1) : Orthonormal ℂ fun i => c • e i := by
+  classical
+  rw [orthonormal_iff_ite] at he ⊢
+  intro i j
+  rw [inner_smul_left, inner_smul_right, he i j, ← mul_assoc, hc, one_mul]
+
+/-- [LT, §7.6.2] The lattice `J_3^{(4)}` over `ℤ[λ]` with respect to an orthonormal family
+`e₀, e₁, e₂`: the lattice of `D_3` with respect to the orthonormal family `(λ² / 2) e_h` and
+`π = λ̄`, glued with the root `½ (λ e₀ + λ e₁ + 2 e₂)`. -/
+noncomputable def j3Lattice (e : Fin 3 → V) : Set V :=
+  glue lamRing (dLattice lamRing (-1 - lam) fun i => (lam ^ 2 / 2) • e i)
+    ((lam / 2) • e 0 + (lam / 2) • e 1 + e 2)
+
+omit [FiniteDimensional ℂ V] in
+theorem isIntegralLattice_j3Lattice {e : Fin 3 → V} (he : Orthonormal ℂ e) :
+    IsIntegralLattice lamRing (j3Lattice e) := by
+  have hμ := conj_lam_ne_zero
+  have hl := lam_ne_zero
+  have hlm := lam_mul_conj
+  -- `λ² / 2 = λ / λ̄` has absolute value `1`.
+  have hc : starRingEnd ℂ (lam ^ 2 / 2) * (lam ^ 2 / 2) = 1 := by
+    simp only [map_div₀, map_pow, conj_lam, map_ofNat]
+    rw [div_mul_div_comm, ← mul_pow, mul_comm (-1 - lam), hlm]; norm_num
+  have he' := orthonormal_const_smul he hc
+  -- The glue vector in the coordinates of `e'`.
+  have hh : (lam / 2) • e 0 + (lam / 2) • e 1 + e 2 =
+      ∑ i, ![(-1 - lam) / 2, (-1 - lam) / 2, (-1 - lam) / lam] i • (lam ^ 2 / 2) • e i := by
+    simp only [Fin.sum_univ_three, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
+      Matrix.head_cons, Matrix.tail_cons, smul_smul]
+    congr 2
+    · congr 1; field_simp; linear_combination lam_sq
+    · congr 1; field_simp; linear_combination lam_sq
+    · rw [show (-1 - lam) / lam * (lam ^ 2 / 2) = 1 by field_simp; linear_combination hlm, one_smul]
+  refine isIntegralLattice_glue conj_mem_lamRing
+    (isIntegralLattice_dLattice conj_mem_lamRing _ he') ?_ ?_
+  · rintro _ ⟨x, hx, ⟨c, hc, hxc⟩, rfl⟩
+    rw [hh, he'.inner_sum, Fin.sum_univ_three]
+    simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons,
+      Matrix.tail_cons, map_div₀, map_sub, map_neg, map_one, conj_lam, map_ofNat]
+    rw [Fin.sum_univ_three] at hxc
+    -- The inner product is `c - (λ + 1) x₂`.
+    convert lamRing.sub_mem hc (lamRing.mul_mem (lamRing.add_mem lam_mem_lamRing lamRing.one_mem)
+      (hx 2)) using 1
+    field_simp
+    linear_combination (-lam - lam ^ 2) * hxc + ((lam + 1) * c - x 2) * lam_sq
+  · rw [hh, he'.inner_sum, Fin.sum_univ_three]
+    simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons,
+      Matrix.tail_cons, map_div₀, map_sub, map_neg, map_one, conj_lam, map_ofNat]
+    convert int_mem_lamRing 2 using 1
+    field_simp
+    linear_combination (-2 * lam) * lam_sq
 
 /-- The sublattice of the vectors of `Λ` orthogonal to every vector of `S`. -/
 def orthLattice (Λ S : Set V) : Set V := {v | v ∈ Λ ∧ ∀ s ∈ S, inner ℂ s v = 0}
@@ -367,6 +509,143 @@ theorem k5Lines_spec {e : Fin 6 → V} (he : Orthonormal ℂ e) :
   have h := (isIntegralLattice_k6Lattice he).orthLattice {∑ i, theta⁻¹ • e i}
   ⟨isLineSystem_latticeLines, isStarClosed_latticeLines h,
     finite_latticeRoots h one_le_of_mem_eisenstein⟩
+
+/-- [LT, §7.6.2] The line system `O_4` of the roots of the lattice `O_4` is star-closed and
+finite. -/
+theorem o4Lines_spec {e : Fin 4 → V} (he : Orthonormal ℂ e) :
+    IsLineSystem (latticeLines (o4Lattice e)) ∧ IsStarClosed (latticeLines (o4Lattice e)) ∧
+      (latticeRoots (o4Lattice e)).Finite :=
+  ⟨isLineSystem_latticeLines, isStarClosed_latticeLines (isIntegralLattice_o4Lattice he),
+    finite_latticeRoots (isIntegralLattice_o4Lattice he) one_le_of_mem_gaussian⟩
+
+/-- [LT, §7.6.2] The line system `J_3^{(4)}` of the roots of the lattice `J_3^{(4)}` is
+star-closed and finite. -/
+theorem j3Lines_spec {e : Fin 3 → V} (he : Orthonormal ℂ e) :
+    IsLineSystem (latticeLines (j3Lattice e)) ∧ IsStarClosed (latticeLines (j3Lattice e)) ∧
+      (latticeRoots (j3Lattice e)).Finite :=
+  ⟨isLineSystem_latticeLines, isStarClosed_latticeLines (isIntegralLattice_j3Lattice he),
+    finite_latticeRoots (isIntegralLattice_j3Lattice he) one_le_of_mem_lamRing⟩
+
+/-- The star-closure of a set `X` of lines of an integral lattice with finitely many roots is a
+finite star-closed line system containing `X`. -/
+theorem starClosure_latticeLines_spec {O : Subring ℂ} {Λ : Set V} (hΛ : IsIntegralLattice O Λ)
+    (hO : ∀ z ∈ O, ∀ r : ℝ, (r : ℂ) = z → 0 < r → 1 ≤ r) {X : Set (Submodule ℂ V)}
+    (hX : X ⊆ latticeLines Λ) :
+    IsLineSystem (starClosure (latticeLines Λ) X) ∧ IsStarClosed (starClosure (latticeLines Λ) X) ∧
+      (starClosure (latticeLines Λ) X).Finite ∧ X ⊆ starClosure (latticeLines Λ) X := by
+  have hsub := starClosure_subset_of subset_rfl (isStarClosed_latticeLines hΛ) hX
+  exact ⟨fun ℓ hℓ => isLineSystem_latticeLines ℓ (hsub hℓ), isStarClosed_starClosure,
+    ((finite_latticeRoots hΛ hO).image _).subset hsub, subset_starClosure⟩
+
+theorem eq_of_pow_four_eq_one {ζ : ℂ} (h : ζ ^ 4 = 1) :
+    ζ = 1 ∨ ζ = -1 ∨ ζ = Complex.I ∨ ζ = -Complex.I := by
+  have : (ζ - 1) * (ζ + 1) * (ζ - Complex.I) * (ζ + Complex.I) = 0 := by
+    linear_combination h + (1 - ζ ^ 2) * Complex.I_sq
+  simp only [mul_eq_zero, sub_eq_zero, add_eq_zero_iff_eq_neg] at this
+  tauto
+
+omit [FiniteDimensional ℂ V] in
+/-- The lines of `D_4^{(4)}` are lines of `O_4`. -/
+theorem dLines_four_subset_o4 {e : Fin 4 → V} (he : Orthonormal ℂ e) :
+    dLines e 4 ⊆ latticeLines (o4Lattice e) := by
+  rintro _ ⟨h, j, hhj, ζ, hζ, rfl⟩
+  have hee : ∀ i j, inner ℂ (e i) (e j) = if i = j then (1 : ℂ) else 0 := fun i j =>
+    orthonormal_iff_ite.mp he i j
+  -- `ζ` is a Gaussian integer of absolute value `1`, and `1 - ζ ∈ (1 + i) ℤ[i]`.
+  have hζO : ζ ∈ gaussian ∧ starRingEnd ℂ ζ * ζ = 1 ∧
+      ∃ c ∈ gaussian, 1 + -ζ = (1 + Complex.I) * c := by
+    have hI : Complex.I ∈ gaussian := self_mem_quadraticInt
+    rcases eq_of_pow_four_eq_one hζ with rfl | rfl | rfl | rfl
+    · exact ⟨gaussian.one_mem, by simp, 0, gaussian.zero_mem, by ring⟩
+    · exact ⟨gaussian.neg_mem gaussian.one_mem, by simp,
+        1 - Complex.I, gaussian.sub_mem gaussian.one_mem hI,
+        by linear_combination Complex.I_sq⟩
+    · exact ⟨hI, by simp [Complex.conj_I], -Complex.I, gaussian.neg_mem hI,
+        by linear_combination Complex.I_sq⟩
+    · exact ⟨gaussian.neg_mem hI, by simp [Complex.conj_I], 1, gaussian.one_mem, by ring⟩
+  obtain ⟨hζO, hζn, c, hc, hcζ⟩ := hζO
+  refine ⟨e h - ζ • e j, ⟨⟨e h - ζ • e j, ⟨Pi.single h 1 + Pi.single j (-ζ), fun i => ?_,
+    ⟨c, hc, ?_⟩, ?_⟩, 0, gaussian.zero_mem, by simp⟩, ?_⟩, rfl⟩
+  · refine gaussian.add_mem ?_ ?_ <;> rw [Pi.single_apply] <;> split_ifs
+    exacts [gaussian.one_mem, gaussian.zero_mem, gaussian.neg_mem hζO, gaussian.zero_mem]
+  · simp only [Pi.add_apply, Finset.sum_add_distrib, Finset.sum_pi_single', Finset.mem_univ,
+      ↓reduceIte]
+    exact hcζ
+  · simp only [Pi.add_apply, add_smul, Finset.sum_add_distrib, Pi.single_apply, ite_smul,
+      zero_smul, Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte, one_smul, neg_smul,
+      sub_eq_add_neg]
+  · simp only [inner_sub_left, inner_sub_right, inner_smul_left, inner_smul_right, hee,
+      hhj, hhj.symm, ↓reduceIte]
+    linear_combination hζn
+
+omit [FiniteDimensional ℂ V] in
+/-- The line spanned by `e₀ + ⋯ + e₃` is a line of `O_4`. -/
+theorem span_sum_mem_o4 {e : Fin 4 → V} (he : Orthonormal ℂ e) :
+    (ℂ ∙ ∑ i, e i) ∈ latticeLines (o4Lattice e) := by
+  have hne : (1 + Complex.I) / 2 ≠ 0 := by
+    intro h; have := congrArg Complex.im h; simp at this
+  refine ⟨∑ i, ((1 + Complex.I) / 2) • e i, ⟨⟨0, ⟨0, fun _ => gaussian.zero_mem,
+    ⟨0, gaussian.zero_mem, by simp⟩, by simp⟩, 1, gaussian.one_mem, by simp⟩, ?_⟩, ?_⟩
+  · rw [he.inner_sum]
+    simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, map_div₀,
+      map_add, map_one, Complex.conj_I, map_ofNat]
+    linear_combination (-1 : ℂ) * Complex.I_sq
+  · simp only [← Finset.smul_sum]
+    exact Submodule.span_singleton_smul_eq (IsUnit.mk0 _ hne) _
+
+omit [FiniteDimensional ℂ V] in
+/-- The coordinate lines are lines of `O_4`. -/
+theorem span_mem_o4 {e : Fin 4 → V} (he : Orthonormal ℂ e) (i : Fin 4) :
+    (ℂ ∙ e i) ∈ latticeLines (o4Lattice e) := by
+  have hne : 1 + Complex.I ≠ 0 := by
+    intro h; have := congrArg Complex.im h; simp at this
+  refine ⟨(1 + Complex.I) • e i, ⟨⟨(1 + Complex.I) • e i, ⟨Pi.single i (1 + Complex.I),
+    fun k => ?_, ⟨1, gaussian.one_mem, ?_⟩, ?_⟩, 0, gaussian.zero_mem, by simp⟩, ?_⟩, ?_⟩
+  · simp only [Pi.single_apply]
+    split_ifs
+    · exact gaussian.add_mem gaussian.one_mem self_mem_quadraticInt
+    · exact gaussian.zero_mem
+  · simp [Finset.sum_pi_single']
+  · simp [Pi.single_apply, ite_smul]
+  · have hii : inner ℂ (e i) (e i) = 1 := by rw [orthonormal_iff_ite.mp he i i]; simp
+    rw [inner_smul_left, inner_smul_right, hii]
+    simp only [mul_one, map_add, map_one, Complex.conj_I]
+    linear_combination (-1 : ℂ) * Complex.I_sq
+  · exact Submodule.span_singleton_smul_eq (IsUnit.mk0 _ hne) _
+
+/-- [LT, §7.6.2] The line system `F_4`: the star-closure in `O_4` of the lines of `B_4^{(2)}`
+(the lines of `D_4^{(2)}` and the coordinate lines) and the line spanned by `e₀ + ⋯ + e₃`. -/
+noncomputable def f4Lines (e : Fin 4 → V) : Set (Submodule ℂ V) :=
+  starClosure (latticeLines (o4Lattice e))
+    (dLines e 2 ∪ Set.range (fun i => ℂ ∙ e i) ∪ {ℂ ∙ ∑ i, e i})
+
+/-- [LT, §7.6.2] The line system `N_4`: the star-closure in `O_4` of the lines of `D_4^{(4)}`
+and the line spanned by `e₀ + ⋯ + e₃`. -/
+noncomputable def n4Lines (e : Fin 4 → V) : Set (Submodule ℂ V) :=
+  starClosure (latticeLines (o4Lattice e)) (dLines e 4 ∪ {ℂ ∙ ∑ i, e i})
+
+/-- [LT, §7.6.2] `F_4` is a finite star-closed line system containing `B_4^{(2)}` and the line
+spanned by `e₀ + ⋯ + e₃`. -/
+theorem f4Lines_spec {e : Fin 4 → V} (he : Orthonormal ℂ e) :
+    IsLineSystem (f4Lines e) ∧ IsStarClosed (f4Lines e) ∧ (f4Lines e).Finite ∧
+      dLines e 2 ∪ Set.range (fun i => ℂ ∙ e i) ∪ {ℂ ∙ ∑ i, e i} ⊆ f4Lines e := by
+  refine starClosure_latticeLines_spec (isIntegralLattice_o4Lattice he) one_le_of_mem_gaussian ?_
+  rintro ℓ ((hℓ | ⟨i, rfl⟩) | rfl)
+  · obtain ⟨h, j, hhj, ζ, hζ, rfl⟩ := hℓ
+    exact dLines_four_subset_o4 he ⟨h, j, hhj, ζ, by rw [show 4 = 2 * 2 by rfl, pow_mul, hζ,
+      one_pow], rfl⟩
+  · exact span_mem_o4 he i
+  · exact span_sum_mem_o4 he
+
+/-- [LT, §7.6.2] `N_4` is a finite star-closed line system containing `D_4^{(4)}` and the line
+spanned by `e₀ + ⋯ + e₃`. -/
+theorem n4Lines_spec {e : Fin 4 → V} (he : Orthonormal ℂ e) :
+    IsLineSystem (n4Lines e) ∧ IsStarClosed (n4Lines e) ∧ (n4Lines e).Finite ∧
+      dLines e 4 ∪ {ℂ ∙ ∑ i, e i} ⊆ n4Lines e := by
+  refine starClosure_latticeLines_spec (isIntegralLattice_o4Lattice he) one_le_of_mem_gaussian ?_
+  rintro ℓ (hℓ | rfl)
+  · exact dLines_four_subset_o4 he hℓ
+  · exact span_sum_mem_o4 he
 
 end Constructions
 
