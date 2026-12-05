@@ -80,7 +80,7 @@ following steps.
 5. If all reflections have order $2$, their lines form an indecomposable star-closed $k$-system
    $L$ with $k\le5$, and $G=W(L)$ (formalized).
 6. The indecomposable $k$-systems are classified. This is the bulk of the proof. The
-   $3$-systems are classified (formalized); the $4$- and $5$-systems are not yet.
+   $3$- and $4$-systems are classified (formalized); the $5$-systems are not yet.
 
 ## Imprimitive groups
 
@@ -530,3 +530,51 @@ line system of a lattice: we determine all roots of the lattice and show that th
 $D_n$ and the new root generate them. In the case analyses with roots of unity we sum over all
 $k$-th roots of unity $\zeta$, using $\sum_i|1+\bar\zeta^ic|^2=k(1+|c|^2)$, and compare the
 coefficients of $1$ and $\sqrt5$.
+
+## Classification of the $4$-systems
+
+Let $f_1,\dots,f_m$ be orthonormal. The system $B_m^{(k)}$ ($k=2,4$) consists of the lines of
+$D_m^{(k)}$ and the lines of the $f_h$. A *pattern line* is a line $\langle\sum_l\zeta_lf_l\rangle$ with
+$\zeta_l^4=1$; let $\lambda=-\tfrac12(1+i\sqrt7)$.
+
+**Theorem.** An indecomposable $4$-system is one of the following line systems:
+$B_m^{(2)}$, $B_m^{(4)}$ ($m\ge2$); $D_m^{(4)}$ ($m\ge3$); $J_3^{(4)}$ or its conjugate, consisting of
+$B_3^{(2)}$ and the lines $\langle\tfrac\mu2(\pm f_a\pm f_b)+f_c\rangle$ with $\{a,b,c\}=\{1,2,3\}$ and
+$\mu=\lambda$ or $\mu=\bar\lambda$; $F_4$, consisting of $B_4^{(2)}$ and the pattern lines with
+$\zeta_l=\pm1$; $N_4$, consisting of $D_4^{(4)}$ and the pattern lines with $\prod_l\zeta_l=c$ for a
+fixed $c$; $O_4$, consisting of $B_4^{(4)}$ and the pattern lines with $(\prod_l\zeta_l)^2=\varepsilon$
+for a fixed $\varepsilon=\pm1$ [lehrer2009unitary; Theorem 7.42](@cite).
+
+*Proof sketch.* If $L$ contains $D_3^{(4)}$, let $m$ be maximal with $D_m^{(4)}\subseteq L$. A root $x$
+of $L$ outside $D_m^{(4)}$ with a vanishing coordinate lies on a line of $f_j$ (Lemma 7.20). If no
+coordinate vanishes, the four values $|\alpha_h-\zeta\alpha_j|^2$, $\zeta^4=1$, lie in $\{0,1,2\}$;
+this forces $|\alpha_h|^2=\tfrac12$ and $\alpha_j=\zeta\alpha_h$, hence $m\le4$, and $m=4$ by
+maximality: $x$ spans a pattern line. Two pattern lines $\zeta,\zeta'$ lie in a common $4$-system
+if and only if $(\prod\zeta_l)^2=(\prod\zeta'_l)^2$, by the values of $|\sum_l\bar\zeta_l\zeta'_l|^2$.
+The reflections in $D_4^{(4)}$ act transitively on the pattern lines with a given product, and the
+coordinate reflections change its sign; this gives $D_m^{(4)}$, $B_m^{(4)}$, $N_4$ and $O_4$.
+
+If $L$ contains no $D_3^{(4)}$, it contains a $4$-star $B_2^{(2)}$; let $m$ be maximal with
+$B_m^{(2)}\subseteq L$. The coordinates of a further root satisfy $2|\alpha_h|^2\in\{0,1,2\}$ and
+$|\alpha_h\pm\alpha_j|^2\in\{0,1,2\}$. A ratio $\alpha_j=\pm i\alpha_h$ produces $D_3^{(4)}$, through
+the frame $(f_h\pm if_j)/\sqrt2$ and Lemma 7.20. The remaining possibilities are a line of
+$D_2^{(4)}$ ($m=2$), a line $\langle\tfrac\mu2(\pm f_a\pm f_b)+f_c\rangle$ ($m=3$) and a real pattern line
+($m=4$); all other cases give $B_{m+1}^{(2)}$. Lines with $\mu=\lambda$ and $\mu=\bar\lambda$ have
+inner product of absolute value $1/\sqrt2$ and cannot lie in a common $4$-system.
+
+```lean-decl
+ComplexReflectionGroup.fourSystem_classification
+```
+
+```result
+source: lehrer2009unitary
+item: Theorem 7.42
+status: formalized with changes
+
+The indecomposable $4$-systems, described by orthonormal families and pattern lines.
+```
+
+Lehrer and Taylor follow chains of simple extensions from a $4$-star (Theorems 7.36, 7.39, 7.40)
+and identify $J_3^{(4)}$, $F_4$, $N_4$ and $O_4$ with the systems of §7.6. We start from a maximal
+$D_m^{(4)}$ or $B_m^{(2)}$ and describe the exceptional systems by explicit lines. That these
+descriptions agree with the lattice systems of §7.6 is not formalized.

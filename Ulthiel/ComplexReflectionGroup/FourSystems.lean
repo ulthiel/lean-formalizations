@@ -498,7 +498,7 @@ theorem prod_sq_eq_one_of_sum {ρ : Fin 4 → ℂ} (hρ : ∀ l, ρ l ^ 4 = 1)
   rcases fourth_root_cases (hρ 3) with h3 | h3 | h3 | h3 <;>
   rw [h0, h1, h2, h3] at h ⊢
   all_goals (try (norm_num at h; done))
-  all_goals (ring_nf; try simp only [Complex.I_sq, Complex.I_pow_four, neg_one_sq, hI8]; try norm_num)
+  all_goals ring_nf
   all_goals first | exact Complex.I_pow_four | exact hI8
 
 end Patterns
@@ -523,6 +523,7 @@ theorem isKSystem_four_of_dLines_subset {m : ℕ} (hm : 2 ≤ m) {g : Fin m → 
     Complex.normSq_mk]
   norm_num
 
+omit [FiniteDimensional ℂ V] in
 /-- If a root `x` has a nonzero coordinate, `⟨x⟩` is not orthogonal to all of `D_m^{(4)}`. -/
 theorem exists_dLines_four_not_isOrtho {m : ℕ} (hm : 2 ≤ m) {g : Fin m → V} {x : V}
     {i : Fin m} (hi : inner ℂ (g i) x ≠ 0) : ∃ a ∈ dLines g 4, ¬ a ⟂ ℂ ∙ x := by
@@ -590,13 +591,13 @@ theorem lines_of_max_dFour {m : ℕ} (hm : 3 ≤ m) {f : Fin m → V} (hf : Orth
       ⟨_, _, hi01, 1, one_pow 4, rfl⟩
     refine hind ⟨{ℓ' ∈ L | ¬ ∀ i, ℓ' ⟂ ℂ ∙ f i}, {ℓ' ∈ L | ∀ i, ℓ' ⟂ ℂ ∙ f i}, ?_, ?_,
       ⟨_, hDL hD0, ?_⟩, ⟨ℓ, hℓL, hℓ⟩, ?_⟩
-    · ext ℓ'; simp only [Set.mem_union, Set.mem_setOf_eq]; tauto
+    · ext ℓ'; simp only [Set.mem_union, Set.mem_ofPred_eq]; tauto
     · rw [Set.disjoint_left]; rintro ℓ' ⟨-, h1⟩ ⟨-, h2⟩; exact h1 h2
     · intro h0
       have := h0 ⟨0, by omega⟩
       rw [Submodule.isOrtho_span] at this
       have := this rfl rfl
-      simp [inner_sub_left, orthonormal_iff_ite.mp hf, hi01] at this
+      simp [inner_sub_left, orthonormal_iff_ite.mp hf] at this
       exact hf.ne_zero _ this
     · rintro a ⟨haL, ha⟩ b ⟨-, hb⟩
       have hle := hspan a haL ha
@@ -614,7 +615,7 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {f : ι → V}
 /-- The vector `∑ ζ i f i`. -/
 noncomputable def patternVec (f : ι → V) (ζ : ι → ℂ) : V := ∑ i, ζ i • f i
 
-omit [FiniteDimensional ℂ V] in
+omit [FiniteDimensional ℂ V] [DecidableEq ι] in
 theorem patternVec_sub_two {a b : ι} (hab : a ≠ b) (ζ τ : ι → ℂ)
     (h : ∀ l, l ≠ a → l ≠ b → τ l = ζ l) :
     patternVec f τ = patternVec f ζ + (τ a - ζ a) • f a + (τ b - ζ b) • f b := by
@@ -687,7 +688,7 @@ theorem patternVec_mul_mem {f : Fin 4 → V} (hf : Orthonormal ℂ f) {N : Set (
       θ 3 * (c 1 * θ 1 * c 2 * θ 2) * hn 0 - θ 3 * (c 2 * θ 2) * hn 1 - θ 3 * hn 2
   have hfun : (![θ 0 * ζ 0, θ 1 * ζ 1, θ 2 * ζ 2, c 2 * (c 1 * (c 0 * ζ 3))] : Fin 4 → ℂ) =
       fun i => θ i * ζ i := by
-    funext l; fin_cases l <;> simp [h3'] <;> ring
+    funext l; fin_cases l <;> simp [h3']; ring
   rwa [hfun] at h3
 
 end PatternGeneration
@@ -747,6 +748,7 @@ theorem inner_self_patternRoot (hf : Orthonormal ℂ f) {ζ : Fin 4 → ℂ} (h�
     rw [Complex.conj_mul', norm_eq_one_of_pow (by norm_num) (hζ l)]; simp
   simp only [this, Finset.sum_const, Finset.card_univ, Fintype.card_fin]; norm_num
 
+omit [FiniteDimensional ℂ V] in
 theorem span_patternRoot (ζ : Fin 4 → ℂ) : ℂ ∙ patternRoot f ζ = ℂ ∙ patternVec f ζ :=
   Submodule.span_singleton_smul_eq (IsUnit.mk0 _ (by simp)) _
 
@@ -850,7 +852,7 @@ theorem span_mem_of_span_mem {ι : Type*} [Fintype ι] [DecidableEq ι] {e : ι 
   have := span_reflect_mem hN hr (hDN ⟨j, l, Ne.symm hl, 1, one_pow k, rfl⟩)
     (span_smul_mem hs0 hj)
   have hin : inner ℂ (e j - (1 : ℂ) • e l) (((√2 : ℝ) : ℂ) • e j) = ((√2 : ℝ) : ℂ) := by
-    rw [inner_smul_right, inner_sub_left, inner_smul_left, hee, hee, if_pos rfl, if_neg hl]
+    rw [inner_smul_right, inner_sub_left, inner_smul_left, hee, hee, ite_eq_left rfl, ite_eq_right hl]
     simp
   rw [hin, show ((√2 : ℝ) : ℂ) • e j - ((√2 : ℝ) : ℂ) • (e j - (1 : ℂ) • e l) =
     ((√2 : ℝ) : ℂ) • e l by module] at this
@@ -1085,6 +1087,7 @@ theorem bLines_extendFamily_subset (hf : Orthonormal ℂ f) (hn : ∃ h j : ι, 
   · exact hgL
   · exact hBL (span_mem_bLines f 2 i)
 
+omit [Fintype ι] in
 /-- With `B_n^{(2)}`, one line `f h - i f j` gives `D_n^{(4)}`. -/
 theorem dLines_four_subset_of_bTwo (hf : Orthonormal ℂ f) {L : Set (Submodule ℂ V)}
     (hLs : IsStarClosed L) (hBL : bLines f 2 ⊆ L) {h j : ι} (hhj : h ≠ j) {ζ : ℂ}
@@ -1228,6 +1231,7 @@ theorem not_isDecomposable_dLines_two_four {e : Fin 2 → V} (he : Orthonormal �
     intro h; apply hη0
     linear_combination ((1 - Complex.I) / 2) * h + (η / 2) * Complex.I_sq
 
+omit [Fintype ι] in
 /-- [LT, proof of Lemma 7.32 and Theorem 7.36] If `B_n^{(2)} ⊆ L` and a root `x` of `L` has
 `(f j, x) = ζ (f h, x) ≠ 0` with `ζ = ±i` and is not in the plane of `f h, f j`, then `L` contains
 `D_3^{(4)}`. -/
@@ -1250,7 +1254,7 @@ theorem hasDLines_four_three_of_complex_pair (hf : Orthonormal ℂ f) {L : Set (
   have hinn : ∀ a b : ℂ, inner ℂ (f h + a • f j) (f h + b • f j) = 1 + starRingEnd ℂ a * b := by
     intro a b
     simp only [inner_add_left, inner_add_right, inner_smul_left, inner_smul_right, hee, hhj,
-      Ne.symm hhj, if_true, if_false]; ring
+      Ne.symm hhj, ite_true, ite_false]; ring
   have G : ∀ a b : ℂ, inner ℂ (c • (f h + a • f j)) (c • (f h + b • f j)) =
       (1 / 2) * (1 + starRingEnd ℂ a * b) := by
     intro a b; rw [inner_smul_left, inner_smul_right, hinn, ← mul_assoc, hcc]
@@ -1322,14 +1326,14 @@ theorem hasDLines_four_three_of_complex_pair (hf : Orthonormal ℂ f) {L : Set (
     obtain ⟨t, ht⟩ := Submodule.mem_span_singleton.mp (heq ▸ Submodule.mem_span_singleton_self x)
     have hah : inner ℂ (f h) x = t * a := by
       rw [← ht, inner_smul_right, inner_add_right, inner_smul_right, inner_smul_right, hee, hee,
-        if_pos rfl, if_neg hhj]; ring
+        ite_eq_left rfl, ite_eq_right hhj]; ring
     have haj : inner ℂ (f j) x = t * b := by
       rw [← ht, inner_smul_right, inner_add_right, inner_smul_right, inner_smul_right, hee, hee,
-        if_pos rfl, if_neg (Ne.symm hhj)]; ring
+        ite_eq_left rfl, ite_eq_right (Ne.symm hhj)]; ring
     have hxx : inner ℂ x x = starRingEnd ℂ t * t * (starRingEnd ℂ a * a + starRingEnd ℂ b * b) := by
       rw [← ht]
       simp only [inner_smul_left, inner_smul_right, inner_add_left, inner_add_right, hee, hhj,
-        Ne.symm hhj, if_true, if_false]
+        Ne.symm hhj, ite_true, ite_false]
       ring
     rw [hah, haj, Complex.norm_mul, Complex.norm_mul, mul_pow, mul_pow] at hout
     have h2 : ((‖t‖ ^ 2 * (‖a‖ ^ 2 + ‖b‖ ^ 2) : ℝ) : ℂ) = 2 := by
@@ -1378,6 +1382,7 @@ section BTwoCoords
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {f : ι → V}
 
+omit [Fintype ι] [DecidableEq ι] in
 /-- In a `4`-system containing `B_n^{(2)}(f)`, a root `x` with `⟨x⟩ ∉ B_n^{(2)}` has
 `2|α_h|² ∈ {0, 1, 2}`. -/
 theorem bTwo_coord (hf : Orthonormal ℂ f) {L : Set (Submodule ℂ V)} (hL : IsKSystem 4 L)
@@ -1403,6 +1408,7 @@ theorem bTwo_coord (hf : Orthonormal ℂ f) {L : Set (Submodule ℂ V)} (hL : Is
   · right; right; rw [hval] at h2'; linarith
   · omega
 
+omit [Fintype ι] in
 /-- The values `|α_h ∓ α_j|² = a + b ∓ 2 Re(ᾱ_h α_j)` lie in `{0, 1, 2}`. -/
 theorem bTwo_pair (hf : Orthonormal ℂ f) {L : Set (Submodule ℂ V)} (hL : IsKSystem 4 L)
     (hBL : bLines f 2 ⊆ L) {x : V} (hx2 : inner ℂ x x = (2 : ℂ)) (hxL : ℂ ∙ x ∈ L)
@@ -1621,7 +1627,7 @@ theorem bTwo_two {f : Fin 2 → V} (hf : Orthonormal ℂ f) {L : Set (Submodule 
         rw [inner_smul_left, inner_smul_right, ← mul_assoc, hcc]
         congr 1
         simp only [inner_add_left, inner_add_right, inner_smul_left, inner_smul_right, hee, h01,
-          Ne.symm h01, if_true, if_false]; ring
+          Ne.symm h01, ite_true, ite_false]; ring
       have heo : Orthonormal ℂ e := by
         rw [orthonormal_iff_ite]
         intro a b
@@ -1795,7 +1801,7 @@ theorem bTwo_three {f : Fin 3 → V} (hf : Orthonormal ℂ f) {L : Set (Submodul
     set β := starRingEnd ℂ (α c) * α a with hβ
     have hP : β.re = 1 / 4 ∨ β.re = -1 / 4 := by
       rcases hp with ⟨h1 | h1 | h1, h2 | h2 | h2⟩ <;>
-        first | (left; linarith) | (right; linarith) | (exfalso; linarith)
+        first | (left; linarith) | (right; linarith)
     have hβn : ‖β‖ ^ 2 = 1 / 2 := by
       rw [hβ, norm_mul, Complex.norm_conj, mul_pow, hc, ha']; norm_num
     have hcc : starRingEnd ℂ (α c) * α c = 1 := by rw [conj_mul_self_of_norm_sq hc]; simp
@@ -1879,7 +1885,7 @@ theorem bTwo_four {f : Fin 4 → V} (hf : Orthonormal ℂ f) {L : Set (Submodule
     · exact h
     · exfalso
       have hge : ∀ k, 1 / 2 ≤ ‖α k‖ ^ 2 := fun k => by
-        rcases ha k with h' | h' <;> rw [h'] <;> norm_num
+        rcases ha k with h' | h' <;> rw [h']; norm_num
       have hle : ∑ k ∈ Finset.univ.erase l, (1 / 2 : ℝ) ≤ ∑ k ∈ Finset.univ.erase l, ‖α k‖ ^ 2 :=
         Finset.sum_le_sum fun k _ => hge k
       rw [Finset.sum_const, Finset.card_erase_of_mem (Finset.mem_univ l), Finset.card_univ,
@@ -1926,7 +1932,7 @@ theorem bTwo_large {m : ℕ} (hm : 5 ≤ m) {f : Fin m → V} (hf : Orthonormal 
   rw [hxx] at hB
   have hge : ∀ l, 1 / 2 ≤ ‖inner ℂ (f l) x‖ ^ 2 := fun l => by
     rcases norm_sq_pos_cases (h0 l) (bTwo_coord hf hL hBL hx2 hxL hxB l) with h | h <;>
-      rw [h] <;> norm_num
+      rw [h]; norm_num
   have : ∑ l : Fin m, (1 / 2 : ℝ) ≤ ∑ l, ‖inner ℂ (f l) x‖ ^ 2 :=
     Finset.sum_le_sum fun l _ => hge l
   rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] at this
@@ -1934,5 +1940,654 @@ theorem bTwo_large {m : ℕ} (hm : 5 ≤ m) {f : Fin m → V} (hf : Orthonormal 
   linarith
 
 end BTwoCases
+
+section BTwoLines
+
+omit [FiniteDimensional ℂ V] in
+/-- In an indecomposable line system, if every line not orthogonal to all `f i` lies in the span
+of the `f i` and some line is not orthogonal to all `f i`, then no line is orthogonal to all
+`f i`. -/
+theorem not_forall_isOrtho {ι : Type*} {f : ι → V} {L : Set (Submodule ℂ V)}
+    (hind : ¬ IsDecomposable L)
+    (hspan : ∀ ℓ ∈ L, (¬ ∀ i, ℓ ⟂ ℂ ∙ f i) → ℓ ≤ span ℂ (Set.range f))
+    (hne : ∃ ℓ ∈ L, ¬ ∀ i, ℓ ⟂ ℂ ∙ f i) : ∀ ℓ ∈ L, ¬ ∀ i, ℓ ⟂ ℂ ∙ f i := by
+  intro ℓ hℓL hℓ
+  obtain ⟨ℓ₀, hℓ₀L, hℓ₀⟩ := hne
+  refine hind ⟨{ℓ' ∈ L | ¬ ∀ i, ℓ' ⟂ ℂ ∙ f i}, {ℓ' ∈ L | ∀ i, ℓ' ⟂ ℂ ∙ f i}, ?_, ?_,
+    ⟨ℓ₀, hℓ₀L, hℓ₀⟩, ⟨ℓ, hℓL, hℓ⟩, ?_⟩
+  · ext ℓ'; simp only [Set.mem_union, Set.mem_ofPred_eq]; tauto
+  · rw [Set.disjoint_left]; rintro ℓ' ⟨-, h1⟩ ⟨-, h2⟩; exact h1 h2
+  · rintro a ⟨haL, ha⟩ b ⟨-, hb⟩
+    refine Submodule.IsOrtho.mono_left (hspan a haL ha) ?_
+    rw [Submodule.span_range_eq_iSup]
+    exact (Submodule.isOrtho_iSup_left).mpr fun i => (hb i).symm
+
+omit [FiniteDimensional ℂ V] in
+theorem inner_ne_zero_of_not_isOrtho {f : V} {x : V} (h : ¬ ℂ ∙ x ⟂ ℂ ∙ f) :
+    inner ℂ f x ≠ 0 := by
+  intro h0
+  apply h
+  rw [Submodule.isOrtho_span]
+  intro u hu v hv
+  rw [Set.mem_singleton_iff.mp hu, Set.mem_singleton_iff.mp hv, ← inner_conj_symm, h0, map_zero]
+
+omit [FiniteDimensional ℂ V] in
+theorem hasDLines_restrict {k m : ℕ} (hm : 3 ≤ m) {f : Fin m → V} (hf : Orthonormal ℂ f)
+    {L : Set (Submodule ℂ V)} (hD : dLines f k ⊆ L) : HasDLines k L 3 := by
+  refine ⟨fun i => f (Fin.castLE hm i), hf.comp _ (Fin.castLE_injective hm), ?_⟩
+  rintro _ ⟨a, b, hab, ζ, hζ, rfl⟩
+  exact hD ⟨_, _, fun h => hab (Fin.castLE_injective hm h), ζ, hζ, rfl⟩
+
+/-- [LT, Lemma 7.33] A root of a `4`-system with `B_m^{(2)}` maximal and no `D_3^{(4)}`, with a
+vanishing and a nonvanishing coordinate, lies on a line of `B_m^{(2)}`, or `m = 2` and it lies on
+a line of `D_2^{(4)}`. -/
+theorem bTwo_zero_coord {m : ℕ} (hm : 2 ≤ m) {f : Fin m → V} (hf : Orthonormal ℂ f)
+    {L : Set (Submodule ℂ V)} (hL : IsKSystem 4 L) (hBL : bLines f 2 ⊆ L)
+    (h3 : ¬ HasDLines 4 L 3) (hmax : ¬ HasBLines 2 L (m + 1)) {x : V}
+    (hx2 : inner ℂ x x = (2 : ℂ)) (hxL : ℂ ∙ x ∈ L) (hxB : ℂ ∙ x ∉ bLines f 2) {s j : Fin m}
+    (hs : inner ℂ (f s) x = 0) (hj : inner ℂ (f j) x ≠ 0) : m = 2 ∧ ℂ ∙ x ∈ dLines f 4 := by
+  have hee : ∀ i j, inner ℂ (f i) (f j) = if i = j then (1 : ℂ) else 0 := fun i j =>
+    orthonormal_iff_ite.mp hf i j
+  have hsj : s ≠ j := fun h => hj (h ▸ hs)
+  have hxD : ℂ ∙ x ∉ dLines f 2 := fun h => hxB (Or.inl h)
+  have hSL : dLines f 2 ∪ {ℂ ∙ x} ⊆ L :=
+    Set.union_subset ((dLines_subset_bLines f 2).trans hBL) (Set.singleton_subset_iff.mpr hxL)
+  -- The star-closure of `D_m^{(2)}` and `x` is indecomposable.
+  have hind : ¬ IsDecomposable (starClosure L (dLines f 2 ∪ {ℂ ∙ x})) := by
+    refine not_isDecomposable_starClosure hL.2.1 hSL ?_
+    by_cases hm3 : 3 ≤ m
+    · rw [Set.union_singleton]
+      obtain ⟨a, ha, hax⟩ := exists_dLines_two_not_isOrtho hm hj
+      exact not_isDecomposable_insert (not_isDecomposable_dLines hf (by simpa using hm3)
+        (by norm_num)) hxD ha hax
+    · -- `m = 2`: every line of `D_2^{(2)}` meets `x`.
+      have hm2 : m = 2 := by omega
+      have hin : ∀ ℓ ∈ dLines f 2, ¬ ℓ ⟂ ℂ ∙ x := by
+        rintro _ ⟨a, b, hab, η, hη, rfl⟩
+        apply not_isOrtho_span
+        have hη' : η = 1 ∨ η = -1 := by
+          have : (η - 1) * (η + 1) = 0 := by linear_combination hη
+          rcases mul_eq_zero.mp this with h | h
+          · left; linear_combination h
+          · right; linear_combination h
+        rw [inner_sub_left, inner_smul_left]
+        subst hm2
+        have hab' : ∀ u v : Fin 2, u ≠ v → (u = s ∧ v = j) ∨ (u = j ∧ v = s) := by
+          intro u v huv; fin_cases u <;> fin_cases v <;> fin_cases s <;> fin_cases j <;>
+            simp_all
+        rcases hab' a b hab with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
+        · rw [hs]; rcases hη' with rfl | rfl <;> simp [hj]
+        · rw [hs]; simpa using hj
+      have hxx : ¬ ℂ ∙ x ⟂ ℂ ∙ x := not_isOrtho_span (by rw [hx2]; norm_num)
+      apply not_isDecomposable_of_connected
+      rintro ℓ (hℓ | rfl) ℓ' (hℓ' | rfl)
+      · exact ⟨ℂ ∙ x, Or.inr rfl, hin ℓ hℓ, fun h => hin ℓ' hℓ' h.symm⟩
+      · exact ⟨ℂ ∙ x, Or.inr rfl, hin ℓ hℓ, hxx⟩
+      · exact ⟨ℂ ∙ x, Or.inr rfl, hxx, fun h => hin ℓ' hℓ' h.symm⟩
+      · exact ⟨ℂ ∙ x, Or.inr rfl, hxx, hxx⟩
+  rcases dLines_extension_of_inner_eq_zero hf ⟨s, j, hsj⟩ (k := 2) (m := 4) le_rfl (by norm_num)
+    (by norm_num) hL ((dLines_subset_bLines f 2).trans hBL) hx2 hxL hxD hind hs with
+    ⟨j', hxj, -⟩ | ⟨j', g, hg, hfg, hxg⟩ | ⟨-, -, h', j', hhj', hxi⟩
+  · exact absurd (hxj ▸ span_mem_bLines f 2 j') hxB
+  · exfalso
+    apply hmax
+    simpa using hasBLines_of (orthonormal_extendFamily hf hg hfg)
+      (bLines_extendFamily_subset hf ⟨s, j, hsj⟩ hL.2.1 hBL hg hfg (hxg ▸ hxL))
+  · by_cases hm3 : 3 ≤ m
+    · exfalso
+      apply h3
+      have hD4 : dLines f 4 ⊆ L := by
+        rcases hxi with hxi | hxi
+        · exact dLines_four_subset_of_bTwo hf hL.2.1 hBL hhj' (Or.inl rfl) (hxi ▸ hxL)
+        · refine dLines_four_subset_of_bTwo hf hL.2.1 hBL hhj' (Or.inr rfl) ?_
+          rw [neg_smul, sub_neg_eq_add, ← hxi]; exact hxL
+      exact hasDLines_restrict hm3 hf hD4
+    · refine ⟨by omega, ?_⟩
+      rcases hxi with hxi | hxi
+      · rw [hxi]; exact ⟨h', j', hhj', Complex.I, Complex.I_pow_four, rfl⟩
+      · rw [hxi]
+        exact ⟨h', j', hhj', -Complex.I, by rw [neg_pow, Complex.I_pow_four]; norm_num,
+          by rw [neg_smul, sub_neg_eq_add]⟩
+
+end BTwoLines
+
+section BTwoModels
+
+/-- The model of `F_4`: `B_4^{(2)}` and the lines `⟨∑ σ i f i⟩` with signs `σ i = ±1`. -/
+def f4Model (f : Fin 4 → V) : Set (Submodule ℂ V) :=
+  bLines f 2 ∪ {ℓ | ∃ σ : Fin 4 → ℂ, (∀ i, σ i = 1 ∨ σ i = -1) ∧ ℓ = ℂ ∙ patternVec f σ}
+
+omit [FiniteDimensional ℂ V] in
+theorem bLines_le_span {ι : Type*} {f : ι → V} {k : ℕ} {ℓ : Submodule ℂ V}
+    (hℓ : ℓ ∈ bLines f k) : ℓ ≤ span ℂ (Set.range f) := by
+  rcases hℓ with ⟨h, j, -, ζ, -, rfl⟩ | ⟨j, rfl⟩
+  · rw [Submodule.span_singleton_le_iff_mem]
+    exact sub_mem (subset_span ⟨h, rfl⟩) (smul_mem _ _ (subset_span ⟨j, rfl⟩))
+  · rw [Submodule.span_singleton_le_iff_mem]; exact subset_span ⟨j, rfl⟩
+
+omit [FiniteDimensional ℂ V] in
+theorem patternVec_le_span {ι : Type*} [Fintype ι] {f : ι → V} (ζ : ι → ℂ) :
+    ℂ ∙ patternVec f ζ ≤ span ℂ (Set.range f) := by
+  rw [Submodule.span_singleton_le_iff_mem]
+  exact sum_mem fun i _ => smul_mem _ _ (subset_span ⟨i, rfl⟩)
+
+omit [FiniteDimensional ℂ V] in
+/-- The lines of an indecomposable system containing `B_m^{(2)}`: if those with a nonzero
+coordinate lie in `B_m^{(2)}` or satisfy `E`, with `E` inside the span, then all do. -/
+theorem lines_of_step {m : ℕ} (hm : 2 ≤ m) {f : Fin m → V} (hf : Orthonormal ℂ f)
+    {L : Set (Submodule ℂ V)} (hind : ¬ IsDecomposable L) (hBL : bLines f 2 ⊆ L)
+    {E : Submodule ℂ V → Prop} (hE : ∀ ℓ, E ℓ → ℓ ≤ span ℂ (Set.range f))
+    (hstep : ∀ ℓ ∈ L, (¬ ∀ i, ℓ ⟂ ℂ ∙ f i) → ℓ ∈ bLines f 2 ∨ E ℓ) :
+    ∀ ℓ ∈ L, ℓ ∈ bLines f 2 ∨ E ℓ := by
+  have hne : ∃ ℓ ∈ L, ¬ ∀ i, ℓ ⟂ ℂ ∙ f i := by
+    refine ⟨ℂ ∙ f ⟨0, by omega⟩, hBL (span_mem_bLines f 2 _), fun h => ?_⟩
+    have := h ⟨0, by omega⟩
+    rw [Submodule.isOrtho_span] at this
+    have := this rfl rfl
+    rw [inner_self_eq_norm_sq_to_K, hf.1] at this; simp at this
+  have hall := not_forall_isOrtho hind (fun ℓ hℓ hn => by
+    rcases hstep ℓ hℓ hn with h | h
+    · exact bLines_le_span h
+    · exact hE ℓ h) hne
+  exact fun ℓ hℓ => hstep ℓ hℓ (hall ℓ hℓ)
+
+/-- With `B_n^{(2)}`, the lines of a pattern differ from each other by sign changes. -/
+theorem patternVec_flip_mem' {ι : Type*} [Fintype ι] [DecidableEq ι] {f : ι → V}
+    (hf : Orthonormal ℂ f) {N : Set (Submodule ℂ V)} (hN : IsStarClosed N) {j : ι}
+    (hjN : ℂ ∙ f j ∈ N) {ζ τ : ι → ℂ} (hζN : ℂ ∙ patternVec f ζ ∈ N) (hτj : τ j = -ζ j)
+    (hτ : ∀ l, l ≠ j → τ l = ζ l) : ℂ ∙ patternVec f τ ∈ N := by
+  have h2 : ((√2 : ℝ) : ℂ) * (√2 : ℝ) = 2 := by
+    rw [← Complex.ofReal_mul, Real.mul_self_sqrt (by norm_num)]; simp
+  have hs0 : ((√2 : ℝ) : ℂ) ≠ 0 := by simp
+  have hw : inner ℂ (((√2 : ℝ) : ℂ) • f j) (((√2 : ℝ) : ℂ) • f j) = (2 : ℂ) := by
+    rw [inner_smul_left, inner_smul_right, inner_self_eq_norm_sq_to_K, hf.1 j]; simp [h2]
+  have hr := span_reflect_mem hN hw (span_smul_mem hs0 hjN) hζN
+  have hin : inner ℂ (((√2 : ℝ) : ℂ) • f j) (patternVec f ζ) = ((√2 : ℝ) : ℂ) * ζ j := by
+    rw [inner_smul_left, inner_f_patternVec hf, Complex.conj_ofReal]
+  rw [hin] at hr
+  have heq : patternVec f ζ - (((√2 : ℝ) : ℂ) * ζ j) • (((√2 : ℝ) : ℂ) • f j) =
+      patternVec f τ := by
+    have : patternVec f τ = patternVec f ζ + (τ j - ζ j) • f j := by
+      have hs : patternVec f τ = patternVec f ζ + ∑ i, (τ i - ζ i) • f i := by
+        simp only [patternVec, sub_smul, Finset.sum_sub_distrib]; abel
+      rw [hs, Fintype.sum_eq_single j fun l hl => by rw [hτ l hl, sub_self, zero_smul]]
+    rw [this, hτj, smul_smul, show ((√2 : ℝ) : ℂ) * ζ j * ((√2 : ℝ) : ℂ) = 2 * ζ j by
+      rw [mul_comm, ← mul_assoc, h2]]
+    module
+  rwa [heq] at hr
+
+/-- All sign patterns are generated by `B_n^{(2)}` and one of them. -/
+theorem sign_pattern_mem {ι : Type*} [Fintype ι] [DecidableEq ι] {f : ι → V}
+    (hf : Orthonormal ℂ f) {N : Set (Submodule ℂ V)} (hN : IsStarClosed N)
+    (hBN : bLines f 2 ⊆ N) {σ : ι → ℂ} (hσN : ℂ ∙ patternVec f σ ∈ N)
+    (hσ : ∀ i, σ i = 1 ∨ σ i = -1) {τ : ι → ℂ} (hτ : ∀ i, τ i = 1 ∨ τ i = -1) :
+    ℂ ∙ patternVec f τ ∈ N := by
+  -- Induct on the set of coordinates where `σ` and `τ` differ.
+  suffices h : ∀ (S : Finset ι) (ρ : ι → ℂ), (∀ i, ρ i = 1 ∨ ρ i = -1) →
+      (∀ i, i ∉ S → ρ i = τ i) → ℂ ∙ patternVec f ρ ∈ N → ℂ ∙ patternVec f τ ∈ N by
+    exact h Finset.univ σ hσ (fun i hi => absurd (Finset.mem_univ i) hi) hσN
+  intro S
+  induction S using Finset.induction_on with
+  | empty =>
+    intro ρ _ hρ hρN
+    have : ρ = τ := funext fun i => hρ i (Finset.notMem_empty i)
+    rwa [← this]
+  | insert a S haS ih =>
+    intro ρ hρs hρ hρN
+    by_cases hra : ρ a = τ a
+    · exact ih ρ hρs (fun i hi => by
+        by_cases hia : i = a
+        · rw [hia]; exact hra
+        · exact hρ i (by simp [hia, hi])) hρN
+    · set ρ' := Function.update ρ a (-ρ a) with hρ'
+      have hρ'N : ℂ ∙ patternVec f ρ' ∈ N :=
+        patternVec_flip_mem' hf hN (hBN (span_mem_bLines f 2 a)) hρN (by simp [hρ'])
+          (fun l hl => by simp [hρ', hl])
+      refine ih ρ' (fun i => ?_) (fun i hi => ?_) hρ'N
+      · simp only [hρ', Function.update_apply]
+        split_ifs
+        · rcases hρs a with h | h <;> rw [h] <;> norm_num
+        · exact hρs i
+      · by_cases hia : i = a
+        · subst hia
+          simp only [hρ', Function.update_self]
+          have : τ i = -ρ i := by
+            rcases hρs i with h | h <;> rcases hτ i with h' | h'
+            · exact absurd (h.trans h'.symm) hra
+            · rw [h, h']
+            · rw [h, h']; norm_num
+            · exact absurd (h.trans h'.symm) hra
+          rw [this]
+        · simp only [hρ', Function.update_of_ne hia]
+          exact hρ i (by simp [hia, hi])
+
+/-- The common step of the classification for a maximal `B_m^{(2)}`. -/
+theorem bTwo_step {m : ℕ} (hm : 2 ≤ m) {f : Fin m → V} (hf : Orthonormal ℂ f)
+    {L : Set (Submodule ℂ V)} (hL : IsKSystem 4 L) (hBL : bLines f 2 ⊆ L)
+    (h3 : ¬ HasDLines 4 L 3) (hmax : ¬ HasBLines 2 L (m + 1)) {E : Submodule ℂ V → Prop}
+    (hNV : ∀ x : V, inner ℂ x x = (2 : ℂ) → ℂ ∙ x ∈ L → ℂ ∙ x ∉ bLines f 2 →
+      (∀ s, inner ℂ (f s) x ≠ 0) → E (ℂ ∙ x))
+    (hZ : m = 2 → ∀ ℓ ∈ dLines f 4, E ℓ) :
+    ∀ ℓ ∈ L, (¬ ∀ i, ℓ ⟂ ℂ ∙ f i) → ℓ ∈ bLines f 2 ∨ E ℓ := by
+  intro ℓ hℓL hℓ
+  by_cases hℓB : ℓ ∈ bLines f 2
+  · exact Or.inl hℓB
+  right
+  obtain ⟨x, hx2, rfl⟩ := exists_root_of_mem hL.1 hℓL
+  push Not at hℓ
+  obtain ⟨j, hj⟩ := hℓ
+  have hj' := inner_ne_zero_of_not_isOrtho hj
+  by_cases h0 : ∃ s, inner ℂ (f s) x = 0
+  · obtain ⟨s, hs⟩ := h0
+    obtain ⟨hm2, hD⟩ := bTwo_zero_coord hm hf hL hBL h3 hmax hx2 hℓL hℓB hs hj'
+    exact hZ hm2 _ hD
+  · push Not at h0
+    exact hNV x hx2 hℓL hℓB h0
+
+/-- [LT, Theorem 7.36] For `m ≥ 5` maximal with `B_m^{(2)} ⊆ L` and no `D_3^{(4)}`,
+`L = B_m^{(2)}`. -/
+theorem eq_bLines_of_max_large {m : ℕ} (hm : 5 ≤ m) {f : Fin m → V} (hf : Orthonormal ℂ f)
+    {L : Set (Submodule ℂ V)} (hL : IsKSystem 4 L) (hind : ¬ IsDecomposable L)
+    (hBL : bLines f 2 ⊆ L) (h3 : ¬ HasDLines 4 L 3) (hmax : ¬ HasBLines 2 L (m + 1)) :
+    L = bLines f 2 := by
+  have hl := lines_of_step (by omega) hf hind hBL (E := fun _ => False) (fun _ h => h.elim)
+    (bTwo_step (by omega) hf hL hBL h3 hmax
+      (fun x hx2 hxL hxB h0 => bTwo_large hm hf hL hBL hx2 hxL hxB h0) (fun h => by omega))
+  exact le_antisymm (fun ℓ hℓ => (hl ℓ hℓ).resolve_right id) hBL
+
+/-- [LT, Theorem 7.36, Lemma 7.35] For `B_4^{(2)}` maximal and no `D_3^{(4)}`, `L` is
+`B_4^{(2)}` or `F_4`. -/
+theorem eq_of_max_bTwo_four {f : Fin 4 → V} (hf : Orthonormal ℂ f) {L : Set (Submodule ℂ V)}
+    (hL : IsKSystem 4 L) (hind : ¬ IsDecomposable L) (hBL : bLines f 2 ⊆ L)
+    (h3 : ¬ HasDLines 4 L 3) (hmax : ¬ HasBLines 2 L 5) : L = bLines f 2 ∨ L = f4Model f := by
+  have hl := lines_of_step (by norm_num) hf hind hBL
+    (E := fun ℓ => ∃ σ : Fin 4 → ℂ, (∀ i, σ i = 1 ∨ σ i = -1) ∧ ℓ = ℂ ∙ patternVec f σ)
+    (fun ℓ ⟨σ, _, h⟩ => h ▸ patternVec_le_span σ)
+    (bTwo_step (by norm_num) hf hL hBL h3 hmax
+      (fun x hx2 hxL hxB h0 => bTwo_four hf hL hBL hx2 hxL hxB h0 h3) (fun h => by omega))
+  by_cases hP : ∃ σ : Fin 4 → ℂ, (∀ i, σ i = 1 ∨ σ i = -1) ∧ ℂ ∙ patternVec f σ ∈ L
+  · right
+    obtain ⟨σ, hσ, hσL⟩ := hP
+    refine le_antisymm (fun ℓ hℓ => hl ℓ hℓ) ?_
+    rintro ℓ (h | ⟨τ, hτ, rfl⟩)
+    · exact hBL h
+    · exact sign_pattern_mem hf hL.2.1 hBL hσL hσ hτ
+  · left
+    push Not at hP
+    refine le_antisymm (fun ℓ hℓ => ?_) hBL
+    rcases hl ℓ hℓ with h | ⟨σ, hσ, rfl⟩
+    · exact h
+    · exact absurd hℓ (hP σ hσ)
+
+/-- [LT, Lemma 7.32] For `B_2^{(2)}` maximal and no `D_3^{(4)}`, `L` is `B_2^{(2)}` or
+`B_2^{(4)}`. -/
+theorem eq_of_max_bTwo_two {f : Fin 2 → V} (hf : Orthonormal ℂ f) {L : Set (Submodule ℂ V)}
+    (hL : IsKSystem 4 L) (hind : ¬ IsDecomposable L) (hBL : bLines f 2 ⊆ L)
+    (h3 : ¬ HasDLines 4 L 3) (hmax : ¬ HasBLines 2 L 3) : L = bLines f 2 ∨ L = bLines f 4 := by
+  have hl := lines_of_step (by norm_num) hf hind hBL (E := fun ℓ => ℓ ∈ dLines f 4)
+    (fun ℓ h => bLines_le_span (Or.inl h))
+    (bTwo_step (by norm_num) hf hL hBL h3 hmax
+      (fun x hx2 hxL hxB h0 => bTwo_two hf hL hBL hx2 hxL hxB h0 h3 hmax) (fun _ ℓ h => h))
+  by_cases hP : ∃ ℓ ∈ L, ℓ ∈ dLines f 4 ∧ ℓ ∉ bLines f 2
+  · right
+    obtain ⟨_, hℓL, ⟨h, j, hhj, ζ, hζ, rfl⟩, hℓB⟩ := hP
+    have hζ' : ζ = Complex.I ∨ ζ = -Complex.I := by
+      rcases fourth_root_cases hζ with rfl | rfl | rfl | rfl
+      · exact absurd (Or.inl ⟨h, j, hhj, 1, one_pow 2, rfl⟩) hℓB
+      · exact absurd (Or.inl ⟨h, j, hhj, -1, by norm_num, rfl⟩) hℓB
+      · exact Or.inl rfl
+      · exact Or.inr rfl
+    have hD4 := dLines_four_subset_of_bTwo hf hL.2.1 hBL hhj hζ' hℓL
+    refine le_antisymm (fun ℓ hℓ => ?_) ?_
+    · rcases hl ℓ hℓ with (h | h) | h
+      · rcases h with ⟨a, b, hab, η, hη, rfl⟩
+        exact Or.inl ⟨a, b, hab, η, by rw [show (4 : ℕ) = 2 * 2 from rfl, pow_mul, hη, one_pow],
+          rfl⟩
+      · exact Or.inr h
+      · exact Or.inl h
+    · rintro _ (h | ⟨a, rfl⟩)
+      · exact hD4 h
+      · exact hBL (span_mem_bLines f 2 a)
+  · left
+    push Not at hP
+    refine le_antisymm (fun ℓ hℓ => ?_) hBL
+    rcases hl ℓ hℓ with h | h
+    · exact h
+    · by_contra hB
+      exact hB (hP ℓ hℓ h)
+
+end BTwoModels
+
+section J3
+
+/-- `J_3`-patterns: one entry `1`, the others `±μ/2`. -/
+def IsJ3Pattern (μ : ℂ) (ζ : Fin 3 → ℂ) : Prop :=
+  ∃ c, ζ c = 1 ∧ ∀ l, l ≠ c → ζ l = μ / 2 ∨ ζ l = -(μ / 2)
+
+/-- The model of `J_3^{(4)}` (`μ = λ`) and its conjugate (`μ = λ̄`). -/
+def j3Model (f : Fin 3 → V) (μ : ℂ) : Set (Submodule ℂ V) :=
+  bLines f 2 ∪ {ℓ | ∃ ζ, IsJ3Pattern μ ζ ∧ ℓ = ℂ ∙ patternVec f ζ}
+
+/-- Sign changes of the entries of a pattern are generated by `B_n^{(2)}`. -/
+theorem flip_pattern_mem {ι : Type*} [Fintype ι] [DecidableEq ι] {f : ι → V}
+    (hf : Orthonormal ℂ f) {N : Set (Submodule ℂ V)} (hN : IsStarClosed N)
+    (hBN : bLines f 2 ⊆ N) {ζ : ι → ℂ} (hζN : ℂ ∙ patternVec f ζ ∈ N) {τ : ι → ℂ}
+    (hτ : ∀ i, τ i = ζ i ∨ τ i = -ζ i) : ℂ ∙ patternVec f τ ∈ N := by
+  suffices h : ∀ (S : Finset ι) (ρ : ι → ℂ), (∀ i, ρ i = ζ i ∨ ρ i = -ζ i) →
+      (∀ i, i ∉ S → ρ i = τ i) → ℂ ∙ patternVec f ρ ∈ N → ℂ ∙ patternVec f τ ∈ N by
+    exact h Finset.univ ζ (fun i => Or.inl rfl) (fun i hi => absurd (Finset.mem_univ i) hi) hζN
+  intro S
+  induction S using Finset.induction_on with
+  | empty =>
+    intro ρ _ hρ hρN
+    have : ρ = τ := funext fun i => hρ i (Finset.notMem_empty i)
+    rwa [← this]
+  | insert a S haS ih =>
+    intro ρ hρs hρ hρN
+    by_cases hra : ρ a = τ a
+    · exact ih ρ hρs (fun i hi => by
+        by_cases hia : i = a
+        · rw [hia]; exact hra
+        · exact hρ i (by simp [hia, hi])) hρN
+    · set ρ' := Function.update ρ a (-ρ a) with hρ'
+      have hρ'N : ℂ ∙ patternVec f ρ' ∈ N :=
+        patternVec_flip_mem' hf hN (hBN (span_mem_bLines f 2 a)) hρN (by simp [hρ'])
+          (fun l hl => by simp [hρ', hl])
+      refine ih ρ' (fun i => ?_) (fun i hi => ?_) hρ'N
+      · simp only [hρ', Function.update_apply]
+        split_ifs with hia
+        · subst hia; rcases hρs i with h | h <;> rw [h]
+          · exact Or.inr rfl
+          · exact Or.inl (neg_neg _)
+        · exact hρs i
+      · by_cases hia : i = a
+        · subst hia
+          simp only [hρ', Function.update_self]
+          rcases hρs i with h | h <;> rcases hτ i with h' | h'
+          · exact absurd (h.trans h'.symm) hra
+          · rw [h, h']
+          · rw [h, h', neg_neg]
+          · exact absurd (h.trans h'.symm) hra
+        · simp only [hρ', Function.update_of_ne hia]
+          exact hρ i (by simp [hia, hi])
+
+/-- With `B_3^{(2)}`, one `J_3`-pattern line generates all of them. -/
+theorem j3_pattern_mem {f : Fin 3 → V} (hf : Orthonormal ℂ f) {N : Set (Submodule ℂ V)}
+    (hN : IsStarClosed N) (hBN : bLines f 2 ⊆ N) {μ : ℂ} {ζ₀ : Fin 3 → ℂ}
+    (h₀ : IsJ3Pattern μ ζ₀) (h₀N : ℂ ∙ patternVec f ζ₀ ∈ N) {ζ : Fin 3 → ℂ}
+    (hζ : IsJ3Pattern μ ζ) : ℂ ∙ patternVec f ζ ∈ N := by
+  obtain ⟨c₀, hc₀, hl₀⟩ := h₀
+  obtain ⟨c, hc, hl⟩ := hζ
+  -- Move the entry `1` to `c`.
+  obtain ⟨τ, hτN, hτc, hτl⟩ : ∃ τ : Fin 3 → ℂ, ℂ ∙ patternVec f τ ∈ N ∧ τ c = 1 ∧
+      ∀ l, l ≠ c → τ l = μ / 2 ∨ τ l = -(μ / 2) := by
+    by_cases hcc : c = c₀
+    · subst hcc; exact ⟨ζ₀, h₀N, hc₀, hl₀⟩
+    · refine ⟨fun l => if l = c₀ then ζ₀ c else if l = c then ζ₀ c₀ else ζ₀ l, ?_, ?_, ?_⟩
+      · exact patternVec_reflect_mem hf hN (Ne.symm hcc) (η := 1) (by simp)
+          (hBN (Or.inl ⟨c₀, c, Ne.symm hcc, 1, one_pow 2, rfl⟩)) h₀N
+          (by simp) (by simp [hcc]) (fun l h1 h2 => by simp [h1, h2])
+      · simp [hcc, hc₀]
+      · intro l hl
+        by_cases hlc₀ : l = c₀
+        · subst hlc₀; simp only [ite_true]; exact hl₀ c hcc
+        · simp only [hlc₀, hl, ite_false]; exact hl₀ l hlc₀
+  refine flip_pattern_mem hf hN hBN hτN (fun i => ?_)
+  by_cases hi : i = c
+  · subst hi; left; rw [hc, hτc]
+  · rcases hl i hi with h | h <;> rcases hτl i hi with h' | h' <;> rw [h, h']
+    · left; rfl
+    · right; rw [neg_neg]
+    · right; rfl
+    · left; rfl
+
+/-- `J_3`- and `J̄_3`-pattern lines do not lie in a common `4`-system. -/
+theorem j3_compat {f : Fin 3 → V} (hf : Orthonormal ℂ f) {L : Set (Submodule ℂ V)}
+    (hL : IsKSystem 4 L) (hBL : bLines f 2 ⊆ L) {ζ ζ' : Fin 3 → ℂ}
+    (hζ : IsJ3Pattern lam ζ) (hζ' : IsJ3Pattern (starRingEnd ℂ lam) ζ')
+    (hζL : ℂ ∙ patternVec f ζ ∈ L) (hζ'L : ℂ ∙ patternVec f ζ' ∈ L) : False := by
+  set p : Fin 3 → ℂ := ![lam / 2, lam / 2, 1] with hp
+  set q : Fin 3 → ℂ := ![starRingEnd ℂ lam / 2, starRingEnd ℂ lam / 2, 1] with hq
+  have hpJ : IsJ3Pattern lam p := ⟨2, rfl, fun l hl => by fin_cases l <;> simp_all⟩
+  have hqJ : IsJ3Pattern (starRingEnd ℂ lam) q := ⟨2, rfl, fun l hl => by fin_cases l <;> simp_all⟩
+  have hpL := j3_pattern_mem hf hL.2.1 hBL hζ hζL hpJ
+  have hqL := j3_pattern_mem hf hL.2.1 hBL hζ' hζ'L hqJ
+  have hll : starRingEnd ℂ lam * lam = 2 := by rw [conj_lam, mul_comm]; exact lam_mul_conj
+  have hinner : ∀ a b : Fin 3 → ℂ, inner ℂ (patternVec f a) (patternVec f b) =
+      ∑ l, starRingEnd ℂ (a l) * b l := fun a b => by
+    simp only [patternVec]; rw [hf.inner_sum]
+  have hpp : inner ℂ (patternVec f p) (patternVec f p) = (2 : ℂ) := by
+    rw [hinner, Fin.sum_univ_three]; simp [hp, map_div₀, map_ofNat]
+    linear_combination (1 / 2 : ℂ) * hll
+  have hqq : inner ℂ (patternVec f q) (patternVec f q) = (2 : ℂ) := by
+    rw [hinner, Fin.sum_univ_three]; simp [hq, map_div₀, map_ofNat]
+    linear_combination (1 / 2 : ℂ) * hll
+  have hpq : inner ℂ (patternVec f p) (patternVec f q) = -(starRingEnd ℂ lam) / 2 := by
+    rw [hinner, Fin.sum_univ_three]; simp [hp, hq, map_div₀, map_ofNat]
+    have h2 : starRingEnd ℂ lam ^ 2 = -starRingEnd ℂ lam - 2 := by
+      have := congrArg (starRingEnd ℂ) lam_sq
+      rwa [map_pow, map_sub, map_neg, map_ofNat] at this
+    linear_combination (1 / 2 : ℂ) * h2
+  have h := norm_inner_sq_of_four hL hpp hqq hpL hqL
+  rw [hpq] at h
+  have hn : ‖-(starRingEnd ℂ lam) / 2‖ ^ 2 = 1 / 2 := by
+    rw [norm_div, norm_neg, Complex.norm_conj, div_pow]
+    have : ‖lam‖ ^ 2 = 2 := by
+      have := congrArg (fun z => ‖z‖) hll
+      simp only [norm_mul, Complex.norm_conj] at this
+      rw [sq]; simpa using this
+    rw [this]; norm_num
+  rw [hn] at h
+  norm_num at h
+
+/-- [LT, Theorem 7.36, Lemma 7.34, Corollary 7.37] For `B_3^{(2)}` maximal and no `D_3^{(4)}`,
+`L` is `B_3^{(2)}`, `J_3^{(4)}` or its conjugate. -/
+theorem eq_of_max_bTwo_three {f : Fin 3 → V} (hf : Orthonormal ℂ f) {L : Set (Submodule ℂ V)}
+    (hL : IsKSystem 4 L) (hind : ¬ IsDecomposable L) (hBL : bLines f 2 ⊆ L)
+    (h3 : ¬ HasDLines 4 L 3) (hmax : ¬ HasBLines 2 L 4) :
+    L = bLines f 2 ∨ ∃ μ : ℂ, (μ = lam ∨ μ = starRingEnd ℂ lam) ∧ L = j3Model f μ := by
+  have hNV : ∀ x : V, inner ℂ x x = (2 : ℂ) → ℂ ∙ x ∈ L → ℂ ∙ x ∉ bLines f 2 →
+      (∀ s, inner ℂ (f s) x ≠ 0) → ∃ μ : ℂ, (μ = lam ∨ μ = starRingEnd ℂ lam) ∧
+        ∃ ζ, IsJ3Pattern μ ζ ∧ ℂ ∙ x = ℂ ∙ patternVec f ζ := by
+    intro x hx2 hxL hxB h0
+    obtain ⟨μ, hμ, a, b, c, hab, hac, hbc, s, t, hs, ht, hx⟩ :=
+      bTwo_three hf hL hBL hx2 hxL hxB h0 h3 hmax
+    refine ⟨μ, hμ, fun l => if l = c then 1 else if l = a then s * (μ / 2) else t * (μ / 2),
+      ⟨c, by simp, fun l hl => ?_⟩, ?_⟩
+    · simp only [hl, ite_false]
+      split_ifs
+      · rcases hs with rfl | rfl
+        · left; ring
+        · right; ring
+      · rcases ht with rfl | rfl
+        · left; ring
+        · right; ring
+    · rw [hx]
+      congr 2
+      simp only [patternVec, Fin.sum_univ_three]
+      fin_cases a <;> fin_cases b <;> fin_cases c <;> simp_all <;> module
+  have hl := lines_of_step (by norm_num) hf hind hBL
+    (E := fun ℓ => ∃ μ : ℂ, (μ = lam ∨ μ = starRingEnd ℂ lam) ∧
+      ∃ ζ, IsJ3Pattern μ ζ ∧ ℓ = ℂ ∙ patternVec f ζ)
+    (fun ℓ ⟨_, _, ζ, _, h⟩ => h ▸ patternVec_le_span ζ)
+    (bTwo_step (by norm_num) hf hL hBL h3 hmax
+      (fun x hx2 hxL hxB h0 => by
+        obtain ⟨μ, hμ, ζ, hζ, h⟩ := hNV x hx2 hxL hxB h0
+        exact ⟨μ, hμ, ζ, hζ, h⟩) (fun h => by omega))
+  by_cases hP : ∃ μ : ℂ, (μ = lam ∨ μ = starRingEnd ℂ lam) ∧
+      ∃ ζ, IsJ3Pattern μ ζ ∧ ℂ ∙ patternVec f ζ ∈ L
+  · right
+    obtain ⟨μ, hμ, ζ₀, h₀, h₀L⟩ := hP
+    refine ⟨μ, hμ, le_antisymm (fun ℓ hℓ => ?_) ?_⟩
+    · rcases hl ℓ hℓ with h | ⟨μ', hμ', ζ, hζ, rfl⟩
+      · exact Or.inl h
+      · -- `μ' = μ` by the compatibility of the two families.
+        have : μ' = μ := by
+          rcases hμ with rfl | rfl <;> rcases hμ' with rfl | rfl
+          · rfl
+          · exact (j3_compat hf hL hBL h₀ hζ h₀L hℓ).elim
+          · exact (j3_compat hf hL hBL hζ h₀ hℓ h₀L).elim
+          · rfl
+        exact Or.inr ⟨ζ, this ▸ hζ, rfl⟩
+    · rintro ℓ (h | ⟨ζ, hζ, rfl⟩)
+      · exact hBL h
+      · exact j3_pattern_mem hf hL.2.1 hBL h₀ h₀L hζ
+  · left
+    push Not at hP
+    refine le_antisymm (fun ℓ hℓ => ?_) hBL
+    rcases hl ℓ hℓ with h | ⟨μ, hμ, ζ, hζ, rfl⟩
+    · exact h
+    · exact absurd hℓ (hP μ hμ ζ hζ)
+
+end J3
+
+section FourAssembly
+
+/-- A `4`-system contains a `4`-star `B_2^{(2)}`. -/
+theorem hasBLines_two {L : Set (Submodule ℂ V)} (hL : IsKSystem 4 L) : HasBLines 2 L 2 := by
+  obtain ⟨ℓ, hℓ, m, hm, hord⟩ := hL.2.2.2
+  obtain ⟨a₀, ha₀, rfl⟩ := exists_norm_eq_one_eq_span (hL.1 _ hℓ)
+  obtain ⟨b₀, hb₀, rfl⟩ := exists_norm_eq_one_eq_span (hL.1 _ hm)
+  have h77 := orderOf_lineReflection_mul ha₀ hb₀ (hL.2.2.1 _ hℓ _ hm).1
+  have hw := h77.2.2.1.mp hord
+  set w := inner ℂ a₀ b₀ with hwdef
+  have hw0 : w ≠ 0 := fun h => by rw [h, norm_zero] at hw; norm_num at hw
+  have hwn : starRingEnd ℂ w * w = 1 / 2 := by
+    rw [Complex.conj_mul']
+    have : ((‖w‖ : ℝ) : ℂ) ^ 2 = ((‖w‖ ^ 2 : ℝ) : ℂ) := by push_cast; ring
+    rw [this, hw]; push_cast; ring
+  -- `f 0 = a₀`, `f 1 = a₀ - (1 / (2 w̄)) b₀`... normalised so that `b₀ ∝ f 1 - f 0`.
+  set t : ℂ := -(2 * starRingEnd ℂ w) with ht
+  have htn : starRingEnd ℂ t * t = 2 := by
+    rw [ht, map_neg, map_mul, map_ofNat, Complex.conj_conj]; linear_combination 4 * hwn
+  have hta : inner ℂ a₀ (t • b₀) = -1 := by
+    rw [inner_smul_right, ← hwdef, ht]; linear_combination (-2) * hwn
+  have haa : inner ℂ a₀ a₀ = (1 : ℂ) := by rw [inner_self_eq_norm_sq_to_K, ha₀]; simp
+  have hbb : inner ℂ (t • b₀) (t • b₀) = (2 : ℂ) := by
+    rw [inner_smul_left, inner_smul_right, inner_self_eq_norm_sq_to_K, hb₀, ← mul_assoc, htn]
+    simp
+  have hba : inner ℂ (t • b₀) a₀ = -1 := by rw [← inner_conj_symm, hta]; simp
+  set f : Fin 2 → V := ![a₀, t • b₀ + a₀] with hf
+  have hf0 : f 0 = a₀ := rfl
+  have hf1 : f 1 = t • b₀ + a₀ := rfl
+  have hfo : Orthonormal ℂ f := by
+    rw [orthonormal_iff_ite]
+    intro i j
+    fin_cases i <;> fin_cases j
+    · show inner ℂ (f 0) (f 0) = 1; rw [hf0, haa]
+    · show inner ℂ (f 0) (f 1) = 0
+      rw [hf0, hf1, inner_add_right, hta, haa]; ring
+    · show inner ℂ (f 1) (f 0) = 0
+      rw [hf0, hf1, inner_add_left, hba, haa]; ring
+    · show inner ℂ (f 1) (f 1) = 1
+      rw [hf1, inner_add_left, inner_add_right, inner_add_right, hbb, hta, hba, haa]; ring
+  refine ⟨f, hfo, ?_⟩
+  have ht0 : t ≠ 0 := fun h => by rw [h] at htn; simp at htn
+  have hs2 : ((√2 : ℝ) : ℂ) * (√2 : ℝ) = 2 := by
+    rw [← Complex.ofReal_mul, Real.mul_self_sqrt (by norm_num)]; simp
+  have hs0 : ((√2 : ℝ) : ℂ) ≠ 0 := by simp
+  have ha2 : inner ℂ (((√2 : ℝ) : ℂ) • a₀) (((√2 : ℝ) : ℂ) • a₀) = (2 : ℂ) := by
+    rw [inner_smul_left, inner_smul_right, haa, Complex.conj_ofReal, mul_one, hs2]
+  have haL : ℂ ∙ (((√2 : ℝ) : ℂ) • a₀) ∈ L := by
+    rw [Submodule.span_singleton_smul_eq (IsUnit.mk0 _ hs0)]; exact hℓ
+  have hbL : ℂ ∙ (t • b₀) ∈ L := span_smul_mem ht0 hm
+  -- `f 1 - f 0 = t b₀`, and the reflections give `f 0 + f 1` and `f 1`.
+  have hsum : ℂ ∙ (f 0 + f 1) ∈ L := by
+    have := span_reflect_mem hL.2.1 ha2 haL hbL
+    rw [inner_smul_left, hta, Complex.conj_ofReal] at this
+    rw [hf0, hf1]
+    rwa [show t • b₀ - (((√2 : ℝ) : ℂ) * -1) • (((√2 : ℝ) : ℂ) • a₀) =
+      a₀ + (t • b₀ + a₀) by rw [smul_smul, show ((√2 : ℝ) : ℂ) * -1 * ((√2 : ℝ) : ℂ) = -2 by
+        linear_combination -hs2]; module] at this
+  have hone : ℂ ∙ f 1 ∈ L := by
+    have := span_reflect_mem hL.2.1 hbb hbL haL
+    rw [inner_smul_right, hba] at this
+    rw [show ((√2 : ℝ) : ℂ) • a₀ - (((√2 : ℝ) : ℂ) * -1) • t • b₀ =
+      ((√2 : ℝ) : ℂ) • (t • b₀ + a₀) by module,
+      Submodule.span_singleton_smul_eq (IsUnit.mk0 _ hs0)] at this
+    rwa [hf1]
+  have hdiff : ℂ ∙ (f 1 - f 0) ∈ L := by rw [hf0, hf1, add_sub_cancel_right]; exact hbL
+  rintro _ (⟨i, j, hij, η, hη, rfl⟩ | ⟨i, rfl⟩)
+  · have hη' : η = 1 ∨ η = -1 := by
+      have : (η - 1) * (η + 1) = 0 := by linear_combination hη
+      rcases mul_eq_zero.mp this with h | h
+      · left; linear_combination h
+      · right; linear_combination h
+    have hneg : ∀ v : V, ℂ ∙ v ∈ L → ℂ ∙ (-v) ∈ L := fun v h => by
+      simpa using span_smul_mem (neg_ne_zero.mpr one_ne_zero) h
+    fin_cases i <;> fin_cases j
+    · exact absurd rfl hij
+    · rcases hη' with rfl | rfl
+      · show ℂ ∙ (f 0 - (1 : ℂ) • f 1) ∈ L
+        rw [one_smul, show f 0 - f 1 = -(f 1 - f 0) by abel]; exact hneg _ hdiff
+      · show ℂ ∙ (f 0 - (-1 : ℂ) • f 1) ∈ L
+        rw [neg_one_smul, sub_neg_eq_add]; exact hsum
+    · rcases hη' with rfl | rfl
+      · show ℂ ∙ (f 1 - (1 : ℂ) • f 0) ∈ L
+        rw [one_smul]; exact hdiff
+      · show ℂ ∙ (f 1 - (-1 : ℂ) • f 0) ∈ L
+        rw [neg_one_smul, sub_neg_eq_add, add_comm]; exact hsum
+    · exact absurd rfl hij
+  · fin_cases i
+    · show ℂ ∙ f 0 ∈ L; rw [hf0]; exact hℓ
+    · exact hone
+
+/-- [LT, Theorems 7.36, 7.42] An indecomposable `4`-system without `D_3^{(4)}` is `B_m^{(2)}`
+(`m ≥ 2`), `B_2^{(4)}`, `J_3^{(4)}` or its conjugate, or `F_4`, given by their models. -/
+theorem fourSystem_bTwo {L : Set (Submodule ℂ V)} (hL : IsKSystem 4 L)
+    (hind : ¬ IsDecomposable L) (h3 : ¬ HasDLines 4 L 3) :
+    (∃ m, 2 ≤ m ∧ ∃ g : Fin m → V, Orthonormal ℂ g ∧ L = bLines g 2) ∨
+    (∃ g : Fin 2 → V, Orthonormal ℂ g ∧ L = bLines g 4) ∨
+    (∃ g : Fin 3 → V, Orthonormal ℂ g ∧ ∃ μ : ℂ, (μ = lam ∨ μ = starRingEnd ℂ lam) ∧
+      L = j3Model g μ) ∨
+    (∃ g : Fin 4 → V, Orthonormal ℂ g ∧ L = f4Model g) := by
+  classical
+  have h2 := hasBLines_two hL
+  have hm : HasBLines 2 L (Nat.findGreatest (HasBLines 2 L) (finrank ℂ V)) :=
+    Nat.findGreatest_spec h2.le_finrank h2
+  have hm2 : 2 ≤ Nat.findGreatest (HasBLines 2 L) (finrank ℂ V) :=
+    Nat.le_findGreatest h2.le_finrank h2
+  have hmax : ¬ HasBLines 2 L (Nat.findGreatest (HasBLines 2 L) (finrank ℂ V) + 1) :=
+    fun hB => Nat.findGreatest_is_greatest (Nat.lt_succ_self _) hB.le_finrank hB
+  obtain ⟨g, hg, hBL⟩ := hm
+  generalize Nat.findGreatest (HasBLines 2 L) (finrank ℂ V) = m at hm2 hmax g hg hBL
+  obtain rfl | rfl | rfl | hm5 : m = 2 ∨ m = 3 ∨ m = 4 ∨ 5 ≤ m := by omega
+  · rcases eq_of_max_bTwo_two hg hL hind hBL h3 hmax with h | h
+    · exact Or.inl ⟨2, le_rfl, g, hg, h⟩
+    · exact Or.inr (Or.inl ⟨g, hg, h⟩)
+  · rcases eq_of_max_bTwo_three hg hL hind hBL h3 hmax with h | h
+    · exact Or.inl ⟨3, by norm_num, g, hg, h⟩
+    · exact Or.inr (Or.inr (Or.inl ⟨g, hg, h⟩))
+  · rcases eq_of_max_bTwo_four hg hL hind hBL h3 hmax with h | h
+    · exact Or.inl ⟨4, by norm_num, g, hg, h⟩
+    · exact Or.inr (Or.inr (Or.inr ⟨g, hg, h⟩))
+  · exact Or.inl ⟨m, by omega, g, hg, eq_bLines_of_max_large hm5 hg hL hind hBL h3 hmax⟩
+
+/-- [LT, Theorem 7.42] The indecomposable `4`-systems: `B_m^{(2)}` (`m ≥ 2`), `B_m^{(4)}`
+(`m ≥ 2`), `D_m^{(4)}` (`m ≥ 3`), `J_3^{(4)}` and its conjugate, `F_4`, `N_4`, `O_4`, given by their
+models. -/
+theorem fourSystem_classification {L : Set (Submodule ℂ V)} (hL : IsKSystem 4 L)
+    (hind : ¬ IsDecomposable L) :
+    (∃ m, 2 ≤ m ∧ ∃ g : Fin m → V, Orthonormal ℂ g ∧ L = bLines g 2) ∨
+    (∃ m, 2 ≤ m ∧ ∃ g : Fin m → V, Orthonormal ℂ g ∧ L = bLines g 4) ∨
+    (∃ m, 3 ≤ m ∧ ∃ g : Fin m → V, Orthonormal ℂ g ∧ L = dLines g 4) ∨
+    (∃ g : Fin 3 → V, Orthonormal ℂ g ∧ ∃ μ : ℂ, (μ = lam ∨ μ = starRingEnd ℂ lam) ∧
+      L = j3Model g μ) ∨
+    (∃ g : Fin 4 → V, Orthonormal ℂ g ∧ L = f4Model g) ∨
+    (∃ g : Fin 4 → V, Orthonormal ℂ g ∧ ∃ c : ℂ, c ^ 4 = 1 ∧ L = n4Model g c) ∨
+    (∃ g : Fin 4 → V, Orthonormal ℂ g ∧ ∃ ε : ℂ, ε ^ 2 = 1 ∧ L = o4Model g ε) := by
+  by_cases h3 : HasDLines 4 L 3
+  · rcases fourSystem_dFour hL hind h3 with h | ⟨m, hm, g, hg, h⟩ | h | h
+    · exact Or.inr (Or.inr (Or.inl h))
+    · exact Or.inr (Or.inl ⟨m, by omega, g, hg, h⟩)
+    · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl h)))))
+    · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr h)))))
+  · rcases fourSystem_bTwo hL hind h3 with h | ⟨g, hg, h⟩ | h | h
+    · exact Or.inl h
+    · exact Or.inr (Or.inl ⟨2, le_rfl, g, hg, h⟩)
+    · exact Or.inr (Or.inr (Or.inr (Or.inl h)))
+    · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl h))))
+
+end FourAssembly
 
 end ComplexReflectionGroup
