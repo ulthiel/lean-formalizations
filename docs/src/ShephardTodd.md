@@ -313,6 +313,95 @@ ComplexReflectionGroup.trichotomy_of_isKSystem
 ComplexReflectionGroup.exists_dLines_subset_of_star
 ```
 
+**Goethals–Seidel decomposition.** Let $a,b$ be roots with $(a,a)=(b,b)=2$ and $(a,b)=-1$, and
+put $c=-a-b$. Following [lehrer2009unitary; (7.14)](@cite), $\Gamma_a$ is the set of roots $x$
+with $(a,x)=0$ and $(b,x)=1$; $\Gamma_b$ and $\Gamma_c$ are defined by cyclic permutation. For
+$x\in\Gamma_a$, the reflection $r_c$ maps $x$ to $x+c\in\Gamma_b$ and $r_b$ maps $x$ to
+$x-b\in\Gamma_c$ [lehrer2009unitary; Lemma 7.15](@cite). If a $3$-system contains the lines of
+$a$, $b$ and of distinct roots $x,y\in\Gamma_a$, then $(x,y)\in\{0,1,-\omega,-\omega^2\}$ for a
+primitive cube root of unity $\omega$ [lehrer2009unitary; Lemma 7.19](@cite).
+
+```lean-decl
+ComplexReflectionGroup.goethalsSeidel_rc_rb
+ComplexReflectionGroup.inner_mem_of_goethalsSeidel
+```
+
+Lehrer and Taylor use a form that is linear in the first argument; in the Lean statements
+$(u,v)$ is written `inner ℂ v u`. The rest of Lemma 7.19, on the star-closure of $a,b,x,y$, is
+not formalized yet.
+
+## Line systems from lattices
+
+The exceptional line systems are constructed from integral lattices, without listing their
+roots. Let $O\subseteq\mathbb C$ be a subring. An *integral lattice* over $O$ is a subset
+$\Lambda\subseteq V$ closed under addition and multiplication by $O$ with $(u,v)\in O$ for all
+$u,v\in\Lambda$. Its *roots* are the vectors $v\in\Lambda$ with $(v,v)=2$. The reflection in a
+root $v$ maps $u\in\Lambda$ to $u-(u,v)v\in\Lambda$ and preserves norms, so the lines spanned by
+the roots form a star-closed line system. If every positive real element of $O$ is at least
+$1$, as for $\mathbb Z$, $\mathbb Z[i]$ and $\mathbb Z[\omega]$, then distinct roots have
+distance at least $1$, and there are only finitely many roots. This approach is close to the
+root systems over rings of definition in [lehrer2009unitary; §8.8](@cite).
+
+```lean-decl
+ComplexReflectionGroup.IsIntegralLattice
+ComplexReflectionGroup.latticeRoots
+ComplexReflectionGroup.latticeLines
+ComplexReflectionGroup.isStarClosed_latticeLines
+ComplexReflectionGroup.finite_latticeRoots
+```
+
+Let $O$ be closed under complex conjugation, and let $e_1,\dots,e_n$ be an orthonormal family.
+For $\pi\in O$, the vectors $\sum x_ie_i$ with $x_i\in O$ and $\sum x_i\in\pi O$ form an
+integral lattice over $O$. For $O=\mathbb Z$ and $\pi=2$ this is the lattice $D_n$. If $M$ is
+an integral lattice over $O$ and $h$ is a vector with $(h,M)\subseteq O$ and $(h,h)\in O$, then
+$M+Oh$ is again an integral lattice over $O$. The lattice $E_8$ is $D_8+\mathbb Zz$ with
+$z=\tfrac12(e_1+\dots+e_8)$. Hence its roots span a finite star-closed line system, the line
+system $E_8$ of [lehrer2009unitary; §7.6.1](@cite).
+
+```lean-decl
+ComplexReflectionGroup.dLattice
+ComplexReflectionGroup.glue
+ComplexReflectionGroup.e8Lattice
+ComplexReflectionGroup.e8Lines_spec
+```
+
+The vectors of an integral lattice orthogonal to a given set $S$ form an integral lattice again,
+and its lines are the lines of the original lattice orthogonal to $S$. Following
+[lehrer2009unitary; §7.6.1](@cite), the lattice $E_7$ consists of the vectors of $E_8$
+orthogonal to the root $z=\tfrac12(e_1+\dots+e_8)$, and the lattice $E_6$ of the vectors of
+$E_8$ orthogonal to the star with roots $e_1-e_2$, $e_2-e_3$ and $e_1-e_3$. Their roots span
+finite star-closed line systems, the line systems $E_7$ and $E_6$.
+
+```lean-decl
+ComplexReflectionGroup.orthLattice
+ComplexReflectionGroup.IsIntegralLattice.orthLattice
+ComplexReflectionGroup.latticeLines_orthLattice
+ComplexReflectionGroup.e7Lattice
+ComplexReflectionGroup.e6Lattice
+ComplexReflectionGroup.e7Lines_spec
+ComplexReflectionGroup.e6Lines_spec
+```
+
+Over the Eisenstein integers $\mathbb Z[\omega]$, with $\omega=\tfrac12(-1+i\sqrt3)$ and
+$\theta=\omega-\omega^2=i\sqrt3$, take $\pi=\theta$ and $n=6$. The resulting lattice glued with
+$\theta^{-1}(e_1+\dots+e_6)$ is the lattice $K_6$. The vectors of $K_6$ orthogonal to
+$\theta^{-1}(e_1+\dots+e_6)$ form the lattice $K_5$. Their roots span finite star-closed line
+systems, the line systems $K_6$ and $K_5$ of [lehrer2009unitary; §7.6.1](@cite). Finiteness
+holds because a positive real Eisenstein integer $a+b\omega$ has $b=0$ and $a\ge1$.
+
+```lean-decl
+ComplexReflectionGroup.eisenstein
+ComplexReflectionGroup.one_le_of_mem_eisenstein
+ComplexReflectionGroup.k6Lattice
+ComplexReflectionGroup.k5Lattice
+ComplexReflectionGroup.k6Lines_spec
+ComplexReflectionGroup.k5Lines_spec
+```
+
+Not yet formalized: that these line systems have $120$, $63$, $36$, $126$ and $45$ lines, are
+indecomposable, and coincide with the line systems listed in
+[lehrer2009unitary; §7.6.1](@cite).
+
 ## Blichfeldt's theorem
 
 **Theorem** (Blichfeldt). Let $G$ be a finite subgroup of $U(V)$ which acts primitively on $V$.

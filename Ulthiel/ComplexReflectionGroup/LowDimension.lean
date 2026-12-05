@@ -619,4 +619,110 @@ theorem eq_of_finrank_eq_three {L : Set (Submodule ℂ V)} {k : ℕ} (hk : k ≤
 
 end Classification
 
+section GoethalsSeidel
+
+/-! ### The Goethals–Seidel decomposition
+
+Let `a`, `b` be roots with `(a, a) = (b, b) = 2` and `(a, b) = -1`, and `c = -a - b`. In the
+notation of [LT, (7.14)], `Γ_a` consists of the roots `x` with `(a, x) = 0` and `(b, x) ≠ 0`,
+scaled so that `(b, x) = 1`. (In [LT] the form is linear in the first argument; in Lean it is
+linear in the second, so `(u, v)` of [LT] is `inner ℂ v u`.) -/
+
+/-- [LT, Lemma 7.15] For `x ∈ Γ_a`, `r_c x = x + c` lies in `Γ_b` and `r_b x = x - b` lies in
+`Γ_c`, with the normalizations of [LT]. -/
+theorem goethalsSeidel_rc_rb {a b x : V} (haa : inner ℂ a a = (2 : ℂ))
+    (hbb : inner ℂ b b = (2 : ℂ)) (hab : inner ℂ b a = (-1 : ℂ)) (hxa : inner ℂ x a = 0)
+    (hxb : inner ℂ x b = 1) :
+    lineReflection (ℂ ∙ (-a - b)) x = x + (-a - b) ∧ inner ℂ (x + (-a - b)) b = 0 ∧
+      inner ℂ (x + (-a - b)) (-a - b) = 1 ∧
+      lineReflection (ℂ ∙ b) x = x - b ∧ inner ℂ (x - b) (-a - b) = 0 ∧
+      inner ℂ (x - b) a = 1 := by
+  have hba' : inner ℂ a b = (-1 : ℂ) := by rw [← inner_conj_symm, hab]; simp
+  have hax : inner ℂ a x = 0 := by rw [← inner_conj_symm, hxa]; simp
+  have hbx : inner ℂ b x = 1 := by rw [← inner_conj_symm, hxb]; simp
+  have hcc : inner ℂ (-a - b) (-a - b) = (2 : ℂ) := by
+    simp only [inner_sub_left, inner_sub_right, inner_neg_left, inner_neg_right, haa, hbb, hab,
+      hba']; norm_num
+  have hcx : inner ℂ (-a - b) x = -1 := by
+    simp only [inner_sub_left, inner_neg_left, hax, hbx]; norm_num
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+  · rw [lineReflection_apply_of_inner_self_eq_two hcc, hcx]; module
+  · simp only [inner_add_left, inner_sub_left, inner_neg_left, hxb, hbb, hba']; norm_num
+  · simp only [inner_add_left, inner_sub_left, inner_sub_right, inner_neg_left, inner_neg_right,
+      hxa, hxb, haa, hab, hbb, hba']; norm_num
+  · rw [lineReflection_apply_of_inner_self_eq_two hbb, hbx, one_smul]
+  · simp only [inner_sub_left, inner_sub_right, inner_neg_right, hxa, hxb, hab, hbb]; norm_num
+  · simp only [inner_sub_left, hxa, hab]; norm_num
+
+/-- [LT, Lemma 7.19] Let `L` be a `k`-system, `k ≤ 3`, containing the lines of `a`, `b` and of
+two distinct roots `x`, `y ∈ Γ_a`. Then `μ = (x, y)` is `0`, `1` or a root of `μ² - μ + 1`,
+that is, `-ω` or `-ω²`. -/
+theorem inner_mem_of_goethalsSeidel {L : Set (Submodule ℂ V)} {k : ℕ} (hk : k ≤ 3)
+    (hL : IsKSystem k L) {a b x y : V} (haa : inner ℂ a a = (2 : ℂ))
+    (hbb : inner ℂ b b = (2 : ℂ)) (hab : inner ℂ b a = (-1 : ℂ))
+    (hxx : inner ℂ x x = (2 : ℂ)) (hyy : inner ℂ y y = (2 : ℂ))
+    (hxa : inner ℂ x a = 0) (hxb : inner ℂ x b = 1) (hya : inner ℂ y a = 0)
+    (hyb : inner ℂ y b = 1) (haL : ℂ ∙ a ∈ L) (hbL : ℂ ∙ b ∈ L) (hxL : ℂ ∙ x ∈ L)
+    (hyL : ℂ ∙ y ∈ L) (hxy : ℂ ∙ x ≠ ℂ ∙ y) :
+    inner ℂ y x = 0 ∨ inner ℂ y x = 1 ∨ (inner ℂ y x) ^ 2 - inner ℂ y x + 1 = 0 := by
+  set μ := inner ℂ y x with hμ
+  have hba' : inner ℂ a b = (-1 : ℂ) := by rw [← inner_conj_symm, hab]; simp
+  -- Two distinct lines of `L` spanned by roots have `|(u, v)| ∈ {0, 1}`.
+  have hang : ∀ u v : V, inner ℂ u u = (2 : ℂ) → inner ℂ v v = (2 : ℂ) → ℂ ∙ u ∈ L →
+      ℂ ∙ v ∈ L → ℂ ∙ u ≠ ℂ ∙ v → inner ℂ u v = 0 ∨ ‖inner ℂ u v‖ = 1 := by
+    intro u v huu hvv huL hvL hne
+    rcases trichotomy_of_isKSystem hk hL huL hvL with h | h | h
+    · exact absurd h hne
+    · exact Or.inl (h.inner_eq (Submodule.mem_span_singleton_self u)
+        (Submodule.mem_span_singleton_self v))
+    · right
+      have := norm_inner_sq_of_isAtSixty h (Submodule.mem_span_singleton_self u)
+        (Submodule.mem_span_singleton_self v)
+      rw [norm_sq_of_inner_self_eq_two huu, norm_sq_of_inner_self_eq_two hvv] at this
+      have h1 : ‖inner ℂ u v‖ ^ 2 = 1 ^ 2 := by rw [this]; norm_num
+      exact (pow_left_inj₀ (norm_nonneg _) zero_le_one two_ne_zero).mp h1
+  have h1 := hang y x hyy hxx hyL hxL (Ne.symm hxy)
+  -- The root `c + x` spans the third line of the star of `c = -a - b` and `x`.
+  set w := (-a - b) + x
+  have hcL : ℂ ∙ (-a - b) ∈ L := by
+    have := span_reflect_mem hL.2.1 haa haL hbL
+    rw [hba', show b - (-1 : ℂ) • a = a + b by module] at this
+    rw [show -a - b = (-1 : ℂ) • (a + b) by module]
+    exact span_smul_mem (by norm_num) this
+  have hcc : inner ℂ (-a - b) (-a - b) = (2 : ℂ) := by
+    simp only [inner_sub_left, inner_sub_right, inner_neg_left, inner_neg_right, haa, hbb, hab,
+      hba']; norm_num
+  have hcx : inner ℂ (-a - b) x = -1 := by
+    have hax : inner ℂ a x = 0 := by rw [← inner_conj_symm, hxa]; simp
+    have hbx : inner ℂ b x = 1 := by rw [← inner_conj_symm, hxb]; simp
+    simp only [inner_sub_left, inner_neg_left, hax, hbx]; norm_num
+  have hwL : ℂ ∙ w ∈ L := by
+    have := span_reflect_mem hL.2.1 hcc hcL hxL
+    rwa [hcx, show x - (-1 : ℂ) • (-a - b) = w by simp only [w]; module] at this
+  have hww : inner ℂ w w = (2 : ℂ) := by
+    have hxc : inner ℂ x (-a - b) = -1 := by rw [← inner_conj_symm, hcx]; simp
+    simp only [w, inner_add_left, inner_add_right, hcc, hcx, hxc, hxx]; norm_num
+  have hyw : inner ℂ y w = μ - 1 := by
+    simp only [w, inner_add_right, inner_sub_right, inner_neg_right, hya, hyb]; ring
+  have hwy : ℂ ∙ y ≠ ℂ ∙ w := by
+    intro h
+    have : w ∈ ℂ ∙ y := h ▸ Submodule.mem_span_singleton_self w
+    obtain ⟨t, ht⟩ := Submodule.mem_span_singleton.mp this
+    have e := congrArg (fun z => inner ℂ z a) ht
+    simp only [inner_smul_left, hya, mul_zero, w, inner_add_left, inner_sub_left,
+      inner_neg_left, haa, hab, hxa] at e
+    norm_num at e
+  have h2 := hang y w hyy hww hyL hwL hwy
+  rw [hyw] at h2
+  rcases h1 with h | h
+  · exact Or.inl h
+  rcases h2 with h' | h'
+  · exact Or.inr (Or.inl (sub_eq_zero.mp h'))
+  · right; right
+    have := sq_add_add_one_eq_zero_of_norm (θ := -μ) (by rwa [norm_neg])
+      (by rw [show 1 + -μ = -(μ - 1) by ring, norm_neg]; exact h')
+    linear_combination this
+
+end GoethalsSeidel
+
 end ComplexReflectionGroup
