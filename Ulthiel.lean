@@ -19,6 +19,7 @@ public import Ulthiel.ComplexReflectionGroup.Basic
 public import Ulthiel.ComplexReflectionGroup.Classification
 public import Ulthiel.ComplexReflectionGroup.Consequences
 public import Ulthiel.ComplexReflectionGroup.Decomposition
+public import Ulthiel.ComplexReflectionGroup.Distinctness
 public import Ulthiel.ComplexReflectionGroup.DOmegaLattice
 public import Ulthiel.ComplexReflectionGroup.DPlusLattice
 public import Ulthiel.ComplexReflectionGroup.DThetaLattice
