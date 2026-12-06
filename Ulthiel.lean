@@ -41,6 +41,8 @@ public import Ulthiel.ComplexReflectionGroup.PrimitiveRankThree
 public import Ulthiel.ComplexReflectionGroup.RankTwoGroups
 public import Ulthiel.ComplexReflectionGroup.RankTwoExistence
 public import Ulthiel.ComplexReflectionGroup.RealThreeSystems
+public import Ulthiel.ComplexReflectionGroup.ModelTransport
+public import Ulthiel.ComplexReflectionGroup.ShephardTodd
 public import Ulthiel.ComplexReflectionGroup.TernaryExistence
 public import Ulthiel.ComplexReflectionGroup.TernarySystems
 public import Ulthiel.ComplexReflectionGroup.ThreeSystems

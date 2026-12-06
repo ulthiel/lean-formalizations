@@ -99,16 +99,13 @@ The decomposition of a unitary reflection group into irreducible reflection grou
 ```result
 source: lehrer2009unitary
 item: Theorem 8.29
-status: formalized with changes
+status: formalized
 
-The classification of the finite irreducible unitary reflection groups.
+The classification of the finite irreducible unitary reflection groups up to conjugacy.
 ```
 
 The formalized theorem gives each group by explicit generators in explicit orthonormal vectors.
-For $n=2$ it is complemented by the converse: each of $G_4,\dots,G_{22}$ is a finite primitive
-reflection group, and they are pairwise distinct (see the section on primitive groups of rank
-two). For $n\ge3$ it does not show that the groups in the list are pairwise non-conjugate, nor that
-each of them is a finite reflection group.
+The list contains repetitions; the last section gives the classification up to conjugacy.
 
 The proof has the following steps.
 
@@ -1080,3 +1077,79 @@ ComplexReflectionGroup.monomialGroup_two_one_eq
 ComplexReflectionGroup.monomialGroup_two_one_conj
 ```
 
+## The classification up to conjugacy
+
+The classes of the list are the cyclic groups $G(m,1,1)$, $m\ge1$; the groups $G(m,p,n)$ with
+$m\ge2$, $p\mid m$, $n\ge2$ and $(m,p,n)\ne(2,2,2),(4,4,2)$; the groups $G_4,\dots,G_{22}$; and the
+primitive groups of rank at least $3$ by their type, with $W(A_n)$ for $n\ge4$ only. A group
+belongs to a class if it is the group of that class with respect to some frame of the model. A
+class fits the dimension $n$ of $V$ if its groups have rank $n$: $G(m,1,1)$ fits $n=1$,
+$G(m,p,n')$ fits $n=n'$, $G_k$ fits $n=2$, $W(A)$ fits $n\ge4$, and each other type fits the rank
+of its line system.
+
+**Theorem** (Shephard–Todd). Let $\dim V\ge1$.
+
+1. Every finite irreducible unitary reflection group on $V$ belongs to exactly one class of the
+   list.
+2. Every class of the list that fits $\dim V$ contains a group.
+3. The groups of a class are finite irreducible unitary reflection groups, and the class fits
+   $\dim V$.
+4. Groups of classes $c$ and $c'$ are conjugate in $U(V)$ if and only if $c=c'$.
+
+So the classes fitting $\dim V$ correspond bijectively to the conjugacy classes of finite
+irreducible unitary reflection groups on $V$ [lehrer2009unitary; Theorem 8.29](@cite).
+
+*Proof sketch.* (1) By the classification theorem $G$ is one of the groups listed there. The
+excluded parameters do not occur: $G(2,2,2)$ fixes the line of $b_0+b_1$, so it is reducible, and
+$G(4,4,2)$ is $G(2,1,2)$ in another basis. If $G=W(L)$ for a line system $L$ of the
+classification, the span of the frame of $L$ contains all lines of $L$, so it is invariant and
+equals $V$. The systems contained in $B_m^{(k)}$ for an orthonormal basis, that is $D_m^{(2)}$,
+$D_m^{(3)}$, $B_m^{(2)}$, $B_m^{(4)}$, $D_m^{(4)}$ and $D_m^{(5)}$, give imprimitive groups, and
+so does $A_3$, which lies in $D_3^{(2)}$ for the basis $\tfrac12(b_0\pm b_1\pm b_2\pm b_3)$ with two
+minus signs. $A_2$ and $D_2^{(5)}$ span only a plane. $H_3$ and $J_3^{(5)}$ lie in the span of
+$e_0,e_1,u$, so $n=3$; $H_4$ lies in the span of $e_0,e_1,p_0,p_2$, and $n\ne3$ because otherwise
+$p_2$ would be a multiple of $p_0$, whereas $|(p_0,p_2)|=\tfrac14(1+\sqrt5)<1$. Uniqueness is (4).
+
+(2) Each model is built from an orthonormal basis: for $E_6$, $E_7$, $K_5$ the vector $w$ is a
+multiple of the last basis vector, for $H_4$ one takes $p_2=\kappa b_2+\sqrt{1-\kappa^2}\,b_3$ with
+$\kappa=-\tfrac14(1+\sqrt5)$, and for $A_n$ the vectors
+$b_i-\tfrac1n\bigl(1-\tfrac1r\bigr)s$, $0\le i<n$, and $-\tfrac1r s$, where $s=\sum_j b_j$ and
+$r=\sqrt{n+1}$, form a regular simplex.
+
+(3) This is the existence part of the previous sections.
+
+(4) A unitary map $u$ carries the model of a type in a frame $F$ to the model in the frame $uF$,
+and conjugation by $u$ carries the group of the first to the group of the second. Conversely, two
+frames of the same type have the same Gram matrix, hence differ by a unitary map. The parameters
+$c$ of $N_4$ and $\varepsilon$ of $O_4$ are normalized by rescaling a vector of the frame. For
+$J_3^{(4)}$, put $T_\mu(g)_i=g_i+\tfrac\mu2\sum_{j\ne i}g_j$ for $\mu\in\{\lambda,\bar\lambda\}$. Then
+$T_\mu(g)/\sqrt2$ is orthonormal, every line of $J_3^{(4)}(T_\mu g,\bar\mu)$ is a line of
+$J_3^{(4)}(g,\mu)$, and $T_{\bar\mu}(T_\mu g)=2g$; hence $J_3^{(4)}(g,\lambda)$ is the model with
+$\bar\lambda$ in the frame $T_\lambda(g)/\sqrt2$ [lehrer2009unitary; §7.6.2](@cite). That groups of
+different classes are not conjugate was shown in the previous sections: cyclic groups are
+separated by the orders of their elements.
+
+```lean-decl
+ComplexReflectionGroup.STClass
+ComplexReflectionGroup.IsOfClass
+ComplexReflectionGroup.STClass.Fits
+ComplexReflectionGroup.shephardTodd_classification
+ComplexReflectionGroup.existsUnique_stClass
+ComplexReflectionGroup.exists_isOfClass
+ComplexReflectionGroup.isOfClass_spec
+ComplexReflectionGroup.isOfClass_iff_conj
+ComplexReflectionGroup.stClass_eq_of_conj
+ComplexReflectionGroup.j3Model_j3Swap
+```
+
+```result
+source: lehrer2009unitary
+item: Section 7.6.2 (p. 109)
+status: formalized
+
+The line system $J_3^{(4)}$ and its conjugate are equivalent.
+```
+
+Lehrer and Taylor give the equivalence of $J_3^{(4)}$ and its conjugate by an explicit unitary
+matrix. Here the frame $T_\lambda(g)/\sqrt2$ consists of roots of $J_3^{(4)}$, and the equality of
+the two systems follows from one inclusion and $T_{\bar\mu}T_\mu=2$.
