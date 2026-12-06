@@ -526,6 +526,28 @@ theorem conj_mem_lamRing : ∀ z ∈ lamRing, starRingEnd ℂ z ∈ lamRing :=
 theorem one_le_of_mem_lamRing : ∀ z ∈ lamRing, ∀ r : ℝ, (r : ℂ) = z → 0 < r → 1 ≤ r :=
   one_le_of_mem_quadraticInt (by simp [lam])
 
+/-- `μ = λ` or `μ = λ̄`: a root of `X² + X + 2` in `ℤ[λ]` with `μ̄ = -1 - μ`. -/
+structure IsLamRoot (μ : ℂ) : Prop where
+  sq : μ ^ 2 = -μ - 2
+  conj : starRingEnd ℂ μ = -1 - μ
+  mem : μ ∈ lamRing
+
+theorem isLamRoot_lam : IsLamRoot lam := ⟨lam_sq, conj_lam, lam_mem_lamRing⟩
+
+theorem isLamRoot_conj_lam : IsLamRoot (starRingEnd ℂ lam) := by
+  refine ⟨?_, ?_, conj_mem_lamRing _ lam_mem_lamRing⟩
+  · rw [conj_lam]; linear_combination lam_sq
+  · rw [Complex.conj_conj, conj_lam]; ring
+
+theorem IsLamRoot.mul_conj {μ : ℂ} (h : IsLamRoot μ) : μ * (-1 - μ) = 2 := by
+  linear_combination (-1 : ℂ) * h.sq
+
+theorem IsLamRoot.ne_zero {μ : ℂ} (h : IsLamRoot μ) : μ ≠ 0 := by
+  intro h0; have := h.mul_conj; rw [h0] at this; norm_num at this
+
+theorem IsLamRoot.conj_ne_zero {μ : ℂ} (h : IsLamRoot μ) : -1 - μ ≠ 0 := by
+  intro h0; have := h.mul_conj; rw [h0] at this; norm_num at this
+
 omit [FiniteDimensional ℂ V] in
 /-- Multiplying an orthonormal family by a scalar of absolute value `1` keeps it orthonormal. -/
 theorem orthonormal_const_smul {ι : Type*} {e : ι → V} (he : Orthonormal ℂ e) {c : ℂ}
@@ -536,50 +558,51 @@ theorem orthonormal_const_smul {ι : Type*} {e : ι → V} (he : Orthonormal ℂ
   rw [inner_smul_left, inner_smul_right, he i j, ← mul_assoc, hc, one_mul]
 
 /-- [LT, §7.6.2] The lattice `J_3^{(4)}` over `ℤ[λ]` with respect to an orthonormal family
-`e₀, e₁, e₂`: the lattice of `D_3` with respect to the orthonormal family `(λ² / 2) e_h` and
-`π = λ̄`, glued with the root `½ (λ e₀ + λ e₁ + 2 e₂)`. -/
-noncomputable def j3Lattice (e : Fin 3 → V) : Set V :=
-  glue lamRing (dLattice lamRing (-1 - lam) fun i => (lam ^ 2 / 2) • e i)
-    ((lam / 2) • e 0 + (lam / 2) • e 1 + e 2)
+`e₀, e₁, e₂`: the lattice of `D_3` with respect to the orthonormal family `(μ² / 2) e_h` and
+`π = μ̄`, glued with the root `½ (μ e₀ + μ e₁ + 2 e₂)`, for `μ = λ` (and its conjugate for
+`μ = λ̄`). -/
+noncomputable def j3Lattice (μ : ℂ) (e : Fin 3 → V) : Set V :=
+  glue lamRing (dLattice lamRing (-1 - μ) fun i => (μ ^ 2 / 2) • e i)
+    ((μ / 2) • e 0 + (μ / 2) • e 1 + e 2)
 
 omit [FiniteDimensional ℂ V] in
-theorem isIntegralLattice_j3Lattice {e : Fin 3 → V} (he : Orthonormal ℂ e) :
-    IsIntegralLattice lamRing (j3Lattice e) := by
-  have hμ := conj_lam_ne_zero
-  have hl := lam_ne_zero
-  have hlm := lam_mul_conj
+theorem isIntegralLattice_j3Lattice {μ : ℂ} (hL : IsLamRoot μ) {e : Fin 3 → V}
+    (he : Orthonormal ℂ e) : IsIntegralLattice lamRing (j3Lattice μ e) := by
+  have hμ := hL.conj_ne_zero
+  have hl := hL.ne_zero
+  have hlm := hL.mul_conj
   -- `λ² / 2 = λ / λ̄` has absolute value `1`.
-  have hc : starRingEnd ℂ (lam ^ 2 / 2) * (lam ^ 2 / 2) = 1 := by
-    simp only [map_div₀, map_pow, conj_lam, map_ofNat]
-    rw [div_mul_div_comm, ← mul_pow, mul_comm (-1 - lam), hlm]; norm_num
+  have hc : starRingEnd ℂ (μ ^ 2 / 2) * (μ ^ 2 / 2) = 1 := by
+    simp only [map_div₀, map_pow, hL.conj, map_ofNat]
+    rw [div_mul_div_comm, ← mul_pow, mul_comm (-1 - μ), hlm]; norm_num
   have he' := orthonormal_const_smul he hc
   -- The glue vector in the coordinates of `e'`.
-  have hh : (lam / 2) • e 0 + (lam / 2) • e 1 + e 2 =
-      ∑ i, ![(-1 - lam) / 2, (-1 - lam) / 2, (-1 - lam) / lam] i • (lam ^ 2 / 2) • e i := by
+  have hh : (μ / 2) • e 0 + (μ / 2) • e 1 + e 2 =
+      ∑ i, ![(-1 - μ) / 2, (-1 - μ) / 2, (-1 - μ) / μ] i • (μ ^ 2 / 2) • e i := by
     simp only [Fin.sum_univ_three, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
       Matrix.head_cons, Matrix.tail_cons, smul_smul]
     congr 2
-    · congr 1; field_simp; linear_combination lam_sq
-    · congr 1; field_simp; linear_combination lam_sq
-    · rw [show (-1 - lam) / lam * (lam ^ 2 / 2) = 1 by field_simp; linear_combination hlm, one_smul]
+    · congr 1; field_simp; linear_combination hL.sq
+    · congr 1; field_simp; linear_combination hL.sq
+    · rw [show (-1 - μ) / μ * (μ ^ 2 / 2) = 1 by field_simp; linear_combination hlm, one_smul]
   refine isIntegralLattice_glue conj_mem_lamRing
     (isIntegralLattice_dLattice conj_mem_lamRing _ he') ?_ ?_
   · rintro _ ⟨x, hx, ⟨c, hc, hxc⟩, rfl⟩
     rw [hh, he'.inner_sum, Fin.sum_univ_three]
     simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons,
-      Matrix.tail_cons, map_div₀, map_sub, map_neg, map_one, conj_lam, map_ofNat]
+      Matrix.tail_cons, map_div₀, map_sub, map_neg, map_one, hL.conj, map_ofNat]
     rw [Fin.sum_univ_three] at hxc
     -- The inner product is `c - (λ + 1) x₂`.
-    convert lamRing.sub_mem hc (lamRing.mul_mem (lamRing.add_mem lam_mem_lamRing lamRing.one_mem)
+    convert lamRing.sub_mem hc (lamRing.mul_mem (lamRing.add_mem hL.mem lamRing.one_mem)
       (hx 2)) using 1
     field_simp
-    linear_combination (-lam - lam ^ 2) * hxc + ((lam + 1) * c - x 2) * lam_sq
+    linear_combination (-μ - μ ^ 2) * hxc + ((μ + 1) * c - x 2) * hL.sq
   · rw [hh, he'.inner_sum, Fin.sum_univ_three]
     simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons,
-      Matrix.tail_cons, map_div₀, map_sub, map_neg, map_one, conj_lam, map_ofNat]
+      Matrix.tail_cons, map_div₀, map_sub, map_neg, map_one, hL.conj, map_ofNat]
     convert int_mem_lamRing 2 using 1
     field_simp
-    linear_combination (-2 * lam) * lam_sq
+    linear_combination (-2 * μ) * hL.sq
 
 /-- The sublattice of the vectors of `Λ` orthogonal to every vector of `S`. -/
 def orthLattice (Λ S : Set V) : Set V := {v | v ∈ Λ ∧ ∀ s ∈ S, inner ℂ s v = 0}
@@ -678,11 +701,11 @@ theorem o4Lines_spec {e : Fin 4 → V} (he : Orthonormal ℂ e) :
 
 /-- [LT, §7.6.2] The line system `J_3^{(4)}` of the roots of the lattice `J_3^{(4)}` is
 star-closed and finite. -/
-theorem j3Lines_spec {e : Fin 3 → V} (he : Orthonormal ℂ e) :
-    IsLineSystem (latticeLines (j3Lattice e)) ∧ IsStarClosed (latticeLines (j3Lattice e)) ∧
-      (latticeRoots (j3Lattice e)).Finite :=
-  ⟨isLineSystem_latticeLines, isStarClosed_latticeLines (isIntegralLattice_j3Lattice he),
-    finite_latticeRoots (isIntegralLattice_j3Lattice he) one_le_of_mem_lamRing⟩
+theorem j3Lines_spec {μ : ℂ} (hL : IsLamRoot μ) {e : Fin 3 → V} (he : Orthonormal ℂ e) :
+    IsLineSystem (latticeLines (j3Lattice μ e)) ∧ IsStarClosed (latticeLines (j3Lattice μ e)) ∧
+      (latticeRoots (j3Lattice μ e)).Finite :=
+  ⟨isLineSystem_latticeLines, isStarClosed_latticeLines (isIntegralLattice_j3Lattice hL he),
+    finite_latticeRoots (isIntegralLattice_j3Lattice hL he) one_le_of_mem_lamRing⟩
 
 /-- The star-closure of a set `X` of lines of an integral lattice with finitely many roots is a
 finite star-closed line system containing `X`. -/
@@ -1080,13 +1103,13 @@ theorem isKSystem_o4Lines {e : Fin 4 → V} (he : Orthonormal ℂ e) :
       norm_num
 
 /-- [LT, §7.6.2] `J_3^{(4)}` is a `4`-system. -/
-theorem isKSystem_j3Lines {e : Fin 3 → V} (he : Orthonormal ℂ e) :
-    IsKSystem 4 (latticeLines (j3Lattice e)) := by
+theorem isKSystem_j3Lines {μ : ℂ} (hL : IsLamRoot μ) {e : Fin 3 → V} (he : Orthonormal ℂ e) :
+    IsKSystem 4 (latticeLines (j3Lattice μ e)) := by
   have hee : ∀ i j, inner ℂ (e i) (e j) = if i = j then (1 : ℂ) else 0 := fun i j =>
     orthonormal_iff_ite.mp he i j
-  have hlm := lam_mul_conj
+  have hlm := hL.mul_conj
   refine isKSystem_four_of_quadraticInt (by rw [conj_lam]; push_cast; ring)
-    (isIntegralLattice_j3Lattice he) ?_ ?_
+    (isIntegralLattice_j3Lattice hL he) ?_ ?_
   · intro a b h0
     -- `4 (a² - a b + 2 b²) = (2a - b)² + 7 b²`, and `12` is not of this form.
     have h : (2 * a - b) ^ 2 + 7 * b ^ 2 = 12 := by linear_combination 4 * h0
@@ -1096,14 +1119,14 @@ theorem isKSystem_j3Lines {e : Fin 3 → V} (he : Orthonormal ℂ e) :
     obtain ⟨ha1, ha2⟩ := ha
     interval_cases a <;> interval_cases b <;> omega
   · -- The roots `(λ² / 2) (e₀ - e₂)` and `½ (λ e₀ + λ e₁ + 2 e₂)`.
-    set c : ℂ := lam ^ 2 / 2
-    set h : V := (lam / 2) • e 0 + (lam / 2) • e 1 + e 2
+    set c : ℂ := μ ^ 2 / 2
+    set h : V := (μ / 2) • e 0 + (μ / 2) • e 1 + e 2
     have hc : starRingEnd ℂ c * c = 1 := by
-      simp only [c, map_div₀, map_pow, conj_lam, map_ofNat]
-      rw [div_mul_div_comm, ← mul_pow, mul_comm (-1 - lam), hlm]; norm_num
-    have hr : c • e 0 - c • e 2 ∈ j3Lattice e :=
-      ⟨_, sub_mem_dLattice (-1 - lam) (fun i => c • e i) 0 2, 0, lamRing.zero_mem, by simp⟩
-    have hh : h ∈ j3Lattice e :=
+      simp only [c, map_div₀, map_pow, hL.conj, map_ofNat]
+      rw [div_mul_div_comm, ← mul_pow, mul_comm (-1 - μ), hlm]; norm_num
+    have hr : c • e 0 - c • e 2 ∈ j3Lattice μ e :=
+      ⟨_, sub_mem_dLattice (-1 - μ) (fun i => c • e i) 0 2, 0, lamRing.zero_mem, by simp⟩
+    have hh : h ∈ j3Lattice μ e :=
       ⟨0, ⟨0, fun _ => lamRing.zero_mem, ⟨0, lamRing.zero_mem, by simp⟩, by simp⟩, 1,
         lamRing.one_mem, by simp [h]⟩
     have h01 : (0 : Fin 3) ≠ 1 := by decide
@@ -1114,10 +1137,10 @@ theorem isKSystem_j3Lines {e : Fin 3 → V} (he : Orthonormal ℂ e) :
         h01, h02, h01.symm, h02.symm, ite_true, ite_false]
       linear_combination 2 * hc
     · simp only [h, inner_add_left, inner_add_right, inner_smul_left, inner_smul_right, hee,
-        h01, h02, h12, h01.symm, h02.symm, h12.symm, ite_true, ite_false, map_div₀, conj_lam,
+        h01, h02, h12, h01.symm, h02.symm, h12.symm, ite_true, ite_false, map_div₀, hL.conj,
         map_ofNat]
       linear_combination (1 / 2 : ℂ) * hlm
-    · have hval : inner ℂ (c • e 0 - c • e 2) h = starRingEnd ℂ c * (lam / 2 - 1) := by
+    · have hval : inner ℂ (c • e 0 - c • e 2) h = starRingEnd ℂ c * (μ / 2 - 1) := by
         simp only [h, inner_sub_left, inner_add_right, inner_smul_left, inner_smul_right, hee,
           h01, h02, h12, h01.symm, h02.symm, h12.symm, ite_true, ite_false]
         ring
@@ -1125,11 +1148,11 @@ theorem isKSystem_j3Lines {e : Fin 3 → V} (he : Orthonormal ℂ e) :
       have hc1 : ‖c‖ ^ 2 = 1 := by
         have : ((‖c‖ ^ 2 : ℝ) : ℂ) = 1 := by push_cast; rw [← Complex.conj_mul', hc]
         exact_mod_cast this
-      have hl : ‖lam / 2 - 1‖ ^ 2 = 2 := by
-        have : ((‖lam / 2 - 1‖ ^ 2 : ℝ) : ℂ) = 2 := by
+      have hl : ‖μ / 2 - 1‖ ^ 2 = 2 := by
+        have : ((‖μ / 2 - 1‖ ^ 2 : ℝ) : ℂ) = 2 := by
           push_cast
           rw [← Complex.conj_mul']
-          simp only [map_sub, map_div₀, conj_lam, map_ofNat, map_one]
+          simp only [map_sub, map_div₀, hL.conj, map_ofNat, map_one]
           linear_combination (1 / 4 : ℂ) * hlm
         exact_mod_cast this
       rw [hc1, hl, one_mul]
