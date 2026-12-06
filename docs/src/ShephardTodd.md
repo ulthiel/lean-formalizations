@@ -152,7 +152,8 @@ The proof follows Lehrer and Taylor; the changes are described in the sections b
 ### Size of the formalization
 
 The formalization consists of about $37\,000$ lines of Lean, including documentation, in the
-directory `Ulthiel/ComplexReflectionGroup`. They are distributed as follows.
+directory `Ulthiel/ComplexReflectionGroup`. It was written with Claude Code (claude-opus-5-5) in
+about $27$ hours of active working time. The lines are distributed as follows.
 
 | Part | Files | Lines |
 |:-----|:------|------:|
