@@ -1080,6 +1080,565 @@ theorem spec_h4Lines (h4 : finrank ℂ V = 4) (hst : IsStarFrame e0 e1) (h0 : Is
     isStarClosed_latticeLines (isIntegralLattice_h4Lattice hf), not_isDecomposable_h4Lattice hf,
     sSup_h4Lattice hf hspan, isPrimitive_h4Lattice hf hspan, rootLines_h4Lattice hf hspan⟩
 
+theorem isKSystem_h4Lines (h4 : finrank ℂ V = 4) (hst : IsStarFrame e0 e1)
+    (h0 : IsStarDir e0 e1 p0) (h2 : IsStarDir e0 e1 p2)
+    (hκ : inner ℂ p0 p2 = ((-(1 + √5) / 4 : ℝ) : ℂ)) :
+    IsKSystem 5 (h4Lines e0 e1 p0 p2) ∧ IsRealSet (h4Lines e0 e1 p0 p2) := by
+  obtain ⟨f, hf, -, hL⟩ := exists_h4Lattice_eq h4 hst h0 h2 hκ
+  rw [hL]; exact ⟨isKSystem_h4Lattice hf, isRealSet_h4Lattice hf⟩
+
 end H4Model
+
+section Embedding
+
+/-! ### Embedding `V` into `V ⊕ ℂ`
+
+A system of lines in a space of dimension `3` is compared with the model `H₄` in the space
+`V ⊕ ℂ` of dimension `4`. Isometries of `V` extend by the identity on the new coordinate. -/
+
+/-- The space `V ⊕ ℂ` with the `L²` inner product. -/
+abbrev VPlus (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℂ V] := WithLp 2 (V × ℂ)
+
+omit [FiniteDimensional ℂ V] in
+theorem inner_vplus (x y : VPlus V) :
+    inner ℂ x y = inner ℂ (WithLp.ofLp x).1 (WithLp.ofLp y).1 +
+      inner ℂ (WithLp.ofLp x).2 (WithLp.ofLp y).2 := WithLp.prod_inner_apply x y
+
+/-- The embedding `v ↦ (v, 0)`. -/
+noncomputable def emb : V →ₗᵢ[ℂ] VPlus V :=
+  LinearMap.isometryOfInner
+    ((WithLp.linearEquiv 2 ℂ (V × ℂ)).symm.toLinearMap ∘ₗ LinearMap.inl ℂ V ℂ)
+    (fun x y => by simp [inner_vplus])
+
+omit [FiniteDimensional ℂ V] in
+@[simp] theorem emb_fst (v : V) : (WithLp.ofLp (emb v)).1 = v := rfl
+
+omit [FiniteDimensional ℂ V] in
+@[simp] theorem emb_snd (v : V) : (WithLp.ofLp (emb v)).2 = 0 := rfl
+
+omit [FiniteDimensional ℂ V] in
+@[simp] theorem emb_fst' (v : V) : WithLp.fst (emb v) = v := rfl
+
+omit [FiniteDimensional ℂ V] in
+@[simp] theorem emb_snd' (v : V) : WithLp.snd (emb v) = 0 := rfl
+
+/-- The new unit vector `(0, 1)`. -/
+noncomputable def nvec : VPlus V := WithLp.toLp 2 ((0 : V), (1 : ℂ))
+
+omit [FiniteDimensional ℂ V] in
+@[simp] theorem inner_emb_emb (x y : V) : inner ℂ (emb x) (emb y) = inner ℂ x y := by
+  simp [inner_vplus]
+
+omit [FiniteDimensional ℂ V] in
+@[simp] theorem nvec_fst : WithLp.fst (nvec (V := V)) = 0 := rfl
+
+omit [FiniteDimensional ℂ V] in
+@[simp] theorem nvec_snd : WithLp.snd (nvec (V := V)) = 1 := rfl
+
+omit [FiniteDimensional ℂ V] in
+theorem inner_emb_nvec (v : V) : inner ℂ (emb v) (nvec (V := V)) = 0 := by
+  simp [inner_vplus, nvec]
+
+omit [FiniteDimensional ℂ V] in
+theorem inner_nvec_self : inner ℂ (nvec (V := V)) (nvec (V := V)) = 1 := by
+  simp [inner_vplus, nvec]
+
+theorem finrank_vplus : finrank ℂ (VPlus V) = finrank ℂ V + 1 := by
+  rw [(WithLp.linearEquiv 2 ℂ (V × ℂ)).finrank_eq, Module.finrank_prod, Module.finrank_self]
+
+/-- The extension of an isometry of `V` by the identity on the new coordinate. -/
+noncomputable def extIso (g : V ≃ₗᵢ[ℂ] V) : VPlus V ≃ₗᵢ[ℂ] VPlus V :=
+  LinearEquiv.isometryOfInner
+    ((WithLp.linearEquiv 2 ℂ (V × ℂ)).trans
+      ((g.toLinearEquiv.prodCongr (LinearEquiv.refl ℂ ℂ)).trans
+        (WithLp.linearEquiv 2 ℂ (V × ℂ)).symm))
+    (fun x y => by simp [inner_vplus])
+
+omit [FiniteDimensional ℂ V] in
+@[simp] theorem extIso_apply_fst (g : V ≃ₗᵢ[ℂ] V) (x : VPlus V) :
+    (WithLp.ofLp (extIso g x)).1 = g (WithLp.ofLp x).1 := rfl
+
+omit [FiniteDimensional ℂ V] in
+@[simp] theorem extIso_apply_snd (g : V ≃ₗᵢ[ℂ] V) (x : VPlus V) :
+    (WithLp.ofLp (extIso g x)).2 = (WithLp.ofLp x).2 := rfl
+
+omit [FiniteDimensional ℂ V] in
+theorem extIso_emb (g : V ≃ₗᵢ[ℂ] V) (v : V) : extIso g (emb v) = emb (g v) := rfl
+
+omit [FiniteDimensional ℂ V] in
+@[simp] theorem extIso_fst (g : V ≃ₗᵢ[ℂ] V) (x : VPlus V) :
+    WithLp.fst (extIso g x) = g (WithLp.fst x) := rfl
+
+omit [FiniteDimensional ℂ V] in
+@[simp] theorem extIso_snd (g : V ≃ₗᵢ[ℂ] V) (x : VPlus V) :
+    WithLp.snd (extIso g x) = WithLp.snd x := rfl
+
+theorem range_one_sub_extIso (r : V ≃ₗᵢ[ℂ] V) :
+    LinearMap.range (1 - linMap (extIso r)) =
+      (LinearMap.range (1 - linMap r)).map (emb (V := V)).toLinearMap := by
+  ext y; constructor
+  · rintro ⟨x, rfl⟩
+    refine ⟨(WithLp.ofLp x).1 - r (WithLp.ofLp x).1, ⟨_, rfl⟩, ?_⟩
+    apply WithLp.ofLp_injective 2
+    refine Prod.ext ?_ ?_ <;> simp
+  · rintro ⟨_, ⟨v, rfl⟩, rfl⟩
+    refine ⟨emb v, ?_⟩
+    apply WithLp.ofLp_injective 2
+    refine Prod.ext ?_ ?_ <;> simp [extIso_emb]
+
+/-- `extIso` as a group homomorphism. -/
+noncomputable def extHom : (V ≃ₗᵢ[ℂ] V) →* (VPlus V ≃ₗᵢ[ℂ] VPlus V) where
+  toFun := extIso
+  map_one' := rfl
+  map_mul' g h := rfl
+
+/-- The extension of the reflection in `⟨w⟩` is the reflection in `⟨(w, 0)⟩`. -/
+theorem extIso_lineReflection (w : V) :
+    extIso (lineReflection (ℂ ∙ w)) = lineReflection (ℂ ∙ emb w) := by
+  refine LinearIsometryEquiv.ext fun x => WithLp.ofLp_injective 2 (Prod.ext ?_ ?_)
+  · simp only [extIso_apply_fst, lineReflection_apply, Submodule.starProjection_singleton,
+      WithLp.ofLp_sub, WithLp.ofLp_smul, Prod.fst_sub, Prod.smul_fst, emb_fst,
+      LinearIsometry.norm_map]
+    congr 3
+    simp [inner_vplus]
+  · simp only [extIso_apply_snd, lineReflection_apply, Submodule.starProjection_singleton,
+      WithLp.ofLp_sub, WithLp.ofLp_smul, Prod.snd_sub, Prod.smul_snd, emb_snd, smul_zero,
+      sub_zero]
+
+end Embedding
+
+section H3InH4
+
+/-! ### `H₃` inside `H₄`
+
+In a space of dimension `4`, the lines of `H₄ = h4Lines e₀ e₁ p₀ p₂` in the span of `e₀, e₁, p₀` are
+exactly the lines of `H₃ = h3Lines e₀ e₁ p₀`. -/
+
+variable {e0 e1 p0 p2 : V}
+
+theorem normSq_one_add_zeta5 : ‖1 + zeta5‖ ^ 2 = (3 + √5) / 2 := by
+  have hre : zeta5.re = (√5 - 1) / 4 := by
+    have h1 := zeta5_add_pow_four
+    have hc : starRingEnd ℂ zeta5 = zeta5 ^ 4 := by simpa using conj_zeta5_pow 1
+    rw [← hc] at h1
+    have := congrArg Complex.re h1
+    simp at this; linarith
+  have hnorm : zeta5.re ^ 2 + zeta5.im ^ 2 = 1 := by
+    have := norm_eq_one_of_pow (by norm_num) zeta5_pow_five
+    rw [Complex.norm_eq_sqrt_sq_add_sq] at this
+    have := Real.sqrt_eq_one.mp this; linarith
+  rw [Complex.sq_norm, Complex.normSq_apply]; simp; nlinarith
+
+omit [FiniteDimensional ℂ V] in
+theorem inner_sig0_sig1 (hst : IsStarFrame e0 e1) :
+    inner ℂ (e0 - zeta5 ^ 0 • e1) (e0 - zeta5 ^ 1 • e1) = 1 + zeta5 := by
+  simp only [inner_sub_left, inner_sub_right, inner_smul_left, inner_smul_right, hst.e00,
+    hst.e11, hst.e01, hst.e10, conj_zeta5_pow]
+  ring
+
+theorem orderOf_sig0_sig1 (hst : IsStarFrame e0 e1) :
+    orderOf (lineReflection (ℂ ∙ (e0 - zeta5 ^ 0 • e1)) *
+      lineReflection (ℂ ∙ (e0 - zeta5 ^ 1 • e1))) = 5 :=
+  (orderOf_lineReflection_mul_of_inner_self_eq_two (inner_starRoot_self hst 0)
+    (inner_starRoot_self hst 1)).2.2 (Or.inl (by rw [inner_sig0_sig1 hst, normSq_one_add_zeta5]))
+
+/-- The direction `p₀` itself is not a line of a `5`-system containing `H₃` in the direction
+`p₀`: its angle with `z_A(0)` is not one of a `5`-system. -/
+theorem dir_not_mem {L : Set (Submodule ℂ V)} (hL : IsKSystem 5 L) (hst : IsStarFrame e0 e1)
+    (h0 : IsStarDir e0 e1 p0) (hA : ℂ ∙ zA e0 e1 p0 0 ∈ L) : ℂ ∙ p0 ∉ L := by
+  intro hp
+  set w : V := ((√2 : ℝ) : ℂ) • p0
+  have h2 : ((√2 : ℝ) : ℂ) ^ 2 = 2 := by
+    rw [← Complex.ofReal_pow, Real.sq_sqrt (by norm_num)]; norm_num
+  have h20 : ((√2 : ℝ) : ℂ) ≠ 0 := by intro h; rw [h] at h2; norm_num at h2
+  have hw : inner ℂ w w = (2 : ℂ) := by
+    simp only [w, inner_smul_left, inner_smul_right, h0.uu, Complex.conj_ofReal]
+    linear_combination h2
+  have hwL : ℂ ∙ w ∈ L := by
+    simp only [w]; rwa [Submodule.span_singleton_smul_eq (IsUnit.mk0 _ h20)]
+  have hne : (ℂ ∙ w) ≠ ℂ ∙ zA e0 e1 p0 0 := by
+    intro he
+    obtain ⟨c, hc⟩ := mem_span_singleton.mp (he ▸ mem_span_singleton_self w :
+      w ∈ ℂ ∙ zA e0 e1 p0 0)
+    have := congrArg (inner ℂ e0) hc
+    simp only [w, zA, vS, inner_smul_right, inner_add_right, hst.e00, hst.e01, h0.e0u] at this
+    simp at this
+    rcases this with h | h
+    · rw [h, zero_smul] at hc
+      have := congrArg (inner ℂ p0) hc
+      rw [inner_zero_right, inner_smul_right, h0.uu, mul_one] at this
+      exact h20 this.symm
+    · have : rootA ≠ 0 := by unfold rootA; positivity
+      exact this h
+  have hval : ‖inner ℂ w (zA e0 e1 p0 0)‖ ^ 2 = 2 * ((5 - √5) / 5) := by
+    have : inner ℂ w (zA e0 e1 p0 0) = ((√2 * heightA : ℝ) : ℂ) := by
+      simp only [w, zA, vS, inner_smul_left, inner_smul_right, inner_add_right, h0.ue0, h0.ue1,
+        h0.uu, Complex.conj_ofReal]
+      push_cast; ring
+    rw [this, Complex.norm_real, Real.norm_eq_abs, sq_abs, mul_pow, Real.sq_sqrt (by norm_num),
+      heightA_sq]
+  have h5 : √5 ^ 2 = 5 := Real.sq_sqrt (by norm_num)
+  have hb := sqrt_five_bounds
+  rcases norm_inner_sq_of_isKSystem le_rfl hL hw (inner_zA_self hst h0 0) hwL hA hne with
+    h | ⟨h, -⟩ | ⟨h, -⟩ | ⟨h | h, -⟩ <;> rw [hval] at h <;> nlinarith
+
+omit [FiniteDimensional ℂ V] in
+/-- A vector in the span of `e₀, e₁, p₀` orthogonal to `e₀, e₁` is a multiple of `p₀`. -/
+theorem eq_smul_dir (hst : IsStarFrame e0 e1) (h0 : IsStarDir e0 e1 p0) {x : V}
+    (hx : x ∈ Submodule.span ℂ (Set.range ![e0, e1, p0])) (h0x : inner ℂ e0 x = 0)
+    (h1x : inner ℂ e1 x = 0) : x = inner ℂ p0 x • p0 := by
+  obtain ⟨c, rfl⟩ := (Submodule.mem_span_range_iff_exists_fun ℂ).mp hx
+  simp only [Fin.sum_univ_three, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
+    Matrix.head_cons, Matrix.tail_cons, inner_add_right, inner_smul_right, hst.e00, hst.e01,
+    hst.e10, hst.e11, h0.e0u, h0.e1u, h0.ue0, h0.ue1, h0.uu] at h0x h1x ⊢
+  simp at h0x h1x
+  rw [h0x, h1x]; simp
+
+/-- **`H₃ = H₄ ∩ span(e₀, e₁, p₀)`.** -/
+theorem h3Lines_eq_inter (h4 : finrank ℂ V = 4) (hst : IsStarFrame e0 e1)
+    (h0 : IsStarDir e0 e1 p0) (h2 : IsStarDir e0 e1 p2)
+    (hκ : inner ℂ p0 p2 = ((-(1 + √5) / 4 : ℝ) : ℂ)) :
+    h3Lines e0 e1 p0 = {ℓ | ℓ ∈ h4Lines e0 e1 p0 p2 ∧
+      ℓ ≤ Submodule.span ℂ (Set.range ![e0, e1, p0])} := by
+  obtain ⟨f, hf, -, hL⟩ := exists_h4Lattice_eq h4 hst h0 h2 hκ
+  have hK4 : IsKSystem 5 (h4Lines e0 e1 p0 p2) := hL ▸ isKSystem_h4Lattice hf
+  have hR4 : IsRealSet (h4Lines e0 e1 p0 p2) := hL ▸ isRealSet_h4Lattice hf
+  set U := Submodule.span ℂ (Set.range ![e0, e1, p0])
+  set H := {ℓ | ℓ ∈ h4Lines e0 e1 p0 p2 ∧ ℓ ≤ U}
+  have hmem : h3Lines e0 e1 p0 ⊆ H := fun ℓ hℓ =>
+    ⟨subset_starClosure (Or.inl hℓ), h3Lines_le_span (Submodule.subset_span ⟨0, rfl⟩)
+      (Submodule.subset_span ⟨1, rfl⟩) (Submodule.subset_span ⟨2, rfl⟩) ℓ hℓ⟩
+  have hHs : IsStarClosed H := fun ℓ hℓ m hm =>
+    ⟨hK4.2.1 ℓ hℓ.1 m hm.1, isStarClosed_le U ℓ hℓ.2 m hm.2⟩
+  have hK : IsKSystem 5 H := hK4.of_subset (fun _ h => h.1) hHs (hmem (sig_mem_h3 0))
+    (hmem (sig_mem_h3 1)) (orderOf_sig0_sig1 hst)
+  have hσ : ∀ k, ℂ ∙ (e0 - zeta5 ^ k • e1) ∈ H := fun k => hmem (sig_mem_h3 k)
+  -- indecomposable: every line meets the star non-orthogonally
+  have hind : ¬ IsDecomposable H := by
+    refine not_isDecomposable_of_core (fun ℓ hℓ => hmem (Or.inl (Or.inl hℓ)))
+      (not_isDecomposable_dLines_star hst) fun ℓ hℓ => ?_
+    by_contra! hall
+    obtain ⟨x, hx2, rfl⟩ := exists_root_of_mem hK.1 hℓ
+    have o0 := (Submodule.isOrtho_span.mp (hall _ (mem_dLines_star_iff.mpr ⟨0, rfl⟩))) rfl rfl
+    have o1 := (Submodule.isOrtho_span.mp (hall _ (mem_dLines_star_iff.mpr ⟨1, rfl⟩))) rfl rfl
+    rw [← inner_conj_symm, inner_sub_left, inner_smul_left, map_eq_zero] at o0 o1
+    have hz4 : starRingEnd ℂ (zeta5 ^ 1) - starRingEnd ℂ (zeta5 ^ 0) ≠ 0 := by
+      rw [conj_zeta5_pow, conj_zeta5_pow, sub_ne_zero]; intro h
+      have := isPrimitiveRoot_zeta5.pow_eq_one_iff_dvd 4 |>.mp (by simpa using h)
+      norm_num at this
+    have h1x : inner ℂ e1 x = 0 :=
+      (mul_eq_zero.mp (by linear_combination o0 - o1 :
+        (starRingEnd ℂ (zeta5 ^ 1) - starRingEnd ℂ (zeta5 ^ 0)) * inner ℂ e1 x = 0)).resolve_left
+        hz4
+    have h0x : inner ℂ e0 x = 0 := by rw [h1x, mul_zero, sub_zero] at o0; exact o0
+    have hxU : x ∈ U := hℓ.2 (mem_span_singleton_self x)
+    have hx0 : x ≠ 0 := by rintro rfl; simp at hx2
+    have hxe := eq_smul_dir hst h0 hxU h0x h1x
+    have hc : inner ℂ p0 x ≠ 0 := by intro h; rw [h, zero_smul] at hxe; exact hx0 hxe
+    apply dir_not_mem hK4 hst h0 (subset_starClosure (Or.inl (zA_mem_h3 0)))
+    have := hℓ.1
+    rwa [hxe, Submodule.span_singleton_smul_eq (IsUnit.mk0 _ hc)] at this
+  have hnoD : ¬ HasDLines 5 H 3 := fun ⟨g, hg, hD⟩ =>
+    not_dLines_subset_of_isRealSet (hR4.mono fun ℓ (h : ℓ ∈ H) => h.1) hg (i₀ := 0) (i₁ := 1)
+      (i₂ := 2)
+      (by decide) (by decide) (by decide) (by norm_num) hD
+  have hu : InU H e0 e1 p0 := ⟨h0, fun s => hmem (zA_mem_h3 s), fun s => hmem (zB_mem_h3 s)⟩
+  -- the direction is unique
+  have hall : ∀ u', InU H e0 e1 u' → u' = p0 := by
+    rintro u' ⟨hu', hA', hB'⟩
+    have hk := kappa_cases hst h0 hu' hK (hmem (zA_mem_h3 0)) hA' hB'
+    set κu := inner ℂ p0 u'
+    have hu'U : u' ∈ U := by
+      have hz : zA e0 e1 u' 0 ∈ U := (hA' 0).2 (mem_span_singleton_self _)
+      have hv : vS e0 e1 0 ∈ U := Submodule.add_mem _
+        (Submodule.smul_mem _ _ (Submodule.subset_span ⟨0, rfl⟩))
+        (Submodule.smul_mem _ _ (Submodule.subset_span ⟨1, rfl⟩))
+      have hH : (heightA : ℂ) ≠ 0 := by
+        have : heightA ≠ 0 := by unfold heightA; rw [Real.sqrt_ne_zero']; linarith [sqrt_five_lt_five]
+        exact_mod_cast this
+      have := Submodule.smul_mem _ (heightA : ℂ)⁻¹ (Submodule.sub_mem _ hz
+        (Submodule.smul_mem _ (rootA : ℂ) hv))
+      rwa [zA, add_sub_cancel_left, smul_smul, inv_mul_cancel₀ hH, one_smul] at this
+    have hue : u' = κu • p0 := eq_smul_dir hst h0 hu'U hu'.e0u hu'.e1u
+    have hκn : starRingEnd ℂ κu * κu = 1 := by
+      have := hu'.uu; rw [hue, inner_smul_left, inner_smul_right, h0.uu, mul_one] at this
+      exact this
+    -- realness forces `κu` real
+    have him : κu.im = 0 := by
+      have hr := hR4 _ (subset_starClosure (Or.inl (sig_mem_h3 1)))
+        _ (subset_starClosure (Or.inl (zA_mem_h3 0))) _ (hA' 0).1
+        _ (mem_span_singleton_self (e0 - zeta5 ^ 1 • e1))
+        _ (mem_span_singleton_self (zA e0 e1 p0 0)) _ (mem_span_singleton_self (zA e0 e1 u' 0))
+      have hz := zeta5_add_pow_four
+      have hz5 := zeta5_pow_five
+      have hm : (1 - zeta5 ^ 4) * (1 - zeta5) = (((5 - √5) / 2 : ℝ) : ℂ) := by
+        push_cast at hz ⊢; linear_combination (-1 : ℂ) * hz + hz5
+      have e1' : inner ℂ (e0 - zeta5 ^ 1 • e1) (zA e0 e1 p0 0) = (rootA : ℂ) * (1 - zeta5 ^ 4) := by
+        simp only [zA, vS, inner_add_right, inner_sub_left, inner_smul_left, inner_smul_right,
+          hst.e00, hst.e11, hst.e01, hst.e10, inner_sub_left, h0.e0u, h0.e1u, conj_zeta5_pow]
+        ring
+      have e1u : inner ℂ (e0 - zeta5 ^ 1 • e1) (zA e0 e1 u' 0) = (rootA : ℂ) * (1 - zeta5 ^ 4) := by
+        simp only [zA, vS, inner_add_right, inner_sub_left, inner_smul_left, inner_smul_right,
+          hst.e00, hst.e11, hst.e01, hst.e10, inner_sub_left, hu'.e0u, hu'.e1u, conj_zeta5_pow]
+        ring
+      have e3' : inner ℂ (zA e0 e1 u' 0) (e0 - zeta5 ^ 1 • e1) = (rootA : ℂ) * (1 - zeta5) := by
+        rw [← inner_conj_symm, e1u, map_mul, Complex.conj_ofReal, map_sub, map_one,
+          conj_zeta5_pow, zeta5_pow_eq_of_mod (b := 1) (by norm_num), pow_one]
+      have e2' : inner ℂ (zA e0 e1 p0 0) (zA e0 e1 u' 0) =
+          (((rootA ^ 2) * 2 : ℝ) : ℂ) + ((heightA ^ 2 : ℝ) : ℂ) * κu := by
+        rw [inner_zA_zA hst h0 hu', inner_vS_vS hst]
+        simp only [mul_zero, pow_zero, mul_one]; push_cast; ring
+      rw [e1', e2', e3'] at hr
+      have : (rootA : ℂ) * (1 - zeta5 ^ 4) * ((((rootA ^ 2) * 2 : ℝ) : ℂ) +
+          ((heightA ^ 2 : ℝ) : ℂ) * κu) * ((rootA : ℂ) * (1 - zeta5)) =
+          ((rootA ^ 2 * ((5 - √5) / 2) * (rootA ^ 2 * 2) : ℝ) : ℂ) +
+            ((rootA ^ 2 * ((5 - √5) / 2) * heightA ^ 2 : ℝ) : ℂ) * κu := by
+        rw [show (rootA : ℂ) * (1 - zeta5 ^ 4) * ((((rootA ^ 2) * 2 : ℝ) : ℂ) +
+          ((heightA ^ 2 : ℝ) : ℂ) * κu) * ((rootA : ℂ) * (1 - zeta5)) =
+          ((rootA : ℂ) ^ 2 * ((1 - zeta5 ^ 4) * (1 - zeta5))) * ((((rootA ^ 2) * 2 : ℝ) : ℂ) +
+          ((heightA ^ 2 : ℝ) : ℂ) * κu) by ring, hm]
+        push_cast; ring
+      rw [this, Complex.add_im, Complex.ofReal_im, zero_add, Complex.im_ofReal_mul] at hr
+      have hpos : rootA ^ 2 * ((5 - √5) / 2) * heightA ^ 2 ≠ 0 := by
+        rw [rootA_sq, heightA_sq]
+        have := sqrt_five_lt_five
+        apply mul_ne_zero (mul_ne_zero (by positivity) (by linarith)) (by linarith)
+      exact (mul_eq_zero.mp hr).resolve_left hpos
+    have hκu : κu = 1 := by
+      have hre2 : κu.re ^ 2 = 1 := by
+        have := congrArg Complex.re hκn
+        rw [Complex.conj_mul'] at this
+        have h' : ‖κu‖ ^ 2 = 1 := by exact_mod_cast this
+        rw [Complex.sq_norm, Complex.normSq_apply, him] at h'; nlinarith
+      have hb := sqrt_five_bounds
+      have h5 : √5 ^ 2 = 5 := Real.sq_sqrt (by norm_num)
+      rcases hk with h | h | h | h | h
+      · exact h
+      · exfalso; rw [h, Complex.ofReal_re] at hre2; nlinarith
+      · exfalso; rw [h, Complex.ofReal_re] at hre2; nlinarith
+      · exfalso; rw [h] at him; simp [kappa0] at him
+      · exfalso; rw [h] at him; simp [kappa0] at him
+    rw [hue, hκu, one_smul]
+  exact (eq_h3Lines hst hK hind hσ hnoD hu hall).symm
+
+end H3InH4
+
+section H3Dim3
+
+/-! ### `W(H₃)` in dimension `3`
+
+The space `V` of dimension `3` is embedded in `V ⊕ ℂ`, where `H₃` lies in a model of `H₄`. -/
+
+variable {e0 e1 u : V}
+
+theorem map_emb_span (x : V) : (ℂ ∙ x).map (emb (V := V)).toLinearMap = ℂ ∙ emb x := by
+  rw [Submodule.map_span, Set.image_singleton]; rfl
+
+theorem image_h3Lines_emb :
+    (fun ℓ => ℓ.map (emb (V := V)).toLinearMap) '' h3Lines e0 e1 u =
+      h3Lines (emb e0) (emb e1) (emb u) := by
+  have hz : ∀ s, emb (zA e0 e1 u s) = zA (emb e0) (emb e1) (emb u) s := fun s => by
+    simp only [zA, vS, map_add, map_smul]
+  have hz' : ∀ s, emb (zB e0 e1 u s) = zB (emb e0) (emb e1) (emb u) s := fun s => by
+    simp only [zB, vS, map_add, map_smul]
+  have hσ : ∀ k, emb (e0 - zeta5 ^ k • e1) = emb e0 - zeta5 ^ k • emb e1 := fun k => by
+    simp [map_sub, map_smul]
+  ext ℓ; constructor
+  · rintro ⟨m, hm, rfl⟩
+    rcases h3_cases hm with ⟨k, -, rfl⟩ | ⟨k, -, rfl⟩ | ⟨k, -, rfl⟩ <;> dsimp only <;>
+      rw [map_emb_span]
+    · rw [hσ]; exact sig_mem_h3 k
+    · rw [hz]; exact zA_mem_h3 k
+    · rw [hz']; exact zB_mem_h3 k
+  · intro hℓ
+    rcases h3_cases hℓ with ⟨k, -, rfl⟩ | ⟨k, -, rfl⟩ | ⟨k, -, rfl⟩
+    · exact ⟨_, sig_mem_h3 k, by dsimp only; rw [map_emb_span, hσ]⟩
+    · exact ⟨_, zA_mem_h3 k, by dsimp only; rw [map_emb_span, hz]⟩
+    · exact ⟨_, zB_mem_h3 k, by dsimp only; rw [map_emb_span, hz']⟩
+
+theorem map_emb_injective :
+    Function.Injective fun ℓ : Submodule ℂ V => ℓ.map (emb (V := V)).toLinearMap :=
+  Submodule.map_injective_of_injective emb.injective
+
+/-- The constant `κ = -(1 + √5)/4` and `s = √(1 - κ²)`. -/
+noncomputable def h3Kappa : ℝ := -(1 + √5) / 4
+
+noncomputable def h3S : ℝ := √(1 - h3Kappa ^ 2)
+
+theorem h3S_sq : h3S ^ 2 = 1 - h3Kappa ^ 2 := by
+  unfold h3S h3Kappa
+  have h5 : √5 ^ 2 = 5 := Real.sq_sqrt (by norm_num)
+  have := sqrt_five_bounds
+  exact Real.sq_sqrt (by nlinarith)
+
+variable (hst : IsStarFrame e0 e1) (hu : IsStarDir e0 e1 u)
+include hst hu
+
+/-- The second direction `p₂ = κ p₀ + s n` in `V ⊕ ℂ`. -/
+noncomputable def h3P2 (u : V) : VPlus V := (h3Kappa : ℂ) • emb u + (h3S : ℂ) • nvec
+
+omit hst hu in
+theorem h3_frame_emb (hst : IsStarFrame e0 e1) : IsStarFrame (emb e0) (emb e1) :=
+  ⟨by rw [inner_emb_emb]; exact hst.e00, by rw [inner_emb_emb]; exact hst.e11,
+    by rw [inner_emb_emb]; exact hst.e01⟩
+
+theorem h3_dir_emb : IsStarDir (emb e0) (emb e1) (emb u) :=
+  ⟨by rw [inner_emb_emb]; exact hu.uu, by rw [inner_emb_emb]; exact hu.e0u,
+    by rw [inner_emb_emb]; exact hu.e1u⟩
+
+theorem h3_dir_p2 : IsStarDir (emb e0) (emb e1) (h3P2 u) := by
+  have hn := inner_nvec_self (V := V)
+  have hs := h3S_sq
+  refine ⟨?_, ?_, ?_⟩
+  · have hne : inner ℂ (nvec (V := V)) (emb u) = 0 := by
+      rw [← inner_conj_symm, inner_emb_nvec, map_zero]
+    simp only [h3P2, inner_add_left, inner_add_right, inner_smul_left, inner_smul_right,
+      inner_emb_emb, hu.uu, inner_emb_nvec, hne, hn, Complex.conj_ofReal]
+    have : ((h3S ^ 2 : ℝ) : ℂ) = 1 - ((h3Kappa ^ 2 : ℝ) : ℂ) := by rw [hs]; push_cast; ring
+    push_cast at this ⊢; linear_combination this
+  · simp only [h3P2, inner_add_right, inner_smul_right, inner_emb_emb, hu.e0u, inner_emb_nvec]
+    simp
+  · simp only [h3P2, inner_add_right, inner_smul_right, inner_emb_emb, hu.e1u, inner_emb_nvec]
+    simp
+
+theorem h3_kappa_p2 : inner ℂ (emb u) (h3P2 u) = ((-(1 + √5) / 4 : ℝ) : ℂ) := by
+  simp only [h3P2, inner_add_right, inner_smul_right, inner_emb_emb, hu.uu, inner_emb_nvec,
+    h3Kappa]
+  simp
+
+variable (h3 : finrank ℂ V = 3)
+include h3
+
+omit hst hu in
+theorem h3_vplus_dim : finrank ℂ (VPlus V) = 4 := by rw [finrank_vplus, h3]
+
+/-- In `V ⊕ ℂ`, `H₃ = H₄ ∩ span(e₀, e₁, u)`. -/
+theorem h3_vplus_eq :
+    h3Lines (emb e0) (emb e1) (emb u) = {ℓ | ℓ ∈ h4Lines (emb e0) (emb e1) (emb u) (h3P2 u) ∧
+      ℓ ≤ Submodule.span ℂ (Set.range ![emb e0, emb e1, emb u])} :=
+  h3Lines_eq_inter (h3_vplus_dim h3) (h3_frame_emb hst) (h3_dir_emb hst hu) (h3_dir_p2 hst hu)
+    (h3_kappa_p2 hst hu)
+
+/-- **`H₃` is star-closed.** -/
+theorem isStarClosed_h3Lines : IsStarClosed (h3Lines e0 e1 u) := by
+  have hW := h3_vplus_eq hst hu h3
+  obtain ⟨-, -, hS4, -⟩ := spec_h4Lines (h3_vplus_dim h3) (h3_frame_emb hst) (h3_dir_emb hst hu)
+    (h3_dir_p2 hst hu) (h3_kappa_p2 hst hu)
+  have hSW : IsStarClosed (h3Lines (emb e0) (emb e1) (emb u)) := by
+    rw [hW]
+    exact fun ℓ hℓ m hm => ⟨hS4 ℓ hℓ.1 m hm.1, isStarClosed_le _ ℓ hℓ.2 m hm.2⟩
+  intro ℓ hℓ m hm
+  obtain ⟨w, rfl⟩ : ∃ w, ℓ = ℂ ∙ w := by
+    rcases h3_cases hℓ with ⟨k, -, rfl⟩ | ⟨k, -, rfl⟩ | ⟨k, -, rfl⟩ <;> exact ⟨_, rfl⟩
+  obtain ⟨x, rfl⟩ : ∃ x, m = ℂ ∙ x := by
+    rcases h3_cases hm with ⟨k, -, rfl⟩ | ⟨k, -, rfl⟩ | ⟨k, -, rfl⟩ <;> exact ⟨_, rfl⟩
+  have hℓW : ℂ ∙ emb w ∈ h3Lines (emb e0) (emb e1) (emb u) := by
+    rw [← image_h3Lines_emb, ← map_emb_span]; exact ⟨_, hℓ, rfl⟩
+  have hmW : ℂ ∙ emb x ∈ h3Lines (emb e0) (emb e1) (emb u) := by
+    rw [← image_h3Lines_emb, ← map_emb_span]; exact ⟨_, hm, rfl⟩
+  have := hSW _ hℓW _ hmW
+  rw [span_map_eq, ← extIso_lineReflection, extIso_emb, ← map_emb_span, ← image_h3Lines_emb]
+    at this
+  obtain ⟨m', hm', he⟩ := this
+  rw [span_map_eq]
+  rwa [map_emb_injective he] at hm'
+
+theorem h3_sub_h4 : h3Lines (emb e0) (emb e1) (emb u) ⊆ h4Lines (emb e0) (emb e1) (emb u) (h3P2 u) :=
+  fun ℓ hℓ => ((h3_vplus_eq hst hu h3).subset hℓ).1
+
+theorem emb_line_mem {ℓ : Submodule ℂ V} (hℓ : ℓ ∈ h3Lines e0 e1 u) :
+    ℓ.map (emb (V := V)).toLinearMap ∈ h3Lines (emb e0) (emb e1) (emb u) := by
+  rw [← image_h3Lines_emb]; exact ⟨ℓ, hℓ, rfl⟩
+
+theorem isRealSet_h3Lines : IsRealSet (h3Lines e0 e1 u) := by
+  have hR := (isKSystem_h4Lines (h3_vplus_dim h3) (h3_frame_emb hst) (h3_dir_emb hst hu)
+    (h3_dir_p2 hst hu) (h3_kappa_p2 hst hu)).2
+  intro ℓ₁ h₁ ℓ₂ h₂ ℓ₃ h₃ x₁ hx₁ x₂ hx₂ x₃ hx₃
+  have := hR _ (h3_sub_h4 hst hu h3 (emb_line_mem hst hu h3 h₁))
+    _ (h3_sub_h4 hst hu h3 (emb_line_mem hst hu h3 h₂))
+    _ (h3_sub_h4 hst hu h3 (emb_line_mem hst hu h3 h₃))
+    _ (Submodule.mem_map_of_mem hx₁) _ (Submodule.mem_map_of_mem hx₂)
+    _ (Submodule.mem_map_of_mem hx₃)
+  simpa [inner_emb_emb] using this
+
+variable (hspan : Submodule.span ℂ (Set.range ![e0, e1, u]) = ⊤)
+include hspan
+
+/-- **`W(H₃)` is primitive.** -/
+theorem isPrimitive_h3Lines :
+    IsPrimitive (linMaps (lineReflectionGroup (h3Lines e0 e1 u) : Set (V ≃ₗᵢ[ℂ] V))) :=
+  fun himp => by
+  obtain ⟨b, -, hL⟩ := bLines_of_imprimitive_of_isRealSet (finite_h3Lines hst hu)
+    (isLineSystem_h3Lines hst hu) (isStarClosed_h3Lines hst hu h3)
+    (not_isDecomposable_h3Lines hst hu) (sSup_h3Lines hst hu hspan) (by omega)
+    (isRealSet_h3Lines hst hu h3) himp
+  have hb := angle_bLines_two b.orthonormal (hL (sig_mem_h3 0)) (hL (sig_mem_h3 1)) rfl rfl
+  have hn : ∀ k, ‖e0 - zeta5 ^ k • e1‖ ^ 2 = 2 := fun k => by
+    have := inner_self_eq_norm_sq (𝕜 := ℂ) (e0 - zeta5 ^ k • e1)
+    rw [inner_starRoot_self hst k] at this
+    have h2 : RCLike.re (2 : ℂ) = (2 : ℝ) := by simp
+    linarith
+  have h5 : √5 ^ 2 = 5 := Real.sq_sqrt (by norm_num)
+  have := sqrt_five_bounds
+  unfold BAngle at hb
+  rw [inner_sig0_sig1 hst, normSq_one_add_zeta5, hn, hn] at hb
+  rcases hb with hb | hb | hb | hb <;> nlinarith
+
+/-- **The root lines of `W(H₃)`.** -/
+theorem rootLines_h3Lines :
+    rootLines (lineReflectionGroup (h3Lines e0 e1 u)) = h3Lines e0 e1 u := by
+  refine le_antisymm (fun m hm => ?_) (subset_rootLines (isLineSystem_h3Lines hst hu))
+  obtain ⟨r, hrW, hr, rfl⟩ := hm
+  obtain ⟨-, -, -, -, -, -, hR4⟩ := spec_h4Lines (h3_vplus_dim h3) (h3_frame_emb hst)
+    (h3_dir_emb hst hu) (h3_dir_p2 hst hu) (h3_kappa_p2 hst hu)
+  -- `extIso r` lies in `W(H₄)`.
+  have hext : extHom r ∈ lineReflectionGroup (h4Lines (emb e0) (emb e1) (emb u) (h3P2 u)) := by
+    have : (lineReflectionGroup (h3Lines e0 e1 u)).map extHom ≤
+        lineReflectionGroup (h4Lines (emb e0) (emb e1) (emb u) (h3P2 u)) := by
+      rw [lineReflectionGroup, MonoidHom.map_closure]
+      refine Subgroup.closure_le _ |>.mpr ?_
+      rintro _ ⟨_, ⟨ℓ, hℓ, rfl⟩, rfl⟩
+      obtain ⟨w, rfl⟩ : ∃ w, ℓ = ℂ ∙ w := by
+        rcases h3_cases hℓ with ⟨k, -, rfl⟩ | ⟨k, -, rfl⟩ | ⟨k, -, rfl⟩ <;> exact ⟨_, rfl⟩
+      refine Subgroup.subset_closure ⟨ℂ ∙ emb w, h3_sub_h4 hst hu h3 ?_, ?_⟩
+      · rw [← map_emb_span]; exact emb_line_mem hst hu h3 hℓ
+      · exact (extIso_lineReflection w).symm
+    exact this ⟨r, hrW, rfl⟩
+  have hrefl : IsReflection (linMap (extIso r)) := by
+    refine ⟨?_, ?_⟩
+    · obtain ⟨n, hn, hpow⟩ := isOfFinOrder_iff_pow_eq_one.mp hr.1
+      refine isOfFinOrder_iff_pow_eq_one.mpr ⟨n, hn, ?_⟩
+      have h1 : linMap (r ^ n) = 1 := by
+        rw [show linMap (r ^ n) = linMap r ^ n from map_pow linMapHom r n]; exact hpow
+      have hr1 : r ^ n = 1 := LinearIsometryEquiv.ext fun v => by
+        have := LinearMap.congr_fun h1 v; simpa using this
+      have h2 : extIso r ^ n = 1 := by
+        rw [show extIso r ^ n = extHom (r ^ n) from (map_pow extHom r n).symm, hr1, map_one]
+      rw [show linMap (extIso r) ^ n = linMap (extIso r ^ n) from (map_pow (linMapHom (V := VPlus V)) (extIso r) n).symm,
+        h2]; rfl
+    · rw [range_one_sub_extIso]
+      rw [← hr.2]
+      exact (Submodule.equivMapOfInjective _ emb.injective _).finrank_eq.symm
+  have hM : (LinearMap.range (1 - linMap r)).map (emb (V := V)).toLinearMap ∈
+      h4Lines (emb e0) (emb e1) (emb u) (h3P2 u) := by
+    rw [← hR4, ← range_one_sub_extIso]; exact ⟨extIso r, hext, hrefl, rfl⟩
+  have hMU : (LinearMap.range (1 - linMap r)).map (emb (V := V)).toLinearMap ≤
+      Submodule.span ℂ (Set.range ![emb e0, emb e1, emb u]) := by
+    calc _ ≤ (⊤ : Submodule ℂ V).map (emb (V := V)).toLinearMap := Submodule.map_mono le_top
+      _ = (Submodule.span ℂ (Set.range ![e0, e1, u])).map (emb (V := V)).toLinearMap := by
+          rw [hspan]
+      _ = Submodule.span ℂ ((emb (V := V)).toLinearMap '' Set.range ![e0, e1, u]) :=
+          Submodule.map_span _ _
+      _ ≤ _ := Submodule.span_mono (by
+          rintro _ ⟨_, ⟨i, rfl⟩, rfl⟩
+          exact ⟨i, by fin_cases i <;> rfl⟩)
+  have hW := h3_vplus_eq hst hu h3
+  have : (LinearMap.range (1 - linMap r)).map (emb (V := V)).toLinearMap ∈
+      h3Lines (emb e0) (emb e1) (emb u) := by rw [hW]; exact ⟨hM, hMU⟩
+  rw [← image_h3Lines_emb] at this
+  obtain ⟨m', hm', he⟩ := this
+  rwa [map_emb_injective he] at hm'
+
+end H3Dim3
 
 end ComplexReflectionGroup
