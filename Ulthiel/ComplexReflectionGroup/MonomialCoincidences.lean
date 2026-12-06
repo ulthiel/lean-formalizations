@@ -7,7 +7,8 @@ public import Ulthiel.ComplexReflectionGroup.Distinctness
 
 For `m, m' ≥ 2`, `n ≥ 2` and `(m, p, n), (m', p', n) ≠ (2, 2, 2)`, the groups `G(m, p, n)` and
 `G(m', p', n)` are conjugate in `U(V)` only if `(m, p) = (m', p')` or the groups are `G(2, 1, 2)`
-and `G(4, 4, 2)` (`monomialGroup_eq_of_conj`). Write `q = m/p`. The invariants are:
+and `G(4, 4, 2)` (`monomialGroup_eq_of_conj`); these two are conjugate
+(`monomialGroup_two_one_conj`). Write `q = m/p`. The invariants are:
 
 * the reflections have order `2` or an order dividing `q`, and one of order `q` exists if
   `q ≥ 2`; this determines `q` if `q ≥ 3`;
@@ -793,5 +794,172 @@ theorem monomialGroup_eq_of_conj {n : ℕ} (hn : 2 ≤ n) (b b' : OrthonormalBas
 
 end Conjugacy
 
+
+section Exceptional
+
+/-! ### `G(2, 1, 2)` and `G(4, 4, 2)` are conjugate -/
+
+variable [FiniteDimensional ℂ V] (b : OrthonormalBasis (Fin 2) ℂ V)
+
+/-- The scalar `1/√2`. -/
+noncomputable def sq2 : ℂ := ((Real.sqrt 2)⁻¹ : ℝ)
+
+theorem sq2_ne_zero : sq2 ≠ 0 := by
+  simp only [sq2, ne_eq, Complex.ofReal_eq_zero, inv_eq_zero]; positivity
+
+theorem conj_sq2 : starRingEnd ℂ sq2 = sq2 := Complex.conj_ofReal _
+
+theorem sq2_mul : sq2 * sq2 = 1 / 2 := by
+  simp only [sq2]
+  rw [← Complex.ofReal_mul, ← mul_inv, Real.mul_self_sqrt (by norm_num)]; push_cast; ring
+
+/-- The basis `c₀ = (b₀ + i b₁)/√2`, `c₁ = (-b₀ + i b₁)/√2`. -/
+noncomputable def cvec : Fin 2 → V :=
+  ![sq2 • (b 0 + Complex.I • b 1), sq2 • (-b 0 + Complex.I • b 1)]
+
+omit [FiniteDimensional ℂ V] in
+theorem orthonormal_cvec : Orthonormal ℂ (cvec b) := by
+  have hbb := orthonormal_iff_ite.mp b.orthonormal
+  have hs := sq2_mul
+  rw [orthonormal_iff_ite]
+  intro i j
+  fin_cases i <;> fin_cases j <;>
+    simp [cvec, inner_add_left, inner_add_right, inner_smul_left, inner_smul_right, inner_neg_left,
+      inner_neg_right, hbb, conj_sq2, -inner_self_eq_norm_sq_to_K] <;> ring_nf <;>
+    simp only [Complex.I_sq] <;> first | ring1 | linear_combination (2 : ℂ) * hs
+
+/-- `cvec b` as an orthonormal basis. -/
+noncomputable def cBasis : OrthonormalBasis (Fin 2) ℂ V :=
+  OrthonormalBasis.mk (orthonormal_cvec b)
+    ((orthonormal_cvec b).linearIndependent.span_eq_top_of_card_eq_finrank'
+      (by rw [Fintype.card_fin, finrank_eq_card_basis b.toBasis, Fintype.card_fin])).ge
+
+theorem cBasis_apply (i : Fin 2) : cBasis b i = cvec b i := by simp [cBasis]
+
+omit [FiniteDimensional ℂ V] in
+theorem span_eq_of_eq_smul {v w : V} {k : ℂ} (hk : k ≠ 0) (h : w = k • v) : ℂ ∙ w = ℂ ∙ v := by
+  rw [h]; exact Submodule.span_singleton_smul_eq (IsUnit.mk0 _ hk) v
+
+/-- `B_2^{(2)}(b) = D_2^{(4)}(c)`. -/
+theorem bdLines_two_eq_dLines_four : bdLines b 2 2 = dLines (cBasis b) 4 := by
+  have h01 : (0 : Fin 2) ≠ 1 := by simp
+  have fin2 : ∀ k : Fin 2, k = 0 ∨ k = 1 := fun k => by fin_cases k <;> simp
+  have hs := sq2_ne_zero
+  have hI : Complex.I ^ 4 = 1 := I_pow_four
+  -- The four lines `c₀ - ζ c₁`.
+  have hbb := orthonormal_iff_ite.mp b.orthonormal
+  have coords : ∀ x y : V, (∀ i, inner ℂ (b i) x = inner ℂ (b i) y) → x = y := fun x y h =>
+    InnerProductSpace.ext_inner_left_basis b.toBasis fun i => by simpa using h i
+  have e1 : cvec b 0 - (1 : ℂ) • cvec b 1 = (2 * sq2) • b 0 := by
+    refine coords _ _ fun i => ?_
+    fin_cases i <;> simp [cvec, inner_add_right, inner_smul_right, hbb]
+    ring
+  have e2 : cvec b 0 - (-1 : ℂ) • cvec b 1 = (2 * sq2 * Complex.I) • b 1 := by
+    refine coords _ _ fun i => ?_
+    fin_cases i <;> simp [cvec, inner_add_right, inner_smul_right, hbb]
+    ring
+  have e3 : cvec b 0 - Complex.I • cvec b 1 =
+      (sq2 * (1 + Complex.I)) • (b 0 - (-1 : ℂ) • b 1) := by
+    refine coords _ _ fun i => ?_
+    fin_cases i <;> simp [cvec, inner_add_right, inner_sub_right, inner_smul_right,
+      inner_neg_right, hbb]
+    all_goals first | ring1 | (ring_nf; simp only [Complex.I_sq]; ring1)
+  have e4 : cvec b 0 - (-Complex.I) • cvec b 1 =
+      (sq2 * (1 - Complex.I)) • (b 0 - (1 : ℂ) • b 1) := by
+    refine coords _ _ fun i => ?_
+    fin_cases i <;> simp [cvec, inner_add_right, inner_sub_right, inner_smul_right,
+      inner_neg_right, hbb]
+    all_goals first | ring1 | (ring_nf; simp only [Complex.I_sq]; ring1)
+  have k1 : (2 : ℂ) * sq2 ≠ 0 := mul_ne_zero two_ne_zero hs
+  have k2 : (2 : ℂ) * sq2 * Complex.I ≠ 0 := mul_ne_zero k1 Complex.I_ne_zero
+  have k3 : sq2 * (1 + Complex.I) ≠ 0 := mul_ne_zero hs (by
+    intro h; have := congrArg Complex.re h; simp at this)
+  have k4 : sq2 * (1 - Complex.I) ≠ 0 := mul_ne_zero hs (by
+    intro h; have := congrArg Complex.re h; simp at this)
+  -- Reversing a line `c₁ - ζ c₀`.
+  have rev : ∀ ζ : ℂ, ζ ^ 4 = 1 → ℂ ∙ (cvec b 1 - ζ • cvec b 0) =
+      ℂ ∙ (cvec b 0 - starRingEnd ℂ ζ • cvec b 1) := fun ζ hζ => by
+    have hc := conj_mul_of_pow_four hζ
+    have hc' : ζ * starRingEnd ℂ ζ = 1 := by rw [mul_comm]; exact hc
+    refine span_eq_of_eq_smul (k := -ζ) (neg_ne_zero.mpr fun h => by rw [h] at hc; simp at hc) ?_
+    rw [smul_sub, smul_smul, show -ζ * starRingEnd ℂ ζ = -1 by linear_combination -hc']
+    module
+  -- The lines of `D_2^{(4)}(c)` in terms of `b`.
+  have mem0 : ∀ ζ : ℂ, ζ ^ 4 = 1 → ℂ ∙ (cvec b 0 - ζ • cvec b 1) ∈ bdLines b 2 2 := by
+    intro ζ hζ
+    rcases eq_of_pow_four hζ with rfl | rfl | rfl | rfl
+    · rw [span_eq_of_eq_smul k1 e1]; exact Or.inr ⟨le_rfl, 0, rfl⟩
+    · rw [span_eq_of_eq_smul k2 e2]; exact Or.inr ⟨le_rfl, 1, rfl⟩
+    · rw [span_eq_of_eq_smul k3 e3]; exact Or.inl ⟨0, 1, h01, -1, by norm_num, rfl⟩
+    · rw [span_eq_of_eq_smul k4 e4]; exact Or.inl ⟨0, 1, h01, 1, one_pow 2, rfl⟩
+  ext ℓ; constructor
+  · rintro (⟨h, j, hhj, ζ, hζ, rfl⟩ | ⟨-, i, rfl⟩)
+    · have hζ' : ζ = 1 ∨ ζ = -1 := by
+        have : (ζ - 1) * (ζ + 1) = 0 := by linear_combination hζ
+        rcases mul_eq_zero.mp this with h | h
+        · exact Or.inl (by linear_combination h)
+        · exact Or.inr (by linear_combination h)
+      have hrev : ∀ v w : V, ℂ ∙ (v - (-1 : ℂ) • w) = ℂ ∙ (w - (-1 : ℂ) • v) := fun v w => by
+        congr 2; module
+      have hrev' : ∀ v w : V, ℂ ∙ (v - (1 : ℂ) • w) = ℂ ∙ (w - (1 : ℂ) • v) := fun v w =>
+        span_eq_of_eq_smul (k := -1) (by norm_num) (by module)
+      rcases fin2 h with rfl | rfl <;> rcases fin2 j with rfl | rfl <;> simp at hhj <;>
+        rcases hζ' with rfl | rfl
+      · rw [← span_eq_of_eq_smul k4 e4]
+        exact ⟨0, 1, h01, -Complex.I, by rw [neg_pow, hI]; norm_num, by
+          rw [cBasis_apply, cBasis_apply]⟩
+      · rw [← span_eq_of_eq_smul k3 e3]; exact ⟨0, 1, h01, Complex.I, hI, by
+          rw [cBasis_apply, cBasis_apply]⟩
+      · rw [hrev', ← span_eq_of_eq_smul k4 e4]
+        exact ⟨0, 1, h01, -Complex.I, by rw [neg_pow, hI]; norm_num, by
+          rw [cBasis_apply, cBasis_apply]⟩
+      · rw [hrev, ← span_eq_of_eq_smul k3 e3]; exact ⟨0, 1, h01, Complex.I, hI, by
+          rw [cBasis_apply, cBasis_apply]⟩
+    · rcases fin2 i with rfl | rfl
+      · rw [← span_eq_of_eq_smul k1 e1]; exact ⟨0, 1, h01, 1, one_pow 4, by
+          rw [cBasis_apply, cBasis_apply]⟩
+      · rw [← span_eq_of_eq_smul k2 e2]; exact ⟨0, 1, h01, -1, by norm_num, by
+          rw [cBasis_apply, cBasis_apply]⟩
+  · rintro ⟨h, j, hhj, ζ, hζ, rfl⟩
+    rw [cBasis_apply, cBasis_apply]
+    rcases fin2 h with rfl | rfl <;> rcases fin2 j with rfl | rfl <;> simp at hhj
+    · exact mem0 ζ hζ
+    · rw [rev ζ hζ]; exact mem0 _ (by rw [← map_pow, hζ, map_one])
+
+/-- **`G(2, 1, 2) = G(4, 4, 2)`** with respect to the bases `b` and `c` [LT, Example 2.11 (vii)]:
+both are generated by the reflections in the lines `ℂ b₀`, `ℂ b₁`, `ℂ (b₀ ± b₁)`. -/
+theorem monomialGroup_two_one_eq : monomialGroup b 2 1 = monomialGroup (cBasis b) 4 4 := by
+  have h2 : ∀ r ∈ monomialGroup b 2 1, IsReflection (linMap r) → orderOf r = 2 := by
+    intro r hr hrr
+    rcases orderOf_isReflection_monomialGroup b (by norm_num) hr hrr with h | h
+    · exact h
+    · have hpos : 0 < orderOf r := (isOfFinOrder_linMap_iff r).mp hrr.1 |>.orderOf_pos
+      have : orderOf r ≤ 2 := Nat.le_of_dvd (by norm_num) h
+      interval_cases hk : orderOf r
+      · exfalso
+        rw [orderOf_eq_one_iff] at hk
+        subst hk
+        have := hrr.2
+        have h0 : (1 : End ℂ V) - linMap (1 : V ≃ₗᵢ[ℂ] V) = 0 := sub_eq_zero.mpr rfl
+        rw [h0, LinearMap.range_zero, finrank_bot] at this
+        exact zero_ne_one this
+      · rfl
+  rw [← lineReflectionGroup_rootLines (isUnitaryReflectionGroup_monomialGroup b (by norm_num)
+    (one_dvd 2)) h2, rootLines_monomialGroup' b (by norm_num) (one_dvd 2)]
+  rw [show (2 : ℕ) / 1 = 2 from rfl]
+  change lineReflectionGroup (bdLines b 2 2) = _
+  rw [bdLines_two_eq_dLines_four, (dLines_spec (cBasis b) (by norm_num)).2.2]
+
+/-- `G(2, 1, 2)` and `G(4, 4, 2)` are conjugate, with respect to any orthonormal bases. -/
+theorem monomialGroup_two_one_conj (b b' : OrthonormalBasis (Fin 2) ℂ V) :
+    ∃ u : V ≃ₗᵢ[ℂ] V, (monomialGroup b 2 1).map (MulAut.conj u).toMonoidHom =
+      monomialGroup b' 4 4 := by
+  refine ⟨(cBasis b).repr.trans b'.repr.symm, ?_⟩
+  rw [monomialGroup_two_one_eq, map_conj_monomialGroup]
+  ext g
+  simp only [mem_monomialGroup, OrthonormalBasis.map_apply, LinearIsometryEquiv.trans_apply,
+    OrthonormalBasis.repr_self, OrthonormalBasis.repr_symm_single]
+
+end Exceptional
 
 end ComplexReflectionGroup
