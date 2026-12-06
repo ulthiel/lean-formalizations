@@ -24,6 +24,7 @@ public import Ulthiel.ComplexReflectionGroup.DPlusLattice
 public import Ulthiel.ComplexReflectionGroup.DThetaLattice
 public import Ulthiel.ComplexReflectionGroup.Extensions
 public import Ulthiel.ComplexReflectionGroup.FourSystems
+public import Ulthiel.ComplexReflectionGroup.FiveExistence
 public import Ulthiel.ComplexReflectionGroup.FiveSystems
 public import Ulthiel.ComplexReflectionGroup.HigherRank
 public import Ulthiel.ComplexReflectionGroup.Imprimitive
