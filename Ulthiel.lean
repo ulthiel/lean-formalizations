@@ -28,6 +28,7 @@ public import Ulthiel.ComplexReflectionGroup.FiveExistence
 public import Ulthiel.ComplexReflectionGroup.FiveSystems
 public import Ulthiel.ComplexReflectionGroup.HigherRank
 public import Ulthiel.ComplexReflectionGroup.Imprimitive
+public import Ulthiel.ComplexReflectionGroup.J3Existence
 public import Ulthiel.ComplexReflectionGroup.Lattice
 public import Ulthiel.ComplexReflectionGroup.LineGroups
 public import Ulthiel.ComplexReflectionGroup.LineSystem
@@ -38,6 +39,7 @@ public import Ulthiel.ComplexReflectionGroup.PrimitiveRankThree
 public import Ulthiel.ComplexReflectionGroup.RankTwoGroups
 public import Ulthiel.ComplexReflectionGroup.RankTwoExistence
 public import Ulthiel.ComplexReflectionGroup.RealThreeSystems
+public import Ulthiel.ComplexReflectionGroup.TernaryExistence
 public import Ulthiel.ComplexReflectionGroup.TernarySystems
 public import Ulthiel.ComplexReflectionGroup.ThreeSystems
 public import Ulthiel.TensorCategory.Center

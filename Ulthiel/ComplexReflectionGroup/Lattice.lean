@@ -71,13 +71,14 @@ theorem isStarClosed_latticeLines (hΛ : IsIntegralLattice O Λ) :
   · rw [LinearIsometryEquiv.inner_map_map, huu]
 
 /-- If every positive real element of `O` is at least `1`, an integral lattice over `O` has
-only finitely many roots: distinct roots have distance at least `1`, and the roots lie in a
-compact ball. -/
-theorem finite_latticeRoots (hΛ : IsIntegralLattice O Λ)
-    (hO : ∀ z ∈ O, ∀ r : ℝ, (r : ℂ) = z → 0 < r → 1 ≤ r) : (latticeRoots Λ).Finite := by
-  -- Distinct roots have distance at least `1`.
-  have hsep : ∀ u ∈ latticeRoots Λ, ∀ v ∈ latticeRoots Λ, u ≠ v → 1 ≤ ‖u - v‖ := by
-    rintro u ⟨huΛ, -⟩ v ⟨hvΛ, -⟩ huv
+only finitely many vectors of a given norm: distinct lattice vectors have distance at least `1`,
+and these vectors lie in a compact ball. -/
+theorem finite_of_inner_self_eq (hΛ : IsIntegralLattice O Λ)
+    (hO : ∀ z ∈ O, ∀ r : ℝ, (r : ℂ) = z → 0 < r → 1 ≤ r) (c : ℝ) :
+    {v | v ∈ Λ ∧ inner ℂ v v = (c : ℂ)}.Finite := by
+  -- Distinct lattice vectors have distance at least `1`.
+  have hsep : ∀ u ∈ Λ, ∀ v ∈ Λ, u ≠ v → 1 ≤ ‖u - v‖ := by
+    intro u huΛ v hvΛ huv
     have hmem := hΛ.inner_mem _ (hΛ.sub_mem huΛ hvΛ) _ (hΛ.sub_mem huΛ hvΛ)
     rw [inner_self_eq_norm_sq_to_K] at hmem
     have hpos : 0 < ‖u - v‖ ^ 2 := by
@@ -85,16 +86,17 @@ theorem finite_latticeRoots (hΛ : IsIntegralLattice O Λ)
       positivity
     have h1 := hO _ hmem (‖u - v‖ ^ 2) (by push_cast; rfl) hpos
     nlinarith [norm_nonneg (u - v)]
-  -- The roots lie in the closed ball of radius `2`.
-  have hball : latticeRoots Λ ⊆ Metric.closedBall 0 2 := by
+  -- The vectors lie in a closed ball.
+  have hball : {v | v ∈ Λ ∧ inner ℂ v v = (c : ℂ)} ⊆ Metric.closedBall 0 (|c| + 1) := by
     rintro v ⟨-, hvv⟩
-    have : ‖v‖ ^ 2 = 2 := by rw [← inner_self_eq_norm_sq (𝕜 := ℂ), hvv]; simp
+    have : ‖v‖ ^ 2 = c := by
+      have h := inner_self_eq_norm_sq (𝕜 := ℂ) v; rw [hvv] at h; simpa using h.symm
     rw [Metric.mem_closedBall, dist_zero_right]
-    nlinarith [norm_nonneg v]
-  obtain ⟨t, -, htfin, htcover⟩ :=
-    finite_cover_balls_of_compact (isCompact_closedBall (0 : V) 2) (by norm_num : (0 : ℝ) < 1 / 2)
-  -- Choosing for each root a center of a ball containing it is injective.
-  have hcenter : ∀ v ∈ latticeRoots Λ, ∃ x ∈ t, v ∈ Metric.ball x (1 / 2) := fun v hv => by
+    nlinarith [norm_nonneg v, abs_nonneg c, le_abs_self c]
+  obtain ⟨t, -, htfin, htcover⟩ := finite_cover_balls_of_compact
+    (isCompact_closedBall (0 : V) (|c| + 1)) (by norm_num : (0 : ℝ) < 1 / 2)
+  have hcenter : ∀ v ∈ {v | v ∈ Λ ∧ inner ℂ v v = (c : ℂ)}, ∃ x ∈ t,
+      v ∈ Metric.ball x (1 / 2) := fun v hv => by
     have := htcover (hball hv)
     simpa using this
   choose! g hgt hgv using hcenter
@@ -102,7 +104,7 @@ theorem finite_latticeRoots (hΛ : IsIntegralLattice O Λ)
   · rintro _ ⟨v, hv, rfl⟩; exact hgt v hv
   · intro u hu v hv huv
     by_contra hne
-    have h1 := hsep u hu v hv hne
+    have h1 := hsep u hu.1 v hv.1 hne
     have hu' := hgv u hu
     have hv' := hgv v hv
     rw [Metric.mem_ball] at hu' hv'
@@ -113,6 +115,13 @@ theorem finite_latticeRoots (hΛ : IsIntegralLattice O Λ)
         _ < 1 / 2 + 1 / 2 := add_lt_add hu' hv'
         _ = 1 := by norm_num
     linarith
+
+/-- An integral lattice over a ring whose positive real elements are at least `1` has finitely
+many roots. -/
+theorem finite_latticeRoots (hΛ : IsIntegralLattice O Λ)
+    (hO : ∀ z ∈ O, ∀ r : ℝ, (r : ℂ) = z → 0 < r → 1 ≤ r) : (latticeRoots Λ).Finite := by
+  have := finite_of_inner_self_eq hΛ hO 2
+  simpa [latticeRoots] using this
 
 section KSystems
 
@@ -180,28 +189,37 @@ theorem orderOf_lineReflection_mul_of_inner_self_eq_two {a b : V}
     · right; rw [h]; ring
 
 omit [FiniteDimensional ℂ V] in
-/-- Cauchy–Schwarz for vectors of norm `√2`: `|(a, b)|² ≤ 4`, with equality only if `a` and `b`
+/-- Cauchy–Schwarz for vectors of norm `√r`: `|(a, b)|² ≤ r²`, with equality only if `a` and `b`
 span the same line. -/
-theorem norm_inner_sq_le_four {a b : V} (ha : inner ℂ a a = (2 : ℂ)) (hb : inner ℂ b b = (2 : ℂ)) :
-    ‖inner ℂ a b‖ ^ 2 ≤ 4 ∧ (‖inner ℂ a b‖ ^ 2 = 4 → (ℂ ∙ a) = ℂ ∙ b) := by
-  have hn : ∀ v : V, inner ℂ v v = (2 : ℂ) → ‖v‖ ^ 2 = 2 := fun v hv => by
+theorem norm_inner_sq_le_sq {r : ℝ} (hr : 0 < r) {a b : V} (ha : inner ℂ a a = (r : ℂ))
+    (hb : inner ℂ b b = (r : ℂ)) :
+    ‖inner ℂ a b‖ ^ 2 ≤ r ^ 2 ∧ (‖inner ℂ a b‖ ^ 2 = r ^ 2 → (ℂ ∙ a) = ℂ ∙ b) := by
+  have hn : ∀ v : V, inner ℂ v v = (r : ℂ) → ‖v‖ ^ 2 = r := fun v hv => by
     have := congrArg Complex.re hv
     rw [inner_self_eq_norm_sq_to_K] at this
     simpa [← Complex.ofReal_pow] using this
   have ha' := hn a ha
   have hb' := hn b hb
-  have hab : ‖a‖ * ‖b‖ = 2 := by
+  have hab : ‖a‖ * ‖b‖ = r := by
     rw [← Real.sqrt_sq (norm_nonneg a), ← Real.sqrt_sq (norm_nonneg b), ha', hb',
-      ← Real.sqrt_mul (by norm_num)]
-    rw [show (2 : ℝ) * 2 = 2 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
+      ← Real.sqrt_mul hr.le, ← sq, Real.sqrt_sq hr.le]
   have hcs := norm_inner_le_norm (𝕜 := ℂ) a b
   refine ⟨by nlinarith [norm_nonneg (inner ℂ a b)], fun h => ?_⟩
   have h2 : ‖inner ℂ a b‖ = ‖a‖ * ‖b‖ := by
     rw [hab]; nlinarith [norm_nonneg (inner ℂ a b)]
-  have ha0 : a ≠ 0 := by rintro rfl; simp at ha
-  have hb0 : b ≠ 0 := by rintro rfl; simp at hb
-  obtain ⟨r, hr, rfl⟩ := (norm_inner_eq_norm_iff ha0 hb0).mp h2
-  exact (Submodule.span_singleton_smul_eq (IsUnit.mk0 _ hr) a).symm
+  have ha0 : a ≠ 0 := by rintro rfl; simp at ha; exact hr.ne' (by exact_mod_cast ha.symm)
+  have hb0 : b ≠ 0 := by rintro rfl; simp at hb; exact hr.ne' (by exact_mod_cast hb.symm)
+  obtain ⟨s, hs, rfl⟩ := (norm_inner_eq_norm_iff ha0 hb0).mp h2
+  exact (Submodule.span_singleton_smul_eq (IsUnit.mk0 _ hs) a).symm
+
+omit [FiniteDimensional ℂ V] in
+/-- Cauchy–Schwarz for vectors of norm `√2`: `|(a, b)|² ≤ 4`, with equality only if `a` and `b`
+span the same line. -/
+theorem norm_inner_sq_le_four {a b : V} (ha : inner ℂ a a = (2 : ℂ)) (hb : inner ℂ b b = (2 : ℂ)) :
+    ‖inner ℂ a b‖ ^ 2 ≤ 4 ∧ (‖inner ℂ a b‖ ^ 2 = 4 → (ℂ ∙ a) = ℂ ∙ b) := by
+  have := norm_inner_sq_le_sq (r := 2) (by norm_num) (a := a) (b := b) (by simpa using ha)
+    (by simpa using hb)
+  norm_num at this; exact this
 
 /-- The line system of an integral lattice is a `k`-system as soon as, for all roots `a`, `b`,
 some power `(r_a r_b)^m` with `0 < m ≤ k` is `1`, and `r_a r_b` has order `k` for some pair. -/

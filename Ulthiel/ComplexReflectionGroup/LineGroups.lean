@@ -113,16 +113,17 @@ theorem isReflection_lineReflection {ℓ : Submodule ℂ V} (hℓ : finrank ℂ 
   · rw [pow_two]; nth_rewrite 1 [← lineReflection_inv]; exact inv_mul_cancel _
   · rw [range_one_sub_lineReflection hℓ, hℓ]
 
-/-- **`W(L)` acts irreducibly** if `L` is indecomposable and spans `V`. -/
-theorem isIrreducible_lineReflectionGroup (hsys : IsLineSystem L) (hind : ¬ IsDecomposable L)
-    (hspan : sSup L = ⊤) :
-    IsIrreducible (linMaps (lineReflectionGroup L : Set (V ≃ₗᵢ[ℂ] V))) := by
+/-- A group containing, for each line of an indecomposable set `L` spanning `V`, a reflection
+with this line acts irreducibly. -/
+theorem isIrreducible_of_forall_exists_reflection {G : Subgroup (V ≃ₗᵢ[ℂ] V)}
+    (hind : ¬ IsDecomposable L) (hspan : sSup L = ⊤)
+    (hr : ∀ ℓ ∈ L, ∃ r ∈ G, IsReflection (linMap r) ∧ LinearMap.range (1 - linMap r) = ℓ) :
+    IsIrreducible (linMaps (G : Set (V ≃ₗᵢ[ℂ] V))) := by
   intro E hE
   have hgen : ∀ ℓ ∈ L, ℓ ≤ E ∨ ℓ ⟂ E := fun ℓ hℓ => by
-    have hmem : lineReflection ℓ ∈ lineReflectionGroup L := Subgroup.subset_closure ⟨ℓ, hℓ, rfl⟩
-    have := le_or_isOrtho_of_map_le (isReflection_lineReflection (hsys ℓ hℓ))
-      (hE _ ⟨_, hmem, rfl⟩)
-    rwa [range_one_sub_lineReflection (hsys ℓ hℓ)] at this
+    obtain ⟨r, hrG, hr, hrℓ⟩ := hr ℓ hℓ
+    have := le_or_isOrtho_of_map_le hr (hE _ ⟨_, hrG, rfl⟩)
+    rwa [hrℓ] at this
   by_cases hA : ∃ ℓ ∈ L, ℓ ≤ E
   · by_cases hB : ∃ ℓ ∈ L, ¬ ℓ ≤ E
     · exfalso
@@ -143,6 +144,14 @@ theorem isIrreducible_lineReflectionGroup (hsys : IsLineSystem L) (hind : ¬ IsD
     have : (⊤ : Submodule ℂ V) ⟂ E := by
       rw [← hspan]; exact Submodule.isOrtho_sSup_left.mpr hperp
     exact (Submodule.isOrtho_top_left).mp this
+
+/-- **`W(L)` acts irreducibly** if `L` is indecomposable and spans `V`. -/
+theorem isIrreducible_lineReflectionGroup (hsys : IsLineSystem L) (hind : ¬ IsDecomposable L)
+    (hspan : sSup L = ⊤) :
+    IsIrreducible (linMaps (lineReflectionGroup L : Set (V ≃ₗᵢ[ℂ] V))) :=
+  isIrreducible_of_forall_exists_reflection hind hspan fun ℓ hℓ =>
+    ⟨_, Subgroup.subset_closure ⟨ℓ, hℓ, rfl⟩, isReflection_lineReflection (hsys ℓ hℓ),
+      range_one_sub_lineReflection (hsys ℓ hℓ)⟩
 
 /-- An isometry fixing a line commutes with the reflection in it. -/
 theorem commute_lineReflection_of_map_eq {g : V ≃ₗᵢ[ℂ] V} {ℓ : Submodule ℂ V}
