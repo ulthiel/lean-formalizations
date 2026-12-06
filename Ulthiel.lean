@@ -36,6 +36,7 @@ public import Ulthiel.ComplexReflectionGroup.LineSystem
 public import Ulthiel.ComplexReflectionGroup.LowDimension
 public import Ulthiel.ComplexReflectionGroup.MixedSystems
 public import Ulthiel.ComplexReflectionGroup.Monomial
+public import Ulthiel.ComplexReflectionGroup.MonomialCoincidences
 public import Ulthiel.ComplexReflectionGroup.PrimitiveRankThree
 public import Ulthiel.ComplexReflectionGroup.RankTwoGroups
 public import Ulthiel.ComplexReflectionGroup.RankTwoExistence

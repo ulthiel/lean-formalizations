@@ -1038,7 +1038,37 @@ ComplexReflectionGroup.le_of_hasOrthSet_dLines_simplex
 
 In Theorem 8.29 Lehrer and Taylor state that the classes are distinct up to conjugacy; here this
 is proved for the primitive groups of rank at least $3$ with invariants of their root lines, and
-for rank $2$ in the previous section. The non-conjugacy of these groups with the groups $G(m,p,n)$
-and the coincidences among the groups $G(m,p,n)$ are not formalized. The models $N_4(f,c)$ and $O_4(f,\varepsilon)$ of the classification are
+for rank $2$ in the previous section. The models $N_4(f,c)$ and $O_4(f,\varepsilon)$ of the classification are
 normalized to $c=1$ and $\varepsilon=1$ by rescaling a vector of the frame.
+
+**Theorem.** The primitive groups of rank at least $3$ of the list are not conjugate to any group
+$G(m,p,n)$, $n\ge2$, where $W(A_n)$ is taken for $n\ge4$; indeed $W(A_2)\cong G(3,3,2)$ and
+$W(A_3)\cong G(2,2,3)$ [lehrer2009unitary; proof of Theorem 8.29](@cite). For $m,m'\ge2$, $n\ge2$
+and $(m,p,n),(m',p',n)\ne(2,2,2)$, if $G(m,p,n)$ and $G(m',p',n)$ are conjugate in $U(V)$, then
+$(m,p)=(m',p')$, or $n=2$ and the groups are $G(2,1,2)$ and $G(4,4,2)$.
+
+*Proof sketch.* $G(m,p,n)$ permutes the lines of the basis vectors, so it is imprimitive, while the
+groups of the list are primitive. For $W(A_n)$, $n\ge4$, an imprimitive real line system contains
+$D_n^{(2)}$ with respect to some basis, which has $2\lfloor n/2\rfloor$ pairwise orthogonal lines,
+more than the $\lfloor (n+1)/2\rfloor$ of $A_n$.
+
+For the groups $G(m,p,n)$ put $q=m/p$. A reflection has order $2$ or an order dividing $q$, and
+for $q\ge2$ there is one of order $q$; this determines $q$ when $q\ge3$. The root lines are
+$D_n^{(m)}$ together with the coordinate lines if $q\ge2$. For unit vectors on distinct root lines,
+$|(x,y)|^2$ is at most $\cos^2(\pi/m)$, $\tfrac14$ or $\tfrac12$ (the last only with coordinate
+lines), since a nontrivial $m$-th root of unity has real part at most $\cos(2\pi/m)$, and
+$\cos^2(\pi/m)$ occurs. For $m\ge5$ it exceeds $\tfrac12$, so $m$ is determined. For $q\le2$ the
+coordinate lines are detected by the value $\tfrac12$ if $4\nmid m$ and by three lines pairwise at
+$45^\circ$ if $4\mid m$. For $m\le4$ the remaining types $(m,q)\in\{(2,1),(2,2),(3,1),(4,1),(4,2)\}$
+are separated by the value $\tfrac12$, three lines at $45^\circ$ and, for $n\ge3$, realness; for
+$n=2$ only $(2,2)$ and $(4,1)$, that is $G(2,1,2)$ and $G(4,4,2)$, remain.
+
+```lean-decl
+ComplexReflectionGroup.map_conj_ne_monomialGroup_of_isPrimGroup
+ComplexReflectionGroup.isPrimitive_aLines
+ComplexReflectionGroup.monomialGroup_eq_of_conj
+```
+
+That $G(2,1,2)$ and $G(4,4,2)$ are conjugate [lehrer2009unitary; Example 2.11 (vii)](@cite) is
+not formalized.
 

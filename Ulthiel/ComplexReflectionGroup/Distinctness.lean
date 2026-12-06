@@ -227,11 +227,11 @@ theorem not_pair45_PP {c : ℂ} (hc : c ^ 4 = 1) {η η' : Fin 4 → ℂ} (hη :
   exact conj_mul_of_pow_four hc
 
 omit hf in
-theorem conj_ratio {ζ₁ ζ₂ ζ₃ : ℂ} (h1 : ζ₁ ^ 4 = 1) (h12 : starRingEnd ℂ ζ₁ * ζ₂ = Complex.I ∨
+theorem conj_ratio {ζ₁ ζ₂ ζ₃ : ℂ} (hc : starRingEnd ℂ ζ₁ * ζ₁ = 1)
+    (h12 : starRingEnd ℂ ζ₁ * ζ₂ = Complex.I ∨
     starRingEnd ℂ ζ₁ * ζ₂ = -Complex.I) (h13 : starRingEnd ℂ ζ₁ * ζ₃ = Complex.I ∨
     starRingEnd ℂ ζ₁ * ζ₃ = -Complex.I) (h23 : starRingEnd ℂ ζ₂ * ζ₃ = Complex.I ∨
     starRingEnd ℂ ζ₂ * ζ₃ = -Complex.I) : False := by
-  have hc := conj_mul_of_pow_four h1
   have key : starRingEnd ℂ ζ₂ * ζ₃ = starRingEnd ℂ (starRingEnd ℂ ζ₁ * ζ₂) *
       (starRingEnd ℂ ζ₁ * ζ₃) := by
     simp only [map_mul, Complex.conj_conj]
@@ -256,7 +256,7 @@ theorem not_has45Triple_n4Model {c : ℂ} (hc : c ^ 4 = 1) : ¬ Has45Triple (n4M
     obtain ⟨rfl, rfl, r1⟩ := pair45_DD hf hab hab' hζ hζ' hxy
     obtain ⟨rfl, rfl, r2⟩ := pair45_DD hf hab hab'' hζ hζ'' hxz
     obtain ⟨-, -, r3⟩ := pair45_DD hf hab hab'' hζ' hζ'' hyz
-    exact conj_ratio hζ r1 r2 r3
+    exact conj_ratio (conj_mul_of_pow_four hζ) r1 r2 r3
   · -- `D`, `D`, pattern
     obtain ⟨rfl, rfl, r1⟩ := pair45_DD hf hab hab' hζ hζ' hxy
     have e1 := pair45_DP hf hab.ne hζ hη'' hxz
@@ -870,6 +870,39 @@ end Normalization
 
 end Models
 
+/-- A frame in which `N₄(g, c)` is `N₄(f', 1)`. -/
+theorem exists_n4_frame [FiniteDimensional ℂ V] {g : Fin 4 → V} (hg : Orthonormal ℂ g)
+    (hspan : Submodule.span ℂ (Set.range g) = ⊤) {c : ℂ} (hc : c ^ 4 = 1) :
+    ∃ f' : Fin 4 → V, Orthonormal ℂ f' ∧ Submodule.span ℂ (Set.range f') = ⊤ ∧
+      n4Model g c = n4Model f' 1 := by
+  set d : Fin 4 → ℂ := fun i => if i = 0 then c else 1
+  have hd1 : ∀ i, starRingEnd ℂ (d i) * d i = 1 := fun i => by
+    simp only [d]; split_ifs
+    · exact conj_mul_of_pow_four hc
+    · simp
+  have hd0 : ∀ i, d i ≠ 0 := fun i h => by have := hd1 i; rw [h, mul_zero] at this; simp at this
+  exact ⟨_, orthonormal_smul_units hg hd1, by rw [span_smul_eq hd0, hspan],
+    (n4Model_normalize hc).symm⟩
+
+/-- A frame in which `O₄(g, ε)` is the line system of the lattice `O₄`. -/
+theorem exists_o4_frame [FiniteDimensional ℂ V] {g : Fin 4 → V} (hg : Orthonormal ℂ g)
+    (hspan : Submodule.span ℂ (Set.range g) = ⊤) {ε : ℂ} (hε : ε ^ 2 = 1) :
+    ∃ f' : Fin 4 → V, Orthonormal ℂ f' ∧ Submodule.span ℂ (Set.range f') = ⊤ ∧
+      o4Model g ε = latticeLines (o4Lattice f') := by
+  have hε' : (ε - 1) * (ε + 1) = 0 := by linear_combination hε
+  rcases mul_eq_zero.mp hε' with h | h
+  · rw [sub_eq_zero.mp h]; exact ⟨g, hg, hspan, o4Model_eq_latticeLines hg⟩
+  · set d : Fin 4 → ℂ := fun i => if i = 0 then Complex.I else 1
+    have hd1 : ∀ i, starRingEnd ℂ (d i) * d i = 1 := fun i => by
+      simp only [d]; split_ifs
+      · rw [Complex.conj_I]; simp
+      · simp
+    have hd0 : ∀ i, d i ≠ 0 := fun i h => by
+      have := hd1 i; rw [h, mul_zero] at this; simp at this
+    refine ⟨_, orthonormal_smul_units hg hd1, by rw [span_smul_eq hd0, hspan], ?_⟩
+    rw [eq_neg_of_add_eq_zero_left h, ← o4Model_normalize]
+    exact o4Model_eq_latticeLines (orthonormal_smul_units hg hd1)
+
 section Final
 
 variable [FiniteDimensional ℂ V]
@@ -1036,7 +1069,7 @@ theorem realizes_lineGroup {L : Set (Submodule ℂ V)} (hsys : IsLineSystem L) {
   refine ⟨hdim, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · rw [ho3]; simp [not_hasReflOfOrder_three hsys]
   · rw [ho2]; simpa using hasReflOfOrder_two hsys hℓ
-  all_goals rw [hroot]; assumption
+  all_goals rwa [hroot]
 
 theorem realizes_reflGroup {T D : Set (Submodule ℂ V)} {s : Sig}
     (ho3 : HasReflOfOrder (reflGroup T D) 3) (ho3s : s.o3 = true)
@@ -1177,16 +1210,7 @@ theorem realizes_of_isPrimGroup {G : Subgroup (V ≃ₗᵢ[ℂ] V)} {t : PrimTyp
       (fun _ h => by cases h) (fun _ h => by cases h) (fun _ h => by cases h)
   · -- `N₄`
     obtain ⟨g, hg, hspan, c, hc, rfl⟩ := hG
-    set d : Fin 4 → ℂ := fun i => if i = 0 then c else 1
-    have hd1 : ∀ i, starRingEnd ℂ (d i) * d i = 1 := fun i => by
-      simp only [d]; split_ifs
-      · exact conj_mul_of_pow_four hc
-      · simp
-    have hd0 : ∀ i, d i ≠ 0 := fun i h => by have := hd1 i; rw [h, mul_zero] at this; simp at this
-    have hf' := orthonormal_smul_units hg hd1
-    have hspan' : Submodule.span ℂ (Set.range fun i => d i • g i) = ⊤ := by
-      rw [span_smul_eq hd0, hspan]
-    have hmodel : n4Model g c = n4Model (fun i => d i • g i) 1 := (n4Model_normalize hc).symm
+    obtain ⟨f', hf', hspan', hmodel⟩ := exists_n4_frame hg hspan hc
     have hD : ∀ {a b : Fin 4} {ζ : ℂ}, a ≠ b → ζ ^ 4 = 1 → ℂ ∙ (g a - ζ • g b) ∈ n4Model g c :=
       fun hab hζ => Or.inl ⟨_, _, hab, _, hζ, rfl⟩
     refine realizes_lineGroup (hmodel ▸ (isKSystem_n4Model hf').1)
@@ -1203,22 +1227,7 @@ theorem realizes_of_isPrimGroup {G : Subgroup (V ≃ₗᵢ[ℂ] V)} {t : PrimTyp
       exact iff_of_false (not_has45Triple_n4Model hg hc) (by simp)
   · -- `O₄`
     obtain ⟨g, hg, hspan, ε, hε, rfl⟩ := hG
-    -- A frame in which `O₄(g, ε)` is the lattice system.
-    obtain ⟨f', hf', hspan', hmodel⟩ : ∃ f' : Fin 4 → V, Orthonormal ℂ f' ∧
-        Submodule.span ℂ (Set.range f') = ⊤ ∧ o4Model g ε = latticeLines (o4Lattice f') := by
-      have hε' : (ε - 1) * (ε + 1) = 0 := by linear_combination hε
-      rcases mul_eq_zero.mp hε' with h | h
-      · rw [sub_eq_zero.mp h]; exact ⟨g, hg, hspan, o4Model_eq_latticeLines hg⟩
-      · set d : Fin 4 → ℂ := fun i => if i = 0 then Complex.I else 1
-        have hd1 : ∀ i, starRingEnd ℂ (d i) * d i = 1 := fun i => by
-          simp only [d]; split_ifs
-          · rw [Complex.conj_I]; simp
-          · simp
-        have hd0 : ∀ i, d i ≠ 0 := fun i h => by
-          have := hd1 i; rw [h, mul_zero] at this; simp at this
-        refine ⟨_, orthonormal_smul_units hg hd1, by rw [span_smul_eq hd0, hspan], ?_⟩
-        rw [eq_neg_of_add_eq_zero_left h, ← o4Model_normalize]
-        exact o4Model_eq_latticeLines (orthonormal_smul_units hg hd1)
+    obtain ⟨f', hf', hspan', hmodel⟩ := exists_o4_frame hg hspan hε
     have hD : ∀ {a b : Fin 4} {ζ : ℂ}, a ≠ b → ζ ^ 4 = 1 → ℂ ∙ (g a - ζ • g b) ∈ o4Model g ε :=
       fun hab hζ => Or.inl (Or.inl ⟨_, _, hab, _, hζ, rfl⟩)
     refine realizes_lineGroup (hmodel ▸ isLineSystem_latticeLines)
@@ -1291,5 +1300,238 @@ theorem primType_eq_of_conj {G G' : Subgroup (V ≃ₗᵢ[ℂ] V)} {t t' : PrimT
   exact not_compat _ hne (compat_of_realizes r (realizes_of_isPrimGroup hG'))
 
 end Final
+
+section Imprimitive
+
+variable [FiniteDimensional ℂ V]
+
+/-! ### Primitive groups are not conjugate to the groups `G(m, p, n)` -/
+
+omit [FiniteDimensional ℂ V] in
+/-- Conjugating `G(m, p, n)` by `u` gives `G(m, p, n)` with respect to the basis `u b`. -/
+theorem map_conj_monomialGroup {ι : Type*} [Fintype ι] (u : V ≃ₗᵢ[ℂ] V)
+    (b : OrthonormalBasis ι ℂ V) (m p : ℕ) :
+    (monomialGroup b m p).map (MulAut.conj u).toMonoidHom = monomialGroup (b.map u) m p := by
+  ext g; rw [Subgroup.mem_map]; constructor
+  · rintro ⟨h, hh, rfl⟩
+    obtain ⟨σ, θ, hθ, hp, hb⟩ := mem_monomialGroup.mp hh
+    refine mem_monomialGroup.mpr ⟨σ, θ, hθ, hp, fun i => ?_⟩
+    rw [conj_toMonoidHom_apply, OrthonormalBasis.map_apply, OrthonormalBasis.map_apply]
+    simp [hb]
+  · intro hg
+    obtain ⟨σ, θ, hθ, hp, hb⟩ := mem_monomialGroup.mp hg
+    refine ⟨u⁻¹ * g * u, mem_monomialGroup.mpr ⟨σ, θ, hθ, hp, fun i => ?_⟩, ?_⟩
+    · have := hb i
+      rw [OrthonormalBasis.map_apply, OrthonormalBasis.map_apply] at this
+      simp [this]
+    · rw [conj_toMonoidHom_apply]; group
+
+omit [FiniteDimensional ℂ V] in
+/-- A primitive group is not conjugate to a group `G(m, p, n)`, `n ≥ 2`: these permute the lines
+of the basis vectors. -/
+theorem map_conj_ne_monomialGroup {G : Subgroup (V ≃ₗᵢ[ℂ] V)}
+    (hG : IsPrimitive (linMaps (G : Set (V ≃ₗᵢ[ℂ] V)))) (u : V ≃ₗᵢ[ℂ] V) {ι : Type*} [Fintype ι]
+    (hι : 1 < Fintype.card ι) (b : OrthonormalBasis ι ℂ V) (m p : ℕ) :
+    G.map (MulAut.conj u).toMonoidHom ≠ monomialGroup b m p := by
+  intro h
+  have hG' : G = monomialGroup (b.map u⁻¹) m p := by
+    rw [← map_conj_monomialGroup, ← h, map_conj_symm]
+  apply hG
+  rw [hG']
+  exact isImprimitive_iff.mpr ⟨_, isSystemOfImprimitivity_monomialGroup _ m p hι⟩
+
+section ALines
+
+variable {n : ℕ} {b : Fin (n + 1) → V} (hb : IsSimplex b)
+include hb
+
+omit [FiniteDimensional ℂ V] hb in
+theorem finite_aLines : (dLines b 1).Finite := by
+  refine ((Set.finite_univ (α := Fin (n + 1) × Fin (n + 1))).image
+    (fun q => ℂ ∙ (b q.1 - (1 : ℂ) • b q.2))).subset ?_
+  rintro _ ⟨i, j, -, ζ, hζ, rfl⟩
+  rw [pow_one] at hζ; subst hζ
+  exact ⟨(i, j), Set.mem_univ _, rfl⟩
+
+omit [FiniteDimensional ℂ V] in
+theorem sSup_aLines (hspan : Submodule.span ℂ (Set.range b) = ⊤) : sSup (dLines b 1) = ⊤ := by
+  refine eq_top_iff.mpr (hspan ▸ Submodule.span_le.mpr ?_)
+  rintro _ ⟨i, rfl⟩
+  -- `(n + 1) b i = ∑ j (b i - b j)`, as `∑ b j = 0`.
+  have hsum : ((n + 1 : ℕ) : ℂ) • b i = ∑ j, (b i - (1 : ℂ) • b j) := by
+    rw [Finset.sum_sub_distrib, Finset.sum_const, Finset.card_univ, Fintype.card_fin,
+      ← Nat.cast_smul_eq_nsmul ℂ]
+    simp [hb.sum_eq_zero]
+  have hmem : ((n + 1 : ℕ) : ℂ) • b i ∈ sSup (dLines b 1) := by
+    rw [hsum]
+    refine Submodule.sum_mem _ fun j _ => ?_
+    by_cases hij : i = j
+    · subst hij; simp
+    · exact le_sSup (show ℂ ∙ (b i - (1 : ℂ) • b j) ∈ dLines b 1 from
+        ⟨i, j, hij, 1, one_pow 1, rfl⟩)
+        (Submodule.mem_span_singleton_self _)
+  have := Submodule.smul_mem _ (((n + 1 : ℕ) : ℂ)⁻¹) hmem
+  rwa [smul_smul, inv_mul_cancel₀ (by exact_mod_cast Nat.succ_ne_zero n), one_smul] at this
+
+omit [FiniteDimensional ℂ V] in
+/-- `A_n` is indecomposable: every line meets `ℂ (b 0 - b 1)` or a line `ℂ (b 0 - b i)`
+non-orthogonally, and these meet `ℂ (b 0 - b 1)`. -/
+theorem not_isDecomposable_aLines (hn : 1 ≤ n) : ¬ IsDecomposable (dLines b 1) := by
+  let i0 : Fin (n + 1) := 0
+  let i1 : Fin (n + 1) := ⟨1, by omega⟩
+  have h01 : i0 ≠ i1 := fun h => by simp [i0, i1, Fin.ext_iff] at h
+  have mem : ∀ k l, k ≠ l → ℂ ∙ (b k - (1 : ℂ) • b l) ∈ dLines b 1 :=
+    fun k l hkl => ⟨k, l, hkl, 1, one_pow 1, rfl⟩
+  have orth : ∀ i j k l : Fin (n + 1), (ℂ ∙ (b i - (1 : ℂ) • b j)) ⟂ (ℂ ∙ (b k - (1 : ℂ) • b l)) ↔
+      ((if k = i then (1 : ℂ) else 0) - (if k = j then 1 else 0) - (if l = i then 1 else 0) +
+        (if l = j then 1 else 0)) = 0 := fun i j k l => by
+    rw [isOrtho_iff_inner, one_smul, one_smul, hb.inner_sub_sub]
+  rintro ⟨A, B, hAB, hdisj, ⟨a, ha⟩, ⟨c, hc⟩, horth⟩
+  have hmem : ∀ ℓ, ℓ ∈ dLines b 1 ↔ ℓ ∈ A ∨ ℓ ∈ B := fun ℓ => by rw [← hAB]; rfl
+  have same : ∀ ℓ ℓ', ℓ ∈ dLines b 1 → ℓ' ∈ dLines b 1 → ¬ ℓ ⟂ ℓ' → (ℓ ∈ A ↔ ℓ' ∈ A) := by
+    intro ℓ ℓ' hℓ hℓ' hno
+    constructor
+    · intro hA
+      rcases (hmem ℓ').mp hℓ' with h | h
+      · exact h
+      · exact absurd (horth ℓ hA ℓ' h) hno
+    · intro hA
+      rcases (hmem ℓ).mp hℓ with h | h
+      · exact h
+      · exact absurd (horth ℓ' hA ℓ h).symm hno
+  have key : ∀ ℓ ∈ dLines b 1, (ℓ ∈ A ↔ ℂ ∙ (b i0 - (1 : ℂ) • b i1) ∈ A) := by
+    rintro _ ⟨i, j, hij, ζ, hζ, rfl⟩
+    rw [pow_one] at hζ; subst hζ
+    by_cases hi : i = i0 ∨ i = i1
+    · refine same _ _ (mem i j hij) (mem i0 i1 h01) ?_
+      rw [orth]
+      rcases hi with rfl | rfl
+      · by_cases hj : j = i1
+        · subst hj; simp [h01, h01.symm]
+        · simp [hij, Ne.symm hj, h01.symm]
+      · by_cases hj : j = i0
+        · subst hj; simp [h01, h01.symm]; norm_num
+        · simp [hij, Ne.symm hj, h01]
+    · push Not at hi
+      have hm := mem i0 i (Ne.symm hi.1)
+      rw [same _ _ (mem i j hij) hm (by
+        rw [orth]; by_cases hj : j = i0
+        · subst hj; simp [hi.1, Ne.symm hi.1] ; norm_num
+        · simp [Ne.symm hi.1, Ne.symm hj, hij])]
+      refine same _ _ hm (mem i0 i1 h01) ?_
+      rw [orth]; simp [Ne.symm hi.1, Ne.symm hi.2, h01.symm]
+  have hcA : c ∈ A := (key c ((hmem c).mpr (Or.inr hc))).mpr
+    ((key a ((hmem a).mpr (Or.inl ha))).mp ha)
+  exact Set.disjoint_left.mp hdisj hcA hc
+
+end ALines
+
+omit [FiniteDimensional ℂ V] in
+/-- `D_N^{(2)}` contains `2 ⌊N/2⌋` pairwise orthogonal lines `g_{2i} ± g_{2i+1}`. -/
+theorem hasOrthSet_dLines_two {N : ℕ} {g : Fin N → V} (hg : Orthonormal ℂ g) :
+    HasOrthSet (N / 2 * 2) (dLines g 2) := by
+  let a : Fin (N / 2) → Fin N := fun k => ⟨2 * k, by omega⟩
+  let c : Fin (N / 2) → Fin N := fun k => ⟨2 * k + 1, by omega⟩
+  let s : Fin 2 → ℂ := ![1, -1]
+  let y : Fin (N / 2) × Fin 2 → V := fun q => g (a q.1) - s q.2 • g (c q.1)
+  have hac : ∀ k, a k ≠ c k := fun k h => by simp [a, c, Fin.ext_iff] at h
+  have hs : ∀ t, s t ^ 2 = 1 := fun t => by fin_cases t <;> simp [s]
+  have hs1 : ∀ t, ‖s t‖ = 1 := fun t => norm_eq_one_of_pow (by norm_num) (hs t)
+  have hn : ∀ x z : Fin (N / 2), x ≠ z → a x ≠ a z ∧ a x ≠ c z ∧ c x ≠ a z ∧ c x ≠ c z := by
+    intro x z hxz
+    have hv : x.val ≠ z.val := fun h => hxz (Fin.ext h)
+    refine ⟨fun h => ?_, fun h => ?_, fun h => ?_, fun h => ?_⟩ <;>
+      simp [a, c, Fin.ext_iff] at h
+    all_goals omega
+  have hy : ∀ q q', q ≠ q' → inner ℂ (y q) (y q') = 0 := by
+    rintro ⟨k1, k2⟩ ⟨l1, l2⟩ hq
+    simp only [y]
+    rw [inner_dvec hg]
+    by_cases e : k1 = l1
+    · subst e
+      have h2 : k2 ≠ l2 := fun h => hq (by rw [h])
+      rw [ite_eq_left rfl, ite_eq_right (hac k1), ite_eq_right (hac k1).symm, ite_eq_left rfl]
+      fin_cases k2 <;> fin_cases l2 <;> simp_all [s]
+    · obtain ⟨n1, n2, n3, n4⟩ := hn k1 l1 e
+      simp [n1, n2, n3, n4]
+  refine ⟨y ∘ finProdFinEquiv.symm, fun k => ⟨_, _, hac _, _, hs _, rfl⟩, fun k h => ?_,
+    fun k l hkl => hy _ _ fun h => hkl (finProdFinEquiv.symm.injective h)⟩
+  have := inner_dvec_self hg (hac (finProdFinEquiv.symm k).1) (hs1 (finProdFinEquiv.symm k).2)
+  simp only [Function.comp_apply, y] at h
+  rw [h, inner_zero_left] at this; norm_num at this
+
+/-- `W(A_n)` is primitive for `n ≥ 4`: otherwise `A_n` would contain `D_n^{(2)}`, which has
+`2 ⌊n/2⌋ > (n + 1)/2` pairwise orthogonal lines. -/
+theorem isPrimitive_aLines {n : ℕ} {b : Fin (n + 1) → V} (hb : IsSimplex b) (hn : 4 ≤ n)
+    (hspan : Submodule.span ℂ (Set.range b) = ⊤) :
+    IsPrimitive (linMaps (lineReflectionGroup (dLines b 1) : Set (V ≃ₗᵢ[ℂ] V))) := fun himp => by
+  have hd := finrank_of_simplex hb hspan
+  have hK := isKSystem_aLines hb (by omega)
+  obtain ⟨b', hD, -⟩ := bLines_of_imprimitive_of_isRealSet (finite_aLines (b := b)) hK.1 hK.2.1
+    (not_isDecomposable_aLines hb (by omega)) (sSup_aLines hb hspan) (by omega)
+    (isRealSet_aLines hb) himp
+  obtain ⟨x, hx, hx0, horth⟩ := hasOrthSet_dLines_two b'.orthonormal
+  have := le_of_hasOrthSet_dLines_simplex hb ⟨x, fun k => hD (hx k), hx0, horth⟩
+  rw [Fintype.card_fin, hd] at this
+  omega
+
+/-- The primitive groups of the list are primitive (`W(A_n)` for `n ≥ 4`). -/
+theorem isPrimitive_of_isPrimGroup {G : Subgroup (V ≃ₗᵢ[ℂ] V)} {t : PrimType}
+    (hG : IsPrimGroup G t) (hA : t = .A → 4 ≤ finrank ℂ V) :
+    IsPrimitive (linMaps (G : Set (V ≃ₗᵢ[ℂ] V))) := by
+  cases t
+  · obtain ⟨n, -, b, hb, hspan, rfl⟩ := hG
+    exact isPrimitive_aLines hb (finrank_of_simplex hb hspan ▸ hA rfl) hspan
+  · obtain ⟨f, hf, w, hfw, hw, hspan, rfl⟩ := hG
+    exact (isFrameModel_dPlusLattice hf hfw (by rw [hw]; push_cast; norm_num) (by norm_num)
+      (by norm_num) hspan).isPrimitive
+  · obtain ⟨f, hf, w, hfw, hw, hspan, rfl⟩ := hG
+    exact (isFrameModel_dPlusLattice hf hfw (by rw [hw]; push_cast; norm_num) (by norm_num)
+      (by norm_num) hspan).isPrimitive
+  · obtain ⟨f, hf, hspan, rfl⟩ := hG
+    exact (isFrameModel_dPlusLattice hf (fun _ => inner_zero_right _) (by simp) (by norm_num)
+      (by norm_num) (by rw [Set.union_singleton, Submodule.span_insert_zero, hspan])).isPrimitive
+  · obtain ⟨f, hf, w, hfw, hw, hspan, rfl⟩ := hG
+    exact (isFrameModel_dOmegaLattice hf hfw (by rw [hw]; push_cast; norm_num) (by norm_num)
+      (by norm_num) hspan).isPrimitive
+  · obtain ⟨f, hf, hspan, rfl⟩ := hG
+    exact (isFrameModel_dOmegaLattice hf (fun _ => inner_zero_right _) (by simp) (by norm_num)
+      (by norm_num) (by rw [Set.union_singleton, Submodule.span_insert_zero, hspan])).isPrimitive
+  · obtain ⟨g, hg, hspan, μ, hμ, rfl⟩ := hG
+    have hL : IsLamRoot μ := by rcases hμ with rfl | rfl; exacts [isLamRoot_lam, isLamRoot_conj_lam]
+    rw [j3Model_eq_latticeLines hL hg]
+    exact isPrimitive_j3 hL hg hspan
+  · obtain ⟨g, hg, hspan, rfl⟩ := hG
+    exact isPrimitive_f4Model hg hspan
+  · obtain ⟨g, hg, hspan, c, hc, rfl⟩ := hG
+    obtain ⟨f', hf', hspan', hmodel⟩ := exists_n4_frame hg hspan hc
+    rw [hmodel]; exact isPrimitive_n4Model hf' hspan'
+  · obtain ⟨g, hg, hspan, ε, hε, rfl⟩ := hG
+    obtain ⟨f', hf', hspan', hmodel⟩ := exists_o4_frame hg hspan hε
+    rw [hmodel]; exact isPrimitive_o4 hf' hspan'
+  · obtain ⟨h3, e0, e1, u, hst, hu, rfl⟩ := hG
+    exact isPrimitive_h3Lines hst hu h3
+      ((h3_basis_orthonormal hst hu).linearIndependent.span_eq_top_of_card_eq_finrank'
+        (by rw [Fintype.card_fin, h3]))
+  · obtain ⟨h3, e0, e1, u, hst, hu, rfl⟩ := hG
+    exact (spec_j3Lines h3 hst hu).2.2.2.2.1
+  · obtain ⟨h4, e0, e1, p0, p2, hst, h0, h2, hκ, rfl⟩ := hG
+    exact (spec_h4Lines h4 hst h0 h2 hκ).2.2.2.2.2.1
+  · obtain ⟨f, hf, hspan, rfl⟩ := hG
+    exact (spec_l3 hf hspan).2.2
+  · obtain ⟨f, hf, hspan, rfl⟩ := hG
+    exact (spec_m3 hf hspan).2.2
+  · obtain ⟨f, hf, hspan, rfl⟩ := hG
+    exact (spec_l4 hf hspan).2.2
+
+/-- **The primitive groups of rank at least three are not conjugate to the groups `G(m, p, n)`**
+(`W(A_n)` for `n ≥ 4`; `W(A₂) ≅ G(3, 3, 2)` and `W(A₃) ≅ G(2, 2, 3)`). -/
+theorem map_conj_ne_monomialGroup_of_isPrimGroup {G : Subgroup (V ≃ₗᵢ[ℂ] V)} {t : PrimType}
+    (hG : IsPrimGroup G t) (hA : t = .A → 4 ≤ finrank ℂ V) (u : V ≃ₗᵢ[ℂ] V) {ι : Type*}
+    [Fintype ι] (hι : 1 < Fintype.card ι) (b : OrthonormalBasis ι ℂ V) (m p : ℕ) :
+    G.map (MulAut.conj u).toMonoidHom ≠ monomialGroup b m p :=
+  map_conj_ne_monomialGroup (isPrimitive_of_isPrimGroup hG hA) u hι b m p
+
+end Imprimitive
 
 end ComplexReflectionGroup
