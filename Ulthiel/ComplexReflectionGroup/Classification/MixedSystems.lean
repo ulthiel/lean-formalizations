@@ -1,6 +1,6 @@
 module
 
-public import Ulthiel.ComplexReflectionGroup.TernarySystems
+public import Ulthiel.ComplexReflectionGroup.Classification.TernarySystems
 
 /-!
 # Reflections of orders two and three

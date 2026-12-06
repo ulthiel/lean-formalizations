@@ -1,6 +1,6 @@
 module
 
-public import Ulthiel.ComplexReflectionGroup.DThetaLattice
+public import Ulthiel.ComplexReflectionGroup.Classification.DThetaLattice
 
 /-!
 # The lattices `D_n^{(3)} + ℤ[ω] h` with `h = θ⁻¹ (1, …, 1) + w`

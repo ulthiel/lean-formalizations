@@ -1,6 +1,6 @@
 module
 
-public import Ulthiel.ComplexReflectionGroup.HigherRank
+public import Ulthiel.ComplexReflectionGroup.Classification.HigherRank
 
 /-!
 # The groups `W(H₃)`, `W(H₄)` and `W(J₃^{(5)})`

@@ -1,6 +1,6 @@
 module
 
-public import Ulthiel.ComplexReflectionGroup.DPlusLattice
+public import Ulthiel.ComplexReflectionGroup.Classification.DPlusLattice
 
 /-!
 # The lattices `D_n^{ℤ[ω]} + ℤ[ω] h` with `h = ½ (1, …, 1, θ) + w`

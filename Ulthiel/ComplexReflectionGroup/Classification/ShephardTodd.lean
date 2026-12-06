@@ -1,7 +1,7 @@
 module
 
-public import Ulthiel.ComplexReflectionGroup.MonomialCoincidences
-public import Ulthiel.ComplexReflectionGroup.ModelTransport
+public import Ulthiel.ComplexReflectionGroup.Classification.MonomialCoincidences
+public import Ulthiel.ComplexReflectionGroup.Classification.ModelTransport
 
 /-!
 # The classification of Shephard and Todd up to conjugacy

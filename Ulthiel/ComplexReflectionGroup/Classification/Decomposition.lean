@@ -1,6 +1,6 @@
 module
 
-public import Ulthiel.ComplexReflectionGroup.PrimitiveRankThree
+public import Ulthiel.ComplexReflectionGroup.Classification.PrimitiveRankThree
 
 /-!
 # Decomposition into irreducible reflection groups

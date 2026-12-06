@@ -1,6 +1,6 @@
 module
 
-public import Ulthiel.ComplexReflectionGroup.Decomposition
+public import Ulthiel.ComplexReflectionGroup.Classification.Decomposition
 public import Ulthiel.LinearAlgebra.UnitaryGroup.PrimitiveRankTwo
 public import Mathlib.GroupTheory.Transfer
 

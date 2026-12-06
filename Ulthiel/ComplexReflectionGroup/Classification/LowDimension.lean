@@ -1,6 +1,6 @@
 module
 
-public import Ulthiel.ComplexReflectionGroup.LineSystem
+public import Ulthiel.ComplexReflectionGroup.Classification.LineSystem
 
 /-!
 # Line systems of small dimension

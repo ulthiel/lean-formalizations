@@ -1,7 +1,7 @@
 module
 
-public import Ulthiel.ComplexReflectionGroup.Lattice
-public import Ulthiel.ComplexReflectionGroup.LowDimension
+public import Ulthiel.ComplexReflectionGroup.Classification.Lattice
+public import Ulthiel.ComplexReflectionGroup.Classification.LowDimension
 
 /-!
 # Extensions of line systems

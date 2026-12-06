@@ -1,6 +1,6 @@
 module
 
-public import Ulthiel.ComplexReflectionGroup.RankTwoGroups
+public import Ulthiel.ComplexReflectionGroup.Classification.RankTwoGroups
 
 /-!
 # Existence and distinctness of the primitive reflection groups of rank two

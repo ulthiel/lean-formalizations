@@ -1,12 +1,12 @@
 module
 
-public import Ulthiel.ComplexReflectionGroup.Decomposition
-public import Ulthiel.ComplexReflectionGroup.RankTwoGroups
-public import Ulthiel.ComplexReflectionGroup.Imprimitive
-public import Ulthiel.ComplexReflectionGroup.PrimitiveRankThree
-public import Ulthiel.ComplexReflectionGroup.RealThreeSystems
-public import Ulthiel.ComplexReflectionGroup.FourSystems
-public import Ulthiel.ComplexReflectionGroup.FiveSystems
+public import Ulthiel.ComplexReflectionGroup.Classification.Decomposition
+public import Ulthiel.ComplexReflectionGroup.Classification.RankTwoGroups
+public import Ulthiel.ComplexReflectionGroup.Classification.Imprimitive
+public import Ulthiel.ComplexReflectionGroup.Classification.PrimitiveRankThree
+public import Ulthiel.ComplexReflectionGroup.Classification.RealThreeSystems
+public import Ulthiel.ComplexReflectionGroup.Classification.FourSystems
+public import Ulthiel.ComplexReflectionGroup.Classification.FiveSystems
 public import Ulthiel.LinearAlgebra.UnitaryGroup.PrimitiveRankTwo
 
 /-!

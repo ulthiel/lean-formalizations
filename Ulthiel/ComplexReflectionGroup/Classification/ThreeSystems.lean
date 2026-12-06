@@ -1,6 +1,6 @@
 module
 
-public import Ulthiel.ComplexReflectionGroup.DOmegaLattice
+public import Ulthiel.ComplexReflectionGroup.Classification.DOmegaLattice
 
 /-!
 # The indecomposable `3`-systems

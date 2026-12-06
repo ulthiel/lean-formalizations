@@ -1,6 +1,6 @@
 module
 
-public import Ulthiel.ComplexReflectionGroup.FourSystems
+public import Ulthiel.ComplexReflectionGroup.Classification.FourSystems
 
 /-!
 # The indecomposable `5`-systems

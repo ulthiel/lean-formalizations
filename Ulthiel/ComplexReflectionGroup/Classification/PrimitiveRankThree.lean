@@ -1,6 +1,6 @@
 module
 
-public import Ulthiel.ComplexReflectionGroup.MixedSystems
+public import Ulthiel.ComplexReflectionGroup.Classification.MixedSystems
 
 /-!
 # Primitive reflection groups of rank at least three

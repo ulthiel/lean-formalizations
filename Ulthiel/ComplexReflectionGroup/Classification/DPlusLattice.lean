@@ -1,6 +1,6 @@
 module
 
-public import Ulthiel.ComplexReflectionGroup.Extensions
+public import Ulthiel.ComplexReflectionGroup.Classification.Extensions
 
 /-!
 # The lattices `D_n + ℤ h`

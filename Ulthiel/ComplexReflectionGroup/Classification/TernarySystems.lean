@@ -1,7 +1,7 @@
 module
 
-public import Ulthiel.ComplexReflectionGroup.Consequences
-public import Ulthiel.ComplexReflectionGroup.FiveSystems
+public import Ulthiel.ComplexReflectionGroup.Classification.Consequences
+public import Ulthiel.ComplexReflectionGroup.Classification.FiveSystems
 
 /-!
 # Reflections of order three

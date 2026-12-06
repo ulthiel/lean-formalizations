@@ -1,6 +1,6 @@
 module
 
-public import Ulthiel.ComplexReflectionGroup.Distinctness
+public import Ulthiel.ComplexReflectionGroup.Classification.Distinctness
 
 /-!
 # Conjugacy among the groups `G(m, p, n)`

@@ -1,6 +1,6 @@
 module
 
-public import Ulthiel.ComplexReflectionGroup.LineSystem
+public import Ulthiel.ComplexReflectionGroup.Classification.LineSystem
 public import Mathlib.NumberTheory.Real.Irrational
 
 /-!

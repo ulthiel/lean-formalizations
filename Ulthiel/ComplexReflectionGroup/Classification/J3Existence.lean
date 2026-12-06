@@ -1,6 +1,6 @@
 module
 
-public import Ulthiel.ComplexReflectionGroup.TernaryExistence
+public import Ulthiel.ComplexReflectionGroup.Classification.TernaryExistence
 
 /-!
 # The group `W(J₃^{(5)})`

@@ -1,6 +1,6 @@
 module
 
-public import Ulthiel.ComplexReflectionGroup.J3Existence
+public import Ulthiel.ComplexReflectionGroup.Classification.J3Existence
 
 /-!
 # The primitive groups of rank at least three are pairwise non-conjugate

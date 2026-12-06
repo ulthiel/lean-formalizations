@@ -1,7 +1,7 @@
 module
 
-public import Ulthiel.ComplexReflectionGroup.Consequences
-public import Ulthiel.ComplexReflectionGroup.Imprimitive
+public import Ulthiel.ComplexReflectionGroup.Classification.Consequences
+public import Ulthiel.ComplexReflectionGroup.Classification.Imprimitive
 public import Mathlib.Analysis.InnerProductSpace.Projection.Reflection
 
 /-!

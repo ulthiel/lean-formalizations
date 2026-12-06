@@ -1,7 +1,7 @@
 module
 
-public import Ulthiel.ComplexReflectionGroup.FiveExistence
-public import Ulthiel.ComplexReflectionGroup.TernarySystems
+public import Ulthiel.ComplexReflectionGroup.Classification.FiveExistence
+public import Ulthiel.ComplexReflectionGroup.Classification.TernarySystems
 
 /-!
 # The groups `W(L₃)`, `W(M₃)` and `W(L₄)`

@@ -1,6 +1,6 @@
 module
 
-public import Ulthiel.ComplexReflectionGroup.ThreeSystems
+public import Ulthiel.ComplexReflectionGroup.Classification.ThreeSystems
 
 /-!
 # The indecomposable `3`-systems without `D_3^{(3)}`

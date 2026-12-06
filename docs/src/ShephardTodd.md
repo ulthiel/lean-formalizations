@@ -156,7 +156,7 @@ directory `Ulthiel/ComplexReflectionGroup`. They are distributed as follows.
 
 | Part | Files | Lines |
 |:-----|:------|------:|
-| Basics, decomposition, Blichfeldt's theorem | `Basic`, `LineGroups`, `Consequences`, `Decomposition`, `Classification` | 1 700 |
+| Basics, decomposition, Blichfeldt's theorem | `Basic`, `LineGroups`, `Consequences`, `Decomposition`, `FirstList` | 1 700 |
 | Imprimitive groups $G(m,p,n)$ | `Monomial`, `Imprimitive` | 1 500 |
 | Primitive groups of rank $2$ | `RankTwoGroups`, `RankTwoExistence` | 5 000 |
 | Reflections of order $3$ | `PrimitiveRankThree`, `MixedSystems`, `TernarySystems`, `TernaryExistence` | 3 300 |

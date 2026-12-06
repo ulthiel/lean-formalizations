@@ -1,7 +1,7 @@
 module
 
-public import Ulthiel.ComplexReflectionGroup.LineGroups
-public import Ulthiel.ComplexReflectionGroup.Classification
+public import Ulthiel.ComplexReflectionGroup.Classification.LineGroups
+public import Ulthiel.ComplexReflectionGroup.Classification.FirstList
 
 /-!
 # The reflections of the groups `W(L)` of rank at least three

@@ -1,6 +1,6 @@
 module
 
-public import Ulthiel.ComplexReflectionGroup.Distinctness
+public import Ulthiel.ComplexReflectionGroup.Classification.Distinctness
 
 /-!
 # Transport of the models of the primitive groups
