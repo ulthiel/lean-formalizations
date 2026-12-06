@@ -24,7 +24,9 @@ public import Ulthiel.ComplexReflectionGroup.Imprimitive
 public import Ulthiel.ComplexReflectionGroup.Lattice
 public import Ulthiel.ComplexReflectionGroup.LineSystem
 public import Ulthiel.ComplexReflectionGroup.LowDimension
+public import Ulthiel.ComplexReflectionGroup.MixedSystems
 public import Ulthiel.ComplexReflectionGroup.Monomial
+public import Ulthiel.ComplexReflectionGroup.PrimitiveRankThree
 public import Ulthiel.ComplexReflectionGroup.RealThreeSystems
 public import Ulthiel.ComplexReflectionGroup.TernarySystems
 public import Ulthiel.ComplexReflectionGroup.ThreeSystems
