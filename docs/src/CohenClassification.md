@@ -543,3 +543,52 @@ counterexample is not checked in Lean. The correct statement is that conjugate g
 conjugate $K$ unless $H\subseteq\{\pm1\}$: a conjugating transformation that does not preserve
 the pair of lines $\mathbb He_1,\mathbb He_2$ forces $h^2=1$ for all $h\in H$.
 ```
+
+### Normal subgroups of $T$, $O$, $I$
+
+**Theorem.** The normal subgroups of $T$ are $1,C_2,D_2,T$; those of $O$ are $1,C_2,D_2,T,O$; those
+of $I$ are $1,C_2,I$. Here $C_2=\{\pm1\}$ and $D_2=\{\pm1,\pm i,\pm j,\pm k\}$.
+
+Cohen uses these lists for Theorem 2.6 [cohen1980finite](@cite), p. 301.
+
+*Proof sketch.* A normal subgroup $H$ is a finite subgroup of $\mathbb H^\times$, hence conjugate to
+some $C_m$, $D_m$, $T$, $O$ or $I$. If it is conjugate to $C_m$ or $D_m$ with $m\ge3$, then after
+conjugation every element $k$ of the group maps a suitable non-real complex number $x\in H$ to $x$
+or $\bar x$; so $k^2$ commutes with $x$, $k^2$ is complex, and all squares commute. In $T$, $O$, $I$
+there are two elements whose squares do not commute. The group $T$ consists of the $24$ Hurwitz
+units, and its elements with real part $0$ or $\pm1$ are the elements of $D_2$; this settles $T$. A
+subgroup $H$ of $O=T\cup T\eta$ meets $T$ in at least half of its elements, and $H\cap T$ is normal
+in $T$; this settles $O$. In $I$, a normal subgroup conjugate to $D_2$ or $T$ would give a conjugate
+of $I$ normalizing $D_2$. The unit quaternions normalizing $D_2$ form a finite group containing $O$
+which is not conjugate to some $C_m$ or $D_m$, so its order is $48$, less than $|I|=120$.
+
+```lean-decl
+SymplecticReflectionGroup.normal_cohenT
+SymplecticReflectionGroup.normal_cohenO
+SymplecticReflectionGroup.normal_cohenI
+```
+
+### Abelian quotients and cyclic $K$
+
+**Theorem.** If $K/H$ is abelian and $L_\alpha$ generates $K$, then $\alpha$ is the inversion of
+$K/H$. If $K$ is conjugate to $C_m$, then $G(K,H,\alpha)$ is complex.
+
+The first statement is [cohen1980finite](@cite), Remark 2.5: the elements $xH$ with
+$\alpha(xH)=x^{-1}H$ form a subgroup if $K/H$ is abelian, and it contains the image of $L_\alpha$.
+For the second, conjugate $K$ to $C_m$; then all pairs consist of complex numbers, and the complex
+span of $e_1,e_2$ is invariant. Cohen also identifies these groups with the complex groups
+$G(mr,r,2)$; this is not formalized. So cyclic $K$ do not occur in Cohen's Theorem 2.6, which lists
+the proper groups.
+
+```lean-decl
+SymplecticReflectionGroup.eq_inv_of_comm
+SymplecticReflectionGroup.isComplex_cohenGroup_of_conj_cyclicQ
+```
+
+```result
+source: cohen1980finite
+item: Remark 2.5
+status: formalized with changes
+
+For abelian K/H, α is the inversion; for cyclic K the group is complex (identification with G(mr, r, 2) not formalized).
+```

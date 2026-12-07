@@ -1637,4 +1637,83 @@ theorem conj_cohenGroup_cases {K H K' H' : Subgroup ℍˣ} [Finite K] [Finite K'
 
 end FrameChange
 
+/-! ### Abelian quotients and complex groups -/
+
+section Abelian
+
+omit [FiniteDimensional ℂ V]
+
+/-- **Abelian quotients** [Coh80, Remark 2.5]. If `K / H` is abelian and `L_α` generates `K`, then
+`α` is the inversion of `K / H`. -/
+theorem eq_inv_of_comm {K H : Subgroup ℍˣ} [(H.subgroupOf K).Normal]
+    {α : K ⧸ H.subgroupOf K →* K ⧸ H.subgroupOf K}
+    (hcomm : ∀ a b : K ⧸ H.subgroupOf K, a * b = b * a)
+    (hgen : Subgroup.closure (reflSystem K H α) = ⊤) (q : K ⧸ H.subgroupOf K) : α q = q⁻¹ := by
+  let S : Subgroup K :=
+    { carrier := {x | α (QuotientGroup.mk x) = (QuotientGroup.mk x)⁻¹}
+      one_mem' := by simp
+      mul_mem' := by
+        intro x y hx hy
+        simp only [Set.mem_ofPred_eq, QuotientGroup.mk_mul, map_mul] at hx hy ⊢
+        rw [hx, hy, mul_inv_rev, hcomm]
+      inv_mem' := by
+        intro x hx
+        simp only [Set.mem_ofPred_eq, QuotientGroup.mk_inv, map_inv] at hx ⊢
+        rw [hx] }
+  have hLS : reflSystem K H α ⊆ S := fun x hx => by
+    change α _ = _; rw [hx, QuotientGroup.mk_inv]
+  have hS : S = ⊤ := eq_top_iff.mpr (hgen ▸ (Subgroup.closure_le _).mpr hLS)
+  induction q using QuotientGroup.induction_on with
+  | H x => exact (show x ∈ S by rw [hS]; trivial)
+
+variable {e₁ e₂ : V} (hfr : J.IsFrame ![e₁, e₂])
+include hfr
+
+/-- **Groups with complex entries are complex.** If all pairs in `A` consist of complex numbers,
+then `G(A)` leaves the complex span of `e₁, e₂` invariant, so it is complex. -/
+theorem isComplex_pairGroup {A : Subgroup (ℍˣ × ℍˣ)} (hA : ∀ p ∈ A, p.swap ∈ A)
+    (hC : ∀ p ∈ A, ∃ a b : ℂ, (p.1 : ℍ) = a ∧ (p.2 : ℍ) = b) :
+    IsComplex J (linMaps (pairGroup J e₁ e₂ A hA : Set (V ≃ₗᵢ[ℂ] V))) := by
+  set W := Submodule.span ℂ {e₁, e₂}
+  refine ⟨W, ?_, ?_, ?_⟩
+  · rintro _ ⟨g, ⟨hgJ, p, hp, h⟩, rfl⟩
+    obtain ⟨a, b, ha, hb⟩ := hC p hp
+    rw [Submodule.map_le_iff_le_comap, Submodule.span_le]
+    have h1 : ∀ c : ℂ, J.qsmul (c : ℍ) e₁ ∈ W := fun c => by
+      rw [J.coe_qsmul]; exact W.smul_mem _ (Submodule.subset_span (by simp))
+    have h2 : ∀ c : ℂ, J.qsmul (c : ℍ) e₂ ∈ W := fun c => by
+      rw [J.coe_qsmul]; exact W.smul_mem _ (Submodule.subset_span (by simp))
+    intro v hv
+    rcases hv with hv | hv
+    · rw [hv]; change g e₁ ∈ W
+      rcases h with ⟨k1, -⟩ | ⟨k1, -⟩
+      · rw [k1, ha]; exact h1 a
+      · rw [k1, hb]; exact h2 b
+    · rw [Set.mem_singleton_iff.mp hv]; change g e₂ ∈ W
+      rcases h with ⟨-, k2⟩ | ⟨-, k2⟩
+      · rw [k2, hb]; exact h2 b
+      · rw [k2, ha]; exact h1 a
+  · have hJW : J.mapSubmodule W = Submodule.span ℂ {J e₁, J e₂} := by
+      rw [QuaternionicStructure.mapSubmodule, Submodule.map_span, Set.image_pair]
+    rw [hJW]
+    refine (Submodule.IsOrtho.disjoint ?_).eq_bot
+    rw [Submodule.isOrtho_span]
+    have hi : ∀ i j : Fin 2, ⟪![e₁, e₂] j, J (![e₁, e₂] i)⟫_ℂ = 0 := fun i j =>
+      inner_eq_zero_symm.mp (hfr.inner_map i j)
+    intro u hu v hv
+    simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hu hv
+    rcases hu with hu | hu <;> rcases hv with hv | hv <;> rw [hu, hv]
+    · simpa using hi 0 0
+    · simpa using hi 1 0
+    · simpa using hi 0 1
+    · simpa using hi 1 1
+  · refine eq_top_iff.mpr (le_trans hfr.span_eq (Submodule.span_le.mpr ?_))
+    rintro _ ⟨k | k, rfl⟩ <;> fin_cases k
+    · exact Submodule.mem_sup_left (Submodule.subset_span (by simp [QuaternionicStructure.frameVec]))
+    · exact Submodule.mem_sup_left (Submodule.subset_span (by simp [QuaternionicStructure.frameVec]))
+    · exact Submodule.mem_sup_right (J.map_mem_mapSubmodule (Submodule.subset_span (by simp)))
+    · exact Submodule.mem_sup_right (J.map_mem_mapSubmodule (Submodule.subset_span (by simp)))
+
+end Abelian
+
 end SymplecticReflectionGroup

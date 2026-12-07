@@ -56,7 +56,9 @@ public import Ulthiel.SymplecticReflectionGroup.Monomial
 public import Ulthiel.SymplecticReflectionGroup.Imprimitive
 public import Ulthiel.SymplecticReflectionGroup.RankOne
 public import Ulthiel.SymplecticReflectionGroup.QuaternionGroups
+public import Ulthiel.SymplecticReflectionGroup.QuaternionNormal
 public import Ulthiel.SymplecticReflectionGroup.RankTwo
+public import Ulthiel.SymplecticReflectionGroup.RankTwoClassification
 public import Ulthiel.TensorCategory.Center
 public import Ulthiel.TensorCategory.CenterAbelian
 public import Ulthiel.TensorCategory.CenterAlgorithm
