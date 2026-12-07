@@ -66,6 +66,10 @@ status: formalized
 Right duals.
 ```
 
+The names refer to the position of the dual in the evaluation: in $X^*\otimes X\to\mathbf 1$ the
+left dual stands to the left of $X$, in $X\otimes{}^*X\to\mathbf 1$ the right dual stands to the
+right. The star is placed on the opposite side, the one facing $X$ in the evaluation.
+
 A monoidal category is *rigid* if every object has a left and a right dual
 [EGNO; Definition 2.10.11](@cite). In Lean, duals are chosen. This is no restriction,
 since duals are unique up to unique isomorphism.
@@ -80,7 +84,8 @@ Rigid monoidal categories.
 
 !!! warning "Difference to Mathlib"
     Mathlib calls $X^*$ the right dual of $X$, and it calls ${}^*X$ the left dual. The
-    objects are the same, only the names are different.
+    objects are the same, only the names are different: Mathlib names a dual by its position in
+    the coevaluation.
 
 ## Duals of simple objects
 
