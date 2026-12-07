@@ -143,27 +143,34 @@ reflection $r$, the image of $1-r$ is the direct sum of $(1-r)W$ and $J(1-r)W$, 
 reflection.
 
 Conversely, every irreducible unitary reflection group arises in this way. Call a subspace $W$
-*Lagrangian* if $JW=W^\perp$, and let $P$ be the orthogonal projection onto $W$. Every unitary
+*Lagrangian* if $JW=W^\perp$, and let $P$ be the orthogonal projection onto $W$. A unitary
 transformation $u$ of $W$ extends to the unitary transformation
-$E_u(v)=u(Pv)-J\,u(PJv)$ of $V$, which commutes with $J$. The map $u\mapsto E_u$ is an injective
-homomorphism, and a unitary transformation commuting with $J$ and preserving $W$ is the extension of
-its restriction to $W$.
+$u_{\mathbb H}(v)=u(Pv)-J\,u(PJv)$ of $V$, which commutes with $J$. Since $V=W+JW$, the map
+$u_{\mathbb H}$ is the unique $\mathbb H$-linear map extending $u$. The map
+$u\mapsto u_{\mathbb H}$ is an injective homomorphism, and a unitary transformation commuting with
+$J$ and preserving $W$ is the extension of its restriction to $W$. For a group $H$ of unitary
+transformations of $W$, its *scalar extension* is $H_{\mathbb H}=\{u_{\mathbb H} : u\in H\}$: the
+group $H$ with its scalars extended from $\mathbb C$ to $\mathbb H$. In symplectic terms, $V$ is
+$W\oplus W^*$ with its standard symplectic form and $H_{\mathbb H}$ is $H$ acting diagonally, the
+symplectic double of $H$.
 
-**Theorem.** Let $W$ be Lagrangian and $H$ a unitary reflection group on $W$. Then $E(H)$ is a
-symplectic reflection group which preserves $W$ and restricts to $H$. If $H$ is irreducible, then
-$E(H)$ is symplectically irreducible. A symplectic reflection group preserving $W$ is the image
-under $E$ of its restriction to $W$.
+**Theorem.** Let $W$ be Lagrangian and $H$ a unitary reflection group on $W$. Then $H_{\mathbb H}$
+is a symplectic reflection group which preserves $W$ and restricts to $H$. If $H$ is irreducible,
+then $H_{\mathbb H}$ is symplectically irreducible. A symplectic reflection group preserving $W$ is
+the scalar extension of its restriction to $W$.
 
-*Proof sketch.* For a reflection $u$ of $W$, the image of $1-E_u$ is the direct sum of the root
-line of $u$ and its image under $J$, so $E_u$ is a symplectic reflection. Let $E\ne0$ be a
-quaternionic $E(H)$-invariant subspace. If $W\subseteq E$, then $E=W+JW=V$. Otherwise
-$E\cap W=0$ by irreducibility of $H$. Then each root plane of $E(H)$, which contains a root line of
-$H$, is orthogonal to $E$ by the dichotomy used for the decomposition. If $H$ has a reflection, the
-root lines span $W$, so $E\subseteq W^\perp=JW$ and $JE\subseteq E\cap W=0$, a contradiction. If
-$H$ has no reflection, then $H=1$, $\dim W\le1$, and $E=V$ because $\dim E\ge2$.
+*Proof sketch.* For a reflection $u$ of $W$, the image of $1-u_{\mathbb H}$ is the direct sum of
+the root line of $u$ and its image under $J$, so $u_{\mathbb H}$ is a symplectic reflection. Let
+$U\ne0$ be a quaternionic $H_{\mathbb H}$-invariant subspace. If $W\subseteq U$, then $U=W+JW=V$.
+Otherwise $U\cap W=0$ by irreducibility of $H$. Then each root plane of $H_{\mathbb H}$, which
+contains a root line of $H$, is orthogonal to $U$ by the dichotomy used for the decomposition. If
+$H$ has a reflection, the root lines span $W$, so $U\subseteq W^\perp=JW$ and
+$JU\subseteq U\cap W=0$, a contradiction. If $H$ has no reflection, then $H=1$, $\dim W\le1$, and
+$U=V$ because $\dim U\ge2$.
 
-So the symplectically irreducible complex symplectic reflection groups are exactly the groups
-$E(H)$ for a Lagrangian subspace $W$ and an irreducible unitary reflection group $H$ on $W$.
+So the symplectically irreducible complex symplectic reflection groups are exactly the scalar
+extensions $H_{\mathbb H}$ of the irreducible unitary reflection groups $H$ on Lagrangian
+subspaces.
 
 ```lean-decl
 SymplecticReflectionGroup.IsSymplecticallyIrreducible
@@ -172,9 +179,10 @@ SymplecticReflectionGroup.isIrreducible_iff
 SymplecticReflectionGroup.exists_lagrangian
 SymplecticReflectionGroup.restrictGroup_of_lagrangian
 SymplecticReflectionGroup.extend
-SymplecticReflectionGroup.isSymplecticReflectionGroup_map_extendHom
-SymplecticReflectionGroup.isSymplecticallyIrreducible_map_extendHom
-SymplecticReflectionGroup.map_extendHom_restrictGroup
+SymplecticReflectionGroup.extendGroup
+SymplecticReflectionGroup.isSymplecticReflectionGroup_extendGroup
+SymplecticReflectionGroup.isSymplecticallyIrreducible_extendGroup
+SymplecticReflectionGroup.extendGroup_restrictGroup
 ```
 
 ```result
@@ -195,8 +203,8 @@ permutes, and *primitive* otherwise.
 ![Structure of the proof](assets/cohen-proof.svg)
 
 1. By the decomposition theorem it suffices to classify the symplectically irreducible groups.
-2. A complex group is $E(H)$ for an irreducible unitary reflection group $H$ on a Lagrangian
-   subspace, and the Shephard–Todd classification applies.
+2. A complex group is the scalar extension $H_{\mathbb H}$ of an irreducible unitary reflection
+   group $H$ on a Lagrangian subspace, and the Shephard–Todd classification applies.
 3. If $V$ is a quaternionic line, every element $\ne1$ of $G$ is a symplectic reflection, and $G$
    is a finite group of unit quaternions. It is proper unless it is cyclic, which leaves the binary
    dihedral, tetrahedral, octahedral and icosahedral groups [cohen1980finite](@cite), Example 1.1.

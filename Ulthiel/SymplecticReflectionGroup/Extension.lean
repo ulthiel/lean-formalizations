@@ -8,18 +8,24 @@ public import Ulthiel.SymplecticReflectionGroup.Decomposition
 Let `J` be a quaternionic structure on `V`. A subspace `W` is *Lagrangian* if `J W = Wᗮ`; then
 `V = W ⊕ J W` and `ω_J` vanishes on `W`. Let `P` be the orthogonal projection onto `W`. A unitary
 isomorphism `u : W → W'` between Lagrangian subspaces extends to the unitary transformation
-`E_u v = u (P v) - J (u (P (J v)))` of `V`, which commutes with `J`
-(`SymplecticReflectionGroup.extend`). For `W' = W` this is an injective homomorphism from `U(W)`
-to the unitary transformations commuting with `J`, and every unitary transformation commuting with
-`J` and mapping `W` onto itself is `E_u` for its restriction `u`.
+`u_ℍ v = u (P v) - J (u (P (J v)))` of `V`, which commutes with `J`
+(`SymplecticReflectionGroup.extend`). Since `V = W + J W`, this is the unique quaternion-linear
+map extending `u`. For `W' = W`, the map `u ↦ u_ℍ` is an injective homomorphism from `U(W)` to the
+unitary transformations commuting with `J`, and every unitary transformation commuting with `J` and
+mapping `W` onto itself is `u_ℍ` for its restriction `u`.
+
+For a group `H` of unitary transformations of `W`, its *scalar extension* is
+`H_ℍ = {u_ℍ : u ∈ H}` (`SymplecticReflectionGroup.extendGroup`): the group `H` with its scalars
+extended from `ℂ` to the quaternions. In symplectic terms, `V` is `W ⊕ W*` with its standard
+symplectic form, and `H_ℍ` is `H` acting diagonally, the symplectic double of `H`.
 
 This gives the converse of `SymplecticReflectionGroup.restrictGroup_of_lagrangian`: for a unitary
-reflection group `H` on a Lagrangian subspace `W`, its image `E(H)` is a symplectic reflection
-group which leaves `W` invariant and restricts to `H`, and `E(H)` is symplectically irreducible if
-`H` is irreducible. Conversely, a symplectic reflection group `G` leaving `W` invariant is the
-image of its restriction to `W` (`SymplecticReflectionGroup.map_extendHom_restrictGroup`). So
-the symplectically irreducible complex symplectic reflection groups are exactly the groups
-`E(H)` for the irreducible unitary reflection groups `H` [Coh80, §1].
+reflection group `H` on `W`, the group `H_ℍ` is a symplectic reflection group which leaves `W`
+invariant and restricts to `H`, and `H_ℍ` is symplectically irreducible if `H` is irreducible.
+Conversely, a symplectic reflection group `G` leaving `W` invariant is the scalar extension of its
+restriction to `W` (`SymplecticReflectionGroup.extendGroup_restrictGroup`). So the symplectically
+irreducible complex symplectic reflection groups are exactly the groups `H_ℍ` for the irreducible
+unitary reflection groups `H` on Lagrangian subspaces [Coh80, §1].
 
 ## Reference
 
@@ -121,8 +127,8 @@ theorem norm_extendLinear (u : W ≃ₗᵢ[ℂ] W') (v : V) : ‖extendLinear J 
   rw [ha, hb, ← h2] at h1
   exact (mul_self_inj (norm_nonneg _) (norm_nonneg _)).mp h1
 
-/-- The extension `E_u` of a unitary isomorphism `u : W → W'` between Lagrangian subspaces to a
-unitary transformation of `V`: `E_u v = u (P v) - J (u (P (J v)))`, where `P` is the orthogonal
+/-- The extension `u_ℍ` of a unitary isomorphism `u : W → W'` between Lagrangian subspaces to a
+unitary transformation of `V`: `u_ℍ v = u (P v) - J (u (P (J v)))`, where `P` is the orthogonal
 projection onto `W`. -/
 noncomputable def extend (u : W ≃ₗᵢ[ℂ] W') : V ≃ₗᵢ[ℂ] V :=
   LinearIsometry.toLinearIsometryEquiv
@@ -130,7 +136,7 @@ noncomputable def extend (u : W ≃ₗᵢ[ℂ] W') : V ≃ₗᵢ[ℂ] V :=
 
 theorem extend_apply (u : W ≃ₗᵢ[ℂ] W') (v : V) : extend hW hW' u v = extendLinear J u v := rfl
 
-/-- `E_u` extends `u`. -/
+/-- `u_ℍ` extends `u`. -/
 theorem extend_apply_of_mem (u : W ≃ₗᵢ[ℂ] W') {w : V} (hw : w ∈ W) :
     extend hW hW' u w = u ⟨w, hw⟩ := by
   rw [extend_apply, extendLinear_apply]
@@ -140,7 +146,7 @@ theorem extend_apply_of_mem (u : W ≃ₗᵢ[ℂ] W') {w : V} (hw : w ∈ W) :
     Subtype.ext (hW.starProjection_map_of_mem hw)
   rw [e1, e2, map_zero, Submodule.coe_zero, J.map_zero, sub_zero]
 
-/-- `E_u` commutes with `J`. -/
+/-- `u_ℍ` commutes with `J`. -/
 theorem extend_map_J (u : W ≃ₗᵢ[ℂ] W') (v : V) :
     J (extend hW hW' u v) = extend hW hW' u (J v) := by
   rw [extend_apply, extend_apply, extendLinear_apply, extendLinear_apply, J.toLinearMap.map_sub,
@@ -151,7 +157,7 @@ theorem extend_map_J (u : W ≃ₗᵢ[ℂ] W') (v : V) :
   rw [e, map_neg, Submodule.coe_neg, J.map_neg]
   abel
 
-/-- The projections of `E_u v`. -/
+/-- The projection of `u_ℍ v` onto `W`. -/
 theorem starProjection_extend (u : W ≃ₗᵢ[ℂ] W) (v : V) :
     W.starProjection (extend hW hW u v) = u ⟨W.starProjection v, W.starProjection_apply_mem v⟩ := by
   rw [extend_apply, extendLinear_apply, map_sub,
@@ -180,7 +186,7 @@ theorem extend_one : extend hW hW (1 : W ≃ₗᵢ[ℂ] W) = 1 := by
   change W.starProjection v - J (W.starProjection (J v)) = v
   rw [hW.starProjection_map, J.map_map, sub_neg_eq_add, add_sub_cancel]
 
-/-- The extension `u ↦ E_u` as a homomorphism from `U(W)` to `U(V)`. -/
+/-- The extension `u ↦ u_ℍ` as a homomorphism from `U(W)` to `U(V)`. -/
 noncomputable def extendHom : (W ≃ₗᵢ[ℂ] W) →* (V ≃ₗᵢ[ℂ] V) where
   toFun := extend hW hW
   map_one' := extend_one hW
@@ -195,7 +201,12 @@ theorem extendHom_injective : Function.Injective (extendHom hW) := by
   simp only [extendHom_apply, extend_apply_of_mem hW hW _ w.2] at this
   exact this
 
-/-- `E_u` maps `W` onto itself. -/
+/-- The *scalar extension* `H_ℍ = {u_ℍ : u ∈ H}` of a group `H` of unitary transformations of a
+Lagrangian subspace `W`. -/
+noncomputable def extendGroup (H : Subgroup (W ≃ₗᵢ[ℂ] W)) : Subgroup (V ≃ₗᵢ[ℂ] V) :=
+  H.map (extendHom hW)
+
+/-- `u_ℍ` maps `W` onto itself. -/
 theorem extend_mem_stab (u : W ≃ₗᵢ[ℂ] W) : extend hW hW u ∈ ComplexReflectionGroup.stab W := by
   refine Submodule.eq_of_le_of_finrank_eq ?_ (LinearEquiv.finrank_map_eq _ W)
   rintro _ ⟨w, hw, rfl⟩
@@ -241,13 +252,14 @@ theorem isSymplecticReflection_extend {u : W ≃ₗᵢ[ℂ] W} (hu : IsReflectio
   exact this
 
 /-- **Unitary reflection groups give complex symplectic reflection groups.** For a unitary
-reflection group `H` on a Lagrangian subspace `W`, the image `E(H)` is a symplectic reflection
-group which leaves `W` invariant and restricts to `H` on `W`. -/
-theorem isSymplecticReflectionGroup_map_extendHom {H : Subgroup (W ≃ₗᵢ[ℂ] W)}
+reflection group `H` on a Lagrangian subspace `W`, the scalar extension `H_ℍ` is a symplectic
+reflection group which leaves `W` invariant and restricts to `H` on `W`. -/
+theorem isSymplecticReflectionGroup_extendGroup {H : Subgroup (W ≃ₗᵢ[ℂ] W)}
     (hH : IsUnitaryReflectionGroup H) :
-    IsSymplecticReflectionGroup J (H.map (extendHom hW)) ∧
-      (∀ g ∈ H.map (extendHom hW), W.map (linMap g) ≤ W) ∧
-      restrictGroup (H.map (extendHom hW)) W = H := by
+    IsSymplecticReflectionGroup J (extendGroup hW H) ∧
+      (∀ g ∈ extendGroup hW H, W.map (linMap g) ≤ W) ∧
+      restrictGroup (extendGroup hW H) W = H := by
+  unfold extendGroup
   have : Finite H := hH.1
   refine ⟨⟨Finite.of_surjective _ ((extendHom hW).subgroupMap_surjective H), ?_, ?_⟩, ?_, ?_⟩
   · rintro _ ⟨u, -, rfl⟩ x
@@ -271,11 +283,12 @@ theorem isSymplecticReflectionGroup_map_extendHom {H : Subgroup (W ≃ₗᵢ[ℂ
     · intro hu
       refine ⟨⟨extend hW hW u, extend_mem_stab hW u⟩, ⟨u, hu, rfl⟩, restrictHom_extend hW u⟩
 
-/-- A symplectic reflection group leaving a Lagrangian subspace `W` invariant is the image of its
-restriction to `W`. -/
-theorem map_extendHom_restrictGroup {G : Subgroup (V ≃ₗᵢ[ℂ] V)}
+/-- A symplectic reflection group leaving a Lagrangian subspace `W` invariant is the scalar
+extension of its restriction to `W`. -/
+theorem extendGroup_restrictGroup {G : Subgroup (V ≃ₗᵢ[ℂ] V)}
     (hG : IsSymplecticReflectionGroup J G) (hGW : ∀ g ∈ G, W.map (linMap g) ≤ W) :
-    (restrictGroup G W).map (extendHom hW) = G := by
+    extendGroup hW (restrictGroup G W) = G := by
+  unfold extendGroup
   have hstab : ∀ g ∈ G, g ∈ stab W := fun g hg =>
     Submodule.eq_of_le_of_finrank_eq (hGW g hg) (LinearEquiv.finrank_map_eq g.toLinearEquiv W)
   ext g
@@ -288,11 +301,12 @@ theorem map_extendHom_restrictGroup {G : Subgroup (V ≃ₗᵢ[ℂ] V)}
       rw [extendHom_apply, extend_restrictHom hW (hG.2.1 g hg)]⟩
 
 /-- **Irreducible unitary reflection groups give symplectically irreducible groups.** For an
-irreducible unitary reflection group `H` on a Lagrangian subspace `W`, the group `E(H)` is
-symplectically irreducible. -/
-theorem isSymplecticallyIrreducible_map_extendHom {H : Subgroup (W ≃ₗᵢ[ℂ] W)}
+irreducible unitary reflection group `H` on a Lagrangian subspace `W`, the scalar extension `H_ℍ`
+is symplectically irreducible. -/
+theorem isSymplecticallyIrreducible_extendGroup {H : Subgroup (W ≃ₗᵢ[ℂ] W)}
     (hH : IsUnitaryReflectionGroup H) (hirr : IsIrreducible (linMaps (H : Set (W ≃ₗᵢ[ℂ] W)))) :
-    IsSymplecticallyIrreducible J (linMaps (H.map (extendHom hW) : Set (V ≃ₗᵢ[ℂ] V))) := by
+    IsSymplecticallyIrreducible J (linMaps (extendGroup hW H : Set (V ≃ₗᵢ[ℂ] V))) := by
+  unfold extendGroup
   have hinf : W ⊓ J.mapSubmodule W = ⊥ := hW ▸ Submodule.inf_orthogonal_eq_bot W
   have hsup : W ⊔ J.mapSubmodule W = ⊤ :=
     hW ▸ Submodule.sup_orthogonal_of_hasOrthogonalProjection
