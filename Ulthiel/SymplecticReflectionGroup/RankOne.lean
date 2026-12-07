@@ -17,11 +17,11 @@ subgroups of the unit quaternions, which act on `V` by right multiplication [Coh
 They are classified up to conjugacy (`SymplecticReflectionGroup.rankOne_classification`):
 
 * If `G` acts reducibly, an invariant line `ℂ u` gives `g u = c u`, and `G` is cyclic: the `c` form
-  the group of `m`-th roots of unity, `m = |G|`. This is Cohen's `C_m`.
+  the group of `m`-th roots of unity, `m = |G|`.
 * If `G` acts irreducibly and imprimitively, the two lines of a system of imprimitivity are `ℂ u`
   and `ℂ (J u)`: they are orthogonal because the stabilizer of `ℂ u` contains a non-scalar
   element, and `J u ⊥ u`. After rescaling `u`, some element maps `u ↦ J u`, and `G` consists of the
-  maps `u ↦ c u` and `u ↦ c J u` with `c ^ (2m) = 1`, `m ≥ 2`. This is Cohen's `D_m`.
+  maps `u ↦ c u` and `u ↦ c J u` with `c ^ (2m) = 1`, `m ≥ 2`.
 * If `G` acts primitively, then `G S` is the model group of type `t ∈ {3, 4, 5}` for some
   orthonormal basis, where `S` is the group of scalars [LT, Theorem 5.14]. A scalar `c` commutes
   with `J` only for `c = ±1`, and `-1 ∈ G` since `|G|` is even; so `G` consists of the elements of
@@ -37,9 +37,10 @@ For a unit vector `u`, a unit quaternion `q` gives the transformation `rmul q` c
 with `p u ↦ (p q) u`. A finite subgroup `K` of `ℍˣ` thus corresponds to the group
 `quatGroup J u K` of the same order. This gives the classification of the finite subgroups of
 `ℍˣ` up to conjugacy (`SymplecticReflectionGroup.finite_subgroup_quaternion`,
-`SymplecticReflectionGroup.conj_of_card_eq`): Cohen's `C_m` and `D_m`, and one conjugacy class for
-each order in `{24, 48, 120}` that occurs. Cohen identifies these with his groups `T`, `O`, `I`;
-this identification is not formalized here.
+`SymplecticReflectionGroup.conj_of_card_eq`): Cohen's `C_m` and `D_m = ⟨C_{2m}, k⟩`, and at most
+one conjugacy class for each order in `{24, 48, 120}`. The cyclic case gives `C_m`; the dicyclic
+case gives `⟨C_{2m}, j⟩`, which conjugation by `(1 + i)/√2` maps to `D_m`. Cohen's groups `T`,
+`O`, `I` represent the three remaining classes (`Ulthiel.SymplecticReflectionGroup.QuaternionGroups`).
 
 ## References
 
@@ -839,10 +840,11 @@ def cyclicQ (m : ℕ) : Subgroup ℍˣ where
     rintro q ⟨c, hc, hq⟩
     exact ⟨c⁻¹, by rw [inv_pow, hc, inv_one], by rw [Units.val_inv_eq_inv_val, hq, coe_inv]⟩
 
-/-- Cohen's dicyclic group `D_m = ⟨C_{2m}, j⟩ ≤ ℍˣ` [Coh80, Example 1.1]: the quaternions `c` and
-`c j` with `c ^ (2m) = 1`. -/
-def dicyclicQ (m : ℕ) : Subgroup ℍˣ where
-  carrier := {q | ∃ c : ℂ, c ^ (2 * m) = 1 ∧ ((q : ℍ) = c ∨ (q : ℍ) = c * qj)}
+/-- The dicyclic group `⟨C_{2m}, x⟩ ≤ ℍˣ` for a quaternion `x` with `x z = z̄ x` for `z ∈ ℂ` and
+`x² = -1`: the quaternions `c` and `c x` with `c ^ (2m) = 1`. -/
+def dicyclicWith (x : ℍ) (hx : ∀ z : ℂ, x * z = (starRingEnd ℂ z : ℍ) * x) (hx2 : x * x = -1)
+    (m : ℕ) : Subgroup ℍˣ where
+  carrier := {q | ∃ c : ℂ, c ^ (2 * m) = 1 ∧ ((q : ℍ) = c ∨ (q : ℍ) = c * x)}
   mul_mem' := by
     rintro p q ⟨c, hc, hp⟩ ⟨d, hd, hq⟩
     have hd' : (starRingEnd ℂ d) ^ (2 * m) = 1 := by rw [← map_pow, hd, map_one]
@@ -851,11 +853,11 @@ def dicyclicQ (m : ℕ) : Subgroup ℍˣ where
     · exact ⟨c * d, by rw [mul_pow, hc, hd, one_mul], Or.inl (coeComplex_mul c d).symm⟩
     · exact ⟨c * d, by rw [mul_pow, hc, hd, one_mul], Or.inr (by rw [coeComplex_mul, mul_assoc])⟩
     · refine ⟨c * starRingEnd ℂ d, by rw [mul_pow, hc, hd', one_mul], Or.inr ?_⟩
-      rw [mul_assoc, qj_mul_coe, ← mul_assoc, ← coeComplex_mul]
+      rw [mul_assoc, hx, ← mul_assoc, ← coeComplex_mul]
     · refine ⟨-(c * starRingEnd ℂ d), by rw [neg_pow, mul_pow, hc, hd', pow_mul]; simp,
         Or.inl ?_⟩
-      rw [show (c : ℍ) * qj * ((d : ℍ) * qj) = c * (qj * d) * qj by noncomm_ring, qj_mul_coe,
-        mul_assoc, mul_assoc, qj_mul_qj, ← mul_assoc, ← coeComplex_mul]
+      rw [show (c : ℍ) * x * ((d : ℍ) * x) = c * (x * d) * x by noncomm_ring, hx,
+        mul_assoc, mul_assoc, hx2, ← mul_assoc, ← coeComplex_mul]
       ext <;> simp
   one_mem' := ⟨1, one_pow _, Or.inl (by simp)⟩
   inv_mem' := by
@@ -870,11 +872,103 @@ def dicyclicQ (m : ℕ) : Subgroup ℍˣ where
       rw [Units.val_inv_eq_inv_val, hq]
       symm
       apply eq_inv_of_mul_eq_one_left
-      rw [show ((-(starRingEnd ℂ c)⁻¹ : ℂ) : ℍ) * qj * ((c : ℍ) * qj) =
-          ((-(starRingEnd ℂ c)⁻¹ : ℂ) : ℍ) * (qj * c) * qj by noncomm_ring, qj_mul_coe,
-        mul_assoc, mul_assoc, qj_mul_qj, ← mul_assoc, ← coeComplex_mul,
+      rw [show ((-(starRingEnd ℂ c)⁻¹ : ℂ) : ℍ) * x * ((c : ℍ) * x) =
+          ((-(starRingEnd ℂ c)⁻¹ : ℂ) : ℍ) * (x * c) * x by noncomm_ring, hx,
+        mul_assoc, mul_assoc, hx2, ← mul_assoc, ← coeComplex_mul,
         neg_mul, inv_mul_cancel₀ hcc]
       ext <;> simp
+
+
+/-- The quaternion `k`. -/
+def qk : ℍ := ⟨0, 0, 0, 1⟩
+
+theorem qk_mul_coe (z : ℂ) : qk * (z : ℍ) = (starRingEnd ℂ z : ℍ) * qk := by
+  ext <;> simp [qk]
+
+theorem qk_mul_qk : qk * qk = -1 := by ext <;> simp [qk]
+
+/-- The group `⟨C_{2m}, j⟩`, conjugate to Cohen's `D_m`. -/
+def dicyclicJ (m : ℕ) : Subgroup ℍˣ := dicyclicWith qj qj_mul_coe qj_mul_qj m
+
+/-- Cohen's dicyclic group `D_m = ⟨C_{2m}, k⟩ ≤ ℍˣ` [Coh80, Example 1.1]: the quaternions `c` and
+`c k` with `c ^ (2m) = 1`. -/
+def dicyclicQ (m : ℕ) : Subgroup ℍˣ := dicyclicWith qk qk_mul_coe qk_mul_qk m
+
+/-- The complex number `(1 + i)/√2`. -/
+noncomputable def e8 : ℂ := ((√2)⁻¹ : ℝ) * (1 + Complex.I)
+
+theorem norm_e8 : ‖e8‖ = 1 := by
+  have h2 : (0 : ℝ) < √2 := by positivity
+  rw [e8, norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_inv, abs_of_pos h2]
+  have : ‖(1 + Complex.I : ℂ)‖ = √2 := by
+    rw [Complex.norm_eq_sqrt_sq_add_sq]; norm_num
+  rw [this, inv_mul_cancel₀ h2.ne']
+
+theorem e8_sq : e8 * e8 = Complex.I := by
+  have h : ((√2)⁻¹ : ℝ) * (√2)⁻¹ = 1 / 2 := by
+    rw [← mul_inv, Real.mul_self_sqrt (by norm_num)]; norm_num
+  rw [e8, show ((√2)⁻¹ : ℝ) * (1 + Complex.I) * (((√2)⁻¹ : ℝ) * (1 + Complex.I)) =
+    (((√2)⁻¹ * (√2)⁻¹ : ℝ) : ℂ) * ((1 + Complex.I) * (1 + Complex.I)) by push_cast; ring, h]
+  push_cast; ring_nf; rw [Complex.I_sq]; ring
+
+theorem e8_ne_zero : e8 ≠ 0 := fun h => by
+  have := norm_e8; rw [h, norm_zero] at this; exact zero_ne_one this
+
+theorem coe_I_mul_qj : ((Complex.I : ℂ) : ℍ) * qj = qk := by ext <;> simp [qj, qk]
+
+theorem coe_mul_comm (z w : ℂ) : (z : ℍ) * w = w * z := by
+  rw [← coeComplex_mul, ← coeComplex_mul, mul_comm]
+
+theorem coe_e8_ne_zero : (e8 : ℍ) ≠ 0 := by
+  intro h; apply e8_ne_zero
+  have h1 := congrArg (fun q : ℍ => q.re) h; have h2 := congrArg (fun q : ℍ => q.imI) h
+  simp at h1 h2; exact Complex.ext h1 h2
+
+/-- The unit quaternion `(1 + i)/√2`. -/
+noncomputable def e8u : ℍˣ := Units.mk0 (e8 : ℍ) coe_e8_ne_zero
+
+theorem conj_e8_inv : starRingEnd ℂ e8⁻¹ = e8 := by
+  rw [map_inv₀, ← Complex.inv_eq_conj norm_e8, inv_inv]
+
+theorem e8_conj_coe (c : ℂ) : (e8 : ℍ) * c * (e8 : ℍ)⁻¹ = c := by
+  rw [coe_mul_comm, mul_assoc, mul_inv_cancel₀ coe_e8_ne_zero, mul_one]
+
+theorem e8_conj_qj (c : ℂ) : (e8 : ℍ) * ((c : ℍ) * qj) * (e8 : ℍ)⁻¹ = c * qk := by
+  rw [← coe_inv, show (e8 : ℍ) * ((c : ℍ) * qj) * ((e8⁻¹ : ℂ) : ℍ) =
+      (e8 : ℍ) * c * (qj * ((e8⁻¹ : ℂ) : ℍ)) by noncomm_ring, qj_mul_coe, conj_e8_inv,
+    ← mul_assoc, ← coeComplex_mul, ← coeComplex_mul,
+    show e8 * c * e8 = c * (e8 * e8) by ring, e8_sq, coeComplex_mul, mul_assoc, coe_I_mul_qj]
+
+theorem e8_inv_conj_qk (c : ℂ) : (e8 : ℍ)⁻¹ * ((c : ℍ) * qk) * (e8 : ℍ) = c * qj := by
+  rw [← coe_inv, show ((e8⁻¹ : ℂ) : ℍ) * ((c : ℍ) * qk) * (e8 : ℍ) =
+      ((e8⁻¹ : ℂ) : ℍ) * c * (qk * (e8 : ℍ)) by noncomm_ring, qk_mul_coe,
+    ← Complex.inv_eq_conj norm_e8, ← mul_assoc, ← coeComplex_mul, ← coeComplex_mul,
+    show e8⁻¹ * c * e8⁻¹ = c * (e8 * e8)⁻¹ by rw [mul_inv]; ring, e8_sq, Complex.inv_I,
+    coeComplex_mul, mul_assoc]
+  congr 1
+  ext <;> simp [qj, qk]
+
+/-- Conjugation by `(1 + i)/√2` maps `j` to `k`, hence `⟨C_{2m}, j⟩` to Cohen's `D_m`. -/
+theorem mem_dicyclicJ_iff (m : ℕ) (x : ℍˣ) :
+    x ∈ dicyclicJ m ↔ e8u * x * e8u⁻¹ ∈ dicyclicQ m := by
+  have hval : ((e8u * x * e8u⁻¹ : ℍˣ) : ℍ) = (e8 : ℍ) * x * (e8 : ℍ)⁻¹ := by
+    simp [e8u, Units.val_inv_eq_inv_val]
+  change (∃ c : ℂ, c ^ (2 * m) = 1 ∧ ((x : ℍ) = c ∨ (x : ℍ) = c * qj)) ↔
+    ∃ c : ℂ, c ^ (2 * m) = 1 ∧ (((e8u * x * e8u⁻¹ : ℍˣ) : ℍ) = c ∨
+      ((e8u * x * e8u⁻¹ : ℍˣ) : ℍ) = c * qk)
+  rw [hval]
+  have hx : (x : ℍ) = (e8 : ℍ)⁻¹ * ((e8 : ℍ) * x * (e8 : ℍ)⁻¹) * e8 := by
+    calc (x : ℍ) = ((e8 : ℍ)⁻¹ * e8) * x * ((e8 : ℍ)⁻¹ * e8) := by
+          rw [inv_mul_cancel₀ coe_e8_ne_zero, one_mul, mul_one]
+      _ = _ := by noncomm_ring
+  constructor
+  · rintro ⟨c, hc, h | h⟩
+    · exact ⟨c, hc, Or.inl (by rw [h, e8_conj_coe])⟩
+    · exact ⟨c, hc, Or.inr (by rw [h, e8_conj_qj])⟩
+  · rintro ⟨c, hc, h | h⟩
+    · refine ⟨c, hc, Or.inl ?_⟩
+      rw [hx, h, mul_assoc, coe_mul_comm, ← mul_assoc, inv_mul_cancel₀ coe_e8_ne_zero, one_mul]
+    · exact ⟨c, hc, Or.inr (by rw [hx, h, e8_inv_conj_qk])⟩
 
 /-- The group of transformations commuting with `J` which act on `u` by right multiplication with
 an element of `K ≤ ℍˣ`: `g u = q u`, `q ∈ K`. -/
@@ -1040,12 +1134,12 @@ omit hV hu in
 theorem val_conj (r q : ℍˣ) : ((r * q * r⁻¹ : ℍˣ) : ℍ) = (r : ℍ) * q * (r : ℍ)⁻¹ := by
   simp [Units.val_inv_eq_inv_val]
 
-/-- **Finite subgroups of `ℍˣ` which are not primitive.** If `quatGroup J u K` is not primitive,
-then `K` is conjugate to Cohen's `C_m`, `m = |K|`, or to Cohen's `D_m` for some `m ≥ 2`. -/
-theorem conj_cyclicQ_or_dicyclicQ (K : Subgroup ℍˣ) [Finite K]
+/-- If `quatGroup J u K` is not primitive, then `K` is conjugate to Cohen's `C_m`, `m = |K|`, or
+to `⟨C_{2m}, j⟩` for some `m ≥ 2`. -/
+theorem conj_cyclicQ_or_dicyclicJ (K : Subgroup ℍˣ) [Finite K]
     (hK : ¬ Module.End.IsPrimitive (linMaps (quatGroup J u K : Set (V ≃ₗᵢ[ℂ] V)))) :
     (∃ r : ℍˣ, ∀ q, q ∈ K ↔ r * q * r⁻¹ ∈ cyclicQ (Nat.card K)) ∨
-    (∃ r : ℍˣ, ∃ m, 2 ≤ m ∧ ∀ q, q ∈ K ↔ r * q * r⁻¹ ∈ dicyclicQ m) := by
+    (∃ r : ℍˣ, ∃ m, 2 ≤ m ∧ ∀ q, q ∈ K ↔ r * q * r⁻¹ ∈ dicyclicJ m) := by
   have := finite_quatGroup hV hu (J := J) K
   have hGJ := quatGroup_comm (J := J) (u := u) K
   have hK' : Module.End.IsImprimitive (linMaps (quatGroup J u K : Set (V ≃ₗᵢ[ℂ] V))) :=
@@ -1101,6 +1195,18 @@ theorem conj_cyclicQ_or_dicyclicQ (K : Subgroup ℍˣ) [Finite K]
       have hq1 : ‖(q : ℍ)‖ = 1 := by rw [norm_eq_of_conj hr h, hc1]
       refine (mem_iff_rmul_mem hV hu hq1).mpr ((hG _).mpr ⟨rmul_comm hV hu _ hq1, c, hc, ?_⟩)
       rw [← J.coe_qsmul]; exact (rmul_apply_eq_iff hV hu _ hq1 r c).mpr h
+
+/-- **Finite subgroups of `ℍˣ` which are not primitive.** If `quatGroup J u K` is not primitive,
+then `K` is conjugate to Cohen's `C_m`, `m = |K|`, or to Cohen's `D_m` for some `m ≥ 2`. -/
+theorem conj_cyclicQ_or_dicyclicQ (K : Subgroup ℍˣ) [Finite K]
+    (hK : ¬ Module.End.IsPrimitive (linMaps (quatGroup J u K : Set (V ≃ₗᵢ[ℂ] V)))) :
+    (∃ r : ℍˣ, ∀ q, q ∈ K ↔ r * q * r⁻¹ ∈ cyclicQ (Nat.card K)) ∨
+    (∃ r : ℍˣ, ∃ m, 2 ≤ m ∧ ∀ q, q ∈ K ↔ r * q * r⁻¹ ∈ dicyclicQ m) := by
+  rcases conj_cyclicQ_or_dicyclicJ hV hu K hK with h | ⟨r, m, hm, h⟩
+  · exact Or.inl h
+  · refine Or.inr ⟨e8u * r, m, hm, fun q => ?_⟩
+    rw [h, mem_dicyclicJ_iff, mul_inv_rev]
+    simp only [mul_assoc]
 
 /-- **Order of a primitive finite subgroup of `ℍˣ`.** If `quatGroup J u K` is primitive, then
 `|K| ∈ {24, 48, 120}`. -/

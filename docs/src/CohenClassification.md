@@ -262,16 +262,19 @@ So every finite group of unitary transformations of $V$ commuting with $J$ is a 
 irreducible symplectic reflection group. These are the finite groups of unit quaternions, acting by
 right multiplication [cohen1980finite](@cite), Example 1.1.
 
-Cohen's cyclic group $C_m\le\mathbb H^\times$ consists of the complex $m$-th roots of unity, and his
-dicyclic group $D_m=C_{2m}\cup C_{2m}j$ has order $4m$.
+Cohen's groups are the following subgroups of $\mathbb H^\times$:
 
-**Theorem.** Let $K$ be a finite subgroup of $\mathbb H^\times$. Then $K$ is conjugate to $C_m$
-with $m=|K|$, or to $D_m$ for some $m\ge2$, or $|K|\in\{24,48,120\}$. Two finite subgroups of
-$\mathbb H^\times$ of the same order which are not conjugate to any $C_m$ or $D_m$ are conjugate.
+* $C_m$, the complex $m$-th roots of unity;
+* $D_m=\langle C_{2m},k\rangle=C_{2m}\cup C_{2m}k$;
+* $T=\langle D_2,\omega\rangle$ with $\omega=(-1+i+j+k)/2$;
+* $O=\langle T,(i-1)/\sqrt2\rangle$;
+* $I=\langle D_2,(\rho+\sigma i-j)/2\rangle$ with $\rho=2\cos(\pi/5)=(1+\sqrt5)/2$ and
+  $\sigma=2\cos(3\pi/5)=1-\rho$.
 
-Cohen states in addition that the groups of orders $24$, $48$ and $120$ are his explicit groups
-$T$, $O$ and $I$. This is not formalized yet; in particular, it is not yet checked in Lean that
-each of the three orders occurs.
+**Theorem.** Every finite subgroup of $\mathbb H^\times$ is conjugate to one of $C_m$, $D_m$, $T$,
+$O$, $I$. More precisely, a finite subgroup $K$ is conjugate to $C_m$ with $m=|K|$, or to $D_m$
+for some $m\ge2$, or to exactly one of $T$, $O$, $I$. These have orders $24$, $48$ and $120$, and
+none of them is conjugate to some $C_m$ or $D_m$.
 
 *Proof sketch.* Let $u$ be a unit vector of a quaternionic line $V$. A unit quaternion $q$ defines a
 unitary transformation $R_q$ commuting with $J$ by $R_q(pu)=(pq)u$, and every unitary
@@ -284,7 +287,8 @@ unity. If $G$ is irreducible and imprimitive, the two lines of a system of impri
 orthogonal, because the stabilizer of one of them contains a non-scalar element; so they are
 $\mathbb Cu'$ and $\mathbb CJu'$. After rescaling $u'$, some element maps $u'\mapsto Ju'$, and the
 stabilizer of $\mathbb Cu'$ gives the roots of unity of order $2m$. Writing $u'=ru$ turns these
-two cases into $rKr^{-1}=C_m$ and $rKr^{-1}=D_m$.
+two cases into $rKr^{-1}=C_m$ and $rKr^{-1}=\langle C_{2m},j\rangle$; conjugation by
+$(1+i)/\sqrt2$ maps $j$ to $k$, hence the latter group to $D_m$.
 
 If $G$ is primitive, then $GS$ is the model group of type $t\in\{3,4,5\}$ of the Shephard–Todd
 classification for some orthonormal basis, $S$ the scalars, and $|G/(G\cap S)|=12,24,60$
@@ -295,19 +299,34 @@ one basis to the other conjugates the two model groups. A quaternionic structure
 unique up to a scalar, so $wJw^{-1}=\beta J$, and a scalar multiple of $w$ commutes with $J$. It
 conjugates the first group to the second.
 
+It remains to show that $T$, $O$, $I$ have orders $24$, $48$, $120$ and are not conjugate to some
+$C_m$ or $D_m$. All squares of elements of $C_m$ and $D_m$ are complex numbers and commute, while
+each of $T$, $O$, $I$ contains two elements whose squares do not commute. So their orders lie in
+$\{24,48,120\}$. The generators of $T$ are Hurwitz quaternions, whose coordinates are all in
+$\mathbb Z$ or all in $\mathbb Z+\frac12$. These form a ring with $24$ elements of norm $1$, so
+$|T|\le24$. Conjugation by $\eta=(i-1)/\sqrt2$ maps $T$ to itself and $\eta^2=-i\in T$, so
+$O=T\cup T\eta$ has order at most $48$; since $\eta$ is not a Hurwitz quaternion, $O\ne T$. The
+group $I$ permutes, by conjugation, the twelve pure quaternions $(0,\pm1,\pm\rho)$ with cyclically
+permuted coordinates, the vertices of an icosahedron. Only $\pm1$ commute with all of them, so $I$
+is finite. Its generator $(\rho+\sigma i-j)/2$ has order $10$, so $5$ divides $|I|$.
+
 ```lean-decl
 SymplecticReflectionGroup.isSymplecticReflectionGroup_of_finrank_eq_two
 SymplecticReflectionGroup.rankOne_classification
 SymplecticReflectionGroup.finite_subgroup_quaternion
 SymplecticReflectionGroup.conj_of_card_eq
+SymplecticReflectionGroup.cohen_finite_subgroup
+SymplecticReflectionGroup.card_cohenT
+SymplecticReflectionGroup.card_cohenO
+SymplecticReflectionGroup.card_cohenI
 ```
 
 ```result
 source: cohen1980finite
 item: Example 1.1
-status: formalized with changes
+status: formalized
 
-Finite subgroups of the quaternions up to conjugacy; the groups of order 24, 48 and 120 are not yet identified with Cohen's T, O, I.
+Finite subgroups of the quaternions up to conjugacy: C_m, D_m, T, O, I.
 ```
 
 ## Imprimitive groups of rank at least three
