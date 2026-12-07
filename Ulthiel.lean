@@ -8,6 +8,7 @@ public import Ulthiel.LinearAlgebra.FiniteOrder
 public import Ulthiel.LinearAlgebra.Irreducible
 public import Ulthiel.LinearAlgebra.Perron
 public import Ulthiel.LinearAlgebra.Primitive
+public import Ulthiel.LinearAlgebra.QuaternionicStructure
 public import Ulthiel.LinearAlgebra.Reflection
 public import Ulthiel.LinearAlgebra.UnitaryGroup.Basic
 public import Ulthiel.LinearAlgebra.UnitaryGroup.Blichfeldt
@@ -46,6 +47,7 @@ public import Ulthiel.ComplexReflectionGroup.Classification.ShephardTodd
 public import Ulthiel.ComplexReflectionGroup.Classification.TernaryExistence
 public import Ulthiel.ComplexReflectionGroup.Classification.TernarySystems
 public import Ulthiel.ComplexReflectionGroup.Classification.ThreeSystems
+public import Ulthiel.SymplecticReflectionGroup.Basic
 public import Ulthiel.TensorCategory.Center
 public import Ulthiel.TensorCategory.CenterAbelian
 public import Ulthiel.TensorCategory.CenterAlgorithm
