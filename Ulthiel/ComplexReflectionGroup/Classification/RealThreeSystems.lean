@@ -1142,8 +1142,6 @@ theorem dPlus_eight_compare {f : Fin 8 → V} (hf : Orthonormal ℂ f) {L : Set 
     simp [hτ, Fin.sum_univ_succ] at hA
     norm_num at hA
 
-theorem sq_norm_eq' (z : ℂ) : ‖z‖ ^ 2 = z.re ^ 2 + z.im ^ 2 := sq_norm_eq z
-
 /-- [LT, proof of Theorem 7.21, `n = 6`] Comparison of two copies of the roots
 `½ ∑ σ i f i + w` with `|w|² = ½`. -/
 theorem dPlus_six_compare {f : Fin 6 → V} (hf : Orthonormal ℂ f) {w w' : V}

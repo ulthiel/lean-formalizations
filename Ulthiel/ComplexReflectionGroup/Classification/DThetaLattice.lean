@@ -174,8 +174,6 @@ noncomputable def dThetaCoset (f : ι → V) (w : V) (p : ι) (S : Finset ι) : 
 noncomputable def dThetaLattice (f : ι → V) (h₀ : ι) (w : V) : Set V :=
   glue eisenstein (dLattice eisenstein 2 f) (dThetaCoset f w h₀ ∅)
 
-theorem conj_theta' : starRingEnd ℂ theta = -theta := conj_theta
-
 theorem omega_mem_eisenstein : omega ∈ eisenstein := self_mem_quadraticInt
 
 omit [DecidableEq ι] in

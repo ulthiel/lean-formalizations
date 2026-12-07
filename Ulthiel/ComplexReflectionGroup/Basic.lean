@@ -180,4 +180,13 @@ theorem isReflection_inv {r : V ≃ₗᵢ[ℂ] V} (hr : IsReflection (linMap r))
   rw [this, show linMap r⁻¹ = (r⁻¹.toLinearEquiv : V →ₗ[ℂ] V) from rfl,
     LinearEquiv.finrank_map_eq, hr.2]
 
+/-- An orthonormal family spanning `V` has `finrank V` elements. -/
+theorem finrank_eq_card_of_frame {ι : Type*} [Fintype ι] {f : ι → V} (hf : Orthonormal ℂ f)
+    (hspan : Submodule.span ℂ (Set.range f) = ⊤) : finrank ℂ V = Fintype.card ι := by
+  rw [← finrank_top ℂ V, ← hspan, finrank_span_eq_card hf.linearIndependent]
+
+theorem finrank_of_frame {n : ℕ} {f : Fin n → V} (hf : Orthonormal ℂ f)
+    (hspan : Submodule.span ℂ (Set.range f) = ⊤) : finrank ℂ V = n := by
+  rw [finrank_eq_card_of_frame hf hspan, Fintype.card_fin]
+
 end ComplexReflectionGroup

@@ -64,7 +64,7 @@ theorem has45Triple_mapLines [FiniteDimensional ℂ V] (U : V ≃ₗᵢ[ℂ] V) 
     ⟨_, hz, map_span_singleton U z⟩, ?_, ?_, ?_, hU _ _ hxy, hU _ _ hxz, hU _ _ hyz⟩ <;>
     simpa
 
-theorem I_pow_four' : Complex.I ^ 4 = 1 := by
+theorem I_pow_four : Complex.I ^ 4 = 1 := by
   rw [show (4 : ℕ) = 2 * 2 by rfl, pow_mul, Complex.I_sq]; norm_num
 
 /-- The fourth roots of unity. -/
@@ -289,7 +289,7 @@ theorem not_has45Triple_n4Model {c : ℂ} (hc : c ^ 4 = 1) : ¬ Has45Triple (n4M
 /-- `O₄` contains the three lines `ℂ f₀`, `ℂ (f₀ - f₁)`, `ℂ (f₀ - i f₁)`, pairwise at `45°`. -/
 theorem has45Triple_o4Model (ε : ℂ) : Has45Triple (o4Model f ε) := by
   have h01 : (0 : Fin 4) ≠ 1 := by simp
-  have hI : Complex.I ^ 4 = 1 := I_pow_four'
+  have hI : Complex.I ^ 4 = 1 := I_pow_four
   have h1 : (1 : ℂ) ^ 4 = 1 := one_pow 4
   refine ⟨f 0, f 0 - (1 : ℂ) • f 1, f 0 - Complex.I • f 1, Or.inl (Or.inr ⟨0, rfl⟩),
     Or.inl (Or.inl ⟨0, 1, h01, 1, h1, rfl⟩), Or.inl (Or.inl ⟨0, 1, h01, Complex.I, hI, rfl⟩),
@@ -806,7 +806,7 @@ omit [FiniteDimensional ℂ V] in
 theorem finrank_frame_zero {n : ℕ} {f : Fin n → V} (hf : Orthonormal ℂ f)
     (hspan : Submodule.span ℂ (Set.range f ∪ {0}) = ⊤) : finrank ℂ V = n := by
   rw [Set.union_singleton, Submodule.span_insert_zero] at hspan
-  rw [← finrank_top ℂ V, ← hspan, finrank_span_eq_card hf.linearIndependent, Fintype.card_fin]
+  exact finrank_of_frame hf hspan
 
 /-- `H₃` is a `5`-system. -/
 theorem isKSystem_h3Lines {e0 e1 u : V} (h3 : finrank ℂ V = 3) (hst : IsStarFrame e0 e1)
@@ -1080,15 +1080,7 @@ theorem realizes_reflGroup {T D : Set (Submodule ℂ V)} {s : Sig}
   ⟨hdim, by rw [ho3s]; simpa using ho3, ho2, by simp [hk], by simp [hreal], by simp [h45],
     by simp [h4], by simp [h5]⟩
 
-omit [FiniteDimensional ℂ V] in
-theorem finrank_of_frame {n : ℕ} {f : Fin n → V} (hf : Orthonormal ℂ f)
-    (hspan : Submodule.span ℂ (Set.range f) = ⊤) : finrank ℂ V = n := by
-  rw [← finrank_top ℂ V, ← hspan, finrank_span_eq_card hf.linearIndependent, Fintype.card_fin]
-
 theorem omega_im_ne : omega.im ≠ 0 := by simp [omega]
-
-theorem I_pow_four : Complex.I ^ 4 = 1 := by
-  rw [show (4 : ℕ) = 2 * 2 by rfl, pow_mul, Complex.I_sq]; norm_num
 
 /-- The order-three reflection in the line `ℂ f₀` of `L₃` or `L₄`. -/
 theorem hasReflOfOrder_three_reflGroup {T D : Set (Submodule ℂ V)} {f : V}

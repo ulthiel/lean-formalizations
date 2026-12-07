@@ -410,7 +410,7 @@ theorem exists_j3_frame {g : Fin 3 → V} (hg : Orthonormal ℂ g)
     ∃ h : Fin 3 → V, Orthonormal ℂ h ∧ Submodule.span ℂ (Set.range h) = ⊤ ∧
       j3Model g μ = j3Model h (-1 - μ) := by
   have h3 : finrank ℂ V = 3 := by
-    rw [← finrank_top ℂ V, ← hspan, finrank_span_eq_card hg.linearIndependent, Fintype.card_fin]
+    exact finrank_of_frame hg hspan
   have ho := orthonormal_j3Swap hL hg
   refine ⟨_, ho, ho.linearIndependent.span_eq_top_of_card_eq_finrank' (by simp [h3]), ?_⟩
   rw [j3Model_smul _ (inv_ne_zero (by simp)), j3Model_j3Swap hL]

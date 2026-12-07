@@ -30,10 +30,6 @@ section ThetaLattice
 
 theorem omegaC_eq_omega : omegaC = omega := rfl
 
-theorem theta_mem_eisenstein : theta ∈ eisenstein :=
-  eisenstein.add_mem eisenstein.one_mem
-    (eisenstein.mul_mem (int_mem_eisenstein 2) omega_mem_eisenstein)
-
 /-- `ω^p ≡ 1` modulo `θ`. -/
 theorem exists_omega_pow (p : ℕ) : ∃ c ∈ eisenstein, omega ^ p = 1 + theta * c := by
   induction p with

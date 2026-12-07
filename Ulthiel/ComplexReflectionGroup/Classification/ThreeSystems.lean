@@ -386,7 +386,7 @@ theorem hasDLines_six_of_dOmega_five {f : Fin 5 → V} (hf : Orthonormal ℂ f) 
       rw [Complex.conj_mul', norm_eq_one_of_pow (by norm_num) hζ]; simp
     have hc : ∃ c ∈ eisenstein, 1 + 5 * ζ = theta * c := by
       rcases cube_root_cases hζ with rfl | rfl | rfl
-      · exact ⟨-2 * theta, eisenstein.mul_mem (by simp) theta_mem_eisenstein',
+      · exact ⟨-2 * theta, eisenstein.mul_mem (by simp) theta_mem_eisenstein,
           by linear_combination 2 * theta_mul_theta⟩
       · refine ⟨3 + omega, eisenstein.add_mem (by simp)
           omega_mem_eisenstein, ?_⟩
@@ -405,7 +405,7 @@ theorem hasDLines_six_of_dOmega_five {f : Fin 5 → V} (hf : Orthonormal ℂ f) 
       simp only [Finset.mem_univ, ite_true, Finset.sum_const, Finset.card_univ, Fintype.card_fin,
         nsmul_eq_mul]
       linear_combination hcζ
-    · exact eisenstein.mul_mem (eisenstein.neg_mem hζO) theta_mem_eisenstein'
+    · exact eisenstein.mul_mem (eisenstein.neg_mem hζO) theta_mem_eisenstein
     · simp only [dOmegaCoset, mul_one, hu, add_smul, Finset.sum_add_distrib, smul_add,
         Finset.smul_sum, smul_smul, ite_smul, one_smul, zero_smul,
         Finset.sum_ite_eq', Finset.mem_univ, ite_true, smul_neg]

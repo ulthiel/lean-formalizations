@@ -670,7 +670,7 @@ theorem h4Lattice_eq_h4Lines (hspan : Submodule.span ℂ (Set.range f) = ⊤) :
       inner ℂ p0 p2 = ((-(1 + √5) / 4 : ℝ) : ℂ) ∧
       latticeLines (h4Lattice f) = h4Lines e0 e1 p0 p2 := by
   have h4 : finrank ℂ V = 4 := by
-    rw [← finrank_top ℂ V, ← hspan, finrank_span_eq_card hf.linearIndependent, Fintype.card_fin]
+    exact finrank_of_frame hf hspan
   have hS := sSup_h4Lattice hf hspan
   rcases fiveSystem_classification (isKSystem_h4Lattice hf) (not_isDecomposable_h4Lattice hf) with
     ⟨m, hm, g, hg, hL⟩ | ⟨e0, e1, hst, hL | ⟨u, -, hL⟩ | ⟨u, -, hL⟩ | ⟨p0, p2, h0, h2, hκ, hL⟩⟩
@@ -704,7 +704,7 @@ theorem isPrimitive_h4Lattice (hspan : Submodule.span ℂ (Set.range f) = ⊤) :
     IsPrimitive (linMaps (lineReflectionGroup (latticeLines (h4Lattice f)) :
       Set (V ≃ₗᵢ[ℂ] V))) := fun himp => by
   have h4 : finrank ℂ V = 4 := by
-    rw [← finrank_top ℂ V, ← hspan, finrank_span_eq_card hf.linearIndependent, Fintype.card_fin]
+    exact finrank_of_frame hf hspan
   obtain ⟨b, -, hL⟩ := bLines_of_imprimitive_of_isRealSet (finite_h4Lattice hf)
     isLineSystem_latticeLines (isStarClosed_latticeLines (isIntegralLattice_h4Lattice hf))
     (not_isDecomposable_h4Lattice hf) (sSup_h4Lattice hf hspan) (by omega)
@@ -855,7 +855,7 @@ theorem rootLines_h4Lattice (hspan : Submodule.span ℂ (Set.range f) = ⊤) :
     rootLines (lineReflectionGroup (latticeLines (h4Lattice f))) =
       latticeLines (h4Lattice f) := by
   have h4 : finrank ℂ V = 4 := by
-    rw [← finrank_top ℂ V, ← hspan, finrank_span_eq_card hf.linearIndependent, Fintype.card_fin]
+    exact finrank_of_frame hf hspan
   exact rootLines_eq_of_no_bad (finite_h4Lattice hf) isLineSystem_latticeLines
     (isStarClosed_latticeLines (isIntegralLattice_h4Lattice hf)) (not_isDecomposable_h4Lattice hf)
     (sSup_h4Lattice hf hspan) (by omega) (isPrimitive_h4Lattice hf hspan)

@@ -30,7 +30,7 @@ theorem omega_cube : omega ^ 3 = 1 := by
 theorem conj_theta_inv : starRingEnd ℂ theta⁻¹ = -theta⁻¹ := by
   rw [map_inv₀, conj_theta, inv_neg]
 
-theorem theta_mem_eisenstein' : theta ∈ eisenstein :=
+theorem theta_mem_eisenstein : theta ∈ eisenstein :=
   eisenstein.add_mem eisenstein.one_mem (eisenstein.mul_mem (int_mem_eisenstein 2)
     self_mem_quadraticInt)
 
@@ -57,7 +57,7 @@ theorem inMulO_theta_iff (a b : ℤ) : InMulO theta ((a : ℂ) + b * omega) ↔ 
 /-- `θ ∣ 3`, so `3 ℤ[ω] ⊆ θ ℤ[ω]`. -/
 theorem InMulO.of_three {z : ℂ} (h : InMulO 3 z) : InMulO theta z := by
   obtain ⟨t, ht, rfl⟩ := h
-  refine ⟨-theta * t, eisenstein.mul_mem (eisenstein.neg_mem theta_mem_eisenstein') ht, ?_⟩
+  refine ⟨-theta * t, eisenstein.mul_mem (eisenstein.neg_mem theta_mem_eisenstein) ht, ?_⟩
   have := theta_mul_theta; linear_combination t * this
 
 /-- A unit congruent to `1` modulo `θ` is a cube root of unity. -/
@@ -207,7 +207,7 @@ theorem dOmega_coords {r : V} (hr : r ∈ dOmegaLattice f w) :
       InMulO 3 (∑ i, y i - Fintype.card ι * c) ∧ r = ∑ i, (theta⁻¹ * y i) • f i + c • w := by
   obtain ⟨_, ⟨x, hx, ⟨d, hd, hxd⟩, rfl⟩, c, hc, rfl⟩ := hr
   refine ⟨fun i => theta * x i + c, c, hc, fun i => eisenstein.add_mem
-    (eisenstein.mul_mem theta_mem_eisenstein' (hx i)) hc, fun i => ⟨x i, hx i, by ring⟩,
+    (eisenstein.mul_mem theta_mem_eisenstein (hx i)) hc, fun i => ⟨x i, hx i, by ring⟩,
     ⟨-d, eisenstein.neg_mem hd, ?_⟩, ?_⟩
   · rw [Finset.sum_add_distrib, ← Finset.mul_sum, hxd, Finset.sum_const, Finset.card_univ,
       nsmul_eq_mul]
@@ -493,7 +493,7 @@ theorem dOmega_root_lines (hf : Orthonormal ℂ f) (hfw : ∀ i, inner ℂ (f i)
         have hcard6 : (Fintype.card ι : ℂ) = 6 := by exact_mod_cast h6
         have h3 : InMulO 3 (c₀ * (∑ i, ζ i - Fintype.card ι)) := by
           have := h6'.add (⟨2 * theta * t, eisenstein.mul_mem (eisenstein.mul_mem
-            (int_mem_eisenstein 2) theta_mem_eisenstein') ht, by rw [hcard6]; ring⟩ :
+            (int_mem_eisenstein 2) theta_mem_eisenstein) ht, by rw [hcard6]; ring⟩ :
               InMulO 3 (Fintype.card ι * (theta * t)))
           convert this using 1; ring
         have := h3.mul (conj_mem_eisenstein c₀ hc₀)

@@ -1434,7 +1434,7 @@ variable (hspan : Submodule.span ℂ (Set.range e) = ⊤)
 include hspan
 
 theorem finrank_eq_four : finrank ℂ V = 4 := by
-  rw [← finrank_top ℂ V, ← hspan, finrank_span_eq_card he.linearIndependent, Fintype.card_fin]
+  exact finrank_of_frame he hspan
 
 theorem sSup_f4Model : sSup (f4Model e) = ⊤ := by
   rw [eq_top_iff, ← hspan, Submodule.span_le]
@@ -1840,7 +1840,7 @@ theorem no_bad_o4 (a : V) (ha : ‖a‖ = 1) : ¬ ∀ ℓ ∈ latticeLines (o4La
     | exact false_of_four_values h2 h3 (hpair 2 3 (by decide))
 
 theorem finrank_eq_four' : finrank ℂ V = 4 := by
-  rw [← finrank_top ℂ V, ← hspan, finrank_span_eq_card he.linearIndependent, Fintype.card_fin]
+  exact finrank_of_frame he hspan
 
 /-- **`W(O₄)` is primitive.** -/
 theorem isPrimitive_o4 :
@@ -2633,7 +2633,7 @@ variable (hspan : Submodule.span ℂ (Set.range e) = ⊤)
 include hspan
 
 theorem finrank_eq_three : finrank ℂ V = 3 := by
-  rw [← finrank_top ℂ V, ← hspan, finrank_span_eq_card he.linearIndependent, Fintype.card_fin]
+  exact finrank_of_frame he hspan
 
 theorem sSup_j3 : sSup (latticeLines (j3Lattice μ e)) = ⊤ := by
   rw [eq_top_iff, ← hspan, Submodule.span_le]

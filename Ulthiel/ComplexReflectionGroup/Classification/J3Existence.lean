@@ -572,7 +572,7 @@ theorem isPrimitive_j5Lines [FiniteDimensional ℂ V] (hspan : Submodule.span �
     IsPrimitive (linMaps (lineReflectionGroup (latticeLines (j5Lattice e)) :
       Set (V ≃ₗᵢ[ℂ] V))) := fun himp => by
   have h3 : finrank ℂ V = 3 := by
-    rw [← finrank_top ℂ V, ← hspan, finrank_span_eq_card he.linearIndependent, Fintype.card_fin]
+    exact finrank_of_frame he hspan
   obtain ⟨b, m, hm1, -, hL⟩ := dLines_subset_of_imprimitive (finite_j5Lines he)
     isLineSystem_latticeLines (isStarClosed_j5Lines he) (not_isDecomposable_j5Lines he)
     (sSup_j5Lines he hspan) (by omega) himp
@@ -602,7 +602,7 @@ include he hspan
 
 omit [FiniteDimensional ℂ V] in
 theorem finrank_j5 : finrank ℂ V = 3 := by
-  rw [← finrank_top ℂ V, ← hspan, finrank_span_eq_card he.linearIndependent, Fintype.card_fin]
+  exact finrank_of_frame he hspan
 
 /-- No unit vector is orthogonal or at `45°` to every line of the lattice: the frame forces two
 coordinates of absolute value `1/√2`, and the parallelogram law for two roots of the form
