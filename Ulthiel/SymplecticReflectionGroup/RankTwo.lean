@@ -580,4 +580,366 @@ theorem eq_cohenGroup [Fintype 𝒲] (hG : IsSymplecticReflectionGroup J G)
     rw [c00 hfr, c01 hfr] at this
     exact Units.ne_zero _ this
 
+/-! ### The groups `G(K, H, α)` -/
+
+section Converse
+
+variable {K H : Subgroup ℍˣ} [(H.subgroupOf K).Normal]
+  {α : K ⧸ H.subgroupOf K →* K ⧸ H.subgroupOf K}
+
+omit [FiniteDimensional ℂ V] in
+/-- `|{(x, y) ∈ K × K : y H = α (x H)}| = |K| |H|`. -/
+theorem card_cohenPairs (hHK : H ≤ K) : Nat.card (cohenPairs K H α) = Nat.card K * Nat.card H := by
+  let f : cohenPairs K H α →* K :=
+    { toFun := fun p => ⟨(p : ℍˣ × ℍˣ).1, p.2.1⟩
+      map_one' := rfl
+      map_mul' := fun _ _ => rfl }
+  have hsurj : Function.Surjective f := fun x => by
+    obtain ⟨y, hy⟩ := QuotientGroup.mk_surjective (α (QuotientGroup.mk x))
+    exact ⟨⟨((x : ℍˣ), (y : ℍˣ)), x.2, y.2, by simpa using hy⟩, rfl⟩
+  have hker : Nat.card f.ker = Nat.card H := by
+    refine Nat.card_congr
+      { toFun := fun p => ⟨((p : cohenPairs K H α) : ℍˣ × ℍˣ).2, ?_⟩
+        invFun := fun h => ⟨⟨((1 : ℍˣ), (h : ℍˣ)), K.one_mem, hHK h.2, ?_⟩, ?_⟩
+        left_inv := fun p => ?_
+        right_inv := fun h => rfl }
+    · obtain ⟨⟨⟨x, y⟩, hx, hy, hxy⟩, hp⟩ := p
+      have hx1 : x = 1 := congrArg Subtype.val (MonoidHom.mem_ker.mp hp)
+      subst hx1
+      have : (QuotientGroup.mk ⟨y, hy⟩ : K ⧸ H.subgroupOf K) = 1 := by
+        rw [hxy, show (⟨(1 : ℍˣ), hx⟩ : K) = 1 from rfl, QuotientGroup.mk_one, map_one]
+      exact Subgroup.mem_subgroupOf.mp ((QuotientGroup.eq_one_iff (⟨y, hy⟩ : K)).mp this)
+    · rw [show (⟨(1 : ℍˣ), K.one_mem⟩ : K) = 1 from rfl, QuotientGroup.mk_one, map_one]
+      exact (QuotientGroup.eq_one_iff (⟨h, hHK h.2⟩ : K)).mpr (Subgroup.mem_subgroupOf.mpr h.2)
+    · exact MonoidHom.mem_ker.mpr rfl
+    · obtain ⟨⟨⟨x, y⟩, hx, hy, hxy⟩, hp⟩ := p
+      have hx1 : x = 1 := congrArg Subtype.val (MonoidHom.mem_ker.mp hp)
+      subst hx1
+      rfl
+  rw [← Subgroup.card_ker_mul_card_range f, f.range_eq_top_of_surjective hsurj, Subgroup.card_top, hker,
+    mul_comm]
+
+variable {e₁ e₂ : V} (hfr : J.IsFrame ![e₁, e₂]) [Finite K]
+include hfr
+
+omit [FiniteDimensional ℂ V] in
+/-- The diagonal and antidiagonal elements of `G(K, H, α)`: for `(x, y)` with `y H = α (x H)`,
+the transformations `e₁ ↦ x e₁, e₂ ↦ y e₂` and `e₁ ↦ y e₂, e₂ ↦ x e₁`. -/
+theorem exists_cohenElems (p : cohenPairs K H α) :
+    (∃ g : V ≃ₗᵢ[ℂ] V, (∀ x, J (g x) = g (J x)) ∧
+      g e₁ = J.qsmul ((p : ℍˣ × ℍˣ).1 : ℍ) e₁ ∧ g e₂ = J.qsmul ((p : ℍˣ × ℍˣ).2 : ℍ) e₂) ∧
+    (∃ g : V ≃ₗᵢ[ℂ] V, (∀ x, J (g x) = g (J x)) ∧
+      g e₁ = J.qsmul ((p : ℍˣ × ℍˣ).2 : ℍ) e₂ ∧ g e₂ = J.qsmul ((p : ℍˣ × ℍˣ).1 : ℍ) e₁) := by
+  obtain ⟨⟨x, y⟩, hx, hy, -⟩ := p
+  have n1 := norm_eq_one_of_mem (⟨x, hx⟩ : K)
+  have n2 := norm_eq_one_of_mem (⟨y, hy⟩ : K)
+  have hd : ∀ i, ‖(![(x : ℍ), (y : ℍ)] i)‖ = 1 := fun i => by fin_cases i <;> simpa
+  have hd' : ∀ i, ‖(![(y : ℍ), (x : ℍ)] i)‖ = 1 := fun i => by fin_cases i <;> simpa
+  have hf := hfr.qsmul_perm 1 hd
+  have hf' := hfr.qsmul_perm (Equiv.swap 0 1) hd'
+  refine ⟨⟨hfr.map hf, hfr.map_comm hf, ?_, ?_⟩, ⟨hfr.map hf', hfr.map_comm hf', ?_, ?_⟩⟩
+  · simpa using hfr.map_apply hf 0
+  · simpa using hfr.map_apply hf 1
+  · simpa using hfr.map_apply hf' 0
+  · simpa using hfr.map_apply hf' 1
+
+omit [FiniteDimensional ℂ V] in
+/-- **Order of `G(K, H, α)`** [Coh80, 2.1]: `|G(K, H, α)| = 2 |K| |H|`. -/
+theorem card_cohenGroup (hHK : H ≤ K) (hα : ∀ q, α (α q) = q) :
+    Finite (cohenGroup J K H e₁ e₂ α hα) ∧
+      Nat.card (cohenGroup J K H e₁ e₂ α hα) = 2 * (Nat.card K * Nat.card H) := by
+  classical
+  choose D hDJ hD1 hD2 using fun p : cohenPairs K H α => (exists_cohenElems hfr p).1
+  choose T hTJ hT1 hT2 using fun p : cohenPairs K H α => (exists_cohenElems hfr p).2
+  let Φ : cohenPairs K H α × Bool → cohenGroup J K H e₁ e₂ α hα := fun pb =>
+    match pb with
+    | (p, false) => ⟨D p, hDJ p, p, p.2, Or.inl ⟨hD1 p, hD2 p⟩⟩
+    | (p, true) => ⟨T p, hTJ p, p, p.2, Or.inr ⟨hT1 p, hT2 p⟩⟩
+  have hext : ∀ {g g' : V ≃ₗᵢ[ℂ] V}, (∀ x, J (g x) = g (J x)) → (∀ x, J (g' x) = g' (J x)) →
+      g e₁ = g' e₁ → g e₂ = g' e₂ → g = g' := fun hg hg' h1 h2 =>
+    LinearIsometryEquiv.ext (hfr.ext_of_comm hg hg' (fun i => by fin_cases i <;> simpa))
+  have hpair : ∀ {p q : cohenPairs K H α}, ((p : ℍˣ × ℍˣ).1 : ℍ) = (q : ℍˣ × ℍˣ).1 →
+      ((p : ℍˣ × ℍˣ).2 : ℍ) = (q : ℍˣ × ℍˣ).2 → p = q := fun h1 h2 =>
+    Subtype.ext (Prod.ext (Units.ext h1) (Units.ext h2))
+  have hunit : ∀ (a : ℍˣ) (b : ℍ), J.qsmul (a : ℍ) e₁ ≠ J.qsmul b e₂ := fun a b h => by
+    have := congrArg (J.frameCoeff ![e₁, e₂] 0) h
+    rw [c00 hfr, c01 hfr] at this
+    exact a.ne_zero this
+  have hinj : Function.Injective Φ := by
+    rintro ⟨p, _ | _⟩ ⟨q, _ | _⟩ h <;> have h' := congrArg Subtype.val h <;> simp only [Φ] at h'
+    · have e1 := congrArg (fun g : V ≃ₗᵢ[ℂ] V => J.frameCoeff ![e₁, e₂] 0 (g e₁)) h'
+      have e2 := congrArg (fun g : V ≃ₗᵢ[ℂ] V => J.frameCoeff ![e₁, e₂] 1 (g e₂)) h'
+      simp only [hD1, hD2, c00 hfr, c11 hfr] at e1 e2
+      rw [hpair e1 e2]
+    · exact absurd (by rw [← hD1 p, h', hT1 q]) (hunit _ _)
+    · exact absurd (by rw [← hD1 q, ← h', hT1 p]) (hunit _ _)
+    · have e1 := congrArg (fun g : V ≃ₗᵢ[ℂ] V => J.frameCoeff ![e₁, e₂] 0 (g e₂)) h'
+      have e2 := congrArg (fun g : V ≃ₗᵢ[ℂ] V => J.frameCoeff ![e₁, e₂] 1 (g e₁)) h'
+      simp only [hT1, hT2, c00 hfr, c11 hfr] at e1 e2
+      rw [hpair e1 e2]
+  have hsurj : Function.Surjective Φ := by
+    rintro ⟨g, hgJ, p, hp, h | h⟩
+    · exact ⟨(⟨p, hp⟩, false), Subtype.ext (hext (hDJ _) hgJ (by rw [hD1, h.1]) (by rw [hD2, h.2]))⟩
+    · exact ⟨(⟨p, hp⟩, true), Subtype.ext (hext (hTJ _) hgJ (by rw [hT1, h.1]) (by rw [hT2, h.2]))⟩
+  have hbij : Function.Bijective Φ := ⟨hinj, hsurj⟩
+  have : Finite H := Finite.of_injective _ (Subgroup.inclusion_injective hHK)
+  have hfin : Finite (cohenPairs K H α) := by
+    refine Nat.finite_of_card_ne_zero ?_
+    rw [card_cohenPairs hHK]
+    exact mul_ne_zero Nat.card_pos.ne' (Nat.card_pos (α := H)).ne'
+  refine ⟨Finite.of_surjective Φ hsurj, ?_⟩
+  rw [← Nat.card_eq_of_bijective Φ hbij, Nat.card_prod, card_cohenPairs hHK,
+    show Nat.card Bool = 2 by simp, mul_comm]
+
+/-- **`G(K, H, α)` is a symplectic reflection group if `L_α` generates `K`** [Coh80, 2.1]. -/
+theorem isSymplecticReflectionGroup_cohenGroup (hHK : H ≤ K)
+    (hα : ∀ q, α (α q) = q) (hgen : Subgroup.closure (reflSystem K H α) = ⊤) :
+    IsSymplecticReflectionGroup J (cohenGroup J K H e₁ e₂ α hα) := by
+  classical
+  set G := cohenGroup J K H e₁ e₂ α hα
+  obtain ⟨hGfin, -⟩ := card_cohenGroup hfr hHK hα
+  set C := Subgroup.closure {g | g ∈ G ∧ IsSymplecticReflection (linMap g)}
+  have hCG : C ≤ G := (Subgroup.closure_le _).mpr fun g hg => hg.1
+  have hfin : ∀ g ∈ G, IsOfFinOrder g := fun g hg =>
+    G.subtype.isOfFinOrder (isOfFinOrder_of_finite (⟨g, hg⟩ : G))
+  have hext : ∀ {g g' : V ≃ₗᵢ[ℂ] V}, (∀ x, J (g x) = g (J x)) → (∀ x, J (g' x) = g' (J x)) →
+      g e₁ = g' e₁ → g e₂ = g' e₂ → g = g' := fun hg hg' h1 h2 =>
+    LinearIsometryEquiv.ext (hfr.ext_of_comm hg hg' (fun i => by fin_cases i <;> simpa))
+  have hcomm : ∀ g ∈ G, ∀ x, J (g x) = g (J x) := fun g hg => hg.1
+  have hmk : ∀ (x y : ℍˣ) (hx : x ∈ K) (hy : y ∈ K),
+      (QuotientGroup.mk ⟨y, hy⟩ : K ⧸ H.subgroupOf K) = α (QuotientGroup.mk ⟨x, hx⟩) →
+      ((x, y) : ℍˣ × ℍˣ) ∈ cohenPairs K H α := fun x y hx hy h => ⟨hx, hy, h⟩
+  -- The swap `t : e₁ ↦ e₂, e₂ ↦ e₁`.
+  obtain ⟨t, htJ, ht1, ht2⟩ := (exists_cohenElems hfr (⟨1, (cohenPairs K H α).one_mem⟩ :
+    cohenPairs K H α)).2
+  simp only [Prod.fst_one, Prod.snd_one, Units.val_one, J.one_qsmul] at ht1 ht2
+  have htG : t ∈ G := ⟨htJ, 1, (cohenPairs K H α).one_mem, Or.inr ⟨by simpa using ht1,
+    by simpa using ht2⟩⟩
+  have htC : t ∈ C := Subgroup.subset_closure ⟨htG, (isSymplecticReflection_iff_of_antidiag hfr
+    htJ (hfin t htG) (x := 1) (y := 1) (by simpa using ht1) (by simpa using ht2)).mpr (mul_one 1)⟩
+  -- Diagonal elements `diag(1, h)`, `h ∈ H`.
+  have hdiagH : ∀ h ∈ H, ∃ g ∈ C, (∀ x, J (g x) = g (J x)) ∧ g e₁ = e₁ ∧
+      g e₂ = J.qsmul (h : ℍ) e₂ := by
+    intro h hh
+    have hp : ((1, h) : ℍˣ × ℍˣ) ∈ cohenPairs K H α := hmk 1 h K.one_mem (hHK hh) (by
+      rw [show (⟨(1 : ℍˣ), K.one_mem⟩ : K) = 1 from rfl, QuotientGroup.mk_one, map_one]
+      exact (QuotientGroup.eq_one_iff _).mpr (Subgroup.mem_subgroupOf.mpr hh))
+    obtain ⟨g, hgJ, hg1, hg2⟩ := (exists_cohenElems hfr ⟨_, hp⟩).1
+    simp only [Units.val_one, J.one_qsmul] at hg1 hg2
+    have hgG : g ∈ G := ⟨hgJ, _, hp, Or.inl ⟨by simpa using hg1, hg2⟩⟩
+    refine ⟨g, ?_, hgJ, hg1, hg2⟩
+    by_cases h1 : h = 1
+    · have : g = 1 := hext hgJ (fun _ => rfl) (by simpa using hg1) (by simp [hg2, h1])
+      rw [this]; exact C.one_mem
+    · refine Subgroup.subset_closure ⟨hgG, (isSymplecticReflection_iff_of_diag hfr hgJ
+        (hfin g hgG) (a := 1) (b := h) (by simpa using hg1) hg2).mpr (Or.inl ⟨rfl, ?_⟩)⟩
+      exact fun h' => h1 (Units.ext h')
+  -- The subgroup of first diagonal entries realized in `C`.
+  let S : Subgroup ℍˣ :=
+    { carrier := {x | ∃ g ∈ C, ∃ y : ℍ, g e₁ = J.qsmul (x : ℍ) e₁ ∧ g e₂ = J.qsmul y e₂}
+      one_mem' := ⟨1, C.one_mem, 1, by simp, by simp⟩
+      mul_mem' := by
+        rintro x x' ⟨g, hg, y, hg1, hg2⟩ ⟨g', hg', y', hg'1, hg'2⟩
+        refine ⟨g' * g, C.mul_mem hg' hg, y * y', ?_, ?_⟩
+        · change g' (g e₁) = _
+          rw [hg1, J.map_qsmul g' (hcomm g' (hCG hg')), hg'1, ← J.mul_qsmul, Units.val_mul]
+        · change g' (g e₂) = _
+          rw [hg2, J.map_qsmul g' (hcomm g' (hCG hg')), hg'2, ← J.mul_qsmul]
+      inv_mem' := by
+        rintro x ⟨g, hg, y, hg1, hg2⟩
+        have hy : y ≠ 0 := fun h0 => by
+          have h := congrArg norm hg2
+          rw [h0, J.zero_qsmul, norm_zero, LinearIsometryEquiv.norm_map] at h
+          have h2 : ‖e₂‖ = 1 := by simpa using hfr.norm_eq 1
+          rw [h2] at h; exact one_ne_zero h
+        have hginv : ∀ (q : ℍ) (v w : V), q ≠ 0 → g v = J.qsmul q w → g⁻¹ w = J.qsmul q⁻¹ v := by
+          intro q v w hq h
+          apply g.injective
+          rw [show g (g⁻¹ w) = w by simp [LinearIsometryEquiv.coe_inv],
+            J.map_qsmul g (hcomm g (hCG hg)), h, ← J.mul_qsmul, inv_mul_cancel₀ hq, J.one_qsmul]
+        refine ⟨g⁻¹, C.inv_mem hg, y⁻¹, ?_, hginv y _ _ hy hg2⟩
+        rw [Units.val_inv_eq_inv_val]
+        exact hginv _ _ _ x.ne_zero hg1 }
+  have hLS : ∀ x : K, x ∈ reflSystem K H α → (x : ℍˣ) ∈ S := by
+    intro x hx
+    have hp : (((x : ℍˣ), ((x⁻¹ : K) : ℍˣ)) : ℍˣ × ℍˣ) ∈ cohenPairs K H α :=
+      ⟨x.2, (x⁻¹).2, hx.symm⟩
+    obtain ⟨r, hrJ, hr1, hr2⟩ := (exists_cohenElems hfr ⟨_, hp⟩).2
+    have hrG : r ∈ G := ⟨hrJ, _, hp, Or.inr ⟨hr1, hr2⟩⟩
+    have hrC : r ∈ C := Subgroup.subset_closure ⟨hrG, (isSymplecticReflection_iff_of_antidiag hfr
+      hrJ (hfin r hrG) hr1 hr2).mpr (by simp)⟩
+    refine ⟨r * t, C.mul_mem hrC htC, ((x⁻¹ : K) : ℍˣ), ?_, ?_⟩
+    · change r (t e₁) = _; rw [ht1, hr2]
+    · change r (t e₂) = _; rw [ht2, hr1]
+  have hKS : ∀ x : K, (x : ℍˣ) ∈ S := by
+    intro x
+    have hx : x ∈ Subgroup.closure (reflSystem K H α) := by rw [hgen]; trivial
+    induction hx using Subgroup.closure_induction with
+    | mem y hy => exact hLS y hy
+    | one => exact S.one_mem
+    | mul y z _ _ hy hz => exact S.mul_mem hy hz
+    | inv y _ hy => exact S.inv_mem hy
+  have hunit : ∀ (a b : ℍ), a ≠ 0 → J.qsmul a e₁ ≠ J.qsmul b e₂ := fun a b ha h => by
+    have := congrArg (J.frameCoeff ![e₁, e₂] 0) h
+    rw [c00 hfr, c01 hfr] at this; exact ha this
+  -- Every diagonal element of `G` lies in `C`.
+  have hdiag : ∀ p ∈ cohenPairs K H α, ∀ g : V ≃ₗᵢ[ℂ] V, (∀ x, J (g x) = g (J x)) →
+      g e₁ = J.qsmul (p.1 : ℍ) e₁ → g e₂ = J.qsmul (p.2 : ℍ) e₂ → g ∈ C := by
+    rintro p ⟨hp1, hp2, hp⟩ g hgJ h1 h2
+    obtain ⟨g₀, hg₀, y₀, hg₀1, -⟩ := hKS ⟨p.1, hp1⟩
+    obtain ⟨hg₀J, p₀, ⟨hq1, hq2, hq⟩, hg₀p⟩ := hCG hg₀
+    rcases hg₀p with ⟨k1, k2⟩ | ⟨k1, -⟩
+    swap
+    · exact absurd (hg₀1.symm.trans k1) (hunit _ _ (Units.ne_zero _))
+    have hx₀ : p₀.1 = p.1 := Units.ext (hfr.qsmul_left_injective 0
+      (by simpa using k1.symm.trans hg₀1))
+    have hmem : p₀.2⁻¹ * p.2 ∈ H := by
+      have heq : (QuotientGroup.mk ⟨p₀.2, hq2⟩ : K ⧸ H.subgroupOf K) =
+          QuotientGroup.mk ⟨p.2, hp2⟩ := by
+        rw [hq, hp]; congr 2; exact Subtype.ext hx₀
+      exact Subgroup.mem_subgroupOf.mp (QuotientGroup.eq.mp heq)
+    obtain ⟨d, hd, hdJ, hd1, hd2⟩ := hdiagH _ hmem
+    have hdg₀J : ∀ x, J ((d * g₀) x) = (d * g₀) (J x) := fun x => by
+      change J (d (g₀ x)) = d (g₀ (J x)); rw [hdJ, hg₀J]
+    have : g = d * g₀ := hext hgJ hdg₀J
+      (by change _ = d (g₀ e₁); rw [h1, k1, J.map_qsmul d hdJ, hd1, hx₀])
+      (by change _ = d (g₀ e₂); rw [h2, k2, J.map_qsmul d hdJ, hd2, ← J.mul_qsmul,
+        ← Units.val_mul, mul_inv_cancel_left])
+    rw [this]; exact C.mul_mem hd hg₀
+  refine ⟨hGfin, hcomm, le_antisymm hCG fun g hg => ?_⟩
+  obtain ⟨hgJ, p, hp, h | h⟩ := hg
+  · exact hdiag p hp g hgJ h.1 h.2
+  · have hgtJ : ∀ x, J ((g * t) x) = (g * t) (J x) := fun x => by
+      change J (g (t x)) = g (t (J x)); rw [hgJ, htJ]
+    have hgt : g * t ∈ C := hdiag p hp _ hgtJ
+      (by change g (t e₁) = _; rw [ht1, h.2]) (by change g (t e₂) = _; rw [ht2, h.1])
+    have : g = g * t * t⁻¹ := by group
+    rw [this]; exact C.mul_mem hgt (C.inv_mem htC)
+
+omit [FiniteDimensional ℂ V] [Finite K] hfr in
+private theorem eq_one_or_neg_of_mul_self {q : ℍ} (h : q * q = 1) : q = 1 ∨ q = -1 := by
+  have : (q - 1) * (q + 1) = 0 := by rw [sub_mul, mul_add, mul_add, h]; noncomm_ring
+  rcases mul_eq_zero.mp this with h | h
+  · exact Or.inl (sub_eq_zero.mp h)
+  · exact Or.inr (eq_neg_of_add_eq_zero_left h)
+
+omit [FiniteDimensional ℂ V] in
+/-- **Irreducibility of `G(K, H, α)`** [Coh80, 2.1]. If `L_α` generates `K` and `K ≠ C₁, C₂`,
+then `G(K, H, α)` is symplectically irreducible. -/
+theorem isSymplecticallyIrreducible_cohenGroup (hα : ∀ q, α (α q) = q)
+    (hgen : Subgroup.closure (reflSystem K H α) = ⊤) (hK : ∃ x ∈ K, x ≠ 1 ∧ x ≠ -1) :
+    IsSymplecticallyIrreducible J (linMaps (cohenGroup J K H e₁ e₂ α hα : Set (V ≃ₗᵢ[ℂ] V))) := by
+  classical
+  set G := cohenGroup J K H e₁ e₂ α hα
+  intro E hEJ hE
+  by_cases hbot : E = ⊥
+  · exact Or.inl hbot
+  right
+  have hEinv : ∀ g ∈ G, ∀ v ∈ E, g v ∈ E := fun g hg v hv => hE _ ⟨g, hg, rfl⟩ ⟨v, hv, rfl⟩
+  have hEq : ∀ (q : ℍ) v, v ∈ E → J.qsmul q v ∈ E := fun q v hv => by
+    rw [J.qsmul_def]; exact E.add_mem (E.smul_mem _ hv) (E.smul_mem _ (hEJ v hv))
+  have hsum : ∀ w : V, w = J.qsmul (J.frameCoeff ![e₁, e₂] 0 w) e₁ +
+      J.qsmul (J.frameCoeff ![e₁, e₂] 1 w) e₂ := fun w => by
+    have := hfr.sum_coeff_qsmul w
+    rw [Fin.sum_univ_two] at this
+    simpa using this.symm
+  -- The swap.
+  obtain ⟨t, htJ, ht1, ht2⟩ := (exists_cohenElems hfr (⟨1, (cohenPairs K H α).one_mem⟩ :
+    cohenPairs K H α)).2
+  simp only [Prod.fst_one, Prod.snd_one, Units.val_one, J.one_qsmul] at ht1 ht2
+  have htG : t ∈ G := ⟨htJ, 1, (cohenPairs K H α).one_mem, Or.inr ⟨by simpa using ht1,
+    by simpa using ht2⟩⟩
+  -- If some `d e₂ ≠ 0` lies in `E`, then `E = V`.
+  have htop : ∀ d : ℍ, d ≠ 0 → J.qsmul d e₂ ∈ E → E = ⊤ := by
+    intro d hd hdE
+    have h2 : e₂ ∈ E := by
+      have := hEq d⁻¹ _ hdE
+      rwa [← J.mul_qsmul, inv_mul_cancel₀ hd, J.one_qsmul] at this
+    have h1 : e₁ ∈ E := by rw [← ht2]; exact hEinv t htG _ h2
+    refine eq_top_iff.mpr fun w _ => ?_
+    rw [hsum w]
+    exact E.add_mem (hEq _ _ h1) (hEq _ _ h2)
+  by_contra hne
+  have hkill : ∀ d : ℍ, J.qsmul d e₂ ∈ E → d = 0 := fun d hd => by
+    by_contra h; exact hne (htop d h hd)
+  obtain ⟨v, hv, hv0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hbot
+  set a := J.frameCoeff ![e₁, e₂] 0 v
+  set b := J.frameCoeff ![e₁, e₂] 1 v
+  have hvab : v = J.qsmul a e₁ + J.qsmul b e₂ := hsum v
+  have htv : t v = J.qsmul b e₁ + J.qsmul a e₂ := by
+    rw [hvab, map_add, J.map_qsmul t htJ, J.map_qsmul t htJ, ht1, ht2, add_comm]
+  have hb : b ≠ 0 := fun hb0 => by
+    have ha : a ≠ 0 := fun ha0 => hv0 (by rw [hvab, ha0, hb0]; simp)
+    apply ha
+    apply hkill
+    have := hEinv t htG v hv
+    rwa [htv, hb0, J.zero_qsmul, zero_add] at this
+  have ha : a ≠ 0 := by
+    intro ha0
+    apply hb
+    apply hkill
+    have h := hv
+    rwa [hvab, ha0, J.zero_qsmul, zero_add] at h
+  -- The key computation: `w - c v` for `w = c' e₁ + d e₂`.
+  have hdiff : ∀ (c d : ℍ), J.qsmul (c * a) e₁ + J.qsmul d e₂ ∈ E → d = c * b := by
+    intro c d hw
+    have hcv := hEq c v hv
+    rw [hvab, J.qsmul_add, ← J.mul_qsmul, ← J.mul_qsmul] at hcv
+    have := E.sub_mem hw hcv
+    rw [add_sub_add_left_eq_sub, ← J.sub_qsmul] at this
+    exact sub_eq_zero.mp (hkill _ this)
+  -- From the swap: `(a⁻¹ b)² = 1`.
+  have hq : (a⁻¹ * b) * (a⁻¹ * b) = 1 := by
+    have h := hdiff (b * a⁻¹) a (by
+      rw [mul_assoc, inv_mul_cancel₀ ha, mul_one, ← htv]; exact hEinv t htG v hv)
+    calc (a⁻¹ * b) * (a⁻¹ * b) = a⁻¹ * (b * a⁻¹ * b) := by noncomm_ring
+      _ = 1 := by rw [← h, inv_mul_cancel₀ ha]
+  -- From `diag(x, x⁻¹)`, `x ∈ L_α`: `x² = 1`.
+  have hL : ∀ x : K, x ∈ reflSystem K H α → (x : ℍˣ) = 1 ∨ (x : ℍˣ) = -1 := by
+    intro x hx
+    have hp : (((x : ℍˣ), ((x⁻¹ : K) : ℍˣ)) : ℍˣ × ℍˣ) ∈ cohenPairs K H α :=
+      ⟨x.2, (x⁻¹).2, hx.symm⟩
+    obtain ⟨g, hgJ, hg1, hg2⟩ := (exists_cohenElems hfr ⟨_, hp⟩).1
+    have hgG : g ∈ G := ⟨hgJ, _, hp, Or.inl ⟨hg1, hg2⟩⟩
+    have hgv : g v = J.qsmul (a * ((x : ℍˣ) : ℍ)) e₁ + J.qsmul (b * ((x⁻¹ : K) : ℍˣ)) e₂ := by
+      rw [hvab, map_add, J.map_qsmul g hgJ, J.map_qsmul g hgJ, hg1, hg2, ← J.mul_qsmul,
+        ← J.mul_qsmul]
+    have h := hdiff (a * ((x : ℍˣ) : ℍ) * a⁻¹) _ (by
+      rw [mul_assoc, inv_mul_cancel₀ ha, mul_one, ← hgv]; exact hEinv g hgG v hv)
+    -- `x⁻¹ = q⁻¹ x q` with `q = a⁻¹ b = ±1`, so `x⁻¹ = x`.
+    have hxinv : (((x⁻¹ : K) : ℍˣ) : ℍ) = ((x : ℍˣ) : ℍ)⁻¹ := by
+      simp [Units.val_inv_eq_inv_val]
+    have hx0 : ((x : ℍˣ) : ℍ) ≠ 0 := Units.ne_zero _
+    have hconj : ((x : ℍˣ) : ℍ)⁻¹ = (a⁻¹ * b)⁻¹ * ((x : ℍˣ) : ℍ) * (a⁻¹ * b) := by
+      rw [hxinv] at h
+      rw [mul_inv_rev, inv_inv]
+      calc ((x : ℍˣ) : ℍ)⁻¹ = b⁻¹ * (b * ((x : ℍˣ) : ℍ)⁻¹) := by rw [inv_mul_cancel_left₀ hb]
+        _ = _ := by rw [h]; noncomm_ring
+    have hxx : ((x : ℍˣ) : ℍ) * ((x : ℍˣ) : ℍ) = 1 := by
+      rcases eq_one_or_neg_of_mul_self hq with h1 | h1 <;> rw [h1] at hconj <;>
+        simp at hconj <;> have h' := mul_inv_cancel₀ hx0 <;> rwa [hconj] at h'
+    rcases eq_one_or_neg_of_mul_self hxx with h1 | h1
+    · exact Or.inl (Units.ext h1)
+    · exact Or.inr (Units.ext (by simp [h1]))
+  -- Hence `K ⊆ {±1}`.
+  let S : Subgroup K :=
+    { carrier := {x | (x : ℍˣ) = 1 ∨ (x : ℍˣ) = -1}
+      one_mem' := Or.inl rfl
+      mul_mem' := by
+        rintro x y hx hy
+        change ((x : ℍˣ) * y = 1 ∨ (x : ℍˣ) * y = -1)
+        rcases hx with hx | hx <;> rcases hy with hy | hy <;> rw [hx, hy] <;> simp
+      inv_mem' := by
+        rintro x hx
+        change ((x : ℍˣ)⁻¹ = 1 ∨ (x : ℍˣ)⁻¹ = -1)
+        rcases hx with hx | hx <;> rw [hx] <;> simp }
+  have hKS : Subgroup.closure (reflSystem K H α) ≤ S := (Subgroup.closure_le _).mpr hL
+  rw [hgen] at hKS
+  obtain ⟨x, hxK, hx1, hx2⟩ := hK
+  rcases hKS (Subgroup.mem_top (⟨x, hxK⟩ : K)) with h | h
+  · exact hx1 h
+  · exact hx2 h
+
+end Converse
+
 end SymplecticReflectionGroup
