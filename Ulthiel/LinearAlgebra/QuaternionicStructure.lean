@@ -483,4 +483,19 @@ theorem map_quaternionLinear (f : letI := J.toModule; V →ₗ[ℍ] V) (v : V) :
 
 end QuaternionicModule
 
+section Standard
+
+/-- The standard quaternionic structure on `ℂ²`: `J (z, w) = (-w̄, z̄)`. -/
+noncomputable def std : QuaternionicStructure (EuclideanSpace ℂ (Fin 2)) where
+  toLinearMap :=
+    { toFun := fun x => WithLp.toLp 2 ![-(starRingEnd ℂ (x 1)), starRingEnd ℂ (x 0)]
+      map_add' := fun x y => by ext i; fin_cases i <;> simp [add_comm]
+      map_smul' := fun c x => by ext i; fin_cases i <;> simp }
+  inner_map_map' := fun x y => by
+    simp [EuclideanSpace.inner_eq_star_dotProduct, Fin.sum_univ_two, dotProduct]
+    ring
+  map_map' := fun x => by ext i; fin_cases i <;> simp
+
+end Standard
+
 end QuaternionicStructure

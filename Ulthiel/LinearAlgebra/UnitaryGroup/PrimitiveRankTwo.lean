@@ -1085,6 +1085,21 @@ theorem primitive_rankTwo_model_of_pole {G : Subgroup (V ≃ₗᵢ[ℂ] V)} [Fin
   · exact swap _ (by nlinarith [Real.sqrt_nonneg 5]) (by nlinarith [Real.sqrt_nonneg 5])
       (by rw [cT]; norm_num; ring) hGS
 
+/-- `UnitaryGroup.primitive_rankTwo` together with the order of `G`: the index of the scalars
+of `G` in `G` is `12`, `24` or `60` for `t = 3, 4, 5`. -/
+theorem primitive_rankTwo_card {G : Subgroup (V ≃ₗᵢ[ℂ] V)} [Finite G]
+    (hG : Module.End.IsPrimitive (linMaps (G : Set (V ≃ₗᵢ[ℂ] V)))) :
+    ∃ e₁ e₂ : V, ‖e₁‖ = 1 ∧ ‖e₂‖ = 1 ∧ inner ℂ e₁ e₂ = 0 ∧ ∃ t : ℕ,
+      (t = 3 ∨ t = 4 ∨ t = 5) ∧
+      Nat.card G = (if t = 3 then 12 else if t = 4 then 24 else 60) *
+        Nat.card (scalars.subgroupOf G) ∧
+      G ⊔ scalars = modelGroup e₁ e₂ t := by
+  obtain ⟨t, ht, hcardG, hstabs, ℓ, hℓ⟩ := poleType hV hG
+  obtain ⟨e₁, he₁, hℓe⟩ := exists_unit_of_finrank_eq_one ℓ.2.1
+  obtain ⟨e₂, he₂, h₁₂, hGS⟩ :=
+    primitive_rankTwo_model_of_pole hV hG ht hcardG hstabs ℓ hℓ he₁ hℓe
+  exact ⟨e₁, e₂, he₁, he₂, h₁₂, t, ht, hcardG, hGS⟩
+
 /-- **Finite primitive unitary groups of rank two.** Let `G` be a finite group of unitary
 transformations of a space of dimension `2` acting primitively, and let `S` be the group of
 scalars. There are an orthonormal basis `e₁, e₂` and `t ∈ {3, 4, 5}` such that `G S` is the
@@ -1095,12 +1110,55 @@ theorem primitive_rankTwo {G : Subgroup (V ≃ₗᵢ[ℂ] V)} [Finite G]
     (hG : Module.End.IsPrimitive (linMaps (G : Set (V ≃ₗᵢ[ℂ] V)))) :
     ∃ e₁ e₂ : V, ‖e₁‖ = 1 ∧ ‖e₂‖ = 1 ∧ inner ℂ e₁ e₂ = 0 ∧ ∃ t : ℕ,
       (t = 3 ∨ t = 4 ∨ t = 5) ∧ G ⊔ scalars = modelGroup e₁ e₂ t := by
-  obtain ⟨t, ht, hcardG, hstabs, ℓ, hℓ⟩ := poleType hV hG
-  obtain ⟨e₁, he₁, hℓe⟩ := exists_unit_of_finrank_eq_one ℓ.2.1
-  obtain ⟨e₂, he₂, h₁₂, hGS⟩ :=
-    primitive_rankTwo_model_of_pole hV hG ht hcardG hstabs ℓ hℓ he₁ hℓe
+  obtain ⟨e₁, e₂, he₁, he₂, h₁₂, t, ht, -, hGS⟩ := primitive_rankTwo_card hV hG
   exact ⟨e₁, e₂, he₁, he₂, h₁₂, t, ht, hGS⟩
 
 end Normalized
+
+section Transport
+
+omit [FiniteDimensional ℂ V] in
+theorem conj_mem_reflSet (w : V ≃ₗᵢ[ℂ] V) {a : V} {ζ : ℂ} {r : V ≃ₗᵢ[ℂ] V}
+    (hr : r ∈ reflSet a ζ) : w * r * w⁻¹ ∈ reflSet (w a) ζ := by
+  intro x
+  have h := hr (w⁻¹ x)
+  simp only [LinearIsometryEquiv.coe_mul, Function.comp_apply, h, map_add, map_smul]
+  rw [show w (w⁻¹ x) = x from w.apply_symm_apply x, ← w.inner_map_map a (w⁻¹ x),
+    show w (w⁻¹ x) = x from w.apply_symm_apply x]
+
+omit [FiniteDimensional ℂ V] in
+theorem image_conj_reflSet (w : V ≃ₗᵢ[ℂ] V) (a : V) (ζ : ℂ) :
+    MulAut.conj w '' reflSet a ζ = reflSet (w a) ζ := by
+  ext r
+  refine ⟨?_, fun hr => ⟨w⁻¹ * r * w, ?_, ?_⟩⟩
+  · rintro ⟨r', hr', rfl⟩
+    exact conj_mem_reflSet w hr'
+  · have := conj_mem_reflSet w⁻¹ hr
+    rwa [inv_inv, show w⁻¹ (w a) = a from w.symm_apply_apply a] at this
+  · simp [MulAut.conj_apply, mul_assoc]
+
+omit [FiniteDimensional ℂ V] in
+theorem map_conj_scalars (w : V ≃ₗᵢ[ℂ] V) : scalars.map (MulAut.conj w).toMonoidHom = scalars := by
+  ext g
+  constructor
+  · rintro ⟨s, ⟨c, hc⟩, rfl⟩
+    refine ⟨c, fun v => ?_⟩
+    simp [MulAut.conj_apply, hc]
+  · rintro ⟨c, hc⟩
+    refine ⟨g, ⟨c, hc⟩, ?_⟩
+    ext v
+    simp [MulAut.conj_apply, hc]
+
+omit [FiniteDimensional ℂ V] in
+/-- **Transport of the model groups.** A unitary transformation `w` conjugates the model group of
+type `t` in the basis `e₁, e₂` to the model group of type `t` in the basis `w e₁, w e₂`. -/
+theorem map_conj_modelGroup (w : V ≃ₗᵢ[ℂ] V) (e₁ e₂ : V) (t : ℕ) :
+    (modelGroup e₁ e₂ t).map (MulAut.conj w).toMonoidHom = modelGroup (w e₁) (w e₂) t := by
+  have hroot : w (normRoot e₁ e₂ (cT t)) = normRoot (w e₁) (w e₂) (cT t) := by
+    simp only [normRoot, map_add, map_smul]
+  rw [modelGroup, modelGroup, Subgroup.map_sup, map_conj_scalars, MonoidHom.map_closure,
+    MulEquiv.coe_toMonoidHom, Set.image_union, image_conj_reflSet, image_conj_reflSet, hroot]
+
+end Transport
 
 end UnitaryGroup
