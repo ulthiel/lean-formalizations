@@ -86,7 +86,9 @@ $G$ permutes, and *primitive* otherwise. The rank of $G$ is $n=\frac12\dim_{\mat
   the reflections and the orbits of root planes.
 * Step 4 for $n=2$. Cohen leaves out one case with a dihedral quotient $K/H$ "for reasons of
   space". His Lemma 2.3, stated without proof, says that conjugate groups $G(K,H,\alpha)$ have
-  conjugate $K$; this is false [waldron2025elementary](@cite), Example 4.4 and Theorem 5.3. His
+  conjugate $K$; this is false [waldron2025elementary](@cite), Example 4.4 and Theorem 5.3. The
+  corrected statement, that $K$ is determined up to conjugacy unless $H\subseteq\{\pm1\}$, is
+  formalized (see the section on conjugacy below). His
   Table I misses groups and lists some groups twice
   [waldron2025elementary](@cite), [taylor2025systems](@cite). Three of its groups are conjugate to
   the complex groups $G_{12}$, $G_{13}$, $G_{22}$ and belong to step 2
@@ -480,4 +482,64 @@ item: 2.1
 status: formalized
 
 G(K, H, α) has order 2|K||H| and is an irreducible reflection group if L_α generates K and K ≠ C₁, C₂.
+```
+
+### Conjugacy
+
+It is convenient to work with the group $A$ of pairs $(x,y)$ with $yH=\alpha(xH)$, as in the
+proof of Theorem 2.2; every subgroup $A$ of $\mathbb H^\times\times\mathbb H^\times$ invariant
+under exchanging the factors arises in this way from some $(K,H,\alpha)$. Let $G(A)$ denote the
+corresponding group.
+
+**Theorem.** Let $A$ be such a group of pairs of elements of finite order.
+
+1. If $r,s$ are unit quaternions with $(r^{-1}s,s^{-1}r)\in A$, then $G(A)$ is conjugate, by a
+   unitary transformation commuting with $J$, to $G(A')$ with
+   $A'=\{(rxr^{-1},sys^{-1}) : (x,y)\in A\}$.
+2. If a unitary transformation $g$ commuting with $J$ conjugates $G(A)$ to $G(A')$, then
+   $A'=\{(rxr^{-1},sys^{-1}) : (x,y)\in A\}$ for some unit quaternions $r,s$, or $H\subseteq\{\pm1\}$.
+
+For $r=s$ the first statement conjugates $K$ to $rKr^{-1}$; for $r=1$ and $s\in L_\alpha$ it
+replaces $\alpha$ by $c_s\alpha$, where $c_s$ is conjugation by $sH$. These are
+[cohen1980finite](@cite), Lemma 2.4 (i) and (ii). The second statement is a corrected form of
+Lemma 2.4 (iii) and Lemma 2.3: if $G(K,H,\alpha)$ and $G(K',H',\beta)$ are conjugate, then $K'$ is
+conjugate to $K$ or $H\subseteq\{\pm1\}$.
+
+*Proof sketch.* In the frame $re_1,se_2$ the diagonal element $\operatorname{diag}(x,y)$ becomes
+$\operatorname{diag}(rxr^{-1},sys^{-1})$, and the antidiagonal element with pair $(x,y)$ becomes the
+antidiagonal element with pair $(sxr^{-1},rys^{-1})$, which is the image of
+$(r^{-1}s,s^{-1}r)(x,y)\in A$. The unitary transformation mapping one frame to the other gives the
+conjugation. For the second statement, if $g$ maps $e_1$ into $\mathbb He_1$ or $\mathbb He_2$, then
+$g$ is monomial, since $ge_2$ is orthogonal to $ge_1$ and $Jge_1$; comparing diagonal elements
+gives $A'$. Otherwise all four coordinates of $ge_1,ge_2$ are nonzero. For $h\in H$ the conjugate
+of $\operatorname{diag}(h,1)$ fixes $ge_2$. If it is diagonal, both its entries are $1$; if it is
+antidiagonal with pair $(x,y)$, then $xy=1$ and its square is $1$. In both cases $h^2=1$.
+
+```lean-decl
+SymplecticReflectionGroup.exists_conj_pairGroup
+SymplecticReflectionGroup.exists_conj_cohenGroup
+SymplecticReflectionGroup.exists_conj_cohenGroup_twist
+SymplecticReflectionGroup.conj_pairGroup_cases
+SymplecticReflectionGroup.conj_cohenGroup_cases
+```
+
+```result
+source: cohen1980finite
+item: Lemma 2.4
+status: formalized with changes
+
+Conjugations (i), (ii); (iii) in the corrected form that K and K' are conjugate or H ⊆ {±1}.
+```
+
+```correction
+source: cohen1980finite
+item: Lemma 2.3
+status: formalized
+
+Cohen states, without proof, that $G(K,H,\alpha)$ and $G(K',H',\beta)$ are not conjugate if $K$
+and $K'$ are not conjugate. This is false: Waldron shows that a group $G(O,1,\alpha)$ is
+conjugate to a group $G(T,C_2,\beta)$ [waldron2025elementary](@cite), Example 4.4; this
+counterexample is not checked in Lean. The correct statement is that conjugate groups have
+conjugate $K$ unless $H\subseteq\{\pm1\}$: a conjugating transformation that does not preserve
+the pair of lines $\mathbb He_1,\mathbb He_2$ forces $h^2=1$ for all $h\in H$.
 ```
