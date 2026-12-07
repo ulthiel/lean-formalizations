@@ -373,6 +373,18 @@ theorem map_comm {f : ι → V} (hf : J.IsFrame f) (x : V) :
         J.map_map]
   exact LinearMap.congr_fun this x
 
+omit [Fintype ι] in
+/-- Reindexing a frame along a bijection gives a frame. -/
+theorem comp_equiv {ι' : Type*} (σ : ι' ≃ ι) : J.IsFrame (e ∘ σ) := by
+  have hv : J.frameVec (e ∘ σ) = J.frameVec e ∘ Sum.map σ σ := by
+    funext k; rcases k with k | k <;> rfl
+  refine ⟨?_, ?_⟩
+  · rw [hv]
+    exact he.orthonormal.comp _ (Sum.map_injective.mpr ⟨σ.injective, σ.injective⟩)
+  · rw [hv, Set.range_comp, Set.range_eq_univ.mpr
+      (Sum.map_surjective.mpr ⟨σ.surjective, σ.surjective⟩), Set.image_univ]
+    exact he.span_eq
+
 end IsFrame
 
 end QuaternionicStructure
