@@ -51,6 +51,9 @@ public import Ulthiel.SymplecticReflectionGroup.Basic
 public import Ulthiel.SymplecticReflectionGroup.Complex
 public import Ulthiel.SymplecticReflectionGroup.Decomposition
 public import Ulthiel.SymplecticReflectionGroup.Extension
+public import Ulthiel.SymplecticReflectionGroup.Frame
+public import Ulthiel.SymplecticReflectionGroup.Monomial
+public import Ulthiel.SymplecticReflectionGroup.Imprimitive
 public import Ulthiel.TensorCategory.Center
 public import Ulthiel.TensorCategory.CenterAbelian
 public import Ulthiel.TensorCategory.CenterAlgorithm
