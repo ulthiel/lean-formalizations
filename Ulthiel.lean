@@ -48,6 +48,9 @@ public import Ulthiel.ComplexReflectionGroup.Classification.TernaryExistence
 public import Ulthiel.ComplexReflectionGroup.Classification.TernarySystems
 public import Ulthiel.ComplexReflectionGroup.Classification.ThreeSystems
 public import Ulthiel.SymplecticReflectionGroup.Basic
+public import Ulthiel.SymplecticReflectionGroup.Complex
+public import Ulthiel.SymplecticReflectionGroup.Decomposition
+public import Ulthiel.SymplecticReflectionGroup.Extension
 public import Ulthiel.TensorCategory.Center
 public import Ulthiel.TensorCategory.CenterAbelian
 public import Ulthiel.TensorCategory.CenterAlgorithm
