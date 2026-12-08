@@ -791,7 +791,7 @@ theorem galPairs_proper [FiniteDimensional ℂ V] :
     (cohenI_le_closure_of_mem swap_mem_galPairs map_fst_galPairs iu_mem_galPairs iu_ne_one.1
       iu_ne_one.2),
     not_isComplex_pairGroup_of_re_ne hfr _ (isOfFinOrder_of_fst swap_mem_galPairs map_fst_galPairs)
-      σu_mem_galPairs ?_ ⟨_, iu_mem_galPairs⟩ (exists_mem_galPairs ju_mem_cohenI)⟩
+      σu_mem_galPairs ?_ ⟨_, iu_mem_galPairs⟩ (exists_mem_galPairs ju_mem_cohenI) adjoin_iu_ju⟩
   intro h
   have h1 := two_re_σu
   have h2 := two_re_galσ

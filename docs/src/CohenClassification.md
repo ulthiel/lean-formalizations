@@ -97,7 +97,12 @@ $G$ permutes, and *primitive* otherwise. The rank of $G$ is $n=\frac12\dim_{\mat
   $\alpha=c_j$ (order $240$, $G_{22}$) it is formalized that they are complex (sections on $K=T$,
   $H=1$, on $K=O$, $H=1$ and on $K=I$ below). That $G(O,1,\sigma)$ and
   $G(T,C_2,c_{o_0})$ are conjugate [waldron2025elementary](@cite), Example 4.4, is formalized as
-  well. The corrected lists of Waldron and Taylor have not been compared yet. Waldron's "reflection systems" satisfy a necessary
+  well. For $K=D_m$, the group $G(D_m,1,\beta_1)$ of Table I is complex, and Table I misses the
+  groups found by Waldron [waldron2025elementary](@cite), (5.43); the classification for $K=D_m$,
+  including these groups, is formalized (section on $K=D_m$ below). With these corrections the
+  classification of the imprimitive groups of rank two is formalized up to the non-conjugacy of
+  the groups of the list (section on the imprimitive groups of rank two below). Taylor's corrected
+  list has not been compared yet. Waldron's "reflection systems" satisfy a necessary
   condition only: the set $L$ of nondiagonal reflections of a group $G(K,H,\alpha)$ is
   $\{x\in K : \alpha(xH)=x^{-1}H\}$, so $a,b\in L$ with $ab=ba$ implies $ab\in L$, which does not
   follow from Waldron's definition. Cohen's parametrization by $\alpha$ appears to be correct.
@@ -652,21 +657,25 @@ to the complex reflection group $G_{12}$ [waldron2025elementary](@cite), (4.19).
 
 ### A criterion for proper groups
 
-**Theorem.** Let $A$ be a group of pairs whose first projection $K$ is finite and contains $i$ and
-$j$. If $A$ contains a pair $(x,y)$ with $\operatorname{Re}x\ne\operatorname{Re}y$, then $G(A)$ is
-proper. In particular, $G(A)$ is proper if $(-1,1)\in A$, that is, if $-1\in H$.
+**Theorem.** Let $A$ be a group of pairs of elements of finite order. Suppose that $A$ contains
+a pair $(x,y)$ with $\operatorname{Re}x\ne\operatorname{Re}y$, and that the first projection $K$
+contains two elements $a,b$ which generate $\mathbb H$ as an $\mathbb R$-algebra. Then $G(A)$ is
+proper. In particular, if $K$ is finite and contains $i$ and $j$, then $G(A)$ is proper as soon as
+$(-1,1)\in A$, that is, $-1\in H$.
 
 The second statement applies to $K=T,O,I$ and every $H\ne1$ in the lists of normal subgroups
-above.
+above. For $K=D_m$ with $m\ge2$ one can take $a=e^{\pi i/m}$ and $b=k$; this is needed for odd $m$,
+where $i\notin D_m$.
 
 *Proof sketch.* Let $W$ be an invariant complex subspace, and let $g=\operatorname{diag}(x,y)$.
 Since $x+x^{-1}=2\operatorname{Re}x$ for a unit quaternion $x$, the element
 $g+g^{-1}-2\operatorname{Re}y$ maps $ae_1+be_2$ to $2(\operatorname{Re}x-\operatorname{Re}y)\,ae_1$.
 So with $ae_1+be_2$ also $ae_1$ and $be_2$ lie in $W$, and the swap maps $be_2$ to $be_1$.
 The $q\in\mathbb H$ with $qe_1\in W$ form a left $\mathbb C$-subspace closed under right
-multiplication by $i$ and $j$, since $\operatorname{diag}(i,y)$ and $\operatorname{diag}(j,y')$ act
-on $\mathbb He_1$ by right multiplication. As $1,i,j,k$ span $\mathbb H$ over $\mathbb R$, it is a
-right ideal, hence $0$ or $\mathbb H$. So $W=0$ or $W=V$, and $V$ is not $W\oplus JW$.
+multiplication by $a$ and $b$, since elements $\operatorname{diag}(a,y)$ and
+$\operatorname{diag}(b,y')$ of $G(A)$ act on $\mathbb He_1$ by right multiplication. Hence it is
+closed under right multiplication by all of $\mathbb H$, so it is a right ideal, hence $0$ or
+$\mathbb H$. So $W=0$ or $W=V$, and $V$ is not $W\oplus JW$.
 
 ```lean-decl
 SymplecticReflectionGroup.not_isComplex_pairGroup_of_re_ne
@@ -1028,4 +1037,247 @@ status: formalized with correction
 sort: 3
 
 Rows for K = I: four proper groups and one complex group.
+```
+
+### Groups of pairs with $K=D_m$
+
+Let $m\ge2$ and $\omega=e^{\pi i/m}$, so that $C_{2m}=\langle\omega\rangle$ and
+$D_m=C_{2m}\cup C_{2m}k$, with $k\omega k^{-1}=\omega^{-1}$ and $k^2=-1=\omega^m$. Every element
+$tk$ of $C_{2m}k$ satisfies $(tk)^{-1}=-tk$. Cohen lists seven families with binary dihedral $K$ in
+Table I and leaves out the proof for one of the dihedral quotients $K/H$ "for reasons of space"
+[cohen1980finite](@cite), proof of Theorem 2.6. The
+formalization follows the description of Waldron by reflection systems instead
+[waldron2025elementary](@cite), §5, but proves the classification directly. Two facts reduce it to
+a computation in $\mathbb Z^2$.
+
+**Theorem.** Let $A$ and $B$ be groups of pairs with the same elements $(x,x^{-1})$ and the same
+elements $(h,1)$. If the set $L$ of the $x$ with $(x,x^{-1})\in A$ generates the first projection
+$K$ of $A$, and the first projection of $B$ is contained in $K$, then $A=B$.
+
+*Proof sketch.* The pairs $(l,l^{-1})$, $l\in L$, generate a subgroup $C\subseteq A\cap B$ whose
+first projection contains $L$, hence $K$. If $(x,y)\in B$ and $(x,y')\in C$, then
+$(1,y'^{-1}y)\in B$, so $y'^{-1}y\in H$ and $(x,y)\in A$; and symmetrically.
+
+**Theorem.** Let $A$ be a group of pairs with first projection $D_m$. If $H\not\subseteq C_{2m}$,
+then $C_m\subseteq H$.
+
+*Proof sketch.* For $sk\in H$ and $(\omega,y)\in A$ the commutator of $(\omega,y)$ and $(sk,1)$ is
+$(\omega^2,1)$.
+
+```lean-decl
+SymplecticReflectionGroup.eq_of_L_H
+SymplecticReflectionGroup.cyclicQ_le_of_not_le
+```
+
+For integers $a,b,r\ge0$ let $G_m(a,b,r)=G(A)$, where $A$ is the group of pairs generated by the
+pairs $(x,x^{-1})$ for $x=\omega^a,k,\omega^bk$ and by $(\omega^r,1)$, $(1,\omega^r)$. These are
+the groups $G_n(a,b,r)$ of Waldron [waldron2025elementary](@cite), (5.35), up to the meaning of the
+last index: here $r$ is the exponent of the generator $\omega^r$ of $H$, while Waldron's last
+index is the order $2m/r$ of $H$ (see the correction below).
+
+**Theorem.** Let $a,b$ be divisors of $m$ with $\gcd(a,b)=1$, and let $r=2ab$ or $r=ab$.
+
+1. $H=\langle\omega^r\rangle$, so $|H|=2m/r$ and $|G_m(a,b,r)|=16m^2/r$.
+2. $G_m(a,b,r)$ is a symplectic reflection group, and $L$ generates $D_m$.
+3. $G_m(a,b,r)$ and $G_m(b,a,r)$ are conjugate [waldron2025elementary](@cite), (5.27).
+4. If $a\le b$ and $(b,r)\ne(m,2m)$, then $G_m(a,b,r)$ is proper. The group $G_m(1,m,2m)$ is
+   complex.
+
+*Proof sketch.* (1) Every pair of $A$ is $(\omega^i,\omega^j)$ or $(\omega^ik,\omega^{j+m}k)$ with
+$(i,j)$ in the lattice spanned by $(a,-a)$, $(b,b)$, $(r,0)$, $(0,r)$, since these pairs form a
+group containing the generators. If $(\omega^i,1)\in A$, then $(i,0)$ lies in this lattice, as
+$r\mid 2m$. Then $a$ divides $yb$ for the coefficient $y$ of $(b,b)$, since $a\mid r$; so $a\mid y$, and $r\mid 2ab\mid 2yb$ gives $r\mid i$. (2) $L$ contains
+$\omega^a$, $k$ and $\omega^bk$, hence $\omega^b$, and $\gcd(a,b)=1$. (3) Conjugation of the second
+entries by $k$, the move $(x,y)\mapsto(x,kyk^{-1})$ of Lemma 2.4, maps the generators of
+$G_m(a,b,r)$ to those of $G_m(b,a,r)$. (4) If $0<r<2m$, the pair $(\omega^r,1)$ has entries with
+different real parts. Otherwise $r=2ab=2m$, so $ab=m$, and $a,b<m$ since $(a,b)\ne(1,m)$; then
+the pair $(\omega^{a+b},\omega^{b-a})$ works. In both cases the criterion for proper groups applies
+with $\omega$ and $k$. The pairs of $G_m(1,m,2m)$ are the pairs $(x,jxj^{-1})$, $x\in D_m$, and
+$j^2=-1$, so it is complex as for $K=T$, $H=1$.
+
+```lean-decl
+SymplecticReflectionGroup.dicPairs
+SymplecticReflectionGroup.mem_H_dicPairs
+SymplecticReflectionGroup.map_dicPairs
+SymplecticReflectionGroup.dicPairs_proper
+SymplecticReflectionGroup.isComplex_dicPairs_one
+```
+
+```result
+source: waldron2025elementary
+item: (5.27)
+status: formalized
+
+The groups for the reflection systems L(a,b) and L(b,a) are conjugate.
+```
+
+```correction
+source: waldron2025elementary
+item: (5.35)
+status: formalized
+
+Waldron defines $G_n(a,b,r)$ as the group with reflection system $L_{(a,b)}$ and $H$ generated by
+$\omega^r$. In his index set $\Lambda_n$ (5.34), and in the order $8nr$ stated after (5.35), $r$ is
+the order of $H$, so $H$ is generated by $\omega^{2n/r}$. For example, the base group with $a=b=1$
+has $r=n$ and $H=C_n=\langle\omega^2\rangle$, not $\langle\omega^n\rangle=\{\pm1\}$.
+```
+
+```correction
+source: waldron2025elementary
+item: Theorem 5.2
+status: formalized
+
+A misprint: Theorem 5.2 states $H_L=C_{2n/ab}=\langle\omega^{2b}\rangle$ for the higher order
+group. The element $\omega^{2b}$ has order $n/b$, so this should be
+$H_L=C_{2n/ab}=\langle\omega^{ab}\rangle$.
+```
+
+### Classification for $K=D_m$
+
+**Theorem.** Let $A$ be a group of pairs with first projection $D_m$, $m\ge2$, such that $L$
+generates $D_m$. Then one of the following holds.
+
+1. $H\subseteq C_{2m}$, and $G(A)$ is complex or conjugate to $G_m(a,b,r)$ with $a\le b$,
+   $a,b\mid m$, $\gcd(a,b)=1$, and either $r=2ab$, or $r=ab$ with $ab$ odd, where
+   $(b,r)\ne(m,2m)$.
+2. $C_m\subseteq H\not\subseteq C_{2m}$, and $A=\{(x,y)\in D_m\times D_m : xy\in H\}$.
+
+The groups in the first case are proper symplectic reflection groups by the previous theorem. In
+the second case $H$ contains $C_m$ and an element of $C_{2m}k$, so $H=D_m$, or $m$ is even and
+$H$ has index $2$ in $D_m$; this last step is not formalized.
+
+*Proof sketch.* If $H\not\subseteq C_{2m}$, then $C_m\subseteq H$, so $D_m/H$ is abelian, and by
+Remark 2.5 $\alpha$ is the inversion; this is the second case. Let $H\subseteq C_{2m}$. The $x\in
+D_m$ such that $(x,y)\in A$ for some $y$ in the same coset of $C_{2m}$ as $x$ form a subgroup
+containing $L$, hence all of $D_m$; since $H\subseteq C_{2m}$, all pairs of $A$ lie in
+$C_{2m}\times C_{2m}$ or in $C_{2m}k\times C_{2m}k$. The $(i,j)\in\mathbb Z^2$ with
+$(\omega^i,\omega^j)\in A$ form a lattice. Let $a$, $b$, $r$ be the positive generators of its
+intersections with the lines $j=-i$, $j=i$ and $j=0$. Since $(-1,-1)=(\omega^m,\omega^m)\in A$,
+$a$ and $b$ divide $m$; since $L$ generates $D_m$, $\gcd(a,b)=1$; and $ab\mid r\mid 2ab$, where
+$r=ab$ forces $ab$ to be odd. As $L$ generates $D_m$, it contains some $tk$ with $t\in C_{2m}$, and
+conjugating both entries by a suitable element of $C_{4m}$ replaces $tk$ by $k$. Then $A$
+contains the generators of $G_m(a,b,r)$, both groups have $H=\langle\omega^r\rangle$, and the
+argument of the first theorem of the previous section gives equality. Finally $a\le b$ after
+exchanging $a$ and $b$, and the excluded group $G_m(1,m,2m)$ is complex.
+
+```lean-decl
+SymplecticReflectionGroup.classification_cohenD
+SymplecticReflectionGroup.exists_eq_closure_dicGens
+```
+
+**Comparison with Cohen.** The rows of Table I with $K$ binary dihedral correspond to the groups
+above as follows, by $K$, $H$ and the order; Cohen's $m$ and $l$ are not the $m$ above, so let
+$K=D_n$. The base groups $G_n(a,b,2ab)$ have $|H|=n/ab$, and the higher groups $G_n(a,b,ab)$ with
+$ab$ odd have $|H|=2n/ab$.
+
+| row | $K$ | $H$ | groups above |
+|:----|:----|:----|:-------------|
+| 1 | $D_m$ | $C_{2m}$ | $G_n(1,1,1)$ |
+| 2 | $D_{2ml}$ | $C_{2m}$ | $G_n(a,b,2ab)$ with $ab=l$, $n/ab$ even |
+| 3 | $D_{(2m+1)l}$ | $C_{2m+1}$ | $G_n(a,b,2ab)$ with $ab=l$, $n/ab$ odd |
+| 4 | $D_{2m}$ | $D_m$ | case 2, $H$ of index $2$ |
+| 5 | $D_m$ | $D_m$ | case 2, $H=D_n$ |
+| 6 | $D_{2m+1}$ | $C_2$ | $G_n(a,b,ab)$ with $ab=n$ odd |
+| 7 | $D_m$ | $1$ | $G_n(a,b,2ab)$ with $ab=n$ |
+
+That Cohen's parameters $r$ in rows 2, 3, 6, 7 run through the pairs $(a,b)$ has not been checked.
+Two discrepancies remain.
+
+```correction
+source: cohen1980finite
+item: Theorem 2.6, Table I
+status: formalized
+
+Table I lists the group $G(D_m,1,\beta_r)$ with $r=1$, where $\beta_1$ fixes $\omega$ and maps
+$k$ to $-k$, among the proper quaternionic reflection groups; $r=1$ satisfies the conditions of
+the row. Its pairs are $(x,ixi^{-1})$, $x\in D_m$, and since $i^2=-1$ the complex subspace
+$\{ae_1+(iai^{-1})e_2 : a\in\mathbb H\}$ is invariant, so the group is complex.
+```
+
+```correction
+source: cohen1980finite
+item: Theorem 2.6, Table I
+status: formalized
+
+Table I misses the groups $G_n(a,b,ab)$ with $ab$ odd and $1<ab<n$ (in the notation of the
+section on $K=D_m$), as found by Waldron [waldron2025elementary](@cite), (5.43) and Example 5.3.
+The first is $G_6(1,3,3)$, of order $192$ with $H=C_4$. These groups are proper symplectic
+reflection groups with $K=D_n$ and $H$ cyclic of order $2n/ab$, and $4\le 2n/ab<2n$. A group
+$G(K',H',\beta)$ conjugate to one of them has $K'$ conjugate to $D_n$, since $|H|>2$ (corrected
+Lemma 2.3), and then $H'$ conjugate to $H$. The rows of Table I with $K=D_n$ and $H$ cyclic have
+$|H|=2n$, $|H|$ dividing $n$, $|H|=2$ or $H=1$, and $2n/ab$ does not divide $n$ since $ab$ is
+odd.
+```
+
+```result
+source: cohen1980finite
+item: Theorem 2.6, Table I
+status: formalized with correction
+sort: 4
+
+Rows for K = D_m: one complex group, and the groups G_n(a, b, ab), ab odd, 1 < ab < n, are missing.
+```
+
+**Comparison with Waldron.** The groups of the first case are the groups $G_n(a,b,r)$ with
+$[n,a,b,r]\in\Lambda_n$ [waldron2025elementary](@cite), (5.34), with Waldron's last index replaced
+by $2n/r$, except that $\Lambda_n$ also contains the complex group $[n,1,n,1]$. The groups of the
+second case are his $G_{D_n}(D_n,D_n)$ and $G_{D_n}(D_n,D_{n/2})$, (5.31) and (5.32). That the
+groups of the list are pairwise not conjugate is not formalized. Waldron compares them through
+the orbits of reflections and finds one coincidence: for odd $n$ his groups $[n,1,n,2]$ and
+$[2n,2,n,1]$, that is, $G_n(1,n,n)$ and $G_{2n}(2,n,4n)$ here, are isomorphic, Theorem 5.3.
+
+```result
+source: waldron2025elementary
+item: Theorems 5.1, 5.2
+status: formalized with changes
+
+The groups with K = D_n are the G_n(a, b, r) and G(D_n, D_n), G(D_n, D_{n/2}); that they are pairwise different is not formalized.
+```
+
+### The imprimitive groups of rank two
+
+The cases of the previous sections combine to the following form of Cohen's Theorem 2.6. For a
+quaternionic frame $e_1,e_2$ consider the following groups $G(A)$:
+
+1. $G_m(a,b,r)$ for $m\ge2$, $a\le b$, $a,b\mid m$, $\gcd(a,b)=1$, and $r=2ab$, or $r=ab$ with
+   $ab$ odd, where $(b,r)\ne(m,2m)$;
+2. $A=\{(x,y)\in D_m\times D_m : xy\in H\}$ for $m\ge2$ and $C_m\subseteq H\not\subseteq C_{2m}$;
+3. $G(T,C_2,c_{o_0})$, and $A=\{(x,y)\in T\times T : xy\in H\}$ for $H=D_2,T$;
+4. $G(O,C_2,1)$, $G(O,D_2,1)$, and $A=\{(x,y)\in O\times O : xy\in H\}$ for $H=T,O$;
+5. $G(I,1,\alpha)$, $G(I,C_2,1)$, $G(I,C_2,\alpha)$ and $G(I,I,1)$.
+
+**Theorem.** Each of these groups is a symplectically irreducible symplectic reflection group
+which is not complex. Conversely, let $G$ be a symplectically irreducible symplectic reflection
+group with a system of imprimitivity of two quaternionic lines. Then $G$ is complex, or $G$ is
+conjugate, by a unitary transformation commuting with $J$, to one of these groups for some
+quaternionic frame.
+
+That the groups of the list are pairwise not conjugate is not formalized. Waldron's Theorem 5.3
+states that $G_n(1,n,n)$ and $G_{2n}(2,n,4n)$ are isomorphic for odd $n$
+[waldron2025elementary](@cite); whether they are conjugate has not been checked.
+
+*Proof sketch.* By Theorem 2.2, $G=G(K,H,\alpha)$ for a frame of unit vectors, and $L_\alpha$
+generates $K$. The finite group $K$ is conjugate to some $C_m$, then $G$ is complex, or to some
+$D_m$ with $m\ge2$, or it has order $24$, $48$ or $120$; in the last case it is conjugate to $C_m$
+or $D_m$ (and then $m\ge2$, since $|D_m|=4m$), or it is conjugate to $T$, $O$ or $I$ by the
+classification of the finite subgroups of $\mathbb H^\times$. Conjugating both entries of the
+pairs by a unit quaternion $r$ is the move of Lemma 2.4 (i) and moves $K$ to $rKr^{-1}$. The
+classifications for $K=D_m,T,O,I$ then give the list, where $G(O,1,\sigma)$ is replaced by the
+conjugate group $G(T,C_2,c_{o_0})$. For the converse, the groups were shown to be proper symplectic
+reflection groups in the previous sections, and they are irreducible by the converse of Theorem 2.2,
+since each $K$ contains an element other than $\pm1$.
+
+```lean-decl
+SymplecticReflectionGroup.IsCohenRankTwo
+SymplecticReflectionGroup.cohen_rankTwo
+SymplecticReflectionGroup.isCohenRankTwo_proper
+```
+
+```result
+source: cohen1980finite
+item: Theorem 2.6, Table I
+status: formalized with correction
+sort: 5
+
+Imprimitive irreducible groups of rank two are complex or conjugate to a member of the corrected Table I; non-conjugacy not formalized.
 ```

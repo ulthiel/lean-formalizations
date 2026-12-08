@@ -1099,14 +1099,15 @@ end TC2
 
 section Proper
 
-/-- **A criterion for proper groups.** If `A` contains a pair `(x, y)` with `Re x ≠ Re y`, and
-`i, j` lie in the first projection of `A`, then `G(A)` is not complex. The element
-`diag(x, y) + diag(x, y)⁻¹ - 2 Re y` maps `a e₁ + b e₂` to `2 (Re x - Re y) a e₁`, so every
-invariant complex subspace is the sum of its intersections with `ℍ e₁` and `ℍ e₂`. -/
+/-- **A criterion for proper groups.** If `A` contains a pair `(x, y)` with `Re x ≠ Re y`, and the
+first projection of `A` contains two elements `a`, `b` which generate `ℍ` as an `ℝ`-algebra, then
+`G(A)` is not complex. The element `diag(x, y) + diag(x, y)⁻¹ - 2 Re y` maps `a e₁ + b e₂` to
+`2 (Re x - Re y) a e₁`, so every invariant complex subspace is the sum of its intersections with
+`ℍ e₁` and `ℍ e₂`. -/
 theorem not_isComplex_pairGroup_of_re_ne {A : Subgroup (ℍˣ × ℍˣ)} (hA : ∀ p ∈ A, p.swap ∈ A)
     (hfin : ∀ p ∈ A, IsOfFinOrder p) {x y : ℍˣ} (hxy : (x, y) ∈ A)
-    (hre : (x : ℍ).re ≠ (y : ℍ).re)
-    (hi : ∃ y, (iu, y) ∈ A) (hj : ∃ y, (ju, y) ∈ A) :
+    (hre : (x : ℍ).re ≠ (y : ℍ).re) {a b : ℍˣ} (hi : ∃ y, (a, y) ∈ A) (hj : ∃ y, (b, y) ∈ A)
+    (hab : ∀ h : ℍ, h ∈ Algebra.adjoin ℝ ({(a : ℍ), (b : ℍ)} : Set ℍ)) :
     ¬ IsComplex J (linMaps (pairGroup J e₁ e₂ A hA : Set (V ≃ₗᵢ[ℂ] V))) := by
   rintro ⟨W, hinv, hinf, hsup⟩
   set G := pairGroup J e₁ e₂ A hA
@@ -1130,16 +1131,24 @@ theorem not_isComplex_pairGroup_of_re_ne {A : Subgroup (ℍˣ × ℍˣ)} (hA : �
       ∀ q, q ∈ U → q * x ∈ U := fun d hd x hdx q hq => by
     have := hW d hd _ hq
     rwa [J.map_qsmul d hd.1, hdx, ← J.mul_qsmul] at this
-  have hUi : ∀ q, q ∈ U → q * (iu : ℍ) ∈ U := hUright di hdi _ hdi1
-  have hUj : ∀ q, q ∈ U → q * (ju : ℍ) ∈ U := hUright dj hdj _ hdj1
-  have hUmul : ∀ q h, q ∈ U → q * h ∈ U := by
-    intro q h hq
-    have e : q * h = ((h.re : ℂ) : ℍ) * q + ((h.imI : ℂ) : ℍ) * (q * iu) +
-        ((h.imJ : ℂ) : ℍ) * (q * ju) + ((h.imK : ℂ) : ℍ) * (q * iu * ju) := by
-      rw [val_iu, val_ju]; ext <;> simp <;> ring
-    rw [e]
-    exact hUadd _ _ (hUadd _ _ (hUadd _ _ (hUsmul _ _ hq) (hUsmul _ _ (hUi _ hq)))
-      (hUsmul _ _ (hUj _ hq))) (hUsmul _ _ (hUj _ (hUi _ hq)))
+  have hUi : ∀ q, q ∈ U → q * (a : ℍ) ∈ U := hUright di hdi _ hdi1
+  have hUj : ∀ q, q ∈ U → q * (b : ℍ) ∈ U := hUright dj hdj _ hdj1
+  have hUmul' : ∀ h, ∀ q, q ∈ U → q * h ∈ U := by
+    intro h
+    refine Algebra.adjoin_induction (p := fun h _ => ∀ q, q ∈ U → q * h ∈ U) ?_ ?_ ?_ ?_ (hab h)
+    · intro z hz
+      rcases hz with rfl | rfl
+      · exact hUi
+      · exact hUj
+    · intro r q hq
+      rw [Quaternion.algebraMap_def, ← Quaternion.coe_commutes,
+        show ((r : ℝ) : ℍ) = ((r : ℂ) : ℍ) by ext <;> simp]
+      exact hUsmul _ _ hq
+    · intro z w _ _ hz hw q hq
+      rw [mul_add]; exact hUadd _ _ (hz q hq) (hw q hq)
+    · intro z w _ _ hz hw q hq
+      rw [← mul_assoc]; exact hw _ (hz q hq)
+  have hUmul : ∀ q h, q ∈ U → q * h ∈ U := fun q h hq => hUmul' h q hq
   have hUall : ∀ a, a ∈ U → a ≠ 0 → ∀ q, q ∈ U := fun a ha ha0 q => by
     have := hUmul a (a⁻¹ * q) ha
     rwa [← mul_assoc, mul_inv_cancel₀ ha0, one_mul] at this
@@ -1220,13 +1229,27 @@ theorem not_isComplex_pairGroup_of_re_ne {A : Subgroup (ℍˣ × ℍˣ)} (hA : �
   rw [hWtop, QuaternionicStructure.mapSubmodule_top, inf_top_eq] at hinf
   exact he₁ (by rw [← Submodule.mem_bot ℂ, ← hinf]; trivial)
 
+omit [NormedAddCommGroup V] [InnerProductSpace ℂ V] hfr in
+/-- `i` and `j` generate `ℍ` as an `ℝ`-algebra. -/
+theorem adjoin_iu_ju (h : ℍ) : h ∈ Algebra.adjoin ℝ ({(iu : ℍ), (ju : ℍ)} : Set ℍ) := by
+  set S := Algebra.adjoin ℝ ({(iu : ℍ), (ju : ℍ)} : Set ℍ)
+  have hi : (iu : ℍ) ∈ S := Algebra.subset_adjoin (by simp)
+  have hj : (ju : ℍ) ∈ S := Algebra.subset_adjoin (by simp)
+  have hr : ∀ r : ℝ, ((r : ℝ) : ℍ) ∈ S := fun r => by
+    rw [← Quaternion.algebraMap_def]; exact S.algebraMap_mem r
+  have e : h = (h.re : ℍ) + (h.imI : ℍ) * iu + (h.imJ : ℍ) * ju + (h.imK : ℍ) * (iu * ju) := by
+    rw [val_iu, val_ju]; ext <;> simp
+  rw [e]
+  exact S.add_mem (S.add_mem (S.add_mem (hr _) (S.mul_mem (hr _) hi)) (S.mul_mem (hr _) hj))
+    (S.mul_mem (hr _) (S.mul_mem hi hj))
+
 /-- **Groups with `-1 ∈ H` are proper.** If `(-1, 1) ∈ A` and `i, j` lie in the first projection
 of `A`, then `G(A)` is not complex. -/
 theorem not_isComplex_pairGroup {A : Subgroup (ℍˣ × ℍˣ)} (hA : ∀ p ∈ A, p.swap ∈ A)
     (hfin : ∀ p ∈ A, IsOfFinOrder p) (hm : ((-1 : ℍˣ), (1 : ℍˣ)) ∈ A)
     (hi : ∃ y, (iu, y) ∈ A) (hj : ∃ y, (ju, y) ∈ A) :
     ¬ IsComplex J (linMaps (pairGroup J e₁ e₂ A hA : Set (V ≃ₗᵢ[ℂ] V))) :=
-  not_isComplex_pairGroup_of_re_ne hfr hA hfin hm (by simp; norm_num) hi hj
+  not_isComplex_pairGroup_of_re_ne hfr hA hfin hm (by simp; norm_num) hi hj adjoin_iu_ju
 
 /-- **Proper groups for `K ⊇ D₂` and `-1 ∈ H`.** If the first projection `K` of `A` is finite and
 contains `i` and `j`, and `(-1, 1) ∈ A`, then `G(A)` is proper. This applies to `K = T, O, I`

@@ -679,8 +679,9 @@ theorem card_cyclicQ_ne_of_le {m : ℕ} (hm : m ≤ 2) (h : Nat.card (cyclicQ m)
     rw [this, Subgroup.card_bot] at h; omega
   · have := card_cyclicQ_two_le; omega
 
-/-- `dicyclicQ m` with `m ≤ 2` does not have `24` elements. -/
-theorem card_dicyclicQ_ne_of_le {m : ℕ} (hm : m ≤ 2) (h : Nat.card (dicyclicQ m) = 24) : False := by
+/-- `dicyclicQ m` with `m ≤ 2` does not have `24` or more elements. -/
+theorem card_dicyclicQ_ne_of_le {m : ℕ} (hm : m ≤ 2) (h : 24 ≤ Nat.card (dicyclicQ m)) :
+    False := by
   have hD := card_dicyclicQ_two
   have : Finite (dicyclicQ 2) := Nat.finite_of_card_ne_zero (by omega)
   interval_cases m
@@ -742,7 +743,8 @@ theorem normal_cohenI {H : Subgroup ℍˣ} (hHI : H ≤ cohenI)
         · exact card_cyclicQ_ne_of_le (m := m) (by omega) (by rw [← h, card_map_conj, hH])
       · by_cases h3 : 3 ≤ m
         · exact cohenI_not_sq_comm fun a ha b hb => sq_comm_of_normal_dicyclicQ hn h3 h ha hb
-        · exact card_dicyclicQ_ne_of_le (m := m) (by omega) (by rw [← h, card_map_conj, hH])
+        · exact card_dicyclicQ_ne_of_le (m := m) (by omega)
+            (show Nat.card (dicyclicQ m) = 24 by rw [← h, card_map_conj, hH]).symm.le
       · refine hnorm r fun k hk => conj_mem_dicyclicTwo_of_cohenT fun d hd => ?_
         rw [← h]
         exact hconj r k hk d (h ▸ dicyclicQ_two_le_cohenT hd)

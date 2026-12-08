@@ -62,6 +62,8 @@ public import Ulthiel.SymplecticReflectionGroup.QuaternionIcosahedral
 public import Ulthiel.SymplecticReflectionGroup.RankTwo
 public import Ulthiel.SymplecticReflectionGroup.RankTwoClassification
 public import Ulthiel.SymplecticReflectionGroup.RankTwoIcosahedral
+public import Ulthiel.SymplecticReflectionGroup.RankTwoDicyclic
+public import Ulthiel.SymplecticReflectionGroup.RankTwoTheorem
 public import Ulthiel.TensorCategory.Center
 public import Ulthiel.TensorCategory.CenterAbelian
 public import Ulthiel.TensorCategory.CenterAlgorithm
