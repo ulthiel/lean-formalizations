@@ -58,8 +58,10 @@ public import Ulthiel.SymplecticReflectionGroup.RankOne
 public import Ulthiel.SymplecticReflectionGroup.QuaternionGroups
 public import Ulthiel.SymplecticReflectionGroup.QuaternionNormal
 public import Ulthiel.SymplecticReflectionGroup.QuaternionAut
+public import Ulthiel.SymplecticReflectionGroup.QuaternionIcosahedral
 public import Ulthiel.SymplecticReflectionGroup.RankTwo
 public import Ulthiel.SymplecticReflectionGroup.RankTwoClassification
+public import Ulthiel.SymplecticReflectionGroup.RankTwoIcosahedral
 public import Ulthiel.TensorCategory.Center
 public import Ulthiel.TensorCategory.CenterAbelian
 public import Ulthiel.TensorCategory.CenterAlgorithm

@@ -1,7 +1,7 @@
 module
 
 public import Ulthiel.SymplecticReflectionGroup.RankTwo
-public import Ulthiel.SymplecticReflectionGroup.QuaternionAut
+public import Ulthiel.SymplecticReflectionGroup.QuaternionIcosahedral
 
 /-!
 # Towards the classification of the imprimitive groups of rank two
@@ -1099,23 +1099,27 @@ end TC2
 
 section Proper
 
-/-- **Groups with `-1 ∈ H` are proper.** If `(-1, 1) ∈ A` and `i, j` lie in the first projection
-of `A`, then `G(A)` is not complex. -/
-theorem not_isComplex_pairGroup {A : Subgroup (ℍˣ × ℍˣ)} (hA : ∀ p ∈ A, p.swap ∈ A)
-    (hfin : ∀ p ∈ A, IsOfFinOrder p) (hm : ((-1 : ℍˣ), (1 : ℍˣ)) ∈ A)
+/-- **A criterion for proper groups.** If `A` contains a pair `(x, y)` with `Re x ≠ Re y`, and
+`i, j` lie in the first projection of `A`, then `G(A)` is not complex. The element
+`diag(x, y) + diag(x, y)⁻¹ - 2 Re y` maps `a e₁ + b e₂` to `2 (Re x - Re y) a e₁`, so every
+invariant complex subspace is the sum of its intersections with `ℍ e₁` and `ℍ e₂`. -/
+theorem not_isComplex_pairGroup_of_re_ne {A : Subgroup (ℍˣ × ℍˣ)} (hA : ∀ p ∈ A, p.swap ∈ A)
+    (hfin : ∀ p ∈ A, IsOfFinOrder p) {x y : ℍˣ} (hxy : (x, y) ∈ A)
+    (hre : (x : ℍ).re ≠ (y : ℍ).re)
     (hi : ∃ y, (iu, y) ∈ A) (hj : ∃ y, (ju, y) ∈ A) :
     ¬ IsComplex J (linMaps (pairGroup J e₁ e₂ A hA : Set (V ≃ₗᵢ[ℂ] V))) := by
   rintro ⟨W, hinv, hinf, hsup⟩
   set G := pairGroup J e₁ e₂ A hA
   have hW : ∀ g ∈ G, ∀ v ∈ W, g v ∈ W := fun g hg v hv =>
     hinv _ ⟨g, hg, rfl⟩ ⟨v, hv, rfl⟩
-  obtain ⟨s, hs, hs1, hs2⟩ := exists_diag_mem hfr hA hfin hm
+  obtain ⟨s, hs, hs1, hs2⟩ := exists_diag_mem hfr hA hfin hxy
+  obtain ⟨s', hs', hs1', hs2'⟩ := exists_diag_mem hfr hA hfin (A.inv_mem hxy)
+  obtain ⟨nx, ny⟩ := norm_eq_one_of_mem_pairs hfin hxy
   obtain ⟨yi, hyi⟩ := hi
   obtain ⟨yj, hyj⟩ := hj
   obtain ⟨di, hdi, hdi1, -⟩ := exists_diag_mem hfr hA hfin hyi
   obtain ⟨dj, hdj, hdj1, -⟩ := exists_diag_mem hfr hA hfin hyj
   obtain ⟨t, ht, ht1, ht2⟩ := exists_swap_mem hfr hA
-  simp only [Units.val_one, J.one_qsmul, Units.val_neg] at hs1 hs2
   -- `U = {q : q e₁ ∈ W}` is a right ideal.
   set U : Set ℍ := {q | J.qsmul q e₁ ∈ W}
   have hUadd : ∀ q q', q ∈ U → q' ∈ U → q + q' ∈ U := fun q q' hq hq' => by
@@ -1140,35 +1144,60 @@ theorem not_isComplex_pairGroup {A : Subgroup (ℍˣ × ℍˣ)} (hA : ∀ p ∈ 
     have := hUmul a (a⁻¹ * q) ha
     rwa [← mul_assoc, mul_inv_cancel₀ ha0, one_mul] at this
   -- The two components of a vector of `W`.
-  have h2 : ∀ q : ℍ, J.qsmul ((2 : ℂ) : ℍ) (J.qsmul q e₁) ∈ W → q ∈ U := fun q h => by
-    have := W.smul_mem (2⁻¹ : ℂ) (by rwa [J.coe_qsmul] at h)
-    rwa [smul_smul, inv_mul_cancel₀ two_ne_zero, one_smul] at this
+  have hreal : ∀ (q : ℍ) (c : ℝ) (w : V), J.qsmul (q * (c : ℍ)) w = (c : ℂ) • J.qsmul q w :=
+    fun q c w => by
+      rw [← Quaternion.coe_commutes, show ((c : ℝ) : ℍ) = ((c : ℂ) : ℍ) by ext <;> simp,
+        J.mul_qsmul, J.coe_qsmul]
+  have hinv : ∀ z : ℍˣ, ‖(z : ℍ)‖ = 1 → (z : ℍ) + ((z⁻¹ : ℍˣ) : ℍ) = ((2 * (z : ℍ).re : ℝ) : ℍ) :=
+    fun z hz => by
+      have hN : Quaternion.normSq (z : ℍ) = 1 := by
+        rw [Quaternion.normSq_eq_norm_mul_self, hz, one_mul]
+      have : ((z⁻¹ : ℍˣ) : ℍ) = star (z : ℍ) := by
+        rw [Units.val_inv_eq_inv_val, inv_eq_star_of_normSq hN]
+      rw [this]; ext <;> simp; ring
+  set c : ℝ := 2 * (x : ℍ).re - 2 * (y : ℍ).re
+  have hc : (c : ℂ) ≠ 0 := by
+    have : c ≠ 0 := fun h => hre (by simp only [c] at h; linarith)
+    exact_mod_cast this
   have hcomp : ∀ v ∈ W, J.frameCoeff ![e₁, e₂] 0 v ∈ U ∧ J.frameCoeff ![e₁, e₂] 1 v ∈ U := by
     intro v hv
     set a := J.frameCoeff ![e₁, e₂] 0 v
     set b := J.frameCoeff ![e₁, e₂] 1 v
     have hv' : v = J.qsmul a e₁ + J.qsmul b e₂ := eq_qsmul_add_qsmul hfr v
-    have hsv : s v = J.qsmul (-a) e₁ + J.qsmul b e₂ := by
-      rw [hv', map_add, J.map_qsmul s hs.1, J.map_qsmul s hs.1, hs1, hs2, ← J.mul_qsmul]
-      simp
-    have hsW := hW s hs v hv
-    have h22 : ∀ q : ℍ, ((2 : ℂ) : ℍ) * q = q + q := fun q => by
-      rw [show ((2 : ℂ) : ℍ) = 2 by
-        ext <;> simp [QuaternionAlgebra.re_ofNat, QuaternionAlgebra.imI_ofNat,
-          QuaternionAlgebra.imJ_ofNat, QuaternionAlgebra.imK_ofNat], two_mul]
+    have hsv : s v + s' v = J.qsmul (a * ((2 * (x : ℍ).re : ℝ) : ℍ)) e₁ +
+        J.qsmul (b * ((2 * (y : ℍ).re : ℝ) : ℍ)) e₂ := by
+      rw [← hinv x nx, ← hinv y ny, hv']
+      simp only [map_add, J.map_qsmul s hs.1, J.map_qsmul s' hs'.1, hs1, hs2, hs1', hs2',
+        ← J.mul_qsmul, mul_add, J.add_qsmul]
+      simp only [Prod.fst_inv, Prod.snd_inv]
+      abel
+    have hsum := W.add_mem (hW s hs v hv) (hW s' hs' v hv)
     constructor
-    · apply h2
-      have h3 := W.sub_mem hv hsW
-      rw [hsv, hv', show J.qsmul a e₁ + J.qsmul b e₂ - (J.qsmul (-a) e₁ + J.qsmul b e₂) =
-        J.qsmul (a + a) e₁ by rw [J.add_qsmul, J.neg_qsmul]; abel] at h3
-      rwa [← J.mul_qsmul, h22]
-    · apply h2
-      have h3 := W.add_mem hv hsW
-      rw [hsv, hv', show J.qsmul a e₁ + J.qsmul b e₂ + (J.qsmul (-a) e₁ + J.qsmul b e₂) =
-        J.qsmul (b + b) e₂ by rw [J.add_qsmul, J.neg_qsmul]; abel] at h3
-      have h4 := hW t ht _ h3
-      rw [J.map_qsmul t ht.1, ht2] at h4
-      rwa [← J.mul_qsmul, h22]
+    · have h3 := W.sub_mem hsum (W.smul_mem ((2 * (y : ℍ).re : ℝ) : ℂ) hv)
+      rw [hsv, hv', smul_add, ← hreal, ← hreal] at h3
+      have h4 : J.qsmul (a * ((2 * (x : ℍ).re : ℝ) : ℍ)) e₁ +
+          J.qsmul (b * ((2 * (y : ℍ).re : ℝ) : ℍ)) e₂ -
+          (J.qsmul (a * ((2 * (y : ℍ).re : ℝ) : ℍ)) e₁ +
+          J.qsmul (b * ((2 * (y : ℍ).re : ℝ) : ℍ)) e₂) = (c : ℂ) • J.qsmul a e₁ := by
+        rw [← hreal, ← sub_add_sub_comm, sub_self, add_zero, ← J.sub_qsmul, ← mul_sub,
+          ← Quaternion.coe_sub]
+      rw [h4] at h3
+      have := W.smul_mem (c : ℂ)⁻¹ h3
+      rwa [smul_smul, inv_mul_cancel₀ hc, one_smul] at this
+    · have h3 := W.sub_mem hsum (W.smul_mem ((2 * (x : ℍ).re : ℝ) : ℂ) hv)
+      rw [hsv, hv', smul_add, ← hreal, ← hreal] at h3
+      have h4 : J.qsmul (a * ((2 * (x : ℍ).re : ℝ) : ℍ)) e₁ +
+          J.qsmul (b * ((2 * (y : ℍ).re : ℝ) : ℍ)) e₂ -
+          (J.qsmul (a * ((2 * (x : ℍ).re : ℝ) : ℍ)) e₁ +
+          J.qsmul (b * ((2 * (x : ℍ).re : ℝ) : ℍ)) e₂) = (-c : ℂ) • J.qsmul b e₂ := by
+        rw [← Complex.ofReal_neg, ← hreal, ← sub_add_sub_comm, sub_self, zero_add,
+          ← J.sub_qsmul, ← mul_sub, ← Quaternion.coe_sub]
+        congr 3; simp only [c]; ring
+      rw [h4] at h3
+      have h5 := W.smul_mem (-c : ℂ)⁻¹ h3
+      rw [smul_smul, inv_mul_cancel₀ (neg_ne_zero.mpr hc), one_smul] at h5
+      have h6 := hW t ht _ h5
+      rwa [J.map_qsmul t ht.1, ht2] at h6
   -- `W ≠ 0`, hence `U = ℍ`, hence `W = V`.
   have he₁ : e₁ ≠ 0 := fun h => by
     have := hfr.norm_eq 0; simp [h] at this
@@ -1190,6 +1219,14 @@ theorem not_isComplex_pairGroup {A : Subgroup (ℍˣ × ℍˣ)} (hA : ∀ p ∈ 
     rwa [J.map_qsmul t ht.1, ht1] at this
   rw [hWtop, QuaternionicStructure.mapSubmodule_top, inf_top_eq] at hinf
   exact he₁ (by rw [← Submodule.mem_bot ℂ, ← hinf]; trivial)
+
+/-- **Groups with `-1 ∈ H` are proper.** If `(-1, 1) ∈ A` and `i, j` lie in the first projection
+of `A`, then `G(A)` is not complex. -/
+theorem not_isComplex_pairGroup {A : Subgroup (ℍˣ × ℍˣ)} (hA : ∀ p ∈ A, p.swap ∈ A)
+    (hfin : ∀ p ∈ A, IsOfFinOrder p) (hm : ((-1 : ℍˣ), (1 : ℍˣ)) ∈ A)
+    (hi : ∃ y, (iu, y) ∈ A) (hj : ∃ y, (ju, y) ∈ A) :
+    ¬ IsComplex J (linMaps (pairGroup J e₁ e₂ A hA : Set (V ≃ₗᵢ[ℂ] V))) :=
+  not_isComplex_pairGroup_of_re_ne hfr hA hfin hm (by simp; norm_num) hi hj
 
 /-- **Proper groups for `K ⊇ D₂` and `-1 ∈ H`.** If the first projection `K` of `A` is finite and
 contains `i` and `j`, and `(-1, 1) ∈ A`, then `G(A)` is proper. This applies to `K = T, O, I`
@@ -1496,14 +1533,6 @@ theorem khPairs_proper [FiniteDimensional ℂ V] {K H : Subgroup ℍˣ} [Finite 
   refine ⟨isSymplecticReflectionGroup_pairGroup hfr _ map_fst_khPairs fun x hx =>
     Subgroup.subset_closure ⟨hx, K.inv_mem hx, by simp⟩,
     not_isComplex_of_neg_one_mem hfr _ map_fst_khPairs hiK hjK ⟨hmK, K.one_mem, by simpa using hm⟩⟩
-
-omit hfr [NormedAddCommGroup V] [InnerProductSpace ℂ V] in
-theorem ju_mem_cohenI : ju ∈ cohenI := Subgroup.subset_closure (Or.inl ju_mem_dicyclicQ)
-
-omit hfr [NormedAddCommGroup V] [InnerProductSpace ℂ V] in
-theorem neg_one_mem_of {K : Subgroup ℍˣ} (hiK : iu ∈ K) : (-1 : ℍˣ) ∈ K := by
-  have : (-1 : ℍˣ) = iu * iu := Units.ext (by rw [Units.val_mul, val_iu]; ext <;> simp)
-  rw [this]; exact K.mul_mem hiK hiK
 
 omit hfr [NormedAddCommGroup V] [InnerProductSpace ℂ V] in
 /-- **`K = O`, `H = O` and `H = T`; `K = I`, `H = I`** [Coh80, Table I]. In these cases `K / H` is
