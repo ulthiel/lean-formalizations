@@ -854,6 +854,159 @@ theorem commutator_mem_dicyclicQ_two {x y : ℍˣ} (hx : x ∈ cohenT) (hy : y �
   have := (QuotientGroup.eq_one_iff _).mp h1
   exact Subgroup.mem_subgroupOf.mp this
 
+instance normal_cohenT_cohenO : (cohenT.subgroupOf cohenO).Normal :=
+  ⟨fun t ht o => by
+    rw [Subgroup.mem_subgroupOf] at ht ⊢
+    exact (cohenO_normalizes_cohenT o.2 ht).1⟩
+
+/-- `O / T` has order `2`, so commutators of `O` lie in `T`. -/
+theorem commutator_mem_cohenT {x y : ℍˣ} (hx : x ∈ cohenO) (hy : y ∈ cohenO) :
+    x * y * x⁻¹ * y⁻¹ ∈ cohenT := by
+  set N := cohenT.subgroupOf cohenO
+  have hN : Nat.card N = 24 := by
+    rw [Nat.card_congr (Subgroup.subgroupOfEquivOfLe cohenT_le_cohenO).toEquiv, card_cohenT]
+  have hQ : Nat.card (cohenO ⧸ N) = 2 := by
+    have := Subgroup.card_eq_card_quotient_mul_card_subgroup N
+    rw [card_cohenO, hN] at this
+    omega
+  have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+  have hcyc : IsCyclic (cohenO ⧸ N) := isCyclic_of_prime_card hQ
+  let _ : CommGroup (cohenO ⧸ N) := IsCyclic.commGroup
+  have hc : (QuotientGroup.mk (⟨x, hx⟩ : cohenO) : cohenO ⧸ N) * QuotientGroup.mk ⟨y, hy⟩ =
+      QuotientGroup.mk ⟨y, hy⟩ * QuotientGroup.mk ⟨x, hx⟩ := mul_comm _ _
+  have h1 : (QuotientGroup.mk ((⟨x, hx⟩ : cohenO) * ⟨y, hy⟩ * (⟨x, hx⟩ : cohenO)⁻¹ *
+      (⟨y, hy⟩ : cohenO)⁻¹) : cohenO ⧸ N) = 1 := by
+    simp only [QuotientGroup.mk_mul, QuotientGroup.mk_inv, hc]; group
+  have := (QuotientGroup.eq_one_iff _).mp h1
+  exact Subgroup.mem_subgroupOf.mp this
+
+/-- `o₀ = (i + j)/√2` fixes only `±k` in `{±i, ±j, ±k}` up to sign. -/
+theorem eq_k_of_o₀_conj {a : ℍ} (ha : a ∈ sixList)
+    (h : qo₀ * a * star qo₀ = a ∨ qo₀ * a * star qo₀ = -a) :
+    a = ⟨0, 0, 0, 1⟩ ∨ a = ⟨0, 0, 0, -1⟩ := by
+  have hs := s2_sq
+  simp only [sixList, List.mem_cons, List.not_mem_nil, or_false] at ha
+  rcases ha with rfl | rfl | rfl | rfl | rfl | rfl
+  all_goals first
+    | (left; rfl) | (right; rfl)
+    | (exfalso; rcases h with h | h <;>
+        have h1 := congrArg (fun q : ℍ => q.imI) h <;> have h2 := congrArg (fun q : ℍ => q.imJ) h <;>
+        simp [qo₀] at h1 h2 <;> nlinarith)
+
+/-- An element `u ∈ O` with `u x u⁻¹ = ±x` for all `x ∈ T` is `±1`. -/
+theorem eq_one_or_neg_of_conj_sign_cohenT {u : ℍˣ} (hu : u ∈ cohenO)
+    (h : ∀ x ∈ cohenT, u * x * u⁻¹ = x ∨ u * x * u⁻¹ = -x) : u = 1 ∨ u = -1 := by
+  have h2 : ∀ x ∈ cohenT, u ^ 2 * x * (u ^ 2)⁻¹ = x ∨ u ^ 2 * x * (u ^ 2)⁻¹ = -x := by
+    intro x hx
+    have e : u ^ 2 * x * (u ^ 2)⁻¹ = u * (u * x * u⁻¹) * u⁻¹ := by rw [pow_two]; group
+    have hxT' : u * x * u⁻¹ ∈ cohenT := (cohenO_normalizes_cohenT hu hx).1
+    rcases h x hx with h1 | h1 <;> rcases h _ hxT' with h3 | h3 <;> rw [e]
+    · left; rw [h3, h1]
+    · right; rw [h3, h1]
+    · right; rw [h3, h1]
+    · left; rw [h3, h1]; simp
+  rcases sq_eq_of_conj_sign hu h2 with hu2 | hu2
+  · exact eq_one_or_neg_one_of_sq hu2
+  exfalso
+  have hval2 : (u : ℍ) * u = -1 := by have := congrArg Units.val hu2; simpa [pow_two] using this
+  have huinv : ((u⁻¹ : ℍˣ) : ℍ) = -(u : ℍ) := by
+    rw [Units.val_inv_eq_inv_val]
+    exact inv_eq_of_mul_eq_one_right (by rw [mul_neg, hval2, neg_neg])
+  by_cases huT : u ∈ cohenT
+  · -- `u ∈ {±i, ±j, ±k}`, and `u ω u⁻¹ ≠ ±ω`.
+    have huD : u ∈ dicyclicQ 2 := mem_dicyclicQ_two_of_re huT (Or.inl (re_eq_zero_of_mul_self hval2))
+    have hsix := mem_sixList_of_sq huD hu2
+    have hω := h _ ωu_mem_cohenT
+    simp only [sixList, List.mem_cons, List.not_mem_nil, or_false] at hsix
+    rcases hω with hω | hω <;> have hv := congrArg Units.val hω <;>
+      simp only [Units.val_mul, Units.val_neg, huinv, val_ωu] at hv <;>
+      rcases hsix with h' | h' | h' | h' | h' | h' <;> rw [h'] at hv <;>
+      norm_num [Quaternion.ext_iff] at hv
+  · -- `u = p o₀ p⁻¹`; then `p⁻¹ i p`, `p⁻¹ j p` are anticommuting and fixed up to sign by `o₀`.
+    obtain ⟨p, hpO, hup⟩ := exists_conj_o₀ hu huT hu2
+    have hfix : ∀ x ∈ dicyclicQ 2, x ^ 2 = -1 → (u * x * u⁻¹ = x ∨ u * x * u⁻¹ = -x) →
+        ((p⁻¹ * x * p : ℍˣ) : ℍ) = ⟨0, 0, 0, 1⟩ ∨ ((p⁻¹ * x * p : ℍˣ) : ℍ) = ⟨0, 0, 0, -1⟩ := by
+      intro x hxD hx2 hux
+      have hpx : p⁻¹ * x * p ∈ dicyclicQ 2 := by
+        have := cohenO_normalizes_dicyclicTwo (cohenO.inv_mem hpO) hxD
+        simpa using this
+      have hpx2 : (p⁻¹ * x * p) ^ 2 = -1 := by
+        rw [show (p⁻¹ * x * p) ^ 2 = p⁻¹ * x ^ 2 * p by simp [pow_two, mul_assoc], hx2]; simp
+      refine eq_k_of_o₀_conj (mem_sixList_of_sq hpx hpx2) ?_
+      have ho₀inv : star qo₀ = ((o₀u⁻¹ : ℍˣ) : ℍ) := by
+        rw [Units.val_inv_eq_inv_val, show (o₀u : ℍ) = qo₀ from rfl,
+          inv_eq_star_of_normSq normSq_qo₀]
+      rw [ho₀inv, show qo₀ = (o₀u : ℍ) from rfl, ← Units.val_mul, ← Units.val_mul,
+        ← Units.val_neg]
+      rcases hux with hux | hux
+      · left; congr 1
+        rw [hup] at hux
+        calc o₀u * (p⁻¹ * x * p) * o₀u⁻¹ = p⁻¹ * (p * o₀u * p⁻¹ * x * (p * o₀u * p⁻¹)⁻¹) * p := by
+              group
+          _ = _ := by rw [hux]
+      · right; congr 1
+        rw [hup] at hux
+        calc o₀u * (p⁻¹ * x * p) * o₀u⁻¹ = p⁻¹ * (p * o₀u * p⁻¹ * x * (p * o₀u * p⁻¹)⁻¹) * p := by
+              group
+          _ = _ := by rw [hux]; simp
+    have hi2 : iu ^ 2 = -1 := Units.ext (by rw [Units.val_pow_eq_pow_val, val_iu]; ext <;> simp [pow_two])
+    have hj2 : ju ^ 2 = -1 := Units.ext (by rw [Units.val_pow_eq_pow_val, val_ju]; ext <;> simp [pow_two])
+    have hi := hfix _ iu_mem_dicyclicQ hi2 (h _ iu_mem_cohenT)
+    have hj := hfix _ ju_mem_dicyclicQ hj2 (h _ ju_mem_cohenT)
+    -- But `p⁻¹ i p` and `p⁻¹ j p` anticommute.
+    have hanti : (p⁻¹ * iu * p) * (p⁻¹ * ju * p) = -((p⁻¹ * ju * p) * (p⁻¹ * iu * p)) := by
+      rw [show (p⁻¹ * iu * p) * (p⁻¹ * ju * p) = p⁻¹ * (iu * ju) * p by group, iu_mul_ju,
+        show (p⁻¹ * ju * p) * (p⁻¹ * iu * p) = p⁻¹ * (ju * iu) * p by group]; simp
+    have hv := congrArg Units.val hanti
+    simp only [Units.val_mul, Units.val_neg] at hv
+    rw [← Units.val_mul, ← Units.val_mul, ← Units.val_mul, ← Units.val_mul] at hv
+    rcases hi with hi | hi <;> rcases hj with hj | hj <;> rw [hi, hj] at hv <;>
+      norm_num [Quaternion.ext_iff] at hv
+
+theorem ωu_not_mem_dicyclicQ_two : ωu ∉ dicyclicQ 2 := by
+  intro h
+  rcases re_of_mem_dicyclicQ_two h with h | h | h <;> rw [val_ωu] at h <;> norm_num at h
+
+/-- **Cosets of `D₂` in `T`.** Every `t ∈ T` lies in `D₂`, `ω D₂` or `ω² D₂`. -/
+theorem mem_cosets_dicyclicQ_two {t : ℍˣ} (ht : t ∈ cohenT) :
+    t ∈ dicyclicQ 2 ∨ ωu⁻¹ * t ∈ dicyclicQ 2 ∨ (ωu ^ 2)⁻¹ * t ∈ dicyclicQ 2 := by
+  set N := (dicyclicQ 2).subgroupOf cohenT
+  have hN : Nat.card N = 8 := by
+    rw [Nat.card_congr (Subgroup.subgroupOfEquivOfLe dicyclicQ_two_le_cohenT).toEquiv,
+      card_dicyclicQ_two]
+  have hQ : Nat.card (cohenT ⧸ N) = 3 := by
+    have := Subgroup.card_eq_card_quotient_mul_card_subgroup N
+    rw [card_cohenT, hN] at this
+    omega
+  set w : cohenT ⧸ N := QuotientGroup.mk (⟨ωu, ωu_mem_cohenT⟩ : cohenT)
+  have hw1 : w ≠ 1 := fun h => ωu_not_mem_dicyclicQ_two
+    (Subgroup.mem_subgroupOf.mp ((QuotientGroup.eq_one_iff _).mp h))
+  have hw3 : w ^ 3 = 1 := by
+    rw [← QuotientGroup.mk_pow]
+    rw [show (⟨ωu, ωu_mem_cohenT⟩ : cohenT) ^ 3 = 1 from Subtype.ext (by simp [ωu_pow_three])]
+    rfl
+  have : Fact (Nat.Prime 3) := ⟨Nat.prime_three⟩
+  have hord : orderOf w = 3 := orderOf_eq_prime hw3 hw1
+  have : Finite (cohenT ⧸ N) := Nat.finite_of_card_ne_zero (by omega)
+  have htop : Subgroup.zpowers w = ⊤ := by
+    apply Subgroup.eq_top_of_card_eq
+    rw [Nat.card_zpowers, hord, hQ]
+  have hmem : (QuotientGroup.mk (⟨t, ht⟩ : cohenT) : cohenT ⧸ N) ∈ Subgroup.zpowers w := by
+    rw [htop]; trivial
+  obtain ⟨n, hn⟩ := Subgroup.mem_zpowers_iff.mp hmem
+  have hn' : w ^ (n % 3) = QuotientGroup.mk ⟨t, ht⟩ := by
+    rw [← hn, show n % 3 = n % (orderOf w : ℤ) by rw [hord]; rfl, zpow_mod_orderOf]
+  have hcase : n % 3 = 0 ∨ n % 3 = 1 ∨ n % 3 = 2 := by omega
+  have key : ∀ m : ℕ, w ^ (m : ℤ) = QuotientGroup.mk ⟨t, ht⟩ →
+      (ωu ^ m)⁻¹ * t ∈ dicyclicQ 2 := fun m hm => by
+    rw [zpow_natCast, ← QuotientGroup.mk_pow, QuotientGroup.eq] at hm
+    have := Subgroup.mem_subgroupOf.mp hm
+    simpa using this
+  rcases hcase with h | h | h <;> rw [h] at hn'
+  · left; have := key 0 (by simpa using hn'); simpa using this
+  · right; left; have := key 1 (by simpa using hn'); simpa using this
+  · right; right; exact key 2 (by simpa using hn')
+
 end QuotientD2
 
 end SymplecticReflectionGroup

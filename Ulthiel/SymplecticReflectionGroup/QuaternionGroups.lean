@@ -389,6 +389,13 @@ theorem conj_ηu_val (x : ℍˣ) :
 theorem dicyclicQ_two_le_cohenT : dicyclicQ 2 ≤ cohenT := fun _ hx =>
   Subgroup.subset_closure (Or.inl hx)
 
+/-- `η ω η⁻¹ = ω² i⁻¹`. -/
+theorem ηu_conj_ωu : ηu * ωu * ηu⁻¹ = ωu ^ 2 * iu⁻¹ := by
+  apply Units.ext
+  rw [conj_ηu_val, Units.val_mul, Units.val_pow_eq_pow_val, Units.val_inv_eq_inv_val]
+  simp only [ωu, iu, Units.val_mk0, ← coe_inv, Complex.inv_I]
+  ext <;> simp [qω, ηc, pow_two] <;> nlinarith [s2_sq]
+
 /-- Conjugation by `η` maps the generators of `T` into `T`. -/
 theorem conj_ηu_mem_cohenT {x : ℍˣ} (hx : x ∈ cohenT) : ηu * x * ηu⁻¹ ∈ cohenT := by
   have hle : cohenT ≤ cohenT.comap (MulAut.conj ηu).toMonoidHom := by
@@ -412,12 +419,7 @@ theorem conj_ηu_mem_cohenT {x : ℍˣ} (hx : x ∈ cohenT) : ηu * x * ηu⁻¹
     · -- `η ω η⁻¹ = ω² i⁻¹`
       rw [Set.mem_singleton_iff.mp hy]
       change ηu * ωu * ηu⁻¹ ∈ cohenT
-      have h : ηu * ωu * ηu⁻¹ = ωu ^ 2 * iu⁻¹ := by
-        apply Units.ext
-        rw [conj_ηu_val, Units.val_mul, Units.val_pow_eq_pow_val, Units.val_inv_eq_inv_val]
-        simp only [ωu, iu, Units.val_mk0, ← coe_inv, Complex.inv_I]
-        ext <;> simp [qω, ηc, pow_two] <;> nlinarith [s2_sq]
-      rw [h]
+      rw [ηu_conj_ωu]
       exact cohenT.mul_mem (cohenT.pow_mem ωu_mem_cohenT 2) (cohenT.inv_mem iu_mem_cohenT)
   exact hle hx
 
