@@ -506,4 +506,24 @@ theorem qangle_mem [FiniteDimensional ℂ V] {G : Subgroup (V ≃ₗᵢ[ℂ] V)}
     · right; right; left; linarith
   · right; right; right; right; exact h
 
+/-- A unitary map `g` commuting with `J` transports `P_b` to `P_{g b}`. -/
+theorem qproj_apply_map {g : V ≃ₗᵢ[ℂ] V} (hgJ : ∀ x, J (g x) = g (J x)) (b v : V) :
+    qproj J (g b) v = g (qproj J b (g.symm v)) := by
+  have h1 : ⟪g b, v⟫_ℂ = ⟪b, g.symm v⟫_ℂ := by
+    rw [← g.inner_map_map b (g.symm v), g.apply_symm_apply]
+  have h2 : ⟪J (g b), v⟫_ℂ = ⟪J b, g.symm v⟫_ℂ := by
+    rw [hgJ, ← g.inner_map_map (J b) (g.symm v), g.apply_symm_apply]
+  rw [qproj_apply, qproj_apply, h1, h2, map_add, LinearIsometryEquiv.map_smul,
+    LinearIsometryEquiv.map_smul, hgJ]
+
+/-- **Star-closedness.** If `q = 1 - 2 P_b` and `g` is unitary and commutes with `J`, then
+`g q g⁻¹ = 1 - 2 P_{g b}`: the root lines of the reflections of order two in a group are permuted
+by the group. -/
+theorem conj_apply_of_qproj {g q : V ≃ₗᵢ[ℂ] V} (hgJ : ∀ x, J (g x) = g (J x)) {b : V}
+    (hq : ∀ v, q v = v - (2 : ℂ) • qproj J b v) (v : V) :
+    (g * q * g⁻¹) v = v - (2 : ℂ) • qproj J (g b) v := by
+  rw [qproj_apply_map hgJ]
+  change g (q (g.symm v)) = _
+  rw [hq, map_sub, LinearIsometryEquiv.map_smul, g.apply_symm_apply]
+
 end SymplecticReflectionGroup

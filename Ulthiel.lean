@@ -72,6 +72,9 @@ public import Ulthiel.SymplecticReflectionGroup.ComplexImprimitiveList
 public import Ulthiel.SymplecticReflectionGroup.ComplexImprimitiveGroups
 public import Ulthiel.SymplecticReflectionGroup.Classification
 public import Ulthiel.SymplecticReflectionGroup.ComplexPrimitive
+public import Ulthiel.SymplecticReflectionGroup.QuaternionicInner
+public import Ulthiel.SymplecticReflectionGroup.ThreeSystems
+public import Ulthiel.SymplecticReflectionGroup.ThreeSystemsS
 public import Ulthiel.TensorCategory.Center
 public import Ulthiel.TensorCategory.CenterAbelian
 public import Ulthiel.TensorCategory.CenterAlgorithm
