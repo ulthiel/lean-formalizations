@@ -67,6 +67,7 @@ public import Ulthiel.SymplecticReflectionGroup.RankTwoTheorem
 public import Ulthiel.SymplecticReflectionGroup.MonomialUniqueness
 public import Ulthiel.SymplecticReflectionGroup.ComplexImprimitive
 public import Ulthiel.SymplecticReflectionGroup.ComplexImprimitiveRankTwo
+public import Ulthiel.SymplecticReflectionGroup.ComplexImprimitiveType
 public import Ulthiel.TensorCategory.Center
 public import Ulthiel.TensorCategory.CenterAbelian
 public import Ulthiel.TensorCategory.CenterAlgorithm
