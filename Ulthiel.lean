@@ -15,6 +15,7 @@ public import Ulthiel.LinearAlgebra.UnitaryGroup.Basic
 public import Ulthiel.LinearAlgebra.UnitaryGroup.Blichfeldt
 public import Ulthiel.LinearAlgebra.UnitaryGroup.PoleCount
 public import Ulthiel.LinearAlgebra.UnitaryGroup.Primitive
+public import Ulthiel.LinearAlgebra.UnitaryGroup.Connected
 public import Ulthiel.LinearAlgebra.UnitaryGroup.PrimitiveRankTwo
 public import Ulthiel.LinearAlgebra.UnitaryGroup.RankTwo
 public import Ulthiel.ComplexReflectionGroup.Basic
@@ -80,6 +81,7 @@ public import Ulthiel.SymplecticReflectionGroup.ReflectionOrders
 public import Ulthiel.SymplecticReflectionGroup.OrderFive
 public import Ulthiel.SymplecticReflectionGroup.OrderThree
 public import Ulthiel.SymplecticReflectionGroup.ComplexForm
+public import Ulthiel.SymplecticReflectionGroup.OrderThreeLines
 public import Ulthiel.SymplecticReflectionGroup.ThreeSystemsComplex
 public import Ulthiel.TensorCategory.Center
 public import Ulthiel.TensorCategory.CenterAbelian
