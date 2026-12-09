@@ -79,6 +79,7 @@ public import Ulthiel.SymplecticReflectionGroup.ThreeSystemsS
 public import Ulthiel.SymplecticReflectionGroup.ReflectionOrders
 public import Ulthiel.SymplecticReflectionGroup.OrderFive
 public import Ulthiel.SymplecticReflectionGroup.OrderThree
+public import Ulthiel.SymplecticReflectionGroup.ComplexForm
 public import Ulthiel.SymplecticReflectionGroup.ThreeSystemsComplex
 public import Ulthiel.TensorCategory.Center
 public import Ulthiel.TensorCategory.CenterAbelian
