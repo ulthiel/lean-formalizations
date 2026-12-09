@@ -334,6 +334,84 @@ theorem norm_map_J (x : V) : ‖J x‖ = ‖x‖ := by
   have h2 : ‖J x‖ ^ 2 = ‖x‖ ^ 2 := by exact_mod_cast h
   exact (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp h2
 
+/-- **One angle.** Let `G` be finite and primitive, `u ∈ G` and `U ≠ 0` a subspace with
+`dim U < dim V` such that `u` fixes `Uᗮ` pointwise, `u v - v ∈ U` for all `v`, and
+`u + u⁻¹ = τ` on `U`. Then the eigenvalues of `u` are `1`, `μ`, `μ⁻¹` with `μ + μ⁻¹ = τ`, so `u`
+has order at most `5` by Blichfeldt's theorem, and `τ` is a root of `tracePoly`. -/
+theorem tracePoly_eq_zero_of_add_inv [FiniteDimensional ℂ V] {G : Subgroup (V ≃ₗᵢ[ℂ] V)}
+    [Finite G] (hG : IsPrimitive (linMaps (G : Set (V ≃ₗᵢ[ℂ] V)))) {u : V ≃ₗᵢ[ℂ] V} (hu : u ∈ G)
+    (U : Submodule ℂ V) (hU0 : U ≠ ⊥) (hU : finrank ℂ U < finrank ℂ V)
+    (hfix : ∀ v ∈ Uᗮ, u v = v) (hrange : ∀ v, u v - v ∈ U) {τ : ℂ}
+    (hkey : ∀ v ∈ U, u v + u.symm v = τ • v) : ComplexReflectionGroup.tracePoly τ = 0 := by
+  -- Eigenvalues `≠ 1` of `u`.
+  have heig : ∀ μ, (linMap u).HasEigenvalue μ → μ ≠ 1 → μ + μ⁻¹ = τ := by
+    intro μ hμ hμ1
+    obtain ⟨v, hv⟩ := hμ.exists_hasEigenvector
+    have hv' : u v = μ • v := by simpa using mem_eigenspace_iff.mp hv.1
+    have hμ0 : μ ≠ 0 := by
+      rintro rfl
+      rw [zero_smul] at hv'
+      exact hv.2 (u.injective (by rw [hv', map_zero]))
+    have hvS : v ∈ U := by
+      have h := U.smul_mem (μ - 1)⁻¹ (hrange v)
+      rwa [hv', ← one_smul ℂ v, ← smul_assoc, smul_eq_mul, mul_one, ← sub_smul, smul_smul,
+        inv_mul_cancel₀ (sub_ne_zero.mpr hμ1), one_smul] at h
+    have hinv : u.symm v = μ⁻¹ • v := by
+      rw [LinearIsometryEquiv.symm_apply_eq, LinearIsometryEquiv.map_smul, hv', smul_smul,
+        inv_mul_cancel₀ hμ0, one_smul]
+    have h := hkey v hvS
+    rw [hv', hinv, ← add_smul] at h
+    have h' : (μ + μ⁻¹ - τ) • v = 0 := by rw [sub_smul, h, sub_self]
+    exact sub_eq_zero.mp ((smul_eq_zero.mp h').resolve_right hv.2)
+  -- `u` has the eigenvalue `1` on `Uᗮ`.
+  have h1 : (linMap u).HasEigenvalue 1 := by
+    have hne : Uᗮ ≠ ⊥ := by
+      intro h
+      have := Submodule.finrank_add_finrank_orthogonal U
+      rw [h, finrank_bot, add_zero] at this
+      omega
+    obtain ⟨v, hv, hv0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hne
+    refine hasEigenvalue_of_hasEigenvector (x := v) ⟨?_, hv0⟩
+    rw [mem_eigenspace_iff, linMap_apply, hfix v hv, one_smul]
+  have hfin : IsOfFinOrder u := G.subtype.isOfFinOrder (isOfFinOrder_of_finite (⟨u, hu⟩ : G))
+  by_cases hex : ∃ μ, (linMap u).HasEigenvalue μ ∧ μ ≠ 1
+  · obtain ⟨μ, hμ, hμ1⟩ := hex
+    have hμc := heig μ hμ hμ1
+    have hk := hfin.orderOf_pos
+    have hne0 : ∀ ρ, (linMap u).HasEigenvalue ρ → ρ ≠ 0 := fun ρ hρ h => by
+      have := pow_orderOf_eq_one_of_hasEigenvalue _ hρ
+      rw [h, zero_pow hk.ne'] at this
+      exact zero_ne_one this
+    have hμ0 := hne0 μ hμ
+    have hle := orderOf_le_five hG hu h1 hμ fun ρ hρ => by
+      by_cases hρ1 : ρ = 1
+      · exact Or.inl hρ1
+      right
+      have hρc := heig ρ hρ hρ1
+      have hρ0 := hne0 ρ hρ
+      have : (ρ - μ) * (ρ - μ⁻¹) = 0 := by
+        have e : (ρ - μ) * (ρ - μ⁻¹) = ρ * ((ρ + ρ⁻¹) - (μ + μ⁻¹)) := by field_simp; ring
+        rw [e, hρc, hμc, sub_self, mul_zero]
+      rcases mul_eq_zero.mp this with h | h
+      · exact Or.inl (sub_eq_zero.mp h)
+      · exact Or.inr (sub_eq_zero.mp h)
+    rw [← hμc]
+    exact ComplexReflectionGroup.tracePoly_add_inv_eq_zero hk hle
+      (pow_orderOf_eq_one_of_hasEigenvalue _ hμ)
+  · push Not at hex
+    have h1' : u = 1 := eq_one_of_hasEigenvalue hfin fun ν hν => hex ν hν
+    obtain ⟨v, hv, hv0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hU0
+    have h := hkey v hv
+    rw [h1'] at h
+    have hτ : τ = 2 := by
+      have : (2 - τ) • v = 0 := by
+        rw [sub_smul, ← h, two_smul]
+        change v + v - (v + (1 : V ≃ₗᵢ[ℂ] V).symm v) = 0
+        rw [show (1 : V ≃ₗᵢ[ℂ] V).symm v = v from rfl]; abel
+      exact (sub_eq_zero.mp ((smul_eq_zero.mp this).resolve_right hv0)).symm
+    rw [hτ]
+    simp [ComplexReflectionGroup.tracePoly]
+
 /-- **Angles between reflections of order two** (a quaternionic analogue of [LT, Corollary 8.6]).
 Let `G` act primitively on `V` as a complex space, with `dim_ℂ V > 4`, and let `p = 1 - 2 P_a`
 and `q = 1 - 2 P_b` in `G` for unit vectors `a`, `b`. On the span of `a, J a, b, J b` one has
@@ -360,9 +438,13 @@ theorem tracePoly_qangle [FiniteDimensional ℂ V] {G : Subgroup (V ≃ₗᵢ[�
     S.add_mem (S.smul_mem _ (hmem 0)) (S.smul_mem _ (hmem 1))
   have hPb : ∀ w, qproj J b w ∈ S := fun w =>
     S.add_mem (S.smul_mem _ (hmem 2)) (S.smul_mem _ (hmem 3))
+  have hinv : ∀ v, (p * q).symm v = q (p v) := fun v => by
+    rw [LinearIsometryEquiv.symm_apply_eq]; exact (congrArg p (hqq (p v))).trans (hpp v) |>.symm
   -- `p q + q p = c` on `S`.
-  have hkey : ∀ u ∈ S, p (q u) + q (p u) = c • u := by
+  have hkey : ∀ u ∈ S, (p * q) u + (p * q).symm u = c • u := by
     intro u hu
+    rw [hinv]
+    change p (q u) + q (p u) = c • u
     induction hu using Submodule.span_induction with
     | mem x hx =>
       obtain ⟨i, rfl⟩ := hx
@@ -382,105 +464,37 @@ theorem tracePoly_qangle [FiniteDimensional ℂ V] {G : Subgroup (V ≃ₗᵢ[�
     | smul z x _ hx =>
       rw [LinearIsometryEquiv.map_smul, LinearIsometryEquiv.map_smul, LinearIsometryEquiv.map_smul,
         LinearIsometryEquiv.map_smul, ← smul_add, hx, smul_comm]
-  have hrange : ∀ v, p (q v) - v ∈ S := fun v => by
-    have : p (q v) - v = -((2 : ℂ) • qproj J a (q v)) - (2 : ℂ) • qproj J b v := by
+  have hrange : ∀ v, (p * q) v - v ∈ S := fun v => by
+    have : (p * q) v - v = -((2 : ℂ) • qproj J a (q v)) - (2 : ℂ) • qproj J b v := by
+      change p (q v) - v = _
       rw [hp, hq v]; abel
     rw [this]
     exact S.sub_mem (S.neg_mem (S.smul_mem _ (hPa _))) (S.smul_mem _ (hPb _))
-  have hpq : ∀ v, (p * q) v = p (q v) := fun v => rfl
-  -- Eigenvalues `≠ 1` of `p q`.
-  have heig : ∀ μ, (linMap (p * q)).HasEigenvalue μ → μ ≠ 1 → μ + μ⁻¹ = c := by
-    intro μ hμ hμ1
-    obtain ⟨v, hv⟩ := hμ.exists_hasEigenvector
-    have hv' : p (q v) = μ • v := by simpa using mem_eigenspace_iff.mp hv.1
-    have hμ0 : μ ≠ 0 := by
-      rintro rfl
-      rw [zero_smul] at hv'
-      have : q v = 0 := p.injective (by rw [hv', map_zero])
-      exact hv.2 (q.injective (by rw [this, map_zero]))
-    have hvS : v ∈ S := by
-      have h := S.smul_mem (μ - 1)⁻¹ (hrange v)
-      rwa [hv', ← one_smul ℂ v, ← smul_assoc, smul_eq_mul, mul_one, ← sub_smul, smul_smul,
-        inv_mul_cancel₀ (sub_ne_zero.mpr hμ1), one_smul] at h
-    have hqp : q (p v) = μ⁻¹ • v := by
-      have h := congrArg (fun w => q (p w)) hv'
-      rw [hpp, hqq, LinearIsometryEquiv.map_smul, LinearIsometryEquiv.map_smul] at h
-      calc q (p v) = μ⁻¹ • (μ • q (p v)) := by rw [smul_smul, inv_mul_cancel₀ hμ0, one_smul]
-        _ = μ⁻¹ • v := by rw [← h]
-    have h := hkey v hvS
-    rw [hv', hqp, ← add_smul] at h
-    have h' : (μ + μ⁻¹ - c) • v = 0 := by rw [sub_smul, h, sub_self]
-    exact sub_eq_zero.mp ((smul_eq_zero.mp h').resolve_right hv.2)
-  -- `p q` has the eigenvalue `1` on the orthogonal complement of `S`.
-  have h1 : (linMap (p * q)).HasEigenvalue 1 := by
-    have hne : Sᗮ ≠ ⊥ := by
-      intro h
-      have := Submodule.finrank_add_finrank_orthogonal S
-      rw [h, finrank_bot, add_zero] at this
-      have hle : finrank ℂ S ≤ 4 := by
-        have := finrank_range_le_card (R := ℂ) ![a, J a, b, J b]
-        rwa [Fintype.card_fin] at this
-      omega
-    obtain ⟨v, hv, hv0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hne
+  have hfix : ∀ v ∈ Sᗮ, (p * q) v = v := by
+    intro v hv
     have hperp : ∀ i, ⟪![a, J a, b, J b] i, v⟫_ℂ = 0 := fun i =>
       Submodule.inner_right_of_mem_orthogonal (hmem i) hv
     have hPav : qproj J a v = 0 := by
       rw [qproj_apply, show ⟪a, v⟫_ℂ = 0 from hperp 0, show ⟪J a, v⟫_ℂ = 0 from hperp 1]; simp
     have hPbv : qproj J b v = 0 := by
       rw [qproj_apply, show ⟪b, v⟫_ℂ = 0 from hperp 2, show ⟪J b, v⟫_ℂ = 0 from hperp 3]; simp
-    refine hasEigenvalue_of_hasEigenvector (x := v) ⟨?_, hv0⟩
-    rw [mem_eigenspace_iff, linMap_apply, hpq, hq, hPbv, smul_zero, sub_zero, hp, hPav, smul_zero,
-      sub_zero, one_smul]
-  have hfin : IsOfFinOrder (p * q) :=
-    G.subtype.isOfFinOrder (isOfFinOrder_of_finite (⟨p * q, G.mul_mem hpG hqG⟩ : G))
-  suffices hcC : ComplexReflectionGroup.tracePoly c = 0 by
-    rw [hc] at hcC
-    have := ComplexReflectionGroup.ofReal_tracePoly (2 * (2 * qangle J a b - 1))
-    push_cast at this
-    rw [hcC] at this
-    exact_mod_cast this
-  by_cases hex : ∃ μ, (linMap (p * q)).HasEigenvalue μ ∧ μ ≠ 1
-  · obtain ⟨μ, hμ, hμ1⟩ := hex
-    have hμc := heig μ hμ hμ1
-    have hk := hfin.orderOf_pos
-    have hne0 : ∀ ρ, (linMap (p * q)).HasEigenvalue ρ → ρ ≠ 0 := fun ρ hρ h => by
-      have := pow_orderOf_eq_one_of_hasEigenvalue _ hρ
-      rw [h, zero_pow hk.ne'] at this
-      exact zero_ne_one this
-    have hμ0 := hne0 μ hμ
-    have hle := orderOf_le_five hG (G.mul_mem hpG hqG) h1 hμ fun ρ hρ => by
-      by_cases hρ1 : ρ = 1
-      · exact Or.inl hρ1
-      right
-      have hρc := heig ρ hρ hρ1
-      have hρ0 := hne0 ρ hρ
-      have : (ρ - μ) * (ρ - μ⁻¹) = 0 := by
-        have e : (ρ - μ) * (ρ - μ⁻¹) = ρ * ((ρ + ρ⁻¹) - (μ + μ⁻¹)) := by field_simp; ring
-        rw [e, hρc, hμc, sub_self, mul_zero]
-      rcases mul_eq_zero.mp this with h | h
-      · exact Or.inl (sub_eq_zero.mp h)
-      · exact Or.inr (sub_eq_zero.mp h)
-    rw [← hμc]
-    exact ComplexReflectionGroup.tracePoly_add_inv_eq_zero hk hle
-      (pow_orderOf_eq_one_of_hasEigenvalue _ hμ)
-  · push Not at hex
-    have h1' : p * q = 1 := eq_one_of_hasEigenvalue hfin fun ν hν => hex ν hν
-    have hqa : q (p a) = a := by
-      have h : p (q (p a)) = p a := by
-        simpa [hpq] using congrArg (fun f : V ≃ₗᵢ[ℂ] V => f (p a)) h1'
-      exact p.injective h
-    have hpa : p (q a) = a := by
-      have h := congrArg (fun f : V ≃ₗᵢ[ℂ] V => f a) h1'
-      simpa [hpq] using h
-    have h := hkey a (hmem 0)
-    rw [hpa, hqa] at h
-    have hc2 : c = 2 := by
-      have ha0 : a ≠ 0 := fun h => by rw [h, norm_zero] at ha; exact zero_ne_one ha
-      have : (2 - c) • a = 0 := by rw [sub_smul, ← h, two_smul, sub_self]
-      exact (sub_eq_zero.mp ((smul_eq_zero.mp this).resolve_right ha0)).symm
-    rw [hc2]
-    simp [ComplexReflectionGroup.tracePoly]
-
+    change p (q v) = v
+    rw [hq, hPbv, smul_zero, sub_zero, hp, hPav, smul_zero, sub_zero]
+  have hS0 : S ≠ ⊥ := fun h => by
+    have := hmem 0
+    rw [h, Submodule.mem_bot] at this
+    simp only [Matrix.cons_val_zero] at this
+    rw [this, norm_zero] at ha; exact zero_ne_one ha
+  have hSV : finrank ℂ S < finrank ℂ V := by
+    have := finrank_range_le_card (R := ℂ) ![a, J a, b, J b]
+    rw [Fintype.card_fin, Set.finrank, ← hS] at this
+    omega
+  have hcC := tracePoly_eq_zero_of_add_inv hG (G.mul_mem hpG hqG) S hS0 hSV hfix hrange hkey
+  rw [hc] at hcC
+  have := ComplexReflectionGroup.ofReal_tracePoly (2 * (2 * qangle J a b - 1))
+  push_cast at this
+  rw [hcC] at this
+  exact_mod_cast this
 
 /-- **The angles between reflections of order two.** Under the hypotheses of `tracePoly_qangle`,
 `|⟪a, b⟫_ℍ|²` is `0`, `1/4`, `1/2`, `1` or a root `(3 ± √5)/8` of `16 x² - 12 x + 1`. -/

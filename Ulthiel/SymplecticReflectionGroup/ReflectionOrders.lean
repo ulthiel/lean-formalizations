@@ -94,6 +94,39 @@ theorem qangle_apply_self {q : V → V} {b : V} {ξ : ℂ} (hq : IsQRoot J q b �
   simp only [qangle, Complex.sq_norm, e1, e2]
   exact normSq_key ξ _ _ hξ'
 
+/-- **Pair dynamics, first coordinate.** With `x = |⟪a, b⟫|²` and `y = |⟪J a, b⟫|²`,
+`|⟪a, q a⟫|² = (1 + (Re ξ - 1)(x + y))² + (Im ξ)² (x - y)²`. -/
+theorem normSq_inner_apply_self {q : V → V} {b : V} {ξ : ℂ} (hq : IsQRoot J q b ξ) {a : V}
+    (ha : ‖a‖ = 1) :
+    ‖⟪a, q a⟫_ℂ‖ ^ 2 = (1 + (ξ.re - 1) * (‖⟪a, b⟫_ℂ‖ ^ 2 + ‖⟪J a, b⟫_ℂ‖ ^ 2)) ^ 2 +
+      ξ.im ^ 2 * (‖⟪a, b⟫_ℂ‖ ^ 2 - ‖⟪J a, b⟫_ℂ‖ ^ 2) ^ 2 := by
+  obtain ⟨hb, hξ, hqv⟩ := hq
+  have e1 : ⟪a, q a⟫_ℂ = 1 + (ξ - 1) * (Complex.normSq ⟪a, b⟫_ℂ : ℂ) +
+      (conj ξ - 1) * (Complex.normSq ⟪J a, b⟫_ℂ : ℂ) := by
+    rw [hqv, inner_add_right, inner_add_right, inner_smul_right, inner_smul_right,
+      inner_self_of_norm ha, ← Complex.mul_conj, ← Complex.mul_conj, ← inner_conj_symm a b,
+      ← inner_conj_symm a (J b), inner_map_swap a b, map_neg, Complex.conj_conj]
+    ring
+  rw [e1, Complex.sq_norm, Complex.sq_norm, Complex.sq_norm]
+  simp only [Complex.normSq_apply (1 + _ + _), Complex.add_re, Complex.add_im, Complex.mul_re,
+    Complex.mul_im, Complex.sub_re, Complex.sub_im, Complex.one_re, Complex.one_im,
+    Complex.conj_re, Complex.conj_im, Complex.ofReal_re, Complex.ofReal_im]
+  ring
+
+/-- **Pair dynamics, second coordinate.** `|⟪J a, q a⟫|² = 4 (Im ξ)² x y`. -/
+theorem normSq_inner_map_apply_self {q : V → V} {b : V} {ξ : ℂ} (hq : IsQRoot J q b ξ) (a : V) :
+    ‖⟪J a, q a⟫_ℂ‖ ^ 2 = 4 * ξ.im ^ 2 * ‖⟪a, b⟫_ℂ‖ ^ 2 * ‖⟪J a, b⟫_ℂ‖ ^ 2 := by
+  obtain ⟨hb, hξ, hqv⟩ := hq
+  have e2 : ⟪J a, q a⟫_ℂ = (conj ξ - ξ) * (⟪b, a⟫_ℂ * ⟪J b, a⟫_ℂ) := by
+    rw [hqv, inner_add_right, inner_add_right, inner_smul_right, inner_smul_right,
+      inner_map_self, inner_map_swap a b, QuaternionicStructure.inner_map_map]
+    ring
+  have hab : ‖⟪b, a⟫_ℂ‖ = ‖⟪a, b⟫_ℂ‖ := norm_inner_symm _ _
+  have hJab : ‖⟪J b, a⟫_ℂ‖ = ‖⟪J a, b⟫_ℂ‖ := by rw [inner_map_swap a b, norm_neg]
+  have hc : ‖conj ξ - ξ‖ ^ 2 = 4 * ξ.im ^ 2 := by
+    rw [Complex.sq_norm, Complex.normSq_apply]; simp; ring
+  rw [e2, norm_mul, norm_mul, mul_pow, mul_pow, hc, hab, hJab]; ring
+
 theorem norm_map_of_norm {a : V} (ha : ‖a‖ = 1) : ‖J a‖ = 1 := by rw [norm_map_J, ha]
 
 theorem orthonormal_pair {a : V} (ha : ‖a‖ = 1) : Orthonormal ℂ ![a, J a] := by
@@ -120,6 +153,63 @@ theorem IsQRoot.conj {r : V → V} {a : V} {ζ : ℂ} (h : IsQRoot J r a ζ) {g 
     rw [hgJ, ← LinearIsometryEquiv.inner_map_map g, LinearIsometryEquiv.apply_symm_apply]
   simp only [hr, map_add, LinearIsometryEquiv.map_smul, LinearIsometryEquiv.apply_symm_apply,
     e1, e2, hgJ]
+
+theorem IsQRoot.inner_root {r : V → V} {a : V} {ζ : ℂ} (h : IsQRoot J r a ζ) (v : V) :
+    ⟪a, r v⟫_ℂ = ζ * ⟪a, v⟫_ℂ := by
+  rw [h.2.2, inner_add_right, inner_add_right, inner_smul_right, inner_smul_right,
+    inner_self_of_norm h.1, inner_self_map_eq_zero]; ring
+
+theorem IsQRoot.inner_map_root {r : V → V} {a : V} {ζ : ℂ} (h : IsQRoot J r a ζ) (v : V) :
+    ⟪J a, r v⟫_ℂ = conj ζ * ⟪J a, v⟫_ℂ := by
+  rw [h.2.2, inner_add_right, inner_add_right, inner_smul_right, inner_smul_right,
+    inner_map_self_map h.1, inner_map_self]; ring
+
+/-- Two reflections with the same root compose to a reflection with the product eigenvalue. -/
+theorem IsQRoot.comp {r s : V → V} {a : V} {ζ ξ : ℂ} (hr : IsQRoot J r a ζ)
+    (hs : IsQRoot J s a ξ) : IsQRoot J (r ∘ s) a (ζ * ξ) := by
+  refine ⟨hr.1, by rw [norm_mul, hr.2.1, hs.2.1, one_mul], fun v => ?_⟩
+  rw [Function.comp_apply, hr.2.2 (s v), hs.inner_root, hs.inner_map_root, hs.2.2 v, map_mul]
+  module
+
+/-- The inverse of a reflection with eigenvalue `ζ` has eigenvalue `ζ̄`. -/
+theorem IsQRoot.symm {r : V ≃ₗᵢ[ℂ] V} {a : V} {ζ : ℂ} (h : IsQRoot J r a ζ) :
+    IsQRoot J r.symm a (conj ζ) := by
+  set s : V → V := fun v => v + ((conj ζ - 1) * ⟪a, v⟫_ℂ) • a + ((ζ - 1) * ⟪J a, v⟫_ℂ) • J a
+  have hs : IsQRoot J s a (conj ζ) :=
+    ⟨h.1, by rw [Complex.norm_conj, h.2.1], fun v => by simp only [s, Complex.conj_conj]⟩
+  have hc := h.comp hs
+  rw [Complex.mul_conj, ← Complex.sq_norm, h.2.1] at hc
+  refine ⟨h.1, by rw [Complex.norm_conj, h.2.1], fun v => ?_⟩
+  have : r (s v) = v := by
+    rw [← Function.comp_apply (f := r), hc.2.2]; simp [map_one]
+  have e : r.symm v = s v := by
+    conv_lhs => rw [← this]
+    exact LinearIsometryEquiv.symm_apply_apply r (s v)
+  rw [e]; simp only [s, Complex.conj_conj]
+
+/-- A reflection with root `a` and eigenvalue `ζ` has root `J a` and eigenvalue `ζ̄`. -/
+theorem IsQRoot.map_root {r : V → V} {a : V} {ζ : ℂ} (h : IsQRoot J r a ζ) :
+    IsQRoot J r (J a) (conj ζ) := by
+  refine ⟨norm_map_of_norm h.1, by rw [Complex.norm_conj, h.2.1], fun v => ?_⟩
+  rw [h.2.2, QuaternionicStructure.map_map, Complex.conj_conj, inner_neg_left]
+  module
+
+theorem IsQRoot.pow {r : V ≃ₗᵢ[ℂ] V} {a : V} {ζ : ℂ} (h : IsQRoot J r a ζ) (k : ℕ) :
+    IsQRoot J ⇑(r ^ k) a (ζ ^ k) := by
+  induction k with
+  | zero =>
+    refine ⟨h.1, by simp, fun v => ?_⟩
+    simp
+  | succ k ih =>
+    rw [pow_succ, pow_succ, show (⇑(r ^ k * r) : V → V) = (r ^ k) ∘ r from
+      LinearIsometryEquiv.coe_mul _ _]
+    exact ih.comp h
+
+theorem IsQRoot.apply_root {r : V → V} {a : V} {ζ : ℂ} (h : IsQRoot J r a ζ) : r a = ζ • a := by
+  rw [h.2.2, inner_self_of_norm h.1, inner_map_self]; module
+
+theorem IsQRoot.eq_one {r : V ≃ₗᵢ[ℂ] V} {a : V} (h : IsQRoot J r a 1) : r = 1 := by
+  ext v; rw [h.2.2]; simp
 
 /-! ### Iterated conjugation -/
 
@@ -167,6 +257,28 @@ theorem isQRoot_conjSeq {a b : V} {ζ ξ : ℂ} (hpa : IsQRoot J p a ζ) (hqb : 
     rw [ite_eq_right_iff.mpr (fun h => absurd h (Nat.succ_ne_zero n))]
     exact hpa.conj (conjSeq_comm hpJ hqJ n)
 
+/-- The sequence of roots is eventually periodic. -/
+theorem exists_conjRoot_periodic (hp : p ∈ G) (hq : q ∈ G) (a b : V) :
+    ∃ N M, N < M ∧ ∀ j, conjRoot p q a b (N + 1 + j) = conjRoot p q a b (M + 1 + j) := by
+  obtain ⟨N, M, hNM, hNMeq⟩ := Finite.exists_ne_map_eq_of_infinite
+    (fun n : ℕ => (⟨conjSeq p q n, conjSeq_mem hp hq n⟩ : G))
+  have heq : conjSeq p q N = conjSeq p q M := congrArg Subtype.val hNMeq
+  have hall : ∀ j, conjSeq p q (N + j) = conjSeq p q (M + j) := by
+    intro j
+    induction j with
+    | zero => simpa using heq
+    | succ j ih =>
+      show conjSeq p q (N + j) * p * (conjSeq p q (N + j))⁻¹ =
+        conjSeq p q (M + j) * p * (conjSeq p q (M + j))⁻¹
+      rw [ih]
+  rcases lt_or_gt_of_ne hNM with h | h
+  · exact ⟨N, M, h, fun j => by
+      simp only [show N + 1 + j = (N + j) + 1 by omega, show M + 1 + j = (M + j) + 1 by omega,
+        conjRoot, hall]⟩
+  · exact ⟨M, N, h, fun j => by
+      simp only [show N + 1 + j = (N + j) + 1 by omega, show M + 1 + j = (M + j) + 1 by omega,
+        conjRoot, hall]⟩
+
 /-- **Angle sequence.** With `cₙ = |⟪a, bₙ⟫_ℍ|²`, one has `c₀ = |⟪b, a⟫_ℍ|²`,
 `cₙ₊₁ = 1 - 2 kₙ cₙ (1 - cₙ)` with `k₀ = 1 - Re ξ` and `kₙ = 1 - Re ζ` for `n ≥ 1`, and the
 sequence is eventually periodic. -/
@@ -181,24 +293,22 @@ theorem angleSeq {a b : V} {ζ ξ : ℂ} (hp : p ∈ G) (hq : q ∈ G) (hpa : Is
   · have h := qangle_apply_self (isQRoot_conjSeq hpa hqb hpJ hqJ n) hpa.1
     rw [qangle_comm (J := J) (conjRoot p q a b n) a] at h
     simpa [conjRoot] using h
-  · obtain ⟨N, M, hNM, hNMeq⟩ := Finite.exists_ne_map_eq_of_infinite
-      (fun n : ℕ => (⟨conjSeq p q n, conjSeq_mem hp hq n⟩ : G))
-    have heq : conjSeq p q N = conjSeq p q M := congrArg Subtype.val hNMeq
-    have hall : ∀ j, conjSeq p q (N + j) = conjSeq p q (M + j) := by
-      intro j
-      induction j with
-      | zero => simpa using heq
-      | succ j ih =>
-        show conjSeq p q (N + j) * p * (conjSeq p q (N + j))⁻¹ =
-          conjSeq p q (M + j) * p * (conjSeq p q (M + j))⁻¹
-        rw [ih]
-    rcases lt_or_gt_of_ne hNM with h | h
-    · exact ⟨N, M, h, fun j => by
-        simp only [show N + 1 + j = (N + j) + 1 by omega, show M + 1 + j = (M + j) + 1 by omega,
-          conjRoot, hall]⟩
-    · exact ⟨M, N, h, fun j => by
-        simp only [show N + 1 + j = (N + j) + 1 by omega, show M + 1 + j = (M + j) + 1 by omega,
-          conjRoot, hall]⟩
+  · obtain ⟨N, M, hNM, h⟩ := exists_conjRoot_periodic hp hq a b
+    exact ⟨N, M, hNM, fun j => by rw [h]⟩
+
+omit [Finite G] in
+/-- The coordinates `xₙ = |⟪a, bₙ⟫|²`, `yₙ = |⟪J a, bₙ⟫|²` along the sequence of roots. -/
+theorem coordSeq {a b : V} {ζ ξ : ℂ} (hpa : IsQRoot J p a ζ) (hqb : IsQRoot J q b ξ)
+    (hpJ : ∀ x, J (p x) = p (J x)) (hqJ : ∀ x, J (q x) = q (J x)) (n : ℕ) :
+    ‖⟪a, conjRoot p q a b (n + 1)⟫_ℂ‖ ^ 2 =
+        (1 + ((if n = 0 then ξ else ζ).re - 1) * (‖⟪a, conjRoot p q a b n⟫_ℂ‖ ^ 2 +
+          ‖⟪J a, conjRoot p q a b n⟫_ℂ‖ ^ 2)) ^ 2 +
+        (if n = 0 then ξ else ζ).im ^ 2 * (‖⟪a, conjRoot p q a b n⟫_ℂ‖ ^ 2 -
+          ‖⟪J a, conjRoot p q a b n⟫_ℂ‖ ^ 2) ^ 2 ∧
+    ‖⟪J a, conjRoot p q a b (n + 1)⟫_ℂ‖ ^ 2 = 4 * (if n = 0 then ξ else ζ).im ^ 2 *
+        ‖⟪a, conjRoot p q a b n⟫_ℂ‖ ^ 2 * ‖⟪J a, conjRoot p q a b n⟫_ℂ‖ ^ 2 :=
+  ⟨normSq_inner_apply_self (isQRoot_conjSeq hpa hqb hpJ hqJ n) hpa.1,
+    normSq_inner_map_apply_self (isQRoot_conjSeq hpa hqb hpJ hqJ n) a⟩
 
 end Iterate
 
@@ -313,9 +423,10 @@ theorem sum_vals {s₁ s₂ S : ℝ} (h : s₁ + s₂ = S) (hS : S ≤ 1)
   rcases h1 with h1 | h1 | h1 <;> rcases h2 with h2 | h2 | h2 <;> subst h1 h2 <;> subst h <;>
     revert hS <;> norm_num
 
-/-- **Pieces of order-four reflections.** Let `a, b` be unit vectors with `|⟪a, b⟫_ℍ|² = 1/2` and
-let `d` be a unit vector such that `|⟪b, d⟫_ℍ|²` and `|⟪b, d - 2 P_a d⟫_ℍ|²` lie in `{0, 1/2, 1}` and
-`|⟪a, d⟫_ℍ|² ∈ {0, 1/2, 1}`. Then `d` lies in the span `U` of `a, J a, b, J b` or in `Uᗮ`. -/
+/-- **Pieces of order-four reflections.** Let `a, b` be unit vectors with `|⟪a, b⟫_ℍ|² = 1/2`
+and let `d` be a unit vector such that `|⟪b, d⟫_ℍ|²` and `|⟪b, d - 2 P_a d⟫_ℍ|²` lie in
+`{0, 1/2, 1}` and `|⟪a, d⟫_ℍ|² ∈ {0, 1/2, 1}`. Then `d` lies in the span `U` of `a, J a, b, J b`
+or in `Uᗮ`. -/
 theorem mem_piece_or_mem_orthogonal (ha : ‖a‖ = 1) (hb : ‖b‖ = 1) (hd : ‖d‖ = 1)
     (hab : qangle J a b = 1 / 2)
     (had : qangle J a d = 0 ∨ qangle J a d = 1 / 2 ∨ qangle J a d = 1)
@@ -344,7 +455,8 @@ theorem mem_piece_or_mem_orthogonal (ha : ‖a‖ = 1) (hb : ‖b‖ = 1) (hd : 
     simp only [hw, inner_sub_right, inner_smul_right, hJaJa, hJaa, β₂]; ring
   have hwa : ⟪w, a⟫_ℂ = 0 := by rw [← inner_conj_symm, haw, map_zero]
   have hwJa : ⟪w, J a⟫_ℂ = 0 := by rw [← inner_conj_symm, hJaw, map_zero]
-  have haJw : ⟪a, J w⟫_ℂ = 0 := by rw [QuaternionicStructure.inner_map_right, hJaw, map_zero, neg_zero]
+  have haJw : ⟪a, J w⟫_ℂ = 0 := by
+    rw [QuaternionicStructure.inner_map_right, hJaw, map_zero, neg_zero]
   have hJaJw : ⟪J a, J w⟫_ℂ = 0 := by rw [inner_map_left_map, hwa]
   have hww : ⟪w, w⟫_ℂ = 1 / 2 := by
     have e : ⟪w, w⟫_ℂ = ⟪w, b⟫_ℂ := by
@@ -729,5 +841,123 @@ theorem false_of_isQRoot_re_eq_zero [FiniteDimensional ℂ V] {G : Subgroup (V �
       refine Nat.succ_le_succ ((Finset.card_insert_le _ _).trans ?_)
       exact Nat.succ_le_succ (Finset.card_le_two)
     omega
+
+/-! ### Complex pairs -/
+
+theorem IsQRoot.apply_sub_mem {r : V → V} {a : V} {ζ : ℂ} (h : IsQRoot J r a ζ) (v : V)
+    {U : Submodule ℂ V} (ha : a ∈ U) (hJa : J a ∈ U) : r v - v ∈ U := by
+  have : r v - v = ((ζ - 1) * ⟪a, v⟫_ℂ) • a + ((conj ζ - 1) * ⟪J a, v⟫_ℂ) • J a := by
+    rw [h.2.2]; abel
+  rw [this]
+  exact add_mem (smul_mem _ _ ha) (smul_mem _ _ hJa)
+
+theorem IsQRoot.apply_eq_self {r : V → V} {a : V} {ζ : ℂ} (h : IsQRoot J r a ζ) {v : V}
+    (h1 : ⟪a, v⟫_ℂ = 0) (h2 : ⟪J a, v⟫_ℂ = 0) : r v = v := by
+  rw [h.2.2, h1, h2]; simp
+
+theorem finrank_piece_le (a b : V) : finrank ℂ (piece J a b) ≤ 4 := by
+  classical
+  have := finrank_span_finset_le_card (R := ℂ) ({a, J a, b, J b} : Finset V)
+  rw [Set.finrank, Finset.coe_insert, Finset.coe_insert, Finset.coe_insert,
+    Finset.coe_singleton] at this
+  refine this.trans ((Finset.card_insert_le _ _).trans ?_)
+  refine Nat.succ_le_succ ((Finset.card_insert_le _ _).trans ?_)
+  exact Nat.succ_le_succ Finset.card_le_two
+
+/-- **Complex pairs.** Let `p, q ∈ G` have roots `a, b` and eigenvalues `ζ, ζ̄` with
+`⟪J a, b⟫ = 0`. Then `p q + (p q)⁻¹ = τ` on the span of `a, J a, b, J b`, where
+`τ = 2 Re ζ + |ζ - 1|² |⟪a, b⟫|²`, so `τ` is a root of `tracePoly` if `G` is primitive and
+`dim_ℂ V > 4` (`tracePoly_eq_zero_of_add_inv`). -/
+theorem tracePoly_of_complexPair [FiniteDimensional ℂ V] {G : Subgroup (V ≃ₗᵢ[ℂ] V)}
+    [Finite G] (hG : IsPrimitive (linMaps (G : Set (V ≃ₗᵢ[ℂ] V)))) (hV : 4 < finrank ℂ V)
+    {p q : V ≃ₗᵢ[ℂ] V} (hp : p ∈ G) (hq : q ∈ G) (hpJ : ∀ x, J (p x) = p (J x))
+    (hqJ : ∀ x, J (q x) = q (J x)) {a b : V} {ζ : ℂ} (hpa : IsQRoot J p a ζ)
+    (hqb : IsQRoot J q b (conj ζ)) (hab : ⟪J a, b⟫_ℂ = 0) :
+    ComplexReflectionGroup.tracePoly
+      (2 * ζ.re + (2 - 2 * ζ.re) * ‖⟪a, b⟫_ℂ‖ ^ 2) = 0 := by
+  have ha := hpa.1
+  have hb := hqb.1
+  have hζ : conj ζ * ζ = 1 := by rw [mul_comm, Complex.mul_conj, ← Complex.sq_norm, hpa.2.1]; simp
+  set β := ⟪a, b⟫_ℂ
+  set τ : ℂ := ζ + conj ζ + (conj ζ - 1) * (ζ - 1) * (conj β * β) with hτ
+  have hτr : (τ : ℂ) = ((2 * ζ.re + (2 - 2 * ζ.re) * ‖β‖ ^ 2 : ℝ) : ℂ) := by
+    have e1 : ζ + conj ζ = ((2 * ζ.re : ℝ) : ℂ) := by rw [Complex.add_conj]
+    have e2 : (conj ζ - 1) * (ζ - 1) = ((2 - 2 * ζ.re : ℝ) : ℂ) := by
+      rw [Complex.ofReal_sub, Complex.ofReal_ofNat, ← e1]; linear_combination hζ
+    rw [hτ, e1, e2, mul_comm (conj β), Complex.mul_conj, ← Complex.sq_norm]
+    push_cast; ring
+  have hτc : conj τ = τ := by rw [hτr, Complex.conj_ofReal]
+  -- inner products
+  have haa := inner_self_of_norm ha
+  have hbb := inner_self_of_norm hb
+  have hJaa : ⟪J a, a⟫_ℂ = 0 := inner_map_self a
+  have hJbb : ⟪J b, b⟫_ℂ = 0 := inner_map_self b
+  have hba : ⟪b, a⟫_ℂ = conj β := (inner_conj_symm _ _).symm
+  have hJba : ⟪J b, a⟫_ℂ = 0 := by rw [← neg_neg ⟪J b, a⟫_ℂ, ← inner_map_swap a b, hab, neg_zero]
+  have hps := hpa.symm
+  have hqs := hqb.symm
+  rw [Complex.conj_conj] at hqs
+  have pa : p a = ζ • a := by rw [hpa.2.2, haa, hJaa]; module
+  have pb : p b = b + ((ζ - 1) * β) • a := by rw [hpa.2.2, hab]; simp [β]
+  have psa : p.symm a = conj ζ • a := by rw [hps.2.2, haa, hJaa]; module
+  have psb : p.symm b = b + ((conj ζ - 1) * β) • a := by rw [hps.2.2, hab]; simp [β]
+  have qa : q a = a + ((conj ζ - 1) * conj β) • b := by rw [hqb.2.2, hba, hJba]; simp
+  have qsa : q.symm a = a + ((ζ - 1) * conj β) • b := by rw [hqs.2.2, hba, hJba]; simp
+  have qb : q b = conj ζ • b := by rw [hqb.2.2, hbb, hJbb]; module
+  have qsb : q.symm b = ζ • b := by rw [hqs.2.2, hbb, hJbb]; module
+  set u := p * q
+  have hus : ∀ v, u.symm v = q.symm (p.symm v) := fun v => rfl
+  have hu : ∀ v, u v = p (q v) := fun v => rfl
+  have hsymmJ : ∀ {r : V ≃ₗᵢ[ℂ] V}, (∀ x, J (r x) = r (J x)) → ∀ x, J (r.symm x) = r.symm (J x) :=
+    fun {r} hr x => r.injective (by rw [← hr]; simp)
+  have hJ : ∀ x, u (J x) + u.symm (J x) = J (u x + u.symm x) := fun x => by
+    rw [hu, hu, hus, hus, J.map_add, hpJ, hqJ, hsymmJ hqJ, hsymmJ hpJ]
+  have key_a : u a + u.symm a = τ • a := by
+    rw [hu, hus, qa, map_add, LinearIsometryEquiv.map_smul, pa, pb, psa,
+      LinearIsometryEquiv.map_smul, qsa]
+    have h0 : (conj ζ - 1) * conj β + conj ζ * ((ζ - 1) * conj β) = 0 := by
+      linear_combination conj β * hζ
+    linear_combination (norm := module) h0 • b
+  have key_b : u b + u.symm b = τ • b := by
+    rw [hu, hus, qb, LinearIsometryEquiv.map_smul, pb, psb, map_add, LinearIsometryEquiv.map_smul,
+      qsb, qsa]
+    have h0 : conj ζ * ((ζ - 1) * β) + (conj ζ - 1) * β = 0 := by
+      linear_combination β * hζ
+    linear_combination (norm := module) h0 • a
+  have key_J : ∀ x, u x + u.symm x = τ • x → u (J x) + u.symm (J x) = τ • J x := fun x h => by
+    rw [hJ, h, J.map_smul, hτc]
+  set U := piece J a b
+  have haU : a ∈ U := subset_span (by simp)
+  have hJaU : J a ∈ U := subset_span (by simp)
+  have hbU : b ∈ U := subset_span (by simp)
+  have hJbU : J b ∈ U := subset_span (by simp)
+  have hkey : ∀ v ∈ U, u v + u.symm v = τ • v := by
+    intro v hv
+    induction hv using Submodule.span_induction with
+    | mem x hx =>
+      simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hx
+      rcases hx with rfl | rfl | rfl | rfl
+      exacts [key_a, key_J _ key_a, key_b, key_J _ key_b]
+    | zero => simp
+    | add x y _ _ hx hy => rw [map_add, map_add, smul_add, ← hx, ← hy]; abel
+    | smul z x _ hx =>
+      rw [LinearIsometryEquiv.map_smul, LinearIsometryEquiv.map_smul, ← smul_add, hx, smul_comm]
+  have hrange : ∀ v, u v - v ∈ U := fun v => by
+    have : u v - v = (p (q v) - q v) + (q v - v) := by rw [hu]; abel
+    rw [this]
+    exact add_mem (hpa.apply_sub_mem _ haU hJaU) (hqb.apply_sub_mem _ hbU hJbU)
+  have hfix : ∀ v ∈ Uᗮ, u v = v := fun v hv => by
+    rw [hu, hqb.apply_eq_self (Submodule.inner_right_of_mem_orthogonal hbU hv)
+        (Submodule.inner_right_of_mem_orthogonal hJbU hv),
+      hpa.apply_eq_self (Submodule.inner_right_of_mem_orthogonal haU hv)
+        (Submodule.inner_right_of_mem_orthogonal hJaU hv)]
+  have hU0 : U ≠ ⊥ := fun h => by
+    have := haU
+    rw [h, Submodule.mem_bot] at this
+    rw [this, norm_zero] at ha; exact zero_ne_one ha
+  have hUV : finrank ℂ U < finrank ℂ V := (finrank_piece_le a b).trans_lt hV
+  have h := tracePoly_eq_zero_of_add_inv hG (G.mul_mem hp hq) U hU0 hUV hfix hrange hkey
+  rw [hτr, ← ComplexReflectionGroup.ofReal_tracePoly] at h
+  exact_mod_cast h
 
 end SymplecticReflectionGroup
