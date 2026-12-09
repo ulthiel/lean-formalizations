@@ -2,7 +2,10 @@
 
 This page describes the formalization of the classification of the finite symplectic reflection
 groups, equivalently of the finite quaternionic reflection groups, by Cohen
-[cohen1980finite](@cite).
+[cohen1980finite](@cite). This classification is known to contain errors
+[waldron2025elementary](@cite), [taylor2025systems](@cite), [waldron2026imprimitive](@cite). The
+formalization includes the corrections of Waldron [waldron2025elementary](@cite),
+[waldron2026imprimitive](@cite); the problems known so far are listed in the overview of the proof.
 
 ## Symplectic and quaternionic reflection groups
 
