@@ -5,6 +5,7 @@ public import Ulthiel.CategoryTheory.KaroubiExtension
 public import Ulthiel.CategoryTheory.RegularAbelian
 public import Ulthiel.RingTheory.SemisimpleBaseChange
 public import Ulthiel.LinearAlgebra.FiniteOrder
+public import Ulthiel.LinearAlgebra.FiniteOrderTrace
 public import Ulthiel.LinearAlgebra.Irreducible
 public import Ulthiel.LinearAlgebra.Perron
 public import Ulthiel.LinearAlgebra.Primitive
@@ -75,6 +76,8 @@ public import Ulthiel.SymplecticReflectionGroup.ComplexPrimitive
 public import Ulthiel.SymplecticReflectionGroup.QuaternionicInner
 public import Ulthiel.SymplecticReflectionGroup.ThreeSystems
 public import Ulthiel.SymplecticReflectionGroup.ThreeSystemsS
+public import Ulthiel.SymplecticReflectionGroup.ReflectionOrders
+public import Ulthiel.SymplecticReflectionGroup.ThreeSystemsComplex
 public import Ulthiel.TensorCategory.Center
 public import Ulthiel.TensorCategory.CenterAbelian
 public import Ulthiel.TensorCategory.CenterAlgorithm
