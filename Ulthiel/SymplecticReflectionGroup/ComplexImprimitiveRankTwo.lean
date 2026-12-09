@@ -221,6 +221,45 @@ omit [FiniteDimensional ℂ V] in
 theorem swapForm_apply (s : V ≃ₗᵢ[ℂ] V) (a b : W) :
     swapForm J W s a b = ⟪J (s a), (b : V)⟫_ℂ := rfl
 
+/-- The determinant condition without a group: let `s` be a unitary transformation commuting
+with `J` with `s² = 1` and `J s W ⊆ W`, and let `g` be a unitary transformation commuting with `J`
+and mapping the plane `W` into itself. Then `s g⁻¹ s g` acts on `W` as the scalar `det (g|_W)`. -/
+theorem apply_eq_det_smul_of (hdim : finrank ℂ W = 2) {s : V ≃ₗᵢ[ℂ] V}
+    (hsJ' : ∀ x, J (s x) = s (J x)) (hss : ∀ x, s (s x) = x) (hsJ : ∀ y ∈ W, J (s y) ∈ W)
+    {g : V ≃ₗᵢ[ℂ] V} (hgJ : ∀ x, J (g x) = g (J x)) (hgW : ∀ x ∈ W, g x ∈ W) {x : V}
+    (hx : x ∈ W) :
+    s (g⁻¹ (s (g x))) = LinearMap.det ((linMap g).restrict hgW) • x := by
+  have hgi : ∀ w, g (g⁻¹ w) = w := fun w => g.apply_symm_apply w
+  have hgiJ : ∀ w, J (g⁻¹ w) = g⁻¹ (J w) := fun w => by
+    apply g.injective
+    rw [← hgJ, hgi, hgi]
+  set d := LinearMap.det ((linMap g).restrict hgW)
+  set B := swapForm J W s
+  have hBapp : ∀ a b : W, B a b = ⟪J (s a), (b : V)⟫_ℂ := fun _ _ => rfl
+  have hB : ∀ a : W, B a a = 0 := fun a => by
+    rw [hBapp]
+    exact inner_map_apply_self_eq_zero hsJ' hss a
+  set u := g⁻¹ (s (g x)) - d • s x
+  have hJu : J u ∈ W := by
+    simp only [u, map_sub, J.map_smul]
+    refine W.sub_mem ?_ (W.smul_mem _ (hsJ x hx))
+    rw [hgiJ]
+    exact inv_apply_mem_of_forall_mem hgW (hsJ _ (hgW x hx))
+  have horth : ∀ y ∈ W, ⟪J u, y⟫_ℂ = 0 := by
+    intro y hy
+    have key := bilin_map_map_of_finrank_eq_two hdim B hB ((linMap g).restrict hgW) ⟨x, hx⟩
+      ⟨y, hy⟩
+    rw [hBapp, hBapp] at key
+    simp only [LinearMap.restrict_apply, linMap_apply] at key
+    simp only [u, map_sub, J.map_smul, inner_sub_left, inner_smul_left, Complex.conj_conj]
+    rw [hgiJ, ← g.inner_map_map, hgi]
+    exact sub_eq_zero.mpr key
+  have hu : u = 0 := by
+    have : J u = 0 := inner_self_eq_zero.mp (horth _ hJu)
+    simpa using congrArg J this
+  have : g⁻¹ (s (g x)) = d • s x := sub_eq_zero.mp hu
+  rw [this, map_smul, hss]
+
 /-- **The determinant condition** ([Coh80, proof of Lemma 3.3]; [Wal26b, (2.9)]). Let `s ∈ G` be
 a symplectic reflection with `s W = J W`, and let `g ∈ G` map `W` into itself, with restriction
 `h` to `W`. Then `s g⁻¹ s g` acts on `W` as the scalar `det h`.
@@ -239,34 +278,7 @@ theorem apply_eq_det_smul (hirr : IsIrreducible (linMaps (G : Set (V ≃ₗᵢ[�
   have hss := apply_apply_eq_of_map_eq hirr hGJ h𝒲 hne hdim hsG hs hsW
   have hsJ : ∀ y ∈ W, J (s y) ∈ W := fun y hy =>
     J.mem_mapSubmodule.mp (hsW ▸ ⟨y, hy, rfl⟩ : s y ∈ J.mapSubmodule W)
-  have hgi : ∀ w, g (g⁻¹ w) = w := fun w => g.apply_symm_apply w
-  set d := LinearMap.det ((linMap g).restrict hgW)
-  set B := swapForm J W s
-  have hBapp : ∀ a b : W, B a b = ⟪J (s a), (b : V)⟫_ℂ := fun _ _ => rfl
-  have hB : ∀ a : W, B a a = 0 := fun a => by
-    rw [hBapp]
-    exact inner_map_apply_self_eq_zero (hGJ s hsG) hss a
-  -- `u = g⁻¹ s g x - d s x` satisfies `J u ∈ W` and `J u ⟂ W`.
-  set u := g⁻¹ (s (g x)) - d • s x
-  have hJu : J u ∈ W := by
-    simp only [u, map_sub, J.map_smul]
-    refine W.sub_mem ?_ (W.smul_mem _ (hsJ x hx))
-    rw [hGJ _ (G.inv_mem hgG)]
-    exact inv_apply_mem_of_forall_mem hgW (hsJ _ (hgW x hx))
-  have horth : ∀ y ∈ W, ⟪J u, y⟫_ℂ = 0 := by
-    intro y hy
-    have key := bilin_map_map_of_finrank_eq_two hdim B hB ((linMap g).restrict hgW) ⟨x, hx⟩
-      ⟨y, hy⟩
-    rw [hBapp, hBapp] at key
-    simp only [LinearMap.restrict_apply, linMap_apply] at key
-    simp only [u, map_sub, J.map_smul, inner_sub_left, inner_smul_left, Complex.conj_conj]
-    rw [hGJ _ (G.inv_mem hgG), ← g.inner_map_map, hgi]
-    exact sub_eq_zero.mpr key
-  have hu : u = 0 := by
-    have : J u = 0 := inner_self_eq_zero.mp (horth _ hJu)
-    simpa using congrArg J this
-  have : g⁻¹ (s (g x)) = d • s x := sub_eq_zero.mp hu
-  rw [this, map_smul, hss]
+  exact apply_eq_det_smul_of hdim (hGJ s hsG) hss hsJ (hGJ g hgG) hgW hx
 
 /-- **The determinant condition** [Coh80, Lemma 3.3]: if `g ∈ G` maps `W` into itself, then
 some element of `G` acts on `W` as the scalar `det (g|_W)`. In Cohen's notation,

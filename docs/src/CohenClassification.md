@@ -85,26 +85,24 @@ $G$ permutes, and *primitive* otherwise. The rank of $G$ is $n=\frac12\dim_{\mat
   space". His Lemma 2.3, stated without proof, says that conjugate groups $G(K,H,\alpha)$ have
   conjugate $K$; this is false [waldron2025elementary](@cite), Example 4.4 and Theorem 5.3. The
   corrected statement, that $K$ is determined up to conjugacy unless $H\subseteq\{\pm1\}$, is
-  formalized (see the section on conjugacy below). His
-  Table I misses groups and lists some groups twice
+  formalized. His Table I misses groups and lists some groups twice
   [waldron2025elementary](@cite), [taylor2025systems](@cite). Three of its groups are conjugate to
   the complex groups $G_{12}$, $G_{13}$, $G_{22}$ and belong to step 2
   [waldron2025elementary](@cite), (4.19). For the group with $K=T$, $H=1$ (order $48$, $G_{12}$)
   the group with $K=O$, $H=1$, $\alpha=c_b$ (order $96$, $G_{13}$) and the group with $K=I$, $H=1$,
-  $\alpha=c_j$ (order $240$, $G_{22}$) it is formalized that they are complex (sections on $K=T$,
-  $H=1$, on $K=O$, $H=1$ and on $K=I$ below). That $G(O,1,\sigma)$ and
+  $\alpha=c_j$ (order $240$, $G_{22}$) it is formalized that they are complex. That $G(O,1,\sigma)$ and
   $G(T,C_2,c_{o_0})$ are conjugate [waldron2025elementary](@cite), Example 4.4, is formalized as
   well. For $K=D_m$, the group $G(D_m,1,\beta_1)$ of Table I is complex, and Table I misses the
   groups found by Waldron [waldron2025elementary](@cite), (5.43); the classification for $K=D_m$,
-  including these groups, is formalized (section on $K=D_m$ below). With these corrections the
+  including these groups, is formalized. With these corrections the
   classification of the imprimitive groups of rank two is formalized up to the non-conjugacy of
   the groups of the list (section on the imprimitive groups of rank two below). Taylor's corrected
   list has not been compared yet.
-* Step 5. The proof of Theorem 3.6 has a gap for systems of lines; the first part of the theorem,
-  $n=2$, is formalized with a different argument (section on primitive groups with imprimitive
-  complexification below). Three of the families of Cohen's Lemma 3.3 are imprimitive over the quaternions and
-  already occur in step 4 [taylor2025systems](@cite), [waldron2026systems](@cite), §6. Waldron
-  gives a new treatment of the groups of step 5 [waldron2026imprimitive](@cite).
+* Step 5. The proof of Theorem 3.6 has a gap for systems of lines. Lemma 3.2 asserts that all
+  groups $E(H)$ are primitive, but three of them are imprimitive over the quaternions and already
+  occur in step 4 [taylor2025systems](@cite), [waldron2026systems](@cite), §6,
+  [waldron2026imprimitive](@cite), Lemma 2.4. With these corrections step 5 is formalized
+  (section on primitive groups with imprimitive complexification below).
 * Step 6. The classifications of Huffman, Wales and Blichfeldt are long case analyses which
   cannot reasonably be formalized; a different argument is needed, for instance through
   quaternionic line systems and lattices. Cohen does not carry out all computations in the proof
@@ -435,36 +433,42 @@ Let $e_1,e_2$ be a quaternionic frame, $K$ a finite group of unit quaternions, $
 subgroup of $K$ and $\alpha$ an automorphism of $K/H$ of order at most $2$. Cohen's group
 $G(K,H,\alpha)$ consists of the unitary transformations commuting with $J$ which act as
 $e_1\mapsto xe_1$, $e_2\mapsto ye_2$ or as $e_1\mapsto ye_2$, $e_2\mapsto xe_1$ with $x,y\in K$ and
-$yH=\alpha(xH)$ [cohen1980finite](@cite), 2.1. Let
-$L_\alpha=\{x\in K : \alpha(xH)=x^{-1}H\}$. In Lean, $\alpha$ is an endomorphism of $K/H$ with
-$\alpha\circ\alpha=1$, hence an automorphism.
+$yH=\alpha(xH)$ [cohen1980finite](@cite), 2.1. Let $L_\alpha=\{x\in K : \alpha(xH)=x^{-1}H\}$.
+More generally, for a group $A$ of pairs of unit quaternions invariant under exchanging the
+factors let $G(A)$ be the group of the elements $\operatorname{diag}(x,y)$ and
+$e_1\mapsto ye_2$, $e_2\mapsto xe_1$ with $(x,y)\in A$.
 
-**Theorem.** Let $G$ be a symplectically irreducible symplectic reflection group with a system of
-imprimitivity of two quaternionic lines. Then $G=G(K,H,\alpha)$ with respect to a quaternionic frame
-of unit vectors in the two lines, for some $K$, $H$, $\alpha$ as above such that $L_\alpha$
-generates $K$.
+**Theorem.**
 
-This is [cohen1980finite](@cite), Theorem 2.2. The symplectic reflections of $G(K,H,\alpha)$ are
-the elements $\operatorname{diag}(a,b)$ with exactly one of $a,b$ equal to $1$, and the elements
-$e_1\mapsto ye_2$, $e_2\mapsto xe_1$ with $xy=1$.
+1. Let $G$ be a symplectically irreducible symplectic reflection group with a system of
+   imprimitivity of two quaternionic lines. Then $G=G(K,H,\alpha)$ with respect to a frame of unit
+   vectors in the two lines, and $L_\alpha$ generates $K$.
+2. Conversely, $|G(K,H,\alpha)|=2|K|\,|H|$; if $L_\alpha$ generates $K$, then $G(K,H,\alpha)$ is a
+   symplectic reflection group, symplectically irreducible if $K\ne C_1,C_2$.
+3. If $(r^{-1}s,s^{-1}r)\in A$ for unit quaternions $r,s$, then $G(A)$ is conjugate to $G(A')$ with
+   $A'=\{(rxr^{-1},sys^{-1}) : (x,y)\in A\}$. Conversely, if $G(A)$ and $G(A')$ are conjugate by a
+   unitary transformation commuting with $J$, then $A'$ has this form or $H\subseteq\{\pm1\}$.
 
-*Proof sketch.* After rescaling the frame, $G$ contains the element interchanging $e_1$ and $e_2$,
-as in rank at least three. An element of $G$ fixes both lines or interchanges them; in the second
-case its product with this element is diagonal. So $G$ is determined by the set $A$ of pairs
-$(x,y)$ with $\operatorname{diag}(x,y)\in G$, a subgroup of $\mathbb H^\times\times\mathbb H^\times$
-invariant under exchanging the factors. Let $K$ be its projection to the first factor and $H$ the
-set of $h$ with $(h,1)\in A$; then $\alpha(xH)=yH$ for $(x,y)\in A$ is well defined. For the
-reflections, the root plane of a symplectic reflection $r$ is the quaternionic line through any of
-its nonzero vectors, and comparing coordinates of $(1-r)e_1$ and $(1-r)e_2$ gives the conditions.
-The pairs in $A$ with both entries in the subgroup generated by $L_\alpha$ give a subgroup of $G$
-containing all symplectic reflections, so $L_\alpha$ generates $K$.
+These are [cohen1980finite](@cite), Theorem 2.2, the statements of 2.1, and Lemma 2.4 together
+with a corrected Lemma 2.3.
+
+*Proof sketch.* After rescaling the frame, $G$ contains the swap of $e_1,e_2$, so $G$ is
+determined by the pairs $(x,y)$ with $\operatorname{diag}(x,y)\in G$. The symplectic reflections
+are the elements $\operatorname{diag}(a,b)$ with exactly one entry $1$ and the antidiagonal
+elements with $xy=1$; the latter give $\operatorname{diag}(x,x^{-1})$ after multiplication by
+the swap, which shows that $L_\alpha$ generates $K$ and, conversely, that the reflections generate
+$G(K,H,\alpha)$. Changing the frame to $re_1,se_2$ gives part 3. A conjugating transformation that
+does not preserve the pair of lines conjugates $\operatorname{diag}(h,1)$, $h\in H$, to an element
+fixing a vector with four nonzero coordinates, which forces $h^2=1$.
 
 ```lean-decl
 SymplecticReflectionGroup.cohenGroup
-SymplecticReflectionGroup.reflSystem
 SymplecticReflectionGroup.eq_cohenGroup
-SymplecticReflectionGroup.isSymplecticReflection_iff_of_diag
-SymplecticReflectionGroup.isSymplecticReflection_iff_of_antidiag
+SymplecticReflectionGroup.card_cohenGroup
+SymplecticReflectionGroup.isSymplecticReflectionGroup_cohenGroup
+SymplecticReflectionGroup.isSymplecticallyIrreducible_cohenGroup
+SymplecticReflectionGroup.exists_conj_pairGroup
+SymplecticReflectionGroup.conj_pairGroup_cases
 ```
 
 ```result
@@ -475,85 +479,12 @@ status: formalized
 Imprimitive groups of rank two are G(K, H, α) with L_α generating K.
 ```
 
-Conversely, the groups $G(K,H,\alpha)$ are symplectic reflection groups whenever $L_\alpha$
-generates $K$.
-
-**Theorem.** Let $K$ be a finite group of unit quaternions, $H$ a normal subgroup of $K$ and
-$\alpha$ an automorphism of $K/H$ of order at most $2$. Then $|G(K,H,\alpha)|=2|K|\,|H|$. If
-$L_\alpha$ generates $K$, then $G(K,H,\alpha)$ is a symplectic reflection group, and it is
-symplectically irreducible if moreover $K\ne C_1,C_2$.
-
-This is stated in [cohen1980finite](@cite), 2.1.
-
-*Proof sketch.* The pairs $(x,y)\in K\times K$ with $yH=\alpha(xH)$ form a group of order
-$|K|\,|H|$, since $x$ is arbitrary and $y$ runs through a coset of $H$. Each pair gives one diagonal
-and one antidiagonal element. For the second statement let $C$ be the subgroup generated by the
-symplectic reflections. It contains the swap $e_1\leftrightarrow e_2$, the elements
-$\operatorname{diag}(1,h)$ with $h\in H$, and for $x\in L_\alpha$ the reflection
-$e_1\mapsto x^{-1}e_2$, $e_2\mapsto xe_1$. The product of the last with the swap is
-$\operatorname{diag}(x,x^{-1})$. So the first diagonal entries of the diagonal elements of $C$ form
-a subgroup of $K$ containing $L_\alpha$, hence all of $K$. Multiplying by $\operatorname{diag}(1,h)$
-and by the swap gives all of $G(K,H,\alpha)$.
-
-For irreducibility, let $E\ne0$ be an invariant quaternionic subspace other than $V$ and
-$v=ae_1+be_2\in E$ nonzero. A nonzero vector $de_2\in E$ would give $e_2\in E$, then $e_1\in E$
-by the swap, so $E=V$. Hence $a,b\ne0$, and for $w=ca\,e_1+d\,e_2\in E$ the vector
-$w-cv=(d-cb)e_2\in E$ gives $d=cb$. Applied to the image of $v$ under the swap this gives
-$(a^{-1}b)^2=1$, so $a^{-1}b=\pm1$. Applied to the image under $\operatorname{diag}(x,x^{-1})$ for
-$x\in L_\alpha$ it gives $x^{-1}=(a^{-1}b)^{-1}x(a^{-1}b)=x$, so $x=\pm1$. Then $K$, generated by
-$L_\alpha$, is contained in $\{\pm1\}$.
-
-```lean-decl
-SymplecticReflectionGroup.card_cohenGroup
-SymplecticReflectionGroup.isSymplecticReflectionGroup_cohenGroup
-SymplecticReflectionGroup.isSymplecticallyIrreducible_cohenGroup
-```
-
 ```result
 source: cohen1980finite
 item: 2.1
 status: formalized
 
 G(K, H, α) has order 2|K||H| and is an irreducible reflection group if L_α generates K and K ≠ C₁, C₂.
-```
-
-### Conjugacy
-
-It is convenient to work with the group $A$ of pairs $(x,y)$ with $yH=\alpha(xH)$, as in the
-proof of Theorem 2.2; every subgroup $A$ of $\mathbb H^\times\times\mathbb H^\times$ invariant
-under exchanging the factors arises in this way from some $(K,H,\alpha)$. Let $G(A)$ denote the
-corresponding group.
-
-**Theorem.** Let $A$ be such a group of pairs of elements of finite order.
-
-1. If $r,s$ are unit quaternions with $(r^{-1}s,s^{-1}r)\in A$, then $G(A)$ is conjugate, by a
-   unitary transformation commuting with $J$, to $G(A')$ with
-   $A'=\{(rxr^{-1},sys^{-1}) : (x,y)\in A\}$.
-2. If a unitary transformation $g$ commuting with $J$ conjugates $G(A)$ to $G(A')$, then
-   $A'=\{(rxr^{-1},sys^{-1}) : (x,y)\in A\}$ for some unit quaternions $r,s$, or $H\subseteq\{\pm1\}$.
-
-For $r=s$ the first statement conjugates $K$ to $rKr^{-1}$; for $r=1$ and $s\in L_\alpha$ it
-replaces $\alpha$ by $c_s\alpha$, where $c_s$ is conjugation by $sH$. These are
-[cohen1980finite](@cite), Lemma 2.4 (i) and (ii). The second statement is a corrected form of
-Lemma 2.4 (iii) and Lemma 2.3: if $G(K,H,\alpha)$ and $G(K',H',\beta)$ are conjugate, then $K'$ is
-conjugate to $K$ or $H\subseteq\{\pm1\}$.
-
-*Proof sketch.* In the frame $re_1,se_2$ the diagonal element $\operatorname{diag}(x,y)$ becomes
-$\operatorname{diag}(rxr^{-1},sys^{-1})$, and the antidiagonal element with pair $(x,y)$ becomes the
-antidiagonal element with pair $(sxr^{-1},rys^{-1})$, which is the image of
-$(r^{-1}s,s^{-1}r)(x,y)\in A$. The unitary transformation mapping one frame to the other gives the
-conjugation. For the second statement, if $g$ maps $e_1$ into $\mathbb He_1$ or $\mathbb He_2$, then
-$g$ is monomial, since $ge_2$ is orthogonal to $ge_1$ and $Jge_1$; comparing diagonal elements
-gives $A'$. Otherwise all four coordinates of $ge_1,ge_2$ are nonzero. For $h\in H$ the conjugate
-of $\operatorname{diag}(h,1)$ fixes $ge_2$. If it is diagonal, both its entries are $1$; if it is
-antidiagonal with pair $(x,y)$, then $xy=1$ and its square is $1$. In both cases $h^2=1$.
-
-```lean-decl
-SymplecticReflectionGroup.exists_conj_pairGroup
-SymplecticReflectionGroup.exists_conj_cohenGroup
-SymplecticReflectionGroup.exists_conj_cohenGroup_twist
-SymplecticReflectionGroup.conj_pairGroup_cases
-SymplecticReflectionGroup.conj_cohenGroup_cases
 ```
 
 ```result
@@ -577,63 +508,58 @@ conjugate $K$ unless $H\subseteq\{\pm1\}$: a conjugating transformation that doe
 the pair of lines $\mathbb He_1,\mathbb He_2$ forces $h^2=1$ for all $h\in H$.
 ```
 
-### Normal subgroups of $T$, $O$, $I$
+### The classification
 
-**Theorem.** The normal subgroups of $T$ are $1,C_2,D_2,T$; those of $O$ are $1,C_2,D_2,T,O$; those
-of $I$ are $1,C_2,I$. Here $C_2=\{\pm1\}$ and $D_2=\{\pm1,\pm i,\pm j,\pm k\}$.
+Let $o_0=(i+j)/\sqrt2$, let $c_{o_0}$ be the conjugation by $o_0$, and let $\sigma$ be the
+automorphism of $O$ that is the identity on $T$ and $x\mapsto-x$ on $O\setminus T$. Let $\alpha$
+be the automorphism of $I$ induced by $a+bi+cj+dk\mapsto\bar a-\bar bi+\bar dj+\bar ck$, where
+$z\mapsto\bar z$ is the automorphism $\sqrt5\mapsto-\sqrt5$ of $\mathbb Q(\sqrt5)$. For $m\ge2$ let
+$\omega=e^{\pi i/m}$, and for integers $a,b,r$ let $G_m(a,b,r)=G(A)$ for the group $A$ generated by
+the pairs $(x,x^{-1})$, $x=\omega^a,k,\omega^bk$, and by $(\omega^r,1)$, $(1,\omega^r)$. These are
+the groups $G_n(a,b,r)$ of Waldron [waldron2025elementary](@cite), (5.35), except that his last
+index is the order $2m/r$ of the group $H$.
 
-Cohen uses these lists for Theorem 2.6 [cohen1980finite](@cite), p. 301.
+Consider the following groups:
 
-*Proof sketch.* A normal subgroup $H$ is a finite subgroup of $\mathbb H^\times$, hence conjugate to
-some $C_m$, $D_m$, $T$, $O$ or $I$. If it is conjugate to $C_m$ or $D_m$ with $m\ge3$, then after
-conjugation every element $k$ of the group maps a suitable non-real complex number $x\in H$ to $x$
-or $\bar x$; so $k^2$ commutes with $x$, $k^2$ is complex, and all squares commute. In $T$, $O$, $I$
-there are two elements whose squares do not commute. The group $T$ consists of the $24$ Hurwitz
-units, and its elements with real part $0$ or $\pm1$ are the elements of $D_2$; this settles $T$. A
-subgroup $H$ of $O=T\cup T\eta$ meets $T$ in at least half of its elements, and $H\cap T$ is normal
-in $T$; this settles $O$. In $I$, a normal subgroup conjugate to $D_2$ or $T$ would give a conjugate
-of $I$ normalizing $D_2$. The unit quaternions normalizing $D_2$ form a finite group containing $O$
-which is not conjugate to some $C_m$ or $D_m$, so its order is $48$, less than $|I|=120$.
+1. $G_m(a,b,r)$ for $m\ge2$, $a\le b$, $a,b\mid m$, $\gcd(a,b)=1$, and $r=2ab$, or $r=ab$ with
+   $ab$ odd, where $(b,r)\ne(m,2m)$;
+2. $A=\{(x,y)\in D_m\times D_m : xy\in H\}$ for $m\ge2$ and $C_m\subseteq H\not\subseteq C_{2m}$;
+3. $G(T,C_2,c_{o_0})$, and $A=\{(x,y)\in T\times T : xy\in H\}$ for $H=D_2,T$;
+4. $G(O,C_2,1)$, $G(O,D_2,1)$, and $A=\{(x,y)\in O\times O : xy\in H\}$ for $H=T,O$;
+5. $G(I,1,\alpha)$, $G(I,C_2,1)$, $G(I,C_2,\alpha)$ and $G(I,I,1)$.
 
-```lean-decl
-SymplecticReflectionGroup.normal_cohenT
-SymplecticReflectionGroup.normal_cohenO
-SymplecticReflectionGroup.normal_cohenI
-```
+**Theorem.** Each of these groups is a symplectically irreducible symplectic reflection group
+which is not complex. Conversely, let $G$ be a symplectically irreducible symplectic reflection
+group with a system of imprimitivity of two quaternionic lines. Then $G$ is complex, or $G$ is
+conjugate, by a unitary transformation commuting with $J$, to one of these groups for some
+quaternionic frame.
 
-### Automorphisms of $T$
+This is Cohen's Theorem 2.6 with the corrections below. That the groups of the list are pairwise
+not conjugate is not formalized; Waldron finds that $G_n(1,n,n)$ and $G_{2n}(2,n,4n)$ are
+isomorphic for odd $n$ [waldron2025elementary](@cite), Theorem 5.3, and whether they are conjugate
+has not been checked. That Cohen's parameters for $K=D_m$ run through the pairs $(a,b)$ has not
+been checked either.
 
-**Theorem.** Every automorphism of $T$ is the conjugation by an element of $O$.
-
-*Proof sketch.* An automorphism $\varphi$ fixes $-1$, the only element of order $2$, so it maps
-$i,j$ to anticommuting elements of $\{\pm i,\pm j,\pm k\}$, the elements of $T$ with square $-1$.
-There are at most $24$ such pairs. The group $O$ acts on them by conjugation. Only $\pm1$ commute
-with both $i$ and $j$, so the stabilizer of $(i,j)$ is $\{\pm1\}$ and its orbit has
-$|O|/2=24$ elements. Hence $\varphi$ agrees with the conjugation by some $o\in O$ on $i$ and $j$.
-Since $\omega i\omega^{-1}=ij$ and $\omega j\omega^{-1}=i$, the element
-$\omega^{-1}o^{-1}\varphi(\omega)o$ commutes with $i$ and $j$, so it is $\pm1$, and
-$\omega^3=1\ne(-\omega)^3$ excludes $-1$. As $T$ is generated by $i$, $j$ and $\omega$, $\varphi$
-is the conjugation by $o$.
-
-```lean-decl
-SymplecticReflectionGroup.exists_conj_of_mulEquiv_cohenT
-```
-
-### Abelian quotients and cyclic $K$
-
-**Theorem.** If $K/H$ is abelian and $L_\alpha$ generates $K$, then $\alpha$ is the inversion of
-$K/H$. If $K$ is conjugate to $C_m$, then $G(K,H,\alpha)$ is complex.
-
-The first statement is [cohen1980finite](@cite), Remark 2.5: the elements $xH$ with
-$\alpha(xH)=x^{-1}H$ form a subgroup if $K/H$ is abelian, and it contains the image of $L_\alpha$.
-For the second, conjugate $K$ to $C_m$; then all pairs consist of complex numbers, and the complex
-span of $e_1,e_2$ is invariant. Cohen also identifies these groups with the complex groups
-$G(mr,r,2)$; this is not formalized. So cyclic $K$ do not occur in Cohen's Theorem 2.6, which lists
-the proper groups.
+*Proof sketch.* Up to conjugacy $K$ is $C_m$, and then $G$ is complex, or $D_m$, $T$, $O$ or $I$.
+For $T$, $O$, $I$ one uses the lists of normal subgroups ($1,C_2,D_2,T$; $1,C_2,D_2,T,O$;
+$1,C_2,I$). If $K/H$ is abelian, then $\alpha$ is the inversion (Remark 2.5). If $H=1$, the
+pairs form the graph of an automorphism; the automorphisms of $T$ are the conjugations by
+elements of $O$, and a graph of $c_o$ with $o^2=-1$ leaves the complex subspace
+$\{ae_1+(iao^{-1})e_2\}$ invariant, so the group is complex. The group $G(O,1,\sigma)$ equals
+$G(T,C_2,c_{o_0})$ in the frame $(e_1+e_2)/\sqrt2$, $o_0(e_1-e_2)/\sqrt2$. A group $G(A)$ is
+proper if $A$ contains a pair $(x,y)$ with $\operatorname{Re}x\ne\operatorname{Re}y$ and $K$
+generates $\mathbb H$ as an algebra. For $K=D_m$, two groups of pairs with the same elements
+$(x,x^{-1})$ and $(h,1)$ coincide when these $x$ generate $K$, and if $H\not\subseteq C_{2m}$, then
+$C_m\subseteq H$; this reduces the classification to a computation in the lattice $\mathbb Z^2$.
 
 ```lean-decl
-SymplecticReflectionGroup.eq_inv_of_comm
-SymplecticReflectionGroup.isComplex_cohenGroup_of_conj_cyclicQ
+SymplecticReflectionGroup.classification_cohenT
+SymplecticReflectionGroup.classification_cohenO
+SymplecticReflectionGroup.classification_cohenI
+SymplecticReflectionGroup.classification_cohenD
+SymplecticReflectionGroup.IsCohenRankTwo
+SymplecticReflectionGroup.cohen_rankTwo
+SymplecticReflectionGroup.isCohenRankTwo_proper
 ```
 
 ```result
@@ -644,27 +570,64 @@ status: formalized with changes
 For abelian K/H, α is the inversion; for cyclic K the group is complex (identification with G(mr, r, 2) not formalized).
 ```
 
-### $K=T$, $H=1$
+```result
+source: cohen1980finite
+item: Theorem 2.6, Table I
+status: formalized with correction
 
-**Theorem.** Let $A$ be a group of pairs with first projection $T$ and $H=1$, such that $L_\alpha$
-generates $T$. Then $G(A)$ is conjugate to $G(T,1,c_{o_0})$, the group of pairs $(x,o_0xo_0^{-1})$,
-$x\in T$, with $o_0=(i+j)/\sqrt2$. This group is complex.
+Rows for K = T only: four groups up to conjugacy, one of them complex.
+```
 
-*Proof sketch.* Since $H=1$, $A$ is the graph of an automorphism $\varphi$ of $T$ with
-$\varphi^2=1$, so $\varphi=c_o$ with $o\in O$ and $o^2=\pm1$. If $o\in T$, then every $x\in T$
-with $oxo^{-1}=x^{-1}$ lies in $D_2$: for $o=\pm1$ this gives $x=\pm1$, and for
-$o\in\{\pm i,\pm j,\pm k\}$ it forces an imaginary coordinate of $x$ to vanish, and the Hurwitz
-units with a vanishing coordinate are the elements of $D_2$. Then $L_\alpha$ does not generate $T$.
-So $o\in O\setminus T$ and $o^2=-1$. Writing $o=t\eta$ with $t\in T$ shows that $o=(a+b)/\sqrt2$ for
-anticommuting $a,b\in\{\pm i,\pm j,\pm k\}$, and by the orbit argument for the automorphisms of $T$,
-$o$ is conjugate in $O$ to $o_0$. Conjugating $A$ accordingly gives the first statement. For the
-second, the complex subspace $W=\{ae_1+(iao^{-1})e_2 : a\in\mathbb H\}$ is invariant: a diagonal
-element $\operatorname{diag}(x,oxo^{-1})$ maps $(a,iao^{-1})$ to $(ax,iaxo^{-1})$, and an
-antidiagonal one uses $i^2=-1$ and $o^{-1}=-o$. Moreover $W\cap JW=0$ and $W+JW=V$.
+```result
+source: cohen1980finite
+item: Theorem 2.6, Table I
+status: formalized with correction
+sort: 2
 
-```lean-decl
-SymplecticReflectionGroup.conj_graphPairs_of_cohenT
-SymplecticReflectionGroup.isComplex_of_cohenT_one
+Rows for K = O: six groups, one complex and one conjugate to G(T, C₂, c_{o₀}).
+```
+
+```result
+source: cohen1980finite
+item: Theorem 2.6, Table I
+status: formalized with correction
+sort: 3
+
+Rows for K = I: four proper groups and one complex group.
+```
+
+```result
+source: waldron2025elementary
+item: (5.27)
+status: formalized
+
+The groups for the reflection systems L(a,b) and L(b,a) are conjugate.
+```
+
+```result
+source: cohen1980finite
+item: Theorem 2.6, Table I
+status: formalized with correction
+sort: 4
+
+Rows for K = D_m: one complex group, and the groups G_n(a, b, ab), ab odd, 1 < ab < n, are missing.
+```
+
+```result
+source: waldron2025elementary
+item: Theorems 5.1, 5.2
+status: formalized with changes
+
+The groups with K = D_n are the G_n(a, b, r) and G(D_n, D_n), G(D_n, D_{n/2}); that they are pairwise different is not formalized.
+```
+
+```result
+source: cohen1980finite
+item: Theorem 2.6, Table I
+status: formalized with correction
+sort: 5
+
+Imprimitive irreducible groups of rank two are complex or conjugate to a member of the corrected Table I; non-conjugacy not formalized.
 ```
 
 ```correction
@@ -679,189 +642,6 @@ invariant, where $\alpha$ is the conjugation by $o$. Waldron shows that this gro
 to the complex reflection group $G_{12}$ [waldron2025elementary](@cite), (4.19).
 ```
 
-### A criterion for proper groups
-
-**Theorem.** Let $A$ be a group of pairs of elements of finite order. Suppose that $A$ contains
-a pair $(x,y)$ with $\operatorname{Re}x\ne\operatorname{Re}y$, and that the first projection $K$
-contains two elements $a,b$ which generate $\mathbb H$ as an $\mathbb R$-algebra. Then $G(A)$ is
-proper. In particular, if $K$ is finite and contains $i$ and $j$, then $G(A)$ is proper as soon as
-$(-1,1)\in A$, that is, $-1\in H$.
-
-The second statement applies to $K=T,O,I$ and every $H\ne1$ in the lists of normal subgroups
-above. For $K=D_m$ with $m\ge2$ one can take $a=e^{\pi i/m}$ and $b=k$; this is needed for odd $m$,
-where $i\notin D_m$.
-
-*Proof sketch.* Let $W$ be an invariant complex subspace, and let $g=\operatorname{diag}(x,y)$.
-Since $x+x^{-1}=2\operatorname{Re}x$ for a unit quaternion $x$, the element
-$g+g^{-1}-2\operatorname{Re}y$ maps $ae_1+be_2$ to $2(\operatorname{Re}x-\operatorname{Re}y)\,ae_1$.
-So with $ae_1+be_2$ also $ae_1$ and $be_2$ lie in $W$, and the swap maps $be_2$ to $be_1$.
-The $q\in\mathbb H$ with $qe_1\in W$ form a left $\mathbb C$-subspace closed under right
-multiplication by $a$ and $b$, since elements $\operatorname{diag}(a,y)$ and
-$\operatorname{diag}(b,y')$ of $G(A)$ act on $\mathbb He_1$ by right multiplication. Hence it is
-closed under right multiplication by all of $\mathbb H$, so it is a right ideal, hence $0$ or
-$\mathbb H$. So $W=0$ or $W=V$, and $V$ is not $W\oplus JW$.
-
-```lean-decl
-SymplecticReflectionGroup.not_isComplex_pairGroup_of_re_ne
-SymplecticReflectionGroup.not_isComplex_of_neg_one_mem
-```
-
-### $K=T$, $H=C_2$
-
-**Theorem.** Let $A$ be a group of pairs with first projection $T$ and $H=C_2$, such that
-$L_\alpha$ generates $T$. Then $G(A)$ is conjugate to $G(T,C_2,c_{o_0})$, the group of pairs
-$(x,\pm o_0xo_0^{-1})$, $x\in T$, with $o_0=(i+j)/\sqrt2$.
-
-Cohen lists one group with $K=T$, $H=C_2$ in Table I, of order $96$ [cohen1980finite](@cite),
-Theorem 2.6. It is proper by the next theorem.
-
-*Proof sketch.* Since $H=\{\pm1\}$, the second entries of the pairs with first entry $x$ are
-$\pm y$ for one $y$. For $x=i$ and $x=j$ the square $y^2$ lies in $\{\pm1\}$, and $y^2=1$ would
-put $i$ or $j$ into $H$; so $y_i,y_j\in\{\pm i,\pm j,\pm k\}$, and they anticommute, since
-commuting ones agree up to sign. By the orbit argument, $y_i=oio^{-1}$ and $y_j=ojo^{-1}$ for some
-$o\in O$. For $\omega$, the element $u=\omega^{-1}o^{-1}y_\omega o$ of $T$ conjugates $i$ to $\pm i$,
-so $u\in D_2$; and every element of $D_2$ is $\pm\omega^{-1}d_1\omega d_1^{-1}$ for some
-$d_1\in D_2$. With $p=od_1$, the pairs $(x,pxp^{-1})$ lie in $A$ for $x=i,j,\omega$, hence for all
-$x\in T$, and $A$ consists of the pairs $(x,\pm pxp^{-1})$. As for $H=1$, $p^2=\pm1$, $p\notin T$
-because $L_\alpha$ generates $T$, and $p$ is conjugate in $O$ to $o_0$.
-
-```lean-decl
-SymplecticReflectionGroup.conj_signedGraph_of_cohenT
-```
-
-### Classification for $K=T$
-
-**Theorem.** Let $A$ be a group of pairs with first projection $T$ such that $L_\alpha$
-generates $T$. Then exactly one of the following holds.
-
-1. $H=1$, and $G(A)$ is conjugate to $G(T,1,c_{o_0})$, which is complex.
-2. $H=C_2$, and $G(A)$ is conjugate to $G(T,C_2,c_{o_0})$.
-3. $H=D_2$, and $A=\{(x,y)\in T\times T : xy\in D_2\}$, that is, $\alpha$ is the inversion of
-   $T/D_2\cong C_3$.
-4. $H=T$, and $A=T\times T$.
-
-All four groups are symplectic reflection groups, and the last three are proper. This agrees
-with the four rows of Cohen's Table I for $K=T$, except that the first group is complex
-[cohen1980finite](@cite), Theorem 2.6.
-
-*Proof sketch.* $H$ is a normal subgroup of $T$, hence $1$, $C_2$, $D_2$ or $T$. The first two
-cases were treated above. Since $T/D_2$ has order $3$, it is abelian, so for $H=D_2$ the elements
-$x$ with $(x,y)\in A$ and $xy\in D_2$ for some $y$ form a subgroup containing $L_\alpha$, hence all
-of $T$. For the existence, $L_\alpha$ contains $k$, $\tau=(1+i-j+k)/2$ and $\tau'=(1-i+j+k)/2$ when
-$\alpha=c_{o_0}$, and $\omega=\tau'k$, $\tau k\tau^{-1}=-j$, $i=jk$; so $L_\alpha$ generates $T$.
-A group of pairs whose first projection is generated by its $L_\alpha$ gives a symplectic
-reflection group, by the converse of Theorem 2.2 above.
-
-```lean-decl
-SymplecticReflectionGroup.classification_cohenT
-SymplecticReflectionGroup.isSymplecticReflectionGroup_cohenT_list
-SymplecticReflectionGroup.isSymplecticReflectionGroup_pairGroup
-```
-
-```result
-source: cohen1980finite
-item: Theorem 2.6, Table I
-status: formalized with correction
-
-Rows for K = T only: four groups up to conjugacy, one of them complex.
-```
-
-### Abelian quotients for $K=O$, $I$
-
-**Theorem.** Let $A$ be a group of pairs with first projection $K$ and subgroup $H$ such that
-$K/H$ is abelian and $L_\alpha$ generates $K$. Then $A=\{(x,y)\in K\times K : xy\in H\}$. This
-applies to $(K,H)=(O,O)$, $(O,T)$ and $(I,I)$; the resulting groups are proper symplectic
-reflection groups.
-
-This is [cohen1980finite](@cite), Remark 2.5, at the level of pairs. The quotient $O/T$ has
-order $2$. The pairs $(x,x^{-1})$ lie in $A$ for all $x\in K$, so these groups are reflection
-groups, and they are proper since $-1\in H$.
-
-```lean-decl
-SymplecticReflectionGroup.eq_khPairs
-SymplecticReflectionGroup.classification_abelian_OI
-SymplecticReflectionGroup.khPairs_proper
-```
-
-### $K=O$, $H=C_2$
-
-**Theorem.** Let $A$ be a group of pairs with first projection $O$ and $H=C_2$. Then $G(A)$ is
-conjugate to $G(O,C_2,1)$, the group of the pairs $(x,\pm x)$, $x\in O$. This group is a proper
-symplectic reflection group.
-
-This agrees with Cohen's Table I, which has one row for $(O,C_2)$ [cohen1980finite](@cite),
-Theorem 2.6.
-
-*Proof sketch.* Squares of elements of $O$ lie in $T$, and they generate $T$ (for instance
-$i=(\eta^{-1})^2$). Hence pairs with first entry in $T$ have second entry in $T$, and as for $K=T$
-there is $p\in O$ with $(x,\pm pxp^{-1})\in A$ for all $x\in T$. If $(\eta,y)\in A$, then
-$u=\eta^{-1}p^{-1}yp$ conjugates every $x\in T$ to $\pm x$; such an element of $O$ is $\pm1$. So
-$A=\{(x,\pm pxp^{-1}) : x\in O\}$ with $p^2=\pm1$, and the move $(x,y)\mapsto(x,pyp^{-1})$ of
-Lemma 2.4(ii) conjugates $G(O,C_2,1)$ to $G(A)$. The set $L$ of $G(O,C_2,1)$ contains $i$, $j$,
-$(j+k)/\sqrt2$, $(i-j)/\sqrt2$ and $(i-k)/\sqrt2$, which generate $O$.
-
-```lean-decl
-SymplecticReflectionGroup.conj_signedGraphK_of_cohenO
-SymplecticReflectionGroup.signedGraphK_cohenO_proper
-```
-
-### $K=O$, $H=D_2$
-
-**Theorem.** Let $A$ be a group of pairs with first projection $O$ and $H=D_2$. Then $G(A)$ is
-conjugate to $G(O,D_2,1)$, the group of the pairs $(x,y)\in O\times O$ with $x^{-1}y\in D_2$. This
-group is a proper symplectic reflection group.
-
-This agrees with Cohen's Table I, which has one row for $(O,D_2)$ [cohen1980finite](@cite),
-Theorem 2.6.
-
-*Proof sketch.* The quotient $O/D_2$ is isomorphic to $S_3$, generated by the images $a$ of
-$\omega$ (order $3$) and $b$ of $\eta$ (order $2$). The pairs of $A$ define an automorphism of
-$O/D_2$ of order at most $2$. Every automorphism of $S_3$ is inner, so it is the conjugation by the
-image of some $q\in O$, and $A$ consists of the pairs $(x,y)$ with $x\in O$ and
-$(qxq^{-1})^{-1}y\in D_2$. Since $A$ is invariant under the swap, the square of $q$ acts trivially
-on $O/D_2$, so $q^2\in D_2$. The move $(x,y)\mapsto(x,qyq^{-1})$ of Lemma 2.4 then conjugates
-$G(O,D_2,1)$ to $G(A)$. The group $G(O,D_2,1)$ contains all pairs $(x,x^{-1})$ with $x^2\in D_2$,
-among them the elements of order $4$ in $O\setminus T$, which generate $O$; and it is proper since
-$-1\in D_2$.
-
-```lean-decl
-SymplecticReflectionGroup.conj_dPairs_of_cohenO
-SymplecticReflectionGroup.dPairs_proper
-```
-
-### $K=O$, $H=1$
-
-**Theorem.** Let $A$ be a group of pairs with first projection $O$ and $H=1$, such that $L_\alpha$
-generates $O$. Then $G(A)$ is conjugate to one of the following two groups.
-
-1. $G(O,1,c_{o_0})$, the group of the pairs $(x,o_0xo_0^{-1})$, $x\in O$, with
-   $o_0=(i+j)/\sqrt2$. It is a complex symplectic reflection group.
-2. $G(O,1,\sigma)$, where $\sigma$ is the automorphism of $O$ that is the identity on $T$ and
-   $x\mapsto-x$ on $O\setminus T$. It is a proper symplectic reflection group.
-
-*Proof sketch.* Since $H=1$, $A$ is the graph of an automorphism $\varphi$ of $O$ with
-$\varphi^2=1$. Every automorphism of $O$ is $c_o$ or $\sigma c_o$ with $o\in O$
-[cohen1980finite](@cite), proof of Theorem 2.6; $\varphi^2=1$ gives $o^2=\pm1$, and $o^2=1$ means
-$o=\pm1$. For $\varphi=c_{\pm1}$ the set $L_\alpha$ consists of the $x$ with $x^2=1$, which is
-$\{\pm1\}$. So $\varphi=c_o$ with $o^2=-1$, or $\varphi=\sigma c_o$.
-
-In the first case, let $s=o_0o^{-1}$. Then $\varphi(s)=os o^{-1}=o\,o_0 o^{-1}o^{-1}=-o\,o_0$
-and $s^{-1}=o\,o_0^{-1}=-o\,o_0$ agree, so $(s,s^{-1})\in A$, and the move
-$(x,y)\mapsto(sxs^{-1},y)$ of Lemma 2.4 conjugates $G(A)$ to $G(O,1,c_{o_0})$. The complex subspace
-$\{ae_1+(iao_0^{-1})e_2 : a\in\mathbb H\}$ is invariant, as for $K=T$, $H=1$.
-
-In the second case, $\sigma c_o$ has order at most $2$ only if $o^2=\pm1$. If $o\in T$ and
-$o^2=-1$, then $L_\alpha$ lies in a subgroup of order $8$ and does not generate $O$. In the
-remaining cases $o\notin T$ or $o=\pm1$, and the move $(x,y)\mapsto(x,oyo^{-1})$ conjugates $G(A)$
-to $G(O,1,\sigma)$. The set $L$ of $G(O,1,\sigma)$ contains the $12$ elements of order $4$ in
-$O\setminus T$, which generate $O$. That $G(O,1,\sigma)$ is proper follows from the next theorem.
-
-```lean-decl
-SymplecticReflectionGroup.conj_of_cohenO_one
-SymplecticReflectionGroup.graphPairsO_complex
-SymplecticReflectionGroup.sgnPairs_proper
-```
-
 ```correction
 source: cohen1980finite
 item: Theorem 2.6, Table I
@@ -872,28 +652,6 @@ proper quaternionic reflection groups. Since $b^2=-1$, the complex subspace
 $\{ae_1+(iab^{-1})e_2 : a\in\mathbb H\}$ is invariant, so the group is complex. It is conjugate to
 $G(O,1,c_{o_0})$. Waldron shows that this group is isomorphic to the complex reflection group
 $G_{13}$ [waldron2025elementary](@cite), (4.19).
-```
-
-### $G(O,1,\sigma)$ and $G(T,C_2,c_{o_0})$
-
-**Theorem.** Let $f_1=(e_1+e_2)/\sqrt2$ and $f_2=o_0(e_1-e_2)/\sqrt2$. Then $G(O,1,\sigma)$,
-formed with respect to $e_1,e_2$, equals $G(T,C_2,c_{o_0})$, formed with respect to $f_1,f_2$. In
-particular, the two groups are conjugate by a unitary transformation commuting with $J$.
-
-*Proof sketch.* The vectors $f_1,f_2$ form an orthonormal basis of $V$ over $\mathbb H$. For a pair
-$(x,y)$ of $G(O,1,\sigma)$ one computes the matrix of the corresponding element in the basis
-$f_1,f_2$. If $x\in T$, then $y=\pm x$, and the element is diagonal with entries $x$ and
-$\pm o_0xo_0^{-1}$ for the diagonal resp. antidiagonal element. If $x\notin T$, the element is
-antidiagonal with entries $\pm o_0x\in T$ and $xo_0^{-1}$. In all cases the pair lies in
-$(T,C_2,c_{o_0})$. Both groups have order $96$, so they are equal. Since
-$(-1,1)$ lies in $(T,C_2,c_{o_0})$, both groups are proper.
-
-Cohen lists $G(O,1,\sigma)$ and $G(T,C_2,c_{o_0})$ as different rows of Table I. This is the
-coincidence of [waldron2025elementary](@cite), Example 4.4, which shows that Cohen's Lemma 2.3 is
-false.
-
-```lean-decl
-SymplecticReflectionGroup.conj_sgnPairs_signedGraph
 ```
 
 ```correction
@@ -907,113 +665,6 @@ $o_0=(i+j)/\sqrt2$, every element of $G(O,1,\sigma)$ has the form of an element 
 $G(T,C_2,c_{o_0})$, and the orders agree [waldron2025elementary](@cite), Example 4.4.
 ```
 
-### Classification for $K=O$
-
-**Theorem.** Let $A$ be a group of pairs with first projection $O$ such that $L_\alpha$ generates
-$O$. Then $G(A)$ is conjugate to one of the groups $G(O,1,c_{o_0})$, $G(O,1,\sigma)$,
-$G(O,C_2,1)$, $G(O,D_2,1)$, $G(O,T,1)$ and $G(O,O,1)$; the last two are given by
-$A=\{(x,y)\in O\times O : xy\in H\}$. All six are symplectic reflection groups. The first is
-complex, the second is conjugate to $G(T,C_2,c_{o_0})$, and the last five are proper.
-
-This confirms Cohen's six rows for $K=O$ [cohen1980finite](@cite), Theorem 2.6, except that the
-first group is complex and the second already occurs for $K=T$. That the remaining four groups are
-not conjugate to each other or to the groups for $K=T$ is not formalized.
-
-*Proof sketch.* $H$ is a normal subgroup of $O$, hence $1$, $C_2$, $D_2$, $T$ or $O$. The cases
-were treated above.
-
-```lean-decl
-SymplecticReflectionGroup.classification_cohenO
-```
-
-```result
-source: cohen1980finite
-item: Theorem 2.6, Table I
-status: formalized with correction
-sort: 2
-
-Rows for K = O: six groups, one complex and one conjugate to G(T, C₂, c_{o₀}).
-```
-
-### Automorphisms of $I$
-
-Cohen determines the groups with $K=I$ through the automorphisms of $I/C_2\cong A_5$. The
-formalization uses the following rigidity statement instead.
-
-**Theorem.** Let $x_1,x_2,y_1,y_2$ be quaternions with $x_1x_2\ne x_2x_1$, $|x_1|=|y_1|$,
-$|x_2|=|y_2|$, $\operatorname{Re}x_1=\operatorname{Re}y_1$, $\operatorname{Re}x_2=\operatorname{Re}y_2$
-and $\operatorname{Re}(x_1x_2)=\operatorname{Re}(y_1y_2)$. Then $rx_1r^{-1}=y_1$ and
-$rx_2r^{-1}=y_2$ for some $r\ne0$.
-
-*Proof sketch.* Since
-$\operatorname{Re}(x_1x_2)=\operatorname{Re}x_1\operatorname{Re}x_2-\langle\operatorname{Im}x_1,\operatorname{Im}x_2\rangle$,
-the pure parts of the two pairs have the same lengths and the same inner product, and they are
-linearly independent because $x_1$ and $x_2$ do not commute. A conjugation maps
-$\operatorname{Im}x_1$ to $\operatorname{Im}y_1$, and a conjugation fixing $\operatorname{Im}y_1$
-then rotates the image of $\operatorname{Im}x_2$ to $\operatorname{Im}y_2$.
-
-Let $u=(\rho+\sigma i-j)/2$ be the generator of $I$ given above. Then $I$ is generated by $u$
-(order $10$) and $-\omega$ (order $6$), and $u\cdot(-\omega)$ has order $4$. The elements of $I$
-have coordinates in $\mathbb Q(\sqrt5)$. Let $z\mapsto\bar z$ be the automorphism $\sqrt5\mapsto-\sqrt5$
-of $\mathbb Q(\sqrt5)$; it maps $\rho$ to $\sigma$. The map
-$a+bi+cj+dk\mapsto\bar a-\bar bi+\bar dj+\bar ck$ is a ring automorphism of the quaternions over
-$\mathbb Q(\sqrt5)$, and it maps $I$ to itself. Let $\alpha$ be its restriction to $I$. Then
-$\alpha(u)=-ui$ and $\alpha(-\omega)=uiu^2$, and $\alpha^2=1$. A computation with algebraic integers
-in $\mathbb Q(\sqrt5)$ shows that no $r\in I$ satisfies $\alpha(r)=-r^{-1}$.
-
-```lean-decl
-SymplecticReflectionGroup.exists_conj_of_re
-SymplecticReflectionGroup.cohenI_eq_closure
-SymplecticReflectionGroup.galPairs
-SymplecticReflectionGroup.not_mem_galPairs_neg_inv
-```
-
-### $K=I$, $H=1$ and $H=C_2$
-
-Let $G(I,1,\alpha)$ be the group of the pairs $(x,\alpha(x))$ and $G(I,C_2,\alpha)$ the group of
-the pairs $(x,\pm\alpha(x))$, $x\in I$.
-
-**Theorem.** Let $A$ be a group of pairs with first projection $I$.
-
-1. If $H=1$ and $L_\alpha$ generates $I$, then $G(A)$ is complex or conjugate to $G(I,1,\alpha)$.
-2. If $H=C_2$, then $G(A)$ is conjugate to $G(I,C_2,1)$ or to $G(I,C_2,\alpha)$.
-
-The groups $G(I,1,\alpha)$, $G(I,C_2,1)$ and $G(I,C_2,\alpha)$ are proper symplectic reflection
-groups.
-
-*Proof sketch.* If $H\subseteq\{\pm1\}$, then $(-1,-1)\in A$. After a change of signs there are
-$y_1,y_2$ with $(u,y_1),(-\omega,y_2)\in A$, $y_1^5=-1$ and $y_2^3=-1$; moreover
-$(y_1y_2)^2=-1$, and $y_1$, $y_2$ do not commute. A unit quaternion satisfies
-$y^2=(2\operatorname{Re}y)\,y-1$. Hence $2\operatorname{Re}y_2=1$, $\operatorname{Re}(y_1y_2)=0$, and
-$t=2\operatorname{Re}y_1$ satisfies $t^2=t+1$, so $t=\rho$ or $t=\sigma$. The pairs
-$(u,-\omega)$ and $(\alpha(u),\alpha(-\omega))$ have the same data with $t=\rho$ and $t=\sigma$.
-By rigidity there is a unit quaternion $r$ such that $(x,rxr^{-1})\in A$ for all $x\in I$, or
-$(x,r\alpha(x)r^{-1})\in A$ for all $x\in I$. In both cases $r$ normalizes $I$, so $r\in I$.
-
-In the first case, since $A$ is invariant under the swap, $z=r^2$ conjugates every $x\in I$ to
-$\pm x$. The sign is $+$ for $\omega$ and $u^2$, which have odd order; as $u=-(u^2)^3$, $z$
-commutes with $u$ and $-\omega$, hence with $i$ and $j$, so $z=\pm1$. For $H=1$, $r^2=1$ would give
-$L_\alpha=\{\pm1\}$, and $r^2=-1$ makes $G(A)$ complex, as for $K=T$, $H=1$. For $H=C_2$, the move
-$(x,y)\mapsto(x,ryr^{-1})$ of Lemma 2.4 conjugates $G(I,C_2,1)$ to $G(A)$. In the second case the
-same argument gives $r\alpha(r)=\pm1$. The sign $-1$ is impossible, and the move
-$(x,y)\mapsto(x,ryr^{-1})$ conjugates $G(I,1,\alpha)$ resp. $G(I,C_2,\alpha)$ to $G(A)$.
-
-For the existence, if $(k,k')\in A$ and $x\in L_\alpha$, then $kxk'^{-1}$ and $kk'^{-1}$ lie in
-$L_\alpha$, so $L_\alpha$ generates a normal subgroup of $I$. In all three groups $L_\alpha$
-contains $i$, since $\alpha(i)=-i=i^{-1}$. So $L_\alpha$ generates $I$. The group $G(I,1,\alpha)$ is
-proper by the criterion above, applied to $(u,\alpha(u))$ with
-$\operatorname{Re}u=\rho/2\ne\sigma/2=\operatorname{Re}\alpha(u)$; the other two groups contain
-$(-1,1)$.
-
-```lean-decl
-SymplecticReflectionGroup.complex_or_conj_galPairs
-SymplecticReflectionGroup.conj_of_cohenI_C2
-SymplecticReflectionGroup.galPairsC2
-SymplecticReflectionGroup.galPairs_proper
-SymplecticReflectionGroup.signedGraphK_cohenI_proper
-SymplecticReflectionGroup.galPairsC2_proper
-```
-
 ```correction
 source: cohen1980finite
 item: Theorem 2.6, Table I
@@ -1025,26 +676,6 @@ $\{ae_1+(iaj^{-1})e_2 : a\in\mathbb H\}$ is invariant, so the group is complex. 
 it is isomorphic to the complex reflection group $G_{22}$ [waldron2025elementary](@cite), (4.19).
 ```
 
-### Classification for $K=I$
-
-**Theorem.** Let $A$ be a group of pairs with first projection $I$ such that $L_\alpha$ generates
-$I$. Then $G(A)$ is complex, or it is conjugate to one of the groups $G(I,1,\alpha)$,
-$G(I,C_2,1)$, $G(I,C_2,\alpha)$ and $G(I,I,1)$; the last is given by $A=I\times I$. These four
-groups are proper symplectic reflection groups, and $|G(I,I,1)|=28800$.
-
-This confirms Cohen's five rows for $K=I$ [cohen1980finite](@cite), Theorem 2.6, except that the
-group with $\alpha=c_j$ is complex. It agrees with the five groups of Waldron for $K=I$
-[waldron2025elementary](@cite), Example 4.5. That the four proper groups are not conjugate to each
-other or to the groups for $K=T$, $O$ is not formalized.
-
-*Proof sketch.* $H$ is a normal subgroup of $I$, hence $1$, $C_2$ or $I$. The cases were treated
-above. The order is $2|K||H|$.
-
-```lean-decl
-SymplecticReflectionGroup.classification_cohenI
-SymplecticReflectionGroup.card_khPairs_cohenI
-```
-
 ```correction
 source: cohen1980finite
 item: Theorem 2.6, Table I
@@ -1052,87 +683,6 @@ status: formalized
 
 Table I gives the order $14400$ for $G(I,I,1)$. The order of $G(K,H,\alpha)$ is $2|K||H|$, so
 $|G(I,I,1)|=2\cdot120\cdot120=28800$.
-```
-
-```result
-source: cohen1980finite
-item: Theorem 2.6, Table I
-status: formalized with correction
-sort: 3
-
-Rows for K = I: four proper groups and one complex group.
-```
-
-### Groups of pairs with $K=D_m$
-
-Let $m\ge2$ and $\omega=e^{\pi i/m}$, so that $C_{2m}=\langle\omega\rangle$ and
-$D_m=C_{2m}\cup C_{2m}k$, with $k\omega k^{-1}=\omega^{-1}$ and $k^2=-1=\omega^m$. Every element
-$tk$ of $C_{2m}k$ satisfies $(tk)^{-1}=-tk$. Cohen lists seven families with binary dihedral $K$ in
-Table I and leaves out the proof for one of the dihedral quotients $K/H$ "for reasons of space"
-[cohen1980finite](@cite), proof of Theorem 2.6. The
-formalization follows the description of Waldron by reflection systems instead
-[waldron2025elementary](@cite), §5, but proves the classification directly. Two facts reduce it to
-a computation in $\mathbb Z^2$.
-
-**Theorem.** Let $A$ and $B$ be groups of pairs with the same elements $(x,x^{-1})$ and the same
-elements $(h,1)$. If the set $L$ of the $x$ with $(x,x^{-1})\in A$ generates the first projection
-$K$ of $A$, and the first projection of $B$ is contained in $K$, then $A=B$.
-
-*Proof sketch.* The pairs $(l,l^{-1})$, $l\in L$, generate a subgroup $C\subseteq A\cap B$ whose
-first projection contains $L$, hence $K$. If $(x,y)\in B$ and $(x,y')\in C$, then
-$(1,y'^{-1}y)\in B$, so $y'^{-1}y\in H$ and $(x,y)\in A$; and symmetrically.
-
-**Theorem.** Let $A$ be a group of pairs with first projection $D_m$. If $H\not\subseteq C_{2m}$,
-then $C_m\subseteq H$.
-
-*Proof sketch.* For $sk\in H$ and $(\omega,y)\in A$ the commutator of $(\omega,y)$ and $(sk,1)$ is
-$(\omega^2,1)$.
-
-```lean-decl
-SymplecticReflectionGroup.eq_of_L_H
-SymplecticReflectionGroup.cyclicQ_le_of_not_le
-```
-
-For integers $a,b,r\ge0$ let $G_m(a,b,r)=G(A)$, where $A$ is the group of pairs generated by the
-pairs $(x,x^{-1})$ for $x=\omega^a,k,\omega^bk$ and by $(\omega^r,1)$, $(1,\omega^r)$. These are
-the groups $G_n(a,b,r)$ of Waldron [waldron2025elementary](@cite), (5.35), up to the meaning of the
-last index: here $r$ is the exponent of the generator $\omega^r$ of $H$, while Waldron's last
-index is the order $2m/r$ of $H$ (see the correction below).
-
-**Theorem.** Let $a,b$ be divisors of $m$ with $\gcd(a,b)=1$, and let $r=2ab$ or $r=ab$.
-
-1. $H=\langle\omega^r\rangle$, so $|H|=2m/r$ and $|G_m(a,b,r)|=16m^2/r$.
-2. $G_m(a,b,r)$ is a symplectic reflection group, and $L$ generates $D_m$.
-3. $G_m(a,b,r)$ and $G_m(b,a,r)$ are conjugate [waldron2025elementary](@cite), (5.27).
-4. If $a\le b$ and $(b,r)\ne(m,2m)$, then $G_m(a,b,r)$ is proper. The group $G_m(1,m,2m)$ is
-   complex.
-
-*Proof sketch.* (1) Every pair of $A$ is $(\omega^i,\omega^j)$ or $(\omega^ik,\omega^{j+m}k)$ with
-$(i,j)$ in the lattice spanned by $(a,-a)$, $(b,b)$, $(r,0)$, $(0,r)$, since these pairs form a
-group containing the generators. If $(\omega^i,1)\in A$, then $(i,0)$ lies in this lattice, as
-$r\mid 2m$. Then $a$ divides $yb$ for the coefficient $y$ of $(b,b)$, since $a\mid r$; so $a\mid y$, and $r\mid 2ab\mid 2yb$ gives $r\mid i$. (2) $L$ contains
-$\omega^a$, $k$ and $\omega^bk$, hence $\omega^b$, and $\gcd(a,b)=1$. (3) Conjugation of the second
-entries by $k$, the move $(x,y)\mapsto(x,kyk^{-1})$ of Lemma 2.4, maps the generators of
-$G_m(a,b,r)$ to those of $G_m(b,a,r)$. (4) If $0<r<2m$, the pair $(\omega^r,1)$ has entries with
-different real parts. Otherwise $r=2ab=2m$, so $ab=m$, and $a,b<m$ since $(a,b)\ne(1,m)$; then
-the pair $(\omega^{a+b},\omega^{b-a})$ works. In both cases the criterion for proper groups applies
-with $\omega$ and $k$. The pairs of $G_m(1,m,2m)$ are the pairs $(x,jxj^{-1})$, $x\in D_m$, and
-$j^2=-1$, so it is complex as for $K=T$, $H=1$.
-
-```lean-decl
-SymplecticReflectionGroup.dicPairs
-SymplecticReflectionGroup.mem_H_dicPairs
-SymplecticReflectionGroup.map_dicPairs
-SymplecticReflectionGroup.dicPairs_proper
-SymplecticReflectionGroup.isComplex_dicPairs_one
-```
-
-```result
-source: waldron2025elementary
-item: (5.27)
-status: formalized
-
-The groups for the reflection systems L(a,b) and L(b,a) are conjugate.
 ```
 
 ```correction
@@ -1156,57 +706,6 @@ group. The element $\omega^{2b}$ has order $n/b$, so this should be
 $H_L=C_{2n/ab}=\langle\omega^{ab}\rangle$.
 ```
 
-### Classification for $K=D_m$
-
-**Theorem.** Let $A$ be a group of pairs with first projection $D_m$, $m\ge2$, such that $L$
-generates $D_m$. Then one of the following holds.
-
-1. $H\subseteq C_{2m}$, and $G(A)$ is complex or conjugate to $G_m(a,b,r)$ with $a\le b$,
-   $a,b\mid m$, $\gcd(a,b)=1$, and either $r=2ab$, or $r=ab$ with $ab$ odd, where
-   $(b,r)\ne(m,2m)$.
-2. $C_m\subseteq H\not\subseteq C_{2m}$, and $A=\{(x,y)\in D_m\times D_m : xy\in H\}$.
-
-The groups in the first case are proper symplectic reflection groups by the previous theorem. In
-the second case $H$ contains $C_m$ and an element of $C_{2m}k$, so $H=D_m$, or $m$ is even and
-$H$ has index $2$ in $D_m$; this last step is not formalized.
-
-*Proof sketch.* If $H\not\subseteq C_{2m}$, then $C_m\subseteq H$, so $D_m/H$ is abelian, and by
-Remark 2.5 $\alpha$ is the inversion; this is the second case. Let $H\subseteq C_{2m}$. The $x\in
-D_m$ such that $(x,y)\in A$ for some $y$ in the same coset of $C_{2m}$ as $x$ form a subgroup
-containing $L$, hence all of $D_m$; since $H\subseteq C_{2m}$, all pairs of $A$ lie in
-$C_{2m}\times C_{2m}$ or in $C_{2m}k\times C_{2m}k$. The $(i,j)\in\mathbb Z^2$ with
-$(\omega^i,\omega^j)\in A$ form a lattice. Let $a$, $b$, $r$ be the positive generators of its
-intersections with the lines $j=-i$, $j=i$ and $j=0$. Since $(-1,-1)=(\omega^m,\omega^m)\in A$,
-$a$ and $b$ divide $m$; since $L$ generates $D_m$, $\gcd(a,b)=1$; and $ab\mid r\mid 2ab$, where
-$r=ab$ forces $ab$ to be odd. As $L$ generates $D_m$, it contains some $tk$ with $t\in C_{2m}$, and
-conjugating both entries by a suitable element of $C_{4m}$ replaces $tk$ by $k$. Then $A$
-contains the generators of $G_m(a,b,r)$, both groups have $H=\langle\omega^r\rangle$, and the
-argument of the first theorem of the previous section gives equality. Finally $a\le b$ after
-exchanging $a$ and $b$, and the excluded group $G_m(1,m,2m)$ is complex.
-
-```lean-decl
-SymplecticReflectionGroup.classification_cohenD
-SymplecticReflectionGroup.exists_eq_closure_dicGens
-```
-
-**Comparison with Cohen.** The rows of Table I with $K$ binary dihedral correspond to the groups
-above as follows, by $K$, $H$ and the order; Cohen's $m$ and $l$ are not the $m$ above, so let
-$K=D_n$. The base groups $G_n(a,b,2ab)$ have $|H|=n/ab$, and the higher groups $G_n(a,b,ab)$ with
-$ab$ odd have $|H|=2n/ab$.
-
-| row | $K$ | $H$ | groups above |
-|:----|:----|:----|:-------------|
-| 1 | $D_m$ | $C_{2m}$ | $G_n(1,1,1)$ |
-| 2 | $D_{2ml}$ | $C_{2m}$ | $G_n(a,b,2ab)$ with $ab=l$, $n/ab$ even |
-| 3 | $D_{(2m+1)l}$ | $C_{2m+1}$ | $G_n(a,b,2ab)$ with $ab=l$, $n/ab$ odd |
-| 4 | $D_{2m}$ | $D_m$ | case 2, $H$ of index $2$ |
-| 5 | $D_m$ | $D_m$ | case 2, $H=D_n$ |
-| 6 | $D_{2m+1}$ | $C_2$ | $G_n(a,b,ab)$ with $ab=n$ odd |
-| 7 | $D_m$ | $1$ | $G_n(a,b,2ab)$ with $ab=n$ |
-
-That Cohen's parameters $r$ in rows 2, 3, 6, 7 run through the pairs $(a,b)$ has not been checked.
-Two discrepancies remain.
-
 ```correction
 source: cohen1980finite
 item: Theorem 2.6, Table I
@@ -1224,86 +723,13 @@ item: Theorem 2.6, Table I
 status: formalized
 
 Table I misses the groups $G_n(a,b,ab)$ with $ab$ odd and $1<ab<n$ (in the notation of the
-section on $K=D_m$), as found by Waldron [waldron2025elementary](@cite), (5.43) and Example 5.3.
+section on imprimitive groups of rank two), as found by Waldron [waldron2025elementary](@cite), (5.43) and Example 5.3.
 The first is $G_6(1,3,3)$, of order $192$ with $H=C_4$. These groups are proper symplectic
 reflection groups with $K=D_n$ and $H$ cyclic of order $2n/ab$, and $4\le 2n/ab<2n$. A group
 $G(K',H',\beta)$ conjugate to one of them has $K'$ conjugate to $D_n$, since $|H|>2$ (corrected
 Lemma 2.3), and then $H'$ conjugate to $H$. The rows of Table I with $K=D_n$ and $H$ cyclic have
 $|H|=2n$, $|H|$ dividing $n$, $|H|=2$ or $H=1$, and $2n/ab$ does not divide $n$ since $ab$ is
 odd.
-```
-
-```result
-source: cohen1980finite
-item: Theorem 2.6, Table I
-status: formalized with correction
-sort: 4
-
-Rows for K = D_m: one complex group, and the groups G_n(a, b, ab), ab odd, 1 < ab < n, are missing.
-```
-
-**Comparison with Waldron.** The groups of the first case are the groups $G_n(a,b,r)$ with
-$[n,a,b,r]\in\Lambda_n$ [waldron2025elementary](@cite), (5.34), with Waldron's last index replaced
-by $2n/r$, except that $\Lambda_n$ also contains the complex group $[n,1,n,1]$. The groups of the
-second case are his $G_{D_n}(D_n,D_n)$ and $G_{D_n}(D_n,D_{n/2})$, (5.31) and (5.32). That the
-groups of the list are pairwise not conjugate is not formalized. Waldron compares them through
-the orbits of reflections and finds one coincidence: for odd $n$ his groups $[n,1,n,2]$ and
-$[2n,2,n,1]$, that is, $G_n(1,n,n)$ and $G_{2n}(2,n,4n)$ here, are isomorphic, Theorem 5.3.
-
-```result
-source: waldron2025elementary
-item: Theorems 5.1, 5.2
-status: formalized with changes
-
-The groups with K = D_n are the G_n(a, b, r) and G(D_n, D_n), G(D_n, D_{n/2}); that they are pairwise different is not formalized.
-```
-
-### The imprimitive groups of rank two
-
-The cases of the previous sections combine to the following form of Cohen's Theorem 2.6. For a
-quaternionic frame $e_1,e_2$ consider the following groups $G(A)$:
-
-1. $G_m(a,b,r)$ for $m\ge2$, $a\le b$, $a,b\mid m$, $\gcd(a,b)=1$, and $r=2ab$, or $r=ab$ with
-   $ab$ odd, where $(b,r)\ne(m,2m)$;
-2. $A=\{(x,y)\in D_m\times D_m : xy\in H\}$ for $m\ge2$ and $C_m\subseteq H\not\subseteq C_{2m}$;
-3. $G(T,C_2,c_{o_0})$, and $A=\{(x,y)\in T\times T : xy\in H\}$ for $H=D_2,T$;
-4. $G(O,C_2,1)$, $G(O,D_2,1)$, and $A=\{(x,y)\in O\times O : xy\in H\}$ for $H=T,O$;
-5. $G(I,1,\alpha)$, $G(I,C_2,1)$, $G(I,C_2,\alpha)$ and $G(I,I,1)$.
-
-**Theorem.** Each of these groups is a symplectically irreducible symplectic reflection group
-which is not complex. Conversely, let $G$ be a symplectically irreducible symplectic reflection
-group with a system of imprimitivity of two quaternionic lines. Then $G$ is complex, or $G$ is
-conjugate, by a unitary transformation commuting with $J$, to one of these groups for some
-quaternionic frame.
-
-That the groups of the list are pairwise not conjugate is not formalized. Waldron's Theorem 5.3
-states that $G_n(1,n,n)$ and $G_{2n}(2,n,4n)$ are isomorphic for odd $n$
-[waldron2025elementary](@cite); whether they are conjugate has not been checked.
-
-*Proof sketch.* By Theorem 2.2, $G=G(K,H,\alpha)$ for a frame of unit vectors, and $L_\alpha$
-generates $K$. The finite group $K$ is conjugate to some $C_m$, then $G$ is complex, or to some
-$D_m$ with $m\ge2$, or it has order $24$, $48$ or $120$; in the last case it is conjugate to $C_m$
-or $D_m$ (and then $m\ge2$, since $|D_m|=4m$), or it is conjugate to $T$, $O$ or $I$ by the
-classification of the finite subgroups of $\mathbb H^\times$. Conjugating both entries of the
-pairs by a unit quaternion $r$ is the move of Lemma 2.4 (i) and moves $K$ to $rKr^{-1}$. The
-classifications for $K=D_m,T,O,I$ then give the list, where $G(O,1,\sigma)$ is replaced by the
-conjugate group $G(T,C_2,c_{o_0})$. For the converse, the groups were shown to be proper symplectic
-reflection groups in the previous sections, and they are irreducible by the converse of Theorem 2.2,
-since each $K$ contains an element other than $\pm1$.
-
-```lean-decl
-SymplecticReflectionGroup.IsCohenRankTwo
-SymplecticReflectionGroup.cohen_rankTwo
-SymplecticReflectionGroup.isCohenRankTwo_proper
-```
-
-```result
-source: cohen1980finite
-item: Theorem 2.6, Table I
-status: formalized with correction
-sort: 5
-
-Imprimitive irreducible groups of rank two are complex or conjugate to a member of the corrected Table I; non-conjugacy not formalized.
 ```
 
 ## Primitive groups with imprimitive complexification
@@ -1321,10 +747,33 @@ writes the complexification of $G$ as $E(H)$.
 2. If $n=2$, then $H$ is a primitive subgroup of the unitary group of $W$ whose collineation group
    $H/Z(H)$ is $A_4$, $S_4$ or $A_5$. It contains the scalar $\det(h)$ for every $h\in H$, and
    $H=Z(H)H_0$, where $H_0$ is generated by the complex reflections in $H$.
+3. Let $S$ be the group of scalars of $W$ and $m=|Z(H)|$. Then $m$ is even, and there is a
+   homomorphism $\varepsilon\colon HS\to\{\pm1\}$, trivial on $S$, such that
+   $H=\{x\in HS:\det(x)^{m/2}=\varepsilon(x)\}$. Moreover one of the following holds:
+   - $H/Z(H)\cong A_4$, $\varepsilon=1$ and $6\mid m$;
+   - $H/Z(H)\cong S_4$, $\varepsilon=1$ and $4\mid m$;
+   - $H/Z(H)\cong S_4$, $\varepsilon=-1$ on the reflections of order $4$ in $HS$, and $8\nmid m$;
+   - $H/Z(H)\cong A_5$, $\varepsilon=1$, and $4\mid m$, $6\mid m$ or $10\mid m$.
+4. The cases $m=2$, and $m=4$ with $\varepsilon=1$, do not occur.
+5. Conversely, let $W$ be a Lagrangian plane, $u_1,u_2$ an orthonormal basis of $W$, and $s$ the
+   unitary map commuting with $J$ with $su_1=Ju_2$ and $su_2=-Ju_1$. Let $M$ be the group generated
+   by the scalars and the reflections of a primitive reflection group of type $A_4$, $S_4$ or
+   $A_5$ on $W$, let $\varepsilon$ be trivial or, for $S_4$, the sign of the permutation of the six
+   lines spanned by the vertices of the octahedron, and let $H=\{x\in M:\det(x)^{m/2}=\varepsilon(x)\}$
+   with $m$ as in one of the cases of 3 other than those of 4. Then the group $E(H)$ generated by
+   $s$ and the extensions $u_{\mathbb H}$ of the elements $u\in H$ is a symplectic reflection group, irreducible over
+   $\mathbb C$, primitive, and $\{W,JW\}$ is a system of imprimitivity over $\mathbb C$.
 
-Part 1 is the first part of [cohen1980finite](@cite), Theorem 3.6, and part 2 is the structural
-part of Lemma 3.3. That $H$ is one of the groups listed there, as corrected by Waldron
-[waldron2026imprimitive](@cite), Theorem 2.1, is not formalized.
+Part 1 is the first part of [cohen1980finite](@cite), Theorem 3.6; parts 2 and 3 are Lemma 3.3 in
+coordinate-free form, and with part 1 they give the second part of Theorem 3.6. Part 5 is
+Lemma 3.2 for the groups $H$ of Lemma 3.3. In Cohen's notation the four cases are
+$H=\mu_mT$, $\mu_mO$, $(\mu_{2m}\mid\mu_m;O\mid T)$ and $\mu_mI$, with his conditions on $m$
+([cohen1976finite](@cite), 3.6, for the notation). The cases of part 4 are
+$H=(\mu_4\mid\mu_2;O\mid T)=G_{12}$, $\mu_4O=G_{13}$ and $\mu_4I=G_{22}$
+[waldron2026imprimitive](@cite), Lemma 2.4; without them the list is that of Waldron,
+Theorem 2.1. Together: a symplectic reflection group of rank at least $2$ which is irreducible and
+imprimitive over $\mathbb C$ is primitive if and only if it has rank $2$ and is one of the groups
+$E(H)$ of part 5.
 
 *Proof sketch.* (1) The members of the system are isotropic for the symplectic form, and the sum
 of a nonempty proper set of members is never $J$-stable. For two members this gives $JW$ as the
@@ -1347,30 +796,87 @@ unitary group of a plane applies (section on primitive groups of rank two on the
 page). Cohen obtains the primitivity of $H$ from the assumption that the complexification is not
 monomial instead.
 
+(3) Some $h\in H$ outside $S$ has $h^2=c\in S$; then $\det(h)=-c$, so $-1=h^2\det(h)^{-1}\in H$.
+For $x=sh$ with $s\in S$, $h\in H$ put $\varepsilon(x)=\det(h)^{m/2}$; this is well defined and
+$\pm1$ since $\det(h)\in Z(H)$, and $x\in H$ if and only if $s^m=1$. For $H/Z(H)\cong A_4$ or
+$A_5$ the group $HS$ is generated by $S$ and reflections of odd order $3$ or $5$, so
+$\varepsilon=1$. A reflection $r\in HS$ lies in $H$ if and only if $\det(r)^{m/2}=\varepsilon(r)$.
+If $m$ violates the stated condition, every reflection of $H$ lies in the kernel of a nontrivial
+character of $HS/S$, which contradicts $H=Z(H)H_0$: the transfer of a character of order $3$ for
+$A_4$, the sign of the permutation of the six poles of order $4$ for $S_4$ and $\varepsilon=1$,
+and $\varepsilon$ itself for $S_4$ and $\varepsilon\ne1$; for $A_5$, $H$ would contain no
+reflection at all. Cohen goes through the table of primitive reflection groups instead.
+
+(4) In these cases $\det(h)^2=1$ for all $h\in H$. By (2), $sgs^{-1}=\pm g$ for every $g\in G$,
+so the eigenspaces of $s$ for $1$ and $-1$ are $J$-stable and form a system of imprimitivity.
+
+(5) The elements of $E(H)$ are the extensions of the $h\in H$ and their products with $s$. The
+extensions of reflections and the products of $s$ with extensions of scalars are symplectic
+reflections, and they generate $E(H)$ because $H$ is generated by its reflections and scalars. The
+scalar $c=\zeta_{2n}\in H$, $m=2n\ge4$, acts as $c$ on $W$ and as $\bar c\ne c$ on $JW$, so every
+invariant subspace $U$ is $(U\cap W)\oplus(U\cap JW)$; as $H$ is irreducible on $W$ and $s$
+interchanges $W$ and $JW$, $U$ is $0$ or $V$. Let $\{L,L'\}$ be a system of imprimitivity of
+$J$-stable planes, and let $h\in H$ have a non-real scalar square: $h=\zeta_{2n}$ if $n\ge3$, and
+$h=r_1^2r_2$ with $h^2=i$ for reflections $r_1,r_2$ of order $4$ if $n=2$ and $\varepsilon\ne1$.
+Squares of elements of $E(H)$ fix $L$ and $L'$, so $L\cap W$ and $L'\cap W$ are lines, and they
+form a system of imprimitivity of $H$, which is impossible.
+
 ```lean-decl
 SymplecticReflectionGroup.exists_eq_pair
 SymplecticReflectionGroup.finrank_le_four
 SymplecticReflectionGroup.exists_apply_eq_det_smul
 SymplecticReflectionGroup.mem_closure_of_forall_mem
 SymplecticReflectionGroup.exists_modelGroup
+SymplecticReflectionGroup.exists_detChar
+SymplecticReflectionGroup.exists_detChar_restrictGroup
+SymplecticReflectionGroup.cohenH
+SymplecticReflectionGroup.cohenE
+SymplecticReflectionGroup.exists_eq_cohenH_restrictGroup
+SymplecticReflectionGroup.IsCohenSwap.cohenE_cohenH
+SymplecticReflectionGroup.classification_complexImprimitive
 ```
 
 ```result
 source: cohen1980finite
-item: Theorem 3.6 (first part)
+item: Theorem 3.6
 status: formalized
 sort: 6
 
-A primitive proper group with imprimitive complexification has a minimal system {W, JW}; hence n ≤ 2.
+A primitive proper group with imprimitive complexification has rank 2 and is a group E(H) of Lemma 3.3.
 ```
 
 ```result
 source: cohen1980finite
-item: Lemma 3.3 (first part)
+item: Lemma 3.3
 status: formalized with changes
 sort: 7
 
-Coordinate-free form of G = E(H): det(h) 1 ∈ H, H primitive of type A₄, S₄, A₅, H = Z(H)H₀.
+Coordinate-free form of G = E(H) and of the list of H: H = {x ∈ HS : det(x)^(m/2) = ε(x)} with Cohen's conditions on m.
+```
+
+```result
+source: cohen1980finite
+item: Lemma 3.2
+status: formalized with correction
+sort: 5
+
+The groups E(H) are primitive symplectic reflection groups, except for H = G₁₂, G₁₃, G₂₂.
+```
+
+```result
+source: waldron2026imprimitive
+item: Theorem 2.1
+status: formalized with changes
+
+Classification of the primitive groups with imprimitive complexification, in coordinate-free form.
+```
+
+```result
+source: waldron2026imprimitive
+item: Lemma 2.4
+status: formalized
+
+E(H) is imprimitive exactly for H = G₁₂, G₁₃, G₂₂ among the groups of Lemma 3.3.
 ```
 
 ```result
@@ -1394,3 +900,40 @@ conjugate acting as, for instance, $(15)(36)$ to the cases he treats. The statem
 interchanged by a reflection is an equivalence relation on the lines whose classes are blocks,
 and for a minimal system this replaces the case analysis.
 ```
+
+```correction
+source: cohen1980finite
+item: Lemma 3.2
+status: formalized
+
+Lemma 3.2 asserts that $E(\mu_dH_0)$ is primitive for every primitive complex reflection group
+$H_0$ of rank $2$. This fails for $H=G_{12}$, $G_{13}$ and $G_{22}$: here $\det(h)^2=1$ for all
+$h\in H$, so $s$ commutes up to sign with every element of $E(H)$, and its two eigenspaces are
+$J$-stable planes forming a system of imprimitivity [waldron2026imprimitive](@cite), Lemma 2.4. The
+proof assumes that the projections of the members of such a system onto $W$ are lines; they can be
+all of $W$. For the groups $H$ of Lemma 3.3, $E(H)$ is primitive if and only if $\det(h)^2\ne1$
+for some $h\in H$, which excludes exactly these three groups.
+```
+
+## The classification up to the primitive case
+
+The steps formalized so far combine into one statement. It leaves open the groups which are
+primitive as complex groups (step 6) and the comparison of the lists (step 7).
+
+**Theorem.** A symplectically irreducible symplectic reflection group $G$ satisfies one of the
+following.
+
+1. $G$ is complex.
+2. $G$ has rank $1$; then it is cyclic, binary dihedral, tetrahedral, octahedral or icosahedral.
+3. $G$ has a system of imprimitivity of at least three $J$-stable subspaces; then
+   $G=G_n(K,H)$.
+4. $G$ has a system of imprimitivity of two $J$-stable subspaces; then $G$ has rank $2$ and is
+   conjugate to a group $G(K,H,\alpha)$ of the corrected list.
+5. $G$ is primitive and imprimitive over $\mathbb C$; then $G$ has rank $2$ and is one of the groups
+   $E(H)$ of part 5 of the theorem in the preceding section.
+6. $G$ is primitive over $\mathbb C$.
+
+```lean-decl
+SymplecticReflectionGroup.classification
+```
+
