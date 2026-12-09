@@ -99,10 +99,7 @@ $G$ permutes, and *primitive* otherwise. The rank of $G$ is $n=\frac12\dim_{\mat
   including these groups, is formalized (section on $K=D_m$ below). With these corrections the
   classification of the imprimitive groups of rank two is formalized up to the non-conjugacy of
   the groups of the list (section on the imprimitive groups of rank two below). Taylor's corrected
-  list has not been compared yet. Waldron's "reflection systems" satisfy a necessary
-  condition only: the set $L$ of nondiagonal reflections of a group $G(K,H,\alpha)$ is
-  $\{x\in K : \alpha(xH)=x^{-1}H\}$, so $a,b\in L$ with $ab=ba$ implies $ab\in L$, which does not
-  follow from Waldron's definition. Cohen's parametrization by $\alpha$ appears to be correct.
+  list has not been compared yet.
 * Step 5. The proof of Theorem 3.6 has a gap for systems of lines; the first part of the theorem,
   $n=2$, is formalized with a different argument (section on primitive groups with imprimitive
   complexification below). Three of the families of Cohen's Lemma 3.3 are imprimitive over the quaternions and
