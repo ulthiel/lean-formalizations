@@ -114,11 +114,6 @@ theorem isHurwitz_two_mul_coord {w : Fin 4 → ℍ} (hw : w ∈ s3Base) (j : Fin
 
 /-! ### Integrality -/
 
-theorem isHurwitz_two_star {x : ℍ} (h : IsHurwitz (2 * x)) : IsHurwitz (2 * star x) := by
-  have := h.star
-  rwa [star_mul, show star (2 : ℍ) = 2 by rw [two_eq_coe, Quaternion.star_coe],
-    (Commute.ofNat_right (star x) 2).eq] at this
-
 theorem isHurwitz_two_wq_mul_star_pw {x : ℍ} (hx : IsHurwitz x) (l m : Fin 4) {u : ℍ}
     (hu : u ∈ phQ8) (j : Fin 4) : IsHurwitz (2 * (wq * x * star (pw l m u j))) := by
   rw [pw_apply, star_add, mul_add, mul_add]

@@ -301,4 +301,9 @@ theorem hCong_sub_one_of_mem_phC2 {x : ℍ} (hx : x ∈ phC2) : HCong (x - 1) 0 
 theorem isHurwitz_sub_one {x : ℍ} (hx : x ∈ phQ8) : IsHurwitz (x - 1) := by
   rw [sub_eq_add_neg]; exact (isHurwitz_of_mem_phQ8 hx).add isHurwitz_one.neg
 
+theorem isHurwitz_two_star {x : ℍ} (h : IsHurwitz (2 * x)) : IsHurwitz (2 * star x) := by
+  have := h.star
+  rwa [star_mul, show star (2 : ℍ) = 2 by rw [two_eq_coe, Quaternion.star_coe],
+    (Commute.ofNat_right (star x) 2).eq] at this
+
 end SymplecticReflectionGroup
