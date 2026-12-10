@@ -21,10 +21,12 @@ builds the library, the third generates the manual locally.
 ## Checking a theorem
 
 Every theorem in the manual is given by its Lean name, for example
-`ComplexReflectionGroup.shephardTodd_classification`, and by its Lean source. The box *Lean
-source* begins with the import of the module that contains the theorem, here
-`Ulthiel.ComplexReflectionGroup.Classification.ShephardTodd`; the module name is the path of the
-file with `/` replaced by `.`. A theorem is checked in three steps.
+`ComplexReflectionGroup.shephardTodd_classification`, with a link to its place in the source.
+The link shows the file that contains the theorem, here
+`Ulthiel/ComplexReflectionGroup/Classification/ShephardTodd.lean`. Its module name is the path
+of the file without `.lean` and with `/` replaced by `.`, here
+`Ulthiel.ComplexReflectionGroup.Classification.ShephardTodd`. A theorem is checked in three
+steps.
 
 1. Build the module and the modules it imports (`lake build` alone builds the whole library):
 
