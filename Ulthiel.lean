@@ -111,6 +111,8 @@ public import Ulthiel.SymplecticReflectionGroup.TSystemBasic
 public import Ulthiel.SymplecticReflectionGroup.TSystemCoord
 public import Ulthiel.SymplecticReflectionGroup.TSystemFrame
 public import Ulthiel.SymplecticReflectionGroup.PrimitiveRoots
+public import Ulthiel.SymplecticReflectionGroup.RootGroups
+public import Ulthiel.SymplecticReflectionGroup.TSystemGroup
 public import Ulthiel.TensorCategory.Center
 public import Ulthiel.TensorCategory.CenterAbelian
 public import Ulthiel.TensorCategory.CenterAlgorithm
