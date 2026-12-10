@@ -68,23 +68,27 @@ theorem pm_golden {t : ℝ} (h1 : IsAngle ((5 + Real.sqrt 5) / 16 + t))
   rcases isAngle_cases h2 with h' | h' | h' | h' | h' | h' <;>
   first | (left; linarith) | (right; linarith)
 
+/-- **The angle with `(eₗ + u eₘ)/√2`** for a phase `u`. -/
+theorem IsCoordSystem.isAngle_phase {k : ℕ} {S : Set (Fin k → ℍ)} (hS : IsCoordSystem k S)
+    {w : Fin k → ℍ} (hw : w ∈ S) {l m : Fin k} (hlm : l ≠ m) {v : ℍ} (hv : IsPhase S v) :
+    IsAngle ((normSq (w l) + normSq (w m)) / 2 + (w l * v * star (w m)).re) := by
+  have hvn := hS.normSq_of_pv hlm (hv l m hlm)
+  have := hS.angle _ (hv l m hlm) _ hw
+  rw [cinner_pv l m hlm, map_mul, normSq_isq, normSq_add, map_mul, normSq_star, hvn,
+    star_mul, star_star, ← mul_assoc] at this
+  convert this using 1; ring
+
 /-- The angle with `(eₗ + eₘ)/√2` and `(eₗ - eₘ)/√2`. -/
 theorem IsCoordSystem.isAngle_pm {k : ℕ} {S : Set (Fin k → ℍ)} (hS : IsCoordSystem k S)
     {w : Fin k → ℍ} (hw : w ∈ S) {l m : Fin k} (hlm : l ≠ m) :
     IsAngle ((normSq (w l) + normSq (w m)) / 2 + (star (w l) * w m).re) ∧
     IsAngle ((normSq (w l) + normSq (w m)) / 2 - (star (w l) * w m).re) := by
-  have key : ∀ v, IsPhase S v → normSq v = 1 →
-      IsAngle ((normSq (w l) + normSq (w m)) / 2 + (w l * v * star (w m)).re) := fun v hv hvn => by
-    have := hS.angle _ (hv l m hlm) _ hw
-    rw [cinner_pv l m hlm, map_mul, normSq_isq, normSq_add, map_mul, normSq_star, hvn,
-      star_mul, star_star, ← mul_assoc] at this
-    convert this using 1; ring
   have e : ∀ x y : ℍ, (x * star y).re = (star x * y).re := fun x y => by
     simp
   constructor
-  · have := key 1 hS.isPhase_one (map_one _)
+  · have := hS.isAngle_phase hw hlm hS.isPhase_one
     rwa [mul_one, e] at this
-  · have := key (-1) (hS.isPhase_neg hS.isPhase_one) (by simp)
+  · have := hS.isAngle_phase hw hlm (hS.isPhase_neg hS.isPhase_one)
     rwa [mul_neg, mul_one, neg_mul, Quaternion.re_neg, e, ← sub_eq_add_neg] at this
 
 /-! ### Conjugation into `ℂ` -/
@@ -227,14 +231,15 @@ theorem IsCoordSystem.isPhase_of_half {w : Fin 3 → ℍ} (hw : w ∈ S) {a b c 
   simp only [coe_mul_eq_smul, Quaternion.mul_coe_eq_smul, smul_mul_assoc, smul_smul]
   norm_num
 
-/-- **Two roots of pattern `(1/4, 1/4, 1/2)` with phases `±1`.** If `(1/2, σ/2, y)` and
-`(1/2, σ'/2, y')` are roots with `σ, σ' = ±1` and `|y|² = |y'|² = 1/2`, then `y' = ±y`: with
-`c = y' ȳ`, the reflection of `(1/2, -σ/2, y')` in `(1/2, σ/2, y)` is `(1/2 - c, -σ (1/2 + c), 0)`,
-and `Re ((1/2 - c̄)(1/2 + c)) = 1/4 - |c|² = 0` excludes a phase `±1`. -/
-theorem IsCoordSystem.eq_pm_of_half (hP : ∀ u, IsPhase S u ↔ u ∈ phC2) {σ σ' : ℝ} {y y' : ℍ}
+/-- **Two roots of pattern `(1/4, 1/4, 1/2)`.** If `(1/2, σ/2, y)` and `(1/2, σ'/2, y')` are
+roots with `σ, σ' = ±1` and `|y|² = |y'|² = 1/2`, then `y' = v y` for a phase `v`: with
+`c = y' ȳ`, the reflection of `(1/2, -σ/2, y')` in `(1/2, σ/2, y)` is `(1/2 - c, -σ (1/2 + c), 0)`.
+It is a multiple of `e₁` or `e₀` (then `2c = ±1`), or it has two coordinates of norm `1/2`; then
+`Re c = 0` and its phase is `∓2σc`. -/
+theorem IsCoordSystem.eq_phase_of_half {σ σ' : ℝ} {y y' : ℍ}
     (hσ : σ = 1 ∨ σ = -1) (hσ' : σ' = 1 ∨ σ' = -1) (hy : normSq y = 1 / 2)
     (hy' : normSq y' = 1 / 2) (hw : ![((1 / 2 : ℝ) : ℍ), ((σ / 2 : ℝ) : ℍ), y] ∈ S)
-    (hw' : ![((1 / 2 : ℝ) : ℍ), ((σ' / 2 : ℝ) : ℍ), y'] ∈ S) : y' = y ∨ y' = -y := by
+    (hw' : ![((1 / 2 : ℝ) : ℍ), ((σ' / 2 : ℝ) : ℍ), y'] ∈ S) : ∃ v, IsPhase S v ∧ y' = v * y := by
   have hu : ![((1 / 2 : ℝ) : ℍ), ((-σ / 2 : ℝ) : ℍ), y'] ∈ S := by
     rcases hσ with rfl | rfl <;> rcases hσ' with rfl | rfl
     · convert hS.neg_mem hw' 1 using 1; funext i; fin_cases i <;> norm_num
@@ -267,17 +272,12 @@ theorem IsCoordSystem.eq_pm_of_half (hP : ∀ u, IsPhase S u ↔ u ∈ phC2) {σ
   have R2 : R 2 = 0 := by
     show y' - 2 * c * y = 0
     rw [hcy, sub_self]
-  -- `Re (R̄₀ R₁) = Re (R̄₁ R₀) = 0`
-  have hre : (star (R 0) * R 1).re = 0 ∧ (star (R 1) * R 0).re = 0 := by
-    rw [R0, R1]
-    simp only [normSq_def'] at hcn
-    rcases hσ with rfl | rfl <;> constructor <;>
-      simp [-Quaternion.coe_div, -Quaternion.coe_inv, -one_div] <;> nlinarith [hcn]
   have hσ0 : ((-σ : ℝ) : ℍ) ≠ 0 := by
     intro h
     have := congrArg (fun q : ℍ => q.re) h
     simp at this
     rcases hσ with rfl | rfl <;> norm_num at this
+  clear_value R c
   rcases hS.support R hr with hne | ⟨l, hl, hrest⟩ | ⟨l, m, hlm, hl, hm, hrest⟩
   · exact absurd R2 (hne 2)
   · have h01 : R 0 = 0 ∨ R 1 = 0 := by
@@ -286,10 +286,10 @@ theorem IsCoordSystem.eq_pm_of_half (hP : ∀ u, IsPhase S u ↔ u ∈ phC2) {σ
       · exact Or.inl (hrest 0 (by decide))
       · exact Or.inl (hrest 0 (by decide))
     rcases h01 with h0 | h1
-    · left
+    · refine ⟨1, hS.isPhase_one, ?_⟩
       rw [R0, sub_eq_zero] at h0
       rw [← hcy, ← h0, two_coe, ← coe_mul]; norm_num
-    · right
+    · refine ⟨-1, hS.isPhase_neg hS.isPhase_one, ?_⟩
       rw [R1] at h1
       have hc : c = -((1 / 2 : ℝ) : ℍ) :=
         eq_neg_of_add_eq_zero_right ((mul_eq_zero.mp h1).resolve_left hσ0)
@@ -298,14 +298,46 @@ theorem IsCoordSystem.eq_pm_of_half (hP : ∀ u, IsPhase S u ↔ u ∈ phC2) {σ
       subst h2; rw [R2, map_zero] at hi; norm_num at hi
     have hl2 := hR2 l hl
     have hm2 := hR2 m hm
-    have hph := (hP _).mp (hS.isPhase_of_pair hr hlm hl hrest)
-    have hz : (2 * star (R l) * R m).re = 0 := by
-      rw [mul_assoc, two_coe, coe_mul_eq_smul, Quaternion.re_smul, smul_eq_mul]
-      have : (l = 0 ∧ m = 1) ∨ (l = 1 ∧ m = 0) := by omega
-      rcases this with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
-      · rw [hre.1, mul_zero]
-      · rw [hre.2, mul_zero]
-    rcases hph with h | h <;> rw [h] at hz <;> norm_num at hz
+    have hlm' : (l = 0 ∧ m = 1) ∨ (l = 1 ∧ m = 0) := by omega
+    have hR0 : normSq (R 0) = 1 / 2 := by
+      rcases hlm' with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
+      · exact hl
+      · exact hm
+    rw [R0] at hR0
+    simp only [normSq_def'] at hcn hR0
+    have hc0 : c.re = 0 := by
+      simp [-Quaternion.coe_div, -Quaternion.coe_inv, -one_div] at hR0; nlinarith
+    rw [hc0] at hcn
+    have hph := hS.isPhase_of_pair hr hlm hl hrest
+    refine ⟨2 * c, ?_, hcy.symm⟩
+    have key : ∀ s : ℝ, (s = 1 ∨ s = -1) → IsPhase S ((s : ℍ) * (2 * c)) → IsPhase S (2 * c) := by
+      rintro s (rfl | rfl) h
+      · simpa using h
+      · simpa using hS.isPhase_neg h
+    rcases hlm' with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
+    · refine key (-σ) (by rcases hσ with rfl | rfl <;> norm_num) ?_
+      convert hph using 1
+      rw [R0, R1, two_coe]
+      rcases hσ with rfl | rfl <;> ext <;>
+        simp [hc0, -Quaternion.coe_div, -Quaternion.coe_inv, -one_div] <;>
+        first | ring1 | linear_combination 2 * hcn | linear_combination -2 * hcn
+    · refine key σ hσ ?_
+      convert hph using 1
+      rw [R0, R1, two_coe]
+      rcases hσ with rfl | rfl <;> ext <;>
+        simp [hc0, -Quaternion.coe_div, -Quaternion.coe_inv, -one_div] <;>
+        first | ring1 | linear_combination 2 * hcn | linear_combination -2 * hcn
+
+/-- **Two roots of pattern `(1/4, 1/4, 1/2)` with phases `±1`.** In
+`SymplecticReflectionGroup.IsCoordSystem.eq_phase_of_half`, `y' = ±y`. -/
+theorem IsCoordSystem.eq_pm_of_half (hP : ∀ u, IsPhase S u ↔ u ∈ phC2) {σ σ' : ℝ} {y y' : ℍ}
+    (hσ : σ = 1 ∨ σ = -1) (hσ' : σ' = 1 ∨ σ' = -1) (hy : normSq y = 1 / 2)
+    (hy' : normSq y' = 1 / 2) (hw : ![((1 / 2 : ℝ) : ℍ), ((σ / 2 : ℝ) : ℍ), y] ∈ S)
+    (hw' : ![((1 / 2 : ℝ) : ℍ), ((σ' / 2 : ℝ) : ℍ), y'] ∈ S) : y' = y ∨ y' = -y := by
+  obtain ⟨v, hv, rfl⟩ := hS.eq_phase_of_half hσ hσ' hy hy' hw hw'
+  rcases (hP v).mp hv with rfl | rfl
+  · left; rw [one_mul]
+  · right; rw [neg_one_mul]
 
 /-- **Golden roots.** Let `(z₀, 1/2, z₂)` be a root with `|z₀|² = g₋`, `|z₂|² = g₊`. The angles
 with `(e₁ ± e₂)/√2` give `Re z₂ = -ε (1 + √5)/8` with `ε = ±1`. For `c = (1 - √5)/4` the reflection
