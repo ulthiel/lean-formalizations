@@ -268,14 +268,23 @@ theorem exists_third {k : ℕ} (hk : 3 ≤ k) (a b : Fin k) : ∃ c, c ≠ a ∧
   have := Finset.card_le_two (a := a) (b := b)
   omega
 
-/-- **Roots and a maximal `V`-frame.** Let `f` be a `V`-frame of size `k ≥ 3` which cannot be
-extended, and suppose that the roots contain no `B₃`-frame. Then every root is orthogonal to all
-`f i`, or it is a multiple of some `f l`, or it lies in the span of `f l, f m` with both
-coordinates of squared norm `1/2`. -/
-theorem root_cases (hR : IsRootSystem J R) {v : ℍ} (hv : IsPureUnit v) {k : ℕ}
-    {f : Fin k → V} (hf : IsVFrame J R v f) (hk : 3 ≤ k)
-    (hmax : ¬ ∃ f' : Fin (k + 1) → V, IsVFrame J R v f') (hno : ¬ HasB3 J R) {x : V}
-    (hx : x ∈ R) :
+/-- **Roots and an orthonormal family.** Let `f` be an orthonormal family of size `k ≥ 3` and
+`x` a root. Suppose that two coordinates of `x` whose squared norms add up to a value strictly
+between `0` and `1` have squared norms adding up to `1/2`, with `Re(xₐ x̄_b) = Re(xₐ v x̄_b) = 0`,
+and that `x` does not have exactly one nonzero coordinate of squared norm `1/2`. Then `x` is
+orthogonal to all `f i`, or it is a multiple of some `f l`, or it lies in the span of `f l, f m`
+with both coordinates of squared norm `1/2`. -/
+theorem root_cases_of (hR : IsRootSystem J R) {v : ℍ} (hv : IsPureUnit v) {k : ℕ}
+    {f : Fin k → V} (horth : ∀ i j, J.qinner (f i) (f j) = if i = j then 1 else 0) (hk : 3 ≤ k)
+    {x : V} (hx : x ∈ R)
+    (hpair₀ : ∀ {a b : Fin k}, a ≠ b →
+      0 < normSq (J.qinner (f a) x) + normSq (J.qinner (f b) x) →
+      normSq (J.qinner (f a) x) + normSq (J.qinner (f b) x) < 1 →
+      normSq (J.qinner (f a) x) + normSq (J.qinner (f b) x) = 1 / 2 ∧
+        (J.qinner (f a) x * star (J.qinner (f b) x)).re = 0 ∧
+        (J.qinner (f a) x * v * star (J.qinner (f b) x)).re = 0)
+    (hext : ∀ l, normSq (J.qinner (f l) x) = 1 / 2 → (∀ i, i ≠ l → J.qinner (f i) x = 0) →
+      False) :
     (∀ i, J.qinner (f i) x = 0) ∨ (fproj J f x = x ∧
       ((∃ l, normSq (J.qinner (f l) x) = 1 ∧ ∀ i, i ≠ l → J.qinner (f i) x = 0) ∨
         ∃ l m, l ≠ m ∧ normSq (J.qinner (f l) x) = 1 / 2 ∧ normSq (J.qinner (f m) x) = 1 / 2 ∧
@@ -283,17 +292,16 @@ theorem root_cases (hR : IsRootSystem J R) {v : ℍ} (hv : IsPureUnit v) {k : �
   set m : Fin k → ℝ := fun i => normSq (J.qinner (f i) x) with hmdef
   have hm0 : ∀ i, 0 ≤ m i := fun i => normSq_nonneg
   have hsum : ∑ i, m i ≤ 1 := by
-    have := sum_normSq_le hf.orth x
+    have := sum_normSq_le horth x
     rwa [hR.norm_eq x hx, one_pow] at this
   have hfix : ∑ i, m i = 1 → fproj J f x = x := fun h => by
-    have := norm_sub_fproj_sq hf.orth x
+    have := norm_sub_fproj_sq horth x
     rw [hR.norm_eq x hx, one_pow, h, sub_self] at this
     exact (sub_eq_zero.mp (norm_eq_zero.mp (pow_eq_zero_iff two_ne_zero |>.mp this))).symm
   have hzero : ∀ i, m i = 0 → J.qinner (f i) x = 0 := fun i h => normSq_eq_zero.mp h
   have hpair : ∀ {a b : Fin k}, a ≠ b → 0 < m a + m b → m a + m b < 1 →
       m a + m b = 1 / 2 ∧ (J.qinner (f a) x * star (J.qinner (f b) x)).re = 0 ∧
-        (J.qinner (f a) x * v * star (J.qinner (f b) x)).re = 0 :=
-    fun h h0 h1 => hf.pair hR hv h hx hno h0 h1
+        (J.qinner (f a) x * v * star (J.qinner (f b) x)).re = 0 := hpair₀
   by_cases hall : ∀ i, m i = 0
   · exact Or.inl fun i => hzero i (hall i)
   right
@@ -335,12 +343,27 @@ theorem root_cases (hR : IsRootSystem J R) {v : ℍ} (hv : IsPureUnit v) {k : �
         exact (false_of_triple hv (xi := J.qinner (f l) x) hml (by linarith [hhalf j hjl])
           (by linarith [hhalf i hil]) hlj.2.1 hlj.2.2 hli.2.1 hli.2.2 hji.2.1 hji.2.2).elim
       · -- one coordinate `1/2`: the frame extends
-        exact (hmax (hf.extend hR hv (by omega) hx l (by linarith [hhalf j hjl])
-          fun i hi => hzero i (by linarith [hhalf i hi, hhalf j hjl]))).elim
+        exact (hext l (by linarith [hhalf j hjl])
+          fun i hi => hzero i (by linarith [hhalf i hi, hhalf j hjl])).elim
   · have hrest : ∀ i, i ≠ l → m i = 0 := fun i hi => by linarith [hle1 i hi, hm0 i]
     have hs : ∑ i, m i = 1 := by
       rw [Finset.sum_eq_single l (fun i _ hi => hrest i hi) (by simp), hl1]
     exact ⟨hfix hs, Or.inl ⟨l, hl1, fun i hi => hzero i (hrest i hi)⟩⟩
+
+/-- **Roots and a maximal `V`-frame.** Let `f` be a `V`-frame of size `k ≥ 3` which cannot be
+extended, and suppose that the roots contain no `B₃`-frame. Then every root is orthogonal to all
+`f i`, or it is a multiple of some `f l`, or it lies in the span of `f l, f m` with both
+coordinates of squared norm `1/2`. -/
+theorem root_cases (hR : IsRootSystem J R) {v : ℍ} (hv : IsPureUnit v) {k : ℕ}
+    {f : Fin k → V} (hf : IsVFrame J R v f) (hk : 3 ≤ k)
+    (hmax : ¬ ∃ f' : Fin (k + 1) → V, IsVFrame J R v f') (hno : ¬ HasB3 J R) {x : V}
+    (hx : x ∈ R) :
+    (∀ i, J.qinner (f i) x = 0) ∨ (fproj J f x = x ∧
+      ((∃ l, normSq (J.qinner (f l) x) = 1 ∧ ∀ i, i ≠ l → J.qinner (f i) x = 0) ∨
+        ∃ l m, l ≠ m ∧ normSq (J.qinner (f l) x) = 1 / 2 ∧ normSq (J.qinner (f m) x) = 1 / 2 ∧
+          ∀ i, i ≠ l → i ≠ m → J.qinner (f i) x = 0)) :=
+  root_cases_of hR hv hf.orth hk hx (fun h h0 h1 => hf.pair hR hv h hx hno h0 h1)
+    fun l hl h0 => hmax (hf.extend hR hv (by omega) hx l hl h0)
 
 end Maximal
 
