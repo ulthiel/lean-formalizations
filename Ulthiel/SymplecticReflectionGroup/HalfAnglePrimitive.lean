@@ -463,6 +463,49 @@ theorem isRootSystem_roots2 [FiniteDimensional ℂ V] {G : Subgroup (V ≃ₗᵢ
     rw [IsAngle, normSq_qinner]
     exact this
 
+/-- **Monomial roots.** Let `G` act primitively with `dim_ℂ V > 4`, and let `f` be an orthonormal
+family of at least two vectors. It is impossible that every root is orthogonal to all `fᵢ`, or a
+multiple of some `fₗ`, or of the form `a fₗ + b fₘ` with `|a|² = |b|² = 1/2`: then the lines
+`ℍ fᵢ` would form a system of imprimitivity. -/
+theorem false_of_monomial_roots [FiniteDimensional ℂ V] {G : Subgroup (V ≃ₗᵢ[ℂ] V)}
+    (hG : IsSymplecticReflectionGroup J G)
+    (hprim : IsPrimitive (linMaps (G : Set (V ≃ₗᵢ[ℂ] V)))) (hV : 4 < finrank ℂ V) {K : ℕ}
+    (hK : 2 ≤ K) {f : Fin K → V} (hf : ∀ i j, J.qinner (f i) (f j) = if i = j then 1 else 0)
+    (hcases : ∀ x ∈ roots2 J G, (∀ i, J.qinner (f i) x = 0) ∨ (fproj J f x = x ∧
+      ((∃ l, normSq (J.qinner (f l) x) = 1 ∧ ∀ i, i ≠ l → J.qinner (f i) x = 0) ∨
+        ∃ l m, l ≠ m ∧ normSq (J.qinner (f l) x) = 1 / 2 ∧ normSq (J.qinner (f m) x) = 1 / 2 ∧
+          ∀ i, i ≠ l → i ≠ m → J.qinner (f i) x = 0))) : False := by
+  set R := roots2 J G
+  have hR := isRootSystem_roots2 hG hprim hV
+  have : Nonempty (Fin K) := ⟨⟨0, by omega⟩⟩
+  have hW : ∀ w, fproj J f w = w := by
+    rcases fproj_eq_or_mixed hG hprim hV hf with h | ⟨x, hx, h0, h1⟩
+    · exact h
+    · exfalso
+      rcases hcases x hx with h | ⟨hfix, -⟩
+      · simp [h] at h0
+      · have := norm_sub_fproj_sq hf x
+        rw [hfix, sub_self, norm_zero, hR.norm_eq x hx] at this
+        linarith
+  have hframe : J.IsFrame f := ⟨orthonormal_frameVec hf, top_le_span_of_fproj hW⟩
+  have hle : G ≤ monomialGroup J f ⊤ ⊤ := by
+    obtain ⟨hfin, hGJ, hgen⟩ := hG
+    rw [← hgen, Subgroup.closure_le]
+    rintro r ⟨hrG, hr⟩
+    have h2 := orderOf_isSymplecticReflection_eq_two hprim hV hGJ hrG hr
+    obtain ⟨a, ha1, hra⟩ := exists_qproj_of_orderOf_eq_two (hGJ r hrG) hr h2
+    have haR : a ∈ R := ⟨ha1, r, hrG, hra⟩
+    rcases hcases a haR with h | ⟨hfix, hc⟩
+    · exfalso
+      have : a = 0 := by rw [← hW a, fproj, fcomb]; simp [h]
+      rw [this, norm_zero] at ha1
+      exact zero_ne_one ha1
+    · exact mem_monomialGroup_of_root (hGJ r hrG) hra hfix hc
+  apply hprim
+  obtain ⟨h1, h2, h3, h4, h5⟩ :=
+    isSystemOfImprimitivity_monomialGroup (K := ⊤) (H := ⊤) hframe (by simp; omega)
+  exact isImprimitive_iff.mpr ⟨_, h1, h2, h3, h4, fun g hg => h5 g (Set.image_mono hle hg)⟩
+
 /-- **Roots at angle `1/2` give a `B₃`-frame.** Let `G` be a symplectic reflection group acting
 primitively on `V` with `dim_ℂ V > 4`. If two roots of reflections of order two have angle
 `1/2`, then the roots contain a `B₃`-frame. -/
@@ -487,35 +530,6 @@ theorem hasB3_of_half [FiniteDimensional ℂ V] {G : Subgroup (V ≃ₗᵢ[ℂ] 
   have hmax : ¬ p (K + 1) := fun h =>
     Nat.findGreatest_is_greatest (Nat.lt_succ_self K) (by have := hbound _ h; omega) h
   have hcases := fun x (hx : x ∈ R) => root_cases hR hv hf hK hmax hno hx
-  -- the `f i` span `V`
-  have : Nonempty (Fin K) := ⟨⟨0, by omega⟩⟩
-  have hW : ∀ w, fproj J f w = w := by
-    rcases fproj_eq_or_mixed hG hprim hV hf.orth with h | ⟨x, hx, h0, h1⟩
-    · exact h
-    · exfalso
-      rcases hcases x hx with h | ⟨hfix, -⟩
-      · simp [h] at h0
-      · have := norm_sub_fproj_sq hf.orth x
-        rw [hfix, sub_self, norm_zero, hR.norm_eq x hx] at this
-        linarith
-  have hframe : J.IsFrame f := ⟨orthonormal_frameVec hf.orth, top_le_span_of_fproj hW⟩
-  -- `G` is monomial
-  have hle : G ≤ monomialGroup J f ⊤ ⊤ := by
-    obtain ⟨hfin, hGJ, hgen⟩ := hG
-    rw [← hgen, Subgroup.closure_le]
-    rintro r ⟨hrG, hr⟩
-    have h2 := orderOf_isSymplecticReflection_eq_two hprim hV hGJ hrG hr
-    obtain ⟨a, ha1, hra⟩ := exists_qproj_of_orderOf_eq_two (hGJ r hrG) hr h2
-    have haR : a ∈ R := ⟨ha1, r, hrG, hra⟩
-    rcases hcases a haR with h | ⟨hfix, hc⟩
-    · exfalso
-      have : a = 0 := by rw [← hW a, fproj, fcomb]; simp [h]
-      rw [this, norm_zero] at ha1
-      exact zero_ne_one ha1
-    · exact mem_monomialGroup_of_root (hGJ r hrG) hra hfix hc
-  apply hprim
-  obtain ⟨h1, h2, h3, h4, h5⟩ :=
-    isSystemOfImprimitivity_monomialGroup (K := ⊤) (H := ⊤) hframe (by simp; omega)
-  exact isImprimitive_iff.mpr ⟨_, h1, h2, h3, h4, fun g hg => h5 g (Set.image_mono hle hg)⟩
+  exact false_of_monomial_roots hG hprim hV (by omega) hf.orth hcases
 
 end SymplecticReflectionGroup

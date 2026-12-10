@@ -544,12 +544,34 @@ theorem exists_ne_of_two_le {k : ℕ} (hk : 2 ≤ k) (l : Fin k) : ∃ m : Fin k
   · exact ⟨⟨1, by omega⟩, fun e => by have := congrArg Fin.val e; simp at this; omega⟩
   · exact ⟨⟨0, by omega⟩, fun e => by have := congrArg Fin.val e; simp at this; omega⟩
 
-/-- **Extending a `V`-frame.** A root with `|⟨fᵢ, x⟩|² = 1/2` and orthogonal to the other `fₗ`
-extends a `V`-frame with at least two vectors. -/
-theorem IsVFrame.extend (hR : IsRootSystem J R) {v : ℍ} (hv : IsPureUnit v) {k : ℕ}
-    {f : Fin k → V} (hf : IsVFrame J R v f) (hk : 2 ≤ k) {x : V} (hx : x ∈ R) (i : Fin k)
+/-- A `B`-frame: orthonormal vectors `fᵢ` with `(fᵢ ± fⱼ)/√2` roots. -/
+structure IsBFrame (J : QuaternionicStructure V) (R : Set V) {k : ℕ} (f : Fin k → V) : Prop where
+  orth : ∀ i j, J.qinner (f i) (f j) = if i = j then 1 else 0
+  plus' : ∀ i j, i ≠ j → J.qsmul isq (f i + f j) ∈ R
+  minus' : ∀ i j, i ≠ j → J.qsmul isq (f i - f j) ∈ R
+
+theorem IsBFrame.qinner_self {k : ℕ} {f : Fin k → V} (hf : IsBFrame J R f) (l : Fin k) :
+    J.qinner (f l) (f l) = 1 := by rw [hf.orth]; simp
+
+theorem IsBFrame.qinner_ne {k : ℕ} {f : Fin k → V} (hf : IsBFrame J R f) {l m : Fin k}
+    (h : l ≠ m) : J.qinner (f l) (f m) = 0 := by rw [hf.orth]; simp [h]
+
+theorem IsBFrame.plus {k : ℕ} {f : Fin k → V} (hf : IsBFrame J R f) {l m : Fin k}
+    (h : l ≠ m) : J.qsmul isq (f l + f m) ∈ R := hf.plus' l m h
+
+theorem IsBFrame.minus {k : ℕ} {f : Fin k → V} (hf : IsBFrame J R f) {l m : Fin k}
+    (h : l ≠ m) : J.qsmul isq (f l - f m) ∈ R := hf.minus' l m h
+
+theorem IsVFrame.toBFrame {v : ℍ} {k : ℕ} {f : Fin k → V} (hf : IsVFrame J R v f) :
+    IsBFrame J R f := ⟨hf.orth, fun _ _ h => hf.plus h, fun _ _ h => hf.minus h⟩
+
+/-- **A new vector for a `B`-frame.** A root with `|⟨fᵢ, x⟩|² = 1/2` and orthogonal to the other
+`fₗ` gives a unit vector `y` orthogonal to all `fₗ` with `(fₗ ± y)/√2` roots. -/
+theorem IsBFrame.exists_extend (hR : IsRootSystem J R) {k : ℕ}
+    {f : Fin k → V} (hf : IsBFrame J R f) (hk : 2 ≤ k) {x : V} (hx : x ∈ R) (i : Fin k)
     (hxi : normSq (J.qinner (f i) x) = 1 / 2) (hxl : ∀ l, l ≠ i → J.qinner (f l) x = 0) :
-    ∃ f' : Fin (k + 1) → V, IsVFrame J R v f' := by
+    ∃ y, (∀ l, J.qinner (f l) y = 0) ∧ J.qinner y y = 1 ∧
+      ∀ l, J.qsmul isq (f l + y) ∈ R ∧ J.qsmul isq (f l - y) ∈ R := by
   obtain ⟨x', hx', c1, c0⟩ := exists_isq_coord hR hx hxi
   have c0' : ∀ l, l ≠ i → J.qinner (f l) x' = 0 := fun l hl => c0 _ (hxl l hl)
   set y := J.qsmul (2 * isq) x' - f i with hydef
@@ -606,6 +628,52 @@ theorem IsVFrame.extend (hR : IsRootSystem J R) {v : ℍ} (hv : IsPureUnit v) {k
         rw [qrefl_swap_left (hf.qinner_self i) hil, hneg, ← sub_eq_add_neg,
           ← sub_eq_add_neg] at e
         rw [← e]; exact hR.qrefl_mem _ (hf.minus (Ne.symm hl)) _ hiy
+  exact ⟨y, hy, hyy, hpm⟩
+
+/-- **Extending a `B`-frame.** -/
+theorem IsBFrame.extend (hR : IsRootSystem J R) {k : ℕ}
+    {f : Fin k → V} (hf : IsBFrame J R f) (hk : 2 ≤ k) {x : V} (hx : x ∈ R) (i : Fin k)
+    (hxi : normSq (J.qinner (f i) x) = 1 / 2) (hxl : ∀ l, l ≠ i → J.qinner (f l) x = 0) :
+    ∃ y, (∀ l, J.qsmul isq (f l + y) ∈ R) ∧ IsBFrame J R (Fin.snoc (α := fun _ => V) f y) := by
+  obtain ⟨y, hy, hyy, hpm⟩ := hf.exists_extend hR hk hx i hxi hxl
+  have hy' : ∀ l, J.qinner y (f l) = 0 := fun l => qinner_ba (hy l)
+  refine ⟨y, fun l => (hpm l).1, ?_⟩
+  have hneg : ∀ a b : V, J.qsmul isq (a - b) ∈ R → J.qsmul isq (b - a) ∈ R := fun a b h => by
+    have := hR.qsmul_mem _ h (-1) (by simp)
+    rwa [← mul_qsmul, neg_one_mul, neg_qsmul, ← qsmul_neg, neg_sub] at this
+  refine ⟨fun a b => ?_, fun a b hab => ?_, fun a b hab => ?_⟩
+  · refine Fin.lastCases ?_ (fun a => ?_) a <;> refine Fin.lastCases ?_ (fun b => ?_) b
+    · simp only [Fin.snoc_last]; simp [hyy]
+    · simp only [Fin.snoc_last, Fin.snoc_castSucc, hy' b]
+      simp [(Fin.castSucc_lt_last b).ne']
+    · simp only [Fin.snoc_last, Fin.snoc_castSucc, hy a]
+      simp [(Fin.castSucc_lt_last a).ne]
+    · simp only [Fin.snoc_castSucc, hf.orth, Fin.castSucc_inj]
+  · revert hab
+    refine Fin.lastCases ?_ (fun a => ?_) a <;> refine Fin.lastCases ?_ (fun b => ?_) b <;>
+      intro hab
+    · exact absurd rfl hab
+    · simp only [Fin.snoc_last, Fin.snoc_castSucc]; rw [add_comm]; exact (hpm b).1
+    · simp only [Fin.snoc_last, Fin.snoc_castSucc]; exact (hpm a).1
+    · simp only [Fin.snoc_castSucc]
+      exact hf.plus fun h => hab (h ▸ rfl)
+  · revert hab
+    refine Fin.lastCases ?_ (fun a => ?_) a <;> refine Fin.lastCases ?_ (fun b => ?_) b <;>
+      intro hab
+    · exact absurd rfl hab
+    · simp only [Fin.snoc_last, Fin.snoc_castSucc]; exact hneg _ _ (hpm b).2
+    · simp only [Fin.snoc_last, Fin.snoc_castSucc]; exact (hpm a).2
+    · simp only [Fin.snoc_castSucc]
+      exact hf.minus fun h => hab (h ▸ rfl)
+
+/-- **Extending a `V`-frame.** A root with `|⟨fᵢ, x⟩|² = 1/2` and orthogonal to the other `fₗ`
+extends a `V`-frame with at least two vectors. -/
+theorem IsVFrame.extend (hR : IsRootSystem J R) {v : ℍ} (hv : IsPureUnit v) {k : ℕ}
+    {f : Fin k → V} (hf : IsVFrame J R v f) (hk : 2 ≤ k) {x : V} (hx : x ∈ R) (i : Fin k)
+    (hxi : normSq (J.qinner (f i) x) = 1 / 2) (hxl : ∀ l, l ≠ i → J.qinner (f l) x = 0) :
+    ∃ f' : Fin (k + 1) → V, IsVFrame J R v f' := by
+  obtain ⟨y, hy, hyy, hpm⟩ := hf.toBFrame.exists_extend hR hk hx i hxi hxl
+  have hy' : ∀ l, J.qinner y (f l) = 0 := fun l => qinner_ba (hy l)
   -- the roots `(fₗ ± v y)/√2`
   have hvv : ∀ l, ∀ u, (u = v ∨ u = -v) → J.qsmul isq (f l + J.qsmul u y) ∈ R := by
     intro l u hu
