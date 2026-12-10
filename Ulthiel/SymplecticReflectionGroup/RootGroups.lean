@@ -128,30 +128,25 @@ theorem qrefl_qsmul {a : V} (q : ℍ) (hq : Quaternion.normSq q = 1) (v : V) :
   simp only [qrefl, qinner_qsmul_left, ← mul_qsmul]
   rw [mul_assoc, mul_assoc, Quaternion.star_mul_self, hq, Quaternion.coe_one, mul_one]
 
-/-- **A set of roots generates a symplectic reflection group.** Let `X` be a set of unit vectors
-that are unit multiples of the vectors of a finite set `X₀ ⊆ X`; suppose that `X₀` spans `V` and
-is stable under the reflections in its vectors. Then the reflections in the vectors of `X`
-generate a symplectic reflection group, and the vectors of `X` are roots of reflections of order
-two in it. -/
-theorem isSymplecticReflectionGroup_reflClosure [FiniteDimensional ℂ V] {X X₀ : Set V}
-    (hX₀ : X₀.Finite) (hX₀X : X₀ ⊆ X) (hnorm : ∀ a ∈ X, ‖a‖ = 1)
-    (hunit : ∀ a ∈ X, ∃ q : ℍ, Quaternion.normSq q = 1 ∧ J.qsmul q a ∈ X₀)
-    (hrefl : ∀ a ∈ X₀, ∀ b ∈ X₀, qrefl J a b ∈ X₀) (hspan : span ℂ X₀ = ⊤) :
+/-- **Groups from roots.** Let `X` be a set of unit vectors and `Y` a finite spanning set which
+the reflections in the vectors of `X` map into itself. Then these reflections generate a
+symplectic reflection group, and the vectors of `X` are roots of reflections of order two in it. -/
+theorem isSymplecticReflectionGroup_reflClosure_of_mapsTo [FiniteDimensional ℂ V] {X Y : Set V}
+    (hnorm : ∀ a ∈ X, ‖a‖ = 1) (hY : Y.Finite) (hspan : span ℂ Y = ⊤)
+    (hmaps : ∀ a ∈ X, ∀ y ∈ Y, qrefl J a y ∈ Y) :
     IsSymplecticReflectionGroup J (reflClosure J X) ∧ X ⊆ roots2 J (reflClosure J X) := by
   set W := reflClosure J X
   have hgen : ∀ g ∈ {g : V ≃ₗᵢ[ℂ] V | ∃ a ∈ X, ∀ v, g v = qrefl J a v},
-      ∃ a, ∃ ha : a ∈ X₀, g = qreflIso J (hnorm a (hX₀X ha)) := by
+      ∃ a, ∃ ha : a ∈ X, g = qreflIso J (hnorm a ha) := by
     rintro g ⟨a, ha, hga⟩
-    obtain ⟨q, hq, hqa⟩ := hunit a ha
-    refine ⟨_, hqa, LinearIsometryEquiv.ext fun v => ?_⟩
-    rw [hga, qreflIso_apply, qrefl_qsmul q hq]
+    exact ⟨a, ha, LinearIsometryEquiv.ext fun v => by rw [hga, qreflIso_apply]⟩
   refine ⟨⟨?_, ?_, ?_⟩, fun a ha => ⟨hnorm a ha, qreflIso J (hnorm a ha),
     Subgroup.subset_closure ⟨a, ha, qreflIso_apply _⟩, fun v => by
       rw [qreflIso_apply, qrefl_eq_sub_qproj]⟩⟩
-  · refine ComplexReflectionGroup.finite_closure_of_mapsTo hX₀ hspan ?_
+  · refine ComplexReflectionGroup.finite_closure_of_mapsTo hY hspan ?_
     intro g hg x hx
     obtain ⟨a, ha, rfl⟩ := hgen g hg
-    rw [qreflIso_apply]; exact hrefl a ha x hx
+    rw [qreflIso_apply]; exact hmaps a ha x hx
   · intro g hg
     have : W ≤ centralizerJ J := (Subgroup.closure_le _).mpr fun g ⟨a, _, hga⟩ x => by
       rw [hga, hga, qrefl_map]
@@ -161,6 +156,19 @@ theorem isSymplecticReflectionGroup_reflClosure [FiniteDimensional ℂ V] {X X�
         ?_⟩)
     obtain ⟨a, ha, rfl⟩ := hgen g hg
     exact isSymplecticReflection_qreflIso _
+
+/-- **Groups from roots, closed version.** Let `X` be a set of unit vectors, and let a finite
+subset `X₀` contain a unit multiple of every vector of `X`, span `V` and be stable under the
+reflections in its vectors. Then the reflections in the vectors of `X` generate a symplectic
+reflection group, and the vectors of `X` are roots of reflections of order two in it. -/
+theorem isSymplecticReflectionGroup_reflClosure [FiniteDimensional ℂ V] {X X₀ : Set V}
+    (hX₀ : X₀.Finite) (hnorm : ∀ a ∈ X, ‖a‖ = 1)
+    (hunit : ∀ a ∈ X, ∃ q : ℍ, Quaternion.normSq q = 1 ∧ J.qsmul q a ∈ X₀)
+    (hrefl : ∀ a ∈ X₀, ∀ b ∈ X₀, qrefl J a b ∈ X₀) (hspan : span ℂ X₀ = ⊤) :
+    IsSymplecticReflectionGroup J (reflClosure J X) ∧ X ⊆ roots2 J (reflClosure J X) := by
+  refine isSymplecticReflectionGroup_reflClosure_of_mapsTo hnorm hX₀ hspan fun a ha y hy => ?_
+  obtain ⟨q, hq, hqa⟩ := hunit a ha
+  rw [← qrefl_qsmul q hq]; exact hrefl _ hqa y hy
 
 /-- **Irreducibility.** Let `X` be a set of unit vectors containing an orthonormal frame `f`
 spanning `V` and a vector `p` with `⟨fᵢ, p⟩ ≠ 0` for all `i`. Then the reflections in the vectors

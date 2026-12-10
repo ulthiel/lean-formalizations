@@ -174,7 +174,7 @@ theorem isSymplecticReflectionGroup_tSet {f : Fin 4 → V}
     IsSymplecticReflectionGroup J (reflClosure J (fcomb J f '' tSet)) ∧
       fcomb J f '' tSet ⊆ roots2 J (reflClosure J (fcomb J f '' tSet)) := by
   refine isSymplecticReflectionGroup_reflClosure (X₀ := fcomb J f '' tFin)
-    (finite_tFin.image _) (Set.image_mono tFin_subset) ?_ ?_ ?_ ?_
+    (finite_tFin.image _) ?_ ?_ ?_ ?_
   · rintro _ ⟨w, hw, rfl⟩; exact norm_fcomb_of_mem_tSet hf hw
   · rintro _ ⟨w, hw, rfl⟩
     obtain ⟨q, hq, hmem⟩ := exists_lsmul_mem_tFin hw

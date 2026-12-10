@@ -113,6 +113,9 @@ public import Ulthiel.SymplecticReflectionGroup.TSystemFrame
 public import Ulthiel.SymplecticReflectionGroup.PrimitiveRoots
 public import Ulthiel.SymplecticReflectionGroup.RootGroups
 public import Ulthiel.SymplecticReflectionGroup.TSystemGroup
+public import Ulthiel.SymplecticReflectionGroup.IntegralRoots
+public import Ulthiel.SymplecticReflectionGroup.HurwitzLattice
+public import Ulthiel.SymplecticReflectionGroup.S3Group
 public import Ulthiel.TensorCategory.Center
 public import Ulthiel.TensorCategory.CenterAbelian
 public import Ulthiel.TensorCategory.CenterAlgorithm
