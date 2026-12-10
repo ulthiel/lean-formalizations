@@ -98,6 +98,7 @@ public import Ulthiel.SymplecticReflectionGroup.CoordS3
 public import Ulthiel.SymplecticReflectionGroup.CoordFour
 public import Ulthiel.SymplecticReflectionGroup.CoordS2
 public import Ulthiel.SymplecticReflectionGroup.CoordOcta
+public import Ulthiel.SymplecticReflectionGroup.CoordThree
 public import Ulthiel.TensorCategory.Center
 public import Ulthiel.TensorCategory.CenterAbelian
 public import Ulthiel.TensorCategory.CenterAlgorithm

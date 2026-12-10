@@ -66,13 +66,6 @@ theorem x0v_sub (c g : ℍ) (r : ℝ) : (fun i => x0v c i - 2 * (r : ℍ) * x0v 
   simp only [x0v, dv, coe_mul_eq_smul, two_coe]
   fin_cases i <;> ext <;> simp [qI, qJ, qK] <;> ring
 
-theorem IsCoordSystem.perm_mem {k : ℕ} {S : Set (Fin k → ℍ)} (hS : IsCoordSystem k S)
-    {w : Fin k → ℍ} (hw : w ∈ S) (σ : Equiv.Perm (Fin k)) : (fun i => w (σ i)) ∈ S := by
-  induction σ using Equiv.Perm.swap_induction_on generalizing w with
-  | one => simpa using hw
-  | swap_mul f x y _ ih =>
-    exact ih (w := fun j => w (Equiv.swap x y j)) (hS.swap_mem hw x y)
-
 /-- The four real coordinates of a quaternion. -/
 def qcomp (c : ℍ) : Fin 4 → ℝ := ![c.re, c.imI, c.imJ, c.imK]
 

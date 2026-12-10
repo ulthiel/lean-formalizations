@@ -166,6 +166,14 @@ theorem IsCoordSystem.diag_re {w : Fin k → ℍ} (hw : w ∈ S) {l m : Fin k} (
   rw [mul_neg, neg_mul, Quaternion.re_neg, ← sub_eq_add_neg] at h2
   exact quarter_pm_cases (key u hu) h2
 
+/-- Permuting the coordinates of a root gives a root. -/
+theorem IsCoordSystem.perm_mem {w : Fin k → ℍ} (hw : w ∈ S) (σ : Equiv.Perm (Fin k)) :
+    (fun i => w (σ i)) ∈ S := by
+  induction σ using Equiv.Perm.swap_induction_on generalizing w with
+  | one => simpa using hw
+  | swap_mul f x y _ ih =>
+    exact ih (w := fun j => w (Equiv.swap x y j)) (hS.swap_mem hw x y)
+
 /-- **Roots with four nonzero coordinates.** For `k = 4`, a root without zero coordinates has
 `|wᵢ|² = 1/4` for all `i`. -/
 theorem IsCoordSystem.quarter_of_ne_zero (hk : k = 4) {w : Fin k → ℍ} (hw : w ∈ S)
