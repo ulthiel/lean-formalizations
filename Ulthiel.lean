@@ -113,6 +113,7 @@ public import Ulthiel.TensorCategory.CenterAlgorithm
 public import Ulthiel.TensorCategory.CenterCertificate
 public import Ulthiel.TensorCategory.CenterDimension
 public import Ulthiel.TensorCategory.CenterModular
+public import Ulthiel.TensorCategory.CenterOfModular
 public import Ulthiel.TensorCategory.CenterPivotal
 public import Ulthiel.TensorCategory.CenterRigid
 public import Ulthiel.TensorCategory.CenterSemisimple

@@ -240,3 +240,109 @@ field, by the theorem in the section on scalar extension, and for a fusion categ
     is equivalent to the invertibility of the S-matrix [bruguieres2013center; Remark 3.4](@cite).
     The coend is formalized, see [The center](Center.md), but not its Hopf algebra structure or
     this pairing.
+
+## The center of a nondegenerate category
+
+Let $\mathcal C$ be a braided pivotal fusion category. Two objects $X$ and $Y$ *centralize* each
+other if $c_{Y,X}\circ c_{X,Y}=\operatorname{id}_{X\otimes Y}$ [EGNO; Definition 8.20.1](@cite). An
+object is *transparent* if it centralizes every object.
+
+**Theorem.** If the trace pairing of $\mathcal C$ is nondegenerate, every transparent simple object
+is isomorphic to $\mathbf 1$.
+
+```lean-decl
+TensorCategory.IsTransparent
+TensorCategory.iso_unit_of_isTransparent
+```
+
+```result
+source: EGNO
+item: Definition 8.20.1
+status: formalized
+
+Objects that centralize each other; transparent objects centralize every object.
+```
+
+```result
+source: EGNO
+item: Theorem 8.20.7
+status: formalized with changes
+
+A nondegenerate braided fusion category has no transparent simple objects other than $\mathbf 1$.
+```
+
+Let $X$ be simple and transparent, and let $d\in k$ be its left dimension. For every endomorphism
+$h$ of an object $W$ the double braiding of $X$ and $W$ is the identity, so the pairing of
+$[\operatorname{id}_X]$ with $[h]$ is $\operatorname{Tr}(\operatorname{id}_X\otimes h)=d\operatorname{Tr}(h)$,
+which is the pairing of $d[\operatorname{id}_{\mathbf 1}]$ with $[h]$. So
+$[\operatorname{id}_X]-d[\operatorname{id}_{\mathbf 1}]$ lies in the radical of the trace pairing and is
+zero. The classes of the identities of non-isomorphic simple objects are
+linearly independent, so $X\cong\mathbf 1$.
+
+The braiding defines two kinds of central objects. With our convention for half-braidings, see
+[The center](Center.md), $X\mapsto(X,c_{X,-})$ is a braided functor
+$\mathcal C\to\mathcal Z(\mathcal C)$, and $X\mapsto(X,c_{-,X}^{-1})$ is a braided functor
+$\mathcal C^{\mathrm{rev}}\to\mathcal Z(\mathcal C)$. After inverting half-braidings these are the
+two functors of [EGNO; Proposition 8.6.1](@cite).
+
+**Theorem.** Let $\mathcal C$ be a braided pivotal fusion category with simple objects $X_i$,
+nondegenerate trace pairing and $\dim(\mathcal C)\neq0$. Then the central objects
+```math
+(X_i,c_{X_i,-})\otimes(X_j,c_{-,X_j}^{-1})
+```
+are simple and pairwise non-isomorphic, and every simple object of $\mathcal Z(\mathcal C)$ is
+isomorphic to one of them. This holds in particular for a modular category with
+$\dim(\mathcal C)\neq0$, and in characteristic zero for every modular category.
+
+```lean-decl
+TensorCategory.ModularCenter.obj
+TensorCategory.ModularCenter.center_simples
+TensorCategory.ModularCenter.center_simples_of_isModular
+TensorCategory.ModularCenter.center_simples_of_charZero
+```
+
+```result
+source: EGNO
+item: Proposition 8.20.12
+status: formalized with changes
+
+The functor $\mathcal C\boxtimes\mathcal C^{\mathrm{rev}}\to\mathcal Z(\mathcal C)$ of a nondegenerate
+category is bijective on simple objects.
+```
+
+We check the conditions of the certificate in [The center](Center.md).
+
+1. Let $P$ be a central object whose half-braiding is the braiding and $Q$ one whose half-braiding is
+   the reverse braiding. Then every morphism $f\colon P\to Q$ of $\mathcal Z(\mathcal C)$ satisfies
+   $(c_{U,Q}\circ c_{Q,U})\circ(f\otimes\operatorname{id}_U)=f\otimes\operatorname{id}_U$. If the
+   composite of $f$ with a projection $Q\to X_i$ is nonzero, it is split epi, and then $X_i$ is
+   transparent. So $X_i\cong\mathbf 1$, and $f$ factors through the summands of $Q$ isomorphic to
+   $\mathbf 1$.
+2. By duality in $\mathcal Z(\mathcal C)$,
+   $\operatorname{Hom}(A\otimes B,A'\otimes B')\cong\operatorname{Hom}(A'^*\otimes A,B'\otimes B^*)$.
+   For the objects of the theorem, $A'^*\otimes A$ has the braiding and $B'\otimes B^*$ the reverse
+   braiding as half-braiding. By 1 the dimension of the Hom-space is at most
+   $\dim\operatorname{Hom}(X_k^*\otimes X_i,\mathbf 1)\cdot\dim\operatorname{Hom}(\mathbf 1,X_l\otimes X_j^*)
+   =\delta_{ik}\delta_{jl}$. The endomorphism spaces are nonzero; they contain the composite of
+   evaluation and coevaluation.
+3. $\sum_l[F(I(X_l)):X_l]=\sum_{j,l}\dim\operatorname{Hom}(X_l\otimes X_j,X_j\otimes X_l)
+   =\sum_{i,j,m}[X_i\otimes X_j:X_m]^2$, using the braiding $X_l\otimes X_j\cong X_j\otimes X_l$.
+
+```lean-decl
+TensorCategory.ModularCenter.hom_transparent
+TensorCategory.ModularCenter.eq_sum_unit
+TensorCategory.ModularCenter.homEquiv
+TensorCategory.ModularCenter.sum_mult_sq
+```
+
+!!! note "Comparison with the literature"
+    [EGNO; Proposition 8.20.12](@citet) is stated over an algebraically closed field, with
+    nondegeneracy defined by the matrix $\tilde S$ [EGNO; Definition 8.19.2](@cite), and says
+    that the functor $\mathcal C\boxtimes\mathcal C^{\mathrm{rev}}\to\mathcal Z(\mathcal C)$ is an
+    equivalence. We prove only the statement on simple objects, and we assume
+    $\dim(\mathcal C)\neq0$, which the certificate needs. EGNO deduce the proposition from
+    [EGNO; Theorem 8.20.7](@cite), that $\mathcal C$ is nondegenerate if and only if it has no
+    transparent simple objects other than $\mathbf 1$, and from
+    $\operatorname{FPdim}(\mathcal Z(\mathcal C))=\operatorname{FPdim}(\mathcal C)^2$. Of
+    Theorem 8.20.7 we prove only the direction that is needed. The count of Frobenius–Perron
+    dimensions is replaced by the count of multiplicities in 3.
