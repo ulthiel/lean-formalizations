@@ -183,8 +183,9 @@ theorem isSymplecticReflectionGroup_s2Set {f : Fin 4 → V}
   isSymplecticReflectionGroup_of_integral (O := hurwitzRing) hf hspan (finite_hurwitzRing 4)
     (p := qbasis 2) (isHurwitz_qbasis 2) (by simp [qbasis, qJ, QuaternionicStructure.snd,
       Complex.ext_iff]) (normSq_qb 2) (fun i => Or.inl ⟨i, rfl⟩) (fun _ hb => sum_normSq_s3Base hb)
-    (fun _ ha _ hc => isHurwitz_s3Base ha hc) fun _ hw =>
-      exists_unit_mem_s3Base (s2Set_subset_s3Set hw)
+    (fun _ ha _ hc => isHurwitz_s3Base ha hc) fun _ hw => by
+      obtain ⟨q, hq, h⟩ := exists_unit_mem_s3Base (s2Set_subset_s3Set hw)
+      exact ReflGen.of_lsmul_mem hq h
 
 end Group
 

@@ -73,6 +73,91 @@ theorem crefl_mem_intUnits (hBO : ∀ a ∈ B, ∀ c ∈ B, 2 * cinner c a ∈ O
   rw [two_cinner_crefl]
   exact O.sub_mem (hy.2 c hc) (O.mul_mem (hy.2 a haB) (hBO a haB c hc))
 
+/-! ### Closing under reflections -/
+
+theorem crefl_sub_smul (a u c : Fin k → ℍ) (β : ℍ) :
+    crefl a (fun i => u i - β * c i) = fun i => crefl a u i - β * crefl a c i := by
+  have h : cinner a (fun i => u i - β * c i) = cinner a u - β * cinner a c := by
+    simp only [cinner, sub_mul, Finset.sum_sub_distrib, Finset.mul_sum, mul_assoc]
+  funext i
+  simp only [crefl, h]
+  have : (2 : ℍ) * β = β * 2 := (Commute.ofNat_left 2 β).eq
+  rw [mul_sub, sub_mul, ← mul_assoc 2 β, this]
+  noncomm_ring
+
+/-- **Conjugate reflections.** For a unit vector `a`, the reflection in `s_a(c)` is
+`s_a s_c s_a`. -/
+theorem crefl_crefl_conj {a : Fin k → ℍ} (ha : ∑ i, normSq (a i) = 1) (c y : Fin k → ℍ) :
+    crefl (crefl a c) y = crefl a (crefl c (crefl a y)) := by
+  have ha' : cinner a a = 1 := by rw [cinner_self_eq_coe, ha, Quaternion.coe_one]
+  have e : cinner c (crefl a y) = cinner (crefl a c) y := by
+    rw [← cinner_crefl_crefl ha c (crefl a y), crefl_crefl ha']
+  rw [show crefl c (crefl a y) = fun i => crefl a y i - (2 * cinner c (crefl a y)) * c i from
+      funext fun i => by rw [crefl, mul_assoc], crefl_sub_smul, crefl_crefl ha', e]
+  funext i; rw [crefl, mul_assoc]
+
+theorem crefl_lsmul {a : Fin k → ℍ} {q : ℍ} (hq : normSq q = 1) (y : Fin k → ℍ) :
+    crefl (fun i => q * a i) y = crefl a y := by
+  have h : cinner (fun i => q * a i) y = cinner a y * star q := by
+    simp only [cinner, star_mul, Finset.sum_mul, mul_assoc]
+  funext i
+  simp only [crefl, h]
+  rw [mul_assoc, mul_assoc, ← mul_assoc (star q), star_mul_self, hq, Quaternion.coe_one, one_mul,
+    mul_assoc]
+
+/-- The vectors obtained from `B` by unit multiples and reflections in vectors already obtained. -/
+inductive ReflGen (B : Set (Fin k → ℍ)) : (Fin k → ℍ) → Prop
+  | base {b} : b ∈ B → ReflGen B b
+  | lsmul {w} (q : ℍ) : normSq q = 1 → ReflGen B w → ReflGen B (fun i => q * w i)
+  | refl {a c} : ReflGen B a → ReflGen B c → ReflGen B (crefl a c)
+
+theorem ReflGen.mapsTo (hBnorm : ∀ b ∈ B, ∑ i, normSq (b i) = 1)
+    (hBO : ∀ a ∈ B, ∀ c ∈ B, 2 * cinner c a ∈ O) {w : Fin k → ℍ} (hw : ReflGen B w) :
+    ∑ i, normSq (w i) = 1 ∧ ∀ y ∈ intUnits O B, crefl w y ∈ intUnits O B := by
+  induction hw with
+  | base hb => exact ⟨hBnorm _ hb, fun y hy => crefl_mem_intUnits hBO hb (hBnorm _ hb) hy⟩
+  | lsmul q hq _ ih =>
+    refine ⟨?_, fun y hy => ?_⟩
+    · simp only [map_mul, hq, one_mul]; exact ih.1
+    · rw [crefl_lsmul hq]; exact ih.2 y hy
+  | refl _ _ iha ihc =>
+    refine ⟨by rw [sum_normSq_crefl iha.1]; exact ihc.1, fun y hy => ?_⟩
+    rw [crefl_crefl_conj iha.1]
+    exact iha.2 _ (ihc.2 _ (iha.2 y hy))
+
+theorem crefl_cbasis (i : Fin k) (w : Fin k → ℍ) :
+    crefl (cbasis i) w = fun j => if j = i then -w j else w j := by
+  funext j
+  rw [crefl, cinner_cbasis]
+  by_cases hj : j = i
+  · subst hj; simp [cbasis]; noncomm_ring
+  · simp [cbasis, hj]
+
+/-- Sign changes of coordinates preserve `ReflGen B` if `B` contains the coordinate vectors. -/
+theorem ReflGen.signs (hB : ∀ i, cbasis i ∈ B) {w : Fin k → ℍ} (hw : ReflGen B w)
+    {w' : Fin k → ℍ} (h : ∀ j, w' j = w j ∨ w' j = -w j) : ReflGen B w' := by
+  suffices H : ∀ s : Finset (Fin k), ∀ w' : Fin k → ℍ, (∀ j, w' j = w j ∨ w' j = -w j) →
+      (∀ j ∉ s, w' j = w j) → ReflGen B w' from H Finset.univ w' h (by simp)
+  intro s
+  induction s using Finset.induction_on with
+  | empty =>
+    intro w' _ h0
+    convert hw using 1; funext j; exact h0 j (by simp)
+  | insert i s _ ih =>
+    intro w' h1 h2
+    have hw'' : ReflGen B (fun j => if j = i then w j else w' j) := by
+      refine ih _ (fun j => ?_) (fun j hj => ?_)
+      · by_cases hj : j = i
+        · simp [hj]
+        · simpa [hj] using h1 j
+      · by_cases hji : j = i
+        · simp [hji]
+        · simpa [hji] using h2 j (by simp [hji, hj])
+    rcases h1 i with hi' | hi'
+    · convert hw'' using 1; funext j; by_cases hj : j = i <;> simp [hj, hi']
+    · convert ReflGen.refl (ReflGen.base (hB i)) hw'' using 1
+      rw [crefl_cbasis]; funext j; by_cases hj : j = i <;> simp [hj, hi']
+
 /-! ### Transport to `V` -/
 
 section Group
@@ -111,8 +196,9 @@ variable [FiniteDimensional ℂ V]
 
 /-- **Groups from integral roots.** Let `O` be a subring of `ℍ` containing a unit `p ∉ ℂ` with only
 finitely many elements of norm at most `4`, and let `B` be a set of unit vectors containing the
-coordinate vectors with `2 ⟨c, a⟩ ∈ O` for all `a, c ∈ B`. Let `X` be a set of vectors each of
-which has a unit multiple in `B`, and `f` an orthonormal frame spanning `V`. Then the reflections
+coordinate vectors with `2 ⟨c, a⟩ ∈ O` for all `a, c ∈ B`. Let `X` be a set of vectors obtained
+from `B` by unit multiples and reflections (`SymplecticReflectionGroup.ReflGen`), and `f` an
+orthonormal frame spanning `V`. Then the reflections
 in the vectors with coordinates in `X` generate a symplectic reflection group, and these vectors
 are roots of reflections of order two in it. -/
 theorem isSymplecticReflectionGroup_of_integral
@@ -121,22 +207,16 @@ theorem isSymplecticReflectionGroup_of_integral
     (hp : QuaternionicStructure.snd p ≠ 0) (hp1 : normSq p = 1)
     (hB : ∀ i, cbasis i ∈ B) (hBnorm : ∀ b ∈ B, ∑ i, normSq (b i) = 1)
     (hBO : ∀ a ∈ B, ∀ c ∈ B, 2 * cinner c a ∈ O) {X : Set (Fin k → ℍ)}
-    (hX : ∀ w ∈ X, ∃ q : ℍ, normSq q = 1 ∧ (fun i => q * w i) ∈ B) :
+    (hX : ∀ w ∈ X, ReflGen B w) :
     IsSymplecticReflectionGroup J (reflClosure J (fcomb J f '' X)) ∧
       fcomb J f '' X ⊆ roots2 J (reflClosure J (fcomb J f '' X)) := by
   have hBY : ∀ b ∈ B, b ∈ intUnits O B := fun b hb => ⟨hBnorm b hb, fun c hc => hBO b hb c hc⟩
   refine isSymplecticReflectionGroup_reflClosure_of_mapsTo (Y := fcomb J f '' intUnits O B) ?_
     ((finite_intUnits hO hB).image _) (span_fcomb_eq_top hspan hp (fun i => hBY _ (hB i)) ?_) ?_
   · rintro _ ⟨w, hw, rfl⟩
-    obtain ⟨q, hq, hqw⟩ := hX w hw
-    have h1 : ‖J.qsmul q (fcomb J f w)‖ = 1 := by
-      rw [qsmul_fcomb]
-      have := norm_fcomb_sq hf (fun i => q * w i)
-      rw [hBnorm _ hqw] at this
-      nlinarith [norm_nonneg (fcomb J f fun i => q * w i)]
-    have hq1 : ‖q‖ = 1 := by
-      rw [normSq_eq_norm_mul_self] at hq; nlinarith [norm_nonneg q]
-    rwa [norm_qsmul, hq1, one_mul] at h1
+    have := norm_fcomb_sq hf w
+    rw [((hX w hw).mapsTo hBnorm hBO).1] at this
+    nlinarith [norm_nonneg (fcomb J f w)]
   · intro i
     refine ⟨?_, fun c hc => ?_⟩
     · refine Eq.trans (Finset.sum_congr rfl fun j _ => ?_) (hBnorm _ (hB i))
@@ -147,9 +227,15 @@ theorem isSymplecticReflectionGroup_of_integral
         (Commute.ofNat_right p 2).eq.symm, mul_assoc]
       exact O.mul_mem hpO (hBO _ (hB i) c hc)
   · rintro _ ⟨w, hw, rfl⟩ _ ⟨y, hy, rfl⟩
-    obtain ⟨q, hq, hqw⟩ := hX w hw
-    rw [← qrefl_qsmul q hq, qsmul_fcomb, qrefl_fcomb hf]
-    exact ⟨_, crefl_mem_intUnits hBO hqw (hBnorm _ hqw) hy, rfl⟩
+    rw [qrefl_fcomb hf]
+    exact ⟨_, ((hX w hw).mapsTo hBnorm hBO).2 y hy, rfl⟩
+
+/-- A vector with a unit multiple in `B` is obtained from `B`. -/
+theorem ReflGen.of_lsmul_mem {B : Set (Fin k → ℍ)} {w : Fin k → ℍ} {q : ℍ} (hq : normSq q = 1)
+    (hw : (fun i => q * w i) ∈ B) : ReflGen B w := by
+  have h := ReflGen.lsmul (star q) (by rw [normSq_star, hq]) (ReflGen.base hw)
+  have hqq : star q * q = 1 := by rw [star_mul_self, hq, Quaternion.coe_one]
+  convert h using 1; funext i; rw [← mul_assoc, hqq, one_mul]
 
 end Group
 

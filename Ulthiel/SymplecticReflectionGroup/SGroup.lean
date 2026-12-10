@@ -141,9 +141,7 @@ theorem isSymplecticReflectionGroup_sSet {f : Fin 4 → V}
       Complex.ext_iff]) (normSq_qb 2) (fun i => Or.inl ⟨i, rfl⟩) (fun _ hb => sum_normSq_sBase hb)
     (fun _ ha _ hc => isHurwitz_sBase ha hc) fun w hw => ?_
   obtain ⟨q, hq, b, hb, rfl⟩ := hw
-  refine ⟨star q, by rw [normSq_star, hq], ?_⟩
-  have hqq : star q * q = 1 := by rw [star_mul_self, hq, Quaternion.coe_one]
-  convert hb using 1; funext j; rw [← mul_assoc, hqq, one_mul]
+  exact ReflGen.lsmul q hq (ReflGen.base hb)
 
 end Group
 
