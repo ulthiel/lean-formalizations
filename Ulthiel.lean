@@ -102,6 +102,7 @@ public import Ulthiel.SymplecticReflectionGroup.CoordThree
 public import Ulthiel.SymplecticReflectionGroup.CoordQ
 public import Ulthiel.SymplecticReflectionGroup.CoordR
 public import Ulthiel.SymplecticReflectionGroup.CoordClass
+public import Ulthiel.SymplecticReflectionGroup.GoldenFrame
 public import Ulthiel.TensorCategory.Center
 public import Ulthiel.TensorCategory.CenterAbelian
 public import Ulthiel.TensorCategory.CenterAlgorithm
