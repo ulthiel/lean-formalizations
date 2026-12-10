@@ -399,6 +399,20 @@ theorem frame4_cases {x : V} (hx : x ∈ R) :
 
 end Frame4
 
+/-- A root with trace strictly between `0` and `1` with respect to a real `H₃` gives a root with
+trace `3/4`. -/
+theorem IsH3.exists_three_quarter (hH : IsH3 J R e) (hR : IsRootSystem J R)
+    (hno : ∀ a ∈ R, ∀ b ∈ R, normSq (J.qinner a b) ≠ 1 / 2) {z : V} (hz : z ∈ R)
+    (h0 : 0 < (formOf J e z).tr) (h1 : (formOf J e z).tr < 1) :
+    ∃ w ∈ R, (formOf J e w).tr = 3 / 4 := by
+  obtain ⟨w, hw, hw3, -⟩ : ∃ y ∈ R, (formOf J e y).tr = 3 / 4 ∧
+      ∀ u, (∀ j, J.qinner u (e j) = 0) → J.qinner u z = 0 → J.qinner u y = 0 := by
+    rcases (hH.form hR hno hz).cases with ⟨ha, hb, hc⟩ | h | h | h | h
+    · simp only [Sym3.tr, ha, hb, hc] at h0; norm_num at h0
+    · rw [hH.tr_of_hasOne hR hz h] at h1; norm_num at h1
+    all_goals exact hH.exists_threeq hR hz (by tauto)
+  exact ⟨w, hw, hw3⟩
+
 /-- **An orthonormal frame of four roots.** If some root has trace strictly between `0` and `1`
 with respect to a real `H₃`, then there are four orthonormal roots such that every root lies in
 their span or is orthogonal to them. -/
@@ -407,12 +421,7 @@ theorem IsH3.exists_frame4 (hH : IsH3 J R e) (hR : IsRootSystem J R)
     (h0 : 0 < (formOf J e z).tr) (h1 : (formOf J e z).tr < 1) :
     ∃ f : Fin 4 → V, (∀ i j, J.qinner (f i) (f j) = if i = j then 1 else 0) ∧ (∀ i, f i ∈ R) ∧
       ∀ x ∈ R, ∑ i, normSq (J.qinner (f i) x) = 0 ∨ ∑ i, normSq (J.qinner (f i) x) = 1 := by
-  obtain ⟨w, hw, hw3, -⟩ : ∃ y ∈ R, (formOf J e y).tr = 3 / 4 ∧
-      ∀ u, (∀ j, J.qinner u (e j) = 0) → J.qinner u z = 0 → J.qinner u y = 0 := by
-    rcases (hH.form hR hno hz).cases with ⟨ha, hb, hc⟩ | h | h | h | h
-    · simp only [Sym3.tr, ha, hb, hc] at h0; norm_num at h0
-    · rw [hH.tr_of_hasOne hR hz h] at h1; norm_num at h1
-    all_goals exact hH.exists_threeq hR hz (by tauto)
+  obtain ⟨w, hw, hw3⟩ := hH.exists_three_quarter hR hno hz h0 h1
   obtain ⟨he₄, he₄o, hwe⟩ := hH.fourth hR hw hw3
   refine ⟨frame4 e _, frame4_orth hH hR he₄ he₄o, frame4_mem hH he₄, fun x hx => ?_⟩
   rw [sum_frame4]
@@ -423,13 +432,14 @@ theorem IsH3.exists_frame4 (hH : IsH3 J R e) (hR : IsRootSystem J R)
 variable [FiniteDimensional ℂ V] {G : Subgroup (V ≃ₗᵢ[ℂ] V)}
 
 open End UnitaryGroup in
-/-- **A real `H₃` forces rank four.** Let `G` be a symplectic reflection group acting primitively
-on `V` with `dim_ℂ V > 4`, such that no two roots of reflections of order two have the squared
-angle `1/2`. If these roots contain a real `H₃`, then `dim_ℂ V = 8`. -/
-theorem finrank_eq_eight_of_isH3 (hG : IsSymplecticReflectionGroup J G)
+/-- **A mixed root.** Let `G` be a symplectic reflection group acting primitively on `V` with
+`dim_ℂ V > 4`, such that no two roots of reflections of order two have the squared angle `1/2`.
+If these roots contain a real `H₃`, then some root has trace strictly between `0` and `1`. -/
+theorem IsH3.exists_mixed (hG : IsSymplecticReflectionGroup J G)
     (hprim : IsPrimitive (linMaps (G : Set (V ≃ₗᵢ[ℂ] V)))) (hV : 4 < finrank ℂ V)
     (hno : ∀ a ∈ roots2 J G, ∀ b ∈ roots2 J G, normSq (J.qinner a b) ≠ 1 / 2)
-    (hH : IsH3 J (roots2 J G) e) : finrank ℂ V = 8 := by
+    (hH : IsH3 J (roots2 J G) e) :
+    ∃ z ∈ roots2 J G, 0 < (formOf J e z).tr ∧ (formOf J e z).tr < 1 := by
   have hR := isRootSystem_roots2 hG hprim hV
   rcases fproj_eq_or_mixed hG hprim hV hH.orth with hspan | ⟨z, hz, h0, h1⟩
   · -- every root lies on a line of `H₃`, so the coordinates are complex
@@ -447,13 +457,25 @@ theorem finrank_eq_eight_of_isH3 (hG : IsSymplecticReflectionGroup J G)
     rw [hsx, h3v, qinner_fcomb hH.orth]
     fin_cases i <;> simp [IsCx]
   · rw [← tr_formOf] at h0 h1
-    obtain ⟨f, hf, -, hcases⟩ := hH.exists_frame4 hR hno hz h0 h1
-    have hle : 8 ≤ finrank ℂ V := by simpa using card_le_finrank hf
-    rcases fproj_eq_or_mixed hG hprim hV hf with hspan | ⟨x, hx, h0, h1⟩
-    · have := finrank_le_of_fproj hspan
-      simp only [Fintype.card_fin] at this
-      omega
-    · rcases hcases x hx with h | h <;> linarith
+    exact ⟨z, hz, h0, h1⟩
+
+open End UnitaryGroup in
+/-- **A real `H₃` forces rank four.** Let `G` be a symplectic reflection group acting primitively
+on `V` with `dim_ℂ V > 4`, such that no two roots of reflections of order two have the squared
+angle `1/2`. If these roots contain a real `H₃`, then `dim_ℂ V = 8`. -/
+theorem finrank_eq_eight_of_isH3 (hG : IsSymplecticReflectionGroup J G)
+    (hprim : IsPrimitive (linMaps (G : Set (V ≃ₗᵢ[ℂ] V)))) (hV : 4 < finrank ℂ V)
+    (hno : ∀ a ∈ roots2 J G, ∀ b ∈ roots2 J G, normSq (J.qinner a b) ≠ 1 / 2)
+    (hH : IsH3 J (roots2 J G) e) : finrank ℂ V = 8 := by
+  have hR := isRootSystem_roots2 hG hprim hV
+  obtain ⟨z, hz, h0, h1⟩ := hH.exists_mixed hG hprim hV hno
+  obtain ⟨f, hf, -, hcases⟩ := hH.exists_frame4 hR hno hz h0 h1
+  have hle : 8 ≤ finrank ℂ V := by simpa using card_le_finrank hf
+  rcases fproj_eq_or_mixed hG hprim hV hf with hspan | ⟨x, hx, h0, h1⟩
+  · have := finrank_le_of_fproj hspan
+    simp only [Fintype.card_fin] at this
+    omega
+  · rcases hcases x hx with h | h <;> linarith
 
 open End UnitaryGroup in
 /-- **Golden roots force rank four.** Let `G` be a symplectic reflection group acting primitively

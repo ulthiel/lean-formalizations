@@ -109,6 +109,7 @@ public import Ulthiel.SymplecticReflectionGroup.GoldenImpure
 public import Ulthiel.SymplecticReflectionGroup.GoldenFour
 public import Ulthiel.SymplecticReflectionGroup.TSystemBasic
 public import Ulthiel.SymplecticReflectionGroup.TSystemCoord
+public import Ulthiel.SymplecticReflectionGroup.TSystemFrame
 public import Ulthiel.TensorCategory.Center
 public import Ulthiel.TensorCategory.CenterAbelian
 public import Ulthiel.TensorCategory.CenterAlgorithm
