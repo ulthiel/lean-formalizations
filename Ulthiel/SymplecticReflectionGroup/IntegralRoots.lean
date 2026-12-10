@@ -111,11 +111,20 @@ inductive ReflGen (B : Set (Fin k → ℍ)) : (Fin k → ℍ) → Prop
   | lsmul {w} (q : ℍ) : normSq q = 1 → ReflGen B w → ReflGen B (fun i => q * w i)
   | refl {a c} : ReflGen B a → ReflGen B c → ReflGen B (crefl a c)
 
-theorem ReflGen.mapsTo (hBnorm : ∀ b ∈ B, ∑ i, normSq (b i) = 1)
-    (hBO : ∀ a ∈ B, ∀ c ∈ B, 2 * cinner c a ∈ O) {w : Fin k → ℍ} (hw : ReflGen B w) :
-    ∑ i, normSq (w i) = 1 ∧ ∀ y ∈ intUnits O B, crefl w y ∈ intUnits O B := by
+theorem ReflGen.mono {B' : Set (Fin k → ℍ)} (h : B ⊆ B') {w : Fin k → ℍ} (hw : ReflGen B w) :
+    ReflGen B' w := by
   induction hw with
-  | base hb => exact ⟨hBnorm _ hb, fun y hy => crefl_mem_intUnits hBO hb (hBnorm _ hb) hy⟩
+  | base hb => exact .base (h hb)
+  | lsmul q hq _ ih => exact .lsmul q hq ih
+  | refl _ _ iha ihc => exact .refl iha ihc
+
+/-- If the reflections in the vectors of `B` map a set `Y` into itself, so do the reflections in
+all vectors obtained from `B`. -/
+theorem ReflGen.mapsTo' {Y : Set (Fin k → ℍ)}
+    (hbase : ∀ b ∈ B, ∑ i, normSq (b i) = 1 ∧ ∀ y ∈ Y, crefl b y ∈ Y) {w : Fin k → ℍ}
+    (hw : ReflGen B w) : ∑ i, normSq (w i) = 1 ∧ ∀ y ∈ Y, crefl w y ∈ Y := by
+  induction hw with
+  | base hb => exact hbase _ hb
   | lsmul q hq _ ih =>
     refine ⟨?_, fun y hy => ?_⟩
     · simp only [map_mul, hq, one_mul]; exact ih.1
@@ -124,6 +133,11 @@ theorem ReflGen.mapsTo (hBnorm : ∀ b ∈ B, ∑ i, normSq (b i) = 1)
     refine ⟨by rw [sum_normSq_crefl iha.1]; exact ihc.1, fun y hy => ?_⟩
     rw [crefl_crefl_conj iha.1]
     exact iha.2 _ (ihc.2 _ (iha.2 y hy))
+
+theorem ReflGen.mapsTo (hBnorm : ∀ b ∈ B, ∑ i, normSq (b i) = 1)
+    (hBO : ∀ a ∈ B, ∀ c ∈ B, 2 * cinner c a ∈ O) {w : Fin k → ℍ} (hw : ReflGen B w) :
+    ∑ i, normSq (w i) = 1 ∧ ∀ y ∈ intUnits O B, crefl w y ∈ intUnits O B :=
+  hw.mapsTo' fun _ hb => ⟨hBnorm _ hb, fun _ hy => crefl_mem_intUnits hBO hb (hBnorm _ hb) hy⟩
 
 theorem crefl_cbasis (i : Fin k) (w : Fin k → ℍ) :
     crefl (cbasis i) w = fun j => if j = i then -w j else w j := by
@@ -194,6 +208,29 @@ theorem span_fcomb_eq_top (hspan : ∀ v, fproj J f v = v) {Y : Set (Fin k → �
 
 variable [FiniteDimensional ℂ V]
 
+/-- **Groups from coordinates.** Let `f` be an orthonormal frame spanning `V` and `Y` a finite set
+of coordinate vectors containing the `eᵢ` and the `p eᵢ` for a quaternion `p ∉ ℂ`. If the
+reflections in the vectors of `B` map `Y` into itself, then the reflections in the vectors with
+coordinates in a set `X` of vectors obtained from `B` generate a symplectic reflection group, and
+these vectors are roots of reflections of order two in it. -/
+theorem isSymplecticReflectionGroup_of_reflGen
+    (hf : ∀ i j, J.qinner (f i) (f j) = if i = j then 1 else 0) (hspan : ∀ v, fproj J f v = v)
+    {Y : Set (Fin k → ℍ)} (hY : Y.Finite) {p : ℍ} (hp : QuaternionicStructure.snd p ≠ 0)
+    (hYb : ∀ i, cbasis i ∈ Y) (hYp : ∀ i, (fun j => p * cbasis i j) ∈ Y)
+    (hbase : ∀ b ∈ B, ∑ i, normSq (b i) = 1 ∧ ∀ y ∈ Y, crefl b y ∈ Y) {X : Set (Fin k → ℍ)}
+    (hX : ∀ w ∈ X, ReflGen B w) :
+    IsSymplecticReflectionGroup J (reflClosure J (fcomb J f '' X)) ∧
+      fcomb J f '' X ⊆ roots2 J (reflClosure J (fcomb J f '' X)) := by
+  refine isSymplecticReflectionGroup_reflClosure_of_mapsTo (Y := fcomb J f '' Y) ?_
+    (hY.image _) (span_fcomb_eq_top hspan hp hYb hYp) ?_
+  · rintro _ ⟨w, hw, rfl⟩
+    have := norm_fcomb_sq hf w
+    rw [((hX w hw).mapsTo' hbase).1] at this
+    nlinarith [norm_nonneg (fcomb J f w)]
+  · rintro _ ⟨w, hw, rfl⟩ _ ⟨y, hy, rfl⟩
+    rw [qrefl_fcomb hf]
+    exact ⟨_, ((hX w hw).mapsTo' hbase).2 y hy, rfl⟩
+
 /-- **Groups from integral roots.** Let `O` be a subring of `ℍ` containing a unit `p ∉ ℂ` with only
 finitely many elements of norm at most `4`, and let `B` be a set of unit vectors containing the
 coordinate vectors with `2 ⟨c, a⟩ ∈ O` for all `a, c ∈ B`. Let `X` be a set of vectors obtained
@@ -211,24 +248,16 @@ theorem isSymplecticReflectionGroup_of_integral
     IsSymplecticReflectionGroup J (reflClosure J (fcomb J f '' X)) ∧
       fcomb J f '' X ⊆ roots2 J (reflClosure J (fcomb J f '' X)) := by
   have hBY : ∀ b ∈ B, b ∈ intUnits O B := fun b hb => ⟨hBnorm b hb, fun c hc => hBO b hb c hc⟩
-  refine isSymplecticReflectionGroup_reflClosure_of_mapsTo (Y := fcomb J f '' intUnits O B) ?_
-    ((finite_intUnits hO hB).image _) (span_fcomb_eq_top hspan hp (fun i => hBY _ (hB i)) ?_) ?_
-  · rintro _ ⟨w, hw, rfl⟩
-    have := norm_fcomb_sq hf w
-    rw [((hX w hw).mapsTo hBnorm hBO).1] at this
-    nlinarith [norm_nonneg (fcomb J f w)]
-  · intro i
-    refine ⟨?_, fun c hc => ?_⟩
-    · refine Eq.trans (Finset.sum_congr rfl fun j _ => ?_) (hBnorm _ (hB i))
-      show normSq (p * cbasis i j) = _
-      rw [map_mul, hp1, one_mul]
-    · rw [show cinner c (fun j => p * cbasis i j) = p * cinner c (cbasis i) by
-          simp only [cinner, Finset.mul_sum, mul_assoc], ← mul_assoc,
-        (Commute.ofNat_right p 2).eq.symm, mul_assoc]
-      exact O.mul_mem hpO (hBO _ (hB i) c hc)
-  · rintro _ ⟨w, hw, rfl⟩ _ ⟨y, hy, rfl⟩
-    rw [qrefl_fcomb hf]
-    exact ⟨_, ((hX w hw).mapsTo hBnorm hBO).2 y hy, rfl⟩
+  refine isSymplecticReflectionGroup_of_reflGen hf hspan (finite_intUnits hO hB) hp
+    (fun i => hBY _ (hB i)) (fun i => ⟨?_, fun c hc => ?_⟩)
+    (fun _ hb => ⟨hBnorm _ hb, fun _ hy => crefl_mem_intUnits hBO hb (hBnorm _ hb) hy⟩) hX
+  · refine Eq.trans (Finset.sum_congr rfl fun j _ => ?_) (hBnorm _ (hB i))
+    show normSq (p * cbasis i j) = _
+    rw [map_mul, hp1, one_mul]
+  · rw [show cinner c (fun j => p * cbasis i j) = p * cinner c (cbasis i) by
+        simp only [cinner, Finset.mul_sum, mul_assoc], ← mul_assoc,
+      (Commute.ofNat_right p 2).eq.symm, mul_assoc]
+    exact O.mul_mem hpO (hBO _ (hB i) c hc)
 
 /-- A vector with a unit multiple in `B` is obtained from `B`. -/
 theorem ReflGen.of_lsmul_mem {B : Set (Fin k → ℍ)} {w : Fin k → ℍ} {q : ℍ} (hq : normSq q = 1)

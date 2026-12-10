@@ -120,6 +120,8 @@ public import Ulthiel.SymplecticReflectionGroup.SGroup
 public import Ulthiel.SymplecticReflectionGroup.S2Group
 public import Ulthiel.SymplecticReflectionGroup.UGroup
 public import Ulthiel.SymplecticReflectionGroup.QGroup
+public import Ulthiel.SymplecticReflectionGroup.GaloisRoots
+public import Ulthiel.SymplecticReflectionGroup.RGroup
 public import Ulthiel.TensorCategory.Center
 public import Ulthiel.TensorCategory.CenterAbelian
 public import Ulthiel.TensorCategory.CenterAlgorithm

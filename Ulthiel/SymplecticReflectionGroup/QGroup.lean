@@ -12,8 +12,8 @@ respect to `O`, the frame vectors, the vectors `w (eₗ + u eₘ)` with `w = (1 
 `u ∈ {±1, ±i}`, and the vector `(1/2, 1/2, y₀)` with `y₀ = (1 + i + √6 j)/4` have integral doubled
 inner products. The reflections in the vectors `(eₗ + u eₘ)/√2` permute the coordinates and multiply
 them by phases; they carry `(1/2, 1/2, y₀)` to all vectors of the third kind of the system `Q` of
-[Coh80, Table II]. Hence the reflections in the vectors of `Q` generate a symplectic reflection group
-(`SymplecticReflectionGroup.isSymplecticReflectionGroup_qSet`).
+[Coh80, Table II]. Hence the reflections in the vectors of `Q` generate a symplectic reflection
+group (`SymplecticReflectionGroup.isSymplecticReflectionGroup_qSet`).
 -/
 
 @[expose] public section
@@ -145,20 +145,25 @@ theorem wq_comm {z : ℍ} (hz : IsCplx z) : wq * z = z * wq := by
 /-! ### The vectors -/
 
 /-- `w (eₗ + u eₘ)` in `ℍ³`. -/
-noncomputable def pw3 (l m : Fin 3) (u : ℍ) : Fin 3 → ℍ := fun j => wq * (cbasis l j + u * cbasis m j)
+noncomputable def pw3 (l m : Fin 3) (u : ℍ) : Fin 3 → ℍ :=
+  fun j => wq * (cbasis l j + u * cbasis m j)
 
 /-- The vector `(1/2, 1/2, y₀)`. -/
 noncomputable def t0 : Fin 3 → ℍ := ![((1 / 2 : ℝ) : ℍ), ((1 / 2 : ℝ) : ℍ), qy]
 
-/-- The vectors from which the lines of `Q` are obtained. -/
-def qBase : Set (Fin 3 → ℍ) :=
-  {w | (∃ i, w = cbasis i) ∨ (∃ l m u, l ≠ m ∧ u ∈ phC4 ∧ w = pw3 l m u) ∨ w = t0}
+/-- The vectors `eᵢ`, `w (eₗ + u eₘ)` with `u ∈ P`, and `(1/2, 1/2, y₀)`. -/
+def cBase (P : Set ℍ) (y₀ : ℍ) : Set (Fin 3 → ℍ) :=
+  {w | (∃ i, w = cbasis i) ∨ (∃ l m u, l ≠ m ∧ u ∈ P ∧ w = pw3 l m u) ∨
+    w = ![((1 / 2 : ℝ) : ℍ), ((1 / 2 : ℝ) : ℍ), y₀]}
 
-theorem sum_normSq_qBase {w : Fin 3 → ℍ} (hw : w ∈ qBase) : ∑ i, normSq (w i) = 1 := by
+/-- The vectors from which the lines of `Q` are obtained. -/
+noncomputable abbrev qBase : Set (Fin 3 → ℍ) := cBase phC4 qy
+
+theorem sum_normSq_cBase {P : Set ℍ} {y₀ : ℍ} (hP : ∀ u ∈ P, normSq u = 1)
+    (hy₀ : normSq y₀ = 1 / 2) {w : Fin 3 → ℍ} (hw : w ∈ cBase P y₀) : ∑ i, normSq (w i) = 1 := by
   rcases hw with ⟨i, rfl⟩ | ⟨l, m, u, hlm, hu, rfl⟩ | rfl
   · rw [Finset.sum_eq_single i (fun j _ hj => by simp [cbasis, hj]) (by simp)]; simp [cbasis]
-  · have hu1 : normSq u = 1 := by
-      rcases hu with rfl | rfl | rfl | rfl <;> simp [qI, normSq_def']
+  · have hu1 : normSq u = 1 := hP u hu
     have : ∀ j, normSq (pw3 l m u j) =
         (if j = l then 1 / 2 else 0) + (if j = m then 1 / 2 else 0) := by
       intro j
@@ -170,8 +175,12 @@ theorem sum_normSq_qBase {w : Fin 3 → ℍ} (hw : w ∈ qBase) : ∑ i, normSq 
     simp only [this, Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
     norm_num
   · rw [Fin.sum_univ_three]
-    show normSq ((1 / 2 : ℝ) : ℍ) + normSq ((1 / 2 : ℝ) : ℍ) + normSq qy = 1
-    rw [normSq_coe, normSq_qy]; norm_num
+    show normSq ((1 / 2 : ℝ) : ℍ) + normSq ((1 / 2 : ℝ) : ℍ) + normSq y₀ = 1
+    rw [normSq_coe, hy₀]; norm_num
+
+theorem sum_normSq_qBase {w : Fin 3 → ℍ} (hw : w ∈ qBase) : ∑ i, normSq (w i) = 1 :=
+  sum_normSq_cBase (fun u hu => by rcases hu with rfl | rfl | rfl | rfl <;> simp [qI, normSq_def'])
+    normSq_qy hw
 
 theorem two_mul_coord_qBase {w : Fin 3 → ℍ} (hw : w ∈ qBase) (j : Fin 3) : 2 * w j ∈ qOrder := by
   rcases hw with ⟨i, rfl⟩ | ⟨l, m, u, -, hu, rfl⟩ | rfl
@@ -345,16 +354,26 @@ theorem ReflGen.perm (hswap : ∀ l m : Fin k, l ≠ m → ReflGen B (pv l m (-1
 
 end Moves
 
-/-! ### The lines of `Q` -/
+/-! ### The lines from the base vectors -/
 
-theorem cbasis_mem_qBase (i : Fin 3) : cbasis i ∈ qBase := Or.inl ⟨i, rfl⟩
+/-- A group of unit quaternions containing `-1` whose elements square to `±1`. -/
+structure IsPhaseGroup (P : Set ℍ) : Prop where
+  one_mem : 1 ∈ P
+  neg_one_mem : -1 ∈ P
+  normSq_eq : ∀ v ∈ P, normSq v = 1
+  sq : ∀ v ∈ P, v * v = 1 ∨ v * v = -1
+  star_mem : ∀ v ∈ P, star v ∈ P
+  mul_mem : ∀ u ∈ P, ∀ v ∈ P, u * v ∈ P
 
-theorem phC4_facts {v : ℍ} (hv : v ∈ phC4) :
-    normSq v = 1 ∧ v * star v = 1 ∧ (v * v = 1 ∨ v * v = -1) := by
-  rcases hv with rfl | rfl | rfl | rfl <;> refine ⟨?_, ?_, ?_⟩ <;>
-    simp [qI, normSq_def', Quaternion.ext_iff]
+variable {P : Set ℍ} {y₀ : ℍ}
 
-theorem pv_reflGen {l m : Fin 3} (hlm : l ≠ m) {u : ℍ} (hu : u ∈ phC4) : ReflGen qBase (pv l m u) := by
+theorem IsPhaseGroup.mul_star (hP : IsPhaseGroup P) {v : ℍ} (hv : v ∈ P) : v * star v = 1 := by
+  rw [self_mul_star, hP.normSq_eq v hv, Quaternion.coe_one]
+
+theorem cbasis_mem_cBase (i : Fin 3) : cbasis i ∈ cBase P y₀ := Or.inl ⟨i, rfl⟩
+
+theorem pv_reflGen {l m : Fin 3} (hlm : l ≠ m) {u : ℍ} (hu : u ∈ P) :
+    ReflGen (cBase P y₀) (pv l m u) := by
   set s : ℍ := ((Real.sqrt 2 : ℝ) : ℍ) * wq
   have hs : normSq s = 1 := by
     rw [map_mul, normSq_coe, normSq_wq, Real.sq_sqrt (by norm_num)]; norm_num
@@ -364,29 +383,24 @@ theorem pv_reflGen {l m : Fin 3} (hlm : l ≠ m) {u : ℍ} (hu : u ∈ phC4) : R
   refine ReflGen.of_lsmul_mem hs (Or.inr (Or.inl ⟨l, m, u, hlm, hu, funext fun j => ?_⟩))
   rw [pv, pw3, mul_assoc isq u, ← mul_add, ← mul_assoc, hsi]
 
-theorem star_mem_phC4 {v : ℍ} (hv : v ∈ phC4) : star v ∈ phC4 := by
-  rcases hv with rfl | rfl | rfl | rfl <;> simp [phC4, qI, Quaternion.ext_iff]
-
-theorem mul_mem_phC4 {u v : ℍ} (hu : u ∈ phC4) (hv : v ∈ phC4) : u * v ∈ phC4 := by
-  rcases hu with rfl | rfl | rfl | rfl <;> rcases hv with rfl | rfl | rfl | rfl <;>
-    simp [phC4, qI, Quaternion.ext_iff]
-
 /-- The vectors `(1/2, u/2, v y₀ ū)` are obtained from `(1/2, 1/2, y₀)`. -/
-theorem base_reflGen {u v : ℍ} (hu : u ∈ phC4) (hv : v ∈ phC4) :
-    ReflGen qBase ![((1 / 2 : ℝ) : ℍ), ((1 / 2 : ℝ) : ℍ) * u, v * qy * star u] := by
-  obtain ⟨hv1, hvv, hv2⟩ := phC4_facts hv
+theorem base_reflGen (hP : IsPhaseGroup P) {u v : ℍ} (hu : u ∈ P) (hv : v ∈ P) :
+    ReflGen (cBase P y₀) ![((1 / 2 : ℝ) : ℍ), ((1 / 2 : ℝ) : ℍ) * u, v * y₀ * star u] := by
+  have hv1 := hP.normSq_eq v hv
+  have hvv := hP.mul_star hv
   have hvv' : ∀ x, v * (star v * x) = x := fun x => by rw [← mul_assoc, hvv, one_mul]
-  have hsv := star_mem_phC4 hv
-  have hd : star v * star v * u ∈ phC4 := mul_mem_phC4 (mul_mem_phC4 hsv hsv) hu
-  have h1 := ReflGen.refl (pv_reflGen (l := 0) (m := 1) (by decide) (Or.inl rfl))
+  have hsv := hP.star_mem v hv
+  have hd : star v * star v * u ∈ P := hP.mul_mem _ (hP.mul_mem _ hsv _ hsv) _ hu
+  have h1 := ReflGen.refl (pv_reflGen (l := 0) (m := 1) (by decide) hP.one_mem)
     (ReflGen.refl (pv_reflGen (l := 0) (m := 1) (by decide) hsv)
-      (ReflGen.base (Or.inr (Or.inr rfl) : t0 ∈ qBase)))
-  rw [crefl_pv_one_pv (by decide) (phC4_facts hsv).1] at h1
-  have h2 := ReflGen.refl (pv_reflGen (l := 1) (m := 2) (by decide) (Or.inl rfl))
+      (ReflGen.base (Or.inr (Or.inr rfl) :
+        ![((1 / 2 : ℝ) : ℍ), ((1 / 2 : ℝ) : ℍ), y₀] ∈ cBase P y₀)))
+  rw [crefl_pv_one_pv (by decide) (hP.normSq_eq _ hsv)] at h1
+  have h2 := ReflGen.refl (pv_reflGen (l := 1) (m := 2) (by decide) hP.one_mem)
     (ReflGen.refl (pv_reflGen (l := 1) (m := 2) (by decide) hd) h1)
-  rw [crefl_pv_one_pv (by decide) (phC4_facts hd).1] at h2
+  rw [crefl_pv_one_pv (by decide) (hP.normSq_eq _ hd)] at h2
   have h3 := ReflGen.lsmul v hv1 h2
-  refine ReflGen.signs cbasis_mem_qBase h3 fun j => ?_
+  refine ReflGen.signs cbasis_mem_cBase h3 fun j => ?_
   fin_cases j
   · left
     show ((1 / 2 : ℝ) : ℍ) = v * (((1 / 2 : ℝ) : ℍ) * star v)
@@ -396,21 +410,33 @@ theorem base_reflGen {u v : ℍ} (hu : u ∈ phC4) (hv : v ∈ phC4) :
     show ((1 / 2 : ℝ) : ℍ) * u = v * (((1 / 2 : ℝ) : ℍ) * star (star v) * (star v * star v * u))
     simp only [Quaternion.coe_mul_eq_smul, smul_mul_assoc, mul_smul_comm, star_star, mul_assoc,
       hvv']
-  · show v * qy * star u = v * (qy * star (star v * star v * u)) ∨
-      v * qy * star u = -(v * (qy * star (star v * star v * u)))
-    have e : v * (qy * star (star v * star v * u)) = v * qy * star u * (v * v) := by
+  · show v * y₀ * star u = v * (y₀ * star (star v * star v * u)) ∨
+      v * y₀ * star u = -(v * (y₀ * star (star v * star v * u)))
+    have e : v * (y₀ * star (star v * star v * u)) = v * y₀ * star u * (v * v) := by
       simp only [star_mul, star_star]; noncomm_ring
     rw [e]
-    rcases hv2 with h | h
+    rcases hP.sq v hv with h | h
     · left; rw [h, mul_one]
     · right; rw [h, mul_neg_one, neg_neg]
 
-theorem reflGen_of_mem_qSet {w : Fin 3 → ℍ} (hw : w ∈ qSet) : ReflGen qBase w := by
+/-- **The lines of `coordSet3 P y₀` are obtained from the base vectors.** -/
+theorem reflGen_of_mem_coordSet3 (hP : IsPhaseGroup P) {w : Fin 3 → ℍ}
+    (hw : w ∈ coordSet3 P y₀) : ReflGen (cBase P y₀) w := by
   obtain ⟨q, hq, ⟨i, rfl⟩ | ⟨l, m, u, hlm, hu, rfl⟩ | ⟨σ, u, hu, v, hv, rfl⟩⟩ := hw
-  · exact ReflGen.lsmul q hq (ReflGen.base (cbasis_mem_qBase i))
+  · exact ReflGen.lsmul q hq (ReflGen.base (cbasis_mem_cBase i))
   · exact ReflGen.lsmul q hq (pv_reflGen hlm hu)
-  · exact ReflGen.lsmul q hq (ReflGen.perm (fun l m hlm => pv_reflGen hlm (Or.inr (Or.inl rfl)))
-      σ (base_reflGen hu hv))
+  · exact ReflGen.lsmul q hq (ReflGen.perm (fun l m hlm => pv_reflGen hlm hP.neg_one_mem)
+      σ (base_reflGen hP hu hv))
+
+theorem isPhaseGroup_phC4 : IsPhaseGroup phC4 where
+  one_mem := Or.inl rfl
+  neg_one_mem := Or.inr (Or.inl rfl)
+  normSq_eq v hv := by rcases hv with rfl | rfl | rfl | rfl <;> simp [qI, normSq_def']
+  sq v hv := by rcases hv with rfl | rfl | rfl | rfl <;> simp [qI, Quaternion.ext_iff]
+  star_mem v hv := by rcases hv with rfl | rfl | rfl | rfl <;> simp [phC4, qI, Quaternion.ext_iff]
+  mul_mem u hu v hv := by
+    rcases hu with rfl | rfl | rfl | rfl <;> rcases hv with rfl | rfl | rfl | rfl <;>
+      simp [phC4, qI, Quaternion.ext_iff]
 
 section Group
 
@@ -426,8 +452,10 @@ theorem isSymplecticReflectionGroup_qSet {f : Fin 3 → V}
       fcomb J f '' qSet ⊆ roots2 J (reflClosure J (fcomb J f '' qSet)) := by
   have h6 : Real.sqrt 6 ≠ 0 := by positivity
   refine isSymplecticReflectionGroup_of_integral (O := qOrder) hf hspan (finite_qOrder 4)
-    (p := qint 0 0 1 0) (qint_mem 0 0 1 0) ?_ ?_ cbasis_mem_qBase (fun _ hb => sum_normSq_qBase hb)
-    (fun _ ha _ hc => two_cinner_qBase ha hc) fun _ hw => reflGen_of_mem_qSet hw
+    (p := qint 0 0 1 0) (qint_mem 0 0 1 0) ?_ ?_ cbasis_mem_cBase
+    (fun _ hb => sum_normSq_qBase hb)
+    (fun _ ha _ hc => two_cinner_qBase ha hc) fun _ hw =>
+      reflGen_of_mem_coordSet3 isPhaseGroup_phC4 hw
   · simp [qint, QuaternionicStructure.snd, Complex.ext_iff, h6]
   · rw [normSq_def']; simp only [qint]; push_cast; ring_nf; rw [sqrt6_sq]; norm_num
 
