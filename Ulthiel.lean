@@ -91,6 +91,11 @@ public import Ulthiel.SymplecticReflectionGroup.HalfAngle
 public import Ulthiel.SymplecticReflectionGroup.HalfAnglePrimitive
 public import Ulthiel.SymplecticReflectionGroup.FrameArith
 public import Ulthiel.SymplecticReflectionGroup.FrameRoots
+public import Ulthiel.SymplecticReflectionGroup.FrameCoords
+public import Ulthiel.SymplecticReflectionGroup.CoordPhases
+public import Ulthiel.SymplecticReflectionGroup.CoordRoots
+public import Ulthiel.SymplecticReflectionGroup.CoordS3
+public import Ulthiel.SymplecticReflectionGroup.CoordFour
 public import Ulthiel.TensorCategory.Center
 public import Ulthiel.TensorCategory.CenterAbelian
 public import Ulthiel.TensorCategory.CenterAlgorithm

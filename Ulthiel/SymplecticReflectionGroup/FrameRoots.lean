@@ -4,11 +4,12 @@ public import Ulthiel.SymplecticReflectionGroup.HalfAnglePrimitive
 public import Ulthiel.SymplecticReflectionGroup.FrameArith
 
 /-!
-# Roots at angle `1/2`: the dimension bound
+# Roots at angle `1/2`: a spanning `B`-frame
 
 Let `G` be a primitive symplectic reflection group on `V` with `dim_ℂ V > 4`, and suppose that
 two of its roots have angle `1/2`. By `SymplecticReflectionGroup.hasB3_of_half` the roots contain
-a `B₃`-frame. This file shows `dim_ℂ V ≤ 8` (`SymplecticReflectionGroup.finrank_le_eight`).
+a `B₃`-frame. This file shows that a maximal `B`-frame of roots has three or four vectors and
+spans `V`; in particular `dim_ℂ V ≤ 8` (`SymplecticReflectionGroup.finrank_le_eight`).
 
 The tool is the following observation. Let `f` be an orthonormal family of roots and `x` a root
 with coordinates `xᵢ = ⟨fᵢ, x⟩`. For a finite set `S` of indices, the product of the reflections
@@ -16,7 +17,7 @@ in the `fᵢ`, `i ∈ S`, maps `x` to `x - 2 ∑_{i ∈ S} xᵢ fᵢ`, whose inn
 real number `1 - 2 ∑_{i ∈ S} |xᵢ|²`. So the square of this number is an angle
 (`SymplecticReflectionGroup.isAngle_partial`).
 
-Take a maximal `B`-frame of roots `f₁, …, f_k`, so `k ≥ 3`. Since also `(xₗ ± xⱼ)/√2` are
+Take a maximal `B`-frame of roots `f₀, …, f_{k-1}`, so `k ≥ 3`. Since also `(xₗ ± xⱼ)/√2` are
 coordinates of `x` with respect to roots, a coordinate next to a zero coordinate has squared norm
 `0, 1/2` or `1`. If every coordinate of every root is of this form, maximality leaves only roots
 orthogonal to the frame, multiples of an `fₗ` and roots `a fₗ + b fₘ` with `|a|² = |b|² = 1/2`;
@@ -26,12 +27,12 @@ coordinates are nonzero, and the arithmetic of `SymplecticReflectionGroup.false_
 the span `W` of the frame unless `k = 3` and all its coordinates have squared norm `1/4`
 (`SymplecticReflectionGroup.IsBFrame.trichotomy`).
 
-For such a root `z`, the vector `e = 2(z - P z)`, with `P` the projection to `W`, is a root
-orthogonal to `W`. For two such roots `z, z'` the components orthogonal to `W` are not
-orthogonal (`SymplecticReflectionGroup.false_of_compat`): otherwise the reflection of `z'` in `z`
-and in a sign change of `z` gives two values of `⟨z, z'⟩` whose difference has squared norm
-`1/16`, while both must vanish. It follows that every root lies in `W ⊕ ℍe` or is orthogonal to
-it (`SymplecticReflectionGroup.perp_line`). Since no root is mixed, `W ⊕ ℍe = V`.
+Such a root `z` does not exist. By the diagonal roots, with `zᵢ = ⟨fᵢ, z⟩`, `Re(z₀ z̄₂)` is `0` or `±1/4`. In the
+second case `z₂ = ±z₀`, and the reflection of `(f₀ ± f₂)/√2` in `z` is a root whose only nonzero
+coordinate is the middle one, of squared norm `1/2`; it would extend the frame. In the first
+case three reflections in `f₀`, `(f₀ + f₂)/√2` and `f₁` produce such a root as well
+(`SymplecticReflectionGroup.false_of_mixed`). Hence every root lies in `W` or is orthogonal to
+it, and `W = V` (`SymplecticReflectionGroup.exists_bFrame_of_half`).
 -/
 
 @[expose] public section
@@ -42,37 +43,19 @@ open scoped InnerProductSpace ComplexConjugate
 namespace SymplecticReflectionGroup
 
 
-/-- If `m` and `m/4` are angles, then `m ∈ {0, 1}`. -/
-theorem quarter_cases {m : ℝ} (hm : IsAngle m) (h4 : IsAngle (m / 4)) : m = 0 ∨ m = 1 := by
+/-- If `1/4 + t` and `1/4 - t` are angles, then `t ∈ {0, ±1/4}`. -/
+theorem quarter_pm_cases {t : ℝ} (h1 : IsAngle (1 / 4 + t)) (h2 : IsAngle (1 / 4 - t)) :
+    t = 0 ∨ t = 1 / 4 ∨ t = -1 / 4 := by
   have h5 := sqrt5_sq
   have hl := sqrt5_lo
   have hh := sqrt5_hi
-  rcases isAngle_cases hm with rfl | rfl | rfl | rfl | rfl | rfl <;>
+  rcases isAngle_cases h1 with h | h | h | h | h | h <;>
+  rcases isAngle_cases h2 with h' | h' | h' | h' | h' | h' <;>
   first
-  | (left; rfl) | (right; rfl)
-  | (exfalso; rcases isAngle_cases h4 with h | h | h | h | h | h <;> nlinarith)
+  | (left; linarith) | (right; left; linarith) | (right; right; linarith)
 
-theorem two_ne_zero' : (2 : ℍ) ≠ 0 := fun h => by
-  have := congrArg (fun q : ℍ => q.re) h
-  rw [two_eq_coe, Quaternion.re_coe] at this
-  norm_num at this
-
-theorem normSq_sum_three_le {t : Fin 3 → ℍ} (ht : ∀ i, normSq (t i) = 1 / 16) :
-    normSq (∑ i, t i) ≤ 9 / 16 := by
-  have key : ∀ a b c : ℍ, normSq (a + b + c) + normSq (a - b) + normSq (a - c) + normSq (b - c) =
-      3 * (normSq a + normSq b + normSq c) := fun a b c => by
-    simp [Quaternion.normSq_def']; ring
-  rw [Fin.sum_univ_three]
-  have := key (t 0) (t 1) (t 2)
-  rw [ht, ht, ht] at this
-  linarith [normSq_nonneg (a := t 0 - t 1), normSq_nonneg (a := t 0 - t 2),
-    normSq_nonneg (a := t 1 - t 2)]
-
-theorem normSq_sub_two_mul (b c a : ℍ) :
-    normSq (b - 2 * c * a) =
-      normSq b + 4 * normSq c * normSq a - 4 * (b * star a * star c).re := by
-  rw [two_eq_coe]
-  simp [Quaternion.normSq_def']; ring
+theorem re_mul_star_comm (a b : ℍ) : (a * star b).re = (b * star a).re := by
+  rw [← Quaternion.re_star, star_mul, star_star]
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V] {J : QuaternionicStructure V}
 variable {R : Set V} {ι : Type*} [DecidableEq ι]
@@ -104,13 +87,6 @@ theorem sum_eq_of_fproj [Fintype ι] {f : ι → V}
   have := norm_sub_fproj_sq hf x
   rw [h, sub_self, norm_zero, hR.norm_eq x hx] at this
   linarith
-
-theorem fproj_eq_of_sum [Fintype ι] {f : ι → V}
-    (hf : ∀ i j, J.qinner (f i) (f j) = if i = j then 1 else 0) (hR : IsRootSystem J R) {x : V}
-    (hx : x ∈ R) (h : ∑ i, normSq (J.qinner (f i) x) = 1) : fproj J f x = x := by
-  have := norm_sub_fproj_sq hf x
-  rw [hR.norm_eq x hx, one_pow, h, sub_self] at this
-  exact (sub_eq_zero.mp (norm_eq_zero.mp (pow_eq_zero_iff two_ne_zero |>.mp this))).symm
 
 /-- The vector `x - 2 ∑_{i ∈ S} ⟨fᵢ, x⟩ fᵢ`. -/
 noncomputable def signFlip (J : QuaternionicStructure V) (f : ι → V) (S : Finset ι) (x : V) : V :=
@@ -182,6 +158,12 @@ theorem IsBFrame.isAngle_diag (hR : IsRootSystem J R) (hf : IsBFrame J R f) {l j
     IsAngle (normSq (J.qinner (f l) x + J.qinner (f j) x) / 2) := by
   have := hR.angle _ (hf.plus hlj) x hx
   rwa [qinner_isq_left, normSq_mul_isq] at this
+
+theorem IsBFrame.isAngle_diag_sub (hR : IsRootSystem J R) (hf : IsBFrame J R f) {l j : Fin k}
+    (hlj : l ≠ j) {x : V} (hx : x ∈ R) :
+    IsAngle (normSq (J.qinner (f l) x - J.qinner (f j) x) / 2) := by
+  have := hR.angle _ (hf.minus hlj) x hx
+  rwa [qinner_isq_left_sub, normSq_mul_isq] at this
 
 /-- A coordinate of a root next to a zero coordinate has squared norm `0`, `1/2` or `1`. -/
 theorem IsBFrame.coord_of_zero (hR : IsRootSystem J R) (hf : IsBFrame J R f)
@@ -376,209 +358,195 @@ theorem IsBFrame.trichotomy (hk3 : 3 ≤ k) (hk4 : k ≤ 4)
 
 end BFrame
 
-/-! ### A frame of three roots with a mixed root -/
+/-! ### No mixed roots for a frame of three roots -/
 
 section Three
 
 variable {f : Fin 3 → V} (hR : IsRootSystem J R) (hf : IsBFrame J R f) (hfR : ∀ i, f i ∈ R)
-include hR hf hfR
+  (hmax : ¬ ∃ f' : Fin (3 + 1) → V, IsBFrame J R f' ∧ ∀ j, f' j ∈ R)
+include hR hf hfR hmax
 
-/-- For a root `z` with all coordinates of squared norm `1/4`, twice its component orthogonal to
-the frame is a root. -/
-theorem perp_mem {z : V} (hz : z ∈ R) (hz4 : ∀ i, normSq (J.qinner (f i) z) = 1 / 4) :
-    J.qsmul 2 (z - fproj J f z) ∈ R := by
-  have hzs := qinner_signFlip (f := f) hR Finset.univ hz
-  rw [Fin.sum_univ_three, hz4, hz4, hz4] at hzs
-  have hsf : signFlip J f Finset.univ z = z - J.qsmul 2 (fproj J f z) := by
-    simp only [signFlip, fproj, fcomb, qsmul_sum, ← mul_qsmul]
-  have e : qrefl J z (signFlip J f Finset.univ z) = J.qsmul 2 (z - fproj J f z) := by
-    rw [qrefl, hzs, hsf, qsmul_sub, show (2 : ℍ) * ((1 - 2 * (1 / 4 + 1 / 4 + 1 / 4) : ℝ) : ℍ) = -1
-      by rw [two_eq_coe, ← Quaternion.coe_mul]; norm_num, neg_qsmul, one_qsmul]
-    simp only [qsmul_two]
-    abel
-  rw [← e]
-  exact hR.qrefl_mem _ hz _ (signFlip_mem hf.orth hR hfR _ hz)
+/-- A root whose only nonzero coordinate is the middle one would extend the frame. -/
+theorem false_of_middle {x : V} (hx : x ∈ R) (h0 : J.qinner (f 0) x = 0)
+    (h2 : J.qinner (f 2) x = 0) (h1 : normSq (J.qinner (f 1) x) = 1 / 2) : False :=
+  hmax (hf.extend_mem hR hfR (by norm_num) hx 1 h1 fun l hl => by
+    fin_cases l
+    exacts [h0, absurd rfl hl, h2])
 
-omit hR hfR in
-theorem qinner_perp_frame (z : V) (i : Fin 3) : J.qinner (f i) (J.qsmul 2 (z - fproj J f z)) = 0 := by
-  rw [qinner_qsmul_right, qinner_sub_right, qinner_fproj hf.orth, sub_self, mul_zero]
+omit hR hfR hmax in
+theorem coord_qrefl_frame (x : V) (i j : Fin 3) :
+    J.qinner (f i) (qrefl J (f j) x) =
+      J.qinner (f i) x - 2 * J.qinner (f j) x * (if i = j then 1 else 0) := by
+  rw [qinner_qrefl, hf.orth]
 
-omit hR hf hfR in
-/-- A vector orthogonal to the frame is orthogonal to the projection of every vector. -/
-theorem qinner_fproj_of_perp {e : V} (he : ∀ i, J.qinner (f i) e = 0) (x : V) :
-    J.qinner e (fproj J f x) = 0 := by
-  rw [fproj, qinner_fcomb_right]
-  simp [qinner_ba (he _)]
-
-/-- **Roots orthogonal to the frame.** With `z` and `e = 2(z - P z)` as in `perp_mem`, every root
-`b` orthogonal to the frame has `|⟨e, b⟩|² ∈ {0, 1}`. -/
-theorem perp_angle {z : V} (hz : z ∈ R) (hz4 : ∀ i, normSq (J.qinner (f i) z) = 1 / 4) {b : V}
-    (hb : b ∈ R) (hbf : ∀ i, J.qinner (f i) b = 0) :
-    normSq (J.qinner (J.qsmul 2 (z - fproj J f z)) b) = 0 ∨
-      normSq (J.qinner (J.qsmul 2 (z - fproj J f z)) b) = 1 := by
-  have hzb : J.qinner z b = J.qinner (z - fproj J f z) b := by
-    rw [qinner_sub_left, fproj, qinner_fcomb_left]; simp [hbf]
-  have h4 : normSq (J.qinner z b) = normSq (J.qinner (J.qsmul 2 (z - fproj J f z)) b) / 4 := by
-    rw [hzb, qinner_qsmul_left, normSq.map_mul, show star (2 : ℍ) = 2 by simp, two_eq_coe,
-      Quaternion.normSq_coe]; ring
-  refine quarter_cases (hR.angle _ (perp_mem hR hf hfR hz hz4) b hb) ?_
-  rw [← h4]; exact hR.angle z hz b hb
-
-omit hR hf hfR in
-theorem qinner_fproj_left (z z' : V) :
-    J.qinner (fproj J f z) z' = ∑ i, J.qinner (f i) z' * star (J.qinner (f i) z) :=
-  qinner_fcomb_left _ _ _
-
-omit hR hf hfR in
-/-- The coordinates of `r_z z'` for roots `z, z'` with all coordinates of squared norm `1/4`
-whose components orthogonal to the frame are orthogonal. -/
-theorem sum_coord_qrefl {z z' : V} (hz4 : ∀ i, normSq (J.qinner (f i) z) = 1 / 4)
-    (hz'4 : ∀ i, normSq (J.qinner (f i) z') = 1 / 4)
-    (hc : J.qinner z z' = J.qinner (fproj J f z) z') :
-    ∑ i, normSq (J.qinner (f i) (qrefl J z z')) = 3 / 4 - normSq (J.qinner z z') := by
-  have e : ∀ i, J.qinner (f i) (qrefl J z z') =
-      J.qinner (f i) z' - 2 * J.qinner z z' * J.qinner (f i) z := fun i => by
-    rw [qrefl, qinner_sub_right, qinner_qsmul_right]
-  have hre : (J.qinner (fproj J f z) z' * star (J.qinner z z')).re = normSq (J.qinner z z') := by
-    rw [← hc, Quaternion.self_mul_star, Quaternion.re_coe]
-  rw [qinner_fproj_left, Fin.sum_univ_three, add_mul, add_mul, Quaternion.re_add,
-    Quaternion.re_add] at hre
-  simp only [Fin.sum_univ_three, e, normSq_sub_two_mul, hz4, hz'4]
-  linarith
-
-theorem qinner_eq_zero_of_compat
-    (hmax : ¬ ∃ f' : Fin (3 + 1) → V, IsBFrame J R f' ∧ ∀ j, f' j ∈ R) {z z' : V} (hz : z ∈ R)
-    (hz' : z' ∈ R) (hz4 : ∀ i, normSq (J.qinner (f i) z) = 1 / 4)
-    (hz'4 : ∀ i, normSq (J.qinner (f i) z') = 1 / 4)
-    (hc : J.qinner z z' = J.qinner (fproj J f z) z') : J.qinner z z' = 0 := by
-  have hs := sum_coord_qrefl hz4 hz'4 hc
-  have hy := hR.qrefl_mem _ hz _ hz'
-  have hbound : normSq (J.qinner z z') ≤ 9 / 16 := by
-    rw [hc, qinner_fproj_left]
-    exact normSq_sum_three_le fun i => by
-      rw [normSq.map_mul, Quaternion.normSq_star, hz4, hz'4]; norm_num
-  rcases hf.trichotomy hR hfR le_rfl (by norm_num) hmax hy with h | h | ⟨-, h⟩
-  · simp only [h, _root_.map_zero, Finset.sum_const_zero] at hs
-    linarith
-  · have := sum_eq_of_fproj hf.orth hR hy h
-    linarith [normSq_nonneg (a := J.qinner z z')]
-  · simp only [h, Fin.sum_univ_three] at hs
-    exact normSq_eq_zero.mp (by linarith [normSq_nonneg (a := J.qinner z z')])
-
-/-- **Mixed roots are not orthogonal off the frame.** Two roots with all coordinates of squared
-norm `1/4` cannot have orthogonal components orthogonal to the frame. -/
-theorem false_of_compat
-    (hmax : ¬ ∃ f' : Fin (3 + 1) → V, IsBFrame J R f' ∧ ∀ j, f' j ∈ R) {z z' : V} (hz : z ∈ R)
-    (hz' : z' ∈ R) (hz4 : ∀ i, normSq (J.qinner (f i) z) = 1 / 4)
-    (hz'4 : ∀ i, normSq (J.qinner (f i) z') = 1 / 4)
-    (hc : J.qinner z z' = J.qinner (fproj J f z) z') : False := by
-  set w := signFlip J f {0} z with hw
-  have hw' : w = z - J.qsmul (2 * J.qinner (f 0) z) (f 0) := by
-    rw [hw, signFlip, Finset.sum_singleton]
-  have hwR : w ∈ R := signFlip_mem hf.orth hR hfR _ hz
-  have hcoord : ∀ i, J.qinner (f i) w =
-      J.qinner (f i) z - (if i = 0 then 2 * J.qinner (f 0) z else 0) := fun i => by
-    rw [hw', qinner_sub_right, qinner_qsmul_right, hf.orth]
-    split_ifs <;> simp
-  have hw0 : J.qinner (f 0) w = -J.qinner (f 0) z := by
-    rw [hcoord, ite_eq_left rfl]; noncomm_ring
-  have hw1 : J.qinner (f 1) w = J.qinner (f 1) z := by rw [hcoord, ite_eq_right (by decide), sub_zero]
-  have hw2 : J.qinner (f 2) w = J.qinner (f 2) z := by rw [hcoord, ite_eq_right (by decide), sub_zero]
-  have hw4 : ∀ i, normSq (J.qinner (f i) w) = 1 / 4 := fun i => by
-    rw [hcoord]
-    split_ifs with h
-    · subst h
-      rw [show J.qinner (f 0) z - 2 * J.qinner (f 0) z = -J.qinner (f 0) z by noncomm_ring,
-        Quaternion.normSq_neg]
-      exact hz4 0
-    · rw [sub_zero]; exact hz4 i
-  have hcw : J.qinner w z' =
-      J.qinner z z' - J.qinner (f 0) z' * star (J.qinner (f 0) z) * 2 := by
-    rw [hw', qinner_sub_left, qinner_qsmul_left, star_mul, show star (2 : ℍ) = 2 by simp,
-      ← mul_assoc]
-  have hPw : J.qinner (fproj J f w) z' =
-      J.qinner (fproj J f z) z' - J.qinner (f 0) z' * star (J.qinner (f 0) z) * 2 := by
-    rw [qinner_fproj_left, qinner_fproj_left, Fin.sum_univ_three, Fin.sum_univ_three, hw0, hw1,
-      hw2, star_neg]
+/-- A root with all coordinates of squared norm `1/4` and `z₂ = z₀` does not exist. -/
+theorem false_of_mixed_eq {z : V} (hz : z ∈ R) (hz4 : ∀ i, normSq (J.qinner (f i) z) = 1 / 4)
+    (e : J.qinner (f 2) z = J.qinner (f 0) z) : False := by
+  have hy := hf.plus (show (0 : Fin 3) ≠ 2 by decide)
+  set y := J.qsmul isq (f 0 + f 2)
+  have hzy : J.qinner z y = isq * (2 * star (J.qinner (f 0) z)) := by
+    rw [qinner_qsmul_right, qinner_add_right, J.qinner_comm (f 0) z, J.qinner_comm (f 2) z, e,
+      two_mul]
+  have hfy : ∀ i, J.qinner (f i) y = isq * ((if i = 0 then 1 else 0) + if i = 2 then 1 else 0) :=
+    fun i => by rw [qinner_qsmul_right, qinner_add_right, hf.orth, hf.orth]
+  have h00 : star (J.qinner (f 0) z) * J.qinner (f 0) z = ((1 / 4 : ℝ) : ℍ) := by
+    rw [Quaternion.star_mul_self, hz4]
+  have hc : ∀ q : ℍ, isq - 2 * (isq * (2 * star (J.qinner (f 0) z))) * q =
+      isq * (1 - 4 * (star (J.qinner (f 0) z) * q)) := fun q => by
     noncomm_ring
-  have h1 := qinner_eq_zero_of_compat hR hf hfR hmax hz hz' hz4 hz'4 hc
-  have h2 := qinner_eq_zero_of_compat hR hf hfR hmax hwR hz' hw4 hz'4 (by rw [hcw, hPw, hc])
-  rw [hcw, h1, zero_sub, neg_eq_zero] at h2
-  rcases mul_eq_zero.mp h2 with h | h
-  · have := congrArg Quaternion.normSq h
-    rw [normSq.map_mul, Quaternion.normSq_star, hz4, hz'4, _root_.map_zero] at this
-    norm_num at this
-  · exact two_ne_zero' h
+  refine false_of_middle hR hf hfR hmax (hR.qrefl_mem _ hz _ hy) ?_ ?_ ?_
+  · rw [qinner_qrefl, hfy, hzy, ite_eq_left rfl, ite_eq_right (by decide), add_zero, mul_one, hc, h00,
+      show (4 : ℍ) = ((4 : ℝ) : ℍ) by norm_cast, ← Quaternion.coe_mul]
+    norm_num
+  · rw [qinner_qrefl, hfy, hzy, ite_eq_right (by decide), ite_eq_left rfl, zero_add, mul_one, e, hc, h00,
+      show (4 : ℍ) = ((4 : ℝ) : ℍ) by norm_cast, ← Quaternion.coe_mul]
+    norm_num
+  · rw [qinner_qrefl, hfy, hzy, ite_eq_right (by decide), ite_eq_right (by decide), add_zero, mul_zero,
+      zero_sub]
+    simp only [Quaternion.normSq_neg, normSq.map_mul, Quaternion.normSq_star, hz4, normSq_isq]
+    rw [two_eq_coe, Quaternion.normSq_coe]
+    norm_num
 
-/-- **One more line.** Let `z` be a root with all coordinates of squared norm `1/4`, and
-`e = 2(z - P z)`. Then the frame together with `e` is orthonormal, and every root is orthogonal
-to it or lies in its span. -/
-theorem perp_line (hmax : ¬ ∃ f' : Fin (3 + 1) → V, IsBFrame J R f' ∧ ∀ j, f' j ∈ R) {z : V}
-    (hz : z ∈ R) (hz4 : ∀ i, normSq (J.qinner (f i) z) = 1 / 4) (e : V)
-    (he : e = J.qsmul 2 (z - fproj J f z)) :
-    (∀ i j, J.qinner (Fin.snoc (α := fun _ => V) f e i) (Fin.snoc (α := fun _ => V) f e j) =
-      if i = j then 1 else 0) ∧
-    ∀ x ∈ R, (∀ i, J.qinner (Fin.snoc (α := fun _ => V) f e i) x = 0) ∨
-      fproj J (Fin.snoc (α := fun _ => V) f e) x = x := by
-  have heR : e ∈ R := by rw [he]; exact perp_mem hR hf hfR hz hz4
-  have hfe : ∀ i, J.qinner (f i) e = 0 := fun i => by rw [he]; exact qinner_perp_frame hf z i
-  have hef : ∀ i, J.qinner e (f i) = 0 := fun i => qinner_ba (hfe i)
-  have hee : J.qinner e e = 1 := hR.qinner_self heR
-  have horth : ∀ i j, J.qinner (Fin.snoc (α := fun _ => V) f e i)
-      (Fin.snoc (α := fun _ => V) f e j) = if i = j then 1 else 0 := by
-    intro i j
-    refine Fin.lastCases ?_ (fun i => ?_) i <;> refine Fin.lastCases ?_ (fun j => ?_) j <;>
-      simp only [Fin.snoc_last, Fin.snoc_castSucc, (Fin.castSucc_lt_last _).ne,
-        (Fin.castSucc_lt_last _).ne', Fin.castSucc_inj, ↓reduceIte] <;>
-      simp [hf.orth, hfe, hef, hee]
-  have hsum : ∀ x, ∑ i, normSq (J.qinner (Fin.snoc (α := fun _ => V) f e i) x) =
-      ∑ i, normSq (J.qinner (f i) x) + normSq (J.qinner e x) := fun x => by
-    rw [Fin.sum_univ_castSucc]; simp only [Fin.snoc_last, Fin.snoc_castSucc]
-  refine ⟨horth, fun x hx => ?_⟩
-  rcases hf.trichotomy hR hfR le_rfl (by norm_num) hmax hx with h | h | ⟨-, h⟩
-  · have hpa := perp_angle hR hf hfR hz hz4 hx h
-    rw [← he] at hpa
-    rcases hpa with h' | h'
-    · left
-      refine fun i => Fin.lastCases ?_ (fun i => ?_) i
-      · simp only [Fin.snoc_last]; exact normSq_eq_zero.mp h'
-      · simp only [Fin.snoc_castSucc]; exact h i
-    · right
-      refine fproj_eq_of_sum horth hR hx ?_
-      rw [hsum, h']; simp [h]
-  · right
-    refine fproj_eq_of_sum horth hR hx ?_
-    rw [hsum, sum_eq_of_fproj hf.orth hR hx h, ← h, qinner_fproj_of_perp hfe,
-      _root_.map_zero, add_zero]
-  · right
-    have hxR := perp_mem hR hf hfR hx h
-    have hpa := perp_angle hR hf hfR hz hz4 hxR (qinner_perp_frame hf x)
-    rw [← he, qinner_qsmul_right, qinner_sub_right, qinner_fproj_of_perp hfe, sub_zero,
-      normSq.map_mul, two_eq_coe, Quaternion.normSq_coe] at hpa
-    have hd : normSq (J.qinner e x) = 1 / 4 := by
-      rcases hpa with h' | h'
-      · exfalso
-        have h0 : J.qinner e x = 0 :=
-          normSq_eq_zero.mp (by nlinarith [normSq_nonneg (a := J.qinner e x)])
-        rw [he, qinner_qsmul_left, qinner_sub_left] at h0
-        rcases mul_eq_zero.mp h0 with h0 | h0
-        · exact false_of_compat hR hf hfR hmax hz hx hz4 h (sub_eq_zero.mp h0)
-        · exact two_ne_zero' (by rwa [show star (2 : ℍ) = 2 by simp] at h0)
-      · linarith
-    refine fproj_eq_of_sum horth hR hx ?_
-    rw [hsum, Fin.sum_univ_three, h, h, h, hd]; norm_num
+omit hR hf hfR hmax in
+theorem mul_star_mul (x y : ℍ) :
+    x * star y * x = (2 * (x * star y).re) • x - normSq x • y := by
+  ext <;> simp [Quaternion.normSq_def'] <;> ring
+
+/-- A root with all coordinates of squared norm `1/4` and `Re(z₀ z̄₂) = 0` does not exist. -/
+theorem false_of_mixed_perp {z : V} (hz : z ∈ R) (hz4 : ∀ i, normSq (J.qinner (f i) z) = 1 / 4)
+    (ht : (J.qinner (f 0) z * star (J.qinner (f 2) z)).re = 0) : False := by
+  set a0 := J.qinner (f 0) z
+  set a1 := J.qinner (f 1) z
+  set a2 := J.qinner (f 2) z
+  have hy := hf.plus (show (0 : Fin 3) ≠ 2 by decide)
+  set y := J.qsmul isq (f 0 + f 2)
+  set x1 := qrefl J (f 0) z
+  set x2 := qrefl J y z
+  set x3 := qrefl J (f 1) x2
+  have hx1 : x1 ∈ R := hR.qrefl_mem _ (hfR 0) _ hz
+  have hx2 : x2 ∈ R := hR.qrefl_mem _ hy _ hz
+  have hx3 : x3 ∈ R := hR.qrefl_mem _ (hfR 1) _ hx2
+  have hyz : J.qinner y z = (a0 + a2) * isq := qinner_isq_left _ _ _
+  have hfy : ∀ i, J.qinner (f i) y = isq * ((if i = 0 then 1 else 0) + if i = 2 then 1 else 0) :=
+    fun i => by rw [qinner_qsmul_right, qinner_add_right, hf.orth, hf.orth]
+  have hii : ∀ q p : ℍ, 2 * (q * isq) * (isq * p) = q * p := fun q p => by
+    rw [show 2 * (q * isq) * (isq * p) = q * (2 * (isq * isq)) * p by noncomm_ring, two_isq_isq,
+      mul_one]
+  -- coordinates
+  have c10 : J.qinner (f 0) x1 = -a0 := by
+    rw [coord_qrefl_frame hf, ite_eq_left rfl]; noncomm_ring
+  have c11 : J.qinner (f 1) x1 = a1 := by
+    rw [coord_qrefl_frame hf, ite_eq_right (by decide), mul_zero, sub_zero]
+  have c12 : J.qinner (f 2) x1 = a2 := by
+    rw [coord_qrefl_frame hf, ite_eq_right (by decide), mul_zero, sub_zero]
+  have c20 : J.qinner (f 0) x2 = -a2 := by
+    rw [qinner_qrefl, hfy, hyz, ite_eq_left rfl, ite_eq_right (by decide), add_zero, hii, mul_one]
+    noncomm_ring
+  have c21 : J.qinner (f 1) x2 = a1 := by
+    rw [qinner_qrefl, hfy, ite_eq_right (by decide), ite_eq_right (by decide), add_zero, mul_zero, mul_zero,
+      sub_zero]
+  have c22 : J.qinner (f 2) x2 = -a0 := by
+    rw [qinner_qrefl, hfy, hyz, ite_eq_right (by decide), ite_eq_left rfl, zero_add, hii, mul_one]
+    noncomm_ring
+  have c30 : J.qinner (f 0) x3 = -a2 := by
+    rw [coord_qrefl_frame hf, ite_eq_right (by decide), mul_zero, sub_zero, c20]
+  have c31 : J.qinner (f 1) x3 = -a1 := by
+    rw [coord_qrefl_frame hf, ite_eq_left rfl, c21]; noncomm_ring
+  have c32 : J.qinner (f 2) x3 = -a0 := by
+    rw [coord_qrefl_frame hf, ite_eq_right (by decide), mul_zero, sub_zero, c22]
+  -- the inner product of `x₁` and `x₃`
+  have hzz : J.qinner z z = 1 := hR.qinner_self hz
+  have hN : ((normSq (a0 + a2) : ℝ) : ℍ) = (a0 + a2) * star (a0 + a2) :=
+    (Quaternion.self_mul_star _).symm
+  have hs : normSq (a0 + a2) = 1 / 2 := by
+    rw [Quaternion.normSq_add, hz4, hz4, ht]; norm_num
+  have h11 : a1 * star a1 = ((1 / 4 : ℝ) : ℍ) := by rw [Quaternion.self_mul_star, hz4]
+  have e2 : x2 = z - J.qsmul (2 * ((a0 + a2) * isq)) y := by rw [← hyz]; rfl
+  have e3 : x3 = x2 - J.qsmul (2 * a1) (f 1) := by rw [← c21]; rfl
+  have hzy : J.qinner z y = isq * (star a0 + star a2) := by
+    rw [J.qinner_comm y z, hyz, star_mul, star_isq, star_add]
+  have hz3 : J.qinner z x3 = 0 := by
+    rw [e3, qinner_sub_right, qinner_qsmul_right, e2, qinner_sub_right, qinner_qsmul_right, hzz,
+      hzy, J.qinner_comm (f 1) z, hii, ← star_add, Quaternion.self_mul_star,
+      show 2 * a1 * star a1 = 2 * (a1 * star a1) by noncomm_ring, Quaternion.self_mul_star, hs,
+      hz4, two_eq_coe, ← Quaternion.coe_mul, ← Quaternion.coe_one, ← Quaternion.coe_sub,
+      ← Quaternion.coe_sub]
+    norm_num
+  have hc : J.qinner x1 x3 = 2 * (a2 * star a0) := by
+    have e1 : x1 = z - J.qsmul (2 * a0) (f 0) := rfl
+    rw [e1, qinner_sub_left, qinner_qsmul_left, c30, hz3, star_mul,
+      show star (2 : ℍ) = 2 by simp]
+    noncomm_ring
+  have hm := mul_star_mul a2 a0
+  rw [re_mul_star_comm, ht, hz4] at hm
+  have ht' : (a2 * star a0).re = 0 := by rw [re_mul_star_comm]; exact ht
+  refine false_of_middle hR hf hfR hmax (hR.qrefl_mem _ hx1 _ hx3) ?_ ?_ ?_
+  · rw [qinner_qrefl, hc, c30, c10, show -a2 - 2 * (2 * (a2 * star a0)) * -a0 =
+      -a2 + 4 * (a2 * (star a0 * a0)) by noncomm_ring, Quaternion.star_mul_self, hz4,
+      show (4 : ℍ) = ((4 : ℝ) : ℍ) by norm_cast, ← Quaternion.coe_commutes, ← mul_assoc,
+      ← Quaternion.coe_mul]
+    norm_num
+  · rw [qinner_qrefl, hc, c32, c12, show -a0 - 2 * (2 * (a2 * star a0)) * a2 =
+      -a0 - 4 * (a2 * star a0 * a2) by noncomm_ring, hm, show (4 : ℍ) = ((4 : ℝ) : ℍ) by norm_cast]
+    ext <;> simp
+  · rw [qinner_qrefl, hc, c31, c11, show -a1 - 2 * (2 * (a2 * star a0)) * a1 =
+      -((1 + 4 * (a2 * star a0)) * a1) by noncomm_ring, Quaternion.normSq_neg, normSq.map_mul, hz4,
+      Quaternion.normSq_add, map_one, one_mul, Quaternion.re_star]
+    have e4 : (4 : ℍ) * (a2 * star a0) = (4 : ℝ) • (a2 * star a0) := by
+      rw [Algebra.smul_def]; rfl
+    rw [e4, Quaternion.re_smul, ht', normSq_smul, normSq.map_mul, Quaternion.normSq_star, hz4, hz4]
+    norm_num
+
+/-- **No mixed roots.** For a maximal `B`-frame of three roots, no root has all coordinates of
+squared norm `1/4`. -/
+theorem false_of_mixed {z : V} (hz : z ∈ R) (hz4 : ∀ i, normSq (J.qinner (f i) z) = 1 / 4) :
+    False := by
+  have hp := hf.isAngle_diag hR (show (0 : Fin 3) ≠ 2 by decide) hz
+  have hm := hf.isAngle_diag_sub hR (show (0 : Fin 3) ≠ 2 by decide) hz
+  set t := (J.qinner (f 0) z * star (J.qinner (f 2) z)).re with htdef
+  rw [Quaternion.normSq_add, hz4, hz4, ← htdef,
+    show (1 / 4 + 1 / 4 + 2 * t) / 2 = 1 / 4 + t by ring] at hp
+  rw [sub_eq_add_neg, Quaternion.normSq_add, Quaternion.normSq_neg, hz4, hz4, star_neg, mul_neg,
+    Quaternion.re_neg, ← htdef, show (1 / 4 + 1 / 4 + 2 * -t) / 2 = 1 / 4 - t by ring] at hm
+  have hsq : normSq (J.qinner (f 0) z * star (J.qinner (f 2) z)) = 1 / 16 := by
+    rw [normSq.map_mul, Quaternion.normSq_star, hz4, hz4]; norm_num
+  rcases quarter_pm_cases hp hm with h | h | h
+  · exact false_of_mixed_perp hR hf hfR hmax hz hz4 h
+  · refine false_of_mixed_eq hR hf hfR hmax hz hz4 ?_
+    have : normSq (J.qinner (f 2) z - J.qinner (f 0) z) = 0 := by
+      rw [sub_eq_add_neg, Quaternion.normSq_add, Quaternion.normSq_neg, hz4, hz4, star_neg, mul_neg,
+        Quaternion.re_neg, re_mul_star_comm, ← htdef, h]; norm_num
+    exact sub_eq_zero.mp (normSq_eq_zero.mp this)
+  · -- flip the sign of the last coordinate
+    have hw := hR.qrefl_mem _ (hfR 2) _ hz
+    refine false_of_mixed_eq hR hf hfR hmax hw (fun i => ?_) ?_
+    · rw [coord_qrefl_frame hf]
+      split_ifs with hi
+      · subst hi; rw [show J.qinner (f 2) z - 2 * J.qinner (f 2) z * 1 = -J.qinner (f 2) z by
+          noncomm_ring, Quaternion.normSq_neg, hz4]
+      · rw [mul_zero, sub_zero, hz4]
+    · rw [coord_qrefl_frame hf, coord_qrefl_frame hf, ite_eq_left rfl, ite_eq_right (by decide),
+        mul_zero, sub_zero, mul_one]
+      have : normSq (J.qinner (f 2) z + J.qinner (f 0) z) = 0 := by
+        rw [Quaternion.normSq_add, hz4, hz4, re_mul_star_comm, ← htdef, h]; norm_num
+      rw [eq_neg_of_add_eq_zero_left (normSq_eq_zero.mp this)]; noncomm_ring
 
 end Three
 
-/-! ### The dimension bound -/
+/-! ### The frame spans `V` -/
 
-/-- **Roots at angle `1/2` bound the dimension.** If `G` acts primitively with `dim_ℂ V > 4`
-and two roots have angle `1/2`, then `dim_ℂ V ≤ 8`. -/
-theorem finrank_le_eight [FiniteDimensional ℂ V] {G : Subgroup (V ≃ₗᵢ[ℂ] V)}
+/-- **Roots at angle `1/2` give a spanning `B`-frame.** If `G` acts primitively with
+`dim_ℂ V > 4` and two roots have angle `1/2`, then the roots contain a maximal `B`-frame of three
+or four vectors, and it spans `V`. -/
+theorem exists_bFrame_of_half [FiniteDimensional ℂ V] {G : Subgroup (V ≃ₗᵢ[ℂ] V)}
     (hG : IsSymplecticReflectionGroup J G)
     (hprim : IsPrimitive (linMaps (G : Set (V ≃ₗᵢ[ℂ] V)))) (hV : 4 < finrank ℂ V)
     {a b : V} (ha : a ∈ roots2 J G) (hb : b ∈ roots2 J G)
-    (hab : normSq (J.qinner a b) = 1 / 2) : finrank ℂ V ≤ 8 := by
+    (hab : normSq (J.qinner a b) = 1 / 2) :
+    ∃ k, (k = 3 ∨ k = 4) ∧ ∃ f : Fin k → V, IsBFrame J (roots2 J G) f ∧
+      (∀ i, f i ∈ roots2 J G) ∧
+      (¬ ∃ f' : Fin (k + 1) → V, IsBFrame J (roots2 J G) f' ∧ ∀ j, f' j ∈ roots2 J G) ∧
+      ∀ v, fproj J f v = v := by
   classical
   have hR := isRootSystem_roots2 hG hprim hV
   set R := roots2 J G
@@ -602,27 +570,27 @@ theorem finrank_le_eight [FiniteDimensional ℂ V] {G : Subgroup (V ≃ₗᵢ[�
       hf.small_cases hR hfR (by omega) hmax hx fun l => ?_
     by_contra hl
     exact hK4 (hf.full hR hfR hx hl).2
-  -- an orthonormal family such that no root is mixed spans `V`
-  have key : ∀ {n : ℕ} [NeZero n] {g : Fin n → V},
-      (∀ i j, J.qinner (g i) (g j) = if i = j then 1 else 0) →
-      (∀ x ∈ R, (∀ i, J.qinner (g i) x = 0) ∨ fproj J g x = x) → finrank ℂ V ≤ 2 * n := by
-    intro n _ g hg hc
-    rcases fproj_eq_or_mixed hG hprim hV hg with h | ⟨x, hx, h0, h1⟩
-    · simpa using finrank_le_of_fproj h
-    · exfalso
-      rcases hc x hx with h | h
-      · simp [h] at h0
-      · linarith [sum_eq_of_fproj hg hR hx h]
-  have : NeZero K := ⟨by omega⟩
-  by_cases hmix : ∃ z ∈ R, K = 3 ∧ ∀ i, normSq (J.qinner (f i) z) = 1 / 4
-  · obtain ⟨z, hz, rfl, hz4⟩ := hmix
-    obtain ⟨horth, hc⟩ := perp_line hR hf hfR hmax hz hz4 _ rfl
-    exact key horth hc
-  · have := key hf.orth fun x hx => by
-      rcases hf.trichotomy hR hfR hK hK4 hmax hx with h | h | ⟨h3, h4⟩
-      · exact Or.inl h
-      · exact Or.inr h
-      · exact (hmix ⟨x, hx, h3, h4⟩).elim
-    omega
+  refine ⟨K, by omega, f, hf, hfR, hmax, ?_⟩
+  -- every root is orthogonal to the frame or lies in its span
+  have : Nonempty (Fin K) := ⟨⟨0, by omega⟩⟩
+  rcases fproj_eq_or_mixed hG hprim hV hf.orth with h | ⟨x, hx, h0, h1⟩
+  · exact h
+  · exfalso
+    rcases hf.trichotomy hR hfR hK hK4 hmax hx with h | h | ⟨rfl, h4⟩
+    · simp [h] at h0
+    · linarith [sum_eq_of_fproj hf.orth hR hx h]
+    · exact false_of_mixed hR hf hfR hmax hx h4
+
+/-- **Roots at angle `1/2` bound the dimension.** If `G` acts primitively with `dim_ℂ V > 4`
+and two roots have angle `1/2`, then `dim_ℂ V ≤ 8`. -/
+theorem finrank_le_eight [FiniteDimensional ℂ V] {G : Subgroup (V ≃ₗᵢ[ℂ] V)}
+    (hG : IsSymplecticReflectionGroup J G)
+    (hprim : IsPrimitive (linMaps (G : Set (V ≃ₗᵢ[ℂ] V)))) (hV : 4 < finrank ℂ V)
+    {a b : V} (ha : a ∈ roots2 J G) (hb : b ∈ roots2 J G)
+    (hab : normSq (J.qinner a b) = 1 / 2) : finrank ℂ V ≤ 8 := by
+  obtain ⟨k, hk, f, -, -, -, h⟩ := exists_bFrame_of_half hG hprim hV ha hb hab
+  have := finrank_le_of_fproj h
+  simp only [Fintype.card_fin] at this
+  omega
 
 end SymplecticReflectionGroup
