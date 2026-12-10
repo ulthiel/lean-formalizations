@@ -104,6 +104,9 @@ public import Ulthiel.SymplecticReflectionGroup.CoordR
 public import Ulthiel.SymplecticReflectionGroup.CoordClass
 public import Ulthiel.SymplecticReflectionGroup.GoldenFrame
 public import Ulthiel.SymplecticReflectionGroup.GoldenPrimitive
+public import Ulthiel.SymplecticReflectionGroup.GoldenH3
+public import Ulthiel.SymplecticReflectionGroup.GoldenImpure
+public import Ulthiel.SymplecticReflectionGroup.GoldenFour
 public import Ulthiel.TensorCategory.Center
 public import Ulthiel.TensorCategory.CenterAbelian
 public import Ulthiel.TensorCategory.CenterAlgorithm
