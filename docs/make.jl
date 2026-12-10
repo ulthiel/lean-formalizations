@@ -7,6 +7,11 @@ bib = CitationBibliography(joinpath(@__DIR__, "src", "references.bib"); style=:a
 n, literature = expand_pages(joinpath(@__DIR__, "src"), joinpath(@__DIR__, "generated"), bib)
 @info "Checked $n Lean declarations."
 
+# The start page of the manual is the README.
+readme = read(joinpath(ROOT, "README.md"), String)
+write(joinpath(@__DIR__, "generated", "index.md"),
+      replace(readme, "](LICENSE)" => "]($REPO/blob/master/LICENSE)"))
+
 makedocs(
     root = @__DIR__,
     source = "generated",

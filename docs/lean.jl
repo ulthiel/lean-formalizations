@@ -5,8 +5,9 @@
 #     ```
 #
 # with one name in each line. Every block is replaced by links to the source
-# and the Lean text of the declarations. The build fails if a declaration does
-# not exist or depends on axioms other than the standard ones.
+# and the Lean text of the declarations, preceded by the imports of their
+# modules. The build fails if a declaration does not exist or depends on
+# axioms other than the standard ones.
 
 const ROOT = dirname(@__DIR__)
 const REPO = "https://github.com/ulthiel/lean-formalizations"
@@ -15,6 +16,7 @@ const BLOCK = r"^```lean-decl\n(.*?)^```$"ms
 
 struct Declaration
     name::String
+    mod::String
     file::String
     lines::UnitRange{Int}
     text::String
@@ -75,7 +77,7 @@ function load_declarations(names)
             file = replace(mod, "." => "/") * ".lean"
             range = parse(Int, a):parse(Int, b)
             text = join(readlines(joinpath(ROOT, file))[range], "\n")
-            decls[name] = Declaration(name, file, range, statement(text))
+            decls[name] = Declaration(name, mod, file, range, statement(text))
         end
         missing_names = setdiff(names, keys(decls))
         isempty(missing_names) || error("missing declarations: $missing_names")
@@ -87,7 +89,8 @@ function render(names, decls, ref)
     ds = [decls[n] for n in names]
     links = join(("[`$(d.name)`]($REPO/blob/$ref/$(d.file)#L$(first(d.lines))-L$(last(d.lines)))"
                   for d in ds), ", ")
-    code = join((d.text for d in ds), "\n\n")
+    imports = join(("import " * m for m in unique(d.mod for d in ds)), "\n")
+    code = imports * "\n\n" * join((d.text for d in ds), "\n\n")
     indented = join(("    " * l for l in split("```lean\n$code\n```", '\n')), "\n")
     return "Lean: $links\n\n!!! details \"Lean source\"\n$indented\n"
 end
