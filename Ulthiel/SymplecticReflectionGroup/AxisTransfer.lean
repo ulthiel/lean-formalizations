@@ -303,6 +303,68 @@ theorem IsQFrame.exists_frame_axisSet {G : Subgroup (V ≃ₗᵢ[ℂ] V)} [Finit
     refine ⟨a', f', h', Or.inr (Or.inr (Or.inr ?_))⟩
     rw [e', e, image_b5Set]; simp only [hTx]
 
+omit h hV in
+theorem _root_.SymplecticReflectionGroup.negRefl_negRefl {z : Fin 5 → ℝ} (hz : dot z z = 1)
+    (y : Fin 5 → ℝ) : negRefl z (negRefl z y) = y := by
+  rw [negRefl_apply, negRefl_apply, dot_sub_right, dot_smul_right, hz]
+  module
+
+/-- **The reflections of order two are determined by their axes.** A unit vector `b` is a root
+of a reflection of order two in `G` if and only if its axis is an axis of such a reflection. -/
+theorem IsQFrame.mem_roots_iff {G : Subgroup (V ≃ₗᵢ[ℂ] V)} (hGJ : ∀ g ∈ G, ∀ x, J (g x) = g (J x))
+    {b : V} : b ∈ roots J G (-1) ↔ ‖b‖ = 1 ∧ axis (qcrd J a f b) ∈ axisSet J a f G := by
+  constructor
+  · rintro ⟨q, hq, hqb⟩
+    exact ⟨hqb.1, b, ⟨q, hq, hqb⟩, rfl⟩
+  rintro ⟨hb, b', ⟨q, hq, hqb⟩, hax⟩
+  have hb' := hqb.1
+  replace hax : axis (qcrd J a f b') = axis (qcrd J a f b) := hax
+  have hqs : ∀ v, q v = qreflIso J hb' v := fun v => by
+    rw [apply_of_isQRoot_neg_one hqb, qreflIso_apply, qrefl_eq_sub_qproj]
+  set z := axis (qcrd J a f b)
+  have hz : dot z z = 1 := by
+    rw [h.dot_axis_unit hV hb hb]
+    have : qangle J b b = 1 := by
+      rw [qangle, inner_self_of_norm hb, inner_map_self]; simp
+    rw [this]; norm_num
+  set s := qreflIso J hb
+  have hsJ : ∀ x, J (s x) = s (J x) := qreflIso_comm hb
+  have hqJ := hGJ q hq
+  have hk : ∀ y, rho (qmat J a f (q * s)) y = y := fun y => by
+    have c1 : ⇑(q * s) = ⇑q ∘ ⇑s := rfl
+    have hq' : rho (qmat J a f q) = negRefl z := by
+      rw [show (⇑q : V → V) = ⇑(qreflIso J hb') from funext hqs, h.rho_qreflIso hV hb', hax]
+    rw [c1, h.rho_comp hV hqJ hsJ, hq', h.rho_qreflIso hV hb, negRefl_negRefl hz]
+  have hkJ : ∀ x, J ((q * s) x) = (q * s) (J x) := fun x => by
+    rw [LinearIsometryEquiv.coe_mul, Function.comp_apply, Function.comp_apply, hqJ, hsJ]
+  have hss : ∀ v, s (s v) = v := fun v => by simp only [s, qreflIso_apply]; exact qrefl_qrefl hb v
+  have hsb : s b = -b := by
+    rw [qreflIso_apply, qrefl_eq_sub_qproj, qproj_apply, inner_self_of_norm hb, inner_map_self]
+    simp; module
+  rcases h.eq_or_eq_neg_of_rho hV hkJ hk with e | e
+  · refine ⟨q, hq, isQRoot_of_eq_qrefl hb fun v => ?_⟩
+    have := e (s v)
+    rw [LinearIsometryEquiv.coe_mul, Function.comp_apply, hss] at this
+    rw [this, qreflIso_apply]
+  · exfalso
+    have e1 := e b
+    rw [LinearIsometryEquiv.coe_mul, Function.comp_apply, hsb, _root_.map_neg,
+      neg_inj, apply_of_isQRoot_neg_one hqb, sub_eq_self, smul_eq_zero] at e1
+    have hp : qproj J b' b = 0 := e1.resolve_left (by norm_num)
+    have i1 : ⟪b', b⟫_ℂ = 0 := by
+      have := congrArg (inner ℂ b') hp
+      rw [qproj_apply, inner_add_right, inner_smul_right, inner_smul_right,
+        inner_self_of_norm hb', inner_self_map_eq_zero, inner_zero_right] at this
+      simpa using this
+    have i2 : ⟪J b', b⟫_ℂ = 0 := by
+      have := congrArg (inner ℂ (J b')) hp
+      rw [qproj_apply, inner_add_right, inner_smul_right, inner_smul_right, inner_map_self,
+        inner_self_of_norm (norm_map_of_norm hb'), inner_zero_right] at this
+      simpa using this
+    have hd := h.dot_axis_unit hV hb' hb
+    rw [hax, hz, qangle, i1, i2] at hd
+    norm_num at hd
+
 end OrderThree
 
 end SymplecticReflectionGroup
