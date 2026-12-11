@@ -111,6 +111,9 @@ public import Ulthiel.SymplecticReflectionGroup.ClassificationHigh
 public import Ulthiel.SymplecticReflectionGroup.ClassificationFinal
 public import Ulthiel.SymplecticReflectionGroup.CohenTableTwo
 public import Ulthiel.SymplecticReflectionGroup.CohenTableTwoR
+public import Ulthiel.SymplecticReflectionGroup.CohenTableTwoP
+public import Ulthiel.SymplecticReflectionGroup.CohenTableTwoP2
+public import Ulthiel.SymplecticReflectionGroup.CohenTableTwoP3
 public import Ulthiel.SymplecticReflectionGroup.CohenTableTwoT
 public import Ulthiel.SymplecticReflectionGroup.CohenTableTwoU
 public import Ulthiel.SymplecticReflectionGroup.OrderThreeExtension

@@ -114,8 +114,8 @@ $G$ permutes, and *primitive* otherwise. The rank of $G$ is $n=\frac12\dim_{\mat
   the groups the reflections are not all given by his root systems [cohen1980finite](@cite),
   Remarks 1.11 and 4.3. In Table II one family of root lines of $O_1$ is misprinted, one family
   of $O_3$ lacks an exponent, and $T$ is listed with $n=5$ instead of $n=4$. The formalized list
-  describes the thirteen groups by its own models; $O_1$, $O_2$, $Q$, $R$, $S_1$, $S_2$, $S_3$, $T$
-  and $U$ have been compared with Table II.
+  describes the thirteen groups by its own models; all of them except $O_3$ have been compared
+  with Table II.
 * Step 7. Coincidences between the lists of steps 2 to 6 have been found in steps 4 and 5; a
   systematic check is still missing. The non-conjugacy of the groups within each list is not
   formalized.
@@ -1299,9 +1299,34 @@ by one to be lines of the coordinate system, and the vectors from which these li
 among the images; for $U$ the twenty printed vectors with their cyclic permutations give each of
 the sixteen classes once and each of the four types of $S_1$ once.
 
-The rows $P_1$, $P_2$, $P_3$ and $O_3$ have been compared numerically: in
-suitable frames their root lines are those of the formalized groups (after the correction of
-$O_3$). These comparisons are not formalized.
+For the rows $P_1$, $P_2$ and $P_3$ of rank $2$ Table II also lists the groups $H$ and $K$, and
+Cohen's root system is the set of pairs $(at,\eta)$ for the listed vectors $a$, $t\in K$ and
+$\eta\in H$, with the reflections $s_{a,\eta}(x)=x-a(1-\eta)(a\mid x)/(a\mid a)$
+[cohen1980finite](@cite), 1.5. Here $H=\langle j\rangle$, $K=D_2$ for $P_1$; $H=D_2$, $K=T$ for
+$P_2$; and $H=C_2$, $K=O$ for $P_3$. Let $\pi=(2\,4\,3)$.
+
+**Theorem.** In every quaternionic frame the reflections $s_{a,\eta}$ of Cohen's root systems
+$P_1$, $P_2$ and $P_3$ generate the groups $P(\pi D_5\pi^{-1})$, $P(A_5)$ and $P(S_5)$ of the
+rank-two section.
+
+*Proof sketch.* Let $X$ be $\pi D_5\pi^{-1}$, $A_5$ or $S_5$. Since
+$s_{at,\eta}=s_{a,t\eta t^{-1}}$, the reflections of Cohen's system are the $s_{a,\eta}$ for the
+listed $a$ and the conjugates $\eta$ of elements of $H$ under $K$. For fixed $a$ the unit
+quaternions $\eta$ for which $\rho(s_{a,\eta})$ is a signed permutation matrix with permutation in
+$X$ form a subgroup of $\mathbb H^\times$; an explicit computation of $\rho$ on generators shows
+that it contains these conjugates. So the generated group lies in $P(X)$. Conversely, it contains
+$-1$, maps $g$ with $\rho(g)=-\sigma_{e_k}$ for each $k$, and for each permutation in a
+generating set of $X$ a map $g$ for which $\rho(g)$ is a signed permutation matrix with this
+permutation; this forces the generated group to be all of $P(X)$. For $P_3$ all
+reflections have order $2$, and their axes are the long roots $(\pm e_k\pm e_l)/\sqrt2$ of
+$B_5$: the vector $(1+\sqrt2,q)$ has the axis $(e_0+\bar q)/\sqrt2$, with $\bar q\in D_2$ read
+in the last four coordinates. Here $-1$ is the product of the reflections in the orthogonal
+vectors $(1+\sqrt2,1)$ and $(-1,1+\sqrt2)$. The group $P(S_5)$ contains also the ten
+reflections of order $2$ with axes $\pm e_k$, which do not come from root lines of $P_3$; this is
+the second orbit of roots of [cohen1980finite](@cite), Remark 4.3(ii).
+
+The row $O_3$ has been compared numerically: in a suitable frame its root lines (after the
+correction of $O_3$) are those of the formalized group. This comparison is not formalized.
 
 ```lean-decl
 SymplecticReflectionGroup.cconj_cohenRefl
@@ -1319,6 +1344,14 @@ SymplecticReflectionGroup.reflClosure_cohenR
 SymplecticReflectionGroup.reflClosure_cohenS1
 SymplecticReflectionGroup.reflClosure_cohenT
 SymplecticReflectionGroup.reflClosure_cohenU
+SymplecticReflectionGroup.OrderThree.cohenSigma
+SymplecticReflectionGroup.OrderThree.cohenRefls
+SymplecticReflectionGroup.cohenP1
+SymplecticReflectionGroup.cohenP2
+SymplecticReflectionGroup.cohenP3
+SymplecticReflectionGroup.OrderThree.reflClosure_cohenP1
+SymplecticReflectionGroup.OrderThree.reflClosure_cohenP2
+SymplecticReflectionGroup.OrderThree.reflClosure_cohenP3
 ```
 
 ```result
@@ -1384,6 +1417,33 @@ sort: 9.7
 Root lines of T (with n = 4): in a suitable frame their reflections generate the group of the coordinate system T; the number of lines and K are not formalized.
 ```
 
+```result
+source: cohen1980finite
+item: Table II (P₁)
+status: formalized with changes
+sort: 9.71
+
+Root system P₁ with H = ⟨j⟩, K = D₂: in every quaternionic frame its reflections generate P(πD₅π⁻¹); the number of lines is not formalized.
+```
+
+```result
+source: cohen1980finite
+item: Table II (P₂)
+status: formalized with changes
+sort: 9.72
+
+Root system P₂ with H = D₂, K = T: in every quaternionic frame its reflections generate P(A₅); the number of lines is not formalized.
+```
+
+```result
+source: cohen1980finite
+item: Table II (P₃)
+status: formalized with changes
+sort: 9.73
+
+Root system P₃ with H = C₂, K = O: in every quaternionic frame its reflections generate P(S₅); the number of lines is not formalized.
+```
+
 ```correction
 source: cohen1980finite
 item: Table II (T)
@@ -1431,5 +1491,5 @@ item: Theorem 4.2
 status: formalized with changes
 sort: 11
 
-Groups with primitive complexification: thirteen groups, all existing and primitive; given by own models, compared with Table II for O₁, O₂, Q, R, S₁, S₂, S₃, T and U.
+Groups with primitive complexification: thirteen groups, all existing and primitive; given by own models, compared with Table II for all except O₃.
 ```
