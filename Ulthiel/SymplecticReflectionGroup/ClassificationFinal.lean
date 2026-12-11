@@ -62,6 +62,18 @@ theorem classification_primitive (hG : IsSymplecticReflectionGroup J G)
     obtain ⟨a, f, h, e⟩ := OrderThree.classification_four hG hprim hV4
     exact Or.inl ⟨hV4, a, f, h, e⟩
 
+/-- **The rank is at most five** ([Coh80, Proposition 4.1]). A symplectic reflection group
+acting primitively over `ℂ` has `dim_ℂ V ≤ 10`. -/
+theorem finrank_le_ten (hG : IsSymplecticReflectionGroup J G)
+    (hprim : IsPrimitive (linMaps (G : Set (V ≃ₗᵢ[ℂ] V)))) : finrank ℂ V ≤ 10 := by
+  rcases Nat.lt_or_ge 4 (finrank ℂ V) with hV | hV
+  · rcases classification_high hG hprim hV with ⟨f, ⟨-, hspan⟩, -⟩ | ⟨f, ⟨-, hspan⟩, -⟩ |
+        ⟨f, ⟨-, hspan⟩, -⟩ <;>
+      · have := finrank_le_of_fproj hspan
+        simp only [Fintype.card_fin] at this
+        omega
+  · omega
+
 /-- **Cohen's classification of the finite quaternionic reflection groups** ([Coh80], with the
 corrections of [Wal26b]). A symplectically irreducible symplectic reflection
 group `G` is one of the following:
