@@ -1,0 +1,163 @@
+# Skeletal data
+
+Let $K$ be a field and let $\mathcal C$ be a $K$-linear abelian monoidal category with bilinear
+tensor product. A split semisimple such category with finitely many simple objects is described by
+linear algebra [tambara1998tensor; Section 2](@cite): by the multiplicities of the simple objects
+in tensor products of simple objects, and by the matrices of the associativity constraint in bases
+of the morphism spaces between them. This page defines these data, extracts them from a category
+and shows that they satisfy the pentagon equation and are unique up to a change of bases. The
+reconstruction of a category from the data is not formalized.
+
+## The data
+
+Let $I$ be a finite set of labels with a unit label $1$, and let $N_{ab}^c\in\mathbb N$ for
+$a,b,c\in I$. For $a,b,c,d\in I$, a *left path* is a triple $(e,\alpha,\beta)$ with $e\in I$,
+$\alpha\in\{1,\dots,N_{ab}^e\}$ and $\beta\in\{1,\dots,N_{ec}^d\}$, and a *right path* is a triple
+$(f,\mu,\nu)$ with $\mu\in\{1,\dots,N_{bc}^f\}$ and $\nu\in\{1,\dots,N_{af}^d\}$. *Skeletal data*
+consist of the unit label, the numbers $N_{ab}^c$ and for all $a,b,c,d$ an F-matrix
+$F^{abc}_d$ with rows indexed by left paths and columns indexed by right paths. We index them as
+[bonderson2007nonabelian; Eq. (2.6)](@citet).
+
+The data satisfy the *pentagon equation* if
+
+```math
+\sum_\delta F^{fcd}_e[(g,\beta,\gamma),(l,\nu,\delta)]\,F^{abl}_e[(f,\alpha,\delta),(k,\mu,\kappa)]
+=\sum_{h,\psi,\sigma,\rho}F^{abc}_g[(f,\alpha,\beta),(h,\psi,\sigma)]\,
+F^{ahd}_e[(g,\sigma,\gamma),(k,\rho,\kappa)]\,F^{bcd}_k[(h,\psi,\rho),(l,\nu,\mu)]
+```
+
+for all labels and indices for which both sides are defined. They are *normalized at the unit* if
+$N_{1b}^c=N_{b1}^c=\delta_{bc}$ and $F^{abc}_d$ is the identity matrix whenever $a$, $b$ or $c$ is
+the unit label [bonderson2007nonabelian; pp. 13, 15](@cite). A *gauge transformation* is a family of
+invertible matrices $u^{ab}_c\in\mathrm{GL}_{N_{ab}^c}(K)$; it acts on the F-matrices by
+
+```math
+F^{abc}_d[(e,\alpha,\beta),(f,\mu,\nu)]\mapsto\sum_{\alpha',\beta',\mu',\nu'}
+(u^{af}_d)^{-1}_{\nu\nu'}(u^{bc}_f)^{-1}_{\mu\mu'}\,(u^{ab}_e)_{\alpha'\alpha}(u^{ec}_d)_{\beta'\beta}\,
+F^{abc}_d[(e,\alpha',\beta'),(f,\mu',\nu')].
+```
+
+```lean-decl
+TensorCategory.SkeletalData
+TensorCategory.SkeletalData.Pentagon
+TensorCategory.SkeletalData.FInvertible
+TensorCategory.SkeletalData.UnitNormalized
+TensorCategory.SkeletalData.gauge
+TensorCategory.SkeletalData.GaugeEquivalent
+```
+
+```correction
+source: bonderson2007nonabelian
+item: Eq. (2.9)
+status: formalized
+
+The pentagon equation (2.9) is stated as
+$\sum_\delta F^{fcd}_e[(g,\beta,\gamma),(l,\delta,\nu)]F^{abl}_e[(f,\alpha,\delta),(k,\lambda,\mu)]
+=\sum_{h,\sigma,\psi,\rho}F^{abc}_g[(f,\alpha,\beta),(h,\sigma,\psi)]F^{ahd}_e[(g,\sigma,\gamma),(k,\lambda,\rho)]
+F^{bcd}_k[(h,\psi,\rho),(l,\mu,\nu)]$. With the indexing of Eq. (2.6), $\delta$ is then both a
+vertex $c\otimes d\to l$ and a vertex $f\otimes l\to e$, and similarly $\lambda$, $\mu$, $\nu$,
+$\sigma$, $\psi$ and $\rho$ get two different types. The correct equation is
+$\sum_\delta F^{fcd}_e[(g,\beta,\gamma),(l,\nu,\delta)]F^{abl}_e[(f,\alpha,\delta),(k,\lambda,\mu)]
+=\sum_{h,\sigma,\psi,\rho}F^{abc}_g[(f,\alpha,\beta),(h,\psi,\sigma)]F^{ahd}_e[(g,\sigma,\gamma),(k,\rho,\mu)]
+F^{bcd}_k[(h,\psi,\rho),(l,\nu,\lambda)]$, with $\nu\colon c\otimes d\to l$,
+$\delta\colon f\otimes l\to e$, $\lambda\colon b\otimes l\to k$, $\mu\colon a\otimes k\to e$,
+$\psi\colon b\otimes c\to h$, $\sigma\colon a\otimes h\to g$ and $\rho\colon h\otimes d\to k$.
+It is the equation that the F-matrices of a fusion basis satisfy.
+```
+
+## Fusion bases
+
+A *fusion basis* consists of objects $X_i$, $i\in I$, with $\operatorname{End}(X_i)=K$ and
+$\operatorname{Hom}(X_i,X_j)=0$ for $i\ne j$, and of morphisms
+$s^{ab}_{c,\mu}\colon X_c\to X_a\otimes X_b$ and $p^{ab}_{c,\mu}\colon X_a\otimes X_b\to X_c$ for
+$\mu=1,\dots,N_{ab}^c$ with $p_\nu s_\mu=\delta_{\mu\nu}$ and
+$\sum_{c,\mu}s^{ab}_{c,\mu}p^{ab}_{c,\mu}=1_{X_a\otimes X_b}$ [tambara1998tensor; Section 2](@cite).
+Then $N_{ab}^c=\dim\operatorname{Hom}(X_c,X_a\otimes X_b)$. The left paths give the morphisms
+$(s_\alpha\otimes1)s_\beta\colon X_d\to(X_a\otimes X_b)\otimes X_c$ and the right paths the morphisms
+$(1\otimes s_\mu)s_\nu\colon X_d\to X_a\otimes(X_b\otimes X_c)$, and the F-matrix is defined by
+
+```math
+\alpha_{X_a,X_b,X_c}(s_\alpha\otimes1)s_\beta
+=\sum_{f,\mu,\nu}F^{abc}_d[(e,\alpha,\beta),(f,\mu,\nu)]\,(1\otimes s_\mu)s_\nu.
+```
+
+**Theorem.** Let $B$ be a fusion basis.
+
+1. The F-matrices of $B$ satisfy the pentagon equation and are invertible.
+2. If $B'$ is a fusion basis on objects $Y_i\cong X_i$, then the F-matrices of $B$ and $B'$ differ
+   by a gauge transformation. Conversely, every gauge transformation of the F-matrices of $B$ is
+   realized by a change of the morphisms $s_\mu$, $p_\mu$.
+3. Let $\varepsilon\colon X_1\to\mathbf 1$ be an isomorphism. Rescaling the $s_\mu$ and $p_\mu$
+   gives a fusion basis with $s^{1b}_b=(\varepsilon^{-1}\otimes1)\lambda_{X_b}^{-1}$ and
+   $s^{a1}_a=(1\otimes\varepsilon^{-1})\rho_{X_a}^{-1}$, and the F-matrices of such a basis are
+   normalized at the unit.
+
+```lean-decl
+TensorCategory.FusionBasis
+TensorCategory.FusionBasis.Fmat
+TensorCategory.FusionBasis.N_eq_finrank
+TensorCategory.FusionBasis.data_pentagon
+TensorCategory.FusionBasis.data_FInvertible
+TensorCategory.FusionBasis.Fmat_eq_gaugeF
+TensorCategory.FusionBasis.gaugeEquivalent_of_iso
+TensorCategory.FusionBasis.data_gauge
+TensorCategory.FusionBasis.normalize_isNormalized
+TensorCategory.FusionBasis.IsNormalized.data_unitNormalized
+```
+
+The pentagon equation is the pentagon axiom of $\mathcal C$ applied to the morphism
+$((s_\alpha\otimes1)s_\beta\otimes1)s_\gamma$ and expanded in the basis
+$(1\otimes(1\otimes s_\nu)s_\mu)s_\kappa$: the two sides of the axiom give the two sides of the
+equation, after inserting $\sum s_\mu p_\mu=1$ between the associativity constraints and removing
+the terms that factor through $\operatorname{Hom}(X_i,X_j)=0$. The inverse of $F^{abc}_d$ is the
+matrix of $\alpha^{-1}$ in the same bases. For 2, the matrix $u^{ab}_c$ with entries
+$p'_\nu s_\mu$ changes one basis into the other. For 3, $\operatorname{Hom}(X_b,X_1\otimes X_b)$
+is one-dimensional, so $s^{1b}_b$ is a nonzero multiple of the unit constraint; the F-matrices with
+a unit index reduce to the triangle axiom.
+
+```result
+source: bonderson2007nonabelian
+item: Eq. (2.9)
+status: formalized with correction
+
+The F-matrices of a fusion basis satisfy the pentagon equation.
+```
+
+```result
+source: bonderson2007nonabelian
+item: p. 15, footnote 2
+status: formalized
+
+The F-matrices can be made trivial whenever one of $a$, $b$, $c$ is the unit by a gauge choice.
+```
+
+## Split semisimple categories
+
+**Theorem.** Let $\mathcal C$ be split semisimple with simple unit and finitely many isomorphism
+classes of simple objects. Representatives $X_i$ of these classes, with $X_1\cong\mathbf 1$, carry a
+fusion basis normalized at the unit. Its skeletal data satisfy the pentagon equation, have
+invertible F-matrices and are normalized at the unit, and up to gauge transformations they do not
+depend on the choices.
+
+```lean-decl
+TensorCategory.FusionBasis.ofSimpleClasses
+TensorCategory.skeletalData
+TensorCategory.skeletalData_spec
+```
+
+The morphisms $s_\mu$ and $p_\mu$ are the inclusions and projections of a decomposition of
+$X_a\otimes X_b$ into simple objects. Rigidity is not needed.
+
+```result
+source: tambara1998tensor
+item: Section 2
+status: formalized with changes
+
+A split semisimple tensor category gives triangular spaces with tetrahedral transformations
+satisfying the pentagon equation. The reconstruction of the category from
+these data is not formalized.
+```
+
+Tambara and Yamagami work with the spaces $\operatorname{Hom}(X_a\otimes X_b,X_c)$ and the linear
+maps between them induced by the associativity constraint, without choosing bases, and they also
+record the unit constraints. Here the unit constraints are fixed by the normalization at the unit.

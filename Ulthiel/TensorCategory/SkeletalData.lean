@@ -1,0 +1,138 @@
+module
+
+public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+
+/-!
+# Skeletal data
+
+A split semisimple tensor category with finitely many simple objects is described, up to
+equivalence, by linear-algebraic data [TY, Section 2]: the multiplicities of the simple objects in
+tensor products of simple objects, and the matrices of the associativity constraint in bases of the
+spaces `Hom(X_d, X_a ⊗ X_b)`. This file contains the data and the equations on it. How the data are
+obtained from a category is in `Ulthiel.TensorCategory.SkeletalBasis`.
+
+We index the matrices as Bonderson [B, Eq. (2.6)]. For labels `a, b, c, d`, a *left path* is a
+triple `(e, α, β)` with `α` a basis vector of `Hom(X_e, X_a ⊗ X_b)` and `β` one of
+`Hom(X_d, X_e ⊗ X_c)`; it stands for a basis vector of `Hom(X_d, (X_a ⊗ X_b) ⊗ X_c)`. A
+*right path* is a triple `(f, μ, ν)` with `μ` a basis vector of `Hom(X_f, X_b ⊗ X_c)` and `ν` one
+of `Hom(X_d, X_a ⊗ X_f)`. The F-matrix `F^{abc}_d` has rows indexed by left paths and columns by
+right paths; the associativity constraint maps the left path `u` to `∑_v F^{abc}_d(u, v) · v`.
+
+## Comparison with the literature
+
+* [TY, Section 2] work with the spaces `Hom(X_a ⊗ X_b, X_c)` and the maps between them induced by
+  the associativity constraint, without choosing bases.
+* In [B, Eq. (2.9)] several multiplicity indices stand in slots of the wrong type for the indexing
+  of Eq. (2.6). `SkeletalData.Pentagon` is the corrected equation.
+
+## References
+
+* [B] P. Bonderson, *Non-Abelian anyons and interferometry*, PhD thesis, Caltech, 2007.
+* [TY] D. Tambara, S. Yamagami, *Tensor categories with fusion rules of self-duality for finite
+  abelian groups*, J. Algebra 209 (1998), 692–707.
+-/
+
+@[expose] public section
+
+open Matrix
+
+namespace TensorCategory
+
+universe u w
+
+variable {ι : Type u} [Fintype ι] [DecidableEq ι]
+
+/-- Left paths for `(a, b, c, d)`: an intermediate label `e`, an index for `Hom(X_e, X_a ⊗ X_b)`
+and an index for `Hom(X_d, X_e ⊗ X_c)` [B, Eq. (2.6)]. -/
+abbrev LeftPath (N : ι → ι → ι → ℕ) (a b c d : ι) : Type u :=
+  Σ e : ι, Fin (N a b e) × Fin (N e c d)
+
+/-- Right paths for `(a, b, c, d)`: an intermediate label `f`, an index for `Hom(X_f, X_b ⊗ X_c)`
+and an index for `Hom(X_d, X_a ⊗ X_f)` [B, Eq. (2.6)]. -/
+abbrev RightPath (N : ι → ι → ι → ℕ) (a b c d : ι) : Type u :=
+  Σ f : ι, Fin (N b c f) × Fin (N a f d)
+
+/-- Skeletal data over `K` with labels `ι`: a unit label, multiplicities `N a b c` (the dimension
+of `Hom(X_c, X_a ⊗ X_b)`), and F-matrices indexed by left and right paths. -/
+structure SkeletalData (K : Type w) [Field K] (ι : Type u) [Fintype ι] [DecidableEq ι] where
+  /-- The label of the unit object. -/
+  unit : ι
+  /-- The multiplicity of `X_c` in `X_a ⊗ X_b`. -/
+  N : ι → ι → ι → ℕ
+  /-- The F-matrices [B, Eq. (2.6)]. -/
+  F : ∀ a b c d : ι, Matrix (LeftPath N a b c d) (RightPath N a b c d) K
+
+namespace SkeletalData
+
+variable {K : Type w} [Field K] (D : SkeletalData K ι)
+
+/-- The pentagon equation [B, Eq. (2.9)], [TY, Section 2]. On the left the tree
+`(((ab)_f c)_g d)_e` is moved to `(a (b (cd)_l)_k)_e` along two F-moves, on the right along three.
+-/
+def Pentagon : Prop :=
+  ∀ (a b c d e f g k l : ι) (α : Fin (D.N a b f)) (β : Fin (D.N f c g)) (γ : Fin (D.N g d e))
+    (ν : Fin (D.N c d l)) (μ : Fin (D.N b l k)) (κ : Fin (D.N a k e)),
+    ∑ δ : Fin (D.N f l e), D.F f c d e ⟨g, β, γ⟩ ⟨l, ν, δ⟩ * D.F a b l e ⟨f, α, δ⟩ ⟨k, μ, κ⟩ =
+      ∑ h, ∑ ψ : Fin (D.N b c h), ∑ σ : Fin (D.N a h g), ∑ ρ : Fin (D.N h d k),
+        D.F a b c g ⟨f, α, β⟩ ⟨h, ψ, σ⟩ * D.F a h d e ⟨g, σ, γ⟩ ⟨k, ρ, κ⟩ *
+          D.F b c d k ⟨h, ψ, ρ⟩ ⟨l, ν, μ⟩
+
+open Classical in
+/-- The unit label is normalized [B, pp. 13, 15]: `X_1 ⊗ X_b` and `X_b ⊗ X_1` contain only `X_b`,
+once, and the F-matrices `F^{abc}_d` with `a`, `b` or `c` the unit label are trivial. In these
+cases the intermediate labels of the paths are forced, and the entry is `1` exactly if the
+remaining indices agree. -/
+structure UnitNormalized : Prop where
+  N_unit_left : ∀ b c, D.N D.unit b c = if b = c then 1 else 0
+  N_unit_right : ∀ a c, D.N a D.unit c = if a = c then 1 else 0
+  F_left : ∀ b c d (x : LeftPath D.N D.unit b c d) (y : RightPath D.N D.unit b c d),
+    D.F D.unit b c d x y = if HEq x.2.2 y.2.1 then 1 else 0
+  F_middle : ∀ a c d (x : LeftPath D.N a D.unit c d) (y : RightPath D.N a D.unit c d),
+    D.F a D.unit c d x y = if HEq x.2.2 y.2.2 then 1 else 0
+  F_right : ∀ a b d (x : LeftPath D.N a b D.unit d) (y : RightPath D.N a b D.unit d),
+    D.F a b D.unit d x y = if HEq x.2.1 y.2.2 then 1 else 0
+
+/-- All F-matrices are invertible. -/
+def FInvertible : Prop :=
+  ∀ a b c d : ι, ∃ G : Matrix (RightPath D.N a b c d) (LeftPath D.N a b c d) K,
+    D.F a b c d * G = 1 ∧ G * D.F a b c d = 1
+
+end SkeletalData
+
+/-- A gauge transformation: an invertible matrix for each multiplicity space, the change of basis
+of `Hom(X_c, X_a ⊗ X_b)`. -/
+abbrev Gauge (K : Type w) [Field K] (N : ι → ι → ι → ℕ) : Type _ :=
+  ∀ a b c : ι, GL (Fin (N a b c)) K
+
+variable {K : Type w} [Field K]
+
+/-- The F-matrices after the change of basis `u`. If the new basis vectors are
+`s'_μ' = ∑_μ u(μ, μ') s_μ`, the new left paths are combinations of the old ones with coefficients
+from `u`, and the new dual right paths are combinations of the old ones with coefficients from
+`u⁻¹`. -/
+def gaugeF {N : ι → ι → ι → ℕ} (u : Gauge K N)
+    (F : ∀ a b c d : ι, Matrix (LeftPath N a b c d) (RightPath N a b c d) K) :
+    ∀ a b c d : ι, Matrix (LeftPath N a b c d) (RightPath N a b c d) K :=
+  fun a b c d x y =>
+    ∑ ν, ∑ μ, ∑ α, ∑ β,
+      ((u a y.1 d)⁻¹ : GL _ K) y.2.2 ν * ((u b c y.1)⁻¹ : GL _ K) y.2.1 μ *
+        (u a b x.1 : Matrix _ _ K) α x.2.1 * (u x.1 c d : Matrix _ _ K) β x.2.2 *
+        F a b c d ⟨x.1, α, β⟩ ⟨y.1, μ, ν⟩
+
+namespace SkeletalData
+
+/-- The skeletal data after the gauge transformation `u`. -/
+def gauge (D : SkeletalData K ι) (u : Gauge K D.N) : SkeletalData K ι where
+  unit := D.unit
+  N := D.N
+  F := gaugeF u D.F
+
+/-- Two skeletal data with the same unit and multiplicities are gauge equivalent if a gauge
+transformation maps the F-matrices of one to those of the other. -/
+def GaugeEquivalent (D D' : SkeletalData K ι) : Prop :=
+  ∃ (h : D.N = D'.N) (u : Gauge K D.N), D.unit = D'.unit ∧ h ▸ gaugeF u D.F = D'.F
+
+end SkeletalData
+
+end TensorCategory

@@ -50,6 +50,7 @@ makedocs(
             "Unitary categories" => "TensorCategory/Unitary.md",
             "The center" => "TensorCategory/Center.md",
             "Scalar extension" => "TensorCategory/ScalarExtension.md",
+            "Skeletal data" => "TensorCategory/Skeletal.md",
             "Modular categories" => "TensorCategory/Modular.md",
         ],
         "Various topics" => [
