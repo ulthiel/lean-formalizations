@@ -110,6 +110,7 @@ public import Ulthiel.SymplecticReflectionGroup.ClassificationFour
 public import Ulthiel.SymplecticReflectionGroup.ClassificationHigh
 public import Ulthiel.SymplecticReflectionGroup.ClassificationFinal
 public import Ulthiel.SymplecticReflectionGroup.CohenTableTwo
+public import Ulthiel.SymplecticReflectionGroup.CohenTableTwoO3
 public import Ulthiel.SymplecticReflectionGroup.CohenTableTwoR
 public import Ulthiel.SymplecticReflectionGroup.CohenTableTwoP
 public import Ulthiel.SymplecticReflectionGroup.CohenTableTwoP2

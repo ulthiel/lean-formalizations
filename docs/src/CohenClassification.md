@@ -114,8 +114,7 @@ $G$ permutes, and *primitive* otherwise. The rank of $G$ is $n=\frac12\dim_{\mat
   the groups the reflections are not all given by his root systems [cohen1980finite](@cite),
   Remarks 1.11 and 4.3. In Table II one family of root lines of $O_1$ is misprinted, one family
   of $O_3$ lacks an exponent, and $T$ is listed with $n=5$ instead of $n=4$. The formalized list
-  describes the thirteen groups by its own models; all of them except $O_3$ have been compared
-  with Table II.
+  describes the thirteen groups by its own models; all of them have been compared with Table II.
 * Step 7. Coincidences between the lists of steps 2 to 6 have been found in steps 4 and 5; a
   systematic check is still missing. The non-conjugacy of the groups within each list is not
   formalized.
@@ -1025,7 +1024,7 @@ SymplecticReflectionGroup.OrderThree.o3Model_spec
 ```correction
 source: cohen1980finite
 item: Table II (O₃)
-status: not formalized
+status: formalized
 
 Table II gives $30$ root lines for $O_3$, as six families of vectors in $\mathbb H^2$ with
 $l,m=0,1,2$, the lines being the right multiples of these vectors. Let $\gamma=(-1+i\sqrt3)/2$
@@ -1034,8 +1033,9 @@ contains no $m$ and gives at most three lines. The last four families are right 
 vectors $(\delta^l(1\pm k)/\sqrt2,\pm\gamma^m)$, and since $\delta(1+k)=(1+k)\gamma$ and
 $\delta(1-k)=(1-k)\gamma^2$ these are right multiples of $((1\pm k)/\sqrt2,\pm\gamma^{m'})$; so
 each of them gives at most three lines. The printed list therefore has at most $9+3+4\cdot3=24$
-lines. With $\gamma^m$ in place of $\gamma$ in the second family it has $30$ lines, which are
-stable under the reflections in each other; this was checked numerically, not in Lean.
+lines. With $\gamma^m$ in place of $\gamma$ in the second family the reflections of the list
+generate the group $O_3$ of the rank-two section. That the corrected list has $30$ lines was
+checked numerically, not in Lean.
 ```
 
 ### Rank two: reflections of order three
@@ -1307,7 +1307,9 @@ $P_2$; and $H=C_2$, $K=O$ for $P_3$. Let $\pi=(2\,4\,3)$.
 
 **Theorem.** In every quaternionic frame the reflections $s_{a,\eta}$ of Cohen's root systems
 $P_1$, $P_2$ and $P_3$ generate the groups $P(\pi D_5\pi^{-1})$, $P(A_5)$ and $P(S_5)$ of the
-rank-two section.
+rank-two section. The reflections of Cohen's root system $O_3$, with $\gamma^m$ in place of
+$\gamma$ in the second family, generate the group $O_3$ for a regular simplex whose edges are
+the axes of the root lines.
 
 *Proof sketch.* Let $X$ be $\pi D_5\pi^{-1}$, $A_5$ or $S_5$. Since
 $s_{at,\eta}=s_{a,t\eta t^{-1}}$, the reflections of Cohen's system are the $s_{a,\eta}$ for the
@@ -1325,8 +1327,14 @@ vectors $(1+\sqrt2,1)$ and $(-1,1+\sqrt2)$. The group $P(S_5)$ contains also the
 reflections of order $2$ with axes $\pm e_k$, which do not come from root lines of $P_3$; this is
 the second orbit of roots of [cohen1980finite](@cite), Remark 4.3(ii).
 
-The row $O_3$ has been compared numerically: in a suitable frame its root lines (after the
-correction of $O_3$) are those of the formalized group. This comparison is not formalized.
+For $O_3$, where $H=C_2$ and $K=T$, every listed vector has the form $(\delta^la,\gamma^mb)c$ for
+one of six vectors $(a,b)$, and its axis is the image of the axis of $(a,b)$ under
+$y\mapsto\delta^ly\bar\gamma^m$ on the last four coordinates. The axes of the six vectors $(a,b)$
+are edges $u_k-u_l$ of an explicit regular simplex with vertex $u_0=0$, and left multiplication
+by $\delta$ and right multiplication by $\bar\gamma$ permute its vertices. So every reflection
+acts on $\mathbb R^5$ as $-P_\pi$ for a transposition $\pi$. Conversely, five of the vectors
+give the transpositions $(0\,m)$, and $-1$ is the product of the reflections in the orthogonal
+vectors $(j\sqrt2,1+\sqrt3)$ and $(1+\sqrt3,j\sqrt2)$.
 
 ```lean-decl
 SymplecticReflectionGroup.cconj_cohenRefl
@@ -1352,6 +1360,8 @@ SymplecticReflectionGroup.cohenP3
 SymplecticReflectionGroup.OrderThree.reflClosure_cohenP1
 SymplecticReflectionGroup.OrderThree.reflClosure_cohenP2
 SymplecticReflectionGroup.OrderThree.reflClosure_cohenP3
+SymplecticReflectionGroup.cohenO3
+SymplecticReflectionGroup.OrderThree.reflClosure_cohenO3
 ```
 
 ```result
@@ -1444,6 +1454,15 @@ sort: 9.73
 Root system P₃ with H = C₂, K = O: in every quaternionic frame its reflections generate P(S₅); the number of lines is not formalized.
 ```
 
+```result
+source: cohen1980finite
+item: Table II (O₃)
+status: formalized with correction
+sort: 9.74
+
+Root system O₃ with H = C₂, K = T and γᵐ in the second family: in every quaternionic frame its reflections generate O₃; the number of lines is not formalized.
+```
+
 ```correction
 source: cohen1980finite
 item: Table II (T)
@@ -1491,5 +1510,5 @@ item: Theorem 4.2
 status: formalized with changes
 sort: 11
 
-Groups with primitive complexification: thirteen groups, all existing and primitive; given by own models, compared with Table II for all except O₃.
+Groups with primitive complexification: thirteen groups, all existing and primitive; given by own models, compared with Table II.
 ```
