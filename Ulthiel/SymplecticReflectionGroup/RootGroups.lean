@@ -170,13 +170,17 @@ theorem isSymplecticReflectionGroup_reflClosure [FiniteDimensional ℂ V] {X X�
   obtain ⟨q, hq, hqa⟩ := hunit a ha
   rw [← qrefl_qsmul q hq]; exact hrefl _ hqa y hy
 
+theorem qinner_ne_zero_comm {a b : V} (h : J.qinner a b ≠ 0) : J.qinner b a ≠ 0 := by
+  rw [J.qinner_comm]; exact fun h' => h (by rw [← star_star (J.qinner a b), h', star_zero])
+
 /-- **Irreducibility.** Let `X` be a set of unit vectors containing an orthonormal frame `f`
-spanning `V` and a vector `p` with `⟨fᵢ, p⟩ ≠ 0` for all `i`. Then the reflections in the vectors
-of `X` generate a symplectically irreducible group. -/
-theorem isSymplecticallyIrreducible_reflClosure [FiniteDimensional ℂ V] {X : Set V}
+spanning `V` and vectors `p, p'` with `⟨p, p'⟩ ≠ 0` such that every `fᵢ` is not orthogonal to `p`
+or to `p'`. Then the reflections in the vectors of `X` generate a symplectically irreducible
+group. -/
+theorem isSymplecticallyIrreducible_reflClosure_of_two [FiniteDimensional ℂ V] {X : Set V}
     (hnorm : ∀ a ∈ X, ‖a‖ = 1) {k : ℕ} {f : Fin k → V}
-    (hspan : ∀ v, fproj J f v = v) (hfX : ∀ i, f i ∈ X) {p : V} (hp : p ∈ X)
-    (hpf : ∀ i, J.qinner (f i) p ≠ 0) :
+    (hspan : ∀ v, fproj J f v = v) (hfX : ∀ i, f i ∈ X) {p p' : V} (hp : p ∈ X) (hp' : p' ∈ X)
+    (hpp : J.qinner p p' ≠ 0) (hpf : ∀ i, J.qinner (f i) p ≠ 0 ∨ J.qinner (f i) p' ≠ 0) :
     IsSymplecticallyIrreducible J (linMaps (reflClosure J X : Set (V ≃ₗᵢ[ℂ] V))) := by
   intro E hEJ hE
   have hEq : ∀ (q : ℍ) v, v ∈ E → J.qsmul q v ∈ E := fun q v hv => by
@@ -201,17 +205,34 @@ theorem isSymplecticallyIrreducible_reflClosure [FiniteDimensional ℂ V] {X : S
     rw [← hspan v, fproj, fcomb]
     exact Submodule.sum_mem _ fun i _ => hEq _ _ (h i)
   by_cases hpE : p ∈ E
-  · exact Or.inr (hfE fun i => hdich _ (hfX i) _ hpE (hpf i))
+  · have hp'E : p' ∈ E := hdich _ hp' _ hpE (qinner_ne_zero_comm hpp)
+    refine Or.inr (hfE fun i => ?_)
+    rcases hpf i with h | h
+    · exact hdich _ (hfX i) _ hpE h
+    · exact hdich _ (hfX i) _ hp'E h
   · left
     have horth : ∀ i, ∀ v ∈ E, J.qinner (f i) v = 0 := by
       intro i v hv
       by_contra hne
       have hfi := hdich _ (hfX i) _ hv hne
-      refine hpE (hdich _ hp _ hfi ?_)
-      rw [J.qinner_comm]; exact fun h => hpf i (by rw [← star_star (J.qinner (f i) p), h,
-        star_zero])
+      rcases hpf i with h | h
+      · exact hpE (hdich _ hp _ hfi (qinner_ne_zero_comm h))
+      · exact hpE (hdich _ hp _ (hdich _ hp' _ hfi (qinner_ne_zero_comm h)) hpp)
     refine eq_bot_iff.mpr fun v hv => ?_
     rw [Submodule.mem_bot, ← hspan v, fproj, fcomb]
     exact Finset.sum_eq_zero fun i _ => by rw [horth i v hv, zero_qsmul]
+
+/-- **Irreducibility.** Let `X` be a set of unit vectors containing an orthonormal frame `f`
+spanning `V` and a vector `p` with `⟨fᵢ, p⟩ ≠ 0` for all `i`. Then the reflections in the vectors
+of `X` generate a symplectically irreducible group. -/
+theorem isSymplecticallyIrreducible_reflClosure [FiniteDimensional ℂ V] {X : Set V}
+    (hnorm : ∀ a ∈ X, ‖a‖ = 1) {k : ℕ} {f : Fin k → V}
+    (hspan : ∀ v, fproj J f v = v) (hfX : ∀ i, f i ∈ X) {p : V} (hp : p ∈ X)
+    (hpf : ∀ i, J.qinner (f i) p ≠ 0) :
+    IsSymplecticallyIrreducible J (linMaps (reflClosure J X : Set (V ≃ₗᵢ[ℂ] V))) := by
+  refine isSymplecticallyIrreducible_reflClosure_of_two hnorm hspan hfX hp hp ?_ fun i =>
+    Or.inl (hpf i)
+  rw [J.qinner_self, hnorm p hp]
+  exact fun h => absurd (Quaternion.coe_injective h) (by norm_num)
 
 end SymplecticReflectionGroup
