@@ -7,7 +7,7 @@ in tensor products of simple objects, and by the matrices of the associativity c
 of the morphism spaces between them. This page defines these data, extracts them from a category,
 shows that they satisfy the pentagon equation and are unique up to a change of bases, builds a
 monoidal category from such data, and shows that the category is monoidally equivalent to the
-category built from its data.
+category built from its data. The last section does the same for braidings.
 
 ## The data
 
@@ -237,3 +237,108 @@ record the unit constraints. Here the unit constraints are fixed by the normaliz
 The objects of their category are families of finite-dimensional vector spaces
 [tambara1998tensor; pp. 696–697](@cite); here they are families of finite sets, that is, of vector
 spaces with a basis.
+
+## Braidings
+
+Let skeletal data be given. *R-symbols* are matrices $R^{ab}_c\in K^{N_{ab}^c\times N_{ba}^c}$ for
+$a,b,c\in I$. For a fusion basis of a braided category they are defined by
+
+```math
+\beta_{X_a,X_b}\,s^{ab}_{c,\mu}=\sum_\nu R^{ab}_c[\mu,\nu]\,s^{ba}_{c,\nu}
+```
+
+[bonderson2007nonabelian; Eq. (2.54)](@cite). The R-symbols satisfy the *hexagon equation* if
+
+```math
+\sum_{\kappa,\mu}R^{ca}_e[\alpha,\kappa]\,F^{acb}_d[(e,\kappa,\beta),(g,\mu,\gamma)]\,R^{cb}_g[\mu,\nu]
+=\sum_{f,\sigma,\delta,\psi}F^{cab}_d[(e,\alpha,\beta),(f,\sigma,\delta)]\,R^{cf}_d[\delta,\psi]\,
+F^{abc}_d[(f,\sigma,\psi),(g,\nu,\gamma)]
+```
+
+for all labels and indices for which both sides are defined. The R-symbols are *invertible* if all
+$R^{ab}_c$ are, and they define a *braiding* if they are invertible and both $R$ and the reverse
+R-symbols $\bar R^{ab}_c=(R^{ba}_c)^{-1}$ satisfy the hexagon equation
+[bonderson2007nonabelian; Eqs. (2.57), (2.58)](@cite). A gauge transformation $u$ acts on the
+R-symbols by $R^{ab}_c\mapsto(u^{ab}_c)^{\mathsf T}R^{ab}_c\,((u^{ba}_c)^{-1})^{\mathsf T}$.
+
+```lean-decl
+TensorCategory.SkeletalData.RSymbols
+TensorCategory.SkeletalData.Hexagon
+TensorCategory.SkeletalData.reverseR
+TensorCategory.SkeletalData.IsBraiding
+TensorCategory.gaugeR
+TensorCategory.SkeletalData.BraidedGaugeEquivalent
+```
+
+```correction
+source: bonderson2007nonabelian
+item: Eqs. (2.57), (2.58)
+status: formalized
+
+The hexagon equation (2.57) is stated as
+$\sum_{\lambda,\gamma}[R^{ca}_e]_{\alpha\lambda}F^{acb}_d[(e,\lambda,\beta),(g,\mu,\gamma)][R^{cb}_g]_{\gamma\nu}
+=\sum_{f,\sigma,\delta,\psi}F^{cab}_d[(e,\alpha,\beta),(f,\sigma,\delta)][R^{cf}_d]_{\sigma\psi}
+F^{abc}_d[(f,\delta,\psi),(g,\mu,\nu)]$. With the indexing of Eq. (2.6), $\gamma$ is then both a
+vertex $a\otimes g\to d$ and a vertex $c\otimes b\to g$, $\sigma$ both $a\otimes b\to f$ and
+$c\otimes f\to d$, $\delta$ both $c\otimes f\to d$ and $a\otimes b\to f$, and $\mu$ is
+$c\otimes b\to g$ on the left and $b\otimes c\to g$ on the right. The correct equation is
+$\sum_{\lambda,\mu}[R^{ca}_e]_{\alpha\lambda}F^{acb}_d[(e,\lambda,\beta),(g,\mu,\gamma)][R^{cb}_g]_{\mu\nu}
+=\sum_{f,\sigma,\delta,\psi}F^{cab}_d[(e,\alpha,\beta),(f,\sigma,\delta)][R^{cf}_d]_{\delta\psi}
+F^{abc}_d[(f,\sigma,\psi),(g,\nu,\gamma)]$, with $\lambda\colon a\otimes c\to e$,
+$\mu\colon c\otimes b\to g$, $\nu\colon b\otimes c\to g$, $\gamma\colon a\otimes g\to d$,
+$\sigma\colon a\otimes b\to f$, $\delta\colon c\otimes f\to d$ and $\psi\colon f\otimes c\to d$.
+Eq. (2.58) has the same indices with $R$ replaced by the inverse matrices and needs the same
+correction. These are the equations that the R-symbols of a fusion basis satisfy.
+```
+
+**Theorem.** Let $B$ be a fusion basis of a braided category.
+
+1. The R-symbols of $B$ define a braiding of its skeletal data.
+2. If $B'$ is a fusion basis on objects $Y_i\cong X_i$, then the F- and R-symbols of $B$ and $B'$
+   differ by the same gauge transformation.
+
+```lean-decl
+TensorCategory.FusionBasis.Rmat
+TensorCategory.FusionBasis.Rmat_isBraiding
+TensorCategory.FusionBasis.Rmat_eq_gaugeR
+TensorCategory.FusionBasis.braidedGaugeEquivalent_of_iso
+TensorCategory.skeletalR
+TensorCategory.skeletalR_isBraiding
+```
+
+The hexagon equation is the hexagon axiom of $\mathcal C$ applied to the left tree
+$(s_\alpha\otimes1)s_\beta\colon X_d\to(X_c\otimes X_a)\otimes X_b$ and expanded in the right trees
+of $X_a\otimes(X_b\otimes X_c)$. The inverse of $R^{ba}_c$ is the matrix of $\beta^{-1}_{X_b,X_a}$,
+and the reverse R-symbols satisfy the hexagon equation because they are the R-symbols of the
+reverse braiding $\beta'_{X,Y}=\beta_{Y,X}^{-1}$.
+
+```result
+source: bonderson2007nonabelian
+item: Eqs. (2.57), (2.58)
+status: formalized with correction
+
+The F- and R-symbols of a braided fusion category satisfy the hexagon equations.
+```
+
+Conversely, let skeletal data as in the theorem on the category of skeletal data carry R-symbols
+defining a braiding. The braiding $V\otimes W\to W\otimes V$ of their category maps the index
+$(v,w,\mu)$ to $\sum_\nu R^{ab}_c[\mu,\nu]\,(w,v,\nu)$, for $v\in V_a$ and $w\in W_b$.
+
+**Theorem.**
+
+1. This is a braiding of the category of skeletal data.
+2. If $\mathcal C$ is braided, the monoidal equivalence $\Phi$ of the previous section is braided
+   for the braiding defined by the R-symbols of $\mathcal C$.
+
+```lean-decl
+TensorCategory.SkeletalData.Cat.brHom
+TensorCategory.SkeletalData.Cat.braided
+TensorCategory.skeletalFunctor_braided
+TensorCategory.FusionBasis.μ_braiding
+```
+
+As for the pentagon axiom, the indices of the six bracketings in the hexagon axiom are brought into
+a common normal form, in which the six morphisms are block matrices of F- and R-symbols; the two
+sides of the axiom are then the two sides of the hexagon equation. The inverse braiding is given by
+the reverse R-symbols, and the second hexagon axiom is the first one for the reverse R-symbols,
+inverted. That $\Phi$ is braided is the definition of the R-symbols.

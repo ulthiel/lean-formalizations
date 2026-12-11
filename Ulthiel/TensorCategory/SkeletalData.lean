@@ -133,6 +133,79 @@ transformation maps the F-matrices of one to those of the other. -/
 def GaugeEquivalent (D D' : SkeletalData K ι) : Prop :=
   ∃ (h : D.N = D'.N) (u : Gauge K D.N), D.unit = D'.unit ∧ h ▸ gaugeF u D.F = D'.F
 
+/-! ### Braidings -/
+
+variable (D : SkeletalData K ι)
+
+/-- R-matrices for skeletal data: `R^{ab}_c` has rows indexed by a basis of `Hom(X_c, X_a ⊗ X_b)`
+and columns by a basis of `Hom(X_c, X_b ⊗ X_a)`; the braiding maps the basis vector `μ` to
+`∑_ν R^{ab}_c(μ, ν) · ν` [B, Eq. (2.54)]. -/
+abbrev RSymbols (D : SkeletalData K ι) : Type _ :=
+  ∀ a b c : ι, Matrix (Fin (D.N a b c)) (Fin (D.N b a c)) K
+
+/-- The hexagon equation [B, Eq. (2.57)]: braiding `X_c` past `X_a ⊗ X_b` in one step agrees with
+braiding it past `X_a` and then past `X_b`. -/
+def Hexagon (R : D.RSymbols) : Prop :=
+  ∀ (a b c d e g : ι) (α : Fin (D.N c a e)) (β : Fin (D.N e b d)) (γ : Fin (D.N a g d))
+    (ν : Fin (D.N b c g)),
+    ∑ κ : Fin (D.N a c e), ∑ μ : Fin (D.N c b g),
+        R c a e α κ * D.F a c b d ⟨e, κ, β⟩ ⟨g, μ, γ⟩ * R c b g μ ν =
+      ∑ f, ∑ σ : Fin (D.N a b f), ∑ δ : Fin (D.N c f d), ∑ ψ : Fin (D.N f c d),
+        D.F c a b d ⟨e, α, β⟩ ⟨f, σ, δ⟩ * R c f d δ ψ * D.F a b c d ⟨f, σ, ψ⟩ ⟨g, ν, γ⟩
+
+/-- All R-matrices are invertible. -/
+def RInvertible (R : D.RSymbols) : Prop :=
+  ∀ a b c : ι, ∃ G : Matrix (Fin (D.N b a c)) (Fin (D.N a b c)) K,
+    R a b c * G = 1 ∧ G * R a b c = 1
+
+/-- An inverse of the R-matrix `R^{ab}_c`, if it exists. -/
+noncomputable def Rinv (R : D.RSymbols) (a b c : ι) :
+    Matrix (Fin (D.N b a c)) (Fin (D.N a b c)) K :=
+  open Classical in
+  if h : ∃ G : Matrix (Fin (D.N b a c)) (Fin (D.N a b c)) K, R a b c * G = 1 ∧ G * R a b c = 1
+  then h.choose else 0
+
+/-- The R-matrices of the reverse braiding `(β_{Y,X})⁻¹`: `(R^{ba}_c)⁻¹`. -/
+noncomputable def reverseR (R : D.RSymbols) : D.RSymbols := fun a b c => D.Rinv R b a c
+
+/-- R-matrices defining a braiding: they are invertible and satisfy the hexagon equation together
+with the R-matrices of the reverse braiding [B, Eqs. (2.57), (2.58)]. -/
+structure IsBraiding (R : D.RSymbols) : Prop where
+  hexagon : D.Hexagon R
+  invertible : D.RInvertible R
+  hexagon_reverse : D.Hexagon (D.reverseR R)
+
+theorem R_mul_Rinv {R : D.RSymbols} (hR : D.RInvertible R) (a b c : ι) :
+    R a b c * D.Rinv R a b c = 1 := by
+  have h := hR a b c
+  simp only [Rinv, h, dite_true]
+  exact h.choose_spec.1
+
+theorem Rinv_mul_R {R : D.RSymbols} (hR : D.RInvertible R) (a b c : ι) :
+    D.Rinv R a b c * R a b c = 1 := by
+  have h := hR a b c
+  simp only [Rinv, h, dite_true]
+  exact h.choose_spec.2
+
+end SkeletalData
+
+/-- The R-matrices after the change of basis `u`. -/
+def gaugeR {N : ι → ι → ι → ℕ} (u : Gauge K N)
+    (R : ∀ a b c : ι, Matrix (Fin (N a b c)) (Fin (N b a c)) K) :
+    ∀ a b c : ι, Matrix (Fin (N a b c)) (Fin (N b a c)) K :=
+  fun a b c μ' ν' =>
+    ∑ ν, ∑ μ, ((u b a c)⁻¹ : GL _ K) ν' ν * (u a b c : Matrix _ _ K) μ μ' * R a b c μ ν
+
+namespace SkeletalData
+
+/-- Two skeletal data with R-matrices are gauge equivalent if one gauge transformation maps the
+F-matrices and the R-matrices of one to those of the other. -/
+def BraidedGaugeEquivalent (D : SkeletalData K ι) (R : D.RSymbols) (D' : SkeletalData K ι)
+    (R' : D'.RSymbols) : Prop :=
+  ∃ (h : D.N = D'.N) (u : Gauge K D.N), D.unit = D'.unit ∧ h ▸ gaugeF u D.F = D'.F ∧
+    ∀ a b c μ ν, gaugeR u R a b c μ ν =
+      R' a b c (Fin.cast (by rw [h]) μ) (Fin.cast (by rw [h]) ν)
+
 end SkeletalData
 
 end TensorCategory
