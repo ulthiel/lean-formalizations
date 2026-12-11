@@ -145,6 +145,26 @@ theorem IsQFrame.rho_mem_axisSet {g : V ≃ₗᵢ[ℂ] V} (hg : g ∈ G)
   obtain ⟨b, hb, rfl⟩ := hy
   exact ⟨g b, map_mem_roots hGJ hg hb, h.axis_map hV (hGJ g hg) b⟩
 
+/-- A nonempty `axisSet` spans `ℝ⁵`. -/
+theorem IsQFrame.span_axisSet [Finite G]
+    (hprim : Module.End.IsPrimitive (linMaps (G : Set (V ≃ₗᵢ[ℂ] V))))
+    (hGJ : ∀ g ∈ G, ∀ x, J (g x) = g (J x)) (hne : axisSet J a f G ≠ ∅) :
+    span ℝ (axisSet J a f G) = ⊤ := by
+  set Y := axisSet J a f G
+  have hY := h.isAxisSystem hV hprim hGJ
+  rcases h.eq_bot_or_eq_top hV hprim hGJ (span ℝ Y) (fun g hg u hu => by
+    refine span_induction (p := fun u _ => rho (qmat J a f g) u ∈ span ℝ Y) ?_ ?_ ?_ ?_ hu
+    · intro y hy; exact subset_span (h.rho_mem_axisSet hV hg hGJ hy)
+    · simp
+    · intro x y _ _ hx hy; rw [_root_.map_add]; exact add_mem hx hy
+    · intro c x _ hx; rw [_root_.map_smul]; exact smul_mem _ _ hx) with h0 | h0
+  · exfalso
+    obtain ⟨y, hy⟩ := Set.nonempty_iff_ne_empty.mpr hne
+    have : y ∈ span ℝ Y := subset_span hy
+    rw [h0, mem_bot] at this
+    have := hY.unit y hy; rw [‹y = 0›] at this; simp [dot] at this
+  · exact h0
+
 /-- **The axes of the reflections of order two.** Let `G` be finite and primitive on `V`,
 `dim_ℂ V = 4`, commuting with `J`. Then the set `Y` of axes of the roots of reflections of order
 two in `G` is empty, or consists of pairwise orthogonal or equal lines, or the lines `ℂ y`,
@@ -164,20 +184,7 @@ theorem IsQFrame.axisSet_cases [Finite G]
   right
   have hY0 : ∀ y ∈ Y, y ≠ 0 := fun y hy h0 => by
     have := hY.unit y hy; rw [h0] at this; simp [dot] at this
-  -- `Y` spans `ℝ⁵`
-  have hspan : span ℝ Y = ⊤ := by
-    rcases h.eq_bot_or_eq_top hV hprim hGJ (span ℝ Y) (fun g hg u hu => by
-      refine span_induction (p := fun u _ => rho (qmat J a f g) u ∈ span ℝ Y) ?_ ?_ ?_ ?_ hu
-      · intro y hy; exact subset_span (h.rho_mem_axisSet hV hg hGJ hy)
-      · simp
-      · intro x y _ _ hx hy; rw [_root_.map_add]; exact add_mem hx hy
-      · intro c x _ hx; rw [_root_.map_smul]; exact smul_mem _ _ hx) with h0 | h0
-    · exfalso
-      obtain ⟨y, hy⟩ := Set.nonempty_iff_ne_empty.mpr hne
-      have : y ∈ span ℝ Y := subset_span hy
-      rw [h0, mem_bot] at this
-      exact hY0 y hy this
-    · exact h0
+  have hspan : span ℝ Y = ⊤ := h.span_axisSet hV hprim hGJ hne
   -- the transport to `E5`
   set Y5 : Set E5 := toR5.symm '' Y
   set T : Set (E5 →ₗᵢ[ℝ] E5) :=
