@@ -31,11 +31,12 @@ namespace TensorCategory
 
 set_option linter.unusedSectionVars false
 
-attribute [local instance] Abelian.hasFiniteBiproducts
-
 universe u w v uC
 
-variable {K : Type w} [Field K] {C : Type uC} [Category.{v} C] [Abelian C] [Linear K C]
+section General
+
+variable {K : Type w} [Field K] {C : Type uC} [Category.{v} C] [Preadditive C]
+  [HasFiniteBiproducts C] [Linear K C]
   [MonoidalCategory C] [MonoidalPreadditive C] [MonoidalLinear K C]
   {ι : Type u} [Fintype ι] [DecidableEq ι]
 
@@ -568,11 +569,17 @@ end FusionBasis
 
 /-! ### Split semisimple categories -/
 
+end General
+
 section Existence
 
 open SimpleClass FusionBasis SkeletalData
 
-variable (K C) [IsSemisimple C] [HasFinitelyManySimples C] [IsSplit K C] [Simple (𝟙_ C)]
+attribute [local instance] Abelian.hasFiniteBiproducts
+
+variable (K : Type w) [Field K] (C : Type uC) [Category.{v} C] [Abelian C] [Linear K C]
+  [MonoidalCategory C] [MonoidalPreadditive C] [MonoidalLinear K C]
+  [IsSemisimple C] [HasFinitelyManySimples C] [IsSplit K C] [Simple (𝟙_ C)]
 
 instance : (skeletalData K C).IsMonoidal :=
   ⟨(skeletalData_spec K C).1, (skeletalData_spec K C).2.1, (skeletalData_spec K C).2.2⟩

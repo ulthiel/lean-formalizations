@@ -77,7 +77,7 @@ end Abelian
 
 section Scalar
 
-variable (k : Type w) [Field k] {C : Type u} [Category.{v} C] [Abelian C] [Linear k C]
+variable (k : Type w) [Field k] {C : Type u} [Category.{v} C] [Preadditive C] [Linear k C]
 
 /-- An object `X` is scalar if the canonical map `k → End(X)` is bijective [MT, Section 2.1]. -/
 def IsScalar (X : C) : Prop := Function.Bijective fun a : k => a • 𝟙 X
@@ -96,6 +96,12 @@ theorem IsScalar.of_iso {X Y : C} (e : X ≅ Y) (h : IsScalar k X) : IsScalar k 
     change a • 𝟙 X = _ at ha
     rw [key, ha]
     simp
+
+end Scalar
+
+section Split
+
+variable (k : Type w) [Field k] {C : Type u} [Category.{v} C] [Abelian C] [Linear k C]
 
 variable (C)
 
@@ -148,7 +154,7 @@ theorem isSplit_of_isAlgClosed [IsAlgClosed k] [∀ X Y : C, FiniteDimensional k
     have h0 : (a - b) • 𝟙 X = 0 := by rw [sub_smul]; exact sub_eq_zero.mpr hab
     exact sub_eq_zero.mp ((smul_eq_zero.mp h0).resolve_right (id_ne_zero X))
 
-end Scalar
+end Split
 
 /-- A weak multifusion category over `k`. The structure consists of the instance arguments; they are
 listed in the header because Lean would otherwise drop the ones not used in the fields. -/

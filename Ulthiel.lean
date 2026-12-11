@@ -194,6 +194,9 @@ public import Ulthiel.TensorCategory.ScalarExtensionRegular
 public import Ulthiel.TensorCategory.SkeletalBasis
 public import Ulthiel.TensorCategory.SkeletalBraiding
 public import Ulthiel.TensorCategory.SkeletalCategory
+public import Ulthiel.TensorCategory.SkeletalCatBasis
+public import Ulthiel.TensorCategory.SkeletalClassification
+public import Ulthiel.TensorCategory.SkeletalRigid
 public import Ulthiel.TensorCategory.SkeletalEquivalence
 public import Ulthiel.TensorCategory.SkeletalData
 public import Ulthiel.TensorCategory.SplitMono

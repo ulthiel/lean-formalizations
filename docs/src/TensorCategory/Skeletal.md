@@ -7,7 +7,10 @@ in tensor products of simple objects, and by the matrices of the associativity c
 of the morphism spaces between them. This page defines these data, extracts them from a category,
 shows that they satisfy the pentagon equation and are unique up to a change of bases, builds a
 monoidal category from such data, and shows that the category is monoidally equivalent to the
-category built from its data. The last section does the same for braidings.
+category built from its data. Two such categories are then monoidally equivalent if and only if
+their data agree up to a renaming of the labels and a change of bases, and a category is rigid if
+and only if its data satisfy a condition on the F-matrices. The last section does the same for
+braidings.
 
 ## The data
 
@@ -38,6 +41,12 @@ F^{abc}_d[(e,\alpha,\beta),(f,\mu,\nu)]\mapsto\sum_{\alpha',\beta',\mu',\nu'}
 F^{abc}_d[(e,\alpha',\beta'),(f,\mu',\nu')].
 ```
 
+Skeletal data that differ by a gauge transformation are *gauge equivalent*. A bijection
+$\sigma\colon I'\to I$ turns skeletal data on $I$ into skeletal data on $I'$ with unit label
+$\sigma^{-1}(1)$, multiplicities $N_{\sigma(a)\sigma(b)}^{\sigma(c)}$ and F-matrices
+$F^{\sigma(a)\sigma(b)\sigma(c)}_{\sigma(d)}$. Skeletal data $D$ on $I$ and $D'$ on $I'$ are
+*equivalent* if $D'$ is gauge equivalent to $D$ relabeled by some bijection $I'\to I$.
+
 ```lean-decl
 TensorCategory.SkeletalData
 TensorCategory.SkeletalData.Pentagon
@@ -45,6 +54,8 @@ TensorCategory.SkeletalData.FInvertible
 TensorCategory.SkeletalData.UnitNormalized
 TensorCategory.SkeletalData.gauge
 TensorCategory.SkeletalData.GaugeEquivalent
+TensorCategory.SkeletalData.relabel
+TensorCategory.SkeletalData.Equivalent
 ```
 
 ```correction
@@ -238,6 +249,78 @@ The objects of their category are families of finite-dimensional vector spaces
 [tambara1998tensor; pp. 696–697](@cite); here they are families of finite sets, that is, of vector
 spaces with a basis.
 
+## Classification
+
+**Theorem.**
+
+1. If skeletal data $D$ and $D'$ as in the theorem on the category of skeletal data are equivalent,
+   then their categories are equivalent by a $K$-linear monoidal equivalence.
+2. Two categories $\mathcal C$ and $\mathcal C'$ as in the theorem on split semisimple categories
+   are equivalent by a $K$-linear monoidal equivalence if and only if their skeletal data are
+   equivalent.
+
+```lean-decl
+TensorCategory.SkeletalData.Cat.catBasis
+TensorCategory.SkeletalData.Cat.catBasis_data
+TensorCategory.SkeletalData.Cat.exists_monoidal_equivalence
+TensorCategory.FusionBasis.image
+TensorCategory.FusionBasis.image_Fmat
+TensorCategory.nonempty_monoidal_equivalence_iff
+```
+
+For 1, let $\delta_c$ be the object of the category of $D$ with one index at $c$ and none
+elsewhere. The indices of $\delta_a\otimes\delta_b$ at $c$ are the $\mu=1,\dots,N_{ab}^c$, and
+picking them gives a fusion basis on the $\delta_c$ whose skeletal data are $D$; it is normalized
+at the unit. Relabel this basis and change it by the gauge transformation $u$ that turns the
+relabeled data into $D'$. The new basis is again normalized at the unit, after rescaling
+$\varepsilon$: since $D$ and $D'$ are both normalized at the unit, the entries $F^{11b}_b$ and
+$F^{a11}_a$ show that $u^{1b}_b$ and $u^{a1}_a$ are all equal to the scalar $u^{11}_1$. The functor
+of the previous section for this basis is a monoidal equivalence from the category of $D'$ to that
+of $D$; it is essentially surjective because every object is a direct sum of the $\delta_c$.
+
+For 2, a fully faithful $K$-linear monoidal functor $G$ maps a fusion basis on objects $X_i$ to a
+fusion basis on the $G(X_i)$ with the same F-matrices. If $G\colon\mathcal C\to\mathcal C'$ is
+an equivalence, it induces a bijection between the classes of simple objects, and the images of
+the representatives of $\mathcal C$ are isomorphic to the representatives of $\mathcal C'$. The
+skeletal data are therefore equivalent by part 2 of the theorem on fusion bases. The converse is 1
+combined with the equivalence $\Phi$.
+
+## Rigidity
+
+Skeletal data are *rigid* if every label $a$ has a dual label $a'$ with $N_{aa'}^1=N_{a'a}^1=1$
+such that the entries of $F^{aa'a}_a$ and $F^{a'aa'}_{a'}$ at the left and right paths through the
+unit label are nonzero. This is the condition behind the conjugate charges and the quantum dimension
+$d_a=|[F^{a\bar aa}_a]_{11}|^{-1}$ of [bonderson2007nonabelian; p. 13, Eq. (2.11)](@cite).
+
+**Theorem.**
+
+1. The category of rigid skeletal data as in the theorem on the category of skeletal data is rigid.
+2. A category $\mathcal C$ as in the theorem on split semisimple categories is rigid if and only if
+   its skeletal data are rigid.
+
+```lean-decl
+TensorCategory.SkeletalData.IsRigid
+TensorCategory.FusionBasis.IsNormalized.zigzag_eq
+TensorCategory.exactPairingOfSum
+TensorCategory.SkeletalData.Cat.rigidCategory
+TensorCategory.skeletalData_isRigid
+TensorCategory.nonempty_rigidCategory_iff
+```
+
+For a fusion basis normalized at the unit, the composite
+$\rho_{X_a}(1\otimes p^{a'a}_1)\,\alpha\,(s^{aa'}_1\otimes1)\lambda_{X_a}^{-1}$, with the
+identification $X_1\cong\mathbf 1$, is the entry of $F^{aa'a}_a$ at the unit labels times the
+identity. If this entry is nonzero, dividing $s^{aa'}_1$ by it gives a coevaluation and an
+evaluation that satisfy one zigzag identity. The other zigzag composite is a scalar, and the two
+scalars agree because both give the same morphism after composing with the evaluation. For 1,
+these pairings on the objects $\delta_c$ and their direct sums give the duals of all objects. For
+2, an exact pairing of $X_a$ and $X_{a'}\cong X_a^*$ makes
+$\operatorname{Hom}(\mathbf 1,X_a\otimes X_{a'})$ and
+$\operatorname{Hom}(X_{a'}\otimes X_a,\mathbf 1)$ one-dimensional,
+spanned by the coevaluation and the evaluation. The entry of the F-matrix is then a product of two
+nonzero scalars. The pairing of $X_{a'}$ and $X_a$ comes from $X_a\cong X_a^{**}$, which holds
+because $\operatorname{Hom}(X_a\otimes X_a^*,\mathbf 1)\neq0$.
+
 ## Braidings
 
 Let skeletal data be given. *R-symbols* are matrices $R^{ab}_c\in K^{N_{ab}^c\times N_{ba}^c}$ for
@@ -342,3 +425,43 @@ a common normal form, in which the six morphisms are block matrices of F- and R-
 sides of the axiom are then the two sides of the hexagon equation. The inverse braiding is given by
 the reverse R-symbols, and the second hexagon axiom is the first one for the reverse R-symbols,
 inverted. That $\Phi$ is braided is the definition of the R-symbols.
+
+Skeletal data with R-symbols $R$ on $I$ and $R'$ on $I'$ are *equivalent* if, for some bijection
+$\sigma\colon I'\to I$, the same gauge transformation turns the data relabeled by $\sigma$ into
+the second data and the R-symbols $R^{\sigma(a)\sigma(b)}_{\sigma(c)}$ into $R'$.
+
+**Theorem.**
+
+1. Every braiding of skeletal data as in the theorem on the category of skeletal data satisfies
+   $R^{1b}_b=R^{a1}_a=1$.
+2. If skeletal data with braidings $R$ and $R'$ are equivalent, then their braided categories are
+   equivalent by a $K$-linear braided monoidal equivalence.
+3. Two braided categories $\mathcal C$ and $\mathcal C'$ as in the theorem on split semisimple
+   categories are equivalent by a $K$-linear braided monoidal equivalence if and only if their
+   skeletal data and R-symbols are equivalent.
+
+```lean-decl
+TensorCategory.SkeletalData.relabelR
+TensorCategory.SkeletalData.BraidedEquivalent
+TensorCategory.SkeletalData.Cat.catBasis_Rmat
+TensorCategory.SkeletalData.Cat.R_unit
+TensorCategory.skeletalR_unit
+TensorCategory.SkeletalData.Cat.exists_braided_equivalence
+TensorCategory.FusionBasis.image_Rmat
+TensorCategory.nonempty_braided_equivalence_iff
+```
+
+The R-symbols of the fusion basis on the objects $\delta_c$ are $R$. For a fusion basis
+normalized at the unit, $s^{1b}_b$ and $s^{b1}_b$ are the unit constraints, and
+$\beta_{\mathbf 1,X}$ composed with the left unit constraint is the right unit constraint; this
+gives 1. Parts 2 and 3 are proved as in the previous section: a change of basis changes the
+R-symbols by the gauge transformation, and a braided functor does not change them. The inverse of
+a braided equivalence is braided.
+
+```result
+source: bonderson2007nonabelian
+item: Eq. (2.59)
+status: formalized
+
+Braiding with the vacuum is trivial: $R^{1b}_b=R^{a1}_a=1$.
+```

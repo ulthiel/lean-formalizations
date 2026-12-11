@@ -29,7 +29,9 @@ set_option linter.unusedSectionVars false
 
 universe u w v uC
 
-variable {K : Type w} [Field K] {C : Type uC} [Category.{v} C] [Abelian C] [Linear K C]
+section General
+
+variable {K : Type w} [Field K] {C : Type uC} [Category.{v} C] [Preadditive C] [Linear K C]
   [MonoidalCategory C] [MonoidalPreadditive C] [MonoidalLinear K C]
   {ι : Type u} [Fintype ι] [DecidableEq ι]
 
@@ -186,6 +188,27 @@ their F-matrices. -/
 theorem Rmat_eq_gaugeR (B' : FusionBasis K X N) : B'.Rmat = gaugeR (B.change B') B.Rmat := by
   rw [← B.rebase_Rmat, B.rebase_change]
 
+/-- For a fusion basis normalized at the unit, braiding with the unit object is trivial:
+`R^{1b}_b = 1` [B, Eq. (2.59)]. -/
+theorem IsNormalized.Rmat_left {o : ι} {ε : X o ≅ 𝟙_ C} (hB : B.IsNormalized ε) (b : ι)
+    (μ : Fin (N o b b)) (ν : Fin (N b o b)) : B.Rmat o b b μ ν = 1 := by
+  rw [Rmat, hB.s_left, hB.p_right]
+  refine B.scal_of_eq _ _ ?_
+  simp only [luIso, ruIso, Iso.trans_hom, Iso.symm_hom, whiskerRightIso_hom, Iso.trans_inv,
+    whiskerLeftIso_inv, Iso.symm_inv, Category.assoc, one_smul]
+  rw [BraidedCategory.braiding_naturality_left_assoc, ← whiskerLeft_comp_assoc, Iso.inv_hom_id,
+    whiskerLeft_id, Category.id_comp, leftUnitor_inv_braiding_assoc, Iso.inv_hom_id]
+
+/-- For a fusion basis normalized at the unit, `R^{a1}_a = 1` [B, Eq. (2.59)]. -/
+theorem IsNormalized.Rmat_right {o : ι} {ε : X o ≅ 𝟙_ C} (hB : B.IsNormalized ε) (a : ι)
+    (μ : Fin (N a o a)) (ν : Fin (N o a a)) : B.Rmat a o a μ ν = 1 := by
+  rw [Rmat, hB.s_right, hB.p_left]
+  refine B.scal_of_eq _ _ ?_
+  simp only [luIso, ruIso, Iso.trans_hom, Iso.symm_hom, whiskerLeftIso_hom, Iso.trans_inv,
+    whiskerRightIso_inv, Iso.symm_inv, Category.assoc, one_smul]
+  rw [BraidedCategory.braiding_naturality_right_assoc, ← comp_whiskerRight_assoc, Iso.inv_hom_id,
+    id_whiskerRight, Category.id_comp, rightUnitor_inv_braiding_assoc, Iso.inv_hom_id]
+
 /-- Transport along isomorphisms does not change the R-matrices. -/
 theorem transport_Rmat {Y : ι → C} (φ : ∀ i, X i ≅ Y i) : (B.transport φ).Rmat = B.Rmat := by
   funext a b c μ ν
@@ -196,17 +219,24 @@ theorem transport_Rmat {Y : ι → C} (φ : ∀ i, X i ≅ Y i) : (B.transport �
   rw [BraidedCategory.braiding_naturality_assoc, tensorHom_comp_tensorHom_assoc]
   simp
 
+/-- A fully faithful linear braided functor does not change the R-matrices. -/
+theorem image_Rmat {C' : Type*} [Category C'] [Preadditive C'] [Linear K C'] [MonoidalCategory C']
+    [MonoidalPreadditive C'] [MonoidalLinear K C'] [BraidedCategory C'] {F : C ⥤ C'}
+    [F.Braided] [F.Additive] [F.Linear K] (hF : F.FullyFaithful) : (B.image hF).Rmat = B.Rmat := by
+  funext a b c μ ν
+  rw [Rmat, Rmat, ← B.image_scal hF]
+  congr 1
+  simp only [image, Functor.map_comp, Functor.map_braiding, Category.assoc]
+
 end Braided
 
 /-! ### The functor to `C` is braided -/
 
 section Functor
 
-attribute [local instance] Abelian.hasFiniteBiproducts
-
 open SkeletalData Matrix Kronecker
 
-variable [BraidedCategory C] {o : ι} [(B.data o).IsMonoidal]
+variable [HasFiniteBiproducts C] [BraidedCategory C] {o : ι} [(B.data o).IsMonoidal]
 
 theorem incl_map_brHom {V W : (B.data o).Cat} (c a b : ι) (v : V.V a) (w : W.V b)
     (α : Fin (N a b c)) :
@@ -258,13 +288,19 @@ theorem FusionBasis.braidedGaugeEquivalent_of_iso [BraidedCategory C] {X Y : ι 
   · rw [(B.transport φ).Rmat_eq_gaugeR B', B.transport_Rmat φ, Fin.cast_eq_self,
       Fin.cast_eq_self]
 
+end General
+
 /-! ### Braided split semisimple categories -/
 
 section Existence
 
 open SimpleClass
 
-variable (K C) [IsSemisimple C] [HasFinitelyManySimples C] [IsSplit K C] [Simple (𝟙_ C)]
+attribute [local instance] Abelian.hasFiniteBiproducts
+
+variable (K : Type w) [Field K] (C : Type uC) [Category.{v} C] [Abelian C] [Linear K C]
+  [MonoidalCategory C] [MonoidalPreadditive C] [MonoidalLinear K C]
+  [IsSemisimple C] [HasFinitelyManySimples C] [IsSplit K C] [Simple (𝟙_ C)]
   [BraidedCategory C]
 
 /-- The R-matrices of a braided split semisimple category with simple unit and finitely many
@@ -276,6 +312,13 @@ def skeletalR : (skeletalData K C).RSymbols :=
 [B, Eqs. (2.54), (2.57), (2.58)]. -/
 theorem skeletalR_isBraiding : (skeletalData K C).IsBraiding (skeletalR K C) :=
   FusionBasis.Rmat_isBraiding _ _
+
+/-- Braiding with the unit object is trivial: `R^{1b}_b = R^{a1}_a = 1` [B, Eq. (2.59)]. -/
+theorem skeletalR_unit (a : SimpleClass C) :
+    (∀ μ ν, skeletalR K C (skeletalData K C).unit a a μ ν = 1) ∧
+      ∀ μ ν, skeletalR K C a (skeletalData K C).unit a μ ν = 1 :=
+  ⟨FusionBasis.IsNormalized.Rmat_left _ (FusionBasis.normalize_isNormalized _ _) a,
+    FusionBasis.IsNormalized.Rmat_right _ (FusionBasis.normalize_isNormalized _ _) a⟩
 
 /-- The braiding of the category of skeletal data defined by the R-matrices of `C`. -/
 @[instance_reducible]

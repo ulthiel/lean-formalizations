@@ -30,7 +30,9 @@ set_option linter.unusedSectionVars false
 
 universe u w v uC
 
-variable (K : Type w) [Field K] {C : Type uC} [Category.{v} C] [Abelian C] [Linear K C]
+section General
+
+variable (K : Type w) [Field K] {C : Type uC} [Category.{v} C] [Preadditive C] [Linear K C]
   [MonoidalCategory C] [MonoidalPreadditive C] [MonoidalLinear K C]
   {ι : Type u} [Fintype ι] [DecidableEq ι]
 
@@ -571,6 +573,28 @@ theorem Fmat_eq_gaugeF : B'.Fmat = gaugeF (B.change B') B.Fmat := by
 
 end Compare
 
+/-! ### Renaming the labels -/
+
+section Reindex
+
+variable {ι' : Type*} [Fintype ι'] [DecidableEq ι'] (σ : ι' ≃ ι)
+
+/-- The fusion basis with the labels renamed along a bijection `σ : ι' ≃ ι`. -/
+def reindex : FusionBasis K (fun i => X (σ i)) (fun a b c => N (σ a) (σ b) (σ c)) where
+  isScalar i := B.isScalar (σ i)
+  hom_eq_zero i j h := B.hom_eq_zero (σ i) (σ j) (σ.injective.ne h)
+  s a b c := B.s (σ a) (σ b) (σ c)
+  p a b c := B.p (σ a) (σ b) (σ c)
+  s_p a b c := B.s_p (σ a) (σ b) (σ c)
+  sum_p_s a b := by
+    rw [← B.sum_p_s (σ a) (σ b)]
+    exact Equiv.sum_comp σ fun c => ∑ μ, B.p (σ a) (σ b) c μ ≫ B.s (σ a) (σ b) c μ
+
+/-- Renaming the labels of a fusion basis renames the labels of its skeletal data. -/
+theorem reindex_data (o : ι) : (B.reindex σ).data (σ.symm o) = (B.data o).relabel σ := rfl
+
+end Reindex
+
 /-! ### Transport along isomorphisms -/
 
 section Transport
@@ -638,6 +662,56 @@ theorem gaugeEquivalent_of_iso {Y : ι → C} {N' : ι → ι → ι → ℕ} (B
   refine ⟨rfl, (B.transport φ).change B', rfl, ?_⟩
   change gaugeF _ B.Fmat = B'.Fmat
   rw [(B.transport φ).Fmat_eq_gaugeF B', transport_Fmat]
+
+/-! ### Image under a monoidal functor -/
+
+section Map
+
+variable {C' : Type*} [Category C'] [Preadditive C'] [Linear K C'] [MonoidalCategory C']
+  [MonoidalPreadditive C'] [MonoidalLinear K C'] {F : C ⥤ C'} [F.Monoidal] [F.Additive]
+  [F.Linear K] (hF : F.FullyFaithful)
+
+open Functor.LaxMonoidal Functor.OplaxMonoidal
+
+include hF in
+/-- A fully faithful linear functor preserves scalar objects. -/
+theorem _root_.TensorCategory.IsScalar.map {Y : C} (h : IsScalar K Y) : IsScalar K (F.obj Y) := by
+  have : (fun a : K => a • 𝟙 (F.obj Y)) = F.map ∘ fun a : K => a • 𝟙 Y := by
+    funext a
+    simp
+  rw [IsScalar, this]
+  exact Function.Bijective.comp (hF.map_bijective Y Y) h
+
+/-- The image of a fusion basis under a fully faithful linear monoidal functor. -/
+def image : FusionBasis K (fun i => F.obj (X i)) N where
+  isScalar i := (B.isScalar i).map hF
+  hom_eq_zero i j hij f := by
+    rw [← hF.map_preimage f, B.hom_eq_zero i j hij (hF.preimage f), F.map_zero]
+  s a b c μ := F.map (B.s a b c μ) ≫ δ F (X a) (X b)
+  p a b c ν := Functor.LaxMonoidal.μ F (X a) (X b) ≫ F.map (B.p a b c ν)
+  s_p a b c μ ν := by
+    rw [Category.assoc, Functor.Monoidal.δ_μ_assoc, ← F.map_comp, B.s_p]
+    split_ifs <;> simp
+  sum_p_s a b := by
+    simp only [Category.assoc, ← Functor.map_comp_assoc]
+    simp only [← Preadditive.sum_comp, ← Preadditive.comp_sum, ← F.map_sum, B.sum_p_s,
+      F.map_id, Category.id_comp, Functor.Monoidal.μ_δ]
+
+theorem image_scal {i : ι} (f : X i ⟶ X i) : (B.image hF).scal (F.map f) = B.scal f := by
+  apply (B.image hF).scal_of_eq
+  conv_rhs => rw [← B.scal_smul_id f]
+  simp
+
+/-- A fully faithful linear monoidal functor does not change the F-matrices. -/
+theorem image_Fmat : (B.image hF).Fmat = B.Fmat := by
+  funext a b c d x y
+  rw [Fmat, Fmat, ← B.image_scal hF]
+  congr 1
+  simp only [image, Ltree, Rproj, Functor.map_comp, Functor.Monoidal.map_whiskerRight,
+    Functor.Monoidal.map_whiskerLeft, Functor.Monoidal.map_associator, Category.assoc,
+    Functor.Monoidal.μ_δ_assoc, comp_whiskerRight, whiskerLeft_comp]
+
+end Map
 
 /-! ### Normalization at the unit -/
 
@@ -776,6 +850,49 @@ theorem IsNormalized.data_unitNormalized (hB : B.IsNormalized ε) : (B.data o).U
   F_middle := hB.Fmat_middle
   F_right := hB.Fmat_right
 
+/-! #### Renaming the labels and changing the basis -/
+
+/-- Renaming the labels keeps a basis normalized. -/
+theorem IsNormalized.reindex (hB : B.IsNormalized ε) {ι' : Type*} [Fintype ι'] [DecidableEq ι']
+    (σ : ι' ≃ ι) {o' : ι'} (h : σ o' = o) :
+    (B.reindex σ).IsNormalized (eqToIso (congrArg X h) ≪≫ ε) := by
+  subst h
+  constructor
+  · intro b μ
+    simp only [FusionBasis.reindex, hB.s_left, luIso, Iso.trans_hom, Iso.symm_hom,
+      whiskerRightIso_hom, Iso.trans_inv, eqToIso.inv, eqToHom_refl, Category.comp_id]
+  · intro a μ
+    simp only [FusionBasis.reindex, hB.s_right, ruIso, Iso.trans_hom, Iso.symm_hom,
+      whiskerLeftIso_hom, Iso.trans_inv, eqToIso.inv, eqToHom_refl, Category.comp_id]
+
+variable (ε) in
+/-- The isomorphism `ε` scaled by `t⁻¹`. -/
+def scaleIso (t : Kˣ) : X o ≅ 𝟙_ C where
+  hom := ((t⁻¹ : Kˣ) : K) • ε.hom
+  inv := (t : K) • ε.inv
+  hom_inv_id := by simp [smul_smul]
+  inv_hom_id := by simp [smul_smul]
+
+/-- A change of basis that is the same scalar `t` on all spaces `Hom(X_b, X_1 ⊗ X_b)` and
+`Hom(X_a, X_a ⊗ X_1)` keeps a basis normalized, for `ε` scaled by `t⁻¹`. -/
+theorem IsNormalized.rebase (hB : B.IsNormalized ε) (u : Gauge K N) (t : Kˣ)
+    (hl : ∀ b μ, (u o b b : Matrix (Fin (N o b b)) (Fin (N o b b)) K) μ μ = t)
+    (hr : ∀ a μ, (u a o a : Matrix (Fin (N a o a)) (Fin (N a o a)) K) μ μ = t) :
+    (B.rebase u).IsNormalized (scaleIso ε t) := by
+  constructor
+  · intro b μ
+    have : Subsingleton (Fin (N o b b)) := by
+      rw [Fin.subsingleton_iff_le_one, B.N_left ε, ite_eq_left rfl]
+    simp only [FusionBasis.rebase, Fintype.sum_subsingleton _ μ, hl, hB.s_left, luIso, scaleIso,
+      Iso.trans_hom, Iso.symm_hom, whiskerRightIso_hom, MonoidalLinear.smul_whiskerRight,
+      Linear.comp_smul]
+  · intro a μ
+    have : Subsingleton (Fin (N a o a)) := by
+      rw [Fin.subsingleton_iff_le_one, B.N_right ε, ite_eq_left rfl]
+    simp only [FusionBasis.rebase, Fintype.sum_subsingleton _ μ, hr, hB.s_right, ruIso, scaleIso,
+      Iso.trans_hom, Iso.symm_hom, whiskerLeftIso_hom, MonoidalLinear.whiskerLeft_smul,
+      Linear.comp_smul]
+
 /-! #### Existence of normalized bases -/
 
 variable (B ε)
@@ -886,13 +1003,17 @@ end Unit
 
 end FusionBasis
 
+end General
+
 /-! ### Existence -/
 
 section Existence
 
 open SimpleClass
 
-variable (C) [IsSemisimple C] [HasFinitelyManySimples C] [IsSplit K C]
+variable (K : Type w) [Field K] (C : Type uC) [Category.{v} C] [Abelian C] [Linear K C]
+  [MonoidalCategory C] [MonoidalPreadditive C] [MonoidalLinear K C]
+  [IsSemisimple C] [HasFinitelyManySimples C] [IsSplit K C]
 
 /-- The multiplicities of the chosen decompositions of the tensor products of the
 representatives of the simple objects. -/

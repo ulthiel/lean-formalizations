@@ -2,6 +2,7 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Tactic.LinearCombination
 
 /-!
 # Skeletal data
@@ -107,6 +108,21 @@ abbrev Gauge (K : Type w) [Field K] (N : ι → ι → ι → ℕ) : Type _ :=
 
 variable {K : Type w} [Field K]
 
+omit [Fintype ι] [DecidableEq ι] in
+/-- A gauge transformation on a one-dimensional multiplicity space is a nonzero scalar. -/
+theorem Gauge.inv_mul_apply {N : ι → ι → ι → ℕ} (u : Gauge K N) (a b c : ι) (μ : Fin (N a b c))
+    [Subsingleton (Fin (N a b c))] :
+    (((u a b c)⁻¹ : GL _ K) : Matrix _ _ K) μ μ * (u a b c : Matrix _ _ K) μ μ = 1 := by
+  have h := congrFun (congrFun (Units.inv_mul (u a b c)) μ) μ
+  rwa [Matrix.mul_apply, Fintype.sum_subsingleton _ μ, Matrix.one_apply_eq] at h
+
+omit [Fintype ι] [DecidableEq ι] in
+theorem Gauge.apply_ne_zero {N : ι → ι → ι → ℕ} (u : Gauge K N) (a b c : ι) (μ : Fin (N a b c))
+    [Subsingleton (Fin (N a b c))] : (u a b c : Matrix _ _ K) μ μ ≠ 0 := fun h0 => by
+  have h := u.inv_mul_apply a b c μ
+  rw [h0, mul_zero] at h
+  exact zero_ne_one h
+
 /-- The F-matrices after the change of basis `u`. If the new basis vectors are
 `s'_μ' = ∑_μ u(μ, μ') s_μ`, the new left paths are combinations of the old ones with coefficients
 from `u`, and the new dual right paths are combinations of the old ones with coefficients from
@@ -132,6 +148,55 @@ def gauge (D : SkeletalData K ι) (u : Gauge K D.N) : SkeletalData K ι where
 transformation maps the F-matrices of one to those of the other. -/
 def GaugeEquivalent (D D' : SkeletalData K ι) : Prop :=
   ∃ (h : D.N = D'.N) (u : Gauge K D.N), D.unit = D'.unit ∧ h ▸ gaugeF u D.F = D'.F
+
+/-- A gauge transformation between skeletal data normalized at the unit is the same scalar on all
+spaces `Hom(X_b, X_1 ⊗ X_b)` and `Hom(X_a, X_a ⊗ X_1)`. -/
+theorem UnitNormalized.gauge_unit (D : SkeletalData K ι) (u : Gauge K D.N)
+    (hD : D.UnitNormalized) (hD' : (D.gauge u).UnitNormalized)
+    (α : Fin (D.N D.unit D.unit D.unit)) :
+    (∀ b μ, (u D.unit b b : Matrix (Fin (D.N D.unit b b)) (Fin (D.N D.unit b b)) K) μ μ =
+        (u D.unit D.unit D.unit : Matrix _ _ K) α α) ∧
+      ∀ a μ, (u a D.unit a : Matrix (Fin (D.N a D.unit a)) (Fin (D.N a D.unit a)) K) μ μ =
+        (u D.unit D.unit D.unit : Matrix _ _ K) α α := by
+  have sl : ∀ b, Subsingleton (Fin (D.N D.unit b b)) := fun b => by
+    rw [Fin.subsingleton_iff_le_one, hD.N_unit_left, ite_eq_left rfl]
+  have sr : ∀ a, Subsingleton (Fin (D.N a D.unit a)) := fun a => by
+    rw [Fin.subsingleton_iff_le_one, hD.N_unit_right, ite_eq_left rfl]
+  have inv1 : ∀ a b c (μ : Fin (D.N a b c)) [Subsingleton (Fin (D.N a b c))],
+      (((u a b c)⁻¹ : GL _ K) : Matrix _ _ K) μ μ * (u a b c : Matrix _ _ K) μ μ = 1 :=
+    fun a b c μ _ => u.inv_mul_apply a b c μ
+  constructor
+  · intro b μ
+    have := sl b
+    have := sl D.unit
+    have key := hD'.F_left D.unit b b ⟨D.unit, α, μ⟩ ⟨b, μ, μ⟩
+    change gaugeF u D.F D.unit _ _ _ _ _ = _ at key
+    simp only [gaugeF, Fintype.sum_subsingleton _ μ, Fintype.sum_subsingleton _ α, hD.F_left,
+      heq_eq_eq, ite_true, mul_one] at key
+    have i1 := inv1 _ _ _ μ
+    split_ifs at key with hh
+    swap
+    · exact absurd HEq.rfl hh
+    linear_combination (-(u D.unit b b : Matrix _ _ K) μ μ) * key +
+      ((u D.unit b b : Matrix _ _ K) μ μ * (((u D.unit b b)⁻¹ : GL _ K) : Matrix _ _ K) μ μ *
+        (u D.unit D.unit D.unit : Matrix _ _ K) α α +
+        (u D.unit D.unit D.unit : Matrix _ _ K) α α) * i1
+  · intro a μ
+    have := sr a
+    have := sl D.unit
+    have key := hD'.F_right a D.unit a ⟨a, μ, μ⟩ ⟨D.unit, α, μ⟩
+    change gaugeF u D.F a D.unit D.unit a _ _ = _ at key
+    simp only [gaugeF, Fintype.sum_subsingleton _ μ, Fintype.sum_subsingleton _ α, hD.F_right,
+      heq_eq_eq, ite_true, mul_one] at key
+    have i1 := inv1 _ _ _ μ
+    have i2 := inv1 _ _ _ α
+    split_ifs at key with hh
+    swap
+    · exact absurd HEq.rfl hh
+    linear_combination (u D.unit D.unit D.unit : Matrix _ _ K) α α * key -
+      (u D.unit D.unit D.unit : Matrix _ _ K) α α *
+        (((u D.unit D.unit D.unit)⁻¹ : GL _ K) : Matrix _ _ K) α α *
+        (u a D.unit a : Matrix _ _ K) μ μ * i1 - (u a D.unit a : Matrix _ _ K) μ μ * i2
 
 /-! ### Braidings -/
 
@@ -205,6 +270,63 @@ def BraidedGaugeEquivalent (D : SkeletalData K ι) (R : D.RSymbols) (D' : Skelet
   ∃ (h : D.N = D'.N) (u : Gauge K D.N), D.unit = D'.unit ∧ h ▸ gaugeF u D.F = D'.F ∧
     ∀ a b c μ ν, gaugeR u R a b c μ ν =
       R' a b c (Fin.cast (by rw [h]) μ) (Fin.cast (by rw [h]) ν)
+
+theorem GaugeEquivalent.congr_right {D : SkeletalData K ι} {o o' : ι} {N : ι → ι → ι → ℕ}
+    {F F' : ∀ a b c d : ι, Matrix (LeftPath N a b c d) (RightPath N a b c d) K}
+    (h : D.GaugeEquivalent ⟨o, N, F⟩) (ho : o = o') (hF : F = F') :
+    D.GaugeEquivalent ⟨o', N, F'⟩ := by
+  subst ho hF
+  exact h
+
+theorem BraidedGaugeEquivalent.congr_right {D : SkeletalData K ι} {R : D.RSymbols} {o o' : ι}
+    {N : ι → ι → ι → ℕ} {F F' : ∀ a b c d : ι, Matrix (LeftPath N a b c d) (RightPath N a b c d) K}
+    {R' R'' : ∀ a b c : ι, Matrix (Fin (N a b c)) (Fin (N b a c)) K}
+    (h : D.BraidedGaugeEquivalent R ⟨o, N, F⟩ R') (ho : o = o') (hF : F = F') (hR : R' = R'') :
+    D.BraidedGaugeEquivalent R ⟨o', N, F'⟩ R'' := by
+  subst ho hF hR
+  exact h
+
+/-- Rigidity of skeletal data: every label `a` has a dual label `a'` with
+`N_{aa'}^1 = N_{a'a}^1 = 1` such that the entries of `F^{aa'a}_a` and `F^{a'aa'}_{a'}` at the unit
+labels are nonzero [B, p. 13 and Eq. (2.11)]. -/
+def IsRigid (D : SkeletalData K ι) : Prop :=
+  ∀ a, ∃ a', D.N a a' D.unit = 1 ∧ D.N a' a D.unit = 1 ∧
+    (∀ x y, x.1 = D.unit → y.1 = D.unit → D.F a a' a a x y ≠ 0) ∧
+    ∀ x y, x.1 = D.unit → y.1 = D.unit → D.F a' a a' a' x y ≠ 0
+
+/-- Gauge equivalent skeletal data are obtained by a gauge transformation. -/
+theorem GaugeEquivalent.exists_eq_gauge {D D' : SkeletalData K ι} (h : D.GaugeEquivalent D') :
+    ∃ u : Gauge K D.N, D' = D.gauge u := by
+  obtain ⟨hN, u, hu, hF⟩ := h
+  refine ⟨u, ?_⟩
+  obtain ⟨o', N', F'⟩ := D'
+  dsimp only at hN hu hF
+  subst hN hu hF
+  rfl
+
+/-! ### Relabeling -/
+
+variable {ι' : Type*} [Fintype ι'] [DecidableEq ι']
+
+/-- The skeletal data with the labels renamed along a bijection `σ : ι' ≃ ι`. -/
+def relabel (D : SkeletalData K ι) (σ : ι' ≃ ι) : SkeletalData K ι' where
+  unit := σ.symm D.unit
+  N a b c := D.N (σ a) (σ b) (σ c)
+  F a b c d x y := D.F (σ a) (σ b) (σ c) (σ d) ⟨σ x.1, x.2⟩ ⟨σ y.1, y.2⟩
+
+/-- The R-matrices with the labels renamed along `σ`. -/
+def relabelR (D : SkeletalData K ι) (R : D.RSymbols) (σ : ι' ≃ ι) : (D.relabel σ).RSymbols :=
+  fun a b c => R (σ a) (σ b) (σ c)
+
+/-- Skeletal data are equivalent if they are gauge equivalent after a renaming of the labels. -/
+def Equivalent (D : SkeletalData K ι) (D' : SkeletalData K ι') : Prop :=
+  ∃ σ : ι' ≃ ι, (D.relabel σ).GaugeEquivalent D'
+
+/-- Skeletal data with R-matrices are equivalent if they are gauge equivalent after a renaming of
+the labels. -/
+def BraidedEquivalent (D : SkeletalData K ι) (R : D.RSymbols) (D' : SkeletalData K ι')
+    (R' : D'.RSymbols) : Prop :=
+  ∃ σ : ι' ≃ ι, (D.relabel σ).BraidedGaugeEquivalent (D.relabelR R σ) D' R'
 
 end SkeletalData
 
