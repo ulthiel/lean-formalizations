@@ -1261,7 +1261,8 @@ $Q$, $U$, $R$, $T$, $O_1$ (corrected), $O_2$, $P_1$, $P_2$, $P_3$ and $O_3$ (cor
 $72$, $180$, $63$, $165$, $315$, $180$, $10$, $20$, $10$, $10$, $40$ and $30$ lines, as listed.
 For every root $a$ the group $K_a=\{\lambda\in U_1(\mathbb H) : a\lambda\in Wa\}$ of 1.7 is a
 binary icosahedral group for $R$ and $T$, a binary tetrahedral group for $S_1$, $S_2$, $S_3$ and
-$U$, and conjugate to $D_3$ for $Q$, as listed.
+$U$, and conjugate to $D_3$ for $Q$, to $D_2$ for $P_1$, to $T$ for $P_2$ and to $O$ for $P_3$, as
+listed.
 
 *Proof sketch.* The frames are explicit: $f$ itself for $S_2$, $S_3$; $(cf_\nu)$ with a unit
 complex $c$ for $Q$; $(if_\nu)$ for $R$; for $T$ the frame with $f_3,f_4$ exchanged and all vectors
@@ -1299,6 +1300,21 @@ $s_bs_a$ maps $b$ to a unit multiple of $a$, and closed walks of three or four s
 at $e_1$ give $i$, $j$ and $\omega$ in $K_{e_1}$. The same steps connect every root line to that of
 $e_1$.
 
+For $P_1$, $P_2$, $P_3$ we compute $K$ in the models. An element mapping $a$ to $\lambda a$ has
+the matrix $\operatorname{diag}(\lambda,\mu)$, and its image fixes $e_0$ and acts on
+$\mathbb R^4=\mathbb H$ by $q\mapsto\bar\lambda q\mu$. For $\lambda=\mu$ in
+$\{i,j,\omega,(-1+i)/\sqrt2\}$ this is a signed permutation, so $O\le K_a$ for $P(S_5)$, and
+$K_a=O$ because $O$ is a maximal finite subgroup of $U_1(\mathbb H)$. For $P(A_5)$ we get
+$T\le K_a\le O$, and $(-1+i)/\sqrt2\notin K_a$: for every admissible $\mu$ the signs of
+$q\mapsto\bar\lambda q\mu$ have product $-1$, while the permutation is even. For
+$P(\pi D_5\pi^{-1})$ we get $D_2\le K_a\le T$, and $\omega\notin K_a$, since the only
+permutations in $\pi D_5\pi^{-1}$ fixing $0$ are $1$ and $\pi(x\mapsto-x)\pi^{-1}$, and neither
+matches $i\mapsto\bar\omega i\omega=j$. Lagrange's theorem leaves $K_a=T$ and $K_a=D_2$. The
+roots of $P_1$ and $P_2$ have axes $\pm e_m$, which the models map $e_0$ to; the roots of $P_3$
+have axes $(\pm e_p\pm e_q)/\sqrt2$. The rotation by $\pi/4$ in the plane of $e_0,e_1$ commutes
+with the four signed permutations above, so its lift $u$ satisfies $K_{ua}=O$, and the signed
+permutations map the axis of $ua$ to every long axis.
+
 For $Q$ the roots are integral over an order $\mathcal O\subset\mathbb H$ of rank $4$, and the base
 vector $(1/2,1/2,y)$ gives $\lambda\in\mathcal O$ for $\lambda\in K_{e_1}$; this order has exactly
 $12$ units. Pairs of reflections give $i$ and an element $t$ of order $3$ with $it\ne ti$ in
@@ -1332,6 +1348,9 @@ SymplecticReflectionGroup.unitStab_s2Set_conj
 SymplecticReflectionGroup.unitStab_s3Set_conj
 SymplecticReflectionGroup.unitStab_uSet_conj
 SymplecticReflectionGroup.unitStab_qSet_conj
+SymplecticReflectionGroup.OrderThree.unitStab_cohenP1
+SymplecticReflectionGroup.OrderThree.unitStab_cohenP2
+SymplecticReflectionGroup.OrderThree.unitStab_cohenP3
 ```
 
 ```result
@@ -1403,7 +1422,7 @@ item: Table II (P₁)
 status: formalized
 sort: 9.71
 
-Root system P₁ with H = ⟨j⟩, K = D₂: in every quaternionic frame its reflections generate P(πD₅π⁻¹), and it has 10 lines.
+Root system P₁ with H = ⟨j⟩, K = D₂: in every quaternionic frame its reflections generate P(πD₅π⁻¹), it has 10 lines, and K_a is conjugate to D₂ for every root.
 ```
 
 ```result
@@ -1412,7 +1431,7 @@ item: Table II (P₂)
 status: formalized
 sort: 9.72
 
-Root system P₂ with H = D₂, K = T: in every quaternionic frame its reflections generate P(A₅), and it has 10 lines.
+Root system P₂ with H = D₂, K = T: in every quaternionic frame its reflections generate P(A₅), it has 10 lines, and K_a is conjugate to T for every root.
 ```
 
 ```result
@@ -1421,7 +1440,7 @@ item: Table II (P₃)
 status: formalized
 sort: 9.73
 
-Root system P₃ with H = C₂, K = O: in every quaternionic frame its reflections generate P(S₅), and it has 40 lines.
+Root system P₃ with H = C₂, K = O: in every quaternionic frame its reflections generate P(S₅), it has 40 lines, and K_a is conjugate to O for every root.
 ```
 
 ```result

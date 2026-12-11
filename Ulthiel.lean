@@ -117,6 +117,7 @@ public import Ulthiel.SymplecticReflectionGroup.CohenTableTwoLinesT
 public import Ulthiel.SymplecticReflectionGroup.CohenTableTwoK
 public import Ulthiel.SymplecticReflectionGroup.CohenTableTwoKT
 public import Ulthiel.SymplecticReflectionGroup.CohenTableTwoKQ
+public import Ulthiel.SymplecticReflectionGroup.CohenTableTwoKP
 public import Ulthiel.SymplecticReflectionGroup.CohenTableTwoO3
 public import Ulthiel.SymplecticReflectionGroup.CohenTableTwoR
 public import Ulthiel.SymplecticReflectionGroup.CohenTableTwoP
