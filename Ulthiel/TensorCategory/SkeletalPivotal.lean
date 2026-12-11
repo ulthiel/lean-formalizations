@@ -1627,4 +1627,31 @@ end Traces
 
 end FusionBasis
 
+/-! ### Rigidity of the data of a given basis -/
+
+section GivenBasisRigid
+
+open SimpleClass
+
+attribute [local instance] Abelian.hasFiniteBiproducts
+
+variable {K : Type w} [Field K] {C : Type uC} [Category.{v} C] [Abelian C] [Linear K C]
+  [MonoidalCategory C] [MonoidalPreadditive C] [MonoidalLinear K C]
+  [IsSemisimple C] [HasFinitelyManySimples C] [RigidCategory C]
+  {ι : Type u} [Fintype ι] [DecidableEq ι]
+  {X : ι → C} {N : ι → ι → ι → ℕ} (B : FusionBasis K X N) (o : ι)
+
+/-- Let `C` be rigid and semisimple with finitely many simple objects, and let every simple object
+be isomorphic to some `X_i`. Then the skeletal data of a fusion basis normalized at the unit are
+rigid: the monoidal equivalence to `C` pulls back the duals of `C`. -/
+theorem FusionBasis.isRigid_of_isNormalized [(B.data o).IsMonoidal] {ε : X o ≅ 𝟙_ C}
+    (hB : B.IsNormalized ε) (hX : ∀ S : C, Simple S → ∃ i, Nonempty (S ≅ X i)) :
+    (B.data o).IsRigid := by
+  let := B.monoidal o ε hB
+  have := B.functor_isEquivalence o hX
+  let := rigidCategoryOfEquivalence (B.functor o).adjunction
+  exact SkeletalData.Cat.isRigid_of_rigidCategory
+
+end GivenBasisRigid
+
 end TensorCategory

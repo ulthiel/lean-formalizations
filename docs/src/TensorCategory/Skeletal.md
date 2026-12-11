@@ -667,8 +667,9 @@ that every simple object is isomorphic to some $X_i$, and let $s_\mu$, $p_\mu$ b
 the $X_i$ normalized at the unit. If its F-matrices are the F-matrices of skeletal data $D$, the
 functor of the basis is a monoidal equivalence from the category of $D$ to $\mathcal C$. If
 $\mathcal C$ is braided and the R-matrices of the basis are the R-symbols of $D$, the equivalence is
-braided. If $\mathcal C$ is rigid and pivotal, the P-symbols of its pivotal structure in this basis
-are $p_a=\varphi_a\dim X_a$. If the category of $D$ carries the pivotal structure with these
+braided. If $\mathcal C$ is rigid, the data $D$ are rigid, because the equivalence pulls back
+the duals of $\mathcal C$. If $\mathcal C$ is moreover pivotal, the P-symbols of its pivotal
+structure in this basis are $p_a=\varphi_a\dim X_a$. If the category of $D$ carries the pivotal structure with these
 P-symbols, the equivalence is a pivotal functor (see [Pivotal functors](@ref)); in particular it
 preserves left traces.
 
@@ -686,6 +687,7 @@ TensorCategory.SkeletalData.Cat.braided
 TensorCategory.FusionBasis.functor_isEquivalence
 TensorCategory.FusionBasis.monoidal
 TensorCategory.FusionBasis.functorBraided
+TensorCategory.FusionBasis.isRigid_of_isNormalized
 TensorCategory.FusionBasis.leftDim_eq
 TensorCategory.FusionBasis.leftTrace_functor_map
 TensorCategory.FusionBasis.functor_isPivotalFunctor
