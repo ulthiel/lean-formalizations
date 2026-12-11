@@ -1259,8 +1259,9 @@ $P(\pi D_5\pi^{-1})$, $P(A_5)$ and $P(S_5)$ with $\pi=(2\,4\,3)$, and those of $
 $\gamma^m$ in place of $\gamma$ in the second family, generate $O_3$. The rows $S_1$, $S_2$, $S_3$,
 $Q$, $U$, $R$, $T$, $O_1$ (corrected), $O_2$, $P_1$, $P_2$, $P_3$ and $O_3$ (corrected) have $36$,
 $72$, $180$, $63$, $165$, $315$, $180$, $10$, $20$, $10$, $10$, $40$ and $30$ lines, as listed.
-For $R$ and $T$ the group $K_a=\{\lambda\in U_1(\mathbb H) : a\lambda\in Wa\}$ of 1.7 is a binary
-icosahedral group for every root $a$, as listed.
+For every root $a$ the group $K_a=\{\lambda\in U_1(\mathbb H) : a\lambda\in Wa\}$ of 1.7 is a
+binary icosahedral group for $R$ and $T$, and a binary tetrahedral group for $S_1$, $S_2$, $S_3$
+and $U$, as listed.
 
 *Proof sketch.* The frames are explicit: $f$ itself for $S_2$, $S_3$; $(cf_\nu)$ with a unit
 complex $c$ for $Q$; $(if_\nu)$ for $R$; for $T$ the frame with $f_3,f_4$ exchanged and all vectors
@@ -1289,6 +1290,15 @@ This holds for every root, since $K_{ga}=K_a$ for $g\in W$ and $K_{a\lambda}=\la
 lead from the first base vector to all real, proper and improper vectors, and in $R$ they lead from
 it to the base vectors from which all roots are obtained by reflections.
 
+For $S_1$, $S_2$, $S_3$ and $U$ the roots are integral: twice their inner products lie in the Hurwitz
+order, and the group maps integral unit vectors to integral unit vectors. If $\lambda e_1\in We_1$,
+then $2\lambda$ is a Hurwitz quaternion, and a unit quaternion with this property is itself one (the
+coordinates of $4\lambda$ are integers whose squares sum to $16$, which forces a common parity);
+hence $K_{e_1}\le T$. Conversely, for unit roots $a,b$ with $|(a\mid b)|^2=1/4$ the product
+$s_bs_a$ maps $b$ to a unit multiple of $a$, and closed walks of three or four such steps starting
+at $e_1$ give $i$, $j$ and $\omega$ in $K_{e_1}$. The same steps connect every root line to that of
+$e_1$.
+
 ```result
 source: cohen1980finite
 item: Corollary 1.8 (ii), (iii)
@@ -1310,6 +1320,10 @@ SymplecticReflectionGroup.unitStab_map
 SymplecticReflectionGroup.unitStab_qsmul
 SymplecticReflectionGroup.unitStab_rSet_conj
 SymplecticReflectionGroup.unitStab_tSet_conj
+SymplecticReflectionGroup.unitStab_sSet_conj
+SymplecticReflectionGroup.unitStab_s2Set_conj
+SymplecticReflectionGroup.unitStab_s3Set_conj
+SymplecticReflectionGroup.unitStab_uSet_conj
 ```
 
 ```result
@@ -1327,7 +1341,7 @@ item: Table II (S₂)
 status: formalized with changes
 sort: 9.2
 
-Root lines of S₂: they are the lines of the coordinate system S₂, whose group they generate, and there are 72 lines; K is not formalized.
+Root lines of S₂: they are the lines of the coordinate system S₂, whose group they generate, there are 72 lines, and K = T.
 ```
 
 ```result
@@ -1336,7 +1350,7 @@ item: Table II (S₃)
 status: formalized with changes
 sort: 9.3
 
-Root lines of S₃: they are the lines of the coordinate system S₃, whose group they generate, and there are 180 lines; K is not formalized.
+Root lines of S₃: they are the lines of the coordinate system S₃, whose group they generate, there are 180 lines, and K = T.
 ```
 
 ```result
@@ -1345,7 +1359,7 @@ item: Table II (S₁)
 status: formalized with changes
 sort: 9.4
 
-Root lines of S₁: in a suitable frame their reflections generate the group of the coordinate system S₁, and there are 36 lines; K is not formalized.
+Root lines of S₁: in a suitable frame their reflections generate the group of the coordinate system S₁, there are 36 lines, and K = T.
 ```
 
 ```result
@@ -1354,7 +1368,7 @@ item: Table II (U)
 status: formalized with changes
 sort: 9.5
 
-Root lines of U: in a suitable frame their reflections generate the group of the coordinate system U, and there are 165 lines; K is not formalized.
+Root lines of U: in a suitable frame their reflections generate the group of the coordinate system U, there are 165 lines, and K = T.
 ```
 
 ```result
