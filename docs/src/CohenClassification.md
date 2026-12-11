@@ -1118,7 +1118,7 @@ item: Table II (O₁)
 status: formalized with correction
 sort: 8
 
-Root lines of O₁: in a suitable frame the roots of the reflections of order 3 of O₁ are 𝒪₁.
+Root lines of O₁: in a suitable frame the roots of the reflections of order 3 of O₁ are 𝒪₁; the corrected list has 10 lines.
 ```
 
 ```result
@@ -1127,7 +1127,7 @@ item: Table II (O₂)
 status: formalized
 sort: 9
 
-Root lines of O₂: in the same frame the roots of O₂ are 𝒪₂; in rank 2 the roots of reflections of order 3 form 𝒪₁ or 𝒪₂.
+Root lines of O₂: in the same frame the roots of O₂ are 𝒪₂, which has 20 lines; in rank 2 the roots of reflections of order 3 form 𝒪₁ or 𝒪₂.
 ```
 
 ```correction
@@ -1335,15 +1335,18 @@ acts on $\mathbb R^5$ as $-P_\pi$ for a transposition $\pi$. Conversely, five of
 give the transpositions $(0\,m)$, and $-1$ is the product of the reflections in the orthogonal
 vectors $(j\sqrt2,1+\sqrt3)$ and $(1+\sqrt3,j\sqrt2)$.
 
-**Theorem.** The root systems $P_1$, $P_2$, $P_3$ and $O_3$ (with $\gamma^m$ in the second family)
-have $10$, $10$, $40$ and $30$ lines, as listed in Table II.
+**Theorem.** The root systems $O_1$ (with the corrected last family), $O_2$, $P_1$, $P_2$, $P_3$
+and $O_3$ (with $\gamma^m$ in the second family) have $10$, $20$, $10$, $10$, $40$ and $30$ lines, as
+listed in Table II.
 
 *Proof sketch.* A line $x\mathbb H$ is determined by the matrix $(x_i\bar x_j)/|x|^2$ of the
 orthogonal projection onto it: if $y$ has the same matrix, then $y=xc$ with
 $c=\sum_j\bar x_jy_j/|x|^2$. In rank two this matrix and the normalized axis of $\bar x$
 determine each other, so the number of lines is the number of axes. These are the ten vectors
 $\pm e_k$ for $P_1$ and $P_2$, the forty long roots $(\pm e_k\pm e_l)/\sqrt2$ for $P_3$, and the
-thirty edges $u_k-u_l$ of the simplex for $O_3$.
+thirty edges $u_k-u_l$ of the simplex for $O_3$. For $O_1$ and $O_2$ the axes are $\pm e_0$ and
+$\pm\frac13(e_0+2\sqrt2\,\delta^lj\bar\gamma^m)$, and already the signs of their coordinates are
+pairwise different.
 
 ```lean-decl
 SymplecticReflectionGroup.cconj_cohenRefl
@@ -1377,6 +1380,8 @@ SymplecticReflectionGroup.ncard_qline_cohenP1
 SymplecticReflectionGroup.ncard_qline_cohenP2
 SymplecticReflectionGroup.ncard_qline_cohenP3
 SymplecticReflectionGroup.ncard_qline_cohenO3
+SymplecticReflectionGroup.ncard_qline_cohenO1
+SymplecticReflectionGroup.ncard_qline_cohenO2
 ```
 
 ```result

@@ -1,6 +1,7 @@
 module
 
 public import Ulthiel.SymplecticReflectionGroup.CohenTableTwoO3
+public import Ulthiel.SymplecticReflectionGroup.WittingCohen
 
 /-!
 # The number of root lines in Cohen's Table II
@@ -469,5 +470,175 @@ theorem ncard_qline_cohenP2 : (qline '' cohenP2).ncard = 10 := by
     refine ⟨cIm, cIm_ne_zero, ?_⟩
     simp only [phQ8, Set.mem_insert_iff, Set.mem_singleton_iff] at hs
     rcases hs with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> simp [cohenP2]
+
+/-! ### `O₁` and `O₂` -/
+
+/-- A pair of quaternions as a vector of `ℍ²`. -/
+def pairV (x : ℍ × ℍ) : Fin 2 → ℍ := ![x.1, x.2]
+
+theorem zax_pair (p q : ℍ) :
+    zax (cconj ![p, q]) = (normSq p + normSq q)⁻¹ •
+      ((normSq p - normSq q) • e5 0 + (2 : ℝ) • qv (p * star q)) := by
+  have hn : nsq (cconj ![p, q]) = normSq p + normSq q := by simp [nsq, cconj]
+  rw [zax, hn]
+  congr 1
+  funext l; fin_cases l <;> simp [axis, cconj, qv, e5]
+
+/-- The signs of the coordinates of a vector of `ℝ⁵`. -/
+noncomputable def sig (z : Fin 5 → ℝ) : Fin 5 → SignType := fun k => SignType.sign (z k)
+
+theorem sig_eq {c : ℝ} (hc : 0 < c) (s t : ℝ) (w : ℍ) :
+    sig (c • (s • e5 0 + t • qv w)) = ![SignType.sign s, SignType.sign t * SignType.sign w.re,
+      SignType.sign t * SignType.sign w.imI, SignType.sign t * SignType.sign w.imJ,
+      SignType.sign t * SignType.sign w.imK] := by
+  funext k
+  simp only [sig, Pi.smul_apply, Pi.add_apply, smul_eq_mul]
+  fin_cases k <;> simp [e5, qv, sign_mul, sign_pos hc]
+
+/-- The quaternions `δˡ j γ̄ᵐ`. -/
+noncomputable def dqj (l m : ℕ) : ℍ := Witting.δq ^ l * Witting.qj * star (Witting.γq ^ m)
+
+/-- The signs of the coordinates of `δˡ j γ̄ᵐ`, for `l, m < 3`. -/
+def wsg : Fin 3 → Fin 3 → Fin 4 → SignType :=
+  ![![![0, 0, 1, 0], ![0, 0, -1, 1], ![0, 0, -1, -1]],
+    ![![-1, 0, -1, 0], ![1, 1, 1, -1], ![1, -1, 1, 1]],
+    ![![1, 0, -1, 0], ![-1, -1, 1, -1], ![-1, 1, 1, 1]]]
+
+theorem wq_sign (l m : Fin 3) :
+    ![SignType.sign (dqj l m).re, SignType.sign (dqj l m).imI, SignType.sign (dqj l m).imJ,
+      SignType.sign (dqj l m).imK] = wsg l m := by
+  have h3 : Real.sqrt 3 ^ 2 = 3 := Real.sq_sqrt (by norm_num)
+  have h3p : 0 < Real.sqrt 3 := by positivity
+  have h33 : Real.sqrt 3 ^ 3 = 3 * Real.sqrt 3 := by rw [pow_succ, h3]
+  have h34 : Real.sqrt 3 ^ 4 = 9 := by rw [show 4 = 2 * 2 by rfl, pow_mul, h3]; norm_num
+  fin_cases l <;> fin_cases m <;>
+    simp [dqj, pow_succ, Witting.δq, Witting.γq, Witting.qj, wsg] <;>
+    ring_nf <;> (try simp only [h3, h33, h34]) <;> (try ring_nf) <;> norm_num [h3p]
+
+theorem mul_coe_mul (x y : ℍ) (r : ℝ) : x * (r : ℍ) * y = r • (x * y) := by
+  ext <;> simp <;> ring
+
+theorem normSq_δq : normSq Witting.δq = 1 := by
+  have h3 : Real.sqrt 3 ^ 2 = 3 := Real.sq_sqrt (by norm_num)
+  simp [normSq_def', Witting.δq]; nlinarith
+
+theorem normSq_γq : normSq Witting.γq = 1 := by
+  have h3 : Real.sqrt 3 ^ 2 = 3 := Real.sq_sqrt (by norm_num)
+  simp [normSq_def', Witting.γq]; nlinarith
+
+theorem r2_eq : Witting.r2 = ((Real.sqrt 2 : ℝ) : ℍ) := rfl
+
+theorem r2h_eq : Witting.r2h = ((Real.sqrt 2 / 2 : ℝ) : ℍ) := rfl
+
+theorem ne_zero_of_sig {x : Fin 2 → ℍ} (h : sig (zax (cconj x)) 0 ≠ 0) : x ≠ 0 := by
+  rintro rfl
+  apply h
+  simp [sig, zax, axis, cconj]
+
+/-- The sign pattern of the axis of `(δˡ j √2, γᵐ)`. -/
+def patA (l m : Fin 3) : Fin 5 → SignType := ![1, wsg l m 0, wsg l m 1, wsg l m 2, wsg l m 3]
+
+/-- The sign pattern of the axis of `(-δˡ j/√2, γᵐ)(1 - k)`. -/
+def patB (l m : Fin 3) : Fin 5 → SignType := -patA l m
+
+theorem sig_cohenA (l m : Fin 3) :
+    sig (zax (cconj (pairV (Witting.cohenA l m)))) = patA l m := by
+  have h2 : Real.sqrt 2 ^ 2 = 2 := Real.sq_sqrt (by norm_num)
+  have h2p : 0 < Real.sqrt 2 := by positivity
+  have hp : normSq (Witting.δq ^ (l : ℕ) * Witting.qj * Witting.r2) = 2 := by
+    rw [r2_eq, map_mul, map_mul, map_pow, normSq_δq, Quaternion.normSq_coe, h2]
+    simp [normSq_def', Witting.qj]
+  have hq : normSq (Witting.γq ^ (m : ℕ)) = 1 := by simp [normSq_γq]
+  have e : Witting.δq ^ (l : ℕ) * Witting.qj * Witting.r2 * star (Witting.γq ^ (m : ℕ)) =
+      Real.sqrt 2 • dqj l m := by
+    rw [r2_eq, mul_coe_mul]; rfl
+  have hw := wq_sign l m
+  change sig (zax (cconj ![Witting.δq ^ (l : ℕ) * Witting.qj * Witting.r2, Witting.γq ^ (m : ℕ)])) = _
+  rw [zax_pair, hp, hq, e, qv_smul, smul_smul,
+    sig_eq (by norm_num) _ _ _]
+  funext k
+  fin_cases k <;> simp [patA, ← hw]
+
+theorem sig_cohenB (l m : Fin 3) :
+    sig (zax (cconj (pairV (Witting.cohenB l m)))) = patB l m := by
+  have h2 : Real.sqrt 2 ^ 2 = 2 := Real.sq_sqrt (by norm_num)
+  have h2p : 0 < Real.sqrt 2 := by positivity
+  have hp : normSq (-(Witting.δq ^ (l : ℕ) * Witting.qj * Witting.r2h)) = 1 / 2 := by
+    rw [r2h_eq, normSq_neg, map_mul, map_mul, map_pow, normSq_δq, Quaternion.normSq_coe, div_pow, h2]
+    simp [normSq_def', Witting.qj]; norm_num
+  have hq : normSq (Witting.γq ^ (m : ℕ)) = 1 := by simp [normSq_γq]
+  have e : -(Witting.δq ^ (l : ℕ) * Witting.qj * Witting.r2h) * star (Witting.γq ^ (m : ℕ)) =
+      (-(Real.sqrt 2 / 2)) • dqj l m := by
+    rw [r2h_eq, neg_mul, mul_coe_mul, neg_smul]; rfl
+  have hk : (1 - Witting.qk : ℍ) ≠ 0 := fun h0 => by
+    simpa [Witting.qk] using congrArg (fun z : ℍ => z.re) h0
+  have hw := wq_sign l m
+  change sig (zax (cconj fun i => ![-(Witting.δq ^ (l : ℕ) * Witting.qj * Witting.r2h),
+    Witting.γq ^ (m : ℕ)] i * (1 - Witting.qk))) = _
+  rw [zax_rmul _ hk, zax_pair, hp, hq, e, qv_smul, smul_smul, sig_eq (by norm_num) _ _ _]
+  funext k
+  fin_cases k <;> simp [patB, patA, ← hw]; norm_num [sign_neg]
+
+theorem sig_cohenC : sig (zax (cconj (pairV Witting.cohenC))) = ![-1, 0, 0, 0, 0] := by
+  have h3 : Real.sqrt 3 ^ 2 = 3 := Real.sq_sqrt (by norm_num)
+  have hq : normSq (Witting.γq - 1) = 3 := by
+    simp [normSq_def', Witting.γq]; nlinarith
+  change sig (zax (cconj ![0, Witting.γq - 1])) = _
+  rw [zax_pair, hq, sig_eq (by norm_num) _ _ _]
+  funext k; fin_cases k <;> simp
+
+theorem sig_cohenD : sig (zax (cconj (pairV Witting.cohenD))) = ![1, 0, 0, 0, 0] := by
+  have h3 : Real.sqrt 3 ^ 2 = 3 := Real.sq_sqrt (by norm_num)
+  have h2 : Real.sqrt 2 ^ 2 = 2 := Real.sq_sqrt (by norm_num)
+  have hp : normSq ((1 - Witting.qk) * ⟨Real.sqrt 3 * Real.sqrt 2 / 2, 0, 0, 0⟩) = 3 := by
+    simp [normSq_def', Witting.qk]; ring_nf; rw [h2, h3]; norm_num
+  change sig (zax (cconj ![(1 - Witting.qk) * ⟨Real.sqrt 3 * Real.sqrt 2 / 2, 0, 0, 0⟩, 0])) = _
+  rw [zax_pair, hp, sig_eq (by norm_num) _ _ _]
+  funext k; fin_cases k <;> simp
+
+/-- The sign patterns of the axes of the twenty root lines of `O₂`. -/
+def patO2 : Fin 20 → Fin 5 → SignType :=
+  ![![1, 0, 0, 0, 0], ![-1, 0, 0, 0, 0], patA 0 0, patA 0 1, patA 0 2, patA 1 0, patA 1 1,
+    patA 1 2, patA 2 0, patA 2 1, patA 2 2, patB 0 0, patB 0 1, patB 0 2, patB 1 0, patB 1 1,
+    patB 1 2, patB 2 0, patB 2 1, patB 2 2]
+
+/-- The sign patterns of the axes of the ten root lines of `O₁`. -/
+def patO1 : Fin 10 → Fin 5 → SignType :=
+  ![![-1, 0, 0, 0, 0], patA 0 0, patA 0 1, patA 0 2, patA 1 0, patA 1 1, patA 1 2, patB 2 0,
+    patB 2 1, patB 2 2]
+
+theorem sig_cohenO2 (i : Fin 20) :
+    sig (zax (cconj (pairV (Witting.cohenO2 i)))) = patO2 i := by
+  fin_cases i
+  exacts [sig_cohenD, sig_cohenC, sig_cohenA 0 0, sig_cohenA 0 1, sig_cohenA 0 2, sig_cohenA 1 0,
+    sig_cohenA 1 1, sig_cohenA 1 2, sig_cohenA 2 0, sig_cohenA 2 1, sig_cohenA 2 2,
+    sig_cohenB 0 0, sig_cohenB 0 1, sig_cohenB 0 2, sig_cohenB 1 0, sig_cohenB 1 1,
+    sig_cohenB 1 2, sig_cohenB 2 0, sig_cohenB 2 1, sig_cohenB 2 2]
+
+theorem sig_cohenO1 (i : Fin 10) :
+    sig (zax (cconj (pairV (Witting.cohenO1 i)))) = patO1 i := by
+  fin_cases i
+  exacts [sig_cohenC, sig_cohenA 0 0, sig_cohenA 0 1, sig_cohenA 0 2, sig_cohenA 1 0,
+    sig_cohenA 1 1, sig_cohenA 1 2, sig_cohenB 2 0, sig_cohenB 2 1, sig_cohenB 2 2]
+
+/-- Vectors of `ℍ²` whose axes have pairwise different sign patterns, none starting with `0`,
+span pairwise different lines. -/
+theorem ncard_qline_of_sig {N : ℕ} (x : Fin N → Fin 2 → ℍ) (pat : Fin N → Fin 5 → SignType)
+    (hx : ∀ i, sig (zax (cconj (x i))) = pat i) (h0 : ∀ i, pat i 0 ≠ 0)
+    (hinj : Function.Injective pat) : (qline '' Set.range x).ncard = N := by
+  rw [ncard_qline_rank2 (by rintro _ ⟨i, rfl⟩; exact ne_zero_of_sig (by rw [hx]; exact h0 i)),
+    ← Set.range_comp, Set.ncard_range_of_injective, Nat.card_eq_fintype_card, Fintype.card_fin]
+  intro i j h
+  apply hinj
+  rw [← hx, ← hx]
+  exact congrArg sig h
+
+/-- **The root system `O₂` has `20` lines** [Coh80, Table II]. -/
+theorem ncard_qline_cohenO2 : (qline '' Set.range fun i => pairV (Witting.cohenO2 i)).ncard = 20 :=
+  ncard_qline_of_sig _ patO2 sig_cohenO2 (by decide) (by decide)
+
+/-- **The root system `O₁` has `10` lines** [Coh80, Table II], with the corrected last family. -/
+theorem ncard_qline_cohenO1 : (qline '' Set.range fun i => pairV (Witting.cohenO1 i)).ncard = 10 :=
+  ncard_qline_of_sig _ patO1 sig_cohenO1 (by decide) (by decide)
 
 end SymplecticReflectionGroup
