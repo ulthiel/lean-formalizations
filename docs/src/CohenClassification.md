@@ -1260,8 +1260,7 @@ $\gamma^m$ in place of $\gamma$ in the second family, generate $O_3$. The rows $
 $Q$, $U$, $R$, $T$, $O_1$ (corrected), $O_2$, $P_1$, $P_2$, $P_3$ and $O_3$ (corrected) have $36$,
 $72$, $180$, $63$, $165$, $315$, $180$, $10$, $20$, $10$, $10$, $40$ and $30$ lines, as listed.
 For $R$ and $T$ the group $K_a=\{\lambda\in U_1(\mathbb H) : a\lambda\in Wa\}$ of 1.7 is a binary
-icosahedral group, as listed, for the root $a$ that is the first base vector in the
-coordinates of the system.
+icosahedral group for every root $a$, as listed.
 
 *Proof sketch.* The frames are explicit: $f$ itself for $S_2$, $S_3$; $(cf_\nu)$ with a unit
 complex $c$ for $Q$; $(if_\nu)$ for $R$; for $T$ the frame with $f_3,f_4$ exchanged and all vectors
@@ -1285,6 +1284,18 @@ one of order $10$, whose squares do not commute; so it has order $120$ and equal
 reflections multiply $a$ by $i$, $j$ and by $2\bar r w r$ for $w\in Q_8$, where $r$ is the entry
 $(\sqrt5+i+j+k)/4$ of $R$; the elements $i\cdot2\bar rjr$ and $j\cdot2\bar rir$ have order $5$ and do
 not commute, so $K_a$ is neither cyclic nor dicyclic, has order $120$, and is conjugate to $I$.
+This holds for every root, since $K_{ga}=K_a$ for $g\in W$ and $K_{a\lambda}=\lambda^{-1}K_a\lambda$
+(Corollary 1.8) and the root lines of $R$ and of $T$ form a single orbit: in $T$ the reflections
+lead from the first base vector to all real, proper and improper vectors, and in $R$ they lead from
+it to the base vectors from which all roots are obtained by reflections.
+
+```result
+source: cohen1980finite
+item: Corollary 1.8 (ii), (iii)
+status: formalized
+
+The groups K_a are invariant under the group and conjugated by scalars.
+```
 
 ```lean-decl
 SymplecticReflectionGroup.reflClosure_cohenS1
@@ -1295,8 +1306,10 @@ SymplecticReflectionGroup.OrderThree.reflClosure_cohenO3
 SymplecticReflectionGroup.ncard_qline_cohenR
 SymplecticReflectionGroup.ncard_qline_cohenT
 SymplecticReflectionGroup.ncard_qline_cohenO1
-SymplecticReflectionGroup.unitStab_rSet
-SymplecticReflectionGroup.unitStab_tSet
+SymplecticReflectionGroup.unitStab_map
+SymplecticReflectionGroup.unitStab_qsmul
+SymplecticReflectionGroup.unitStab_rSet_conj
+SymplecticReflectionGroup.unitStab_tSet_conj
 ```
 
 ```result

@@ -22,6 +22,10 @@ For `R` and the root `e₀`, pairs of reflections multiply `e₀` by `±i, ±j, 
 (`w ∈ Q₈`). The products `s = i · 2 r̄ j r` and `t = j · 2 r̄ i r` have order `5` and do not
 commute, so `K` is neither cyclic nor dicyclic and has order divisible by `5`; it is therefore a
 binary icosahedral group.
+
+By [Coh80, 1.8] `K_{ga} = K_a` for `g ∈ G` and `K_{λa} = λ K_a λ⁻¹`. The root lines of `R` and of
+`T` form one orbit of the group, so `K_a` is binary icosahedral for every root `a`
+(`unitStab_rSet_conj`, `unitStab_tSet_conj`).
 -/
 
 @[expose] public section
@@ -80,6 +84,96 @@ theorem finite_unitStab {G : Subgroup (V ≃ₗᵢ[ℂ] V)} [Finite G] {a : V} (
   have e := congrArg (fun g : G => (g : V ≃ₗᵢ[ℂ] V) a) huv
   simp only [hf] at e
   exact Subtype.ext (Units.ext (qsmul_right_injective ha e))
+
+theorem commJ_mul {g h : V ≃ₗᵢ[ℂ] V} (hg : ∀ x, J (g x) = g (J x)) (hh : ∀ x, J (h x) = h (J x))
+    (x : V) : J ((g * h) x) = (g * h) (J x) := by
+  simp only [LinearIsometryEquiv.coe_mul, Function.comp_apply, hg, hh]
+
+theorem commJ_inv {g : V ≃ₗᵢ[ℂ] V} (hg : ∀ x, J (g x) = g (J x)) (x : V) :
+    J (g⁻¹ x) = g⁻¹ (J x) := by
+  have h1 : ∀ y, g (g⁻¹ y) = y := fun y => by
+    show (g * g⁻¹) y = y; rw [mul_inv_cancel]; rfl
+  apply g.injective
+  rw [← hg, h1, h1]
+
+theorem unitStab_le_map {G : Subgroup (V ≃ₗᵢ[ℂ] V)} {g : V ≃ₗᵢ[ℂ] V} (hg : g ∈ G)
+    (hgJ : ∀ x, J (g x) = g (J x)) (a : V) : unitStab J G a ≤ unitStab J G (g a) := by
+  rintro u ⟨h, hh, hhJ, hha⟩
+  have h2 : ∀ y, g⁻¹ (g y) = y := fun y => by
+    show (g⁻¹ * g) y = y; rw [inv_mul_cancel]; rfl
+  refine ⟨g * h * g⁻¹, G.mul_mem (G.mul_mem hg hh) (G.inv_mem hg),
+    commJ_mul (commJ_mul hgJ hhJ) (commJ_inv hgJ), ?_⟩
+  simp only [LinearIsometryEquiv.coe_mul, Function.comp_apply, h2, hha, J.map_qsmul g hgJ]
+
+/-- [Coh80, 1.8 (ii)]: `K_{ga} = K_a` for `g ∈ G`. -/
+theorem unitStab_map {G : Subgroup (V ≃ₗᵢ[ℂ] V)} {g : V ≃ₗᵢ[ℂ] V} (hg : g ∈ G)
+    (hgJ : ∀ x, J (g x) = g (J x)) (a : V) : unitStab J G (g a) = unitStab J G a := by
+  refine le_antisymm ?_ (unitStab_le_map hg hgJ a)
+  have := unitStab_le_map (G.inv_mem hg) (commJ_inv hgJ) (g a)
+  have h2 : g⁻¹ (g a) = a := by show (g⁻¹ * g) a = a; rw [inv_mul_cancel]; rfl
+  rwa [h2] at this
+
+theorem map_conj_unitStab_le (G : Subgroup (V ≃ₗᵢ[ℂ] V)) (m : ℍˣ) (a : V) :
+    (unitStab J G a).map (MulAut.conj m).toMonoidHom ≤ unitStab J G (J.qsmul (m : ℍ) a) := by
+  rintro _ ⟨u, ⟨h, hh, hhJ, hha⟩, rfl⟩
+  refine ⟨h, hh, hhJ, ?_⟩
+  simp only [MulEquiv.coe_toMonoidHom, MulAut.conj_apply, Units.val_mul]
+  rw [J.map_qsmul h hhJ, hha, ← mul_qsmul, ← mul_qsmul, mul_assoc, mul_assoc,
+    ← Units.val_mul m⁻¹ m, inv_mul_cancel, Units.val_one, mul_one]
+
+/-- [Coh80, 1.8 (iii)] in our convention: `K_{λa} = λ K_a λ⁻¹`. -/
+theorem unitStab_qsmul (G : Subgroup (V ≃ₗᵢ[ℂ] V)) (m : ℍˣ) (a : V) :
+    unitStab J G (J.qsmul (m : ℍ) a) = (unitStab J G a).map (MulAut.conj m).toMonoidHom := by
+  refine le_antisymm ?_ (map_conj_unitStab_le G m a)
+  have := Subgroup.map_mono (f := (MulAut.conj m).toMonoidHom)
+    (map_conj_unitStab_le (J := J) G m⁻¹ (J.qsmul (m : ℍ) a))
+  rwa [← mul_qsmul, ← Units.val_mul, inv_mul_cancel, Units.val_one, one_qsmul, Subgroup.map_map,
+    show (MulAut.conj m).toMonoidHom.comp (MulAut.conj m⁻¹).toMonoidHom = MonoidHom.id _ from
+      MonoidHom.ext fun x => by
+        simp only [MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom, MulAut.conj_apply,
+          MonoidHom.id_apply]; group, Subgroup.map_id] at this
+
+/-- The vectors `λ g e` with `g ∈ G` and a quaternion `λ`: the `G`-orbit of the line of `e`. -/
+def LineOrbit (J : QuaternionicStructure V) (G : Subgroup (V ≃ₗᵢ[ℂ] V)) (e v : V) : Prop :=
+  ∃ g ∈ G, (∀ x, J (g x) = g (J x)) ∧ ∃ μ : ℍ, v = J.qsmul μ (g e)
+
+theorem LineOrbit.self {G : Subgroup (V ≃ₗᵢ[ℂ] V)} (e : V) : LineOrbit J G e e :=
+  ⟨1, G.one_mem, fun _ => rfl, 1, by simp⟩
+
+theorem LineOrbit.qsmul {G : Subgroup (V ≃ₗᵢ[ℂ] V)} {e v : V} (h : LineOrbit J G e v) (c : ℍ) :
+    LineOrbit J G e (J.qsmul c v) := by
+  obtain ⟨g, hg, hgJ, μ, rfl⟩ := h
+  exact ⟨g, hg, hgJ, c * μ, by rw [mul_qsmul]⟩
+
+theorem LineOrbit.of_qsmul {G : Subgroup (V ≃ₗᵢ[ℂ] V)} {e v : V} {c : ℍ} (hc : c ≠ 0)
+    (h : LineOrbit J G e (J.qsmul c v)) : LineOrbit J G e v := by
+  have := h.qsmul c⁻¹
+  rwa [← mul_qsmul, inv_mul_cancel₀ hc, one_qsmul] at this
+
+theorem LineOrbit.map {G : Subgroup (V ≃ₗᵢ[ℂ] V)} {e v : V} (h : LineOrbit J G e v)
+    {g : V ≃ₗᵢ[ℂ] V} (hg : g ∈ G) (hgJ : ∀ x, J (g x) = g (J x)) : LineOrbit J G e (g v) := by
+  obtain ⟨g', hg', hg'J, μ, rfl⟩ := h
+  exact ⟨g * g', G.mul_mem hg hg', commJ_mul hgJ hg'J, μ, by
+    rw [J.map_qsmul g hgJ]; rfl⟩
+
+/-- `K` is the same, up to conjugacy, along the orbit of a line [Coh80, 1.8]. -/
+theorem LineOrbit.unitStab {G : Subgroup (V ≃ₗᵢ[ℂ] V)} {e v : V} (h : LineOrbit J G e v)
+    (hv : v ≠ 0) : ∃ m : ℍˣ, unitStab J G v = (unitStab J G e).map (MulAut.conj m).toMonoidHom := by
+  obtain ⟨g, hg, hgJ, μ, rfl⟩ := h
+  have hμ : μ ≠ 0 := fun h0 => hv (by rw [h0, zero_qsmul])
+  refine ⟨Units.mk0 μ hμ, ?_⟩
+  have := unitStab_qsmul (J := J) G (Units.mk0 μ hμ) (g e)
+  rw [Units.val_mk0] at this
+  rw [this, unitStab_map hg hgJ]
+
+theorem exists_map_conj_eq {K L M : Subgroup ℍˣ} {m r : ℍˣ}
+    (hK : K = L.map (MulAut.conj m).toMonoidHom) (hL : L.map (MulAut.conj r).toMonoidHom = M) :
+    ∃ s : ℍˣ, K.map (MulAut.conj s).toMonoidHom = M := by
+  refine ⟨r * m⁻¹, ?_⟩
+  rw [hK, Subgroup.map_map, ← hL]
+  congr 1
+  exact MonoidHom.ext fun x => by
+    simp only [MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom, MulAut.conj_apply]; group
 
 /-! ### A criterion for `I'` -/
 
@@ -348,6 +442,24 @@ theorem mem_unitStab_of_chain {X : Set (Fin k → ℍ)} {w₁ w₂ b : Fin k →
   · simp only [LinearIsometryEquiv.coe_mul, Function.comp_apply, qreflIso_apply, qrefl_fcomb hf,
       h, qsmul_fcomb]
 
+theorem lineOrbit_crefl {X : Set (Fin k → ℍ)} {e : V} {a b : Fin k → ℍ} (ha : a ∈ X)
+    (n : ‖fcomb J f a‖ = 1) (h : LineOrbit J (reflClosure J (fcomb J f '' X)) e (fcomb J f b)) :
+    LineOrbit J (reflClosure J (fcomb J f '' X)) e (fcomb J f (crefl a b)) := by
+  rw [← qrefl_fcomb hf, ← qreflIso_apply n]
+  exact h.map (Subgroup.subset_closure ⟨_, ⟨a, ha, rfl⟩, qreflIso_apply n⟩)
+    fun v => by simp only [qreflIso_apply, qrefl_map]
+
+omit [FiniteDimensional ℂ V] hf in
+theorem lineOrbit_lsmul {G : Subgroup (V ≃ₗᵢ[ℂ] V)} {e : V} {w : Fin k → ℍ}
+    (h : LineOrbit J G e (fcomb J f w)) (q : ℍ) : LineOrbit J G e (fcomb J f fun j => q * w j) := by
+  rw [← qsmul_fcomb]; exact h.qsmul q
+
+omit [FiniteDimensional ℂ V] hf in
+theorem lineOrbit_of_lsmul {G : Subgroup (V ≃ₗᵢ[ℂ] V)} {e : V} {w : Fin k → ℍ} {q : ℍ}
+    (hq : q ≠ 0) (h : LineOrbit J G e (fcomb J f fun j => q * w j)) :
+    LineOrbit J G e (fcomb J f w) := by
+  rw [← qsmul_fcomb] at h; exact h.of_qsmul hq
+
 end Chain
 
 theorem sum_normSq_pv01 {v : ℍ} (hv : normSq v = 1) : ∑ i, normSq (pv (0 : Fin 3) 1 v i) = 1 := by
@@ -428,5 +540,219 @@ theorem unitStab_rSet : ∃ r : ℍˣ,
   exact conj_of_card_eq K cohenI hnc cohenI_not_conj hc
 
 end GroupR
+
+/-! ### All roots of `T` -/
+
+theorem ne_zero_of_normSq {q : ℍ} (hq : normSq q = 1) : q ≠ 0 := fun h => by
+  rw [h, normSq.map_zero] at hq; exact zero_ne_one hq
+
+section OrbitT
+
+variable [FiniteDimensional ℂ V] {f : Fin 4 → V}
+  (hf : ∀ i j, J.qinner (f i) (f j) = if i = j then 1 else 0) (hspan : ∀ v, fproj J f v = v)
+include hf
+
+theorem lineOrbit_tSet {w : Fin 4 → ℍ} (hw : w ∈ tSet) :
+    LineOrbit J (reflClosure J (fcomb J f '' tSet)) (fcomb J f (rv 1)) (fcomb J f w) := by
+  have cr := fun {a b : Fin 4 → ℍ} (ha : a ∈ tSet) =>
+    lineOrbit_crefl (X := tSet) (e := fcomb J f (rv 1)) (b := b) hf ha (norm_fcomb_of_mem_tSet hf ha)
+  have hp1 : pvec 1 ∈ tSet := pvec_mem_tSet ⟨1, icoT.one_mem, rfl⟩
+  have pv : ∀ p : ℍˣ, p ∈ icoT →
+      LineOrbit J (reflClosure J (fcomb J f '' tSet)) (fcomb J f (rv 1)) (fcomb J f (pvec p)) :=
+    fun p hp => by
+      have hn : normSq (p : ℍ) = 1 := IsIco.normSq ⟨p, hp, rfl⟩
+      have := cr (ivec_mem_tSet hp) (LineOrbit.self _)
+      rw [refl_ivec_rv hn, star_one, one_mul] at this
+      exact lineOrbit_of_lsmul (ne_zero_of_normSq (by rw [normSq_star, hn])) this
+  have iv : ∀ p : ℍˣ, p ∈ icoT →
+      LineOrbit J (reflClosure J (fcomb J f '' tSet)) (fcomb J f (rv 1)) (fcomb J f (ivec p)) :=
+    fun p hp => by
+      have hn : normSq (p : ℍ) = 1 := IsIco.normSq ⟨p, hp, rfl⟩
+      have := cr (rv_mem_tSet hp) (pv 1 icoT.one_mem)
+      rw [Units.val_one, refl_rv_pvec hn, mul_one] at this
+      exact lineOrbit_of_lsmul (ne_zero_of_normSq (by rw [normSq_neg, hn])) this
+  have rr : ∀ p : ℍˣ, p ∈ icoT →
+      LineOrbit J (reflClosure J (fcomb J f '' tSet)) (fcomb J f (rv 1)) (fcomb J f (rv p)) :=
+    fun p hp => by
+      have := cr hp1 (iv p hp)
+      rw [refl_pvec_ivec (by simp), star_one, mul_one] at this
+      exact lineOrbit_of_lsmul one_ne_zero this
+  obtain ⟨q, -, h, hh, rfl | rfl | rfl⟩ := hw
+  · exact lineOrbit_lsmul (rr h hh) q
+  · exact lineOrbit_lsmul (pv h hh) q
+  · exact lineOrbit_lsmul (iv h hh) q
+
+include hspan in
+/-- **`K` for all roots of `T`** [Coh80, Table II]: for every root `a` of `T`, `K_a` is conjugate
+to `I'`. -/
+theorem unitStab_tSet_conj {w : Fin 4 → ℍ} (hw : w ∈ tSet) : ∃ r : ℍˣ,
+    (unitStab J (reflClosure J (fcomb J f '' tSet)) (fcomb J f w)).map
+      (MulAut.conj r).toMonoidHom = icoT := by
+  have h0 : fcomb J f w ≠ 0 := fun h => by
+    have := norm_fcomb_of_mem_tSet hf hw
+    rw [h, norm_zero] at this
+    exact zero_ne_one this
+  obtain ⟨m, hm⟩ := (lineOrbit_tSet hf hw).unitStab h0
+  refine exists_map_conj_eq (r := 1) hm ?_
+  rw [unitStab_tSet hf hspan]
+  ext x
+  simp
+
+end OrbitT
+
+/-! ### All roots of `R` -/
+
+/-- The vector `(1/2, u/2, r ū)` of `R`. -/
+noncomputable def rTv (u : ℍ) : Fin 3 → ℍ := ![((1 / 2 : ℝ) : ℍ), ((1 / 2 : ℝ) : ℍ) * u, ry * star u]
+
+theorem rTv_mem_rSet {u : ℍ} (hu : u ∈ phQ8) : rTv u ∈ rSet := by
+  refine Or.inl ⟨1, normSq.map_one, Or.inr (Or.inr ⟨1, u, hu, 1, one_mem_phQ8, ?_⟩)⟩
+  funext j; fin_cases j <;> simp [rTv]
+
+theorem sum_normSq_rTv {u : ℍ} (hu : normSq u = 1) : ∑ i, normSq (rTv u i) = 1 := by
+  simp [Fin.sum_univ_three, rTv, hu, normSq_ry, normSq_coe]; norm_num
+
+/-- The reflection in `(1/2, u/2, r ū)` maps `e₂` to `-u r̄ (1, u, 0)`. -/
+theorem crefl_rTv_two {u : ℍ} (hu : normSq u = 1) :
+    crefl (rTv u) (cbasis 2) = fun j => (-(u * star ry)) * ![1, u, 0] j := by
+  have hr : ∀ X : ℍ, star ry * (ry * X) = (1 / 2 : ℝ) • X := fun X => by
+    rw [← mul_assoc, two_star_ry_mul_ry, Quaternion.coe_mul_eq_smul]
+  have huu : u * star u = 1 := mul_star_self_eq_one hu
+  funext j
+  fin_cases j <;> simp [crefl, cinner, rTv, cbasis, mul_assoc] <;>
+    simp only [two_coe, ← Quaternion.coe_inv, Quaternion.coe_mul_eq_smul,
+      Quaternion.mul_coe_eq_smul, mul_smul_comm, smul_smul, hr, huu] <;> module
+
+/-- The reflection in `(1/2, -1/2, -r)` maps `e₀` to `(1/2, 1/2, r)`. -/
+theorem crefl_rTv_zero : crefl (rTv (-1)) (cbasis 0) = ![((1 / 2 : ℝ) : ℍ), ((1 / 2 : ℝ) : ℍ), ry] := by
+  funext j
+  fin_cases j <;> simp [crefl, cinner, rTv, cbasis] <;>
+    simp only [two_coe, ← Quaternion.coe_inv, Quaternion.coe_mul_eq_smul, smul_mul_assoc,
+      smul_smul] <;> (try simp only [coe_eq_smul_one (2⁻¹ : ℝ)]) <;> module
+
+theorem cBase_subset_rSet : cBase phQ8 ry ⊆ rSet := by
+  rintro w (⟨i, rfl⟩ | ⟨l, m, u, hlm, hu, rfl⟩ | rfl)
+  · exact Or.inl (cbasis_mem_coordSet3 i)
+  · set s : ℍ := ((Real.sqrt 2 : ℝ) : ℍ) * wq
+    have hs : normSq s = 1 := by
+      rw [map_mul, normSq_coe, normSq_wq, Real.sq_sqrt (by norm_num)]; norm_num
+    have hsi : s * isq = wq := by
+      rw [isq, mul_assoc, ← (Quaternion.coe_commute _ wq).eq, ← mul_assoc, ← Quaternion.coe_mul,
+        mul_inv_cancel₀ (by positivity), Quaternion.coe_one, one_mul]
+    refine Or.inl ⟨s, hs, Or.inr (Or.inl ⟨l, m, u, hlm, hu, funext fun j => ?_⟩)⟩
+    rw [pv, pw3, mul_assoc isq u, ← mul_add, ← mul_assoc, hsi]
+  · refine Or.inl ⟨1, normSq.map_one, Or.inr (Or.inr ⟨1, 1, one_mem_phQ8, 1, one_mem_phQ8, ?_⟩)⟩
+    funext j; fin_cases j <;> simp
+
+theorem reflGen_of_mem_rSet {w : Fin 3 → ℍ} (hw : w ∈ rSet) : ReflGen (cBase phQ8 ry) w := by
+  rcases hw with hw | ⟨a, ha, b, hb, rfl⟩
+  · exact reflGen_of_mem_coordSet3 isPhaseGroup_phQ8 hw
+  · exact .refl (reflGen_of_mem_coordSet3 isPhaseGroup_phQ8 ha)
+      (reflGen_of_mem_coordSet3 isPhaseGroup_phQ8 hb)
+
+section OrbitR
+
+variable [FiniteDimensional ℂ V] {f : Fin 3 → V}
+  (hf : ∀ i j, J.qinner (f i) (f j) = if i = j then 1 else 0) (hspan : ∀ v, fproj J f v = v)
+include hf hspan
+
+theorem lineOrbit_reflGen_rSet {w : Fin 3 → ℍ}
+    (hbase : ∀ b ∈ cBase phQ8 ry, LineOrbit J (reflClosure J (fcomb J f '' rSet))
+      (fcomb J f (cbasis 0)) (fcomb J f b))
+    (hw : ReflGen (cBase phQ8 ry) w) :
+    LineOrbit J (reflClosure J (fcomb J f '' rSet)) (fcomb J f (cbasis 0)) (fcomb J f w) := by
+  have hB := fun b (hb : b ∈ cBase phQ8 ry) =>
+    sum_normSq_cBase isPhaseGroup_phQ8.normSq_eq normSq_ry hb
+  have hle : reflClosure J (fcomb J f '' cBase phQ8 ry) ≤ reflClosure J (fcomb J f '' rSet) :=
+    Subgroup.closure_mono fun g ⟨a, ha, hg⟩ =>
+      ⟨a, Set.image_mono cBase_subset_rSet ha, hg⟩
+  induction hw with
+  | base hb => exact hbase _ hb
+  | lsmul q _ _ ih => exact lineOrbit_lsmul ih q
+  | refl ha _ _ ihc =>
+    obtain ⟨hs, hg⟩ := mem_reflClosure_of_reflGen hf hspan hB ha
+    have n := norm_fcomb_of_sum hf hs
+    rw [← qrefl_fcomb hf, ← qreflIso_apply n]
+    exact ihc.map (hle (hg _ (qreflIso_apply n))) fun v => by
+      simp only [qreflIso_apply, qrefl_map]
+
+theorem sum_normSq_of_mem_rSet {w : Fin 3 → ℍ} (hw : w ∈ rSet) : ∑ i, normSq (w i) = 1 :=
+  (mem_reflClosure_of_reflGen hf hspan
+    (fun _ hb => sum_normSq_cBase isPhaseGroup_phQ8.normSq_eq normSq_ry hb)
+    (reflGen_of_mem_rSet hw)).1
+
+theorem lineOrbit_perm_rSet {w : Fin 3 → ℍ} (σ : Equiv.Perm (Fin 3))
+    (h : LineOrbit J (reflClosure J (fcomb J f '' rSet)) (fcomb J f (cbasis 0)) (fcomb J f w)) :
+    LineOrbit J (reflClosure J (fcomb J f '' rSet)) (fcomb J f (cbasis 0))
+      (fcomb J f fun j => w (σ j)) := by
+  induction σ using Equiv.Perm.swap_induction_on generalizing w with
+  | one => exact h
+  | swap_mul g x y hxy ih =>
+    have hm : pv x y (-1) ∈ rSet := Or.inl (pv_mem_coordSet3 hxy (by simp [phQ8]))
+    have := lineOrbit_crefl hf hm (norm_fcomb_of_sum hf (sum_normSq_of_mem_rSet hf hspan hm)) h
+    rw [crefl_pv_neg_one hxy] at this
+    exact ih this
+
+theorem lineOrbit_rSet {w : Fin 3 → ℍ} (hw : w ∈ rSet) :
+    LineOrbit J (reflClosure J (fcomb J f '' rSet)) (fcomb J f (cbasis 0)) (fcomb J f w) := by
+  set G := reflClosure J (fcomb J f '' rSet)
+  set e := fcomb J f (cbasis 0)
+  have cr : ∀ {a b : Fin 3 → ℍ}, a ∈ rSet → LineOrbit J G e (fcomb J f b) →
+      LineOrbit J G e (fcomb J f (crefl a b)) := fun ha hb =>
+    lineOrbit_crefl hf ha (norm_fcomb_of_sum hf (sum_normSq_of_mem_rSet hf hspan ha)) hb
+  have hcb : ∀ i, LineOrbit J G e (fcomb J f (cbasis i)) := fun i => by
+    have := lineOrbit_perm_rSet hf hspan (Equiv.swap 0 i) (LineOrbit.self e)
+    convert this using 2
+    funext j
+    fin_cases i <;> fin_cases j <;> simp [cbasis, Equiv.swap_apply_def]
+  have hpv01 : ∀ u ∈ phQ8, LineOrbit J G e (fcomb J f (pv (0 : Fin 3) 1 u)) := fun u hu => by
+    have hn := isPhaseGroup_phQ8.normSq_eq u hu
+    have := cr (rTv_mem_rSet hu) (hcb 2)
+    rw [crefl_rTv_two hn] at this
+    have hne : -(u * star ry) ≠ 0 := neg_ne_zero.mpr (mul_ne_zero (ne_zero_of_normSq hn)
+      (star_ne_zero.mpr fun h => by have := normSq_ry; rw [h, normSq.map_zero] at this; norm_num at this))
+    have h2 := lineOrbit_lsmul (lineOrbit_of_lsmul hne this) isq
+    convert h2 using 2
+    funext j; fin_cases j <;> simp [pv, cbasis]
+  have hpv : ∀ l m : Fin 3, l ≠ m → ∀ u ∈ phQ8, LineOrbit J G e (fcomb J f (pv l m u)) :=
+    fun l m hlm u hu => by
+      obtain ⟨σ, hl, hm⟩ := exists_perm_fin_three hlm
+      have := lineOrbit_perm_rSet hf hspan σ (hpv01 u hu)
+      convert this using 2
+      funext j
+      have h0 : σ j = 0 ↔ j = l := ⟨fun h => σ.injective (h.trans hl.symm), fun h => h ▸ hl⟩
+      have h1 : σ j = 1 ↔ j = m := ⟨fun h => σ.injective (h.trans hm.symm), fun h => h ▸ hm⟩
+      simp only [pv, cbasis, h0, h1]
+  have hbase : ∀ b ∈ cBase phQ8 ry, LineOrbit J G e (fcomb J f b) := by
+    rintro b (⟨i, rfl⟩ | ⟨l, m, u, hlm, hu, rfl⟩ | rfl)
+    · exact hcb i
+    · have hsi : ((Real.sqrt 2 : ℝ) : ℍ) * wq * isq = wq := by
+        rw [isq, mul_assoc, ← (Quaternion.coe_commute _ wq).eq, ← mul_assoc, ← Quaternion.coe_mul,
+          mul_inv_cancel₀ (by positivity), Quaternion.coe_one, one_mul]
+      have := lineOrbit_lsmul (hpv l m hlm u hu) (((Real.sqrt 2 : ℝ) : ℍ) * wq)
+      convert this using 2
+      funext j
+      rw [pv, pw3, mul_assoc isq u, ← mul_add, ← mul_assoc, hsi]
+    · have := cr (rTv_mem_rSet (u := -1) (by simp [phQ8])) (LineOrbit.self e)
+      rwa [crefl_rTv_zero] at this
+  rcases hw with hw | ⟨a, ha, b, hb, rfl⟩
+  · exact lineOrbit_reflGen_rSet hf hspan hbase (reflGen_of_mem_coordSet3 isPhaseGroup_phQ8 hw)
+  · exact cr (Or.inl ha)
+      (lineOrbit_reflGen_rSet hf hspan hbase (reflGen_of_mem_coordSet3 isPhaseGroup_phQ8 hb))
+
+/-- **`K` for all roots of `R`** [Coh80, Table II]: for every root `a` of `R`, `K_a` is conjugate
+to `I`. -/
+theorem unitStab_rSet_conj {w : Fin 3 → ℍ} (hw : w ∈ rSet) : ∃ r : ℍˣ,
+    (unitStab J (reflClosure J (fcomb J f '' rSet)) (fcomb J f w)).map
+      (MulAut.conj r).toMonoidHom = cohenI := by
+  have h0 : fcomb J f w ≠ 0 := fun h => by
+    have := norm_fcomb_of_sum hf (sum_normSq_of_mem_rSet hf hspan hw)
+    rw [h, norm_zero] at this
+    exact zero_ne_one this
+  obtain ⟨m, hm⟩ := (lineOrbit_rSet hf hspan hw).unitStab h0
+  obtain ⟨r, hr⟩ := unitStab_rSet hf hspan
+  exact exists_map_conj_eq hm hr
+
+end OrbitR
 
 end SymplecticReflectionGroup
