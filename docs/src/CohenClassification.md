@@ -114,8 +114,8 @@ $G$ permutes, and *primitive* otherwise. The rank of $G$ is $n=\frac12\dim_{\mat
   the groups the reflections are not all given by his root systems [cohen1980finite](@cite),
   Remarks 1.11 and 4.3. In Table II one family of root lines of $O_1$ is misprinted, one family
   of $O_3$ lacks an exponent, and $T$ is listed with $n=5$ instead of $n=4$. The formalized list
-  describes the thirteen groups by its own models; $O_1$, $O_2$, $Q$, $S_2$ and $S_3$ have been
-  compared with Table II.
+  describes the thirteen groups by its own models; $O_1$, $O_2$, $Q$, $S_1$, $S_2$, $S_3$ and $U$
+  have been compared with Table II.
 * Step 7. Coincidences between the lists of steps 2 to 6 have been found in steps 4 and 5; a
   systematic check is still missing. The non-conjugacy of the groups within each list is not
   formalized.
@@ -1259,7 +1259,12 @@ $a\in\Sigma$.
 Table II, the reflections in the vectors $f(\bar a)$ for the root lines $a$ generate the group
 of the coordinate system $S_2$, respectively $S_3$, in the frame $f$. For the root system $Q$ they
 generate the group of the coordinate system $Q$ in the frame $(cf_\nu)_\nu$, where $c$ is a unit
-complex number with $c\,\frac{\bar\alpha}2\,\bar c=y_0$ and $\alpha=(1-i-j-\sqrt5k)/2$.
+complex number with $c\,\frac{\bar\alpha}2\,\bar c=y_0$ and $\alpha=(1-i-j-\sqrt5k)/2$. For
+the root systems $S_1$ and $U$ they generate the group of the coordinate system $S_1$, respectively
+$U$, in the frame $(\sum_l\bar A_{l\nu}f_l)_\nu$ for an explicit unitary matrix $A$: for $S_1$
+it maps $w$ to $\frac1{\sqrt2}(w_1+w_2,\,w_1-w_2,\,-(w_3+w_4)j,\,-(w_3-w_4)k)$, for $U$ it
+permutes the coordinates by $(2\,5)(3\,4)$ and multiplies them by units of the binary
+tetrahedral group.
 
 *Proof sketch.* For $S_2$ and $S_3$ the conjugated root lines are the lines of the coordinate
 system. The vector $\frac12(1,p,q,r)$ with $p,q,r\in Q_8$ and $pqr=\pm1$ becomes
@@ -1271,9 +1276,13 @@ the root line $\frac12(p,q,r\alpha)$ with $p,q,r\in\{\pm1,\pm i\}$, $pqr=\pm1$, 
 frame a unit multiple of $(\frac12,\frac u2,vy_0\bar u)$ with $u=p\bar q$ and $v=rq$, by the
 identity $\bar p(rq)\,y\,(q\bar p)=y\bar r$, valid for every quaternion $y$. Conversely the
 vectors from which the lines of $Q$ arise by reflections are root lines of Cohen's $Q$ in the new
-frame, so both sets of reflections generate the same group.
+frame, so both sets of reflections generate the same group. For $S_1$ and $U$ the images of the
+conjugated root lines under $A$ are checked one by one to be lines of the coordinate system, and
+the vectors from which these lines arise are among the images; for $U$ the twenty printed
+vectors with their cyclic permutations give each of the sixteen classes once and each of the four
+types of $S_1$ once.
 
-The rows $R$, $S_1$, $T$, $U$, $P_1$, $P_2$, $P_3$ and $O_3$ have been compared numerically: in
+The rows $R$, $T$, $P_1$, $P_2$, $P_3$ and $O_3$ have been compared numerically: in
 suitable frames their root lines are those of the formalized groups (after the correction of
 $O_3$). These comparisons are not formalized.
 
@@ -1282,9 +1291,13 @@ SymplecticReflectionGroup.cconj_cohenRefl
 SymplecticReflectionGroup.cohenS2
 SymplecticReflectionGroup.cohenS3
 SymplecticReflectionGroup.cohenQ
+SymplecticReflectionGroup.cohenS1
+SymplecticReflectionGroup.cohenU
 SymplecticReflectionGroup.reflClosure_cohenS2
 SymplecticReflectionGroup.reflClosure_cohenS3
 SymplecticReflectionGroup.reflClosure_cohenQ
+SymplecticReflectionGroup.reflClosure_cohenS1
+SymplecticReflectionGroup.reflClosure_cohenU
 ```
 
 ```result
@@ -1312,6 +1325,24 @@ status: formalized with changes
 sort: 9.3
 
 Root lines of S₃: they are the lines of the coordinate system S₃, whose group they generate; K is not formalized.
+```
+
+```result
+source: cohen1980finite
+item: Table II (S₁)
+status: formalized with changes
+sort: 9.4
+
+Root lines of S₁: in a suitable frame their reflections generate the group of the coordinate system S₁; the number of lines and K are not formalized.
+```
+
+```result
+source: cohen1980finite
+item: Table II (U)
+status: formalized with changes
+sort: 9.5
+
+Root lines of U: in a suitable frame their reflections generate the group of the coordinate system U; the number of lines and K are not formalized.
 ```
 
 ```correction
@@ -1361,5 +1392,5 @@ item: Theorem 4.2
 status: formalized with changes
 sort: 11
 
-Groups with primitive complexification: thirteen groups, all existing and primitive; given by own models, compared with Table II for O₁, O₂, Q, S₂ and S₃.
+Groups with primitive complexification: thirteen groups, all existing and primitive; given by own models, compared with Table II for O₁, O₂, Q, S₁, S₂, S₃ and U.
 ```

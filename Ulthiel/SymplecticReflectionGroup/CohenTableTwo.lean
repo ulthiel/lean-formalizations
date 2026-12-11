@@ -474,6 +474,18 @@ theorem frameChange_span (hf : ∀ i j, J.qinner (f i) (f j) = if i = j then 1 e
 
 variable [FiniteDimensional ℂ V]
 
+/-- A variant of `SymplecticReflectionGroup.reflClosure_eq_of_frameChange` in which the vectors of
+`coordChange A '' X` are only required to be obtained from `B`. -/
+theorem reflClosure_eq_of_frameChange' (hf : ∀ i j, J.qinner (f i) (f j) = if i = j then 1 else 0)
+    (hspan : ∀ v, fproj J f v = v)
+    (hcol : ∀ ν μ, ∑ l, star (A l μ) * A l ν = if ν = μ then 1 else 0) {X Y B : Set (Fin k → ℍ)}
+    (hB : ∀ b ∈ B, ∑ i, normSq (b i) = 1) (hY : ∀ w ∈ Y, ReflGen B w) (hBY : B ⊆ unitHull Y)
+    (hXB : ∀ w ∈ coordChange A '' X, ReflGen B w) (hBX : B ⊆ unitHull (coordChange A '' X)) :
+    reflClosure J (fcomb J f '' X) = reflClosure J (fcomb J (frameChange J f A) '' Y) := by
+  rw [reflClosure_frameChange hrow X]
+  exact reflClosure_eq_of_base (frameChange_orthonormal hf hcol)
+    (frameChange_span hrow hf hspan hcol) hB hBX hXB hBY hY
+
 /-- **Comparison in another frame.** Let `A` be a unitary matrix, `B` a set of unit vectors from
 which the vectors of `Y` are obtained by unit multiples and reflections, and let the lines of `B`
 be lines of `Y` and of `coordChange A '' X`. If the vectors of `coordChange A '' X` are unit
@@ -486,9 +498,7 @@ theorem reflClosure_eq_of_frameChange (hf : ∀ i j, J.qinner (f i) (f j) = if i
     (hB : ∀ b ∈ B, ∑ i, normSq (b i) = 1) (hY : ∀ w ∈ Y, ReflGen B w) (hBY : B ⊆ unitHull Y)
     (hXY : coordChange A '' X ⊆ unitHull Y) (hBX : B ⊆ unitHull (coordChange A '' X)) :
     reflClosure J (fcomb J f '' X) = reflClosure J (fcomb J (frameChange J f A) '' Y) := by
-  rw [reflClosure_frameChange hrow X]
-  refine reflClosure_eq_of_base (frameChange_orthonormal hf hcol)
-    (frameChange_span hrow hf hspan hcol) hB hBX (fun w hw => ?_) hBY hY
+  refine reflClosure_eq_of_frameChange' hrow hf hspan hcol hB hY hBY (fun w hw => ?_) hBX
   obtain ⟨q, hq, y, hy, rfl⟩ := hXY hw
   exact ReflGen.lsmul q hq (hY y hy)
 
@@ -711,5 +721,232 @@ theorem reflClosure_cohenQ {f : Fin 3 → V}
       (fun _ hw => reflGen_of_mem_coordSet3 isPhaseGroup_phC4 hw)
       (qBase_subset_qSet.trans (subset_unitHull _))
       ((cohenQ_forward hc hcx hcy).trans (subset_unitHull _)) (cohenQ_base hc hcx hcy)⟩
+
+/-! ### `S₁` -/
+
+/-- The coordinates `(w₀ + w₁, w₀ - w₁, -(w₂ + w₃) j, -(w₂ - w₃) k)`; divided by `√2` they are the
+coordinates of the same vector in the frame used for `S₁`. -/
+def s1x (w : Fin 4 → ℍ) : Fin 4 → ℍ :=
+  ![w 0 + w 1, w 0 - w 1, -((w 2 + w 3) * qJ), -((w 2 - w 3) * qK)]
+
+/-- The unitary matrix of the change of frame for `S₁`. -/
+noncomputable def s1A : Fin 4 → Fin 4 → ℍ :=
+  ![![isq, isq, 0, 0], ![isq, -isq, 0, 0], ![0, 0, -(isq * qJ), -(isq * qK)],
+    ![0, 0, -(isq * qJ), isq * qK]]
+
+theorem coordChange_s1A (w : Fin 4 → ℍ) : coordChange s1A w = fun j => isq * s1x w j := by
+  funext ν
+  fin_cases ν <;> ext <;>
+    simp [coordChange, Fin.sum_univ_four, s1A, s1x, isq, qJ, qK, -Quaternion.coe_inv] <;> ring
+
+theorem s1A_row (j l : Fin 4) : ∑ ν, s1A j ν * star (s1A l ν) = if j = l then 1 else 0 := by
+  have h := isq_sq_real
+  fin_cases j <;> fin_cases l <;>
+    ext <;> simp [Fin.sum_univ_four, s1A, isq, qJ, qK, -Quaternion.coe_inv] <;> ring_nf <;>
+    simp [h]
+
+theorem s1A_col (ν μ : Fin 4) : ∑ l, star (s1A l μ) * s1A l ν = if ν = μ then 1 else 0 := by
+  have h := isq_sq_real
+  fin_cases ν <;> fin_cases μ <;>
+    ext <;> simp [Fin.sum_univ_four, s1A, isq, qJ, qK, -Quaternion.coe_inv] <;> ring_nf <;>
+    simp [h]
+
+
+theorem two_isq_half : (2 : ℍ) * isq * ((1 / 2 : ℝ) : ℍ) = isq := by
+  rw [two_coe, isq, ← Quaternion.coe_mul, ← Quaternion.coe_mul]; congr 1; ring
+
+theorem normSq_neg_two_isq_mul {x : ℍ} (hn : normSq x = 1 / 2) : normSq (-(2 * isq) * x) = 1 := by
+  rw [map_mul, normSq_neg, two_coe, isq, ← Quaternion.coe_mul, normSq_coe, hn, mul_pow,
+    isq_sq_real]; norm_num
+
+theorem isq_mul_eq {x : Fin 4 → ℍ} (hn : normSq (x 0) = 1 / 2) (j : Fin 4) :
+    isq * x j = -(2 * isq) * x 0 * -(star (x 0) * x j) := by
+  rw [show -(2 * isq) * x 0 * -(star (x 0) * x j) = 2 * isq * (x 0 * star (x 0)) * x j by
+    noncomm_ring, self_mul_star, hn, two_isq_half]
+
+/-- A vector `(x_j/√2)_j` with `|x₀|² = 1/2` lies in `S₁` if `(-x̄₀ x_j)_j` is a sign change. -/
+theorem isq_mem_sSet {x : Fin 4 → ℍ} (hn : normSq (x 0) = 1 / 2) (t : Fin 4)
+    (h : IsSChange t fun j => -(star (x 0) * x j)) : (fun j => isq * x j) ∈ sSet := by
+  refine ⟨_, normSq_neg_two_isq_mul hn, _, Or.inr ⟨t, h⟩, funext fun j => ?_⟩
+  rw [show -(2 * isq) * x 0 * -(star (x 0) * x j) = 2 * isq * (x 0 * star (x 0)) * x j by
+    noncomm_ring, self_mul_star, hn, two_isq_half]
+
+theorem isq_mem_sSet_e {x : Fin 4 → ℍ} (i : Fin 4) (hn : normSq (x i) = 2)
+    (h : ∀ j, j ≠ i → x j = 0) : (fun j => isq * x j) ∈ sSet := by
+  refine ⟨isq * x i, ?_, _, Or.inl ⟨i, rfl⟩, funext fun j => ?_⟩
+  · rw [map_mul, isq, normSq_coe, isq_sq_real, hn]; norm_num
+  · by_cases hj : j = i
+    · subst hj; simp [cbasis]
+    · simp [cbasis, hj, h j hj]
+
+/-- The root lines of `S₁` in [Coh80, Table II], spanned by the printed vectors
+`(ε_s ± ε_t)(1 - i)` and `((-1)ᵃ, (-1)ᵇ p, (-1)ᶜ q, (-1)ᵈ r)` with `{p, q, r} = {i, j, k}` and
+`a + b + c + d` even, each divided by its norm `2`, in Cohen's coordinates. -/
+def cohenS1 : Set (Fin 4 → ℍ) :=
+  {w | (∃ s t ε, s ≠ t ∧ ε ∈ phC2 ∧ w = fun j => pv s t ε j * (isq * (1 - qI))) ∨
+    (∃ σ : Equiv.Perm (Fin 3), ∃ ε : Fin 4 → ℍ, (∀ i, ε i ∈ phC2) ∧ ε 0 * ε 1 * ε 2 * ε 3 = 1 ∧
+      w = dv ![ε 0, ε 1 * qijk (σ 0), ε 2 * qijk (σ 1), ε 3 * qijk (σ 2)])}
+
+theorem cconj_cohenS1_D {s t : Fin 4} {ε : ℍ} (hε : ε ∈ phC2) :
+    cconj (fun j => pv s t ε j * (isq * (1 - qI))) =
+      fun j => ((1 / 2 : ℝ) : ℍ) * ((1 + qI) * cbasis s j + (1 + qI) * (ε * cbasis t j)) := by
+  have h := isq_sq_real
+  funext j
+  rcases hε with rfl | rfl <;>
+    simp only [cconj, pv, cbasis] <;> split_ifs <;>
+    ext <;> simp [isq, qI, -Quaternion.coe_inv] <;> ring_nf <;> simp [h]
+
+
+/-- Decides an identity of explicit quaternions with rational coordinates. -/
+local macro "s1num" : tactic => `(tactic| ((simp [s1x, cconj, cbasis, dv, qijk, sType, qI, qJ, qK,
+  Quaternion.ext_iff, normSq_def', Quaternion.coe_mul_eq_smul, Equiv.swap_apply_def, -Quaternion.coe_inv,
+  -Quaternion.coe_div] <;> norm_num) <;> done))
+
+/-- Proves that an explicit vector `(x_j/√2)_j` lies in `S₁`. -/
+local macro "s1close" : tactic => `(tactic| first
+  | (refine isq_mem_sSet (t := 0) ?_ ?_; focus s1num
+     focus (intro i; fin_cases i <;> first | (left; s1num) | (right; s1num)))
+  | (refine isq_mem_sSet (t := 1) ?_ ?_; focus s1num
+     focus (intro i; fin_cases i <;> first | (left; s1num) | (right; s1num)))
+  | (refine isq_mem_sSet (t := 2) ?_ ?_; focus s1num
+     focus (intro i; fin_cases i <;> first | (left; s1num) | (right; s1num)))
+  | (refine isq_mem_sSet (t := 3) ?_ ?_; focus s1num
+     focus (intro i; fin_cases i <;> first | (left; s1num) | (right; s1num)))
+  | (refine isq_mem_sSet_e 0 ?_ ?_; focus s1num
+     focus (intro j hj; fin_cases j <;> simp at hj <;> s1num))
+  | (refine isq_mem_sSet_e 1 ?_ ?_; focus s1num
+     focus (intro j hj; fin_cases j <;> simp at hj <;> s1num))
+  | (refine isq_mem_sSet_e 2 ?_ ?_; focus s1num
+     focus (intro j hj; fin_cases j <;> simp at hj <;> s1num))
+  | (refine isq_mem_sSet_e 3 ?_ ?_; focus s1num
+     focus (intro j hj; fin_cases j <;> simp at hj <;> s1num)))
+
+set_option maxHeartbeats 10000000 in
+theorem cohenS1_forward_D {s t : Fin 4} (hst : s ≠ t) {ε : ℍ} (hε : ε ∈ phC2) :
+    (fun j => isq * s1x (fun j => ((1 / 2 : ℝ) : ℍ) *
+      ((1 + qI) * cbasis s j + (1 + qI) * (ε * cbasis t j))) j) ∈ sSet := by
+  rcases hε with rfl | rfl <;> fin_cases s <;> fin_cases t <;> simp at hst <;> s1close
+
+
+set_option maxHeartbeats 40000000 in
+theorem cohenS1_forward_E (σ : Equiv.Perm (Fin 3)) {ε : Fin 4 → ℍ} (hε : ∀ i, ε i ∈ phC2)
+    (hp : ε 0 * ε 1 * ε 2 * ε 3 = 1) :
+    (fun j => isq * s1x (cconj (dv ![ε 0, ε 1 * qijk (σ 0), ε 2 * qijk (σ 1),
+      ε 3 * qijk (σ 2)])) j) ∈ sSet := by
+  have h01 : σ 0 ≠ σ 1 := σ.injective.ne (by decide)
+  have h02 : σ 0 ≠ σ 2 := σ.injective.ne (by decide)
+  have h12 : σ 1 ≠ σ 2 := σ.injective.ne (by decide)
+  generalize σ 0 = a at h01 h02 ⊢
+  generalize σ 1 = b at h01 h12 ⊢
+  generalize σ 2 = c at h02 h12 ⊢
+  rcases mem_phC2_iff.mp (hε 0) with e0 | e0 <;> rcases mem_phC2_iff.mp (hε 1) with e1 | e1 <;>
+    rcases mem_phC2_iff.mp (hε 2) with e2 | e2 <;> rcases mem_phC2_iff.mp (hε 3) with e3 | e3 <;>
+    rw [e0, e1, e2, e3] at hp ⊢ <;> norm_num [Quaternion.ext_iff] at hp <;>
+    fin_cases a <;> fin_cases b <;> fin_cases c <;> simp at h01 h02 h12 <;> s1close
+
+
+theorem mem_unitHull_of_isq {x : Fin 4 → ℍ} {Y : Set (Fin 4 → ℍ)} (hn : normSq (x 0) = 1 / 2)
+    (hy : (fun j => isq * x j) ∈ Y) {b : Fin 4 → ℍ} (hb : ∀ j, b j = -(star (x 0) * x j)) :
+    b ∈ unitHull Y := by
+  have hq := normSq_neg_two_isq_mul hn
+  refine ⟨star (-(2 * isq) * x 0), by rw [normSq_star, hq], _, hy, funext fun j => ?_⟩
+  rw [isq_mul_eq hn, hb]
+  calc -(star (x 0) * x j)
+      = (star (-(2 * isq) * x 0) * (-(2 * isq) * x 0)) * -(star (x 0) * x j) := by
+        rw [star_mul_self, hq, Quaternion.coe_one, one_mul]
+    _ = _ := by noncomm_ring
+
+theorem mem_unitHull_of_isq_e {x : Fin 4 → ℍ} {Y : Set (Fin 4 → ℍ)} (i : Fin 4)
+    (hn : normSq (x i) = 2) (h : ∀ j, j ≠ i → x j = 0) (hy : (fun j => isq * x j) ∈ Y) :
+    cbasis i ∈ unitHull Y := by
+  have hq : normSq (isq * x i) = 1 := by rw [map_mul, isq, normSq_coe, isq_sq_real, hn]; norm_num
+  refine ⟨star (isq * x i), by rw [normSq_star, hq], _, hy, funext fun j => ?_⟩
+  by_cases hj : j = i
+  · subst hj
+    rw [star_mul_self, hq, Quaternion.coe_one]; simp [cbasis]
+  · simp [cbasis, hj, h j hj]
+
+/-- The vectors from which the lines of `S₁` are obtained: the frame vectors and the four types. -/
+def s1Base : Set (Fin 4 → ℍ) := {w | (∃ i, w = cbasis i) ∨ ∃ t, w = sType t}
+
+theorem s1Base_subset_sBase : s1Base ⊆ sBase := by
+  rintro _ (⟨i, rfl⟩ | ⟨t, rfl⟩)
+  · exact Or.inl ⟨i, rfl⟩
+  · exact Or.inr ⟨t, fun i => Or.inl rfl⟩
+
+theorem reflGen_s1Base {w : Fin 4 → ℍ} (hw : w ∈ sSet) : ReflGen s1Base w := by
+  obtain ⟨q, hq, b, ⟨i, rfl⟩ | ⟨t, hb⟩, rfl⟩ := hw
+  · exact ReflGen.lsmul q hq (ReflGen.base (Or.inl ⟨i, rfl⟩))
+  · exact ReflGen.lsmul q hq (ReflGen.signs (fun i => Or.inl ⟨i, rfl⟩)
+      (ReflGen.base (Or.inr ⟨t, rfl⟩)) hb)
+
+theorem image_cohenS1_D {s t : Fin 4} (hst : s ≠ t) {ε : ℍ} (hε : ε ∈ phC2) :
+    (fun j => isq * s1x (fun j => ((1 / 2 : ℝ) : ℍ) *
+      ((1 + qI) * cbasis s j + (1 + qI) * (ε * cbasis t j))) j) ∈
+      coordChange s1A '' (cconj '' cohenS1) := by
+  rw [← cconj_cohenS1_D hε, ← coordChange_s1A]
+  exact ⟨_, ⟨_, Or.inl ⟨s, t, ε, hst, hε, rfl⟩, rfl⟩, rfl⟩
+
+theorem image_cohenS1_E (σ : Equiv.Perm (Fin 3)) {ε : Fin 4 → ℍ} (hε : ∀ i, ε i ∈ phC2)
+    (hp : ε 0 * ε 1 * ε 2 * ε 3 = 1) :
+    (fun j => isq * s1x (cconj (dv ![ε 0, ε 1 * qijk (σ 0), ε 2 * qijk (σ 1),
+      ε 3 * qijk (σ 2)])) j) ∈ coordChange s1A '' (cconj '' cohenS1) := by
+  rw [← coordChange_s1A]
+  exact ⟨_, ⟨_, Or.inr ⟨σ, ε, hε, hp, rfl⟩, rfl⟩, rfl⟩
+
+set_option maxHeartbeats 4000000 in
+theorem s1Base_subset_image : s1Base ⊆ unitHull (coordChange s1A '' (cconj '' cohenS1)) := by
+  have h1 : (1 : ℍ) ∈ phC2 := Or.inl rfl
+  have hm : (-1 : ℍ) ∈ phC2 := Or.inr rfl
+  rintro _ (⟨i, rfl⟩ | ⟨t, rfl⟩)
+  · fin_cases i
+    · exact mem_unitHull_of_isq_e 0 (by s1num) (fun j hj => by fin_cases j <;> simp at hj <;> s1num)
+        (image_cohenS1_D (s := 0) (t := 1) (by decide) h1)
+    · exact mem_unitHull_of_isq_e 1 (by s1num) (fun j hj => by fin_cases j <;> simp at hj <;> s1num)
+        (image_cohenS1_D (s := 0) (t := 1) (by decide) hm)
+    · exact mem_unitHull_of_isq_e 2 (by s1num) (fun j hj => by fin_cases j <;> simp at hj <;> s1num)
+        (image_cohenS1_D (s := 2) (t := 3) (by decide) h1)
+    · exact mem_unitHull_of_isq_e 3 (by s1num) (fun j hj => by fin_cases j <;> simp at hj <;> s1num)
+        (image_cohenS1_D (s := 2) (t := 3) (by decide) hm)
+  · fin_cases t
+    · exact mem_unitHull_of_isq (by s1num) (image_cohenS1_D (s := 0) (t := 2) (by decide) h1)
+        fun j => by fin_cases j <;> s1num
+    · exact mem_unitHull_of_isq (by s1num) (image_cohenS1_E 1 (ε := ![1, 1, -1, -1])
+        (fun i => by fin_cases i <;> simp [phC2]) (by norm_num)) fun j => by fin_cases j <;> s1num
+    · exact mem_unitHull_of_isq (by s1num) (image_cohenS1_E (Equiv.swap 0 2)
+        (ε := ![1, -1, 1, -1]) (fun i => by fin_cases i <;> simp [phC2]) (by norm_num))
+        fun j => by fin_cases j <;> s1num
+    · exact mem_unitHull_of_isq (by s1num) (image_cohenS1_E (Equiv.swap 0 1)
+        (ε := ![1, -1, 1, -1]) (fun i => by fin_cases i <;> simp [phC2]) (by norm_num))
+        fun j => by fin_cases j <;> s1num
+
+theorem cohenS1_forward : coordChange s1A '' (cconj '' cohenS1) ⊆ sSet := by
+  rintro _ ⟨_, ⟨w, ⟨s, t, ε, hst, hε, rfl⟩ | ⟨σ, ε, hε, hp, rfl⟩, rfl⟩, rfl⟩ <;>
+    rw [coordChange_s1A]
+  · rw [cconj_cohenS1_D hε]; exact cohenS1_forward_D hst hε
+  · exact cohenS1_forward_E σ hε hp
+
+section GroupS1
+
+variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V] {J : QuaternionicStructure V}
+  [FiniteDimensional ℂ V]
+
+/-- **Cohen's `S₁`.** Let `f` be an orthonormal frame of four vectors spanning `V`. There is an
+orthonormal frame `g` spanning `V` such that the reflections in the vectors with coordinates in
+Cohen's root lines of `S₁` [Coh80, Table II] with respect to `f` generate the group of the
+coordinate system `S₁` with respect to `g`. -/
+theorem reflClosure_cohenS1 {f : Fin 4 → V}
+    (hf : ∀ i j, J.qinner (f i) (f j) = if i = j then 1 else 0) (hspan : ∀ v, fproj J f v = v) :
+    ∃ g : Fin 4 → V, (∀ i j, J.qinner (g i) (g j) = if i = j then 1 else 0) ∧
+      (∀ v, fproj J g v = v) ∧
+      reflClosure J (fcomb J f '' (cconj '' cohenS1)) = reflClosure J (fcomb J g '' sSet) :=
+  ⟨_, frameChange_orthonormal hf s1A_col, frameChange_span s1A_row hf hspan s1A_col,
+    reflClosure_eq_of_frameChange s1A_row hf hspan s1A_col
+      (fun _ hb => sum_normSq_sBase (s1Base_subset_sBase hb)) (fun _ hw => reflGen_s1Base hw)
+      (fun b hb => ⟨1, map_one _, b, ⟨1, map_one _, b, s1Base_subset_sBase hb, by simp⟩,
+        by simp⟩)
+      (cohenS1_forward.trans (subset_unitHull _)) s1Base_subset_image⟩
+
+end GroupS1
 
 end SymplecticReflectionGroup
