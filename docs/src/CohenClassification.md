@@ -114,8 +114,8 @@ $G$ permutes, and *primitive* otherwise. The rank of $G$ is $n=\frac12\dim_{\mat
   the groups the reflections are not all given by his root systems [cohen1980finite](@cite),
   Remarks 1.11 and 4.3. In Table II one family of root lines of $O_1$ is misprinted, one family
   of $O_3$ lacks an exponent, and $T$ is listed with $n=5$ instead of $n=4$. The formalized list
-  describes the thirteen groups by its own models; $O_1$, $O_2$, $Q$, $R$, $S_1$, $S_2$, $S_3$ and
-  $U$ have been compared with Table II.
+  describes the thirteen groups by its own models; $O_1$, $O_2$, $Q$, $R$, $S_1$, $S_2$, $S_3$, $T$
+  and $U$ have been compared with Table II.
 * Step 7. Coincidences between the lists of steps 2 to 6 have been found in steps 4 and 5; a
   systematic check is still missing. The non-conjugacy of the groups within each list is not
   formalized.
@@ -1261,6 +1261,8 @@ of the coordinate system $S_2$, respectively $S_3$, in the frame $f$. For the ro
 generate the group of the coordinate system $Q$ in the frame $(cf_\nu)_\nu$, where $c$ is a unit
 complex number with $c\,\frac{\bar\alpha}2\,\bar c=y_0$ and $\alpha=(1-i-j-\sqrt5k)/2$. For the
 root system $R$ they generate the group of the coordinate system $R$ in the frame $(if_\nu)_\nu$. For
+the root system $T$ they generate the group of the coordinate system $T$ in the frame obtained by
+exchanging $f_3$ and $f_4$ and multiplying all four vectors by $(1+i)/\sqrt2$. For
 the root systems $S_1$ and $U$ they generate the group of the coordinate system $S_1$, respectively
 $U$, in the frame $(\sum_l\bar A_{l\nu}f_l)_\nu$ for an explicit unitary matrix $A$: for $S_1$
 it maps $w$ to $\frac1{\sqrt2}(w_1+w_2,\,w_1-w_2,\,-(w_3+w_4)j,\,-(w_3-w_4)k)$, for $U$ it
@@ -1285,12 +1287,19 @@ sign changes. Cohen's root lines of $R$ arise in this way, up to units, from the
 $(2,0,0)$, $(1,1,0)\bar\alpha$, $(1,1,\alpha)$ and $(\rho\omega^2,\sigma\omega j,1)$, where
 $\omega=(-1+i+j+k)/2$, $\rho=2\cos(\pi/5)$ and $\sigma=2\cos(3\pi/5)$; the images of these four
 vectors in the new frame are unit multiples of such vectors, the last one of the reflection of
-$(\frac12,\frac12,y_1)$ in $(ky_1,\frac12,\frac12)$. For $S_1$ and $U$ the images of the conjugated root lines under $A$ are checked one
+$(\frac12,\frac12,y_1)$ in $(ky_1,\frac12,\frac12)$. For $T$, Cohen's real root vectors, the sign changes and even permutations of
+$(\cos\frac\pi5,\cos\frac{3\pi}5,-\frac12,0)$, $(1,0,0,0)$ and $\frac12(1,1,1,1)$, are elements
+of the binary icosahedral group $I$, since $x\mapsto-\bar x$, conjugation by $i,j,k$ and $\omega$,
+and left multiplication by $i,j,k$ preserve $I$ and generate these sign changes and permutations.
+In the new frame the root lines become unit multiples of the vectors of $T$; conversely the real
+vectors of $T$ arise from the others, because the reflection of $\frac12(e_\mu)_\mu$ in
+$\frac12(\bar e_\mu a)_\mu$ is $a\,(a_\mu)_\mu$ for $|a|=1$, where $e_\mu=1,i,j,k$ and $a_\mu$
+are the coordinates of $a$. For $S_1$ and $U$ the images of the conjugated root lines under $A$ are checked one
 by one to be lines of the coordinate system, and the vectors from which these lines arise are
 among the images; for $U$ the twenty printed vectors with their cyclic permutations give each of
 the sixteen classes once and each of the four types of $S_1$ once.
 
-The rows $T$, $P_1$, $P_2$, $P_3$ and $O_3$ have been compared numerically: in
+The rows $P_1$, $P_2$, $P_3$ and $O_3$ have been compared numerically: in
 suitable frames their root lines are those of the formalized groups (after the correction of
 $O_3$). These comparisons are not formalized.
 
@@ -1301,12 +1310,14 @@ SymplecticReflectionGroup.cohenS3
 SymplecticReflectionGroup.cohenQ
 SymplecticReflectionGroup.cohenR
 SymplecticReflectionGroup.cohenS1
+SymplecticReflectionGroup.cohenTLines
 SymplecticReflectionGroup.cohenU
 SymplecticReflectionGroup.reflClosure_cohenS2
 SymplecticReflectionGroup.reflClosure_cohenS3
 SymplecticReflectionGroup.reflClosure_cohenQ
 SymplecticReflectionGroup.reflClosure_cohenR
 SymplecticReflectionGroup.reflClosure_cohenS1
+SymplecticReflectionGroup.reflClosure_cohenT
 SymplecticReflectionGroup.reflClosure_cohenU
 ```
 
@@ -1364,10 +1375,19 @@ sort: 9.6
 Root lines of R: in a suitable frame their reflections generate the group of the coordinate system R; the number of lines and K are not formalized.
 ```
 
+```result
+source: cohen1980finite
+item: Table II (T)
+status: formalized with changes
+sort: 9.7
+
+Root lines of T (with n = 4): in a suitable frame their reflections generate the group of the coordinate system T; the number of lines and K are not formalized.
+```
+
 ```correction
 source: cohen1980finite
 item: Table II (T)
-status: not formalized
+status: formalized
 
 Table II gives $n=5$ for the root system $T$. Its root lines are vectors in $\mathbb H^4$, such as
 $(\cos(\pi/5),\cos(3\pi/5),-\frac12,0)$ and $(1,0,0,0)$, which span $\mathbb H^4$; so $n=4$.
@@ -1411,5 +1431,5 @@ item: Theorem 4.2
 status: formalized with changes
 sort: 11
 
-Groups with primitive complexification: thirteen groups, all existing and primitive; given by own models, compared with Table II for O₁, O₂, Q, R, S₁, S₂, S₃ and U.
+Groups with primitive complexification: thirteen groups, all existing and primitive; given by own models, compared with Table II for O₁, O₂, Q, R, S₁, S₂, S₃, T and U.
 ```
