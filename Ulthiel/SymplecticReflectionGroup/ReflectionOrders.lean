@@ -864,17 +864,14 @@ theorem finrank_piece_le (a b : V) : finrank ℂ (piece J a b) ≤ 4 := by
   refine Nat.succ_le_succ ((Finset.card_insert_le _ _).trans ?_)
   exact Nat.succ_le_succ Finset.card_le_two
 
-/-- **Complex pairs.** Let `p, q ∈ G` have roots `a, b` and eigenvalues `ζ, ζ̄` with
-`⟪J a, b⟫ = 0`. Then `p q + (p q)⁻¹ = τ` on the span of `a, J a, b, J b`, where
-`τ = 2 Re ζ + |ζ - 1|² |⟪a, b⟫|²`, so `τ` is a root of `tracePoly` if `G` is primitive and
-`dim_ℂ V > 4` (`tracePoly_eq_zero_of_add_inv`). -/
-theorem tracePoly_of_complexPair [FiniteDimensional ℂ V] {G : Subgroup (V ≃ₗᵢ[ℂ] V)}
-    [Finite G] (hG : IsPrimitive (linMaps (G : Set (V ≃ₗᵢ[ℂ] V)))) (hV : 4 < finrank ℂ V)
-    {p q : V ≃ₗᵢ[ℂ] V} (hp : p ∈ G) (hq : q ∈ G) (hpJ : ∀ x, J (p x) = p (J x))
+/-- **Complex pairs.** Let `p, q` be unitary maps commuting with `J` with roots `a, b` and
+eigenvalues `ζ, ζ̄`, and `⟪J a, b⟫ = 0`. Then `p q + (p q)⁻¹ = τ` on the span of `a, J a, b, J b`,
+where `τ = 2 Re ζ + |ζ - 1|² |⟪a, b⟫|²`. -/
+theorem add_symm_of_complexPair {p q : V ≃ₗᵢ[ℂ] V} (hpJ : ∀ x, J (p x) = p (J x))
     (hqJ : ∀ x, J (q x) = q (J x)) {a b : V} {ζ : ℂ} (hpa : IsQRoot J p a ζ)
     (hqb : IsQRoot J q b (conj ζ)) (hab : ⟪J a, b⟫_ℂ = 0) :
-    ComplexReflectionGroup.tracePoly
-      (2 * ζ.re + (2 - 2 * ζ.re) * ‖⟪a, b⟫_ℂ‖ ^ 2) = 0 := by
+    ∀ v ∈ piece J a b, (p * q) v + (p * q).symm v =
+      ((2 * ζ.re + (2 - 2 * ζ.re) * ‖⟪a, b⟫_ℂ‖ ^ 2 : ℝ) : ℂ) • v := by
   have ha := hpa.1
   have hb := hqb.1
   have hζ : conj ζ * ζ = 1 := by rw [mul_comm, Complex.mul_conj, ← Complex.sq_norm, hpa.2.1]; simp
@@ -942,6 +939,30 @@ theorem tracePoly_of_complexPair [FiniteDimensional ℂ V] {G : Subgroup (V ≃�
     | add x y _ _ hx hy => rw [map_add, map_add, smul_add, ← hx, ← hy]; abel
     | smul z x _ hx =>
       rw [LinearIsometryEquiv.map_smul, LinearIsometryEquiv.map_smul, ← smul_add, hx, smul_comm]
+  rw [← hτr]
+  exact hkey
+
+/-- **Complex pairs in primitive groups.** Let `p, q ∈ G` have roots `a, b` and eigenvalues
+`ζ, ζ̄` with `⟪J a, b⟫ = 0`. Then `τ = 2 Re ζ + |ζ - 1|² |⟪a, b⟫|²` is a root of `tracePoly` if `G`
+is primitive and `dim_ℂ V > 4`: by `add_symm_of_complexPair` and
+`tracePoly_eq_zero_of_add_inv`. -/
+theorem tracePoly_of_complexPair [FiniteDimensional ℂ V] {G : Subgroup (V ≃ₗᵢ[ℂ] V)}
+    [Finite G] (hG : IsPrimitive (linMaps (G : Set (V ≃ₗᵢ[ℂ] V)))) (hV : 4 < finrank ℂ V)
+    {p q : V ≃ₗᵢ[ℂ] V} (hp : p ∈ G) (hq : q ∈ G) (hpJ : ∀ x, J (p x) = p (J x))
+    (hqJ : ∀ x, J (q x) = q (J x)) {a b : V} {ζ : ℂ} (hpa : IsQRoot J p a ζ)
+    (hqb : IsQRoot J q b (conj ζ)) (hab : ⟪J a, b⟫_ℂ = 0) :
+    ComplexReflectionGroup.tracePoly
+      (2 * ζ.re + (2 - 2 * ζ.re) * ‖⟪a, b⟫_ℂ‖ ^ 2) = 0 := by
+  have ha := hpa.1
+  have hb := hqb.1
+  set u := p * q
+  have hu : ∀ v, u v = p (q v) := fun v => rfl
+  set U := piece J a b
+  have haU : a ∈ U := subset_span (by simp)
+  have hJaU : J a ∈ U := subset_span (by simp)
+  have hbU : b ∈ U := subset_span (by simp)
+  have hJbU : J b ∈ U := subset_span (by simp)
+  have hkey := add_symm_of_complexPair hpJ hqJ hpa hqb hab
   have hrange : ∀ v, u v - v ∈ U := fun v => by
     have : u v - v = (p (q v) - q v) + (q v - v) := by rw [hu]; abel
     rw [this]
@@ -957,7 +978,7 @@ theorem tracePoly_of_complexPair [FiniteDimensional ℂ V] {G : Subgroup (V ≃�
     rw [this, norm_zero] at ha; exact zero_ne_one ha
   have hUV : finrank ℂ U < finrank ℂ V := (finrank_piece_le a b).trans_lt hV
   have h := tracePoly_eq_zero_of_add_inv hG (G.mul_mem hp hq) U hU0 hUV hfix hrange hkey
-  rw [hτr, ← ComplexReflectionGroup.ofReal_tracePoly] at h
+  rw [← ComplexReflectionGroup.ofReal_tracePoly] at h
   exact_mod_cast h
 
 end SymplecticReflectionGroup

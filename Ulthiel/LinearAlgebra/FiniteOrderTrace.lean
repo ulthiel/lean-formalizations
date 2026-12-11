@@ -13,6 +13,9 @@ Let `g` be a linear map of finite order `m` on a finite-dimensional complex spac
 sum of `m`-th roots of unity, so every Galois conjugate of the trace is the trace of a power of
 `g` and has absolute value at most the dimension. We record this for quadratic irrationalities:
 if `trace g = a + b √d` with `a, b, d` rational and `d` not a square, then `|a - b √d| ≤ dim V`.
+
+For a root of unity `μ` and a rational polynomial `P` with `P(μ + μ⁻¹) = √d`, some power `μ^c`
+gives `P(μ^c + μ^{-c}) = -√d` (`exists_pow_aeval_eq_neg`).
 -/
 
 @[expose] public section
@@ -114,5 +117,62 @@ theorem norm_conj_trace_le {g : End ℂ V} {m : ℕ} (hm : 0 < m) (hg : g ^ m = 
     simp only [map_add, map_mul, map_neg, map_ratCast, hsK]; ring
   rw [← hσT', hσT]
   exact norm_trace_pow_le hm hg c
+
+/-- **Galois conjugation of `μ + μ⁻¹`.** Let `μ` be a root of unity and `P` a rational polynomial
+with `P(μ + μ⁻¹) = s`, where `s² = d` for a rational non-square `d`. Then
+`P(μ^c + μ^{-c}) = -s` for some `c`: an automorphism of the cyclotomic field moving `s` to `-s`
+maps `μ` to a power `μ^c`. -/
+theorem exists_pow_aeval_eq_neg {μ : ℂ} {m : ℕ} (hm : 0 < m) (hμ : μ ^ m = 1) (P : ℚ[X])
+    {d : ℚ} {s : ℂ} (hs : s ^ 2 = d) (hd : ∀ q : ℚ, q ^ 2 ≠ d)
+    (hP : aeval (μ + μ⁻¹) P = s) : ∃ c : ℕ, aeval (μ ^ c + (μ ^ c)⁻¹) P = -s := by
+  classical
+  have : NeZero m := ⟨hm.ne'⟩
+  set ζ := Complex.exp (2 * Real.pi * Complex.I / m)
+  have hζ : IsPrimitiveRoot ζ m := Complex.isPrimitiveRoot_exp m hm.ne'
+  set F := ℚ⟮ζ⟯
+  have : IsCyclotomicExtension {m} ℚ F := hζ.intermediateField_adjoin_isCyclotomicExtension (K := ℚ)
+  have : IsGalois ℚ F := IsCyclotomicExtension.isGalois (S := {m}) (K := ℚ) (L := F)
+  have : FiniteDimensional ℚ F := IsCyclotomicExtension.finiteDimensional {m} ℚ F
+  set ι := algebraMap F ℂ
+  have hι : Function.Injective ι := ι.injective
+  have hζK : ζ ∈ F := mem_adjoin_simple_self ℚ ζ
+  set z : F := ⟨ζ, hζK⟩
+  have hz : ι z = ζ := rfl
+  obtain ⟨e, -, he⟩ := hζ.eq_pow_of_pow_eq_one hμ
+  set T : F := z ^ e + (z ^ e)⁻¹
+  have hT : ι T = μ + μ⁻¹ := by simp only [T, map_add, map_inv₀, map_pow, hz, he]
+  set sK : F := aeval T P
+  have hsK : ι sK = s := by
+    rw [← hP, ← hT, Polynomial.aeval_algebraMap_apply]
+  have hnot : sK ∉ (⊥ : IntermediateField ℚ F) := by
+    intro h
+    obtain ⟨q, hq⟩ := IntermediateField.mem_bot.mp h
+    apply hd q
+    have : ((q : ℂ)) = s := by rw [← hsK, ← hq]; simp
+    have h2 : ((q ^ 2 : ℚ) : ℂ) = d := by push_cast; rw [this, hs]
+    exact_mod_cast h2
+  rw [IsGalois.mem_bot_iff_fixed] at hnot
+  push Not at hnot
+  obtain ⟨σ, hσ⟩ := hnot
+  have hσs : σ sK = -sK := by
+    have hsq : (σ sK) ^ 2 = sK ^ 2 := by
+      have : sK ^ 2 = (d : F) := hι (by rw [map_pow, hsK, hs, map_ratCast])
+      rw [← map_pow, this, map_ratCast]
+    rcases sq_eq_sq_iff_eq_or_eq_neg.mp hsq with h | h
+    · exact absurd h hσ
+    · exact h
+  obtain ⟨c, -, hc⟩ := hζ.eq_pow_of_pow_eq_one (ξ := ι (σ z)) (by
+    rw [← map_pow, ← map_pow]
+    have : z ^ m = 1 := hι (by rw [map_pow, hz, hζ.pow_eq_one, map_one])
+    rw [this, map_one, map_one])
+  have hσz : σ z = z ^ c := hι (by rw [← hc, map_pow, hz])
+  refine ⟨c, ?_⟩
+  have hσT : ι (σ T) = μ ^ c + (μ ^ c)⁻¹ := by
+    simp only [T, map_add, map_inv₀, map_pow, hσz, hz, ← he]
+    rw [← pow_mul, ← pow_mul, mul_comm c e]
+  rw [← hσT, ← hsK, ← map_neg, ← hσs]
+  rw [Polynomial.aeval_algebraMap_apply]
+  congr 1
+  exact Polynomial.aeval_algHom_apply σ.toAlgHom T P
 
 end Module.End
