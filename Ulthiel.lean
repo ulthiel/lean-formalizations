@@ -98,6 +98,11 @@ public import Ulthiel.SymplecticReflectionGroup.AxisDFive
 public import Ulthiel.SymplecticReflectionGroup.AxisNormal
 public import Ulthiel.SymplecticReflectionGroup.AxisTransfer
 public import Ulthiel.SymplecticReflectionGroup.AxisOrders
+public import Ulthiel.SymplecticReflectionGroup.AxisImage
+public import Ulthiel.SymplecticReflectionGroup.AxisPermFive
+public import Ulthiel.SymplecticReflectionGroup.AxisSignedPerm
+public import Ulthiel.SymplecticReflectionGroup.AxisPGroups
+public import Ulthiel.SymplecticReflectionGroup.AxisO3
 public import Ulthiel.SymplecticReflectionGroup.OrderThreeExtension
 public import Ulthiel.SymplecticReflectionGroup.ThreeSystemsComplex
 public import Ulthiel.SymplecticReflectionGroup.ThreeSystemsPrimitive

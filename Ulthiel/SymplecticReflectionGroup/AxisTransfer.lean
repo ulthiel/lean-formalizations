@@ -128,6 +128,22 @@ theorem neg_mem_a5Set {v : Fin 5 → Fin 5 → ℝ} {y : Fin 5 → ℝ} (hy : y 
   obtain ⟨i, j, hij, rfl⟩ := hy
   exact ⟨j, i, Ne.symm hij, by rw [neg_sub]⟩
 
+/-- `-ρ` of a reflection has determinant one: `det(2zzᵀ - 1) = 1` for a unit vector `z`. -/
+theorem det_negRefl {z : Fin 5 → ℝ} (hz : dot z z = 1) : LinearMap.det (negRefl z) = 1 := by
+  have e : LinearMap.toMatrix' (negRefl z) =
+      -(1 + Matrix.replicateCol Unit ((-2 : ℝ) • z) * Matrix.replicateRow Unit z) := by
+    ext i j
+    have hd : dot z (Pi.single j 1) = z j := by simp [dot, Pi.single_apply]
+    simp only [LinearMap.toMatrix'_apply, negRefl_apply, hd, Matrix.neg_apply, Matrix.add_apply,
+      Matrix.mul_apply, Matrix.replicateCol_apply, Matrix.replicateRow_apply]
+    by_cases hij : i = j
+    · subst hij; simp [Matrix.one_apply]; ring
+    · simp [Matrix.one_apply, hij, Pi.single_apply, Ne.symm hij]; ring
+  rw [← LinearMap.det_toMatrix', e, Matrix.det_neg, Matrix.det_one_add_replicateCol_mul_replicateRow]
+  have : z ⬝ᵥ ((-2 : ℝ) • z) = -2 * dot z z := by
+    simp [dotProduct, dot, Finset.mul_sum]; ring_nf
+  rw [this, hz]; norm_num
+
 end Models
 
 namespace OrderThree
@@ -162,11 +178,13 @@ theorem IsQFrame.rho_refl : rho (qmat J a f (LinearIsometryEquiv.refl ℂ V)) = 
   rw [LinearIsometryEquiv.coe_refl, ← e]; rfl
 
 theorem IsQFrame.exists_rho_reflection (v : E5) :
-    ∃ g : V ≃ₗᵢ[ℂ] V, (∀ x, J (g x) = g (J x)) ∧ ∃ ε : ℝ, ε ^ 2 = 1 ∧
+    ∃ g : V ≃ₗᵢ[ℂ] V, (∀ x, J (g x) = g (J x)) ∧ LinearMap.det (rho (qmat J a f g)) = 1 ∧
+      ∃ ε : ℝ, ε ^ 2 = 1 ∧
       ∀ w : E5, toR5 (reflection (ℝ ∙ v)ᗮ w) = ε • rho (qmat J a f g) (toR5 w) := by
   by_cases hv : v = 0
   · subst hv
-    refine ⟨LinearIsometryEquiv.refl ℂ V, fun _ => rfl, 1, by norm_num, fun w => ?_⟩
+    refine ⟨LinearIsometryEquiv.refl ℂ V, fun _ => rfl, by rw [h.rho_refl hV, LinearMap.det_id],
+      1, by norm_num, fun w => ?_⟩
     rw [h.rho_refl hV, reflection_mem_subspace_eq_self
       (by simp)]
     simp
@@ -177,7 +195,8 @@ theorem IsQFrame.exists_rho_reflection (v : E5) :
       inv_mul_cancel₀ hv0]
     norm_num
   obtain ⟨c, hc, hcz⟩ := h.exists_unit_axis hV hz
-  refine ⟨qreflIso J hc, qreflIso_comm hc, -1, by norm_num, fun w => ?_⟩
+  refine ⟨qreflIso J hc, qreflIso_comm hc, by rw [h.rho_qreflIso hV hc, hcz, det_negRefl hz], -1,
+    by norm_num, fun w => ?_⟩
   rw [h.rho_qreflIso hV hc, hcz, negRefl_apply, reflection_orthogonal_apply,
     reflection_singleton_apply]
   have hd : dot z (toR5 w) = ‖v‖⁻¹ * ⟪v, w⟫_ℝ := by
@@ -189,34 +208,38 @@ theorem IsQFrame.exists_rho_reflection (v : E5) :
   field_simp
 
 theorem IsQFrame.exists_rho_list (l : List E5) :
-    ∃ g : V ≃ₗᵢ[ℂ] V, (∀ x, J (g x) = g (J x)) ∧ ∃ ε : ℝ, ε ^ 2 = 1 ∧
+    ∃ g : V ≃ₗᵢ[ℂ] V, (∀ x, J (g x) = g (J x)) ∧ LinearMap.det (rho (qmat J a f g)) = 1 ∧
+      ∃ ε : ℝ, ε ^ 2 = 1 ∧
       ∀ w : E5, toR5 ((l.map fun v => reflection (ℝ ∙ v)ᗮ).prod w) =
         ε • rho (qmat J a f g) (toR5 w) := by
   induction l with
   | nil =>
-    refine ⟨LinearIsometryEquiv.refl ℂ V, fun _ => rfl, 1, by norm_num, fun w => ?_⟩
+    refine ⟨LinearIsometryEquiv.refl ℂ V, fun _ => rfl, by rw [h.rho_refl hV, LinearMap.det_id],
+      1, by norm_num, fun w => ?_⟩
     rw [h.rho_refl hV]; simp
   | cons v l ih =>
-    obtain ⟨g1, hg1, ε1, hε1, e1⟩ := h.exists_rho_reflection hV v
-    obtain ⟨g2, hg2, ε2, hε2, e2⟩ := ih
-    refine ⟨g1 * g2, fun x => by simp [hg1, hg2], ε1 * ε2, by rw [mul_pow, hε1, hε2, one_mul],
-      fun w => ?_⟩
+    obtain ⟨g1, hg1, hd1, ε1, hε1, e1⟩ := h.exists_rho_reflection hV v
+    obtain ⟨g2, hg2, hd2, ε2, hε2, e2⟩ := ih
+    have hc : rho (qmat J a f (g1 * g2)) = rho (qmat J a f g1) ∘ₗ rho (qmat J a f g2) :=
+      LinearMap.ext fun y => h.rho_comp hV hg1 hg2 y
+    refine ⟨g1 * g2, fun x => by simp [hg1, hg2], by rw [hc, LinearMap.det_comp, hd1, hd2, one_mul],
+      ε1 * ε2, by rw [mul_pow, hε1, hε2, one_mul], fun w => ?_⟩
     rw [List.map_cons, List.prod_cons, LinearIsometryEquiv.coe_mul, Function.comp_apply, e1, e2,
       _root_.map_smul, LinearIsometryEquiv.coe_mul, h.rho_comp hV hg1 hg2, smul_smul]
 
 /-- **Every orthogonal map of `ℝ⁵` is `±ρ(g)`.** -/
 theorem IsQFrame.exists_rho_eq (T : (Fin 5 → ℝ) →ₗ[ℝ] (Fin 5 → ℝ))
     (hT : ∀ y y', dot (T y) (T y') = dot y y') :
-    ∃ g : V ≃ₗᵢ[ℂ] V, (∀ x, J (g x) = g (J x)) ∧ ∃ ε : ℝ, ε ^ 2 = 1 ∧
-      ∀ y, T y = ε • rho (qmat J a f g) y := by
+    ∃ g : V ≃ₗᵢ[ℂ] V, (∀ x, J (g x) = g (J x)) ∧ LinearMap.det (rho (qmat J a f g)) = 1 ∧
+      ∃ ε : ℝ, ε ^ 2 = 1 ∧ ∀ y, T y = ε • rho (qmat J a f g) y := by
   set T5 : E5 →ₗ[ℝ] E5 := toR5.symm.toLinearMap ∘ₗ T ∘ₗ toR5.toLinearMap
   have hT5 : ∀ x, toR5 (T5 x) = T (toR5 x) := fun x => by simp [T5]
   have hi : ∀ x y, ⟪T5 x, T5 y⟫_ℝ = ⟪x, y⟫_ℝ := fun x y => by
     rw [inner_eq_dot, inner_eq_dot, hT5, hT5, hT]
   set φ : E5 ≃ₗᵢ[ℝ] E5 := (T5.isometryOfInner hi).toLinearIsometryEquiv rfl
   obtain ⟨l, -, hl⟩ := φ.reflections_generate_dim
-  obtain ⟨g, hg, ε, hε, e⟩ := h.exists_rho_list hV l
-  refine ⟨g, hg, ε, hε, fun y => ?_⟩
+  obtain ⟨g, hg, hd, ε, hε, e⟩ := h.exists_rho_list hV l
+  refine ⟨g, hg, hd, ε, hε, fun y => ?_⟩
   have := e (toR5.symm y)
   rw [← hl, LinearEquiv.apply_symm_apply] at this
   rw [← this]
@@ -237,7 +260,7 @@ theorem IsQFrame.exists_frame_image {G : Subgroup (V ≃ₗᵢ[ℂ] V)}
     (T : (Fin 5 → ℝ) →ₗ[ℝ] (Fin 5 → ℝ)) (hT : ∀ y y', dot (T y) (T y') = dot y y')
     (hneg : ∀ y ∈ axisSet J a f G, -y ∈ axisSet J a f G) :
     ∃ a' f' : V, IsQFrame J a' f' ∧ axisSet J a' f' G = T '' axisSet J a f G := by
-  obtain ⟨g, hg, ε, hε, e⟩ := h.exists_rho_eq hV T hT
+  obtain ⟨g, hg, -, ε, hε, e⟩ := h.exists_rho_eq hV T hT
   refine ⟨g.symm a, g.symm f, h.map_symm hg, ?_⟩
   rw [h.axisSet_symm hV hg]
   have hε' : ε = 1 ∨ ε = -1 := by
