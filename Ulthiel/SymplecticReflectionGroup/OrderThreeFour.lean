@@ -112,15 +112,6 @@ theorem IsQFrame.nsq_crd {a f : V} (h : IsQFrame J a f) (hV : finrank ℂ V = 4)
         Finset.sum_congr rfl fun i _ => by rw [sq_norm_eq, mul_comm]
     _ = _ := e.symm
 
-theorem cJ_smul (c : ℂ) (z : Fin 4 → ℂ) : cJ (c • z) = conj c • cJ z := by
-  funext i; fin_cases i <;> simp [cJ]
-
-theorem cinner_smul_left (c : ℂ) (x z : Fin 4 → ℂ) : cinner (c • x) z = conj c * cinner x z := by
-  simp [cinner, Finset.mul_sum, mul_assoc]
-
-theorem cang_smul (c : ℂ) (w z : Fin 4 → ℂ) : cang (c • w) z = ‖c‖ ^ 2 * cang w z := by
-  simp only [cang, cJ_smul, cinner_smul_left, norm_mul, Complex.norm_conj]; ring
-
 /-- A unit multiple of a root is a root of the same reflection. -/
 theorem _root_.SymplecticReflectionGroup.IsQRoot.smul {r : V → V} {x : V} {ζ : ℂ} (h : IsQRoot J r x ζ) {u : ℂ} (hu : ‖u‖ = 1) :
     IsQRoot J r (u • x) ζ := by

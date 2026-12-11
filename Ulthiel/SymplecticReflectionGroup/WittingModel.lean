@@ -85,6 +85,15 @@ def gram3 : Fin 10 → Fin 10 → ℤ :=
     ![1, -1, -1, 1, -1, 1, -1, -1, 3, -1],
     ![1, 1, 1, -1, -1, -1, -1, -1, -1, 3]]
 
+theorem cJ_smul (c : ℂ) (z : Fin 4 → ℂ) : cJ (c • z) = conj c • cJ z := by
+  funext i; fin_cases i <;> simp [cJ]
+
+theorem cinner_smul_left (c : ℂ) (x z : Fin 4 → ℂ) : cinner (c • x) z = conj c * cinner x z := by
+  simp [cinner, Finset.mul_sum, mul_assoc]
+
+theorem cang_smul (c : ℂ) (w z : Fin 4 → ℂ) : cang (c • w) z = ‖c‖ ^ 2 * cang w z := by
+  simp only [cang, cJ_smul, cinner_smul_left, norm_mul, Complex.norm_conj]; ring
+
 /-- `t_T(z) = 2 c_T(z) - ‖z‖²`. -/
 noncomputable def tval (z : Fin 4 → ℂ) (T : Fin 10) : ℝ := 2 * cang (line T) z / 3 - nsq z
 

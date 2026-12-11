@@ -110,7 +110,9 @@ $G$ permutes, and *primitive* otherwise. The rank of $G$ is $n=\frac12\dim_{\mat
   cannot reasonably be formalized; a different argument is needed, for instance through
   quaternionic line systems and lattices. Cohen does not carry out all computations in the proof
   of Theorem 4.2, and for two of the groups the reflections are not all given by his root
-  systems [cohen1980finite](@cite), Remarks 1.11 and 4.3.
+  systems [cohen1980finite](@cite), Remarks 1.11 and 4.3. In the row $O_1$ of Table II one
+  family of root lines is misprinted (section on primitive groups with primitive
+  complexification below).
 * Step 7. Coincidences between the lists of steps 2 to 6 have been found in steps 4 and 5; a
   systematic check is still missing.
 
@@ -916,6 +918,122 @@ $J$-stable planes forming a system of imprimitivity [waldron2026imprimitive](@ci
 proof assumes that the projections of the members of such a system onto $W$ are lines; they can be
 all of $W$. For the groups $H$ of Lemma 3.3, $E(H)$ is primitive if and only if $\det(h)^2\ne1$
 for some $h\in H$, which excludes exactly these three groups.
+```
+
+## Primitive groups with primitive complexification
+
+So far step 6 is formalized for groups of rank $2$ in one case: the roots of the symplectic
+reflections of order $3$. We describe them in coordinates and compare them with Cohen's root
+systems $O_1$ and $O_2$.
+
+A symplectic reflection $r$ has an eigenvector $a$ of norm $1$ in its root plane, with eigenvalue
+$\zeta$; then $r(v)=v+(\zeta-1)\langle a,v\rangle a+(\bar\zeta-1)\langle Ja,v\rangle Ja$. We call
+$a$ a *root* of $r$ with eigenvalue $\zeta$; its unit multiples are roots as well. For unit vectors
+$x,y$ let $c(x,y)=|\langle x,y\rangle|^2+|\langle Jx,y\rangle|^2$ be the squared quaternionic
+angle. A *quaternionic frame* of a space of rank $2$ is a pair of unit vectors $a,f$
+with $f\perp a,Ja$. The vectors $a,Ja,f,Jf$ form an orthonormal basis, and in the coordinates
+$z_i=\langle e_i,v\rangle$ with respect to $e=(a,Ja,f,Jf)$ the map $J$ is
+$(z_1,z_2,z_3,z_4)\mapsto(-\bar z_2,\bar z_1,-\bar z_4,\bar z_3)$. Let $\omega=(-1+i\sqrt3)/2$ and
+$\theta=\omega-\omega^2=i\sqrt3$. The ten vectors
+
+$$(\theta,0,0,0),\quad(0,1,-\alpha,-\beta)\ (\alpha\ne\beta\in\mu_3),\quad(1,w,\bar w,0)\ (w\in\mu_3)$$
+
+have squared norm $3$, and so do ten further vectors $E_T$, one for each $T$, with $E_T$
+orthogonal to $T$ and $JT$. Let $\mathcal O_1$ be the set of unit
+multiples of $\frac\theta3T$ and $\frac\theta3JT$ for the first ten vectors $T$, and
+$\mathcal O_2$ the union of $\mathcal O_1$ with the unit multiples of $\frac\theta3E_T$ and
+$\frac\theta3JE_T$.
+
+**Theorem.** Let $G$ be a finite group of unitary maps commuting with $J$ which acts primitively on
+$V$ as a complex space, with $\dim_{\mathbb C}V=4$, and which contains a symplectic reflection
+with eigenvalue $\zeta$, $\operatorname{Re}\zeta=-\frac12$. Then there is a quaternionic frame in
+whose coordinates the roots of the symplectic reflections in $G$ with eigenvalue $\zeta$ form
+$\mathcal O_1$ or $\mathcal O_2$.
+
+*Proof sketch.* (1) For two roots $x,y$, $c(x,y)$ lies in
+$\{0,\frac13,\frac23,1,\frac{3\pm\sqrt5}6\}$; this comes from the traces of products of two
+reflections and Galois conjugation. There are roots $a,b$ with
+$|\langle a,b\rangle|^2=|\langle Ja,b\rangle|^2=\frac13$. After a change of phases,
+$\langle a,b\rangle=\langle Ja,b\rangle=\frac\theta3$, and there is a frame $a,f$ in which $b$ has
+coordinates $\frac\theta3(1,1,1,0)$. (2) Words in the reflections $r_a,r_b$ with roots $a,b$
+carry $a$ to unit multiples of $\frac\theta3T$ for the ten vectors $T$, and $f$ to
+$\frac\theta3E_T$; so $\mathcal O_1$ consists of roots, and so does $\mathcal O_2$ if $f$ is a root.
+(3) Let $d$ be a root, $c_T=c(T/\sqrt3,d)$, and $t_T=2c_T-1$. Then $\sum_Tt_T^2=2$ and
+$\sum_Sg_{TS}t_S=2t_T$ for the matrix $g_{TS}=2c(T/\sqrt3,S/\sqrt3)-1$, whose off-diagonal
+entries are $\pm\frac13$: the quaternionic lines of the ten vectors form a tight frame in the
+$4$-sphere of quaternionic lines. With the values of (1) these two
+identities force $t_T=\pm1$ for some $T$. (4) If $c_T=1$, then $d$ is a unit multiple of the root
+$x_T$ in the quaternionic line of $T$ or of $Jx_T$. If $c_T=0$, a word $g$ with $ga=x_T$ moves $d$ into the
+orthogonal complement of $a$, and the angles with $b$ show that $g^{-1}d$ is a unit multiple of
+$f$ or $Jf$; then $f$ is a root. Cohen reads off the groups from the list of primitive groups of
+degree $4$ instead [cohen1980finite](@cite), Proposition 4.1.
+
+```lean-decl
+SymplecticReflectionGroup.OrderThree.roots_eq_o1_or_o2
+SymplecticReflectionGroup.OrderThree.qangle_mem
+SymplecticReflectionGroup.Witting.o1Set
+SymplecticReflectionGroup.Witting.o2Set
+SymplecticReflectionGroup.Witting.exists_t_eq_one
+```
+
+**Comparison with Cohen.** Cohen works in $\mathbb H^2$ with scalars on the right, the inner product
+$(x\mid y)=\bar x_1y_1+\bar x_2y_2$, and the reflections $s_{a,\xi}(x)=x-a(1-\xi)(a\mid x)$
+for $(a\mid a)=1$ [cohen1980finite](@cite), 1.5. Writing each quaternion as $x+jw$ with
+$x,w\in\mathbb C=\mathbb R+\mathbb Ri$ identifies $\mathbb H^2$ with $\mathbb C^4$; right
+multiplication by $j$ becomes $J$, and $s_{a,\xi}$ for complex $\xi$ becomes the symplectic
+reflection with root $a$ and eigenvalue $\xi$. Let $\varepsilon=(1+i)/\sqrt2$ and, in these
+coordinates of $\mathbb C^4$,
+
+$$a=(0,0,-\varepsilon^3,0),\qquad f=\big(\tfrac{\omega(1+i)}2,\tfrac{\omega(i-1)}2,0,0\big).$$
+
+**Theorem.** In the frame $a,f$, the unit multiples of $v/\sqrt3$ and $Jv/\sqrt3$ for the root lines
+$v$ of $O_2$ in [cohen1980finite](@cite), Table II, form $\mathcal O_2$. The same holds for $O_1$
+and $\mathcal O_1$ after the correction below.
+
+The proof computes the coordinates of all twenty root lines. With the theorem above: after a
+unitary change of coordinates commuting with $J$, the roots of the symplectic reflections of order
+$3$ in $G$ are those of Cohen's $O_1$ or $O_2$, up to unit multiples.
+
+```lean-decl
+SymplecticReflectionGroup.Witting.hvec_cohenRefl
+SymplecticReflectionGroup.Witting.cohenO1
+SymplecticReflectionGroup.Witting.cohenO2
+SymplecticReflectionGroup.Witting.ccrd_image_o1
+SymplecticReflectionGroup.Witting.ccrd_image_o2
+SymplecticReflectionGroup.Witting.cang_printed
+```
+
+```result
+source: cohen1980finite
+item: Table II (O₁)
+status: formalized with correction
+sort: 8
+
+Root lines of O₁: in a suitable frame the roots of the reflections of order 3 of O₁ are 𝒪₁.
+```
+
+```result
+source: cohen1980finite
+item: Table II (O₂)
+status: formalized
+sort: 9
+
+Root lines of O₂: in the same frame the roots of O₂ are 𝒪₂; in rank 2 the roots of reflections of order 3 form 𝒪₁ or 𝒪₂.
+```
+
+```correction
+source: cohen1980finite
+item: Table II (O₁)
+status: formalized
+
+Table II gives the root lines $(0,\gamma-1)$, $(j\sqrt2,\gamma^l)$, $(\delta j\sqrt2,\gamma^l)$ and
+$(\delta j/\sqrt2,\gamma^l)(1-k)$, $l=0,1,2$, for $O_1$, with $\gamma=(-1+i\sqrt3)/2$ and
+$\delta=(-1+j\sqrt3)/2$. The lines $v=(j\sqrt2,1)$ and $w=(\delta j/\sqrt2,1)(1-k)$ satisfy
+$(v\mid v)=(w\mid w)=3$ and $|(v\mid w)|^2=2$, so their squared quaternionic angle is $\frac29$.
+Roots of symplectic reflections of order $3$ in a finite group which is primitive over
+$\mathbb C$ never have this angle. The last family must be $(-\delta^2j/\sqrt2,\gamma^l)(1-k)$,
+the family $l=2$ of the root lines of $O_2$ in the same table; with it the ten lines are those of
+$\mathcal O_1$.
 ```
 
 ## The classification up to the primitive case
