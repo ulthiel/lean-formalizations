@@ -151,22 +151,22 @@ The proof follows Lehrer and Taylor; the changes are described in the sections b
 
 ### Size of the formalization
 
-The formalization consists of about $37\,000$ lines of Lean, including documentation, in the
+The formalization consists of about 37,000 lines of Lean, including documentation, in the
 directory `Ulthiel/ComplexReflectionGroup`. It was written with Claude Code (claude-opus-5-5) in
-about $27$ hours of active working time. The lines are distributed as follows.
+about 27 hours of active working time. The lines are distributed as follows.
 
 | Part | Files | Lines |
 |:-----|:------|------:|
-| Basics, decomposition, Blichfeldt's theorem | `Basic`, `LineGroups`, `Consequences`, `Decomposition`, `FirstList` | 1 700 |
-| Imprimitive groups $G(m,p,n)$ | `Monomial`, `Imprimitive` | 1 500 |
-| Primitive groups of rank $2$ | `RankTwoGroups`, `RankTwoExistence` | 5 000 |
-| Reflections of order $3$ | `PrimitiveRankThree`, `MixedSystems`, `TernarySystems`, `TernaryExistence` | 3 300 |
-| Line systems: general theory | `LineSystem`, `Extensions`, `LowDimension` | 3 400 |
-| $3$-systems | `ThreeSystems`, `RealThreeSystems` | 2 700 |
-| $4$-systems | `FourSystems` | 2 600 |
-| $5$-systems | `FiveSystems` | 2 900 |
-| Lattices and existence in rank $\ge3$ | `Lattice`, `DPlusLattice`, `DOmegaLattice`, `DThetaLattice`, `HigherRank`, `J3Existence`, `FiveExistence` | 9 800 |
-| Non-conjugacy and assembly | `Distinctness`, `MonomialCoincidences`, `ModelTransport`, `ShephardTodd` | 4 200 |
+| Basics, decomposition, Blichfeldt's theorem | `Basic`, `LineGroups`, `Consequences`, `Decomposition`, `FirstList` | 1,700 |
+| Imprimitive groups $G(m,p,n)$ | `Monomial`, `Imprimitive` | 1,500 |
+| Primitive groups of rank $2$ | `RankTwoGroups`, `RankTwoExistence` | 5,000 |
+| Reflections of order $3$ | `PrimitiveRankThree`, `MixedSystems`, `TernarySystems`, `TernaryExistence` | 3,300 |
+| Line systems: general theory | `LineSystem`, `Extensions`, `LowDimension` | 3,400 |
+| $3$-systems | `ThreeSystems`, `RealThreeSystems` | 2,700 |
+| $4$-systems | `FourSystems` | 2,600 |
+| $5$-systems | `FiveSystems` | 2,900 |
+| Lattices and existence in rank $\ge3$ | `Lattice`, `DPlusLattice`, `DOmegaLattice`, `DThetaLattice`, `HigherRank`, `J3Existence`, `FiveExistence` | 9,800 |
+| Non-conjugacy and assembly | `Distinctness`, `MonomialCoincidences`, `ModelTransport`, `ShephardTodd` | 4,200 |
 
 The largest part is the existence of the primitive groups of rank at least $3$. For each line
 system of the classification one shows, mostly through an integral lattice, that it is finite,
