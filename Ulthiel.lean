@@ -87,6 +87,12 @@ public import Ulthiel.SymplecticReflectionGroup.OrderThreeComplex
 public import Ulthiel.SymplecticReflectionGroup.WittingModel
 public import Ulthiel.SymplecticReflectionGroup.OrderThreeFour
 public import Ulthiel.SymplecticReflectionGroup.WittingCohen
+public import Ulthiel.SymplecticReflectionGroup.AxisMap
+public import Ulthiel.SymplecticReflectionGroup.AxisGroup
+public import Ulthiel.SymplecticReflectionGroup.AxisPrimitive
+public import Ulthiel.SymplecticReflectionGroup.AxisComponents
+public import Ulthiel.SymplecticReflectionGroup.AxisLines
+public import Ulthiel.SymplecticReflectionGroup.AxisRoots
 public import Ulthiel.SymplecticReflectionGroup.OrderThreeExtension
 public import Ulthiel.SymplecticReflectionGroup.ThreeSystemsComplex
 public import Ulthiel.SymplecticReflectionGroup.ThreeSystemsPrimitive
