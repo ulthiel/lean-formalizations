@@ -3,23 +3,18 @@ module
 public import Ulthiel.SymplecticReflectionGroup.ReflectionOrders
 
 /-!
-# Symplectic reflections of order five
+# Symplectic reflections of order five: pairs of roots
 
-Let `G` be a finite group of unitary maps commuting with `J` which acts primitively on `V` as a
-complex space, with `dim_ℂ V > 4`. We show that `G` contains no symplectic reflection of order `5`
-(`false_of_isQRoot_pow_five`) and conclude, with `false_of_isQRoot_re_eq_zero`, that every
-symplectic reflection in `G` has order `2` or `3` (`orderOf_isSymplecticReflection_le_three`).
-In the proof of [Coh80, Proposition 4.1] (case `n ≥ 3`) this is taken from
-[Huffman 1975, Theorem 1]; here it is proved directly.
-
-Let `p` have root `a` and eigenvalue `ζ` with `Re ζ = (√5 - 1)/4`. For a conjugate root `b`,
-iterated conjugation by `p` moves the coordinates `x = |⟪a, b⟫|²`, `y = |⟪J a, b⟫|²` by
+Let `p, q` be symplectic reflections in a finite group `G` of unitary maps commuting with `J`,
+with roots `a, b` and the same eigenvalue `ζ`, `Re ζ = (√5 - 1)/4`. Iterated conjugation by `p`
+moves the coordinates `x = |⟪a, b⟫|²`, `y = |⟪J a, b⟫|²` by
 `x' = (1 + (Re ζ - 1)(x + y))² + (Im ζ)² (x - y)²`, `y' = 4 (Im ζ)² x y`. In a finite group these
 sequences are eventually periodic. The angle `c = x + y` then settles at `c* = (5 + √5)/10`
-(`OrderFive.angle_eq`), and `y` at `0`, `c*` or `√5/5` (`OrderFive.ycoord`). The pairs with
-`x y = 0` are complex and are excluded by Blichfeldt's theorem (`OrderFive.false_of_complexPair`);
-the pair with `y = √5/5` is excluded by an arithmetic argument in `ℚ(√5)`
-(`OrderFive.false_of_fixedPair`).
+(`OrderFive.angle_eq`), and `y` at `0`, `c*` or `√5/5` (`OrderFive.ycoord`). The pair with
+`y = √5/5` is excluded by an arithmetic argument in `ℚ(√5)` (`OrderFive.false_of_fixedPair`).
+Going back along the conjugation, every pair at an angle `c ∉ {0, 1}` is complex, `x y = 0`
+(`OrderFive.pair_weak`). This is used in `OrderFiveLines` to exclude reflections of order five
+from primitive groups.
 -/
 
 @[expose] public section
@@ -319,52 +314,9 @@ theorem eq_of_isQ5 (y : ℕ → ℝ) (hrec : ∀ n, y (n + 1) = (5 + s) / 2 * (c
       · exact absurd h (ne_xs (hQ n))
   exact claim m (Or.inl hm)
 
-theorem tracePoly_phi_ne : ComplexReflectionGroup.tracePoly ((1 + s) / 2) ≠ 0 := by
-  have hs := s_sq
-  have h2 := two_lt_s
-  have h3 := s_lt
-  simp only [ComplexReflectionGroup.tracePoly]
-  have e : ((1 + s) / 2) ^ 2 + (1 + s) / 2 - 1 = 1 + s := by linear_combination (1 / 4 : ℝ) * hs
-  rw [e]
-  refine mul_ne_zero (mul_ne_zero (mul_ne_zero (mul_ne_zero ?_ ?_) ?_) ?_) ?_ <;> nlinarith
-
 /-! ### Reflections of order five -/
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V] {J : QuaternionicStructure V}
-
-theorem symm_comm {r : V ≃ₗᵢ[ℂ] V} (hr : ∀ x, J (r x) = r (J x)) (x : V) :
-    J (r.symm x) = r.symm (J x) :=
-  r.injective (by rw [← hr]; simp)
-
-/-- **Complex pairs of order five.** Two reflections with eigenvalue `ζ`, `Re ζ = (√5 - 1)/4`, and
-roots `a, b` with `(|⟪a, b⟫|², |⟪J a, b⟫|²) ∈ {(c*, 0), (0, c*)}` cannot lie in a finite group
-acting primitively on `V` with `dim_ℂ V > 4`: by `tracePoly_of_complexPair` the golden ratio would
-be a root of `tracePoly`. -/
-theorem false_of_complexPair [FiniteDimensional ℂ V] {G : Subgroup (V ≃ₗᵢ[ℂ] V)} [Finite G]
-    (hG : IsPrimitive (linMaps (G : Set (V ≃ₗᵢ[ℂ] V)))) (hV : 4 < finrank ℂ V)
-    (hGJ : ∀ g ∈ G, ∀ x, J (g x) = g (J x)) {p q : V ≃ₗᵢ[ℂ] V} (hp : p ∈ G) (hq : q ∈ G)
-    {a b : V} {ζ : ℂ} (hpa : IsQRoot J p a ζ) (hqb : IsQRoot J q b ζ) (hζ : ζ.re = (s - 1) / 4)
-    (h : (‖⟪a, b⟫_ℂ‖ ^ 2 = cs ∧ ‖⟪J a, b⟫_ℂ‖ ^ 2 = 0) ∨
-      (‖⟪a, b⟫_ℂ‖ ^ 2 = 0 ∧ ‖⟪J a, b⟫_ℂ‖ ^ 2 = cs)) : False := by
-  have hs := s_sq
-  have hval : 2 * ζ.re + (2 - 2 * ζ.re) * cs = (1 + s) / 2 := by
-    rw [hζ]; linear_combination (-(1 : ℝ) / 20) * hs
-  rcases h with ⟨hx, hy⟩ | ⟨hx, hy⟩
-  · have hab : ⟪J a, b⟫_ℂ = 0 := by
-      have := pow_eq_zero_iff (n := 2) two_ne_zero |>.mp hy
-      exact norm_eq_zero.mp this
-    have := tracePoly_of_complexPair hG hV hp (show q.symm ∈ G from G.inv_mem hq) (hGJ p hp)
-      (symm_comm (hGJ q hq)) hpa hqb.symm hab
-    rw [hx, hval] at this
-    exact tracePoly_phi_ne this
-  · have hab : ⟪J a, J b⟫_ℂ = 0 := by
-      rw [QuaternionicStructure.inner_map_map, ← inner_conj_symm,
-        norm_eq_zero.mp (pow_eq_zero_iff (n := 2) two_ne_zero |>.mp hx), map_zero]
-    have hn : ‖⟪a, J b⟫_ℂ‖ ^ 2 = cs := by
-      rw [← inner_conj_symm, Complex.norm_conj, inner_map_swap b a, norm_neg, hy]
-    have := tracePoly_of_complexPair hG hV hp hq (hGJ p hp) (hGJ q hq) hpa hqb.map_root hab
-    rw [hn, hval] at this
-    exact tracePoly_phi_ne this
 
 /-- **The fixed pair.** Two reflections with eigenvalue `ζ`, `Re ζ = (√5 - 1)/4`, and roots
 `a, b` with `|⟪a, b⟫|² = (5 - √5)/10` and `|⟪J a, b⟫|² = √5/5` cannot lie in a finite group of
@@ -463,28 +415,33 @@ theorem false_of_fixedPair {G : Subgroup (V ≃ₗᵢ[ℂ] V)} [Finite G]
     · rw [hZ00] at h; nlinarith
     · rw [hZ00] at h; nlinarith
 
-/-- The case `Re ζ = (√5 - 1)/4` of `false_of_isQRoot_pow_five`. -/
-theorem false_of_re_eq [FiniteDimensional ℂ V] {G : Subgroup (V ≃ₗᵢ[ℂ] V)} [Finite G]
-    (hG : IsPrimitive (linMaps (G : Set (V ≃ₗᵢ[ℂ] V)))) (hV : 4 < finrank ℂ V)
-    (hGJ : ∀ g ∈ G, ∀ x, J (g x) = g (J x)) {p : V ≃ₗᵢ[ℂ] V} (hp : p ∈ G) {a : V} {ζ : ℂ}
-    (hpa : IsQRoot J p a ζ) (hζ : ζ.re = (s - 1) / 4) : False := by
+/-- **Pairs of roots of order five in any dimension.** Two reflections `p, q` in a finite group
+`G` with eigenvalue `ζ`, `Re ζ = (√5 - 1)/4`, and roots `a, b` at an angle `c ∉ {0, 1}` form a
+complex pair: `|⟪a, b⟫|² |⟪J a, b⟫|² = 0`.
+
+Along the iterated conjugation the pair becomes complex (`angle_eq`, `ycoord`; the fixed pair is
+excluded by `false_of_fixedPair`). Going back, a preimage of a complex pair is complex: if
+`y' = 4 (Im ζ)² x y = 0` this is clear, and `x' = 0` would force
+`c = 1/(1 - Re ζ) = 4/(5 - √5) > 1`. -/
+theorem pair_weak {G : Subgroup (V ≃ₗᵢ[ℂ] V)} [Finite G]
+    (hGJ : ∀ g ∈ G, ∀ x, J (g x) = g (J x)) {p q : V ≃ₗᵢ[ℂ] V} (hp : p ∈ G) (hq : q ∈ G)
+    {a b : V} {ζ : ℂ} (hpa : IsQRoot J p a ζ) (hqb : IsQRoot J q b ζ) (hζ : ζ.re = (s - 1) / 4)
+    (hc0 : qangle J a b ≠ 0) (hc1 : qangle J a b ≠ 1) :
+    ‖⟪a, b⟫_ℂ‖ ^ 2 * ‖⟪J a, b⟫_ℂ‖ ^ 2 = 0 := by
   have hs := s_sq
+  have hs2 := two_lt_s
   have ha := hpa.1
   have hpJ := hGJ p hp
+  have hqJ := hGJ q hq
   have him : ζ.im ^ 2 = (5 + s) / 8 := by
     have h1 : ζ.re ^ 2 + ζ.im ^ 2 = 1 := by
       have := Complex.sq_norm ζ; rw [hpa.2.1, Complex.normSq_apply] at this; nlinarith
     rw [hζ] at h1
     linear_combination h1 + (-(1 : ℝ) / 16) * hs
-  obtain ⟨g, hg, hg0, hg1⟩ := exists_qangle_ne hG (by omega) hGJ ha
-  set q := g * p * g⁻¹
-  have hq : q ∈ G := G.mul_mem (G.mul_mem hg hp) (G.inv_mem hg)
-  have hqb : IsQRoot J q (g a) ζ := hpa.conj (hGJ g hg)
-  have hqJ := hGJ q hq
   have hite : ∀ n, (if n = 0 then ζ else ζ) = ζ := fun n => by split_ifs <;> rfl
-  have hR : ∀ n, IsQRoot J (conjSeq p q n) (conjRoot p q a (g a) n) ζ := fun n => by
+  have hR : ∀ n, IsQRoot J (conjSeq p q n) (conjRoot p q a b n) ζ := fun n => by
     have := isQRoot_conjSeq hpa hqb hpJ hqJ n; rwa [hite] at this
-  set R := conjRoot p q a (g a)
+  set R := conjRoot p q a b
   set X : ℕ → ℝ := fun n => ‖⟪a, R n⟫_ℂ‖ ^ 2
   set Y : ℕ → ℝ := fun n => ‖⟪J a, R n⟫_ℂ‖ ^ 2
   have hXrec : ∀ n,
@@ -494,17 +451,32 @@ theorem false_of_re_eq [FiniteDimensional ℂ V] {G : Subgroup (V ≃ₗᵢ[ℂ]
     have h := (coordSeq hpa hqb hpJ hqJ n).2; rwa [hite] at h
   have hX0 : ∀ n, 0 ≤ X n := fun n => by positivity
   have hY0 : ∀ n, 0 ≤ Y n := fun n => by positivity
-  have hc1 : ∀ n, X n + Y n ≤ 1 := fun n => qangle_le_one ha (hR n).1
-  obtain ⟨N, M, hNM, hper⟩ := exists_conjRoot_periodic hp hq a (g a)
+  have hc1' : ∀ n, X n + Y n ≤ 1 := fun n => qangle_le_one ha (hR n).1
+  obtain ⟨N, M, hNM, hper⟩ := exists_conjRoot_periodic hp hq a b
   have hcrec : ∀ n, X (n + 1) + Y (n + 1) =
       1 - (5 - s) / 2 * (X n + Y n) * (1 - (X n + Y n)) := fun n => by
     rw [hXrec, hYrec, hζ, him]
     linear_combination ((1 : ℝ) / 16 * X n ^ 2 + 1 / 8 * X n * Y n + 1 / 16 * Y n ^ 2) * hs
-  have hc := angle_eq (fun n => X n + Y n) (fun n => add_nonneg (hX0 n) (hY0 n)) hc1 hcrec hNM
+  have hc := angle_eq (fun n => X n + Y n) (fun n => add_nonneg (hX0 n) (hY0 n)) hc1' hcrec hNM
     (fun j => by
       have := hper j
-      exact congrArg (fun v => ‖⟪a, v⟫_ℂ‖ ^ 2 + ‖⟪J a, v⟫_ℂ‖ ^ 2) this) hg0 hg1
-  -- the second coordinate from `n = 1` on
+      exact congrArg (fun v => ‖⟪a, v⟫_ℂ‖ ^ 2 + ‖⟪J a, v⟫_ℂ‖ ^ 2) this) hc0 hc1
+  -- going back: preimages of complex pairs are complex
+  have hpull : ∀ n, X (n + 1) * Y (n + 1) = 0 → X n * Y n = 0 := by
+    intro n h
+    rcases mul_eq_zero.mp h with h | h
+    · exfalso
+      rw [hXrec, hζ, him] at h
+      have hi : 0 < (5 + s) / 8 := by linarith
+      have e1 : 1 + ((s - 1) / 4 - 1) * (X n + Y n) = 0 := by
+        nlinarith [sq_nonneg (1 + ((s - 1) / 4 - 1) * (X n + Y n)), sq_nonneg (X n - Y n),
+          mul_nonneg hi.le (sq_nonneg (X n - Y n))]
+      nlinarith [hc1' n, hX0 n, hY0 n]
+    · rw [hYrec, him] at h
+      have hi : 4 * ((5 + s) / 8) ≠ 0 := by positivity
+      have : 4 * ((5 + s) / 8) * (X n * Y n) = 0 := by linarith
+      exact (mul_eq_zero.mp this).resolve_left hi
+  -- going forward: some pair is complex
   set Z : ℕ → ℝ := fun m => Y (m + 1)
   have hZrec : ∀ m, Z (m + 1) = (5 + s) / 2 * (cs - Z m) * Z m := fun m => by
     simp only [Z]
@@ -518,104 +490,18 @@ theorem false_of_re_eq [FiniteDimensional ℂ V] {G : Subgroup (V ≃ₗᵢ[ℂ]
       show M + 1 + j + 1 = M + 1 + (j + 1) by omega]
     exact congrArg (fun v => ‖⟪J a, v⟫_ℂ‖ ^ 2) this
   have hc11 := hc 1 le_rfl
-  rcases ycoord Z hZ0 hZrec hNM hZper with h | h | ⟨m, hm⟩
-  · exact false_of_complexPair hG hV hGJ hp (conjSeq_mem hp hq 1) hpa (hR 1) hζ
-      (Or.inl ⟨by change X 1 = cs; change Y 1 = 0 at h; linarith, h⟩)
-  · exact false_of_complexPair hG hV hGJ hp (conjSeq_mem hp hq 1) hpa (hR 1) hζ
-      (Or.inr ⟨by change X 1 = 0; change Y 1 = cs at h; linarith, h⟩)
-  · have hcm := hc (m + 1) (by omega)
-    exact false_of_fixedPair hGJ hp (conjSeq_mem hp hq (m + 1)) hpa (hR (m + 1)) hζ him
-      (by change X (m + 1) = _; change Y (m + 1) = _ at hm; simp only [cs] at hcm; linarith) hm
+  have h1 : X 1 * Y 1 = 0 := by
+    rcases ycoord Z hZ0 hZrec hNM hZper with h | h | ⟨m, hm⟩
+    · change Y 1 = 0 at h; rw [h, mul_zero]
+    · change Y 1 = cs at h
+      have : X 1 = 0 := by change X 1 + Y 1 = cs at hc11; linarith
+      rw [this, zero_mul]
+    · have hcm := hc (m + 1) (by omega)
+      exact (false_of_fixedPair hGJ hp (conjSeq_mem hp hq (m + 1)) hpa (hR (m + 1)) hζ him
+        (by change X (m + 1) = _; change Y (m + 1) = _ at hm; simp only [cs] at hcm; linarith)
+        hm).elim
+  exact hpull 0 h1
 
 end OrderFive
-
-variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V] {J : QuaternionicStructure V}
-
-open OrderFive in
-/-- **No reflections of order five** (in the proof of [Coh80, Proposition 4.1]). Let `G` be a
-finite group of unitary maps commuting with `J` which acts primitively on `V` as a complex space,
-with `dim_ℂ V > 4`. Then `G` contains no symplectic reflection of order `5`.
-
-Replacing the reflection by its square if necessary, its eigenvalue `ζ` has
-`Re ζ = (√5 - 1)/4`. For a conjugate root `b = g a` with angle `c ∉ {0, 1}` (`exists_qangle_ne`),
-the angles along the iterated conjugation are eventually `c* = (5 + √5)/10` (`angle_eq`); then the
-second coordinate is eventually `0`, `c*` or the fixed point `√5/5` (`ycoord`). The first two
-cases are complex pairs (`false_of_complexPair`), the last is excluded by `false_of_fixedPair`. -/
-theorem false_of_isQRoot_pow_five [FiniteDimensional ℂ V] {G : Subgroup (V ≃ₗᵢ[ℂ] V)}
-    [Finite G] (hG : IsPrimitive (linMaps (G : Set (V ≃ₗᵢ[ℂ] V)))) (hV : 4 < finrank ℂ V)
-    (hGJ : ∀ g ∈ G, ∀ x, J (g x) = g (J x)) {p : V ≃ₗᵢ[ℂ] V} (hp : p ∈ G) {a : V} {ζ : ℂ}
-    (hpa : IsQRoot J p a ζ) (hζ5 : ζ ^ 5 = 1) (hζ1 : ζ ≠ 1) : False := by
-  have hs := s_sq
-  have hn : ζ * conj ζ = 1 := by rw [Complex.mul_conj, ← Complex.sq_norm, hpa.2.1]; simp
-  have hP : ζ ^ 4 + ζ ^ 3 + ζ ^ 2 + ζ + 1 = 0 := by
-    have : (ζ - 1) * (ζ ^ 4 + ζ ^ 3 + ζ ^ 2 + ζ + 1) = 0 := by linear_combination hζ5
-    exact (mul_eq_zero.mp this).resolve_left (sub_ne_zero.mpr hζ1)
-  have hw : (ζ + conj ζ) ^ 2 + (ζ + conj ζ) - 1 = 0 := by
-    linear_combination (conj ζ) ^ 2 * hP -
-      (ζ ^ 2 * (1 + ζ * conj ζ) + ζ * (1 + ζ * conj ζ) + conj ζ - (1 - ζ * conj ζ)) * hn
-  rw [Complex.add_conj] at hw
-  have hw' : (4 * ζ.re + 1) ^ 2 = s ^ 2 := by
-    have := congrArg Complex.re hw
-    simp only [Complex.add_re, Complex.sub_re, Complex.one_re, Complex.zero_re, sq,
-      Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im]
-      at this
-    rw [hs]; nlinarith
-  rcases sq_eq_sq_iff_eq_or_eq_neg.mp hw' with h | h
-  · exact false_of_re_eq hG hV hGJ hp hpa (by linarith)
-  · -- use the square
-    have hpp : IsQRoot J (p * p) a (ζ * ζ) := by
-      rw [show (⇑(p * p) : V → V) = p ∘ p from LinearIsometryEquiv.coe_mul p p]
-      exact hpa.comp hpa
-    refine false_of_re_eq hG hV hGJ (G.mul_mem hp hp) hpp ?_
-    have h1 : ζ.re ^ 2 + ζ.im ^ 2 = 1 := by
-      have := Complex.sq_norm ζ; rw [hpa.2.1, Complex.normSq_apply] at this; nlinarith
-    rw [Complex.mul_re]
-    have hre : ζ.re = -(1 + s) / 4 := by linarith
-    nlinarith [hre, h1]
-
-
-
-
-
-/-- **Orders of symplectic reflections** (in the proof of [Coh80, Proposition 4.1], from
-[Huffman 1975, Theorem 1]). Let `G` be a finite
-group of unitary maps commuting with `J` which acts primitively on `V` as a complex space, with
-`dim_ℂ V > 4`. Then every symplectic reflection in `G` has order `2` or `3`. -/
-theorem orderOf_isSymplecticReflection_le_three [FiniteDimensional ℂ V]
-    {G : Subgroup (V ≃ₗᵢ[ℂ] V)} [Finite G] (hG : IsPrimitive (linMaps (G : Set (V ≃ₗᵢ[ℂ] V))))
-    (hV : 4 < finrank ℂ V) (hGJ : ∀ g ∈ G, ∀ x, J (g x) = g (J x)) {r : V ≃ₗᵢ[ℂ] V}
-    (hrG : r ∈ G) (hr : IsSymplecticReflection (linMap r)) : 2 ≤ orderOf r ∧ orderOf r ≤ 3 := by
-  obtain ⟨h2, h5⟩ := orderOf_isSymplecticReflection_le_five hG (by omega) hrG (hGJ r hrG) hr
-  refine ⟨h2, ?_⟩
-  obtain ⟨a, ha, ζ, hζ1, hζn, hra, hrJa, hfix⟩ :=
-    exists_root_of_isSymplecticReflection (hGJ r hrG) hr
-  have hq : IsQRoot J r a ζ := isQRoot_of_root ha hζn hra hrJa hfix
-  have ha0 : a ≠ 0 := fun h => by rw [h, norm_zero] at ha; exact zero_ne_one ha
-  have hpow : ∀ k, ζ ^ k = 1 ↔ r ^ k = 1 := fun k => by
-    constructor
-    · intro h; have := hq.pow k; rw [h] at this; exact this.eq_one
-    · intro h
-      have e := (hq.pow k).apply_root
-      rw [h] at e
-      have : (ζ ^ k - 1) • a = 0 := by rw [sub_smul, ← e, one_smul]; simp
-      exact sub_eq_zero.mp ((smul_eq_zero.mp this).resolve_right ha0)
-  have hm : ζ ^ orderOf r = 1 := (hpow _).mpr (pow_orderOf_eq_one r)
-  by_contra! h3
-  interval_cases hk : orderOf r
-  · -- order four
-    have hζ2 : ζ ^ 2 ≠ 1 := fun h => by
-      have := orderOf_dvd_of_pow_eq_one ((hpow 2).mp h)
-      rw [hk] at this; norm_num at this
-    have hsq : ζ ^ 2 = -1 := by
-      have : (ζ ^ 2 - 1) * (ζ ^ 2 + 1) = 0 := by linear_combination hm
-      exact eq_neg_of_add_eq_zero_left ((mul_eq_zero.mp this).resolve_left (sub_ne_zero.mpr hζ2))
-    have hre : ζ.re = 0 := by
-      have h1 := congrArg Complex.re hsq
-      have h2 := congrArg Complex.im hsq
-      simp only [sq, Complex.mul_re, Complex.mul_im, Complex.neg_re, Complex.one_re,
-        Complex.neg_im, Complex.one_im] at h1 h2
-      nlinarith [sq_nonneg ζ.re, sq_nonneg ζ.im]
-    exact false_of_isQRoot_re_eq_zero hG hV hGJ hrG hq hre
-  · exact false_of_isQRoot_pow_five hG hV hGJ hrG hq hm hζ1
 
 end SymplecticReflectionGroup

@@ -213,18 +213,21 @@ theorem symm_comm {r : V ≃ₗᵢ[ℂ] V} (hr : ∀ x, J (r x) = r (J x)) (x : 
     J (r.symm x) = r.symm (J x) :=
   r.injective (by rw [← hr]; simp)
 
-/-- **Order three on one line.** Two reflections with eigenvalue `ζ`, `Re ζ = -1/2`, whose roots
-`a, b` lie on one quaternionic line with `|⟪J a, b⟫|² = 2/3` cannot lie in a finite group acting
-primitively on `V` with `dim_ℂ V > 2`: the product `p q` acts on the line as an element of `SU(2)`
-with trace `1`, which is not a root of `tracePoly`. -/
-theorem false_of_line [FiniteDimensional ℂ V] {G : Subgroup (V ≃ₗᵢ[ℂ] V)} [Finite G]
+/-- **Two reflections with roots on one line.** Let `p, q` be reflections with the same eigenvalue
+`ζ` and roots `a, b` on one quaternionic line, in a finite group acting primitively on `V` with
+`dim_ℂ V > 2`. Then `p q` acts on the line as an element of `SU(2)` with trace
+`τ = 2 ((2 (Re ζ)² - 1)(1 - y) + y)`, `y = |⟪J a, b⟫|²`, and fixes its orthogonal complement, so
+`τ` is a root of `tracePoly` (`tracePoly_eq_zero_of_add_inv`). -/
+theorem tracePoly_line [FiniteDimensional ℂ V] {G : Subgroup (V ≃ₗᵢ[ℂ] V)} [Finite G]
     (hG : IsPrimitive (linMaps (G : Set (V ≃ₗᵢ[ℂ] V)))) (hV : 2 < finrank ℂ V)
     {p q : V ≃ₗᵢ[ℂ] V} (hp : p ∈ G) (hq : q ∈ G) (hpJ : ∀ x, J (p x) = p (J x))
     (hqJ : ∀ x, J (q x) = q (J x)) {a b : V} {ζ : ℂ} (hpa : IsQRoot J p a ζ)
-    (hqb : IsQRoot J q b ζ) (hζ : ζ.re = -1 / 2) (hc : qangle J a b = 1)
-    (hy : ‖⟪J a, b⟫_ℂ‖ ^ 2 = 2 / 3) : False := by
+    (hqb : IsQRoot J q b ζ) (hc : qangle J a b = 1) :
+    ComplexReflectionGroup.tracePoly
+      (2 * ((2 * ζ.re ^ 2 - 1) * (1 - ‖⟪J a, b⟫_ℂ‖ ^ 2) + ‖⟪J a, b⟫_ℂ‖ ^ 2)) = 0 := by
   have ha := hpa.1
   have hb := hqb.1
+  set y := ‖⟪J a, b⟫_ℂ‖ ^ 2 with hydef
   set u := p * q
   have hu : ∀ v, u v = p (q v) := fun v => rfl
   have huJ : ∀ x, J (u x) = u (J x) := fun x => by rw [hu, hu, hpJ, hqJ]
@@ -248,10 +251,10 @@ theorem false_of_line [FiniteDimensional ℂ V] {G : Subgroup (V ≃ₗᵢ[ℂ] 
     rw [h2, h1]
   have hkey := add_symm_of_line huJ ha hline
   -- the trace
-  have hx : ‖⟪a, b⟫_ℂ‖ ^ 2 = 1 / 3 := by
+  have hx : ‖⟪a, b⟫_ℂ‖ ^ 2 = 1 - y := by
     have : qangle J a b = ‖⟪a, b⟫_ℂ‖ ^ 2 + ‖⟪J a, b⟫_ℂ‖ ^ 2 := rfl
     linarith
-  have hτ : 2 * (⟪a, u a⟫_ℂ).re = 1 := by
+  have hτ : 2 * (⟪a, u a⟫_ℂ).re = 2 * ((2 * ζ.re ^ 2 - 1) * (1 - y) + y) := by
     have hζ' : ζ.re ^ 2 + ζ.im ^ 2 = 1 := by
       have := Complex.sq_norm ζ; rw [hpa.2.1, Complex.normSq_apply] at this; nlinarith
     have e1 : ⟪a, q a⟫_ℂ = 1 + (ζ - 1) * (Complex.normSq ⟪b, a⟫_ℂ : ℂ) +
@@ -260,16 +263,15 @@ theorem false_of_line [FiniteDimensional ℂ V] {G : Subgroup (V ≃ₗᵢ[ℂ] 
         inner_self_of_norm ha, ← Complex.mul_conj, ← Complex.mul_conj, ← inner_conj_symm a b,
         ← inner_conj_symm a (J b)]
       ring
-    have nx : Complex.normSq ⟪b, a⟫_ℂ = 1 / 3 := by
+    have nx : Complex.normSq ⟪b, a⟫_ℂ = 1 - y := by
       rw [← Complex.sq_norm, norm_inner_symm, hx]
-    have ny : Complex.normSq ⟪J b, a⟫_ℂ = 2 / 3 := by
-      rw [← Complex.sq_norm, inner_map_swap b a, norm_neg, hy]
+    have ny : Complex.normSq ⟪J b, a⟫_ℂ = y := by
+      rw [← Complex.sq_norm, inner_map_swap b a, norm_neg]
     rw [hu, hpa.inner_root, e1, nx, ny]
     simp only [Complex.mul_re, Complex.add_re, Complex.sub_re, Complex.one_re, Complex.ofReal_re,
       Complex.conj_re, Complex.add_im, Complex.sub_im, Complex.one_im, Complex.ofReal_im,
       Complex.conj_im, Complex.mul_im]
-    norm_num
-    nlinarith [hζ, hζ']
+    linear_combination (4 * y - 2) * hζ'
   rw [show (2 * (⟪a, u a⟫_ℂ).re : ℂ) = ((2 * (⟪a, u a⟫_ℂ).re : ℝ) : ℂ) by push_cast; ring,
     hτ] at hkey
   have hfix : ∀ v ∈ Uᗮ, u v = v := fun v hv => by
@@ -294,6 +296,20 @@ theorem false_of_line [FiniteDimensional ℂ V] {G : Subgroup (V ≃ₗᵢ[ℂ] 
     omega
   have h := tracePoly_eq_zero_of_add_inv hG (G.mul_mem hp hq) U hU0 hUV hfix hrange
     (fun v hv => hkey v hv)
+  rw [← ComplexReflectionGroup.ofReal_tracePoly] at h
+  exact_mod_cast h
+
+/-- **Order three on one line.** Two reflections with eigenvalue `ζ`, `Re ζ = -1/2`, whose roots
+`a, b` lie on one quaternionic line with `|⟪J a, b⟫|² = 2/3` cannot lie in a finite group acting
+primitively on `V` with `dim_ℂ V > 2`: by `tracePoly_line`, `1` would be a root of `tracePoly`. -/
+theorem false_of_line [FiniteDimensional ℂ V] {G : Subgroup (V ≃ₗᵢ[ℂ] V)} [Finite G]
+    (hG : IsPrimitive (linMaps (G : Set (V ≃ₗᵢ[ℂ] V)))) (hV : 2 < finrank ℂ V)
+    {p q : V ≃ₗᵢ[ℂ] V} (hp : p ∈ G) (hq : q ∈ G) (hpJ : ∀ x, J (p x) = p (J x))
+    (hqJ : ∀ x, J (q x) = q (J x)) {a b : V} {ζ : ℂ} (hpa : IsQRoot J p a ζ)
+    (hqb : IsQRoot J q b ζ) (hζ : ζ.re = -1 / 2) (hc : qangle J a b = 1)
+    (hy : ‖⟪J a, b⟫_ℂ‖ ^ 2 = 2 / 3) : False := by
+  have h := tracePoly_line hG hV hp hq hpJ hqJ hpa hqb hc
+  rw [hy, hζ] at h
   norm_num [ComplexReflectionGroup.tracePoly] at h
 
 /-- **Complex pairs of order three.** Two reflections with eigenvalue `ζ`, `Re ζ = -1/2`, and roots
@@ -627,25 +643,14 @@ theorem pull_real {x y x' y' : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y)
     have : y = 1 / 3 := by linarith
     subst x y; norm_num at h2
 
-/-- **Pairs of roots of order three.** Let `G` be a finite group of unitary maps commuting with
-`J` which acts primitively on `V` with `dim_ℂ V > 4`, and let `p, q ∈ G` have roots `a, b` and the
-same eigenvalue `ζ` with `Re ζ = -1/2`. Then `(|⟪a, b⟫|², |⟪J a, b⟫|²)` is one of `(0, 0)`,
-`(1/3, 0)`, `(0, 1/3)`, `(1/3, 1/3)`, `(1, 0)`, `(0, 1)`.
-
-Along the iterated conjugation the angle reaches `1/3` (`angle_eq`) unless it is `0` or `1`, and
-then the pair becomes `(1/3, 0)` or `(0, 1/3)` (`ycoord`). Going back, every preimage of an
-admissible pair is admissible or excluded by `false_of_complexPair`, `false_of_qpoint` or
-`false_of_line`. -/
-theorem pair_mem [FiniteDimensional ℂ V] {G : Subgroup (V ≃ₗᵢ[ℂ] V)} [Finite G]
-    (hG : IsPrimitive (linMaps (G : Set (V ≃ₗᵢ[ℂ] V)))) (hV : 4 < finrank ℂ V)
+/-- The common part of `pair_mem` and `pair_mem_weak`: for `dim_ℂ V > 2` the pair
+`(|⟪a, b⟫|², |⟪J a, b⟫|²)` is admissible, or it is complex (`x y = 0`) and `dim_ℂ V ≤ 4`. -/
+theorem pair_mem_aux [FiniteDimensional ℂ V] {G : Subgroup (V ≃ₗᵢ[ℂ] V)} [Finite G]
+    (hG : IsPrimitive (linMaps (G : Set (V ≃ₗᵢ[ℂ] V)))) (hV : 2 < finrank ℂ V)
     (hGJ : ∀ g ∈ G, ∀ x, J (g x) = g (J x)) {p q : V ≃ₗᵢ[ℂ] V} (hp : p ∈ G) (hq : q ∈ G)
     {a b : V} {ζ : ℂ} (hpa : IsQRoot J p a ζ) (hqb : IsQRoot J q b ζ) (hζ : ζ.re = -1 / 2) :
-    (‖⟪a, b⟫_ℂ‖ ^ 2 = 0 ∧ ‖⟪J a, b⟫_ℂ‖ ^ 2 = 0) ∨
-    (‖⟪a, b⟫_ℂ‖ ^ 2 = 1 / 3 ∧ ‖⟪J a, b⟫_ℂ‖ ^ 2 = 0) ∨
-    (‖⟪a, b⟫_ℂ‖ ^ 2 = 0 ∧ ‖⟪J a, b⟫_ℂ‖ ^ 2 = 1 / 3) ∨
-    (‖⟪a, b⟫_ℂ‖ ^ 2 = 1 / 3 ∧ ‖⟪J a, b⟫_ℂ‖ ^ 2 = 1 / 3) ∨
-    (‖⟪a, b⟫_ℂ‖ ^ 2 = 1 ∧ ‖⟪J a, b⟫_ℂ‖ ^ 2 = 0) ∨
-    (‖⟪a, b⟫_ℂ‖ ^ 2 = 0 ∧ ‖⟪J a, b⟫_ℂ‖ ^ 2 = 1) := by
+    OkR (‖⟪a, b⟫_ℂ‖ ^ 2) (‖⟪J a, b⟫_ℂ‖ ^ 2) ∨
+      (‖⟪a, b⟫_ℂ‖ ^ 2 * ‖⟪J a, b⟫_ℂ‖ ^ 2 = 0 ∧ ¬ 4 < finrank ℂ V) := by
   have hs := OrderFive.s_sq
   have hs2 := OrderFive.two_lt_s
   have hs3 := OrderFive.s_lt
@@ -681,17 +686,34 @@ theorem pair_mem [FiniteDimensional ℂ V] {G : Subgroup (V ≃ₗᵢ[ℂ] V)} [
     exact congrArg (fun v => ‖⟪a, v⟫_ℂ‖ ^ 2) (hper j)
   have hYper : ∀ j, Y (N + 1 + j) = Y (M + 1 + j) := fun j => by
     exact congrArg (fun v => ‖⟪J a, v⟫_ℂ‖ ^ 2) (hper j)
-  set Ok : ℕ → Prop := fun n => OkR (X n) (Y n) with hOk
+  set Ok : ℕ → Prop := fun n => OkR (X n) (Y n) ∨ (X n * Y n = 0 ∧ ¬ 4 < finrank ℂ V) with hOk
   -- going back
   have hpull : ∀ n, Ok (n + 1) → Ok n := by
     intro n h
-    rcases pull_real (hX0 n) (hY0 n) (hXrec n) (hYrec n) h with h' | h' | h' | h'
-    · exact h'
-    · exact (false_of_complexPair hG hV hp (hRG n) hpJ (hRJ n) hpa (hR n) hζ (Or.inl h')).elim
-    · exact (false_of_complexPair hG hV hp (hRG n) hpJ (hRJ n) hpa (hR n) hζ (Or.inr h')).elim
-    · exact (false_of_qpoint hGJ hp (hRG n) hpa (hR n) hζ h'.1 h'.2).elim
+    rcases h with h | ⟨h, hd⟩
+    · rcases pull_real (hX0 n) (hY0 n) (hXrec n) (hYrec n) h with h' | h' | h' | h'
+      · exact Or.inl h'
+      · by_cases hd : 4 < finrank ℂ V
+        · exact (false_of_complexPair hG hd hp (hRG n) hpJ (hRJ n) hpa (hR n) hζ
+            (Or.inl h')).elim
+        · exact Or.inr ⟨by rw [h'.2, mul_zero], hd⟩
+      · by_cases hd : 4 < finrank ℂ V
+        · exact (false_of_complexPair hG hd hp (hRG n) hpJ (hRJ n) hpa (hR n) hζ
+            (Or.inr h')).elim
+        · exact Or.inr ⟨by rw [h'.1, zero_mul], hd⟩
+      · exact (false_of_qpoint hGJ hp (hRG n) hpa (hR n) hζ h'.1 h'.2).elim
+    · rcases mul_eq_zero.mp h with h | h
+      · -- `X (n + 1) = 0` forces `(X n, Y n) = (1/3, 1/3)`
+        rw [hXrec] at h
+        have e1 : 1 - 3 / 2 * (X n + Y n) = 0 := by
+          nlinarith [sq_nonneg (X n - Y n), sq_nonneg (1 - 3 / 2 * (X n + Y n))]
+        have e2 : X n - Y n = 0 := by
+          nlinarith [sq_nonneg (X n - Y n), sq_nonneg (1 - 3 / 2 * (X n + Y n))]
+        exact Or.inl (Or.inr (Or.inr (Or.inr (Or.inl ⟨by linarith, by linarith⟩))))
+      · rw [hYrec] at h
+        exact Or.inr ⟨by linarith, hd⟩
   -- some pair is admissible
-  have hex : ∃ n, Ok n := by
+  have hex : ∃ n, OkR (X n) (Y n) := by
     by_cases h0 : X 0 + Y 0 = 0
     · exact ⟨0, Or.inl ⟨by linarith [hX0 0, hY0 0], by linarith [hX0 0, hY0 0]⟩⟩
     by_cases h1 : X 0 + Y 0 = 1
@@ -735,7 +757,41 @@ theorem pair_mem [FiniteDimensional ℂ V] {G : Subgroup (V ≃ₗᵢ[ℂ] V)} [
         · have := hcm 0; simp only [Z, add_zero] at h this; linarith
         · simpa [Z] using h
   obtain ⟨n, hn⟩ := hex
-  exact of_pull (P := Ok) hpull n hn
+  exact of_pull (P := Ok) hpull n (Or.inl hn)
+
+
+/-- **Pairs of roots of order three.** Let `G` be a finite group of unitary maps commuting with
+`J` which acts primitively on `V` with `dim_ℂ V > 4`, and let `p, q ∈ G` have roots `a, b` and the
+same eigenvalue `ζ` with `Re ζ = -1/2`. Then `(|⟪a, b⟫|², |⟪J a, b⟫|²)` is one of `(0, 0)`,
+`(1/3, 0)`, `(0, 1/3)`, `(1/3, 1/3)`, `(1, 0)`, `(0, 1)`.
+
+Along the iterated conjugation the angle reaches `1/3` (`angle_eq`) unless it is `0` or `1`, and
+then the pair becomes `(1/3, 0)` or `(0, 1/3)` (`ycoord`). Going back, every preimage of an
+admissible pair is admissible or excluded by `false_of_complexPair`, `false_of_qpoint` or
+`false_of_line`. -/
+theorem pair_mem [FiniteDimensional ℂ V] {G : Subgroup (V ≃ₗᵢ[ℂ] V)} [Finite G]
+    (hG : IsPrimitive (linMaps (G : Set (V ≃ₗᵢ[ℂ] V)))) (hV : 4 < finrank ℂ V)
+    (hGJ : ∀ g ∈ G, ∀ x, J (g x) = g (J x)) {p q : V ≃ₗᵢ[ℂ] V} (hp : p ∈ G) (hq : q ∈ G)
+    {a b : V} {ζ : ℂ} (hpa : IsQRoot J p a ζ) (hqb : IsQRoot J q b ζ) (hζ : ζ.re = -1 / 2) :
+    (‖⟪a, b⟫_ℂ‖ ^ 2 = 0 ∧ ‖⟪J a, b⟫_ℂ‖ ^ 2 = 0) ∨
+    (‖⟪a, b⟫_ℂ‖ ^ 2 = 1 / 3 ∧ ‖⟪J a, b⟫_ℂ‖ ^ 2 = 0) ∨
+    (‖⟪a, b⟫_ℂ‖ ^ 2 = 0 ∧ ‖⟪J a, b⟫_ℂ‖ ^ 2 = 1 / 3) ∨
+    (‖⟪a, b⟫_ℂ‖ ^ 2 = 1 / 3 ∧ ‖⟪J a, b⟫_ℂ‖ ^ 2 = 1 / 3) ∨
+    (‖⟪a, b⟫_ℂ‖ ^ 2 = 1 ∧ ‖⟪J a, b⟫_ℂ‖ ^ 2 = 0) ∨
+    (‖⟪a, b⟫_ℂ‖ ^ 2 = 0 ∧ ‖⟪J a, b⟫_ℂ‖ ^ 2 = 1) := by
+  rcases pair_mem_aux hG (by omega) hGJ hp hq hpa hqb hζ with h | ⟨-, h⟩
+  · exact h
+  · exact absurd hV h
+
+/-- **Pairs of roots of order three in any dimension `> 2`.** Under the hypotheses of `pair_mem`
+with `dim_ℂ V > 2` instead of `dim_ℂ V > 4`, the pair `(x, y) = (|⟪a, b⟫|², |⟪J a, b⟫|²)` is
+admissible (`OkR`) or complex, `x y = 0`. -/
+theorem pair_mem_weak [FiniteDimensional ℂ V] {G : Subgroup (V ≃ₗᵢ[ℂ] V)} [Finite G]
+    (hG : IsPrimitive (linMaps (G : Set (V ≃ₗᵢ[ℂ] V)))) (hV : 2 < finrank ℂ V)
+    (hGJ : ∀ g ∈ G, ∀ x, J (g x) = g (J x)) {p q : V ≃ₗᵢ[ℂ] V} (hp : p ∈ G) (hq : q ∈ G)
+    {a b : V} {ζ : ℂ} (hpa : IsQRoot J p a ζ) (hqb : IsQRoot J q b ζ) (hζ : ζ.re = -1 / 2) :
+    OkR (‖⟪a, b⟫_ℂ‖ ^ 2) (‖⟪J a, b⟫_ℂ‖ ^ 2) ∨ ‖⟪a, b⟫_ℂ‖ ^ 2 * ‖⟪J a, b⟫_ℂ‖ ^ 2 = 0 :=
+  (pair_mem_aux hG hV hGJ hp hq hpa hqb hζ).imp_right And.left
 
 end OrderThree
 

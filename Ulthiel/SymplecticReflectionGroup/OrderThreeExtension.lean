@@ -1,6 +1,6 @@
 module
 
-public import Ulthiel.SymplecticReflectionGroup.OrderThreeLines
+public import Ulthiel.SymplecticReflectionGroup.OrderFiveLines
 
 /-!
 # No reflections of order three in dimension greater than four
@@ -399,7 +399,7 @@ theorem false_of_isQRoot [FiniteDimensional ℂ V] {G : Subgroup (V ≃ₗᵢ[�
     (hGJ : ∀ g ∈ G, ∀ x, J (g x) = g (J x)) {p : V ≃ₗᵢ[ℂ] V} (hp : p ∈ G) {a : V} {ζ : ℂ}
     (hpa : IsQRoot J p a ζ) (hζ : ζ.re = -1 / 2) : False := by
   classical
-  obtain ⟨x, hx, y, hy, hxy, hJxy⟩ := exists_pair_third_third hG hV hGJ hp hpa hζ
+  obtain ⟨x, hx, y, hy, hxy, hJxy⟩ := exists_pair_third_third hG (by omega) hGJ hp hpa hζ
   have hxR := hx
   obtain ⟨q, hq, hqx⟩ := hx
   set R := roots J G ζ with hR
