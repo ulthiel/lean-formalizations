@@ -93,6 +93,8 @@ public import Ulthiel.SymplecticReflectionGroup.AxisPrimitive
 public import Ulthiel.SymplecticReflectionGroup.AxisComponents
 public import Ulthiel.SymplecticReflectionGroup.AxisLines
 public import Ulthiel.SymplecticReflectionGroup.AxisRoots
+public import Ulthiel.SymplecticReflectionGroup.AxisKernel
+public import Ulthiel.SymplecticReflectionGroup.AxisDFive
 public import Ulthiel.SymplecticReflectionGroup.OrderThreeExtension
 public import Ulthiel.SymplecticReflectionGroup.ThreeSystemsComplex
 public import Ulthiel.SymplecticReflectionGroup.ThreeSystemsPrimitive
