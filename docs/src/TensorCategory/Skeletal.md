@@ -5,9 +5,9 @@ tensor product. A split semisimple such category with finitely many simple objec
 linear algebra [tambara1998tensor; Section 2](@cite): by the multiplicities of the simple objects
 in tensor products of simple objects, and by the matrices of the associativity constraint in bases
 of the morphism spaces between them. This page defines these data, extracts them from a category,
-shows that they satisfy the pentagon equation and are unique up to a change of bases, and builds a
-monoidal category from such data. That a category is equivalent to the category built from its
-data is not formalized.
+shows that they satisfy the pentagon equation and are unique up to a change of bases, builds a
+monoidal category from such data, and shows that the category is monoidally equivalent to the
+category built from its data.
 
 ## The data
 
@@ -186,14 +186,49 @@ five morphisms of the axiom are $1\otimes M_i$ with matrices $M_i$ made from F-m
 entries of $M_3M_2M_1$ and $M_5M_4$ are the two sides of the pentagon equation. The triangle axiom
 holds because $F^{a1c}_d$ is trivial.
 
+## The equivalence
+
+Let $\mathcal C$ be as in the theorem on split semisimple categories, and let $D$ be the skeletal
+data of the fusion basis normalized at the unit. The functor $\Phi$ from the category of $D$ to
+$\mathcal C$ sends $V$ to the biproduct $\bigoplus_c X_c^{\oplus V_c}$ and a family of matrices to
+the morphism with these entries. The tensor structure
+$\Phi(V)\otimes\Phi(W)\to\Phi(V\otimes W)$ maps the summand $X_a\otimes X_b$ indexed by
+$(v,w)\in V_a\times W_b$ to the summands $X_c$ indexed by $(v,w,\mu)$ by the projections $p_\mu$;
+its inverse is given by the inclusions $s_\mu$.
+
+**Theorem.** $\Phi$ is a $K$-linear monoidal equivalence.
+
+```lean-decl
+TensorCategory.skeletalFunctor
+TensorCategory.skeletalFunctor_monoidal
+TensorCategory.skeletalFunctor_linear
+TensorCategory.skeletalFunctor_isEquivalence
+TensorCategory.skeletalEquivalence
+```
+
+$\Phi$ is fully faithful because $\operatorname{End}(X_c)=K$ and $\operatorname{Hom}(X_c,X_d)=0$
+for $c\neq d$, and essentially surjective because every object is a finite direct sum of the
+$X_c$. A morphism out of $(X_a\otimes X_b)\otimes X_c$ is determined by its composites with the
+left trees $X_d\to(X_a\otimes X_b)\otimes X_c$. On these, both sides of the coherence of the tensor
+structure with the associativity constraints reduce to the coefficients of the associativity
+constraint in the right trees, which are the entries of the F-matrices. The coherence with the unit constraints is the normalization at the
+unit. More generally, the functor and its monoidal structure exist for every fusion basis
+normalized at the unit.
+
+```lean-decl
+TensorCategory.FusionBasis.functor
+TensorCategory.FusionBasis.coreMonoidal
+TensorCategory.FusionBasis.fullyFaithful
+```
+
 ```result
 source: tambara1998tensor
 item: Section 2
 status: formalized with changes
 
 A split semisimple tensor category gives triangular spaces with tetrahedral transformations
-satisfying the pentagon equation, and such data define a monoidal category. That the category is
-equivalent to the one built from its data is not formalized.
+satisfying the pentagon equation; such data define a monoidal category, and the category is
+monoidally equivalent to the one built from its data.
 ```
 
 Tambara and Yamagami work with the spaces $\operatorname{Hom}(X_a\otimes X_b,X_c)$ and the linear
