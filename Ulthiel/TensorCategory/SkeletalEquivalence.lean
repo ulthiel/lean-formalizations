@@ -571,6 +571,84 @@ end FusionBasis
 
 end General
 
+section GivenBasis
+
+/-! ### Equivalence for a given fusion basis -/
+
+open SimpleClass
+
+attribute [local instance] Abelian.hasFiniteBiproducts
+
+variable {K : Type w} [Field K] {C : Type uC} [Category.{v} C] [Abelian C] [Linear K C]
+  [MonoidalCategory C] [MonoidalPreadditive C] [MonoidalLinear K C]
+  [IsSemisimple C] [HasFinitelyManySimples C]
+  {ι : Type u} [Fintype ι] [DecidableEq ι]
+  {X : ι → C} {N : ι → ι → ι → ℕ} (B : FusionBasis K X N) (o : ι)
+
+namespace FusionBasis
+
+/-- If every simple object is isomorphic to some `X_i`, the functor of a fusion basis is
+essentially surjective. -/
+theorem functor_essSurj [(B.data o).IsMonoidal]
+    (hX : ∀ S : C, Simple S → ∃ i, Nonempty (S ≅ X i)) : (B.functor o).EssSurj where
+  mem_essImage Y := by
+    classical
+    let D := Decomp.choose Y
+    let j : SimpleClass C → ι := fun i => (hX i.rep inferInstance).choose
+    let θ : ∀ i, i.rep ≅ X (j i) := fun i => (hX i.rep inferInstance).choose_spec.some
+    let L := Σ i : SimpleClass C, D.ι i
+    let e := Fintype.equivFin L
+    let a : Fin (Fintype.card L) → ι := fun m => j (e.symm m).1
+    let V : (B.data o).Cat := ⟨fun c => ULift.{u} {m // a m = c}⟩
+    let incl : ∀ c, V.V c → (X c ⟶ Y) := fun c v =>
+      eqToHom (congrArg X v.down.2.symm) ≫ (θ _).inv ≫ D.v _ (e.symm v.down.1).2
+    let proj : ∀ c, V.V c → (Y ⟶ X c) := fun c v =>
+      D.u _ (e.symm v.down.1).2 ≫ (θ _).hom ≫ eqToHom (congrArg X v.down.2)
+    have key : ∀ p p' : L, p ≠ p' → D.v p.1 p.2 ≫ D.u p'.1 p'.2 = 0 := by
+      rintro ⟨i, x⟩ ⟨i', y⟩ h
+      by_cases hi : i = i'
+      · subst hi
+        have hxy : x ≠ y := fun hxy => h (by rw [hxy])
+        simpa [hxy] using D.v_u i x y
+      · exact D.v_comp_eq_zero hi x _
+    refine ⟨V, ⟨B.isoOfDecomp V incl proj (fun c v w => ?_) ?_⟩⟩
+    · obtain ⟨⟨m, hm⟩⟩ := v
+      obtain ⟨⟨m', hm'⟩⟩ := w
+      simp only [incl, proj, Category.assoc]
+      by_cases hmm : m = m'
+      · subst hmm
+        rw [← Category.assoc (D.v _ _), D.v_u, ite_eq_left rfl, Category.id_comp,
+          Iso.inv_hom_id_assoc]
+        simp
+      · have hne : (⟨⟨m, hm⟩⟩ : V.V c) ≠ ⟨⟨m', hm'⟩⟩ := fun h => hmm (by
+          simpa using congrArg (fun t : V.V c => t.down.1) h)
+        rw [ite_eq_right_iff.mpr (fun h => absurd h hne), ← Category.assoc (D.v _ _), key _ _ (e.symm.injective.ne hmm), zero_comp,
+          comp_zero, comp_zero]
+    · have hs : ∀ c (v : V.V c), proj c v ≫ incl c v =
+          D.u _ (e.symm v.down.1).2 ≫ D.v _ (e.symm v.down.1).2 := by
+        intro c v
+        simp [proj, incl]
+      simp only [hs]
+      rw [← D.sum_eq, ← Fintype.sum_sigma (fun p : L => D.u p.1 p.2 ≫ D.v p.1 p.2),
+        ← Equiv.sum_comp e.symm, ← Fintype.sum_fiberwise a]
+      exact Finset.sum_congr rfl fun c _ =>
+        Fintype.sum_equiv Equiv.ulift _ _ fun _ => rfl
+
+/-- Let `C` be semisimple with finitely many simple objects, and let every simple object be
+isomorphic to some `X_i`. Then the functor from the category of skeletal data of a fusion basis
+to `C` is an equivalence. For a basis normalized at the unit it is monoidal
+(`FusionBasis.monoidal`), so it is a monoidal equivalence. -/
+theorem functor_isEquivalence [(B.data o).IsMonoidal]
+    (hX : ∀ S : C, Simple S → ∃ i, Nonempty (S ≅ X i)) : (B.functor o).IsEquivalence :=
+  haveI := (B.fullyFaithful o).full
+  haveI := (B.fullyFaithful o).faithful
+  haveI := B.functor_essSurj o hX
+  { }
+
+end FusionBasis
+
+end GivenBasis
+
 section Existence
 
 open SimpleClass FusionBasis SkeletalData

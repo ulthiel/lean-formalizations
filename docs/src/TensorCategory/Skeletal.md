@@ -225,12 +225,15 @@ left trees $X_d\to(X_a\otimes X_b)\otimes X_c$. On these, both sides of the cohe
 structure with the associativity constraints reduce to the coefficients of the associativity
 constraint in the right trees, which are the entries of the F-matrices. The coherence with the unit constraints is the normalization at the
 unit. More generally, the functor and its monoidal structure exist for every fusion basis
-normalized at the unit.
+normalized at the unit. The functor is fully faithful, and it is an equivalence if every simple
+object of $\mathcal C$ is isomorphic to some $X_i$: a decomposition of an object into simple
+objects becomes one into the $X_i$.
 
 ```lean-decl
 TensorCategory.FusionBasis.functor
 TensorCategory.FusionBasis.coreMonoidal
 TensorCategory.FusionBasis.fullyFaithful
+TensorCategory.FusionBasis.functor_isEquivalence
 ```
 
 ```result
@@ -646,4 +649,41 @@ item: Eq. (2.59)
 status: formalized
 
 Braiding with the vacuum is trivial: $R^{1b}_b=R^{a1}_a=1$.
+```
+
+## Checking skeletal data
+
+The theorems above give two checks by finite computations; TensorCategories.jl implements them as
+`certify`.
+
+**Skeletal data.** If skeletal data satisfy the pentagon equation, have invertible F-matrices, are
+normalized at the unit and are rigid, their category is a fusion category. Nonzero P-symbols that
+satisfy the pivotal equations for all entries are those of exactly one pivotal structure, and
+R-symbols defining a braiding give a braiding.
+
+**A skeleton of a category.** Let $\mathcal C$ be semisimple with finitely many simple objects, let
+$X_i$ be objects with scalar endomorphisms and $\operatorname{Hom}(X_i,X_j)=0$ for $i\neq j$, such
+that every simple object is isomorphic to some $X_i$, and let $s_\mu$, $p_\mu$ be a fusion basis on
+the $X_i$ normalized at the unit. If its F-matrices are the F-matrices of skeletal data $D$, the
+functor of the basis is a monoidal equivalence from the category of $D$ to $\mathcal C$. If
+$\mathcal C$ is braided and the R-matrices of the basis are the R-symbols of $D$, the equivalence is
+braided. If $\mathcal C$ is rigid and pivotal, the P-symbols of its pivotal structure in this basis
+are $p_a=\varphi_a\dim X_a$. If the category of $D$ carries the pivotal structure with these
+P-symbols, the equivalence preserves left traces: $\operatorname{tr}(\Phi(f))=\operatorname{tr}(f)$
+for every endomorphism $f$.
+
+The trace of $f$ is the sum of its diagonal entries $f_c[v,v]$ weighted by $\dim X_c$, on both sides,
+and $\dim X_c=p_c/\varphi_c$ on both sides because the two bases have the same F-matrices.
+
+```lean-decl
+TensorCategory.SkeletalData.IsMonoidal
+TensorCategory.SkeletalData.IsRigid
+TensorCategory.SkeletalData.Cat.isFusion
+TensorCategory.SkeletalData.Cat.pivotalEquiv
+TensorCategory.SkeletalData.Cat.braided
+TensorCategory.FusionBasis.functor_isEquivalence
+TensorCategory.FusionBasis.monoidal
+TensorCategory.FusionBasis.functorBraided
+TensorCategory.FusionBasis.leftDim_eq
+TensorCategory.FusionBasis.leftTrace_functor_map
 ```

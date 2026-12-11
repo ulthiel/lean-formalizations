@@ -1497,4 +1497,99 @@ theorem isSpherical_iff (hD : D.IsRigid) :
 
 end SkeletalData.Cat
 
+/-! ### The equivalence preserves traces -/
+
+namespace FusionBasis
+
+open SkeletalData.Cat
+
+section Traces
+
+universe uC vC
+
+variable {K : Type w} [Field K] {C : Type uC} [Category.{vC} C] [Preadditive C] [Linear K C]
+  [MonoidalCategory C] [MonoidalPreadditive C] [MonoidalLinear K C] [RightRigidCategory C]
+  [PivotalCategory C]
+  {ι : Type u} [Fintype ι] [DecidableEq ι] {X : ι → C} {N : ι → ι → ι → ℕ}
+  (B : FusionBasis K X N)
+
+/-- The left trace of an endomorphism of an object decomposed into the `X_c`. -/
+theorem leftTrace_eq_sum {Y : C} {T : ι → Type*} [∀ c, Fintype (T c)]
+    (i : ∀ c, T c → (X c ⟶ Y)) (q : ∀ c, T c → (Y ⟶ X c))
+    (hsum : ∑ c, ∑ t, q c t ≫ i c t = 𝟙 Y) (g : Y ⟶ Y) :
+    leftTrace g = ∑ c, ∑ t, B.scal (i c t ≫ g ≫ q c t) • leftDim C (X c) := by
+  conv_lhs => rw [← Category.id_comp g, ← hsum]
+  rw [Preadditive.sum_comp, leftTrace_sum']
+  refine Finset.sum_congr rfl fun c _ => ?_
+  rw [Preadditive.sum_comp, leftTrace_sum']
+  refine Finset.sum_congr rfl fun t _ => ?_
+  rw [Category.assoc, leftTrace_comp, Category.assoc]
+  conv_lhs => rw [← B.scal_smul_id (i c t ≫ g ≫ q c t)]
+  rw [leftTrace_smul', leftDim]
+
+variable [HasFiniteBiproducts C] {o : ι} {ε : X o ≅ 𝟙_ C} (hD : (B.data o).IsRigid)
+  (hB : B.IsNormalized ε) [(B.data o).IsMonoidal]
+
+include hB in
+/-- The basis of the category of skeletal data of `B` has the same entry `[F^{aa'a}_a]_{11}`. -/
+theorem phiL_catBasis (a : ι) :
+    letI := rigidCategory hD
+    (catBasis (B.data o)).phiL (unitIso _) (catBasis_isRigid hD) a = B.phiL ε hD a := by
+  let := rigidCategory hD
+  have hd : B.dualL hD a = (catBasis (B.data o)).dualL (catBasis_isRigid hD) a :=
+    eq_dualL_of_N (catBasis_isRigid hD) catBasis_isNormalized
+      (by change N a _ o ≠ 0; rw [B.N_dualL hD a]; exact one_ne_zero)
+  have key : ∀ d, d = B.dualL hD a → ∀ (α : Fin (N a d o)) (β : Fin (N o a a))
+      (μ : Fin (N d a o)) (ν : Fin (N a o a)),
+      (catBasis (B.data o)).Fmat a d a a ⟨o, α, β⟩ ⟨o, μ, ν⟩ = B.phiL ε hD a := by
+    intro d hd α β μ ν
+    subst hd
+    rw [catBasis_Fmat]
+    change B.Fmat _ _ _ _ _ _ = _
+    rw [fin_eq_of_card_one (B.N_dualL hD a) α (B.iL hD a),
+      fin_eq_of_card_one (by simp [B.N_left ε]) β (B.uL ε a),
+      fin_eq_of_card_one (B.N_dualL' hD a) μ (B.iR hD a),
+      fin_eq_of_card_one (by simp [B.N_right ε]) ν (B.uR ε a)]
+    rfl
+  exact key _ hd.symm _ _ _ _
+
+include hB in
+/-- **The equivalence preserves traces.** Give the category of skeletal data of a normalized basis
+`B` a pivotal structure whose P-symbols are those of the pivotal structure of `C` in `B`. Then the
+functor to `C` preserves left traces: if `tr(f) = r` then `tr(Φ(f)) = r`. -/
+theorem leftTrace_functor_map :
+    letI := rigidCategory hD
+    ∀ [PivotalCategory (B.data o).Cat],
+      (∀ a, pSymbol (catBasis_isRigid hD) catBasis_isNormalized a = pSymbol hD hB a) →
+      ∀ {V : (B.data o).Cat} (f : V ⟶ V) (r : K), leftTrace f = r • 𝟙 (𝟙_ _) →
+        leftTrace ((B.functor o).map f) = r • 𝟙 (𝟙_ C) := by
+  let := rigidCategory hD
+  intro _ hp V f r hr
+  set s : ι → K := fun c => pSymbol hD hB c / B.phiL ε hD c
+  have hcat := (catBasis (B.data o)).leftTrace_eq_sum (Y := V) (T := V.V) (fun c v => pick V c v)
+    (fun c v => unpick V c v) (sum_unpick_pick V) f
+  have hC := B.leftTrace_eq_sum (Y := B.obj V) (T := V.V) (B.incl V) (B.proj V)
+    (B.sum_proj_incl V) (B.map f)
+  have hs1 : ∀ c (v : V.V c), (catBasis (B.data o)).scal (pick V c v ≫ f ≫ unpick V c v) =
+      f.mat c v v := by
+    intro c v
+    rw [← Category.assoc, pick_comp, Preadditive.sum_comp]
+    simp [pick_unpick]
+  have hs2 : ∀ c (v : V.V c), B.scal (B.incl V c v ≫ B.map f ≫ B.proj V c v) = f.mat c v v := by
+    intro c v
+    rw [incl_map_proj, scal_smul_one]
+  have hd1 : ∀ c, leftDim (B.data o).Cat (simple (B.data o) c) = s c • 𝟙 (𝟙_ _) := by
+    intro c
+    rw [leftDim_eq (catBasis_isRigid hD) catBasis_isNormalized c, hp c, phiL_catBasis B hD hB c]
+  have hd2 : ∀ c, leftDim C (X c) = s c • 𝟙 (𝟙_ C) := fun c => leftDim_eq hD hB c
+  simp only [hs1, hd1, smul_smul, ← Finset.sum_smul] at hcat
+  simp only [hs2, hd2, smul_smul, ← Finset.sum_smul] at hC
+  have hr' := eq_of_smul_id_unit (catBasis (B.data o)) (unitIso _) (hr.symm.trans hcat)
+  change leftTrace (B.map f) = _
+  rw [hC, hr']
+
+end Traces
+
+end FusionBasis
+
 end TensorCategory

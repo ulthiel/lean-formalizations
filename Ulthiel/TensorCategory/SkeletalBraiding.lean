@@ -267,6 +267,17 @@ theorem μ_braiding (V W : (B.data o).Cat) :
       ← Category.assoc, s_braiding]
     simp only [Preadditive.sum_comp, Linear.smul_comp, s_incl_tensor_μhom]
 
+/-- For a basis normalized at the unit, the functor to `C` is braided, for the braiding of the
+category of skeletal data given by the R-matrices of the basis. -/
+@[instance_reducible]
+def functorBraided {ε : X o ≅ 𝟙_ C} (hB : B.IsNormalized ε) :
+    letI := B.monoidal o ε hB
+    letI := Cat.braided (D := B.data o) B.Rmat (B.Rmat_isBraiding o)
+    (B.functor o).Braided :=
+  letI := B.monoidal o ε hB
+  letI := Cat.braided (D := B.data o) B.Rmat (B.Rmat_isBraiding o)
+  { braided := fun V W => B.μ_braiding V W }
+
 end Functor
 
 end FusionBasis
