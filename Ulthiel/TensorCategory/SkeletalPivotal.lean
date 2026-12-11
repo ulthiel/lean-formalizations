@@ -45,8 +45,8 @@ and computes the change of `[F^{aa'a}_a]_{11}`.
 
 ## References
 
-* [V] G. Vercleyen, *On low-rank multiplicity-free fusion categories*, PhD thesis, University of
-  Amsterdam, 2024, arXiv:2405.20075.
+* [V] G. Vercleyen, *On low-rank multiplicity-free fusion categories*, PhD thesis, Maynooth
+  University, 2024, arXiv:2405.20075.
 * [EGNO] P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor categories*, AMS, 2015.
 * [FG] J. Fuchs, T. Grøsfjeld, *Tetrahedral symmetry of 6j-symbols in fusion categories*,
   J. Pure Appl. Algebra 227 (2023) 107112.

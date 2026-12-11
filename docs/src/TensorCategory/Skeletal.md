@@ -10,8 +10,8 @@ monoidal category from such data, and shows that the category is monoidally equi
 category built from its data. Two such categories are then monoidally equivalent if and only if
 their data agree up to a renaming of the labels and a change of bases, and a category is rigid if
 and only if its data satisfy a condition on the F-matrices; the category built from such data is
-then a fusion category. The last section does the same for braidings. Pivotal structures, and
-with them twists and modular data, are not treated.
+then a fusion category. The last two sections describe pivotal structures by P-symbols and
+braidings by R-symbols. Twists and modular data are not treated.
 
 ## The data
 
@@ -338,6 +338,169 @@ with some inclusion $\delta_c\to Y$ of an index of $Y$ is a nonzero scalar, so $
 epimorphism. Every object is the direct sum of copies of the $\delta_c$, one for each index, so
 every simple object is isomorphic to some $\delta_c$. The duals of the objects of rigid data are
 built from the pairings on the $\delta_c$ given by the F-matrices, and from direct sums of them.
+
+## Pivotal structures
+
+Let $B$ be a fusion basis normalized at the unit whose skeletal data are rigid, and let $a'$ be the
+dual label of $a$. The spaces $\operatorname{Hom}(X_1,X_a\otimes X_{a'})$ and
+$\operatorname{Hom}(X_{a'}\otimes X_a,X_1)$ are one-dimensional; their basis vectors carry the
+index $1$. Write
+
+```math
+\varphi_a=F^{aa'a}_a[(1,1,1),(1,1,1)],\qquad \varphi'_a=F^{a'aa'}_{a'}[(1,1,1),(1,1,1)].
+```
+
+As in the previous section, the coevaluation $s^{aa'}_1/\varphi_a$ and the evaluation $p^{a'a}_1$
+form an exact pairing of $X_a$ and $X_{a'}$, and $s^{a'a}_1/\varphi'_a$ and $p^{aa'}_1$ one of
+$X_{a'}$ and $X_a$. The first pairing identifies $X_{a'}$ with $X_a^*$, the second $X_a$ with
+$X_{a'}^*$, and together they give an isomorphism $\kappa_a\colon X_a\to X_a^{**}$. For a pivotal
+structure $a_X\colon X\to X^{**}$ [EGNO; Definition 4.7.7](@cite), the *P-symbol* $p_a\in K$ is
+defined by $a_{X_a}=p_a\kappa_a$. For labels $a,b,c$ and $\alpha,\beta\in\{1,\dots,N_{ab}^c\}$ let
+
+```math
+M^{ab}_c[\alpha,\beta]=\sum_{\mu,\kappa}F^{abc'}_1[(c,\alpha,1),(a',\mu,1)]\,
+F^{bc'a}_1[(a',\mu,1),(b',\kappa,1)]\,F^{c'ab}_1[(b',\kappa,1),(c,\beta,1)],
+```
+
+the sum over $\mu\in\{1,\dots,N_{bc'}^{a'}\}$ and $\kappa\in\{1,\dots,N_{c'a}^{b'}\}$.
+
+**Theorem.** Let $\mathcal C$ be rigid and $B$ as above.
+
+1. The matrix $M^{ab}_c$ satisfies
+   $\dfrac{\varphi_a\varphi_b\varphi'_c}{\varphi_c\varphi'_a\varphi'_b}\,(M^{ab}_c)^2=1$.
+2. Let $\mathcal C$ be pivotal. Its P-symbols are nonzero and satisfy the *pivotal equations*
+   ```math
+   \frac{p_c}{p_ap_b}\,\delta_{\alpha\beta}=M^{ab}_c[\alpha,\beta]
+   ```
+   for all $a,b,c,\alpha,\beta$. Moreover $p_1=1$, $p_{a'}=p_a^{-1}$, and the dimension of $X_a$ is
+   $p_a/\varphi_a$.
+3. If every object of $\mathcal C$ is a finite direct sum of the $X_a$, taking P-symbols is a
+   bijection from the pivotal structures on $\mathcal C$ to the families $(p_a)$ of nonzero
+   elements of $K$ that satisfy the pivotal equations. This holds in particular for the category of
+   rigid skeletal data.
+
+```lean-decl
+TensorCategory.kappa
+TensorCategory.FusionBasis.phiL
+TensorCategory.FusionBasis.phiR
+TensorCategory.FusionBasis.Fsum
+TensorCategory.FusionBasis.Fsum_sq
+TensorCategory.FusionBasis.pSymbol
+TensorCategory.FusionBasis.pSymbol_eq_vercleyen
+TensorCategory.FusionBasis.pSymbol_unit
+TensorCategory.FusionBasis.pSymbol_dualL
+TensorCategory.FusionBasis.leftDim_eq
+TensorCategory.FusionBasis.pivotalEquiv
+TensorCategory.SkeletalData.Cat.pivotalEquiv
+```
+
+The double dual maps $\operatorname{Hom}(X_c,X_a\otimes X_b)$ to itself, after the identifications
+by the $\kappa$. Bending the legs of a vertex $s^{ab}_c$ with the cups and caps of the basis
+rotates it; three rotations bring it back, and the coefficients of the three rotations are the
+F-entries in $M^{ab}_c$. The double dual therefore has the matrix
+$\frac{\varphi_a\varphi_b\varphi'_c}{\varphi_c\varphi'_a\varphi'_b}M^{ab}_c$. Its square is the
+identity: closing $p\,s$ for $s\colon X_c\to X_a\otimes X_b$ and $p\colon X_a\otimes X_b\to X_c$
+on the left and on the right gives scalars, which can be computed by closing one tensor factor at a
+time, and the closures are cyclic up to the double dual. This is the argument of
+[fuchs2023tetrahedral; Lemma 3.7](@cite); it proves 1 and needs no pivotal structure. For 2,
+naturality of $a$ and $a_{X\otimes Y}=a_X\otimes a_Y$ show that the double dual acts on
+$\operatorname{Hom}(X_c,X_a\otimes X_b)$ as the scalar $\lambda=p_ap_b/p_c$. Its matrix is
+therefore $\lambda$ times the identity, and 1 gives $M^{ab}_c=\lambda^{-1}$ times the identity,
+which are the pivotal equations. Those at
+$(1,1,1)$ and at $(a,a',1)$ have $M=1$ and give $p_1=1$ and $p_ap_{a'}=1$. The dimension is the
+trace of $p_a\kappa_a$, computed with the pairing above. For 3, a family $(p_a)$ defines $p_a\kappa_a$
+on $X_a$; this extends to all objects through their decompositions, naturally because
+$\operatorname{Hom}(X_a,X_b)=0$ for $a\ne b$. Compatibility with the tensor product reduces to
+vertices $X_c\to X_a\otimes X_b$, where it is the pivotal equation. A pivotal structure is
+determined by its components on the $X_a$.
+
+```result
+source: vercleyen2024low
+item: Definition 2.2.1, Eq. (2.17)
+sort: 2.2.1.17
+status: formalized
+
+The pivotal coefficients of a pivotal fusion category satisfy the pivotal equations.
+```
+
+```result
+source: vercleyen2024low
+item: Definition 2.2.1, Eqs. (2.15), (2.16)
+sort: 2.2.1.15
+status: formalized
+
+$p_1=1$ and $p_{a^*}=p_a^{-1}$.
+```
+
+```result
+source: vercleyen2024low
+item: Definition 2.2.1, Eq. (2.18)
+sort: 2.2.1.18
+status: formalized
+
+The quantum dimension $d_a=p_a/[F^{aa^*a}_a]_{11}$ is the dimension of $X_a$.
+```
+
+```result
+source: fuchs2023tetrahedral
+item: Lemma 3.7 (ii)
+status: formalized with changes
+
+The double dual on $\operatorname{Hom}(X_c,X_a\otimes X_b)$ is an involution, up to a factor
+given by entries of F-matrices.
+```
+
+Vercleyen works over $\mathbb C$, requires $p_a\in U(1)$, and takes $p_1=1$ and $p_{a'}=p_a^{-1}$
+as axioms; here they follow from the pivotal equations. He states the pivotal equations for the
+diagonal entries $\alpha=\beta$. Part 2 shows that the off-diagonal entries of $M^{ab}_c$ vanish as
+well, and part 3 uses the equations for all entries; without multiplicities there is no
+difference. Fuchs and Grøsfjeld prove the analogue of 1 for their matrix (3.40), which is built
+from entries of F-matrices and of their inverses; Lean checks it for $M^{ab}_c$.
+
+**Theorem.** Let $\mathcal C$ be pivotal, with every object a finite direct sum of the $X_a$, and
+$B$ as above.
+
+1. The pivotal structure is spherical, that is, $\dim X=\dim X^*$ for every object $X$
+   [EGNO; Definition 4.7.14](@cite), if and only if $p_a/\varphi_a=p_{a'}/\varphi_{a'}$ for every
+   label $a$, if and only if $p_a^2=\varphi_a/\varphi'_a$ for every label $a$.
+2. Let $u$ be a gauge transformation such that the changed basis is again normalized at the unit.
+   For the changed basis, the P-symbols of the same pivotal structure are
+   $p_a\,u^{aa'}_1/u^{a'a}_1$.
+
+```lean-decl
+TensorCategory.FusionBasis.isSpherical_iff
+TensorCategory.FusionBasis.isSpherical_iff_sq
+TensorCategory.SkeletalData.Cat.isSpherical_iff
+TensorCategory.FusionBasis.pSymbol_rebase
+```
+
+For 1, $X_a^*\cong X_{a'}$, and the dimension is additive over decompositions, so it suffices to
+compare $\dim X_a=p_a/\varphi_a$ with $\dim X_{a'}=p_{a'}/\varphi_{a'}$. By part 2 of the previous
+theorem and $\varphi_{a'}=\varphi'_a$, this is $p_a^2=\varphi_a/\varphi'_a$. For 2, $p_a/\varphi_a$
+is the dimension of $X_a$ and does not depend on the basis, and the gauge transformation multiplies
+$\varphi_a$ by $u^{aa'}_1/u^{a'a}_1$: the factors $u^{1a}_a$ and $u^{a1}_a$ agree, as in the proof
+of the classification.
+
+```result
+source: vercleyen2024low
+item: Definition 2.2.1, sphericality
+sort: 2.2.1.19
+status: formalized
+
+A pivotal structure is spherical if and only if $d_a=d_{a^*}$ for all labels.
+```
+
+```result
+source: vercleyen2024low
+item: Eq. (2.19)
+sort: 2.2.1.20
+status: formalized
+
+A gauge transformation multiplies $p_a$ by $[G^{aa^*}_1]_{11}/[G^{a^*a}_1]_{11}$.
+```
+
+Vercleyen obtains Eq. (2.19) from the requirement that quantum dimensions are invariant under gauge
+transformations; part 2 proves it.
 
 ## Braidings
 
