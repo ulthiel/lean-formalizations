@@ -1259,6 +1259,9 @@ $P(\pi D_5\pi^{-1})$, $P(A_5)$ and $P(S_5)$ with $\pi=(2\,4\,3)$, and those of $
 $\gamma^m$ in place of $\gamma$ in the second family, generate $O_3$. The rows $S_1$, $S_2$, $S_3$,
 $Q$, $U$, $R$, $T$, $O_1$ (corrected), $O_2$, $P_1$, $P_2$, $P_3$ and $O_3$ (corrected) have $36$,
 $72$, $180$, $63$, $165$, $315$, $180$, $10$, $20$, $10$, $10$, $40$ and $30$ lines, as listed.
+For $R$ and $T$ the group $K_a=\{\lambda\in U_1(\mathbb H) : a\lambda\in Wa\}$ of 1.7 is a binary
+icosahedral group, as listed, for the root $a$ that is the first base vector in the
+coordinates of the system.
 
 *Proof sketch.* The frames are explicit: $f$ itself for $S_2$, $S_3$; $(cf_\nu)$ with a unit
 complex $c$ for $Q$; $(if_\nu)$ for $R$; for $T$ the frame with $f_3,f_4$ exchanged and all vectors
@@ -1275,6 +1278,14 @@ For $R$ this needs the rigidity of $\alpha=(1-i-j-\sqrt5k)/2$: if $x\alpha y=\al
 $x,y\in Q_8$, then $x=y=\pm1$. For $T$ the elements $\pm p$ of $I$ give the same proper and
 improper vectors, so each of these families has $|I|/2=60$ lines.
 
+In our coordinates $K_a$ is the group of units $\lambda$ with $\lambda a\in Wa$; it is finite. For
+$T$, the reflections in three roots multiply $a$ by $-x^2$ for every $x$ in the binary icosahedral
+group $I'$ of the system. A finite group containing all $-x^2$ contains two generators of $I'$,
+one of order $10$, whose squares do not commute; so it has order $120$ and equals $I'$. For $R$, pairs of
+reflections multiply $a$ by $i$, $j$ and by $2\bar r w r$ for $w\in Q_8$, where $r$ is the entry
+$(\sqrt5+i+j+k)/4$ of $R$; the elements $i\cdot2\bar rjr$ and $j\cdot2\bar rir$ have order $5$ and do
+not commute, so $K_a$ is neither cyclic nor dicyclic, has order $120$, and is conjugate to $I$.
+
 ```lean-decl
 SymplecticReflectionGroup.reflClosure_cohenS1
 SymplecticReflectionGroup.reflClosure_cohenR
@@ -1284,6 +1295,8 @@ SymplecticReflectionGroup.OrderThree.reflClosure_cohenO3
 SymplecticReflectionGroup.ncard_qline_cohenR
 SymplecticReflectionGroup.ncard_qline_cohenT
 SymplecticReflectionGroup.ncard_qline_cohenO1
+SymplecticReflectionGroup.unitStab_rSet
+SymplecticReflectionGroup.unitStab_tSet
 ```
 
 ```result
@@ -1337,7 +1350,7 @@ item: Table II (R)
 status: formalized with changes
 sort: 9.6
 
-Root lines of R: in a suitable frame their reflections generate the group of the coordinate system R, and there are 315 lines; K is not formalized.
+Root lines of R: in a suitable frame their reflections generate the group of the coordinate system R, there are 315 lines, and K = I.
 ```
 
 ```result
@@ -1346,7 +1359,7 @@ item: Table II (T)
 status: formalized with changes
 sort: 9.7
 
-Root lines of T (with n = 4): in a suitable frame their reflections generate the group of the coordinate system T, and there are 180 lines; K is not formalized.
+Root lines of T (with n = 4): in a suitable frame their reflections generate the group of the coordinate system T, there are 180 lines, and K = I.
 ```
 
 ```result
