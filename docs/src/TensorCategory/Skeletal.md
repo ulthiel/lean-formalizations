@@ -4,9 +4,10 @@ Let $K$ be a field and let $\mathcal C$ be a $K$-linear abelian monoidal categor
 tensor product. A split semisimple such category with finitely many simple objects is described by
 linear algebra [tambara1998tensor; Section 2](@cite): by the multiplicities of the simple objects
 in tensor products of simple objects, and by the matrices of the associativity constraint in bases
-of the morphism spaces between them. This page defines these data, extracts them from a category
-and shows that they satisfy the pentagon equation and are unique up to a change of bases. The
-reconstruction of a category from the data is not formalized.
+of the morphism spaces between them. This page defines these data, extracts them from a category,
+shows that they satisfy the pentagon equation and are unique up to a change of bases, and builds a
+monoidal category from such data. That a category is equivalent to the category built from its
+data is not formalized.
 
 ## The data
 
@@ -148,16 +149,56 @@ TensorCategory.skeletalData_spec
 The morphisms $s_\mu$ and $p_\mu$ are the inclusions and projections of a decomposition of
 $X_a\otimes X_b$ into simple objects. Rigidity is not needed.
 
+## The category of skeletal data
+
+Let the skeletal data satisfy the pentagon equation, have invertible F-matrices and be normalized
+at the unit. Their category has as objects the families $V=(V_c)_{c\in I}$ of finite sets; $V$
+stands for $\bigoplus_cK^{V_c}\otimes X_c$. A morphism $V\to W$ is a family of matrices
+$f_c\in K^{W_c\times V_c}$, and composition is the product of matrices. The tensor product is
+
+```math
+(V\otimes W)_c=\coprod_{a,b\in I}V_a\times W_b\times\{1,\dots,N_{ab}^c\},
+```
+
+and $(f\otimes g)_c$ is block diagonal with the blocks $f_a\otimes g_b\otimes1$. The indices of
+$(U\otimes V)\otimes W$ at $d$ are the tuples of labels $a,b,c$, elements of $U_a\times V_b\times W_c$
+and a left path, those of $U\otimes(V\otimes W)$ the same with a right path. In these indices the
+associativity constraint has the matrix $1\otimes(F^{abc}_d)^{\mathsf T}$, that is, it maps the left
+path $u$ to $\sum_vF^{abc}_d[u,v]\,v$. The unit object has one index at the unit label, and the
+unit constraints are the identifications of the indices given by $N_{1b}^c=N_{b1}^c=\delta_{bc}$.
+
+**Theorem.** This is a $K$-linear monoidal category with bilinear tensor product.
+
+```lean-decl
+TensorCategory.SkeletalData.IsMonoidal
+TensorCategory.SkeletalData.Cat
+TensorCategory.SkeletalData.Cat.tensorObj
+TensorCategory.SkeletalData.Cat.assocMat
+TensorCategory.SkeletalData.Cat.instMonoidalCategory
+TensorCategory.SkeletalData.Cat.instMonoidalLinear
+```
+
+The axioms are identities of matrices. Functoriality of the tensor product is that of Kronecker
+products. For the pentagon axiom, the indices of the five bracketings of $W\otimes X\otimes Y\otimes Z$
+are brought into a common normal form: labels $a,b,c,d$, elements of
+$W_a\times X_b\times Y_c\times Z_d$, and a path through a tree with four leaves. In this form the
+five morphisms of the axiom are $1\otimes M_i$ with matrices $M_i$ made from F-matrices, and the
+entries of $M_3M_2M_1$ and $M_5M_4$ are the two sides of the pentagon equation. The triangle axiom
+holds because $F^{a1c}_d$ is trivial.
+
 ```result
 source: tambara1998tensor
 item: Section 2
 status: formalized with changes
 
 A split semisimple tensor category gives triangular spaces with tetrahedral transformations
-satisfying the pentagon equation. The reconstruction of the category from
-these data is not formalized.
+satisfying the pentagon equation, and such data define a monoidal category. That the category is
+equivalent to the one built from its data is not formalized.
 ```
 
 Tambara and Yamagami work with the spaces $\operatorname{Hom}(X_a\otimes X_b,X_c)$ and the linear
 maps between them induced by the associativity constraint, without choosing bases, and they also
 record the unit constraints. Here the unit constraints are fixed by the normalization at the unit.
+The objects of their category are families of finite-dimensional vector spaces
+[tambara1998tensor; pp. 696–697](@cite); here they are families of finite sets, that is, of vector
+spaces with a basis.

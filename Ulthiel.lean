@@ -178,6 +178,7 @@ public import Ulthiel.TensorCategory.ScalarExtensionModular
 public import Ulthiel.TensorCategory.ScalarExtensionPivotal
 public import Ulthiel.TensorCategory.ScalarExtensionRegular
 public import Ulthiel.TensorCategory.SkeletalBasis
+public import Ulthiel.TensorCategory.SkeletalCategory
 public import Ulthiel.TensorCategory.SkeletalData
 public import Ulthiel.TensorCategory.SplitMono
 public import Ulthiel.TensorCategory.Unitary
