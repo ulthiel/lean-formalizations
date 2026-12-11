@@ -669,11 +669,13 @@ functor of the basis is a monoidal equivalence from the category of $D$ to $\mat
 $\mathcal C$ is braided and the R-matrices of the basis are the R-symbols of $D$, the equivalence is
 braided. If $\mathcal C$ is rigid and pivotal, the P-symbols of its pivotal structure in this basis
 are $p_a=\varphi_a\dim X_a$. If the category of $D$ carries the pivotal structure with these
-P-symbols, the equivalence preserves left traces: $\operatorname{tr}(\Phi(f))=\operatorname{tr}(f)$
-for every endomorphism $f$.
+P-symbols, the equivalence is a pivotal functor (see [Pivotal functors](@ref)); in particular it
+preserves left traces.
 
-The trace of $f$ is the sum of its diagonal entries $f_c[v,v]$ weighted by $\dim X_c$, on both sides,
-and $\dim X_c=p_c/\varphi_c$ on both sides because the two bases have the same F-matrices.
+The trace of an endomorphism $f$ is the sum of its diagonal entries $f_c[v,v]$ weighted by
+$\dim X_c$, on both sides, and $\dim X_c=p_c/\varphi_c$ on both sides because the two bases have the
+same F-matrices. So the equivalence preserves traces, in particular the dimensions of the simple
+objects, which are nonzero. The dimension criterion for pivotal functors applies.
 
 ```lean-decl
 TensorCategory.SkeletalData.IsMonoidal
@@ -686,4 +688,5 @@ TensorCategory.FusionBasis.monoidal
 TensorCategory.FusionBasis.functorBraided
 TensorCategory.FusionBasis.leftDim_eq
 TensorCategory.FusionBasis.leftTrace_functor_map
+TensorCategory.FusionBasis.functor_isPivotalFunctor
 ```

@@ -199,6 +199,7 @@ public import Ulthiel.TensorCategory.Modular
 public import Ulthiel.TensorCategory.Multiplicity
 public import Ulthiel.TensorCategory.PartialTrace
 public import Ulthiel.TensorCategory.Pivotal
+public import Ulthiel.TensorCategory.PivotalFunctor
 public import Ulthiel.TensorCategory.PivotalFusion
 public import Ulthiel.TensorCategory.Ribbon
 public import Ulthiel.TensorCategory.RibbonSimple

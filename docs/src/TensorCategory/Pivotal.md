@@ -132,6 +132,59 @@ $\operatorname{Tr}^L(\operatorname{id}_{X\otimes Y})$ need not vanish. If
 $\operatorname{End}(\mathbf 1)=k$, the statement holds; this is part 2 of the proposition on traces.
 ```
 
+## Pivotal functors
+
+Let $F\colon\mathcal C\to\mathcal D$ be a monoidal functor between rigid monoidal categories. It
+maps the evaluation and coevaluation of $X$ to an evaluation and a coevaluation between $F(X)$ and
+$F(X^*)$, so there is a unique isomorphism $\tilde\xi_X\colon F(X^*)\to F(X)^*$ compatible with
+the evaluations. It is natural in $X$ and is called the duality transformation of $F$
+[ng2007higher; Section 1](@cite). If $\mathcal C$ and $\mathcal D$ are pivotal, $F$ *preserves the
+pivotal structure*, or is *pivotal*, if
+
+$$\tilde\xi_{X^*}\circ F(a_X)=(\tilde\xi_X)^*\circ a_{F(X)}\qquad\text{for all }X.$$
+
+Every monoidal functor preserves traces up to the duality transformation: for
+$b\colon X\to X^{**}$,
+
+$$F(\operatorname{Tr}(b))=\operatorname{Tr}\big((\tilde\xi_X^{-1})^*\circ\tilde\xi_{X^*}\circ F(b)\big),$$
+
+where $F(\operatorname{Tr}(b))$ is read in $\operatorname{End}(\mathbf 1)$ through the unit
+isomorphism of $F$ [ng2007higher; Lemma 6.1](@cite). Hence pivotal functors preserve left traces.
+
+Conversely, let $F$ be additive and let $\mathcal C$ be semisimple. If for every simple object $S$
+the object $F(S)$ has scalar endomorphisms and nonzero dimension, and $F(\dim S)=\dim F(S)$, then
+$F$ is pivotal. The composite $(\tilde\xi_X^{-1})^*\circ\tilde\xi_{X^*}\circ F(a_X)$ is natural in
+$X$, so it suffices to compare it with $a_{F(X)}$ on simple objects. There it is
+$c\,a_{F(S)}$ for a scalar $c$, and by the trace formula $c\dim F(S)=F(\dim S)=\dim F(S)$, so
+$c=1$. This is the argument of [ng2007higher; Corollary 6.2](@cite), where it is applied to the
+canonical pivotal structures of pseudo-unitary categories.
+
+```lean-decl
+TensorCategory.mapExactPairing
+TensorCategory.dualityIso
+TensorCategory.IsPivotalFunctor
+TensorCategory.map_qtrace
+TensorCategory.IsPivotalFunctorAt.map_leftTrace
+TensorCategory.isPivotalFunctorAt_of_leftDim
+TensorCategory.isPivotalFunctorAt_of_decomp
+```
+
+```result
+source: ng2007higher
+item: Section 1
+status: formalized
+
+The duality transformation of a monoidal functor, and monoidal functors preserving the pivotal structure.
+```
+
+```result
+source: ng2007higher
+item: Lemma 6.1
+status: formalized
+
+Monoidal functors preserve traces up to the duality transformation.
+```
+
 ## Pivotal fusion categories
 
 Let $\mathcal C$ be a pivotal fusion category over a field $k$. Then

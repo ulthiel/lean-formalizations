@@ -7,6 +7,7 @@ module
 
 public import Ulthiel.TensorCategory.SkeletalFusion
 public import Ulthiel.TensorCategory.Pivotal
+public import Ulthiel.TensorCategory.PivotalFunctor
 
 /-!
 # Pivotal structures of skeletal data
@@ -1587,6 +1588,40 @@ theorem leftTrace_functor_map :
   have hr' := eq_of_smul_id_unit (catBasis (B.data o)) (unitIso _) (hr.symm.trans hcat)
   change leftTrace (B.map f) = _
   rw [hC, hr']
+
+include hB in
+/-- **The equivalence is pivotal.** Give the category of skeletal data of a normalized basis `B` a
+pivotal structure whose P-symbols are those of the pivotal structure of `C` in `B`. Then the
+functor to `C` is a pivotal functor. -/
+theorem functor_isPivotalFunctor :
+    letI := rigidCategory hD
+    ∀ [PivotalCategory (B.data o).Cat],
+      (∀ a, pSymbol (catBasis_isRigid hD) catBasis_isNormalized a = pSymbol hD hB a) →
+      letI := B.monoidal o ε hB
+      IsPivotalFunctor (B.functor o) := by
+  let := rigidCategory hD
+  intro _ hp
+  let := B.monoidal o ε hB
+  intro V
+  refine isPivotalFunctorAt_of_decomp _ (fun c v => pick V c v) (fun c v => unpick V c v)
+    (sum_unpick_pick V) fun c => ?_
+  set s : K := pSymbol hD hB c / B.phiL ε hD c
+  have hd1 : leftDim (B.data o).Cat (simple (B.data o) c) = s • 𝟙 (𝟙_ _) := by
+    rw [leftDim_eq (catBasis_isRigid hD) catBasis_isNormalized c, hp c, phiL_catBasis B hD hB c]
+  have hd2 : leftDim C ((B.functor o).obj (simple (B.data o) c)) = s • 𝟙 (𝟙_ C) := by
+    have := leftTrace_functor_map B hD hB hp (𝟙 (simple (B.data o) c)) s hd1
+    rwa [CategoryTheory.Functor.map_id] at this
+  refine isPivotalFunctorAt_of_leftDim (K := K) _ (fun g => ?_) ?_ ?_
+  · obtain ⟨h, rfl⟩ := (B.fullyFaithful o).map_surjective g
+    refine ⟨(catBasis (B.data o)).scal h, ?_⟩
+    conv_lhs => rw [← (catBasis (B.data o)).scal_smul_id h]
+    rw [Functor.Linear.map_smul, CategoryTheory.Functor.map_id]
+  · rw [hd2]
+    intro h0
+    have hs : s ≠ 0 := div_ne_zero (pSymbol_ne_zero hD hB c) (B.phiL_ne_zero ε hD c)
+    exact hs (eq_of_smul_id_unit B ε (h0.trans (zero_smul K _).symm))
+  · rw [hd1, hd2, Functor.Linear.map_smul, CategoryTheory.Functor.map_id, Linear.smul_comp, Linear.comp_smul,
+      Category.id_comp, Functor.Monoidal.ε_η]
 
 end Traces
 
