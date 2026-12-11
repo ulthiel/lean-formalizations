@@ -27,6 +27,7 @@ makedocs(
         assets = ["assets/logo.css"],
         repolink = REPO,
         prettyurls = !("local" in ARGS),
+        size_threshold = 300 * 2^10,
         footer = nothing,
         inventory_version = "",
         mathengine = MathJax3(Dict(

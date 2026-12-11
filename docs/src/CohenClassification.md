@@ -1348,6 +1348,20 @@ thirty edges $u_k-u_l$ of the simplex for $O_3$. For $O_1$ and $O_2$ the axes ar
 $\pm\frac13(e_0+2\sqrt2\,\delta^lj\bar\gamma^m)$, and already the signs of their coordinates are
 pairwise different.
 
+**Theorem.** The root systems $S_1$, $S_2$, $S_3$, $Q$, $U$, $R$ and $T$ have $36$, $72$, $180$,
+$63$, $165$, $315$ and $180$ lines, as listed in Table II.
+
+*Proof sketch.* Each count lists explicit representatives: every root line is the line of a
+representative, every representative spans a root line, and different representatives span
+different lines. Two vectors of one line have the same vanishing coordinates and proportional
+squared moduli of coordinates, and they are equal if they agree in a nonzero coordinate; these
+invariants separate the representatives. For $R$ the family $(p,q,r\alpha)$ needs the rigidity of
+$\alpha$: if $x\alpha y=\alpha$ with $x,y\in Q_8$, then $x=y=\pm1$. For $T$ the elements $p$ and
+$-p$ of $I$ give the same proper and the same improper vector, and no other element does, so each
+of these families has $|I|/2=60$ lines. The $60$ real lines are disjoint from them: for a real
+vector $x$ and a quaternion $t$ the products $(x_it)\overline{(x_jt)}$ are real, whereas the first
+two coordinates of a proper or improper vector have a product that is not real.
+
 ```lean-decl
 SymplecticReflectionGroup.cconj_cohenRefl
 SymplecticReflectionGroup.cohenS2
@@ -1382,6 +1396,13 @@ SymplecticReflectionGroup.ncard_qline_cohenP3
 SymplecticReflectionGroup.ncard_qline_cohenO3
 SymplecticReflectionGroup.ncard_qline_cohenO1
 SymplecticReflectionGroup.ncard_qline_cohenO2
+SymplecticReflectionGroup.ncard_qline_cohenS1
+SymplecticReflectionGroup.ncard_qline_cohenS2
+SymplecticReflectionGroup.ncard_qline_cohenS3
+SymplecticReflectionGroup.ncard_qline_cohenQ
+SymplecticReflectionGroup.ncard_qline_cohenU
+SymplecticReflectionGroup.ncard_qline_cohenR
+SymplecticReflectionGroup.ncard_qline_cohenT
 ```
 
 ```result
@@ -1390,7 +1411,7 @@ item: Table II (Q)
 status: formalized with changes
 sort: 9.1
 
-Root lines of Q: in a suitable frame their reflections generate the group of the coordinate system Q; the number of lines and K are not formalized.
+Root lines of Q: in a suitable frame their reflections generate the group of the coordinate system Q, and there are 63 lines; K is not formalized.
 ```
 
 ```result
@@ -1399,7 +1420,7 @@ item: Table II (S₂)
 status: formalized with changes
 sort: 9.2
 
-Root lines of S₂: they are the lines of the coordinate system S₂, whose group they generate; K is not formalized.
+Root lines of S₂: they are the lines of the coordinate system S₂, whose group they generate, and there are 72 lines; K is not formalized.
 ```
 
 ```result
@@ -1408,7 +1429,7 @@ item: Table II (S₃)
 status: formalized with changes
 sort: 9.3
 
-Root lines of S₃: they are the lines of the coordinate system S₃, whose group they generate; K is not formalized.
+Root lines of S₃: they are the lines of the coordinate system S₃, whose group they generate, and there are 180 lines; K is not formalized.
 ```
 
 ```result
@@ -1417,7 +1438,7 @@ item: Table II (S₁)
 status: formalized with changes
 sort: 9.4
 
-Root lines of S₁: in a suitable frame their reflections generate the group of the coordinate system S₁; the number of lines and K are not formalized.
+Root lines of S₁: in a suitable frame their reflections generate the group of the coordinate system S₁, and there are 36 lines; K is not formalized.
 ```
 
 ```result
@@ -1426,7 +1447,7 @@ item: Table II (U)
 status: formalized with changes
 sort: 9.5
 
-Root lines of U: in a suitable frame their reflections generate the group of the coordinate system U; the number of lines and K are not formalized.
+Root lines of U: in a suitable frame their reflections generate the group of the coordinate system U, and there are 165 lines; K is not formalized.
 ```
 
 ```result
@@ -1435,7 +1456,7 @@ item: Table II (R)
 status: formalized with changes
 sort: 9.6
 
-Root lines of R: in a suitable frame their reflections generate the group of the coordinate system R; the number of lines and K are not formalized.
+Root lines of R: in a suitable frame their reflections generate the group of the coordinate system R, and there are 315 lines; K is not formalized.
 ```
 
 ```result
@@ -1444,7 +1465,7 @@ item: Table II (T)
 status: formalized with changes
 sort: 9.7
 
-Root lines of T (with n = 4): in a suitable frame their reflections generate the group of the coordinate system T; the number of lines and K are not formalized.
+Root lines of T (with n = 4): in a suitable frame their reflections generate the group of the coordinate system T, and there are 180 lines; K is not formalized.
 ```
 
 ```result
