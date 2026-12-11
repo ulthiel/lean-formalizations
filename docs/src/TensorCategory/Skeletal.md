@@ -9,8 +9,9 @@ shows that they satisfy the pentagon equation and are unique up to a change of b
 monoidal category from such data, and shows that the category is monoidally equivalent to the
 category built from its data. Two such categories are then monoidally equivalent if and only if
 their data agree up to a renaming of the labels and a change of bases, and a category is rigid if
-and only if its data satisfy a condition on the F-matrices. The last section does the same for
-braidings.
+and only if its data satisfy a condition on the F-matrices; the category built from such data is
+then a fusion category. The last section does the same for braidings. Pivotal structures, and
+with them twists and modular data, are not treated.
 
 ## The data
 
@@ -294,17 +295,24 @@ $d_a=|[F^{a\bar aa}_a]_{11}|^{-1}$ of [bonderson2007nonabelian; p. 13, Eq. (2.11
 
 **Theorem.**
 
-1. The category of rigid skeletal data as in the theorem on the category of skeletal data is rigid.
-2. A category $\mathcal C$ as in the theorem on split semisimple categories is rigid if and only if
+1. A category $\mathcal C$ as in the theorem on split semisimple categories is rigid if and only if
    its skeletal data are rigid.
+2. The category of skeletal data as in the theorem on the category of skeletal data is abelian and
+   split semisimple, with simple unit, finitely many simple objects and finite-dimensional
+   morphism spaces. It is rigid if and only if the data are rigid, and it is then a fusion
+   category.
 
 ```lean-decl
 TensorCategory.SkeletalData.IsRigid
 TensorCategory.FusionBasis.IsNormalized.zigzag_eq
+TensorCategory.FusionBasis.IsNormalized.isRigid
+TensorCategory.nonempty_rigidCategory_iff
 TensorCategory.exactPairingOfSum
 TensorCategory.SkeletalData.Cat.rigidCategory
-TensorCategory.skeletalData_isRigid
-TensorCategory.nonempty_rigidCategory_iff
+TensorCategory.SkeletalData.Cat.abelian
+TensorCategory.SkeletalData.Cat.simple_simple
+TensorCategory.SkeletalData.Cat.nonempty_rigidCategory_iff
+TensorCategory.SkeletalData.Cat.isFusion
 ```
 
 For a fusion basis normalized at the unit, the composite
@@ -312,14 +320,24 @@ $\rho_{X_a}(1\otimes p^{a'a}_1)\,\alpha\,(s^{aa'}_1\otimes1)\lambda_{X_a}^{-1}$,
 identification $X_1\cong\mathbf 1$, is the entry of $F^{aa'a}_a$ at the unit labels times the
 identity. If this entry is nonzero, dividing $s^{aa'}_1$ by it gives a coevaluation and an
 evaluation that satisfy one zigzag identity. The other zigzag composite is a scalar, and the two
-scalars agree because both give the same morphism after composing with the evaluation. For 1,
-these pairings on the objects $\delta_c$ and their direct sums give the duals of all objects. For
-2, an exact pairing of $X_a$ and $X_{a'}\cong X_a^*$ makes
+scalars agree because both give the same morphism after composing with the evaluation. For
+rigid data this gives exact pairings of $X_a$ and $X_{a'}$. Conversely, an exact pairing of $X_a$ and
+$X_{a'}\cong X_a^*$ makes
 $\operatorname{Hom}(\mathbf 1,X_a\otimes X_{a'})$ and
 $\operatorname{Hom}(X_{a'}\otimes X_a,\mathbf 1)$ one-dimensional,
 spanned by the coevaluation and the evaluation. The entry of the F-matrix is then a product of two
 nonzero scalars. The pairing of $X_{a'}$ and $X_a$ comes from $X_a\cong X_a^{**}$, which holds
-because $\operatorname{Hom}(X_a\otimes X_a^*,\mathbf 1)\neq0$.
+because $\operatorname{Hom}(X_a\otimes X_a^*,\mathbf 1)\neq0$. This proves 1, and the same
+argument applies to the category of skeletal data once it is known to be abelian with the
+simple objects $\delta_c$.
+
+For 2, sending $V$ to the family of vector spaces $K^{V_c}$ is an equivalence with the category of
+$I$-indexed families of finite-dimensional vector spaces, so the category of skeletal data is
+abelian. The object $\delta_c$ is simple: a nonzero monomorphism $f\colon Y\to\delta_c$ composed
+with some inclusion $\delta_c\to Y$ of an index of $Y$ is a nonzero scalar, so $f$ is a split
+epimorphism. Every object is the direct sum of copies of the $\delta_c$, one for each index, so
+every simple object is isomorphic to some $\delta_c$. The duals of the objects of rigid data are
+built from the pairings on the $\delta_c$ given by the F-matrices, and from direct sums of them.
 
 ## Braidings
 
@@ -424,7 +442,8 @@ As for the pentagon axiom, the indices of the six bracketings in the hexagon axi
 a common normal form, in which the six morphisms are block matrices of F- and R-symbols; the two
 sides of the axiom are then the two sides of the hexagon equation. The inverse braiding is given by
 the reverse R-symbols, and the second hexagon axiom is the first one for the reverse R-symbols,
-inverted. That $\Phi$ is braided is the definition of the R-symbols.
+inverted. That $\Phi$ is braided is the definition of the R-symbols. For rigid data, the category
+of skeletal data with this braiding is thus a braided fusion category.
 
 Skeletal data with R-symbols $R$ on $I$ and $R'$ on $I'$ are *equivalent* if, for some bijection
 $\sigma\colon I'\to I$, the same gauge transformation turns the data relabeled by $\sigma$ into

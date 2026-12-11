@@ -357,6 +357,38 @@ def rigidCategory (hD : D.IsRigid) : RigidCategory D.Cat :=
 
 end SkeletalData.Cat
 
+/-! ### Rigid categories with a fusion basis -/
+
+section RigidBasis
+
+variable {K : Type*} [Field K] {C : Type*} [Category C] [Abelian C] [Linear K C]
+  [MonoidalCategory C] [MonoidalPreadditive C] [MonoidalLinear K C] [RigidCategory C]
+  {ι : Type*} [Fintype ι] [DecidableEq ι] {X : ι → C} {N : ι → ι → ι → ℕ}
+  {B : FusionBasis K X N} {o : ι} {ε : X o ≅ 𝟙_ C}
+
+/-- In a rigid category, the skeletal data of a fusion basis normalized at the unit are rigid if
+the objects `X_i` are simple and every simple object is isomorphic to one of them. -/
+theorem FusionBasis.IsNormalized.isRigid (hB : B.IsNormalized ε) [∀ i, Simple (X i)]
+    (hX : ∀ (Y : C) [Simple Y], ∃ c, Nonempty (Y ≅ X c)) : (B.data o).IsRigid := by
+  intro a
+  obtain ⟨a', ⟨e0⟩⟩ := hX (X a)ᘁ
+  let e1 : X a' ≅ (X a)ᘁ := e0.symm
+  let : ExactPairing (X a) (X a') := exactPairingCongr (Iso.refl _) e1
+  obtain ⟨hN1, hF1⟩ := hB.of_exactPairing a a'
+  -- a nonzero morphism `X_a ⊗ X_a* → 𝟙` gives an isomorphism `X_a ≅ X_a**`
+  let q : X a ⊗ (X a)ᘁ ⟶ 𝟙_ C :=
+    X a ◁ e1.inv ≫ B.p a a' o ⟨0, by rw [hN1]; exact one_pos⟩ ≫ ε.hom
+  have hq : q ≠ 0 := fun h => B.p_ne_zero _ _ _ _ (by
+    simpa [q] using congrArg (fun g => X a ◁ e1.hom ≫ g ≫ ε.inv) h)
+  let f := tensorRightHomLinearEquiv K (X a) (X a)ᘁ ((X a)ᘁ)ᘁ (𝟙_ C) q ≫ (λ_ _).hom
+  have hf : f ≠ 0 := fun h => hq (by simpa [f] using congrArg (· ≫ (λ_ _).inv) h)
+  have := isIso_of_hom_simple hf
+  let : ExactPairing (X a') (X a) := exactPairingCongr e1 (asIso f)
+  obtain ⟨hN2, hF2⟩ := hB.of_exactPairing a' a
+  exact ⟨a', hN1, hN2, hF1, hF2⟩
+
+end RigidBasis
+
 /-! ### Rigid split semisimple categories -/
 
 section Existence
@@ -372,25 +404,8 @@ variable (K : Type w) [Field K] (C : Type uC) [Category.{v} C] [Abelian C] [Line
   [IsSemisimple C] [HasFinitelyManySimples C] [IsSplit K C] [Simple (𝟙_ C)]
 
 /-- The skeletal data of a rigid split semisimple category are rigid. -/
-theorem skeletalData_isRigid [RigidCategory C] : (skeletalData K C).IsRigid := by
-  intro a
-  have hB : (skeletalBasis K C).IsNormalized (repIso (𝟙_ C)) :=
-    FusionBasis.normalize_isNormalized _ _
-  let a' := mk a.repᘁ
-  let e1 : a'.rep ≅ a.repᘁ := repIso _
-  let : ExactPairing a.rep a'.rep := exactPairingCongr (Iso.refl _) e1
-  obtain ⟨hN1, hF1⟩ := hB.of_exactPairing a a'
-  -- a nonzero morphism `X_a ⊗ X_a* → 𝟙` gives an isomorphism `X_a ≅ X_a**`
-  let q : a.rep ⊗ a.repᘁ ⟶ 𝟙_ C := a.rep ◁ e1.inv ≫
-    (skeletalBasis K C).p a a' (mk (𝟙_ C)) ⟨0, by rw [hN1]; exact one_pos⟩ ≫ (repIso (𝟙_ C)).hom
-  have hq : q ≠ 0 := fun h => (skeletalBasis K C).p_ne_zero _ _ _ _ (by
-    simpa [q] using congrArg (fun g => a.rep ◁ e1.hom ≫ g ≫ (repIso (𝟙_ C)).inv) h)
-  let f := tensorRightHomLinearEquiv K a.rep a.repᘁ (a.repᘁ)ᘁ (𝟙_ C) q ≫ (λ_ _).hom
-  have hf : f ≠ 0 := fun h => hq (by simpa [f] using congrArg (· ≫ (λ_ _).inv) h)
-  have := isIso_of_hom_simple hf
-  let : ExactPairing a'.rep a.rep := exactPairingCongr e1 (asIso f)
-  obtain ⟨hN2, hF2⟩ := hB.of_exactPairing a' a
-  exact ⟨a', hN1, hN2, hF1, hF2⟩
+theorem skeletalData_isRigid [RigidCategory C] : (skeletalData K C).IsRigid :=
+  (FusionBasis.normalize_isNormalized _ _).isRigid fun Y _ => ⟨mk Y, ⟨(repIso Y).symm⟩⟩
 
 /-- A split semisimple category with simple unit and finitely many simple objects is rigid if and
 only if its skeletal data are rigid. -/
