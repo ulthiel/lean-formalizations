@@ -47,6 +47,7 @@ makedocs(
             "Frobenius–Perron dimension" => "TensorCategory/FPdim.md",
             "Pivotal and spherical categories" => "TensorCategory/Pivotal.md",
             "Ribbon categories" => "TensorCategory/Ribbon.md",
+            "Braid group actions" => "TensorCategory/BraidGroup.md",
             "Unitary categories" => "TensorCategory/Unitary.md",
             "The center" => "TensorCategory/Center.md",
             "Scalar extension" => "TensorCategory/ScalarExtension.md",

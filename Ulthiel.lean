@@ -137,6 +137,7 @@ public import Ulthiel.SymplecticReflectionGroup.GaloisRoots
 public import Ulthiel.SymplecticReflectionGroup.RGroup
 public import Ulthiel.SymplecticReflectionGroup.PrimitiveCriterion
 public import Ulthiel.SymplecticReflectionGroup.CoordPrimitive
+public import Ulthiel.TensorCategory.BraidGroup
 public import Ulthiel.TensorCategory.Center
 public import Ulthiel.TensorCategory.CenterAbelian
 public import Ulthiel.TensorCategory.CenterAlgorithm
