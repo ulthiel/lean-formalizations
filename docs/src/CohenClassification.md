@@ -1260,8 +1260,8 @@ $\gamma^m$ in place of $\gamma$ in the second family, generate $O_3$. The rows $
 $Q$, $U$, $R$, $T$, $O_1$ (corrected), $O_2$, $P_1$, $P_2$, $P_3$ and $O_3$ (corrected) have $36$,
 $72$, $180$, $63$, $165$, $315$, $180$, $10$, $20$, $10$, $10$, $40$ and $30$ lines, as listed.
 For every root $a$ the group $K_a=\{\lambda\in U_1(\mathbb H) : a\lambda\in Wa\}$ of 1.7 is a
-binary icosahedral group for $R$ and $T$, and a binary tetrahedral group for $S_1$, $S_2$, $S_3$
-and $U$, as listed.
+binary icosahedral group for $R$ and $T$, a binary tetrahedral group for $S_1$, $S_2$, $S_3$ and
+$U$, and conjugate to $D_3$ for $Q$, as listed.
 
 *Proof sketch.* The frames are explicit: $f$ itself for $S_2$, $S_3$; $(cf_\nu)$ with a unit
 complex $c$ for $Q$; $(if_\nu)$ for $R$; for $T$ the frame with $f_3,f_4$ exchanged and all vectors
@@ -1299,6 +1299,13 @@ $s_bs_a$ maps $b$ to a unit multiple of $a$, and closed walks of three or four s
 at $e_1$ give $i$, $j$ and $\omega$ in $K_{e_1}$. The same steps connect every root line to that of
 $e_1$.
 
+For $Q$ the roots are integral over an order $\mathcal O\subset\mathbb H$ of rank $4$, and the base
+vector $(1/2,1/2,y)$ gives $\lambda\in\mathcal O$ for $\lambda\in K_{e_1}$; this order has exactly
+$12$ units. Pairs of reflections give $i$ and an element $t$ of order $3$ with $it\ne ti$ in
+$K_{e_1}$. By the classification of finite subgroups of $U_1(\mathbb H)$ (Example 1.1),
+$K_{e_1}$ is conjugate to some $D_m$ with $3\mid m$ and $|D_m|\le12$, so to $D_3$. Again all root
+lines form one orbit.
+
 ```result
 source: cohen1980finite
 item: Corollary 1.8 (ii), (iii)
@@ -1324,6 +1331,7 @@ SymplecticReflectionGroup.unitStab_sSet_conj
 SymplecticReflectionGroup.unitStab_s2Set_conj
 SymplecticReflectionGroup.unitStab_s3Set_conj
 SymplecticReflectionGroup.unitStab_uSet_conj
+SymplecticReflectionGroup.unitStab_qSet_conj
 ```
 
 ```result
@@ -1332,7 +1340,7 @@ item: Table II (Q)
 status: formalized with changes
 sort: 9.1
 
-Root lines of Q: in a suitable frame their reflections generate the group of the coordinate system Q, and there are 63 lines; K is not formalized.
+Root lines of Q: in a suitable frame their reflections generate the group of the coordinate system Q, there are 63 lines, and K = D₃.
 ```
 
 ```result

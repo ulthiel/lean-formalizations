@@ -219,26 +219,42 @@ theorem reflClosure_mapsTo_intUnits {O : Subring ℍ} {B X : Set (Fin k → ℍ)
     exact ⟨y₂, hy₂, by simp only [LinearIsometryEquiv.coe_mul, Function.comp_apply, e₁, e₂]⟩
 
 omit [FiniteDimensional ℂ V] in
+/-- If the roots are integral over `O` and `e_i` is among the base vectors, then `λ e_i` is an
+integral unit vector for every `λ ∈ K_{e_i}`. -/
+theorem mem_intUnits_of_unitStab {O : Subring ℍ} {B X : Set (Fin k → ℍ)}
+    (hBnorm : ∀ b ∈ B, ∑ i, normSq (b i) = 1) (hBO : ∀ a ∈ B, ∀ c ∈ B, 2 * cinner c a ∈ O)
+    (hX : ∀ w ∈ X, ReflGen B w) {i : Fin k} (hi : cbasis i ∈ B) {u : ℍˣ}
+    (hu : u ∈ unitStab J (reflClosure J (fcomb J f '' X)) (fcomb J f (cbasis i))) :
+    (fun j => (u : ℍ) * cbasis i j) ∈ intUnits O B := by
+  obtain ⟨g, hg, -, hgu⟩ := hu
+  obtain ⟨y, hy, hgy⟩ := reflClosure_mapsTo_intUnits hf hBnorm hBO hX hg (cbasis i)
+    ⟨hBnorm _ hi, fun c hc => hBO _ hi c hc⟩
+  rw [hgu, qsmul_fcomb] at hgy
+  have hy' : y = fun j => (u : ℍ) * cbasis i j := by
+    funext l; rw [← qinner_fcomb hf y l, ← hgy, qinner_fcomb hf]
+  rwa [← hy']
+
+omit [FiniteDimensional ℂ V] in
+theorem normSq_of_unitStab {O : Subring ℍ} {B X : Set (Fin k → ℍ)}
+    (hBnorm : ∀ b ∈ B, ∑ i, normSq (b i) = 1) (hBO : ∀ a ∈ B, ∀ c ∈ B, 2 * cinner c a ∈ O)
+    (hX : ∀ w ∈ X, ReflGen B w) {i : Fin k} (hi : cbasis i ∈ B) {u : ℍˣ}
+    (hu : u ∈ unitStab J (reflClosure J (fcomb J f '' X)) (fcomb J f (cbasis i))) :
+    normSq (u : ℍ) = 1 := by
+  have := (mem_intUnits_of_unitStab hf hBnorm hBO hX hi hu).1
+  simpa [cbasis, apply_ite normSq, Finset.sum_ite_eq'] using this
+
+omit [FiniteDimensional ℂ V] in
 /-- **Upper bound.** If the roots are integral over the Hurwitz order and `e_i` is among the
 base vectors, then `K_{e_i} ≤ T`. -/
 theorem unitStab_le_cohenT {B X : Set (Fin k → ℍ)} (hBnorm : ∀ b ∈ B, ∑ i, normSq (b i) = 1)
     (hBO : ∀ a ∈ B, ∀ c ∈ B, 2 * cinner c a ∈ hurwitzRing) (hX : ∀ w ∈ X, ReflGen B w)
     {i : Fin k} (hi : cbasis i ∈ B) :
     unitStab J (reflClosure J (fcomb J f '' X)) (fcomb J f (cbasis i)) ≤ cohenT := by
-  rintro u ⟨g, hg, -, hgu⟩
-  obtain ⟨y, hy, hgy⟩ := reflClosure_mapsTo_intUnits hf hBnorm hBO hX hg (cbasis i)
-    ⟨hBnorm _ hi, fun c hc => hBO _ hi c hc⟩
-  rw [hgu, qsmul_fcomb] at hgy
-  have hy' : y = fun j => (u : ℍ) * cbasis i j := by
-    funext l; rw [← qinner_fcomb hf y l, ← hgy, qinner_fcomb hf]
-  have h2 := hy.2 _ hi
-  rw [hy', cinner_cbasis] at h2
+  intro u hu
+  have h2 := (mem_intUnits_of_unitStab hf hBnorm hBO hX hi hu).2 _ hi
+  rw [cinner_cbasis] at h2
   simp only [cbasis, ite_true, mul_one] at h2
-  have hn : normSq (u : ℍ) = 1 := by
-    have := hy.1
-    rw [hy'] at this
-    simpa [cbasis, apply_ite normSq, Finset.sum_ite_eq'] using this
-  exact mem_cohenT_of_two_mul h2 hn
+  exact mem_cohenT_of_two_mul h2 (normSq_of_unitStab hf hBnorm hBO hX hi hu)
 
 omit [FiniteDimensional ℂ V] hf in
 theorem normSq_cinner_comm {k : ℕ} (a b : Fin k → ℍ) : normSq (cinner a b) = normSq (cinner b a) := by
