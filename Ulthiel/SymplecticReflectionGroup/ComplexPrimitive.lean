@@ -17,7 +17,10 @@ orthogonal projection onto the quaternionic line of the unit vector `a`. For two
 the span of `a, J a, b, J b`, where `|⟪a, b⟫_ℍ|² = |⟪a, b⟫|² + |⟪J a, b⟫|²`. So `p q` has only one
 pair of eigenvalues `μ, μ⁻¹` besides `1`, as for complex reflections. If `G` is primitive and
 `dim V > 4`, Blichfeldt's theorem bounds the order of `p q` by `5`, which leaves six values for
-`|⟪a, b⟫_ℍ|²`. This is the quaternionic analogue of [LT, Corollary 8.6].
+`|⟪a, b⟫_ℍ|²`. This is the quaternionic analogue of [LT, Corollary 8.6]. In any dimension, if
+`a, J a, b, J b` span `V`, then `p q` has only the eigenvalues `μ, μ⁻¹`; Blichfeldt's theorem,
+applied to the powers of `p q`, leaves the orders `≤ 6`, `8` and `10` for `μ`
+(`qangle_mem_weak`).
 
 ## References
 
@@ -412,18 +415,12 @@ theorem tracePoly_eq_zero_of_add_inv [FiniteDimensional ℂ V] {G : Subgroup (V 
     rw [hτ]
     simp [ComplexReflectionGroup.tracePoly]
 
-/-- **Angles between reflections of order two** (a quaternionic analogue of [LT, Corollary 8.6]).
-Let `G` act primitively on `V` as a complex space, with `dim_ℂ V > 4`, and let `p = 1 - 2 P_a`
-and `q = 1 - 2 P_b` in `G` for unit vectors `a`, `b`. On the span of `a, J a, b, J b` one has
-`p q + q p = 2 (2 |⟪a, b⟫_ℍ|² - 1)`, so the eigenvalues of `p q` are `1`, `μ`, `μ⁻¹` with
-`μ + μ⁻¹ = 2 (2 |⟪a, b⟫_ℍ|² - 1)`. By Blichfeldt's theorem `p q` has order at most `5`, and
-`2 (2 |⟪a, b⟫_ℍ|² - 1)` is a root of `tracePoly`. -/
-theorem tracePoly_qangle [FiniteDimensional ℂ V] {G : Subgroup (V ≃ₗᵢ[ℂ] V)} [Finite G]
-    (hG : IsPrimitive (linMaps (G : Set (V ≃ₗᵢ[ℂ] V)))) (hV : 4 < finrank ℂ V)
-    {p q : V ≃ₗᵢ[ℂ] V} (hpG : p ∈ G) (hqG : q ∈ G) {a b : V} (ha : ‖a‖ = 1) (hb : ‖b‖ = 1)
+/-- For `p = 1 - 2 P_a` and `q = 1 - 2 P_b` with unit vectors `a`, `b`, the sum `p q + q p` is the
+scalar `2 (2 |⟪a, b⟫_ℍ|² - 1)` on the span of `a, J a, b, J b`. -/
+theorem mul_add_symm_of_qproj {p q : V ≃ₗᵢ[ℂ] V} {a b : V} (ha : ‖a‖ = 1) (hb : ‖b‖ = 1)
     (hp : ∀ v, p v = v - (2 : ℂ) • qproj J a v) (hq : ∀ v, q v = v - (2 : ℂ) • qproj J b v) :
-    ComplexReflectionGroup.tracePoly (2 * (2 * qangle J a b - 1)) = 0 := by
-  set c : ℂ := 2 * (2 * qangle J a b - 1) with hc
+    ∀ u ∈ span ℂ (Set.range ![a, J a, b, J b]),
+      (p * q) u + (p * q).symm u = (2 * (2 * qangle J a b - 1) : ℂ) • u := by
   have hJa : ‖J a‖ = 1 := (norm_map_J a).trans ha
   have hJb : ‖J b‖ = 1 := (norm_map_J b).trans hb
   have hp' : ∀ v, p v = v - (2 : ℂ) • qproj J (J a) v := fun v => by rw [qproj_map]; exact hp v
@@ -440,30 +437,44 @@ theorem tracePoly_qangle [FiniteDimensional ℂ V] {G : Subgroup (V ≃ₗᵢ[�
     S.add_mem (S.smul_mem _ (hmem 2)) (S.smul_mem _ (hmem 3))
   have hinv : ∀ v, (p * q).symm v = q (p v) := fun v => by
     rw [LinearIsometryEquiv.symm_apply_eq]; exact (congrArg p (hqq (p v))).trans (hpp v) |>.symm
-  -- `p q + q p = c` on `S`.
-  have hkey : ∀ u ∈ S, (p * q) u + (p * q).symm u = c • u := by
-    intro u hu
-    rw [hinv]
-    change p (q u) + q (p u) = c • u
-    induction hu using Submodule.span_induction with
-    | mem x hx =>
-      obtain ⟨i, rfl⟩ := hx
-      fin_cases i
-      · exact add_apply_of_qproj ha hp hq
-      · have := add_apply_of_qproj hJa hp' hq
-        rwa [qangle_map] at this
-      · have := add_apply_of_qproj hb hq hp
-        rw [qangle_comm] at this
-        simpa [add_comm] using this
-      · have := add_apply_of_qproj hJb hq' hp
-        rw [qangle_map, qangle_comm] at this
-        simpa [add_comm] using this
-    | zero => simp
-    | add x y _ _ hx hy =>
-      rw [map_add, map_add, map_add, map_add, smul_add, ← hx, ← hy]; abel
-    | smul z x _ hx =>
-      rw [LinearIsometryEquiv.map_smul, LinearIsometryEquiv.map_smul, LinearIsometryEquiv.map_smul,
-        LinearIsometryEquiv.map_smul, ← smul_add, hx, smul_comm]
+  intro u hu
+  rw [hinv]
+  change p (q u) + q (p u) = (2 * (2 * qangle J a b - 1) : ℂ) • u
+  induction hu using Submodule.span_induction with
+  | mem x hx =>
+    obtain ⟨i, rfl⟩ := hx
+    fin_cases i
+    · exact add_apply_of_qproj ha hp hq
+    · have := add_apply_of_qproj hJa hp' hq
+      rwa [qangle_map] at this
+    · have := add_apply_of_qproj hb hq hp
+      rw [qangle_comm] at this
+      simpa [add_comm] using this
+    · have := add_apply_of_qproj hJb hq' hp
+      rw [qangle_map, qangle_comm] at this
+      simpa [add_comm] using this
+  | zero => simp
+  | add x y _ _ hx hy =>
+    rw [map_add, map_add, map_add, map_add, smul_add, ← hx, ← hy]; abel
+  | smul z x _ hx =>
+    rw [LinearIsometryEquiv.map_smul, LinearIsometryEquiv.map_smul, LinearIsometryEquiv.map_smul,
+      LinearIsometryEquiv.map_smul, ← smul_add, hx, smul_comm]
+
+/-- The conclusion of `tracePoly_qangle` holds whenever the span of `a, J a, b, J b` is a proper
+subspace of `V`. -/
+theorem tracePoly_qangle_of_lt [FiniteDimensional ℂ V] {G : Subgroup (V ≃ₗᵢ[ℂ] V)} [Finite G]
+    (hG : IsPrimitive (linMaps (G : Set (V ≃ₗᵢ[ℂ] V))))
+    {p q : V ≃ₗᵢ[ℂ] V} (hpG : p ∈ G) (hqG : q ∈ G) {a b : V} (ha : ‖a‖ = 1) (hb : ‖b‖ = 1)
+    (hp : ∀ v, p v = v - (2 : ℂ) • qproj J a v) (hq : ∀ v, q v = v - (2 : ℂ) • qproj J b v)
+    (hSV : finrank ℂ (span ℂ (Set.range ![a, J a, b, J b])) < finrank ℂ V) :
+    ComplexReflectionGroup.tracePoly (2 * (2 * qangle J a b - 1)) = 0 := by
+  set S := span ℂ (Set.range ![a, J a, b, J b]) with hS
+  have hkey := mul_add_symm_of_qproj ha hb hp hq
+  have hmem : ∀ i, ![a, J a, b, J b] i ∈ S := fun i => subset_span ⟨i, rfl⟩
+  have hPa : ∀ w, qproj J a w ∈ S := fun w =>
+    S.add_mem (S.smul_mem _ (hmem 0)) (S.smul_mem _ (hmem 1))
+  have hPb : ∀ w, qproj J b w ∈ S := fun w =>
+    S.add_mem (S.smul_mem _ (hmem 2)) (S.smul_mem _ (hmem 3))
   have hrange : ∀ v, (p * q) v - v ∈ S := fun v => by
     have : (p * q) v - v = -((2 : ℂ) • qproj J a (q v)) - (2 : ℂ) • qproj J b v := by
       change p (q v) - v = _
@@ -485,16 +496,28 @@ theorem tracePoly_qangle [FiniteDimensional ℂ V] {G : Subgroup (V ≃ₗᵢ[�
     rw [h, Submodule.mem_bot] at this
     simp only [Matrix.cons_val_zero] at this
     rw [this, norm_zero] at ha; exact zero_ne_one ha
-  have hSV : finrank ℂ S < finrank ℂ V := by
-    have := finrank_range_le_card (R := ℂ) ![a, J a, b, J b]
-    rw [Fintype.card_fin, Set.finrank, ← hS] at this
-    omega
   have hcC := tracePoly_eq_zero_of_add_inv hG (G.mul_mem hpG hqG) S hS0 hSV hfix hrange hkey
-  rw [hc] at hcC
   have := ComplexReflectionGroup.ofReal_tracePoly (2 * (2 * qangle J a b - 1))
   push_cast at this
   rw [hcC] at this
   exact_mod_cast this
+
+
+/-- **Angles between reflections of order two** (a quaternionic analogue of [LT, Corollary 8.6]).
+Let `G` act primitively on `V` as a complex space, with `dim_ℂ V > 4`, and let `p = 1 - 2 P_a`
+and `q = 1 - 2 P_b` in `G` for unit vectors `a`, `b`. On the span of `a, J a, b, J b` one has
+`p q + q p = 2 (2 |⟪a, b⟫_ℍ|² - 1)`, so the eigenvalues of `p q` are `1`, `μ`, `μ⁻¹` with
+`μ + μ⁻¹ = 2 (2 |⟪a, b⟫_ℍ|² - 1)`. By Blichfeldt's theorem `p q` has order at most `5`, and
+`2 (2 |⟪a, b⟫_ℍ|² - 1)` is a root of `tracePoly`. -/
+theorem tracePoly_qangle [FiniteDimensional ℂ V] {G : Subgroup (V ≃ₗᵢ[ℂ] V)} [Finite G]
+    (hG : IsPrimitive (linMaps (G : Set (V ≃ₗᵢ[ℂ] V)))) (hV : 4 < finrank ℂ V)
+    {p q : V ≃ₗᵢ[ℂ] V} (hpG : p ∈ G) (hqG : q ∈ G) {a b : V} (ha : ‖a‖ = 1) (hb : ‖b‖ = 1)
+    (hp : ∀ v, p v = v - (2 : ℂ) • qproj J a v) (hq : ∀ v, q v = v - (2 : ℂ) • qproj J b v) :
+    ComplexReflectionGroup.tracePoly (2 * (2 * qangle J a b - 1)) = 0 := by
+  refine tracePoly_qangle_of_lt hG hpG hqG ha hb hp hq ?_
+  have := finrank_range_le_card (R := ℂ) ![a, J a, b, J b]
+  rw [Fintype.card_fin, Set.finrank] at this
+  omega
 
 /-- **The angles between reflections of order two.** Under the hypotheses of `tracePoly_qangle`,
 `|⟪a, b⟫_ℍ|²` is `0`, `1/4`, `1/2`, `1` or a root `(3 ± √5)/8` of `16 x² - 12 x + 1`. -/
@@ -519,6 +542,175 @@ theorem qangle_mem [FiniteDimensional ℂ V] {G : Subgroup (V ≃ₗᵢ[ℂ] V)}
       · right; left; linarith
     · right; right; left; linarith
   · right; right; right; right; exact h
+
+/-- **The angles between reflections of order two, in any dimension.** Let `G` act primitively on
+`V` as a complex space, and let `p = 1 - 2 P_a` and `q = 1 - 2 P_b` in `G` commute with `J`.
+Then `x = |⟪a, b⟫_ℍ|²` is `0`, `1/4`, `1/2`, `3/4` or `1`, or a root of `16 x² - 12 x + 1`,
+`16 x² - 20 x + 5` or `8 x² - 8 x + 1`.
+
+If `a, J a, b, J b` span a proper subspace, `qangle_mem` applies (via `tracePoly_qangle_of_lt`).
+Otherwise `p q + q p = τ` on all of `V` with `τ = 2 (2x - 1)`, so the eigenvalues of `p q` are
+`μ` and `μ⁻¹ = μ̄` with `μ + μ⁻¹ = τ` (`J` maps one eigenspace to the other). By
+`UnitaryGroup.orderOf_eigenvalue_of_two`, `μ` has order `N ≤ 6`, `8` or `10`, and the cyclotomic
+relation of `μ` gives the values of `τ`: `±2`, `-1`, `0`, `1`, a root of `τ² + τ - 1`, of
+`τ² - τ - 1`, or of `τ² - 2`. -/
+theorem qangle_mem_weak [FiniteDimensional ℂ V] {G : Subgroup (V ≃ₗᵢ[ℂ] V)} [Finite G]
+    (hG : IsPrimitive (linMaps (G : Set (V ≃ₗᵢ[ℂ] V))))
+    {p q : V ≃ₗᵢ[ℂ] V} (hpG : p ∈ G) (hqG : q ∈ G) (hpJ : ∀ x, J (p x) = p (J x))
+    (hqJ : ∀ x, J (q x) = q (J x)) {a b : V} (ha : ‖a‖ = 1) (hb : ‖b‖ = 1)
+    (hp : ∀ v, p v = v - (2 : ℂ) • qproj J a v) (hq : ∀ v, q v = v - (2 : ℂ) • qproj J b v) :
+    qangle J a b = 0 ∨ qangle J a b = 1 / 4 ∨ qangle J a b = 1 / 2 ∨ qangle J a b = 3 / 4 ∨
+      qangle J a b = 1 ∨ 16 * qangle J a b ^ 2 - 12 * qangle J a b + 1 = 0 ∨
+      16 * qangle J a b ^ 2 - 20 * qangle J a b + 5 = 0 ∨
+      8 * qangle J a b ^ 2 - 8 * qangle J a b + 1 = 0 := by
+  set x := qangle J a b with hx
+  set S := span ℂ (Set.range ![a, J a, b, J b]) with hS
+  by_cases hSV : finrank ℂ S < finrank ℂ V
+  · have h := tracePoly_qangle_of_lt hG hpG hqG ha hb hp hq hSV
+    have e : ComplexReflectionGroup.tracePoly (2 * (2 * x - 1)) =
+        (4 * (x - 1)) * (4 * x) * (4 * x - 1) * (2 * (2 * x - 1)) * (16 * x ^ 2 - 12 * x + 1) := by
+      simp only [ComplexReflectionGroup.tracePoly]; ring
+    rw [e] at h
+    rcases mul_eq_zero.mp h with h | h
+    · rcases mul_eq_zero.mp h with h | h
+      · rcases mul_eq_zero.mp h with h | h
+        · rcases mul_eq_zero.mp h with h | h
+          · right; right; right; right; left; linarith
+          · left; linarith
+        · right; left; linarith
+      · right; right; left; linarith
+    · right; right; right; right; right; left; exact h
+  -- `a, J a, b, J b` span `V`, so `p q + q p = τ` on `V`.
+  have htop : S = ⊤ := Submodule.eq_top_of_finrank_eq (le_antisymm (Submodule.finrank_le S)
+    (not_lt.mp hSV))
+  set τ : ℂ := 2 * (2 * x - 1) with hτ
+  set u := p * q with hu
+  have hkey : ∀ v, u v + u.symm v = τ • v := fun v =>
+    mul_add_symm_of_qproj ha hb hp hq v (show v ∈ S by rw [htop]; exact Submodule.mem_top)
+  have huJ : ∀ v, J (u v) = u (J v) := fun v => by
+    change J (p (q v)) = p (q (J v)); rw [hpJ, hqJ]
+  have ha0 : a ≠ 0 := fun h => by rw [h, norm_zero] at ha; exact zero_ne_one ha
+  have : Nontrivial V := ⟨⟨a, 0, ha0⟩⟩
+  -- the eigenvalues of `u`
+  have heig : ∀ ρ, (linMap u).HasEigenvalue ρ → ρ ≠ 0 ∧ ρ + ρ⁻¹ = τ := by
+    intro ρ hρ
+    obtain ⟨v, hv⟩ := hρ.exists_hasEigenvector
+    have hv' : u v = ρ • v := by simpa using mem_eigenspace_iff.mp hv.1
+    have hρ0 : ρ ≠ 0 := by
+      rintro rfl
+      rw [zero_smul] at hv'
+      exact hv.2 (u.injective (by rw [hv', map_zero]))
+    have hinv : u.symm v = ρ⁻¹ • v := by
+      rw [LinearIsometryEquiv.symm_apply_eq, LinearIsometryEquiv.map_smul, hv', smul_smul,
+        inv_mul_cancel₀ hρ0, one_smul]
+    have h := hkey v
+    rw [hv', hinv, ← add_smul] at h
+    have h' : (ρ + ρ⁻¹ - τ) • v = 0 := by rw [sub_smul, h, sub_self]
+    exact ⟨hρ0, sub_eq_zero.mp ((smul_eq_zero.mp h').resolve_right hv.2)⟩
+  obtain ⟨μ, hμ⟩ := Module.End.exists_eigenvalue (linMap u)
+  obtain ⟨hμ0, hμτ⟩ := heig μ hμ
+  -- `J` maps the `μ`-eigenspace to the `μ⁻¹`-eigenspace.
+  have hμ' : (linMap u).HasEigenvalue μ⁻¹ := by
+    obtain ⟨v, hv⟩ := hμ.exists_hasEigenvector
+    have hv' : u v = μ • v := by simpa using mem_eigenspace_iff.mp hv.1
+    have hμn : ‖μ‖ = 1 := norm_eq_one_of_hasEigenvalue u hμ
+    have hconj : conj μ = μ⁻¹ := by
+      rw [Complex.inv_def, ← Complex.sq_norm, hμn]; simp
+    refine hasEigenvalue_of_hasEigenvector (x := J v) ⟨?_, ?_⟩
+    · rw [mem_eigenspace_iff, linMap_apply, ← huJ, hv', J.map_smul, hconj]
+    · intro h
+      apply hv.2
+      have := congrArg J h
+      rwa [QuaternionicStructure.map_map, map_zero, neg_eq_zero] at this
+  have hρ : ∀ ρ, (linMap u).HasEigenvalue ρ → ρ = μ ∨ ρ = μ⁻¹ := by
+    intro ρ hρ'
+    obtain ⟨hρ0, hρτ⟩ := heig ρ hρ'
+    have : (ρ - μ) * (ρ - μ⁻¹) = 0 := by
+      have e : (ρ - μ) * (ρ - μ⁻¹) = ρ * ((ρ + ρ⁻¹) - (μ + μ⁻¹)) := by field_simp; ring
+      rw [e, hρτ, hμτ, sub_self, mul_zero]
+    rcases mul_eq_zero.mp this with h | h
+    · exact Or.inl (sub_eq_zero.mp h)
+    · exact Or.inr (sub_eq_zero.mp h)
+  have hN := orderOf_eigenvalue_of_two hG (G.mul_mem hpG hqG) hμ hμ' hρ
+  -- the cyclotomic relations
+  have hfin : IsOfFinOrder u :=
+    G.subtype.isOfFinOrder (isOfFinOrder_of_finite (⟨u, G.mul_mem hpG hqG⟩ : G))
+  have hN0 : 0 < orderOf μ := (isOfFinOrder_iff_pow_eq_one.mpr
+    ⟨_, hfin.orderOf_pos, pow_orderOf_eq_one_of_hasEigenvalue u hμ⟩).orderOf_pos
+  have hprim : IsPrimitiveRoot μ (orderOf μ) := IsPrimitiveRoot.orderOf μ
+  have hxμ : (x : ℂ) = (μ + μ⁻¹ + 2) / 4 := by rw [hμτ, hτ]; ring
+  have hne : ∀ l, 0 < l → l < orderOf μ → μ ^ l ≠ 1 := fun l h0 hl =>
+    hprim.pow_ne_one_of_pos_of_lt h0.ne' hl
+  have hneg : ∀ l, μ ^ (2 * l) = 1 → μ ^ l ≠ 1 → μ ^ l = -1 := fun l h2 h1 => by
+    have e : (μ ^ l) ^ 2 = 1 := by rw [← pow_mul, mul_comm]; exact h2
+    have : (μ ^ l - 1) * (μ ^ l + 1) = 0 := by linear_combination e
+    exact eq_neg_of_add_eq_zero_left ((mul_eq_zero.mp this).resolve_left (sub_ne_zero.mpr h1))
+  have hpow := hprim.pow_eq_one
+  have hinv : ∀ k, orderOf μ = k + 1 → μ⁻¹ = μ ^ k := fun k hk =>
+    inv_eq_of_mul_eq_one_right (by rw [← pow_succ', ← hk]; exact hpow)
+  have hreal : ∀ r : ℝ, (x : ℂ) = r → x = r := fun r h => Complex.ofReal_injective h
+  rcases hN with hN | hN | hN
+  · interval_cases hNv : orderOf μ
+    · -- `μ = 1`
+      right; right; right; right; left
+      have : μ = 1 := by simpa using hpow
+      exact hreal 1 (by rw [hxμ, this]; norm_num)
+    · -- `μ = -1`
+      left
+      have : μ = -1 := by
+        simpa using hneg 1 (by simpa using hpow) (by simpa using hne 1 one_pos one_lt_two)
+      exact hreal 0 (by rw [hxμ, this]; norm_num)
+    · -- `μ² + μ + 1 = 0`
+      right; left
+      have h1 := hne 1 one_pos (by norm_num)
+      have hc : μ ^ 2 + μ + 1 = 0 := by
+        have : (μ - 1) * (μ ^ 2 + μ + 1) = 0 := by linear_combination hpow
+        exact (mul_eq_zero.mp this).resolve_left (sub_ne_zero.mpr (by simpa using h1))
+      exact hreal (1 / 4) (by rw [hxμ, hinv 2 rfl]; push_cast; linear_combination hc / 4)
+    · -- `μ² = -1`
+      right; right; left
+      have h2 : μ ^ 2 = -1 := hneg 2 (by simpa using hpow) (hne 2 two_pos (by norm_num))
+      exact hreal (1 / 2) (by rw [hxμ, hinv 3 rfl]; push_cast; linear_combination μ / 4 * h2)
+    · -- `μ⁴ + μ³ + μ² + μ + 1 = 0`
+      right; right; right; right; right; left
+      have h1 := hne 1 one_pos (by norm_num)
+      have hc : μ ^ 4 + μ ^ 3 + μ ^ 2 + μ + 1 = 0 := by
+        have : (μ - 1) * (μ ^ 4 + μ ^ 3 + μ ^ 2 + μ + 1) = 0 := by linear_combination hpow
+        exact (mul_eq_zero.mp this).resolve_left (sub_ne_zero.mpr (by simpa using h1))
+      have : 16 * (x : ℂ) ^ 2 - 12 * x + 1 = 0 := by
+        rw [hxμ, hinv 4 rfl]; linear_combination (μ ^ 3 + 2) * hpow + hc
+      exact_mod_cast this
+    · -- `μ³ = -1`, `μ ≠ -1`
+      right; right; right; left
+      have h3 : μ ^ 3 = -1 := hneg 3 (by simpa using hpow) (hne 3 (by norm_num) (by norm_num))
+      have h1 : μ + 1 ≠ 0 := fun h => by
+        have := hne 2 two_pos (by norm_num)
+        rw [eq_neg_of_add_eq_zero_left h] at this; norm_num at this
+      have hc : μ ^ 2 - μ + 1 = 0 := by
+        have : (μ + 1) * (μ ^ 2 - μ + 1) = 0 := by linear_combination h3
+        exact (mul_eq_zero.mp this).resolve_left h1
+      exact hreal (3 / 4) (by
+        rw [hxμ, hinv 5 rfl]; push_cast; linear_combination (-1 / 4) * hc + μ ^ 2 / 4 * h3)
+  · -- order `8`: `μ⁴ = -1`
+    right; right; right; right; right; right; right
+    rw [hN] at hpow hne
+    have h4 : μ ^ 4 = -1 := hneg 4 (by simpa using hpow) (hne 4 (by norm_num) (by norm_num))
+    have : 8 * (x : ℂ) ^ 2 - 8 * x + 1 = 0 := by
+      rw [hxμ, hinv 7 hN]; linear_combination (1 + μ ^ 6 / 2) * hpow + μ ^ 2 / 2 * h4
+    exact_mod_cast this
+  · -- order `10`: `μ⁵ = -1`, `μ ≠ -1`
+    right; right; right; right; right; right; left
+    rw [hN] at hpow hne
+    have h5 : μ ^ 5 = -1 := hneg 5 (by simpa using hpow) (hne 5 (by norm_num) (by norm_num))
+    have h1 : μ + 1 ≠ 0 := fun h => by
+      have := hne 2 two_pos (by norm_num)
+      rw [eq_neg_of_add_eq_zero_left h] at this; norm_num at this
+    have hc : μ ^ 4 - μ ^ 3 + μ ^ 2 - μ + 1 = 0 := by
+      have : (μ + 1) * (μ ^ 4 - μ ^ 3 + μ ^ 2 - μ + 1) = 0 := by linear_combination h5
+      exact (mul_eq_zero.mp this).resolve_left h1
+    have : 16 * (x : ℂ) ^ 2 - 20 * x + 5 = 0 := by
+      rw [hxμ, hinv 9 hN]; linear_combination (μ ^ 8 + 2) * hpow + (μ ^ 3 - μ ^ 4) * h5 + hc
+    exact_mod_cast this
 
 /-- A unitary map `g` commuting with `J` transports `P_b` to `P_{g b}`. -/
 theorem qproj_apply_map {g : V ≃ₗᵢ[ℂ] V} (hgJ : ∀ x, J (g x) = g (J x)) (b v : V) :

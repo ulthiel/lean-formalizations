@@ -23,6 +23,8 @@ As a consequence, let `u ∈ G` have the eigenvalue `1`, and suppose that the ei
 among `1`, `μ` and `μ⁻¹`. Then `u` has order at most `5` (`UnitaryGroup.orderOf_le_five`).
 Otherwise a power of `u` has the eigenvalues `1` and `exp(± 2πi/N)` with `N ≥ 6`, all within
 distance `1` of `1`, so it is central, hence the identity.
+Similarly, if the eigenvalues of `u` are exactly `μ` and `μ⁻¹`, then `μ` has order at most `6`,
+or order `8` or `10` (`UnitaryGroup.orderOf_eigenvalue_of_two`).
 
 The proof follows [LT], who follow Robinson. Every conjugate `t` of `s` satisfies
 `‖t v - λ v‖ ≤ ‖v‖`, since `t - λ` is normal with spectral radius at most `1`. If `s` is not
@@ -338,5 +340,123 @@ theorem orderOf_le_five {G : Subgroup (V ≃ₗᵢ[ℂ] V)} [Finite G]
     have hscal := apply_eq_smul_of_commute hG hcent hc1
     have hμj : (linMap (u ^ j)).HasEigenvalue e := by rw [hlin, ← hj]; exact hμ.pow j
     exact heprim.ne_one (by omega) (eq_of_hasEigenvalue_of_apply_eq_smul hscal hμj)
+
+/-- Let `G` be finite and primitive, and let the eigenvalues of `u ∈ G` be exactly `μ` and `μ⁻¹`.
+Then `μ` has order at most `6`, or order `8` or `10`. Otherwise a power of `u` has the eigenvalues
+`e = exp(iθ)` and `e⁻¹` with `|sin θ| ≤ 1/2` and `e² ≠ 1`: take `θ = 2π/N` for even `N ≥ 12`
+and `θ = π - π/N` for odd `N ≥ 7`. Then `|e - e⁻¹| = 2 |sin θ| ≤ 1`, so this power is central by
+Blichfeldt's theorem, hence a scalar, which contradicts `e ≠ e⁻¹`. -/
+theorem orderOf_eigenvalue_of_two {G : Subgroup (V ≃ₗᵢ[ℂ] V)} [Finite G]
+    (hG : IsPrimitive (linMaps (G : Set (V ≃ₗᵢ[ℂ] V)))) {u : V ≃ₗᵢ[ℂ] V} (hu : u ∈ G)
+    {μ : ℂ} (hμ : (linMap u).HasEigenvalue μ) (hμ' : (linMap u).HasEigenvalue μ⁻¹)
+    (h : ∀ ρ, (linMap u).HasEigenvalue ρ → ρ = μ ∨ ρ = μ⁻¹) :
+    orderOf μ ≤ 6 ∨ orderOf μ = 8 ∨ orderOf μ = 10 := by
+  have hfin : IsOfFinOrder u := G.subtype.isOfFinOrder (isOfFinOrder_of_finite (⟨u, hu⟩ : G))
+  have hμfin : IsOfFinOrder μ :=
+    isOfFinOrder_iff_pow_eq_one.mpr ⟨_, hfin.orderOf_pos, pow_orderOf_eq_one_of_hasEigenvalue u hμ⟩
+  set N := orderOf μ
+  have hN : 0 < N := hμfin.orderOf_pos
+  have hprim : IsPrimitiveRoot μ N := IsPrimitiveRoot.orderOf μ
+  have : NeZero N := ⟨hN.ne'⟩
+  -- A power of `u` with eigenvalues `e, e⁻¹`, `e = exp(iθ)`, is excluded if `|sin θ| ≤ 1/2`.
+  have key : ∀ θ : ℝ, Complex.exp (Complex.I * θ) ^ N = 1 →
+      Complex.exp (Complex.I * θ) ^ 2 ≠ 1 → |Real.sin θ| ≤ 1 / 2 → False := by
+    intro θ heN he2 hsin
+    set e := Complex.exp (Complex.I * θ) with he
+    obtain ⟨j, -, hj⟩ := hprim.eq_pow_of_pow_eq_one heN
+    rcases Nat.eq_zero_or_pos j with rfl | hj0
+    · exact he2 (by rw [← hj, pow_zero, one_pow])
+    have he0 : e ≠ 0 := Complex.exp_ne_zero _
+    have hnorm : ‖e - e⁻¹‖ ≤ 1 := by
+      have e2 : e ^ 2 = Complex.exp (Complex.I * ((2 * θ : ℝ) : ℂ)) := by
+        rw [he, ← Complex.exp_nat_mul]; push_cast; ring_nf
+      have hinv : ‖e⁻¹‖ = 1 := by
+        rw [norm_inv, he, Complex.norm_exp_I_mul_ofReal, inv_one]
+      rw [show e - e⁻¹ = e⁻¹ * (e ^ 2 - 1) by field_simp, norm_mul, hinv, one_mul, e2,
+        Complex.norm_exp_I_mul_ofReal_sub_one, show 2 * θ / 2 = θ by ring, Real.norm_eq_abs,
+        abs_mul, abs_two]
+      linarith
+    have hlin : linMap (u ^ j) = linMap u ^ j := map_pow linMapHom u j
+    have hc : (linMap (u ^ j)).HasEigenvalue e := by rw [hlin, ← hj]; exact hμ.pow j
+    have hc' : (linMap (u ^ j)).HasEigenvalue e⁻¹ := by
+      rw [hlin, ← hj, ← inv_pow]; exact hμ'.pow j
+    have heig : ∀ ν, (linMap (u ^ j)).HasEigenvalue ν → ‖ν - e‖ ≤ 1 := by
+      intro ν hν
+      obtain ⟨ρ, hρ, rfl⟩ := exists_hasEigenvalue_of_hasEigenvalue_pow u hj0 hν
+      rcases h ρ hρ with rfl | rfl
+      · rw [hj, sub_self, norm_zero]; exact zero_le_one
+      · rw [inv_pow, hj, norm_sub_rev]; exact hnorm
+    have hcent := blichfeldt hG (G.pow_mem hu j) hc heig
+    have hscal := apply_eq_smul_of_commute hG hcent hc
+    have := eq_of_hasEigenvalue_of_apply_eq_smul hscal hc'
+    exact he2 (by rw [sq]; nth_rewrite 2 [← this]; exact mul_inv_cancel₀ he0)
+  -- `exp(iθ)` with `θ = 2πk/N` is an `N`-th root of unity.
+  have hpow : ∀ k : ℕ, Complex.exp (Complex.I * ((2 * Real.pi * k / N : ℝ) : ℂ)) ^ N = 1 := by
+    intro k
+    rw [← Complex.exp_nat_mul, Complex.exp_eq_one_iff]
+    refine ⟨k, ?_⟩
+    have : (N : ℂ) ≠ 0 := by exact_mod_cast hN.ne'
+    push_cast; field_simp
+  -- its square is `1` only if `N ∣ 2k`.
+  have hsq : ∀ k : ℕ, Complex.exp (Complex.I * ((2 * Real.pi * k / N : ℝ) : ℂ)) ^ 2 = 1 →
+      ∃ n : ℤ, (2 * k : ℤ) = n * N := by
+    intro k h2
+    rw [← Complex.exp_nat_mul, Complex.exp_eq_one_iff] at h2
+    obtain ⟨n, hn⟩ := h2
+    refine ⟨n, ?_⟩
+    have hN' : (N : ℝ) ≠ 0 := by exact_mod_cast hN.ne'
+    have h' : ((2 * (2 * Real.pi * k / N) : ℝ) : ℂ) = ((n * (2 * Real.pi) : ℝ) : ℂ) := by
+      have := congrArg (fun z => z / Complex.I) hn
+      rw [mul_comm Complex.I, ← mul_assoc, mul_div_assoc, div_self Complex.I_ne_zero,
+        mul_one] at this
+      push_cast at this ⊢
+      rw [this]; field_simp
+    have h'' := Complex.ofReal_injective h'
+    field_simp at h''
+    have : (2 * k : ℝ) = n * N := by nlinarith [Real.pi_pos]
+    exact_mod_cast this
+  by_contra hcon
+  push Not at hcon
+  obtain ⟨h6, h8, h10⟩ := hcon
+  rcases Nat.even_or_odd N with ⟨M, hM⟩ | ⟨M, hM⟩
+  · -- even `N ≥ 12`: `θ = 2π/N`
+    have h12 : 12 ≤ N := by omega
+    refine key (2 * Real.pi * (1 : ℕ) / N) (hpow 1) (fun h2 => ?_) ?_
+    · obtain ⟨n, hn⟩ := hsq 1 h2
+      have : (12 : ℤ) ≤ N := by exact_mod_cast h12
+      push_cast at hn
+      rcases le_or_gt n 0 with hn0 | hn0 <;> nlinarith
+    · have hN12 : (12 : ℝ) ≤ N := by exact_mod_cast h12
+      have hle : 2 * Real.pi * (1 : ℕ) / N ≤ Real.pi / 6 := by
+        rw [Nat.cast_one, mul_one, div_le_div_iff₀ (by linarith) (by norm_num)]
+        nlinarith [Real.pi_pos]
+      have hnn : 0 ≤ 2 * Real.pi * (1 : ℕ) / N := by positivity
+      have hs := Real.sin_le_sin_of_le_of_le_pi_div_two (by linarith [Real.pi_pos])
+        (by linarith [Real.pi_pos]) hle
+      rw [Real.sin_pi_div_six] at hs
+      rw [abs_of_nonneg (Real.sin_nonneg_of_nonneg_of_le_pi hnn (by linarith [Real.pi_pos]))]
+      exact hs
+  · -- odd `N ≥ 7`: `θ = 2πM/N = π - π/N`
+    have h7 : 7 ≤ N := by omega
+    refine key _ (hpow M) (fun h2 => ?_) ?_
+    · obtain ⟨n, hn⟩ := hsq M h2
+      have hM' : (N : ℤ) = 2 * M + 1 := by exact_mod_cast hM
+      rw [hM'] at hn
+      rcases le_or_gt n 0 with hn0 | hn0 <;> nlinarith
+    · have hN7 : (7 : ℝ) ≤ N := by exact_mod_cast h7
+      have hM' : (M : ℝ) = (N - 1) / 2 := by
+        have : (N : ℝ) = 2 * M + 1 := by exact_mod_cast hM
+        linarith
+      have hθ : 2 * Real.pi * M / N = Real.pi - Real.pi / N := by
+        rw [hM']; field_simp
+      rw [hθ, Real.sin_pi_sub]
+      have hle : Real.pi / N ≤ Real.pi / 6 :=
+        div_le_div_of_nonneg_left Real.pi_pos.le (by norm_num) (by linarith)
+      have hnn : 0 ≤ Real.pi / N := by positivity
+      have hs := Real.sin_le_sin_of_le_of_le_pi_div_two (by linarith [Real.pi_pos])
+        (by linarith [Real.pi_pos]) hle
+      rw [Real.sin_pi_div_six] at hs
+      rw [abs_of_nonneg (Real.sin_nonneg_of_nonneg_of_le_pi hnn (by linarith [Real.pi_pos]))]
+      exact hs
 
 end UnitaryGroup
