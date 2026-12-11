@@ -36,7 +36,7 @@ them (`ModularCenter.center_simples`). Half-braidings are `X ⊗ U ⟶ U ⊗ X`,
    `δ_{ik} δ_{jl}`. The endomorphism spaces are nonzero, since they contain
    `ev ≫ coev ≠ 0`.
 4. The multiplicities satisfy `∑_{i,j,m} [X_i ⊗ X_j : X_m]² = ∑_l [F(I(X_l)) : X_l]`
-   (`sum_mult_sq`). Now the certificate `Induction.certificate` applies.
+   (`sum_mult_sq`). Now the certificate `Induction.certificate_split` applies.
 
 ## Comparison with the literature
 
@@ -428,7 +428,7 @@ theorem finrank_end_obj (hN : IsNondegenerate k C) (p : SimpleClass C × SimpleC
 
 omit [PivotalCategory C] in
 /-- `∑_{i,j} ∑_m [X_i ⊗ X_j : X_m]² = ∑_l [F(I(X_l)) : X_l]`: the counting condition of
-`Induction.certificate` for the objects `obj p`. -/
+`Induction.certificate_split` for the objects `obj p`. -/
 theorem sum_mult_sq :
     ∑ p : SimpleClass C × SimpleClass C, ∑ i, mult k (obj p).1 i ^ 2 =
       ∑ i : SimpleClass C, mult k (Induction.obj i.rep) i := by
@@ -452,7 +452,7 @@ theorem center_simples (hN : IsNondegenerate k C) (hD : Center.globalDim (k := k
       (∀ p q : SimpleClass C × SimpleClass C, p ≠ q → IsEmpty (obj p ≅ obj q)) ∧
       ∀ R : Center C, Simple R → ∃ p, Nonempty (R ≅ obj p) := by
   let e := Fintype.equivFin (SimpleClass C × SimpleClass C)
-  obtain ⟨h1, h2, h3⟩ := Induction.certificate (k := k) hD (fun a => obj (e.symm a))
+  obtain ⟨h1, h2, h3⟩ := Induction.certificate_split (k := k) hD (fun a => obj (e.symm a))
     (fun a => finrank_end_obj k hN _)
     (fun a b hab => finrank_hom_obj k hN (e.symm.injective.ne hab))
     (by rw [← sum_mult_sq]; exact Equiv.sum_comp e.symm (fun p => ∑ i, mult k (obj p).1 i ^ 2))

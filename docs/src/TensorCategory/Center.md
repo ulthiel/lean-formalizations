@@ -780,21 +780,33 @@ every object with a dual, see [Duals](Center.md#Duals), so $\gamma$ is a half-br
 ## A certificate for the simple objects
 
 The simple objects of $\mathcal Z(\mathcal C)$ can be certified by linear algebra in
-$\mathcal Z(\mathcal C)$ and integer arithmetic in $\mathcal C$. Let $\mathcal C$ be a pivotal fusion
+$\mathcal Z(\mathcal C)$, a test that finite-dimensional algebras are division algebras, and
+arithmetic with the fusion rules of $\mathcal C$. Let $\mathcal C$ be a pivotal fusion
 category over $k$ with $\dim(\mathcal C)\neq0$ and simple objects $X_1,\dots,X_n$. For an object $A$
-of $\mathcal C$ write $[A:X_i]=\dim_k\operatorname{Hom}_{\mathcal C}(X_i,A)$.
+of $\mathcal C$ write $[A:X_i]=\dim_k\operatorname{Hom}_{\mathcal C}(X_i,A)$. The center need not be
+split over $k$: a simple object of $\mathcal Z(\mathcal C)$ can have an endomorphism ring larger
+than $k$.
 
-**Theorem.** Let $Z_1,\dots,Z_m$ be objects of $\mathcal Z(\mathcal C)$ such that
+**Theorem.** Let $Z_1,\dots,Z_m$ be objects of $\mathcal Z(\mathcal C)$ and
+$d_a=\dim_k\operatorname{End}_{\mathcal Z(\mathcal C)}(Z_a)$, such that
 
-1. $\dim_k\operatorname{End}_{\mathcal Z(\mathcal C)}(Z_a)=1$ for all $a$;
+1. $\operatorname{End}_{\mathcal Z(\mathcal C)}(Z_a)$ is a division ring for all $a$: $d_a\neq0$, and
+   every nonzero endomorphism of $Z_a$ is an isomorphism;
 2. $\operatorname{Hom}_{\mathcal Z(\mathcal C)}(Z_a,Z_b)=0$ for $a\neq b$;
-3. $\sum_a\sum_i[F(Z_a):X_i]^2=\sum_i[F(I(X_i)):X_i]$.
+3. $\sum_a\sum_i[F(Z_a):X_i]^2/d_a=\sum_i[F(I(X_i)):X_i]$.
 
 Then $Z_1,\dots,Z_m$ are representatives of the isomorphism classes of simple objects of
-$\mathcal Z(\mathcal C)$. In particular $\mathcal Z(\mathcal C)$ is split.
+$\mathcal Z(\mathcal C)$.
 
 ```lean-decl
 TensorCategory.Induction.certificate
+```
+
+In particular $\mathcal Z(\mathcal C)$ is split if and only if $d_a=1$ for all $a$. In that case
+condition 1 holds automatically and 3 reads $\sum_a\sum_i[F(Z_a):X_i]^2=\sum_i[F(I(X_i)):X_i]$.
+
+```lean-decl
+TensorCategory.Induction.certificate_split
 ```
 
 The right side of 3 depends only on $\mathcal C$:
@@ -807,18 +819,25 @@ TensorCategory.Induction.mult_obj
 By 1 and the semisimplicity of $\mathcal Z(\mathcal C)$ each $Z_a$ is simple, and by 2 the $Z_a$
 are pairwise non-isomorphic. By the adjunction $F\dashv I$,
 $\dim\operatorname{Hom}_{\mathcal Z(\mathcal C)}(Z_a,I(X_i))=[F(Z_a):X_i]$ and
-$\dim\operatorname{End}_{\mathcal Z(\mathcal C)}(I(X_i))=[F(I(X_i)):X_i]$. For every object $X$ of
-$\mathcal Z(\mathcal C)$,
-$\sum_a\dim\operatorname{Hom}(Z_a,X)^2\le\dim\operatorname{End}(X)$, with strict inequality if $X$
-has a simple summand that is not isomorphic to any $Z_a$. Every simple object of
+$\dim\operatorname{End}_{\mathcal Z(\mathcal C)}(I(X_i))=[F(I(X_i)):X_i]$. Let $X$ be an object of
+$\mathcal Z(\mathcal C)$, $X\cong\bigoplus_pT_p$ with simple $T_p$, and let $c_a$ be the number of
+$T_p$ isomorphic to $Z_a$. Then $\dim\operatorname{Hom}(Z_a,X)=c_ad_a$, so
+$\sum_a\dim\operatorname{Hom}(Z_a,X)^2/d_a=\sum_ac_a^2d_a$. This is the part of
+$\dim\operatorname{End}(X)=\sum_{p,q}\dim\operatorname{Hom}(T_p,T_q)$ coming from the $T_p$ that are
+isomorphic to some $Z_a$. Hence
+$\sum_a\dim\operatorname{Hom}(Z_a,X)^2/d_a\le\dim\operatorname{End}(X)$, with strict inequality if
+$X$ has a simple summand that is not isomorphic to any $Z_a$. Every simple object of
 $\mathcal Z(\mathcal C)$ is a summand of some $I(X_i)$, so 3 excludes a simple object that is not
 isomorphic to any $Z_a$.
 
 ```lean-decl
-TensorCategory.simple_of_finrank_end_eq_one
-TensorCategory.sum_sq_finrank_le
+TensorCategory.simple_of_isIso_of_ne_zero
+TensorCategory.sum_sq_div_finrank_le
 TensorCategory.Induction.finrank_hom_induced
 ```
+
+Condition 1 cannot be weakened to a condition on $d_a$ alone: for a simple $Z$, the object
+$Z\oplus Z$ satisfies 2 and contributes to 3 exactly as $Z$ does.
 
 The theorem takes the $Z_a$ as objects of $\mathcal Z(\mathcal C)$. A computer program produces
 objects $Z_a$ of $\mathcal C$ together with the values $\gamma_{a,i}\colon Z_a\otimes X_i\to
@@ -826,30 +845,34 @@ X_i\otimes Z_a$ of their half-braidings on the simple objects. In these terms th
 as follows. Let $X_{i_0}\cong\mathbf 1$.
 
 **Theorem.** Let $Z_1,\dots,Z_m$ be objects of $\mathcal C$ and
-$\gamma_{a,i}\colon Z_a\otimes X_i\to X_i\otimes Z_a$ morphisms such that
+$\gamma_{a,i}\colon Z_a\otimes X_i\to X_i\otimes Z_a$ morphisms. Let $E_a$ be the algebra of
+morphisms $f\colon Z_a\to Z_a$ with
+$(\mathrm{id}_{X_i}\otimes f)\circ\gamma_{a,i}=\gamma_{a,i}\circ(f\otimes\mathrm{id}_{X_i})$ for all
+$i$, and $d_a=\dim_kE_a$. Suppose that
 
 1. the $\gamma_{a,i}$ satisfy the equations of the previous section for $t$ in a basis of each
    $\operatorname{Hom}(X_l,X_i\otimes X_j)$, and $\gamma_{a,i_0}$ is given by the unitors;
-2. the morphisms $f\colon Z_a\to Z_a$ with
-   $(\mathrm{id}_{X_i}\otimes f)\circ\gamma_{a,i}=\gamma_{a,i}\circ(f\otimes\mathrm{id}_{X_i})$ for
-   all $i$ form a space of dimension $1$;
+2. $E_a$ is a division algebra: $d_a\neq0$, and every nonzero element of $E_a$ is an isomorphism;
 3. for $a\neq b$, the only morphism $f\colon Z_a\to Z_b$ with
    $(\mathrm{id}_{X_i}\otimes f)\circ\gamma_{a,i}=\gamma_{b,i}\circ(f\otimes\mathrm{id}_{X_i})$ for
    all $i$ is $0$;
-4. $\sum_a\sum_i[Z_a:X_i]^2=\sum_i[F(I(X_i)):X_i]$.
+4. $\sum_a\sum_i[Z_a:X_i]^2/d_a=\sum_i[F(I(X_i)):X_i]$.
 
 Then the $\gamma_{a,i}$ extend to unique half-braidings on the $Z_a$, and the resulting objects are
-representatives of the isomorphism classes of simple objects of $\mathcal Z(\mathcal C)$.
+representatives of the isomorphism classes of simple objects of $\mathcal Z(\mathcal C)$. For a
+split center, 2 is replaced by $d_a=1$ and 4 by $\sum_a\sum_i[Z_a:X_i]^2=\sum_i[F(I(X_i)):X_i]$.
 
 ```lean-decl
 TensorCategory.Induction.certificate_of_families
+TensorCategory.Induction.certificate_of_families_split
 TensorCategory.centerHomEquiv
 ```
 
 By the previous section the $\gamma_{a,i}$ extend uniquely to half-braidings. A morphism of
 $\mathcal C$ between two central objects is a morphism in $\mathcal Z(\mathcal C)$ if it commutes
-with the half-braidings at the simple objects, since both sides are natural. So 2 and 3 are
-conditions 1 and 2 of the previous theorem.
+with the half-braidings at the simple objects, since both sides are natural, and its inverse in
+$\mathcal C$ is then a morphism in $\mathcal Z(\mathcal C)$ as well. So 2 and 3 are conditions 1
+and 2 of the previous theorem.
 
 ## The dimension of the center
 
