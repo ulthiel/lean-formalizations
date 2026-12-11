@@ -1034,8 +1034,7 @@ vectors $(\delta^l(1\pm k)/\sqrt2,\pm\gamma^m)$, and since $\delta(1+k)=(1+k)\ga
 $\delta(1-k)=(1-k)\gamma^2$ these are right multiples of $((1\pm k)/\sqrt2,\pm\gamma^{m'})$; so
 each of them gives at most three lines. The printed list therefore has at most $9+3+4\cdot3=24$
 lines. With $\gamma^m$ in place of $\gamma$ in the second family the reflections of the list
-generate the group $O_3$ of the rank-two section. That the corrected list has $30$ lines was
-checked numerically, not in Lean.
+generate the group $O_3$ of the rank-two section, and the corrected list has $30$ lines.
 ```
 
 ### Rank two: reflections of order three
@@ -1336,6 +1335,16 @@ acts on $\mathbb R^5$ as $-P_\pi$ for a transposition $\pi$. Conversely, five of
 give the transpositions $(0\,m)$, and $-1$ is the product of the reflections in the orthogonal
 vectors $(j\sqrt2,1+\sqrt3)$ and $(1+\sqrt3,j\sqrt2)$.
 
+**Theorem.** The root systems $P_1$, $P_2$, $P_3$ and $O_3$ (with $\gamma^m$ in the second family)
+have $10$, $10$, $40$ and $30$ lines, as listed in Table II.
+
+*Proof sketch.* A line $x\mathbb H$ is determined by the matrix $(x_i\bar x_j)/|x|^2$ of the
+orthogonal projection onto it: if $y$ has the same matrix, then $y=xc$ with
+$c=\sum_j\bar x_jy_j/|x|^2$. In rank two this matrix and the normalized axis of $\bar x$
+determine each other, so the number of lines is the number of axes. These are the ten vectors
+$\pm e_k$ for $P_1$ and $P_2$, the forty long roots $(\pm e_k\pm e_l)/\sqrt2$ for $P_3$, and the
+thirty edges $u_k-u_l$ of the simplex for $O_3$.
+
 ```lean-decl
 SymplecticReflectionGroup.cconj_cohenRefl
 SymplecticReflectionGroup.cohenS2
@@ -1362,6 +1371,12 @@ SymplecticReflectionGroup.OrderThree.reflClosure_cohenP2
 SymplecticReflectionGroup.OrderThree.reflClosure_cohenP3
 SymplecticReflectionGroup.cohenO3
 SymplecticReflectionGroup.OrderThree.reflClosure_cohenO3
+SymplecticReflectionGroup.qline
+SymplecticReflectionGroup.ncard_qline_rank2
+SymplecticReflectionGroup.ncard_qline_cohenP1
+SymplecticReflectionGroup.ncard_qline_cohenP2
+SymplecticReflectionGroup.ncard_qline_cohenP3
+SymplecticReflectionGroup.ncard_qline_cohenO3
 ```
 
 ```result
@@ -1430,28 +1445,28 @@ Root lines of T (with n = 4): in a suitable frame their reflections generate the
 ```result
 source: cohen1980finite
 item: Table II (P₁)
-status: formalized with changes
+status: formalized
 sort: 9.71
 
-Root system P₁ with H = ⟨j⟩, K = D₂: in every quaternionic frame its reflections generate P(πD₅π⁻¹); the number of lines is not formalized.
+Root system P₁ with H = ⟨j⟩, K = D₂: in every quaternionic frame its reflections generate P(πD₅π⁻¹), and it has 10 lines.
 ```
 
 ```result
 source: cohen1980finite
 item: Table II (P₂)
-status: formalized with changes
+status: formalized
 sort: 9.72
 
-Root system P₂ with H = D₂, K = T: in every quaternionic frame its reflections generate P(A₅); the number of lines is not formalized.
+Root system P₂ with H = D₂, K = T: in every quaternionic frame its reflections generate P(A₅), and it has 10 lines.
 ```
 
 ```result
 source: cohen1980finite
 item: Table II (P₃)
-status: formalized with changes
+status: formalized
 sort: 9.73
 
-Root system P₃ with H = C₂, K = O: in every quaternionic frame its reflections generate P(S₅); the number of lines is not formalized.
+Root system P₃ with H = C₂, K = O: in every quaternionic frame its reflections generate P(S₅), and it has 40 lines.
 ```
 
 ```result
@@ -1460,7 +1475,7 @@ item: Table II (O₃)
 status: formalized with correction
 sort: 9.74
 
-Root system O₃ with H = C₂, K = T and γᵐ in the second family: in every quaternionic frame its reflections generate O₃; the number of lines is not formalized.
+Root system O₃ with H = C₂, K = T and γᵐ in the second family: in every quaternionic frame its reflections generate O₃, and it has 30 lines.
 ```
 
 ```correction
