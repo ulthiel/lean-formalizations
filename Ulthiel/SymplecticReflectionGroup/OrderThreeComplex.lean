@@ -290,6 +290,91 @@ theorem complexPair_mem {G : Subgroup (V ≃ₗᵢ[ℂ] V)} [Finite G]
     · right; right; right; left; linarith
     · left; linarith
 
+
+/-- **Order three on one line.** Two reflections with eigenvalue `ζ`, `Re ζ = -1/2`, whose roots
+`a, b` lie on one quaternionic line, in a finite group acting primitively on `V` with
+`dim_ℂ V > 2`, have `|⟪J a, b⟫|² ∈ {0, 1}`.
+
+By `tracePoly_line`, `3 y - 1` is a root of `tracePoly` for `y = |⟪J a, b⟫|²`, so
+`y ∈ {0, 1/3, 1, (1 + √5)/6}`. Conjugation by `p` keeps the line and maps `y` to `3 y (1 - y)`:
+`1/3` goes to `2/3`, excluded by `false_of_line`, and `(1 + √5)/6` to `√5/3`, whose trace
+`√5 - 1` is not a root of `tracePoly`. -/
+theorem line_mem [FiniteDimensional ℂ V] {G : Subgroup (V ≃ₗᵢ[ℂ] V)} [Finite G]
+    (hG : IsPrimitive (linMaps (G : Set (V ≃ₗᵢ[ℂ] V)))) (hV : 2 < finrank ℂ V)
+    (hGJ : ∀ g ∈ G, ∀ x, J (g x) = g (J x)) {p q : V ≃ₗᵢ[ℂ] V} (hp : p ∈ G) (hq : q ∈ G)
+    {a b : V} {ζ : ℂ} (hpa : IsQRoot J p a ζ) (hqb : IsQRoot J q b ζ) (hζ : ζ.re = -1 / 2)
+    (hc : qangle J a b = 1) : ‖⟪J a, b⟫_ℂ‖ ^ 2 = 0 ∨ ‖⟪J a, b⟫_ℂ‖ ^ 2 = 1 := by
+  have hs := OrderFive.s_sq
+  have hs2 := OrderFive.two_lt_s
+  have hs3 := OrderFive.s_lt
+  have hpJ := hGJ p hp
+  have hqJ := hGJ q hq
+  have him : ζ.im ^ 2 = 3 / 4 := by
+    have h1 : ζ.re ^ 2 + ζ.im ^ 2 = 1 := by
+      have := Complex.sq_norm ζ; rw [hpa.2.1, Complex.normSq_apply] at this; nlinarith
+    rw [hζ] at h1; linarith
+  have hite : ∀ n, (if n = 0 then ζ else ζ) = ζ := fun n => by split_ifs <;> rfl
+  have hR1 : IsQRoot J (conjSeq p q 1) (conjRoot p q a b 1) ζ := by
+    have := isQRoot_conjSeq hpa hqb hpJ hqJ 1; rwa [hite] at this
+  set y := ‖⟪J a, b⟫_ℂ‖ ^ 2 with hy
+  set x := ‖⟪a, b⟫_ℂ‖ ^ 2 with hx
+  have hxy : x + y = 1 := hc
+  have hX1 := (coordSeq hpa hqb hpJ hqJ 0).1
+  have hY1 := (coordSeq hpa hqb hpJ hqJ 0).2
+  rw [hite] at hX1 hY1
+  have hc1 : qangle J a (conjRoot p q a b 1) = 1 := by
+    change ‖⟪a, conjRoot p q a b (0 + 1)⟫_ℂ‖ ^ 2 + ‖⟪J a, conjRoot p q a b (0 + 1)⟫_ℂ‖ ^ 2 = 1
+    rw [hX1, hY1]
+    change (1 + (ζ.re - 1) * (x + y)) ^ 2 + ζ.im ^ 2 * (x - y) ^ 2 + 4 * ζ.im ^ 2 * x * y = 1
+    rw [hxy, hζ, him, show x = 1 - y by linarith]; ring
+  have hy0 : 0 ≤ y := by positivity
+  have hy1 : y ≤ 1 := by have : 0 ≤ x := by positivity
+                         linarith
+  have htr : ∀ w : ℝ, 2 * ((2 * ζ.re ^ 2 - 1) * (1 - w) + w) = 3 * w - 1 := fun w => by
+    rw [hζ]; ring
+  have h0 := tracePoly_line hG hV hp hq hpJ hqJ hpa hqb hc
+  rw [htr] at h0
+  have h1 := tracePoly_line hG hV hp (conjSeq_mem hp hq 1) hpJ (conjSeq_comm hpJ hqJ 1) hpa hR1 hc1
+  rw [htr] at h1
+  set y1 := ‖⟪J a, conjRoot p q a b 1⟫_ℂ‖ ^ 2
+  have hy1v : y1 = 3 * y * (1 - y) := by
+    rw [hY1, him]
+    change 4 * (3 / 4) * x * y = _
+    rw [show x = 1 - y by linarith]; ring
+  simp only [ComplexReflectionGroup.tracePoly] at h0 h1
+  rcases mul_eq_zero.mp h0 with h | h
+  · rcases mul_eq_zero.mp h with h | h
+    · rcases mul_eq_zero.mp h with h | h
+      · rcases mul_eq_zero.mp h with h | h
+        · right; linarith
+        · exfalso; linarith
+      · left; linarith
+    · -- `y = 1/3`
+      exfalso
+      have hy3 : y = 1 / 3 := by linarith
+      rw [hy1v, hy3] at h1
+      norm_num at h1
+  · -- `(3y - 1)² + (3y - 1) - 1 = 0`, so `y = (1 + √5)/6`
+    exfalso
+    have hyv : (6 * y - 1 - OrderFive.s) * (6 * y - 1 + OrderFive.s) = 0 := by
+      linear_combination 4 * h - hs
+    rcases mul_eq_zero.mp hyv with h' | h'
+    · have hy' : y = (1 + OrderFive.s) / 6 := by linarith
+      have hv : 3 * y1 - 1 = OrderFive.s - 1 := by
+        rw [hy1v, hy']; linear_combination (-(1 : ℝ) / 4) * hs
+      rw [hv] at h1
+      have e : (OrderFive.s - 1) ^ 2 + (OrderFive.s - 1) - 1 = 4 - OrderFive.s := by
+        linear_combination hs
+      rw [e] at h1
+      rcases mul_eq_zero.mp h1 with h | h
+      · rcases mul_eq_zero.mp h with h | h
+        · rcases mul_eq_zero.mp h with h | h
+          · rcases mul_eq_zero.mp h with h | h <;> linarith
+          · linarith
+        · linarith
+      · linarith
+    · nlinarith
+
 end OrderThree
 
 end SymplecticReflectionGroup
