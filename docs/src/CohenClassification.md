@@ -1118,7 +1118,7 @@ item: Table II (O₁)
 status: formalized with correction
 sort: 8
 
-Root lines of O₁: in a suitable frame the roots of the reflections of order 3 of O₁ are 𝒪₁; the corrected list has 10 lines.
+Root lines of O₁: in a suitable frame the roots of the reflections of order 3 of O₁ are 𝒪₁; the corrected list has 10 lines, and K_a is conjugate to D₃ for every root.
 ```
 
 ```result
@@ -1127,7 +1127,7 @@ item: Table II (O₂)
 status: formalized
 sort: 9
 
-Root lines of O₂: in the same frame the roots of O₂ are 𝒪₂, which has 20 lines; in rank 2 the roots of reflections of order 3 form 𝒪₁ or 𝒪₂.
+Root lines of O₂: in the same frame the roots of O₂ are 𝒪₂, which has 20 lines; in rank 2 the roots of reflections of order 3 form 𝒪₁ or 𝒪₂; K_a is conjugate to D₃ for every root.
 ```
 
 ```correction
@@ -1261,7 +1261,7 @@ $Q$, $U$, $R$, $T$, $O_1$ (corrected), $O_2$, $P_1$, $P_2$, $P_3$ and $O_3$ (cor
 $72$, $180$, $63$, $165$, $315$, $180$, $10$, $20$, $10$, $10$, $40$ and $30$ lines, as listed.
 For every root $a$ the group $K_a=\{\lambda\in U_1(\mathbb H) : a\lambda\in Wa\}$ of 1.7 is a
 binary icosahedral group for $R$ and $T$, a binary tetrahedral group for $S_1$, $S_2$, $S_3$ and
-$U$, and conjugate to $D_3$ for $Q$, to $D_2$ for $P_1$, to $T$ for $P_2$ and $O_3$ and to $O$ for
+$U$, and conjugate to $D_3$ for $Q$, $O_1$ and $O_2$, to $D_2$ for $P_1$, to $T$ for $P_2$ and $O_3$ and to $O$ for
 $P_3$, as listed.
 
 *Proof sketch.* The frames are explicit: $f$ itself for $S_2$, $S_3$; $(cf_\nu)$ with a unit
@@ -1333,6 +1333,10 @@ $K_{e_1}$. By the classification of finite subgroups of $U_1(\mathbb H)$ (Exampl
 $K_{e_1}$ is conjugate to some $D_m$ with $3\mid m$ and $|D_m|\le12$, so to $D_3$. Again all root
 lines form one orbit.
 
+For $O_1$ and $O_2$ the groups preserve the lattice $L$, which forces $|K_a|\le12$ for the root
+$a=(1,0,0,0)$; reflections give $\omega$ and $j$ in $K_a$, so $K_a$ is conjugate to $D_3$ as for
+$Q$, and all root lines form one orbit.
+
 ```result
 source: cohen1980finite
 item: Corollary 1.8 (ii), (iii)
@@ -1363,6 +1367,7 @@ SymplecticReflectionGroup.OrderThree.unitStab_cohenP1
 SymplecticReflectionGroup.OrderThree.unitStab_cohenP2
 SymplecticReflectionGroup.OrderThree.unitStab_cohenP3
 SymplecticReflectionGroup.OrderThree.unitStab_cohenO3
+SymplecticReflectionGroup.OrderThree.IsQFrame.unitStab_wGroup
 ```
 
 ```result

@@ -167,25 +167,25 @@ theorem mem_map_conj {K : Subgroup ℍˣ} {r x : ℍˣ} (hx : x ∈ K) :
     r * x * r⁻¹ ∈ K.map (MulAut.conj r).toMonoidHom :=
   ⟨x, hx, by simp [MulAut.conj_apply]⟩
 
-/-- A finite group of unit quaternions with at most `12` elements, containing `i` and an element
-`y` of order `3` with `iy ≠ yi`, is conjugate to `D₃`. -/
+/-- A finite group of unit quaternions with at most `12` elements, containing elements `z` and
+`y` with `y` of order `3` and `zy ≠ yz`, is conjugate to `D₃`. -/
 theorem conj_dicyclicQ_three (K : Subgroup ℍˣ) [Finite K] (hcard : Nat.card K ≤ 12)
-    {y : ℍˣ} (hi : iu ∈ K) (hy : y ∈ K) (hy3 : y ^ 3 = 1) (hy1 : y ≠ 1) (hiy : iu * y ≠ y * iu) :
+    {y z : ℍˣ} (hi : z ∈ K) (hy : y ∈ K) (hy3 : y ^ 3 = 1) (hy1 : y ≠ 1) (hiy : z * y ≠ y * z) :
     ∃ r : ℍˣ, K.map (MulAut.conj r).toMonoidHom = dicyclicQ 3 := by
   have hinj : ∀ r : ℍˣ, Function.Injective (MulAut.conj r).toMonoidHom := fun r _ _ h =>
     (MulAut.conj r).injective h
   rcases finite_subgroup_quaternion K with ⟨r, h⟩ | ⟨r, m, hm, h⟩ | h
   · exfalso
-    obtain ⟨c, -, hc⟩ : r * iu * r⁻¹ ∈ cyclicQ (Nat.card K) := h ▸ mem_map_conj hi
+    obtain ⟨c, -, hc⟩ : r * z * r⁻¹ ∈ cyclicQ (Nat.card K) := h ▸ mem_map_conj hi
     obtain ⟨d, -, hd⟩ : r * y * r⁻¹ ∈ cyclicQ (Nat.card K) := h ▸ mem_map_conj hy
-    have e : (r * iu * r⁻¹) * (r * y * r⁻¹) = (r * y * r⁻¹) * (r * iu * r⁻¹) := by
+    have e : (r * z * r⁻¹) * (r * y * r⁻¹) = (r * y * r⁻¹) * (r * z * r⁻¹) := by
       refine Units.ext ?_
-      rw [Units.val_mul (r * iu * r⁻¹), Units.val_mul (r * y * r⁻¹), hc, hd, ← coeComplex_mul,
+      rw [Units.val_mul (r * z * r⁻¹), Units.val_mul (r * y * r⁻¹), hc, hd, ← coeComplex_mul,
         ← coeComplex_mul, mul_comm]
-    have e' : r * (iu * y) * r⁻¹ = r * (y * iu) * r⁻¹ := by
-      calc r * (iu * y) * r⁻¹ = (r * iu * r⁻¹) * (r * y * r⁻¹) := by group
-        _ = (r * y * r⁻¹) * (r * iu * r⁻¹) := e
-        _ = r * (y * iu) * r⁻¹ := by group
+    have e' : r * (z * y) * r⁻¹ = r * (y * z) * r⁻¹ := by
+      calc r * (z * y) * r⁻¹ = (r * z * r⁻¹) * (r * y * r⁻¹) := by group
+        _ = (r * y * r⁻¹) * (r * z * r⁻¹) := e
+        _ = r * (y * z) * r⁻¹ := by group
     exact hiy (mul_left_cancel (mul_right_cancel e'))
   · have hfin : Finite (dicyclicQ m) := by
       rw [← h]
