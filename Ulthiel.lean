@@ -40,7 +40,14 @@ public import Ulthiel.ComplexReflectionGroup.Classification.LineSystem
 public import Ulthiel.ComplexReflectionGroup.Classification.LowDimension
 public import Ulthiel.ComplexReflectionGroup.Classification.MixedSystems
 public import Ulthiel.ComplexReflectionGroup.Monomial
-public import Ulthiel.ComplexReflectionGroup.MonomialGenerators
+public import Ulthiel.ComplexReflectionGroup.Classification.MonomialGenerators
+public import Ulthiel.ComplexReflectionGroup.Classification.LineGenerators
+public import Ulthiel.ComplexReflectionGroup.Classification.EGenerators
+public import Ulthiel.ComplexReflectionGroup.Classification.KGenerators
+public import Ulthiel.ComplexReflectionGroup.Classification.FourGenerators
+public import Ulthiel.ComplexReflectionGroup.Classification.StarGenerators
+public import Ulthiel.ComplexReflectionGroup.Classification.TernaryGenerators
+public import Ulthiel.ComplexReflectionGroup.Classification.AGenerators
 public import Ulthiel.ComplexReflectionGroup.Classification.MonomialCoincidences
 public import Ulthiel.ComplexReflectionGroup.Classification.PrimitiveRankThree
 public import Ulthiel.ComplexReflectionGroup.Classification.RankTwoGroups
