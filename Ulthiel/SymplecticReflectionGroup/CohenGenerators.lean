@@ -770,4 +770,905 @@ theorem model_four_one_eq_closure :
 
 end Witting
 
+/-! ### Generators by reflections -/
+
+section ReflGens
+
+open QuaternionicStructure
+
+variable {n : ℕ}
+
+theorem closure_eq_closure_of {G : Type*} [Group G] {A B : Set G}
+    (hA : A ⊆ Subgroup.closure B) (hB : B ⊆ Subgroup.closure A) :
+    Subgroup.closure A = Subgroup.closure B :=
+  le_antisymm ((Subgroup.closure_le _).mpr hA) ((Subgroup.closure_le _).mpr hB)
+
+theorem exists_stdMatrix_eq_monoMatrix (π : Equiv.Perm (Fin n)) {d : Fin n → ℍ}
+    (hd : ∀ i, ‖d i‖ = 1) : ∃ g : QSpace n ≃ₗᵢ[ℂ] QSpace n, stdMatrix g = monoMatrix π d := by
+  have he := isFrame_stdFrame n
+  have hf := he.qsmul_perm π hd
+  exact ⟨he.map hf, (stdMatrix_eq_monoMatrix_iff _ _ _).mpr ⟨he.map_comm hf, he.map_apply hf⟩⟩
+
+theorem stdMatrix_mul_of_mono {g h : QSpace n ≃ₗᵢ[ℂ] QSpace n} {π σ : Equiv.Perm (Fin n)}
+    {d d' : Fin n → ℍ} (hg : stdMatrix g = monoMatrix π d) (hh : stdMatrix h = monoMatrix σ d') :
+    stdMatrix (g * h) = monoMatrix (π * σ) (fun i => d' i * d (σ i)) := by
+  obtain ⟨hgJ, hgf⟩ := (stdMatrix_eq_monoMatrix_iff _ _ _).mp hg
+  obtain ⟨hhJ, hhf⟩ := (stdMatrix_eq_monoMatrix_iff _ _ _).mp hh
+  refine (stdMatrix_eq_monoMatrix_iff _ _ _).mpr ⟨fun x => ?_, fun i => ?_⟩
+  · change stdJ n (g (h x)) = g (h (stdJ n x)); rw [hgJ, hhJ]
+  · change g (h _) = _
+    rw [hhf, (stdJ n).map_qsmul g hgJ, hgf, ← (stdJ n).mul_qsmul]; rfl
+
+/-- The reflections generating `G_n(K, H)`: the transpositions, the twisted transpositions
+`e_{i₀} ↦ k e_U`, `e_U ↦ k⁻¹ e_{i₀}` for `k ∈ S_K`, and `diag(h, 1, …, 1)` (`h` at `i₀`) for
+`h ∈ S_H`. -/
+def monoReflMats (i₀ : Fin n) (SK SH : Set ℍˣ) :
+    Set (Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℂ) :=
+  {M | (∃ i j, i ≠ j ∧ M = monoMatrix (Equiv.swap i j) 1) ∨
+    (∃ k ∈ SK, ∃ U, U ≠ i₀ ∧ M = monoMatrix (Equiv.swap i₀ U)
+      (fun X => if X = i₀ then (k : ℍ) else if X = U then ((k⁻¹ : ℍˣ) : ℍ) else 1)) ∨
+    (∃ h ∈ SH, M = monoMatrix 1 (fun X => if X = i₀ then (h : ℍ) else 1))}
+
+theorem closure_monoReflMats (i₀ : Fin n) {SK : Set ℍˣ} (SH : Set ℍˣ)
+    (hSK : ∀ k ∈ SK, ‖(k : ℍ)‖ = 1) :
+    Subgroup.closure {g : QSpace n ≃ₗᵢ[ℂ] QSpace n | stdMatrix g ∈ monoReflMats i₀ SK SH} =
+      Subgroup.closure {g | stdMatrix g ∈ monoGenMats i₀ SK SH} := by
+  have hn1 : ‖((1 : ℍˣ) : ℍ)‖ = 1 := by simp
+  have hnorm : ∀ k ∈ SK, ∀ U : Fin n, ∀ X : Fin n,
+      ‖(if X = i₀ then (k : ℍ) else if X = U then ((k⁻¹ : ℍˣ) : ℍ) else 1)‖ = 1 ∧
+      ‖(if X = i₀ then ((k⁻¹ : ℍˣ) : ℍ) else if X = U then (k : ℍ) else 1)‖ = 1 := by
+    intro k hk U X
+    have h1 := hSK k hk
+    have h2 : ‖((k⁻¹ : ℍˣ) : ℍ)‖ = 1 := by rw [Units.val_inv_eq_inv_val, norm_inv, h1, inv_one]
+    constructor <;> split_ifs <;> simp [h1]
+  have hswap : ∀ i j : Fin n, ∃ s : QSpace n ≃ₗᵢ[ℂ] QSpace n,
+      stdMatrix s = monoMatrix (Equiv.swap i j) 1 := fun i j =>
+    exists_stdMatrix_eq_monoMatrix _ (fun _ => by simp)
+  -- `T_k = D_k s` and `D_k = T_k s`
+  have hfun1 : ∀ (k : ℍˣ) (U : Fin n), U ≠ i₀ →
+      (fun i => (1 : Fin n → ℍ) i * (fun X => if X = i₀ then ((k⁻¹ : ℍˣ) : ℍ) else
+        if X = U then (k : ℍ) else 1) (Equiv.swap i₀ U i)) =
+      fun X => if X = i₀ then (k : ℍ) else if X = U then ((k⁻¹ : ℍˣ) : ℍ) else 1 := by
+    intro k U hU
+    funext i
+    by_cases h0 : i = i₀
+    · subst h0; simp [Equiv.swap_apply_left, hU]
+    · by_cases h1 : i = U
+      · subst h1; simp [Equiv.swap_apply_right, h0]
+      · simp [Equiv.swap_apply_of_ne_of_ne h0 h1, h0, h1]
+  have hfun2 : ∀ (k : ℍˣ) (U : Fin n), U ≠ i₀ →
+      (fun i => (1 : Fin n → ℍ) i * (fun X => if X = i₀ then (k : ℍ) else
+        if X = U then ((k⁻¹ : ℍˣ) : ℍ) else 1) (Equiv.swap i₀ U i)) =
+      fun X => if X = i₀ then ((k⁻¹ : ℍˣ) : ℍ) else if X = U then (k : ℍ) else 1 := by
+    intro k U hU
+    funext i
+    by_cases h0 : i = i₀
+    · subst h0; simp [Equiv.swap_apply_left, hU]
+    · by_cases h1 : i = U
+      · subst h1; simp [Equiv.swap_apply_right, h0]
+      · simp [Equiv.swap_apply_of_ne_of_ne h0 h1, h0, h1]
+  apply closure_eq_closure_of
+  · intro g hg
+    obtain h | ⟨k, hk, U, hU, h⟩ | h := (hg : stdMatrix g ∈ monoReflMats i₀ SK SH)
+    · exact Subgroup.subset_closure (Or.inl h)
+    · obtain ⟨D, hD⟩ := exists_stdMatrix_eq_monoMatrix 1 (fun X => (hnorm k hk U X).2)
+      obtain ⟨s, hs⟩ := hswap i₀ U
+      have : g = D * s := stdMatrix_injective (by
+        rw [h, stdMatrix_mul_of_mono hD hs, one_mul, hfun1 k U hU])
+      rw [this]
+      exact Subgroup.mul_mem _ (Subgroup.subset_closure (Or.inr (Or.inl ⟨k, hk, U, hU, hD⟩)))
+        (Subgroup.subset_closure (Or.inl ⟨i₀, U, hU.symm, hs⟩))
+    · exact Subgroup.subset_closure (Or.inr (Or.inr h))
+  · intro g hg
+    obtain h | ⟨k, hk, U, hU, h⟩ | h := (hg : stdMatrix g ∈ monoGenMats i₀ SK SH)
+    · exact Subgroup.subset_closure (Or.inl h)
+    · obtain ⟨T, hT⟩ := exists_stdMatrix_eq_monoMatrix (Equiv.swap i₀ U)
+        (fun X => (hnorm k hk U X).1)
+      obtain ⟨s, hs⟩ := hswap i₀ U
+      have : g = T * s := stdMatrix_injective (by
+        rw [h, stdMatrix_mul_of_mono hT hs, Equiv.swap_mul_self, hfun2 k U hU])
+      rw [this]
+      exact Subgroup.mul_mem _ (Subgroup.subset_closure (Or.inr (Or.inl ⟨k, hk, U, hU, hT⟩)))
+        (Subgroup.subset_closure (Or.inl ⟨i₀, U, hU.symm, hs⟩))
+    · exact Subgroup.subset_closure (Or.inr (Or.inr h))
+
+/-- **The monomial models are generated by finitely many reflections**: the transpositions, the
+twisted transpositions for the generators `QGroup.gens` of `K` and the diagonal reflections for
+the generators `QPair.gensH` of `H`. -/
+theorem model_mono_eq_closure_refl {κ : QPair} (hτ : (QRType.mono n κ).Valid) :
+    (QRType.mono n κ).model = Subgroup.closure {g | stdMatrix g ∈
+      monoReflMats ⟨0, hτ.2.1⟩ κ.qgroup.gens κ.gensH} := by
+  have hκ := hτ.1
+  have : Finite κ.K := QPair.finite_K hκ
+  rw [model_mono_eq_closure hτ, closure_monoReflMats]
+  intro k hk
+  have hkK : k ∈ κ.K := by
+    change k ∈ κ.qgroup.sub
+    rw [← QGroup.closure_gens (QPair.qgroup_valid hκ)]
+    exact Subgroup.subset_closure hk
+  exact norm_eq_one_of_mem (⟨k, hkK⟩ : κ.K)
+
+/-- The pairs `(x, x⁻¹)`, `x ∈ X`, and `(h, 1)`, `(1, h)`, `h ∈ Y`. -/
+def pairsOf (X Y : Set ℍˣ) : Set (ℍˣ × ℍˣ) :=
+  (fun x => (x, x⁻¹)) '' X ∪ ((fun h => (h, 1)) '' Y ∪ (fun h => (1, h)) '' Y)
+
+/-- A group of pairs `B` is generated by `pairsOf X Y` if the `x ∈ X` generate the first
+projection and the `h ∈ Y` generate the `h` with `(h, 1) ∈ B`. -/
+theorem closure_pairsOf {B : Subgroup (ℍˣ × ℍˣ)} (hB : ∀ p ∈ B, p.swap ∈ B) {X Y : Set ℍˣ}
+    (hXY : pairsOf X Y ⊆ B) (hK : ∀ p ∈ B, p.1 ∈ Subgroup.closure X)
+    (hN : ∀ h, (h, 1) ∈ B → h ∈ Subgroup.closure Y) : Subgroup.closure (pairsOf X Y) = B := by
+  set P := Subgroup.closure (pairsOf X Y)
+  have hPB : P ≤ B := (Subgroup.closure_le _).mpr hXY
+  have hfst : Subgroup.closure X ≤ P.map (MonoidHom.fst ℍˣ ℍˣ) :=
+    (Subgroup.closure_le _).mpr fun x hx =>
+      ⟨(x, x⁻¹), Subgroup.subset_closure (Or.inl ⟨x, hx, rfl⟩), rfl⟩
+  have hinr : (Subgroup.closure Y).map (MonoidHom.inr ℍˣ ℍˣ) ≤ P := by
+    rw [MonoidHom.map_closure]
+    exact (Subgroup.closure_le _).mpr fun _ ⟨h, hh, e⟩ =>
+      Subgroup.subset_closure (Or.inr (Or.inr ⟨h, hh, e⟩))
+  refine le_antisymm hPB fun p hp => ?_
+  obtain ⟨q, hq, hq1⟩ := hfst (hK p hp)
+  have h1 : (1, p.2 * q.2⁻¹) ∈ B := by
+    have := B.mul_mem hp (B.inv_mem (hPB hq))
+    convert this using 1
+    exact Prod.ext (by simp [← hq1]) (by simp)
+  have h2 : p.2 * q.2⁻¹ ∈ Subgroup.closure Y := hN _ (hB _ h1)
+  have : p = (1, p.2 * q.2⁻¹) * q := Prod.ext (by simp [← hq1]) (by simp)
+  rw [this]
+  exact P.mul_mem (hinr ⟨_, h2, rfl⟩) hq
+
+/-- The reflections generating `G(B)`: the transposition, the twisted transpositions
+`e₁ ↦ x⁻¹ e₂`, `e₂ ↦ x e₁` for `x ∈ X`, and `diag(h, 1)`, `diag(1, h)` for `h ∈ Y`. -/
+def pairReflMats (X Y : Set ℍˣ) : Set (Matrix (Fin 2 ⊕ Fin 2) (Fin 2 ⊕ Fin 2) ℂ) :=
+  {M | M = monoMatrix (Equiv.swap 0 1) 1 ∨
+    (∃ x ∈ X, M = monoMatrix (Equiv.swap 0 1) ![((x⁻¹ : ℍˣ) : ℍ), (x : ℍ)]) ∨
+    (∃ h ∈ Y, M = monoMatrix 1 ![(h : ℍ), 1] ∨ M = monoMatrix 1 ![1, (h : ℍ)])}
+
+theorem closure_pairReflMats {X : Set ℍˣ} (Y : Set ℍˣ) (hX : ∀ x ∈ X, ‖(x : ℍ)‖ = 1) :
+    Subgroup.closure {g : QSpace 2 ≃ₗᵢ[ℂ] QSpace 2 | stdMatrix g ∈ pairReflMats X Y} =
+      Subgroup.closure {g | stdMatrix g ∈ pairGenMats (pairsOf X Y)} := by
+  have hinv : ∀ x ∈ X, ‖((x⁻¹ : ℍˣ) : ℍ)‖ = 1 := fun x hx => by
+    rw [Units.val_inv_eq_inv_val, norm_inv, hX x hx, inv_one]
+  obtain ⟨s, hs⟩ := exists_stdMatrix_eq_monoMatrix (Equiv.swap (0 : Fin 2) 1)
+    (d := 1) (fun _ => by simp)
+  have hsC : ∀ {S : Set (ℍˣ × ℍˣ)}, s ∈ Subgroup.closure {g | stdMatrix g ∈ pairGenMats S} :=
+    Subgroup.subset_closure (Or.inl hs)
+  apply closure_eq_closure_of
+  · intro g hg
+    obtain h | ⟨x, hx, h⟩ | ⟨h, hh, e | e⟩ := (hg : stdMatrix g ∈ pairReflMats X Y)
+    · exact Subgroup.subset_closure (Or.inl h)
+    · obtain ⟨D, hD⟩ := exists_stdMatrix_eq_monoMatrix 1
+        (d := ![(x : ℍ), ((x⁻¹ : ℍˣ) : ℍ)]) (Fin.forall_fin_two.mpr ⟨hX x hx, hinv x hx⟩)
+      have : g = D * s := stdMatrix_injective (by
+        rw [h, stdMatrix_mul_of_mono hD hs, one_mul]
+        congr 1; funext i; fin_cases i <;> simp)
+      rw [this]
+      exact Subgroup.mul_mem _
+        (Subgroup.subset_closure (Or.inr ⟨(x, x⁻¹), Or.inl ⟨x, hx, rfl⟩, hD⟩)) hsC
+    · exact Subgroup.subset_closure (Or.inr ⟨(h, 1), Or.inr (Or.inl ⟨h, hh, rfl⟩), e⟩)
+    · exact Subgroup.subset_closure (Or.inr ⟨(1, h), Or.inr (Or.inr ⟨h, hh, rfl⟩), e⟩)
+  · intro g hg
+    obtain h | ⟨p, hp, h⟩ := (hg : stdMatrix g ∈ pairGenMats (pairsOf X Y))
+    · exact Subgroup.subset_closure (Or.inl h)
+    · obtain ⟨x, hx, rfl⟩ | ⟨h', hh', rfl⟩ | ⟨h', hh', rfl⟩ := hp
+      · obtain ⟨T, hT⟩ := exists_stdMatrix_eq_monoMatrix (Equiv.swap (0 : Fin 2) 1)
+          (d := ![((x⁻¹ : ℍˣ) : ℍ), (x : ℍ)]) (Fin.forall_fin_two.mpr ⟨hinv x hx, hX x hx⟩)
+        have : g = T * s := stdMatrix_injective (by
+          rw [h, stdMatrix_mul_of_mono hT hs, Equiv.swap_mul_self]
+          congr 1; funext i; fin_cases i <;> simp)
+        rw [this]
+        exact Subgroup.mul_mem _ (Subgroup.subset_closure (Or.inr (Or.inl ⟨x, hx, hT⟩)))
+          (Subgroup.subset_closure (Or.inl hs))
+      · exact Subgroup.subset_closure (Or.inr (Or.inr ⟨h', hh', Or.inl h⟩))
+      · exact Subgroup.subset_closure (Or.inr (Or.inr ⟨h', hh', Or.inr h⟩))
+
+/-- **Reflections generating `G(B)`.** -/
+theorem pairGroup_eq_closure_refl {B : Subgroup (ℍˣ × ℍˣ)} (hB : ∀ p ∈ B, p.swap ∈ B)
+    {K : Subgroup ℍˣ} [Finite K] (hBK : ∀ p ∈ B, p.1 ∈ K) {X Y : Set ℍˣ}
+    (hXY : pairsOf X Y ⊆ B) (hK : ∀ p ∈ B, p.1 ∈ Subgroup.closure X)
+    (hN : ∀ h, (h, 1) ∈ B → h ∈ Subgroup.closure Y) :
+    pairGroup (stdJ 2) (stdFrame 2 0) (stdFrame 2 1) B hB =
+      Subgroup.closure {g | stdMatrix g ∈ pairReflMats X Y} := by
+  have hX : ∀ x ∈ X, ‖(x : ℍ)‖ = 1 := fun x hx =>
+    norm_eq_one_of_mem (⟨x, hBK _ (hXY (Or.inl ⟨x, hx, rfl⟩))⟩ : K)
+  rw [closure_pairReflMats Y hX]
+  exact pairGroup_eq_closure hB hBK (closure_pairsOf hB hXY hK hN)
+
+theorem pairsOf_dic (m a b r : ℕ) :
+    pairsOf {ωD m ^ a, kD, ωD m ^ b * kD} {ωD m ^ r} = dicGens m a b r kD := by
+  ext p
+  simp only [pairsOf, dicGens, Set.mem_union, Set.mem_image, Set.mem_insert_iff,
+    Set.mem_singleton_iff]
+  constructor
+  · rintro (⟨x, rfl | rfl | rfl, rfl⟩ | ⟨h, rfl, rfl⟩ | ⟨h, rfl, rfl⟩) <;> simp
+  · rintro (rfl | rfl | rfl | rfl | rfl)
+    · exact Or.inl ⟨_, Or.inl rfl, rfl⟩
+    · exact Or.inl ⟨_, Or.inr (Or.inl rfl), rfl⟩
+    · exact Or.inl ⟨_, Or.inr (Or.inr rfl), rfl⟩
+    · exact Or.inr (Or.inl ⟨_, rfl, rfl⟩)
+    · exact Or.inr (Or.inr ⟨_, rfl, rfl⟩)
+
+/-- **Waldron's groups `G_m(a, b, r)` are generated by eight reflections**: the transposition,
+the twisted transpositions for `ω^a, k, ω^b k` and `diag(ω^r, 1)`, `diag(1, ω^r)`, where
+`ω = e^{πi/m}`. -/
+theorem model_dic_eq_closure_refl {m a b r : ℕ} (hτ : (QRType.dic m a b r).Valid) :
+    (QRType.dic m a b r).model = Subgroup.closure {g | stdMatrix g ∈
+      pairReflMats {ωD m ^ a, kD, ωD m ^ b * kD} {ωD m ^ r}} := by
+  have hD := hτ.1
+  have : Finite (dicyclicQ m) := QGroup.finite_sub (q := .dic m) hD.1
+  have hK : ∀ p ∈ dicPairs m a b r, p.1 ∈ dicyclicQ m := fun p hp => by
+    rw [← map_fst_dicPairs (r := r) (by have := hD.1; omega) hD.2.2.2.2.2.1]
+    exact ⟨p, hp, rfl⟩
+  have hsub : pairsOf {ωD m ^ a, kD, ωD m ^ b * kD} {ωD m ^ r} ⊆ dicPairs m a b r := by
+    rw [pairsOf_dic]; exact Subgroup.subset_closure
+  rw [closure_pairReflMats _ (fun x hx => norm_eq_one_of_mem
+    (⟨x, hK _ (hsub (Or.inl ⟨x, hx, rfl⟩))⟩ : dicyclicQ m))]
+  exact pairGroup_eq_closure (swap_mem_dicPairs m a b r) hK (by rw [pairsOf_dic]; rfl)
+
+end ReflGens
+
+/-! ### Finitely many reflections for the primitive models of rank `3`, `4`, `5` -/
+
+section PrimitiveFinite
+
+variable {n : ℕ}
+
+/-- `B` spans `X` up to units: `B ⊆ X` and every `w ∈ X` is a unit multiple of some `b ∈ B`. -/
+def UnitSpans {k : ℕ} (B X : Set (Fin k → ℍ)) : Prop :=
+  B ⊆ X ∧ ∀ w ∈ X, ∃ q : ℍ, normSq q = 1 ∧ ∃ b ∈ B, w = fun j => q * b j
+
+theorem fcomb_units (q : ℍ) (b : Fin n → ℍ) :
+    fcomb (stdJ n) (stdFrame n) (fun j => q * b j) =
+      (stdJ n).qsmul q (fcomb (stdJ n) (stdFrame n) b) := by
+  simp only [fcomb, (stdJ n).mul_qsmul, qsmul_sum]
+
+/-- Reflections in unit multiples of roots coincide. -/
+theorem reflClosure_fcomb_of_unitSpans {B X : Set (Fin n → ℍ)} (h : UnitSpans B X) :
+    reflClosure (stdJ n) (fcomb (stdJ n) (stdFrame n) '' X) =
+      reflClosure (stdJ n) (fcomb (stdJ n) (stdFrame n) '' B) := by
+  rw [reflClosure, reflClosure]
+  congr 1
+  ext g
+  constructor
+  · rintro ⟨_, ⟨w, hw, rfl⟩, hg⟩
+    obtain ⟨q, hq, b, hb, rfl⟩ := h.2 w hw
+    refine ⟨_, ⟨b, hb, rfl⟩, fun v => ?_⟩
+    rw [hg, fcomb_units, qrefl_qsmul q hq]
+  · rintro ⟨_, ⟨b, hb, rfl⟩, hg⟩
+    exact ⟨_, ⟨b, h.1 hb, rfl⟩, hg⟩
+
+theorem one_mul_fun {k : ℕ} (b : Fin k → ℍ) : b = fun j => (1 : ℍ) * b j :=
+  funext fun _ => (one_mul _).symm
+
+/-- The roots of `coordSet3` with unit `1`. -/
+def coordBase3 (P : Set ℍ) (y₀ : ℍ) : Set (Fin 3 → ℍ) :=
+  {w | (∃ i, w = cbasis i) ∨ (∃ l m u, l ≠ m ∧ u ∈ P ∧ w = pv l m u) ∨
+    (∃ σ : Equiv.Perm (Fin 3), ∃ u ∈ P, ∃ v ∈ P,
+      w = fun j => ![((1 / 2 : ℝ) : ℍ), ((1 / 2 : ℝ) : ℍ) * u, v * y₀ * star u] (σ j))}
+
+theorem unitSpans_coordSet3 (P : Set ℍ) (y₀ : ℍ) :
+    UnitSpans (coordBase3 P y₀) (coordSet3 P y₀) := by
+  constructor
+  · rintro w (⟨i, rfl⟩ | ⟨l, m, u, hlm, hu, rfl⟩ | ⟨σ, u, hu, v, hv, rfl⟩)
+    · exact ⟨1, normSq.map_one, Or.inl ⟨i, one_mul_fun _⟩⟩
+    · exact ⟨1, normSq.map_one, Or.inr (Or.inl ⟨l, m, u, hlm, hu, one_mul_fun _⟩)⟩
+    · exact ⟨1, normSq.map_one, Or.inr (Or.inr ⟨σ, u, hu, v, hv, one_mul_fun _⟩)⟩
+  · rintro w ⟨q, hq, ⟨i, rfl⟩ | ⟨l, m, u, hlm, hu, rfl⟩ | ⟨σ, u, hu, v, hv, rfl⟩⟩
+    · exact ⟨q, hq, _, Or.inl ⟨i, rfl⟩, rfl⟩
+    · exact ⟨q, hq, _, Or.inr (Or.inl ⟨l, m, u, hlm, hu, rfl⟩), rfl⟩
+    · exact ⟨q, hq, _, Or.inr (Or.inr ⟨σ, u, hu, v, hv, rfl⟩), rfl⟩
+
+theorem crefl_units {k : ℕ} {q q' : ℍ} (hq : normSq q = 1) (a b : Fin k → ℍ) :
+    crefl (fun i => q * a i) (fun i => q' * b i) = fun i => q' * crefl a b i := by
+  funext i
+  have hc : cinner (fun i => q * a i) (fun i => q' * b i) = q' * cinner a b * star q := by
+    simp only [cinner, star_mul, Finset.mul_sum, Finset.sum_mul, mul_assoc]
+  have hqq : star q * q = 1 := by
+    rw [Quaternion.star_mul_self, hq, Quaternion.coe_one]
+  have e2 : ∀ x : ℍ, 2 * x = x * 2 := fun x => (Commute.ofNat_left 2 x).eq
+  simp only [crefl, hc, mul_sub]
+  rw [show 2 * (q' * cinner a b * star q) * (q * a i) =
+      2 * (q' * cinner a b) * (star q * q) * a i by noncomm_ring, hqq, mul_one,
+    e2 (q' * cinner a b), e2 (cinner a b)]
+  noncomm_ring
+
+/-- The roots of `R` with unit `1`. -/
+def rRootBase : Set (Fin 3 → ℍ) :=
+  {w | w ∈ coordBase3 phQ8 ry ∨
+    ∃ a ∈ coordBase3 phQ8 ry, ∃ b ∈ coordBase3 phQ8 ry, w = crefl a b}
+
+theorem unitSpans_rSet : UnitSpans rRootBase rSet := by
+  have h := unitSpans_coordSet3 phQ8 ry
+  constructor
+  · rintro w (hw | ⟨a, ha, b, hb, rfl⟩)
+    · exact Or.inl (h.1 hw)
+    · exact Or.inr ⟨a, h.1 ha, b, h.1 hb, rfl⟩
+  · rintro w (hw | ⟨a, ha, b, hb, rfl⟩)
+    · obtain ⟨q, hq, c, hc, rfl⟩ := h.2 w hw
+      exact ⟨q, hq, c, Or.inl hc, rfl⟩
+    · obtain ⟨q, hq, a', ha', rfl⟩ := h.2 a ha
+      obtain ⟨q', hq', b', hb', rfl⟩ := h.2 b hb
+      exact ⟨q', hq', _, Or.inr ⟨a', ha', b', hb', rfl⟩, crefl_units hq a' b'⟩
+
+/-- The roots of `S₁` with unit `1`. -/
+theorem unitSpans_sSet : UnitSpans sBase sSet := by
+  constructor
+  · intro w hw; exact ⟨1, normSq.map_one, w, hw, one_mul_fun w⟩
+  · rintro w ⟨q, hq, b, hb, rfl⟩; exact ⟨q, hq, b, hb, rfl⟩
+
+/-- The roots of `S₂` with unit `1`. -/
+def s2RootBase : Set (Fin 4 → ℍ) :=
+  {w | (∃ i, w = cbasis i) ∨ (∃ l m u, l ≠ m ∧ u ∈ phC2 ∧ w = pv l m u) ∨
+    (∃ β : Fin 4 → ℍ, β 0 = 1 ∧ (∀ i, β i ∈ phC2) ∧ w = dv β) ∨
+    (∃ β : Fin 4 → ℍ, ∃ c ∈ octa, β 0 = 1 ∧
+      (∀ l, β l = c * qbasis l * star c ∨ β l = -(c * qbasis l * star c)) ∧ w = dv β)}
+
+theorem unitSpans_s2Set : UnitSpans s2RootBase s2Set := by
+  constructor
+  · rintro w (⟨i, rfl⟩ | ⟨l, m, u, hlm, hu, rfl⟩ | ⟨β, h0, hβ, rfl⟩ | ⟨β, c, hc, h0, hβ, rfl⟩)
+    · exact ⟨1, normSq.map_one, Or.inl ⟨i, one_mul_fun _⟩⟩
+    · exact ⟨1, normSq.map_one, Or.inr (Or.inl ⟨l, m, u, hlm, hu, one_mul_fun _⟩)⟩
+    · exact ⟨1, normSq.map_one, Or.inr (Or.inr (Or.inl ⟨β, h0, hβ, one_mul_fun _⟩))⟩
+    · exact ⟨1, normSq.map_one, Or.inr (Or.inr (Or.inr ⟨β, c, hc, h0, hβ, one_mul_fun _⟩))⟩
+  · rintro w ⟨q, hq, ⟨i, rfl⟩ | ⟨l, m, u, hlm, hu, rfl⟩ | ⟨β, h0, hβ, rfl⟩ |
+      ⟨β, c, hc, h0, hβ, rfl⟩⟩
+    · exact ⟨q, hq, _, Or.inl ⟨i, rfl⟩, rfl⟩
+    · exact ⟨q, hq, _, Or.inr (Or.inl ⟨l, m, u, hlm, hu, rfl⟩), rfl⟩
+    · exact ⟨q, hq, _, Or.inr (Or.inr (Or.inl ⟨β, h0, hβ, rfl⟩)), rfl⟩
+    · exact ⟨q, hq, _, Or.inr (Or.inr (Or.inr ⟨β, c, hc, h0, hβ, rfl⟩)), rfl⟩
+
+/-- The roots of `S₃` with unit `1`. -/
+def s3RootBase : Set (Fin 4 → ℍ) :=
+  {w | (∃ i, w = cbasis i) ∨ (∃ l m u, l ≠ m ∧ u ∈ phQ8 ∧ w = pv l m u) ∨
+    (∃ β : Fin 4 → ℍ, β 0 = 1 ∧ (∀ i, β i ∈ phQ8) ∧ β 3 * β 1 * β 2 ∈ phC2 ∧ w = dv β)}
+
+theorem unitSpans_s3Set : UnitSpans s3RootBase s3Set := by
+  constructor
+  · rintro w (⟨i, rfl⟩ | ⟨l, m, u, hlm, hu, rfl⟩ | ⟨β, h0, hβ, h3, rfl⟩)
+    · exact ⟨1, normSq.map_one, Or.inl ⟨i, one_mul_fun _⟩⟩
+    · exact ⟨1, normSq.map_one, Or.inr (Or.inl ⟨l, m, u, hlm, hu, one_mul_fun _⟩)⟩
+    · exact ⟨1, normSq.map_one, Or.inr (Or.inr ⟨β, h0, hβ, h3, one_mul_fun _⟩)⟩
+  · rintro w ⟨q, hq, ⟨i, rfl⟩ | ⟨l, m, u, hlm, hu, rfl⟩ | ⟨β, h0, hβ, h3, rfl⟩⟩
+    · exact ⟨q, hq, _, Or.inl ⟨i, rfl⟩, rfl⟩
+    · exact ⟨q, hq, _, Or.inr (Or.inl ⟨l, m, u, hlm, hu, rfl⟩), rfl⟩
+    · exact ⟨q, hq, _, Or.inr (Or.inr ⟨β, h0, hβ, h3, rfl⟩), rfl⟩
+
+/-- The roots of `T` with unit `1`. -/
+def tRootBase : Set (Fin 4 → ℍ) :=
+  {w | ∃ h ∈ icoT, w = rv h ∨ w = pvec h ∨ w = ivec h}
+
+theorem unitSpans_tSet : UnitSpans tRootBase tSet := by
+  constructor
+  · rintro w ⟨h, hh, hw⟩
+    refine ⟨1, normSq.map_one, h, hh, ?_⟩
+    rcases hw with rfl | rfl | rfl
+    · exact Or.inl (one_mul_fun _)
+    · exact Or.inr (Or.inl (one_mul_fun _))
+    · exact Or.inr (Or.inr (one_mul_fun _))
+  · rintro w ⟨q, hq, h, hh, hw⟩
+    rcases hw with rfl | rfl | rfl
+    · exact ⟨q, hq, _, ⟨h, hh, Or.inl rfl⟩, rfl⟩
+    · exact ⟨q, hq, _, ⟨h, hh, Or.inr (Or.inl rfl)⟩, rfl⟩
+    · exact ⟨q, hq, _, ⟨h, hh, Or.inr (Or.inr rfl)⟩, rfl⟩
+
+/-- The roots of `U` with unit `1`. -/
+def uRootBase : Set (Fin 5 → ℍ) :=
+  {w | (∃ i, w = cbasis i) ∨ (∃ t z, IsSChange t z ∧ w = ext5 z 0) ∨
+    (∃ l t z, IsUChange l t z ∧ w = ext5 z half)}
+
+theorem unitSpans_uSet : UnitSpans uRootBase uSet := by
+  constructor
+  · rintro w (⟨i, rfl⟩ | ⟨t, z, hz, rfl⟩ | ⟨l, t, z, hz, rfl⟩)
+    · exact ⟨1, normSq.map_one, Or.inl ⟨i, one_mul_fun _⟩⟩
+    · exact ⟨1, normSq.map_one, Or.inr (Or.inl ⟨t, z, hz, one_mul_fun _⟩)⟩
+    · exact ⟨1, normSq.map_one, Or.inr (Or.inr ⟨l, t, z, hz, one_mul_fun _⟩)⟩
+  · rintro w ⟨q, hq, ⟨i, rfl⟩ | ⟨t, z, hz, rfl⟩ | ⟨l, t, z, hz, rfl⟩⟩
+    · exact ⟨q, hq, _, Or.inl ⟨i, rfl⟩, rfl⟩
+    · exact ⟨q, hq, _, Or.inr (Or.inl ⟨t, z, hz, rfl⟩), rfl⟩
+    · exact ⟨q, hq, _, Or.inr (Or.inr ⟨l, t, z, hz, rfl⟩), rfl⟩
+
+/-- The finite root families of the primitive models of rank `3` and `4`. -/
+noncomputable def sixBase : Fin 2 → Set (Fin 3 → ℍ) := ![coordBase3 phC4 qy, rRootBase]
+noncomputable def eightBase : Fin 4 → Set (Fin 4 → ℍ) :=
+  ![sBase, s2RootBase, s3RootBase, tRootBase]
+
+theorem unitSpans_six (i : Fin 2) : UnitSpans (sixBase i) (sixSets i) := by
+  fin_cases i
+  · exact unitSpans_coordSet3 phC4 qy
+  · exact unitSpans_rSet
+
+theorem unitSpans_eight (i : Fin 4) : UnitSpans (eightBase i) (eightSets i) := by
+  fin_cases i
+  · exact unitSpans_sSet
+  · exact unitSpans_s2Set
+  · exact unitSpans_s3Set
+  · exact unitSpans_tSet
+
+/-- **The primitive models of rank `3`, `4`, `5` are generated by the reflections in finitely
+many explicit roots.** -/
+theorem model_six_eq_closure_refl (i : Fin 2) :
+    (QRType.primitive (.six i)).model =
+      Subgroup.closure {g | ∃ w ∈ sixBase i, stdMatrix g = reflMatrix (rootCoords w)} := by
+  change reflClosure _ _ = _
+  rw [reflClosure_fcomb_of_unitSpans (unitSpans_six i), reflClosure_fcomb_eq]
+
+theorem model_eight_eq_closure_refl (i : Fin 4) :
+    (QRType.primitive (.eight i)).model =
+      Subgroup.closure {g | ∃ w ∈ eightBase i, stdMatrix g = reflMatrix (rootCoords w)} := by
+  change reflClosure _ _ = _
+  rw [reflClosure_fcomb_of_unitSpans (unitSpans_eight i), reflClosure_fcomb_eq]
+
+theorem model_ten_eq_closure_refl :
+    (QRType.primitive .ten).model =
+      Subgroup.closure {g | ∃ w ∈ uRootBase, stdMatrix g = reflMatrix (rootCoords w)} := by
+  change reflClosure _ _ = _
+  rw [reflClosure_fcomb_of_unitSpans unitSpans_uSet, reflClosure_fcomb_eq]
+
+end PrimitiveFinite
+
+/-! ### Finitely many reflections for the six sporadic groups of pairs -/
+
+section SporadicRefl
+
+/-- The unit quaternion `q` with `|q| = 1`; its inverse is `q̄`. -/
+noncomputable def qu (q : ℍ) (h : normSq q = 1) : ℍˣ :=
+  ⟨q, star q, by rw [Quaternion.self_mul_star, h, Quaternion.coe_one],
+    by rw [Quaternion.star_mul_self, h, Quaternion.coe_one]⟩
+
+@[simp] theorem val_qu (q : ℍ) (h : normSq q = 1) : (qu q h : ℍ) = q := rfl
+@[simp] theorem val_qu_inv (q : ℍ) (h : normSq q = 1) : ((qu q h)⁻¹ : ℍˣ) = star q := rfl
+
+theorem s2_cube : s2 ^ 3 = s2 / 2 := by rw [pow_succ, s2_sq']; ring
+theorem s2_pow_four : s2 ^ 4 = 1 / 4 := by
+  rw [show 4 = 2 * 2 from rfl, pow_mul, s2_sq']; norm_num
+theorem gr_pow_four : gr ^ 4 = 3 * gr + 2 := by rw [pow_succ, gr_cube]; linear_combination 2 * gr_sq
+theorem gr_pow_five : gr ^ 5 = 5 * gr + 3 := by
+  rw [pow_succ, gr_pow_four]; linear_combination 3 * gr_sq
+theorem gr_pow_six : gr ^ 6 = 8 * gr + 5 := by
+  rw [pow_succ, gr_pow_five]; linear_combination 5 * gr_sq
+theorem gr_pow_seven : gr ^ 7 = 13 * gr + 8 := by
+  rw [pow_succ, gr_pow_six]; linear_combination 8 * gr_sq
+
+theorem val_σu' : (σu : ℍ) = ⟨gr / 2, (1 - gr) / 2, -1 / 2, 0⟩ := rfl
+theorem val_o₀u : (o₀u : ℍ) = ⟨0, s2, s2, 0⟩ := rfl
+
+/-- Componentwise verification of an identity of explicit quaternions involving `1/√2` and the
+golden ratio. -/
+macro "qcomp" : tactic => `(tactic| (ext <;> simp <;> ring_nf <;>
+  (try simp only [s2_sq', s2_cube, s2_pow_four, gr_sq, gr_cube, gr_pow_four, gr_pow_five,
+    gr_pow_six, gr_pow_seven]) <;> (try ring_nf)))
+
+theorem o₀u_inv : o₀u⁻¹ = -o₀u :=
+  inv_eq_of_mul_eq_one_right (by rw [mul_neg, ← pow_two, o₀u_sq, neg_neg])
+
+/-- **Reflections generating `G(K, C₂, o)`**, the pairs `(x, ±o x o⁻¹)`. -/
+theorem pairGroup_signedGraphK_eq {K : Subgroup ℍˣ} [Finite K] (o : ℍˣ) (hneg : -1 ∈ K)
+    (hB : ∀ p ∈ signedGraphK K o, p.swap ∈ signedGraphK K o) {X : Set ℍˣ} (hXK : X ⊆ K)
+    (hX : ∀ x ∈ X, o * x * o⁻¹ = x⁻¹ ∨ o * x * o⁻¹ = -x⁻¹)
+    (hgen : K ≤ Subgroup.closure X) :
+    pairGroup (stdJ 2) (stdFrame 2 0) (stdFrame 2 1) (signedGraphK K o) hB =
+      Subgroup.closure {g | stdMatrix g ∈ pairReflMats X {-1}} := by
+  refine pairGroup_eq_closure_refl hB (K := K) (fun p hp => hp.1) ?_ (fun p hp => hgen hp.1) ?_
+  · rintro _ (⟨x, hx, rfl⟩ | ⟨h, rfl, rfl⟩ | ⟨h, rfl, rfl⟩)
+    · refine ⟨hXK hx, ?_⟩
+      rcases hX x hx with h | h
+      · exact Or.inl h.symm
+      · exact Or.inr (by rw [h, neg_neg])
+    · exact ⟨hneg, Or.inr (by simp)⟩
+    · exact ⟨K.one_mem, Or.inr (by simp)⟩
+  · rintro h ⟨-, h1 | h1⟩
+    · have : h = 1 := by
+        have := congrArg (fun y => o⁻¹ * y * o) h1
+        simpa [mul_assoc] using this.symm
+      rw [this]; exact Subgroup.one_mem _
+    · have : h = -1 := by
+        have := congrArg (fun y => -(o⁻¹ * y * o)) h1
+        simpa [mul_assoc] using this.symm
+      rw [this]; exact Subgroup.subset_closure rfl
+
+/-! #### `(T, C₂, c_{i-j})` -/
+
+/-- `(1 - i + j + k)/2`. -/
+noncomputable def rtA : ℍˣ := qu ⟨1 / 2, -1 / 2, 1 / 2, 1 / 2⟩ (by rw [normSq_def']; norm_num)
+/-- `(1 - i + j - k)/2`. -/
+noncomputable def rtB : ℍˣ := qu ⟨1 / 2, -1 / 2, 1 / 2, -1 / 2⟩ (by rw [normSq_def']; norm_num)
+
+theorem ju_mul_tA : ju * rtA = ωu := Units.ext (by
+  simp only [Units.val_mul, rtA, val_qu, val_ju, val_ωu]; qcomp)
+theorem tB_mul_ωu : rtB * ωu = iu := Units.ext (by
+  simp only [Units.val_mul, rtB, val_qu, val_iu, val_ωu]; qcomp)
+
+theorem pairGroup_sporadic_zero :
+    pairGroup (stdJ 2) (stdFrame 2 0) (stdFrame 2 1) (sporadicPairs 0)
+        (swap_mem_sporadicPairs 0) =
+      Subgroup.closure {g | stdMatrix g ∈ pairReflMats {rtA, rtB} {-1}} := by
+  have : Finite cohenT := QGroup.finite_sub (q := .tet) trivial
+  have hA : rtA ∈ cohenT := by
+    rw [eq_inv_mul_of_mul_eq ju_mul_tA]
+    exact cohenT.mul_mem (cohenT.inv_mem ju_mem_cohenT) ωu_mem_cohenT
+  have hBT : rtB ∈ cohenT := by
+    rw [eq_mul_inv_of_mul_eq tB_mul_ωu]
+    exact cohenT.mul_mem iu_mem_cohenT (cohenT.inv_mem ωu_mem_cohenT)
+  have hneg : (-1 : ℍˣ) ∈ cohenT := by
+    rw [show (-1 : ℍˣ) = iu * iu from Units.ext (by simp [val_iu]; qcomp)]
+    exact cohenT.mul_mem iu_mem_cohenT iu_mem_cohenT
+  refine pairGroup_signedGraphK_eq (K := cohenT) o₀u hneg _ ?_ ?_ ?_
+  · rintro _ (rfl | rfl)
+    · exact hA
+    · exact hBT
+  · rintro _ (rfl | rfl) <;> refine Or.inl (Units.ext ?_) <;>
+      simp only [o₀u_inv, Units.val_mul, Units.val_neg, rtA, rtB, val_qu, val_qu_inv, val_o₀u] <;>
+      qcomp
+  · set C := Subgroup.closure ({rtA, rtB} : Set ℍˣ)
+    have ha : rtA ∈ C := Subgroup.subset_closure (Or.inl rfl)
+    have hb : rtB ∈ C := Subgroup.subset_closure (Or.inr rfl)
+    rw [← closure_gens_T, Subgroup.closure_le]
+    rintro _ (rfl | rfl | rfl)
+    · rw [show iu = rtB * rtB * rtA * rtA from Units.ext (by
+        simp only [Units.val_mul, rtA, rtB, val_qu, val_iu]; qcomp)]
+      exact C.mul_mem (C.mul_mem (C.mul_mem hb hb) ha) ha
+    · rw [show ju = rtB * rtA from Units.ext (by
+        simp only [Units.val_mul, rtA, rtB, val_qu, val_ju]; qcomp)]
+      exact C.mul_mem hb ha
+    · rw [show ωu = rtB * rtA * rtA from Units.ext (by
+        simp only [Units.val_mul, rtA, rtB, val_qu, val_ωu]; qcomp)]
+      exact C.mul_mem (C.mul_mem hb ha) ha
+
+theorem conj_one_of_sq {x : ℍˣ} (h : x * x = -1) : 1 * x * 1⁻¹ = -x⁻¹ := by
+  have hi : x⁻¹ = -x := inv_eq_of_mul_eq_one_right (by rw [mul_neg, h, neg_neg])
+  rw [hi, neg_neg, inv_one, mul_one, one_mul]
+
+theorem neg_inv_units (x : ℍˣ) : (-x)⁻¹ = -x⁻¹ :=
+  inv_eq_of_mul_eq_one_right (by rw [neg_mul_neg, mul_inv_cancel])
+
+/-! #### `(O, C₂, 1)` -/
+
+/-- `(-i + j)/√2`. -/
+noncomputable def roF1 : ℍˣ := qu ⟨0, -s2, s2, 0⟩ (by rw [normSq_def']; simp; nlinarith [s2_sq])
+/-- `(j - k)/√2`. -/
+noncomputable def roF2 : ℍˣ := qu ⟨0, 0, s2, -s2⟩ (by rw [normSq_def']; simp; nlinarith [s2_sq])
+
+theorem ηu_mem_cohenO : ηu ∈ cohenO := Subgroup.subset_closure (Or.inr rfl)
+
+theorem pairGroup_sporadic_one :
+    pairGroup (stdJ 2) (stdFrame 2 0) (stdFrame 2 1) (sporadicPairs 1)
+        (swap_mem_sporadicPairs 1) =
+      Subgroup.closure {g | stdMatrix g ∈ pairReflMats {ju, roF1, roF2} {-1}} := by
+  have : Finite cohenO := QGroup.finite_sub (q := .oct) trivial
+  have hj : ju ∈ cohenO := cohenT_le_cohenO ju_mem_cohenT
+  have hF1 : roF1 = ηu * ju * ωu := Units.ext (by
+    simp only [Units.val_mul, roF1, val_qu, val_ju, val_ωu, val_ηu]; qcomp)
+  have hF2 : roF2 * ju = ηu := Units.ext (by
+    simp only [Units.val_mul, roF2, val_qu, val_ju, val_ηu]; qcomp)
+  refine pairGroup_signedGraphK_eq (K := cohenO) 1 neg_one_mem_cohenO _ ?_ ?_ ?_
+  · rintro _ (rfl | rfl | rfl)
+    · exact hj
+    · rw [hF1]
+      exact cohenO.mul_mem (cohenO.mul_mem ηu_mem_cohenO hj)
+        (cohenT_le_cohenO ωu_mem_cohenT)
+    · rw [eq_mul_inv_of_mul_eq hF2]
+      exact cohenO.mul_mem ηu_mem_cohenO (cohenO.inv_mem hj)
+  · rintro _ (rfl | rfl | rfl) <;> refine Or.inr (conj_one_of_sq (Units.ext ?_)) <;>
+      simp only [Units.val_mul, Units.val_neg, Units.val_one, roF1, roF2, val_qu, val_ju] <;>
+      qcomp
+  · set C := Subgroup.closure ({ju, roF1, roF2} : Set ℍˣ)
+    have hj : ju ∈ C := Subgroup.subset_closure (Or.inl rfl)
+    have h1 : roF1 ∈ C := Subgroup.subset_closure (Or.inr (Or.inl rfl))
+    have h2 : roF2 ∈ C := Subgroup.subset_closure (Or.inr (Or.inr rfl))
+    rw [← closure_gens_O, Subgroup.closure_le]
+    rintro _ (rfl | rfl | rfl | rfl)
+    · rw [show iu = roF1 * ju * roF1 from Units.ext (by
+        simp only [Units.val_mul, roF1, val_qu, val_iu, val_ju]; qcomp)]
+      exact C.mul_mem (C.mul_mem h1 hj) h1
+    · exact hj
+    · rw [show ωu = roF2 * roF1 from Units.ext (by
+        simp only [Units.val_mul, roF1, roF2, val_qu, val_ωu]; qcomp)]
+      exact C.mul_mem h2 h1
+    · rw [← hF2]; exact C.mul_mem h2 hj
+
+/-! #### `(O, D₂, 1)` -/
+
+/-- `(1 + i)/√2`. -/
+noncomputable def roE1 : ℍˣ := qu ⟨s2, s2, 0, 0⟩ (by rw [normSq_def']; simp; nlinarith [s2_sq])
+/-- `(1 + j)/√2`. -/
+noncomputable def roE2 : ℍˣ := qu ⟨s2, 0, s2, 0⟩ (by rw [normSq_def']; simp; nlinarith [s2_sq])
+
+theorem pairGroup_sporadic_two :
+    pairGroup (stdJ 2) (stdFrame 2 0) (stdFrame 2 1) (sporadicPairs 2)
+        (swap_mem_sporadicPairs 2) =
+      Subgroup.closure {g | stdMatrix g ∈ pairReflMats {roE1, roE2} {iu, ju}} := by
+  have : Finite cohenO := QGroup.finite_sub (q := .oct) trivial
+  have hTO := cohenT_le_cohenO
+  have hE1 : roE1 * iu = ηu := Units.ext (by
+    simp only [Units.val_mul, roE1, val_qu, val_iu, val_ηu]; qcomp)
+  have hE2 : roE2 * ωu = ηu := Units.ext (by
+    simp only [Units.val_mul, roE2, val_qu, val_ωu, val_ηu]; qcomp)
+  have hE1sq : roE1 * roE1 = iu := Units.ext (by
+    simp only [Units.val_mul, roE1, val_qu, val_iu]; qcomp)
+  have hE2sq : roE2 * roE2 = ju := Units.ext (by
+    simp only [Units.val_mul, roE2, val_qu, val_ju]; qcomp)
+  have hm1 : roE1 ∈ cohenO := by
+    rw [eq_mul_inv_of_mul_eq hE1]
+    exact cohenO.mul_mem ηu_mem_cohenO (cohenO.inv_mem (hTO iu_mem_cohenT))
+  have hm2 : roE2 ∈ cohenO := by
+    rw [eq_mul_inv_of_mul_eq hE2]
+    exact cohenO.mul_mem ηu_mem_cohenO (cohenO.inv_mem (hTO ωu_mem_cohenT))
+  have hD : ∀ d ∈ dicyclicQ 2, d ∈ cohenO := fun d hd => hTO (dicyclicQ_two_le_cohenT hd)
+  refine pairGroup_eq_closure_refl (B := dPairs) _ (K := cohenO) (fun p hp => hp.1) ?_
+    (fun p hp => ?_) ?_
+  · rintro _ (⟨x, hx, rfl⟩ | ⟨h, hh, rfl⟩ | ⟨h, hh, rfl⟩)
+    · rcases hx with rfl | rfl
+      · refine ⟨hm1, cohenO.inv_mem hm1, ?_⟩
+        rw [← mul_inv_rev, hE1sq]; exact (dicyclicQ 2).inv_mem iu_mem_dicyclicQ
+      · refine ⟨hm2, cohenO.inv_mem hm2, ?_⟩
+        rw [← mul_inv_rev, hE2sq]; exact (dicyclicQ 2).inv_mem ju_mem_dicyclicQ
+    · have hhD : h ∈ dicyclicQ 2 := by
+        rcases hh with rfl | rfl
+        · exact iu_mem_dicyclicQ
+        · exact ju_mem_dicyclicQ
+      exact ⟨hD h hhD, cohenO.one_mem, by simpa using (dicyclicQ 2).inv_mem hhD⟩
+    · have hhD : h ∈ dicyclicQ 2 := by
+        rcases hh with rfl | rfl
+        · exact iu_mem_dicyclicQ
+        · exact ju_mem_dicyclicQ
+      exact ⟨cohenO.one_mem, hD h hhD, by simpa using hhD⟩
+  · set C := Subgroup.closure ({roE1, roE2} : Set ℍˣ)
+    have h1 : roE1 ∈ C := Subgroup.subset_closure (Or.inl rfl)
+    have h2 : roE2 ∈ C := Subgroup.subset_closure (Or.inr rfl)
+    refine (show cohenO ≤ C from ?_) hp.1
+    rw [← closure_gens_O, Subgroup.closure_le]
+    rintro _ (rfl | rfl | rfl | rfl)
+    · rw [← hE1sq]; exact C.mul_mem h1 h1
+    · rw [← hE2sq]; exact C.mul_mem h2 h2
+    · rw [show ωu = roE1 * roE1 * roE2 * roE1 from Units.ext (by
+        simp only [Units.val_mul, roE1, roE2, val_qu, val_ωu]; qcomp)]
+      exact C.mul_mem (C.mul_mem (C.mul_mem h1 h1) h2) h1
+    · rw [show ηu = roE1 * roE1 * roE1 from Units.ext (by
+        simp only [Units.val_mul, roE1, val_qu, val_ηu]; qcomp)]
+      exact C.mul_mem (C.mul_mem h1 h1) h1
+  · rintro h ⟨-, -, hh⟩
+    rw [closure_iu_ju]
+    simpa using (dicyclicQ 2).inv_mem hh
+
+/-! #### `(I, 1, α)` and `(I, C₂, α)` -/
+
+/-- `(-1 + i + j - k)/2`. -/
+noncomputable def riC : ℍˣ := qu ⟨-1 / 2, 1 / 2, 1 / 2, -1 / 2⟩ (by rw [normSq_def']; norm_num)
+/-- `(1 - ρ j + (1 - ρ) k)/2`, `ρ` the golden ratio. -/
+noncomputable def riD : ℍˣ := qu ⟨1 / 2, 0, -gr / 2, (1 - gr) / 2⟩ (by
+  rw [normSq_def']; simp; nlinarith [gr_sq])
+
+theorem val_σu_inv : ((σu⁻¹ : ℍˣ) : ℍ) = ⟨gr / 2, -(1 - gr) / 2, 1 / 2, 0⟩ := by
+  rw [Units.val_inv_eq_inv_val, val_σu', inv_eq_star_of_normSq (by
+    rw [normSq_def']; simp; nlinarith [gr_sq])]
+  ext <;> simp <;> ring
+
+theorem riC_mem_galPairs : (riC, riC⁻¹) ∈ galPairs := by
+  have h1 : -ωu * riC = iu := Units.ext (by
+    simp only [Units.val_mul, Units.val_neg, riC, val_qu, val_iu, val_ωu]; qcomp)
+  have h2 : riC = iu * σu * iu * σu * σu := Units.ext (by
+    simp only [Units.val_mul, riC, val_qu, val_iu, val_σu']; qcomp)
+  have hm := galPairs.mul_mem (galPairs.inv_mem ωu_mem_galPairs) iu_mem_galPairs
+  convert hm using 1
+  refine Prod.ext ?_ ?_
+  · exact eq_inv_mul_of_mul_eq h1
+  · change riC⁻¹ = (σu * iu * σu * σu)⁻¹ * iu⁻¹
+    rw [← mul_inv_rev]; congr 1; rw [h2]; group
+
+theorem riD_mem_galPairs : (riD, riD⁻¹) ∈ galPairs := by
+  have h1 : riD * σu = σu * -ωu := Units.ext (by
+    simp only [Units.val_mul, Units.val_neg, riD, val_qu, val_σu', val_ωu]; qcomp)
+  have h2 : riD⁻¹ = -(σu * iu) * (σu * iu * σu * σu) * (-(σu * iu))⁻¹ := by
+    rw [neg_inv_units, mul_inv_rev, iu_inv]
+    refine Units.ext ?_
+    simp only [Units.val_mul, Units.val_neg, riD, val_qu_inv, val_iu, val_σu', val_σu_inv]
+    qcomp
+  have hm := galPairs.mul_mem (galPairs.mul_mem σu_mem_galPairs ωu_mem_galPairs)
+    (galPairs.inv_mem σu_mem_galPairs)
+  convert hm using 1
+  refine Prod.ext ?_ ?_
+  · exact eq_mul_inv_of_mul_eq h1
+  · exact h2
+
+theorem cohenI_le_closure_riCD : cohenI ≤ Subgroup.closure ({iu, riC, riD} : Set ℍˣ) := by
+  set C := Subgroup.closure ({iu, riC, riD} : Set ℍˣ)
+  have hi : iu ∈ C := Subgroup.subset_closure (Or.inl rfl)
+  have hc : riC ∈ C := Subgroup.subset_closure (Or.inr (Or.inl rfl))
+  have hd : riD ∈ C := Subgroup.subset_closure (Or.inr (Or.inr rfl))
+  rw [← closure_gens_I, Subgroup.closure_le]
+  rintro _ (rfl | rfl | rfl)
+  · exact hi
+  · rw [show ju = riC * iu * riC * riC from Units.ext (by
+      simp only [Units.val_mul, riC, val_qu, val_iu, val_ju]; qcomp)]
+    exact C.mul_mem (C.mul_mem (C.mul_mem hc hi) hc) hc
+  · rw [show σu = riC * iu * riD * riC from Units.ext (by
+      simp only [Units.val_mul, riC, riD, val_qu, val_iu, val_σu']; qcomp)]
+    exact C.mul_mem (C.mul_mem (C.mul_mem hc hi) hd) hc
+
+theorem pairGroup_sporadic_three :
+    pairGroup (stdJ 2) (stdFrame 2 0) (stdFrame 2 1) (sporadicPairs 3)
+        (swap_mem_sporadicPairs 3) =
+      Subgroup.closure {g | stdMatrix g ∈ pairReflMats {iu, riC, riD} ∅} := by
+  have : Finite cohenI := QGroup.finite_sub (q := .ico) trivial
+  have hI : ∀ p ∈ galPairs, p.1 ∈ cohenI := fun p hp => by
+    rw [← map_fst_galPairs]; exact ⟨p, hp, rfl⟩
+  refine pairGroup_eq_closure_refl (B := galPairs) _ (K := cohenI) hI ?_
+    (fun p hp => cohenI_le_closure_riCD (hI p hp)) ?_
+  · rintro _ (⟨x, hx, rfl⟩ | ⟨h, hh, -⟩ | ⟨h, hh, -⟩)
+    · rcases hx with rfl | rfl | rfl
+      · exact iu_mem_galPairs
+      · exact riC_mem_galPairs
+      · exact riD_mem_galPairs
+    · exact hh.elim
+    · exact hh.elim
+  · intro h hh
+    rw [eq_one_of_mem_galPairs hh]; exact Subgroup.one_mem _
+
+theorem pairGroup_sporadic_five :
+    pairGroup (stdJ 2) (stdFrame 2 0) (stdFrame 2 1) (sporadicPairs 5)
+        (swap_mem_sporadicPairs 5) =
+      Subgroup.closure {g | stdMatrix g ∈ pairReflMats {iu, riC, riD} {-1}} := by
+  have : Finite cohenI := QGroup.finite_sub (q := .ico) trivial
+  have hI : ∀ p ∈ galPairsC2, p.1 ∈ cohenI := fun p hp => by
+    rw [← map_fst_galPairsC2]; exact ⟨p, hp, rfl⟩
+  refine pairGroup_eq_closure_refl (B := galPairsC2) _ (K := cohenI) hI ?_
+    (fun p hp => cohenI_le_closure_riCD (hI p hp)) ?_
+  · rintro _ (⟨x, hx, rfl⟩ | ⟨h, rfl, rfl⟩ | ⟨h, rfl, rfl⟩)
+    · refine Or.inl ?_
+      rcases hx with rfl | rfl | rfl
+      · exact iu_mem_galPairs
+      · exact riC_mem_galPairs
+      · exact riD_mem_galPairs
+    · exact Or.inr (by simpa using neg_one_mem_galPairs)
+    · exact Or.inr (show ((1 : ℍˣ), -(-1 : ℍˣ)) ∈ galPairs by
+        rw [neg_neg]; exact galPairs.one_mem)
+  · rintro h (hh | hh)
+    · rw [eq_one_of_mem_galPairs hh]; exact Subgroup.one_mem _
+    · have := galPairs.mul_mem hh neg_one_mem_galPairs
+      have e : -h = 1 := eq_one_of_mem_galPairs (by simpa using this)
+      rw [show h = -1 by rw [← neg_neg h, e]]
+      exact Subgroup.subset_closure rfl
+
+/-! #### `(I, C₂, 1)` -/
+
+/-- `(i + (1 - ρ) j + ρ k)/2`. -/
+noncomputable def riG : ℍˣ := qu ⟨0, 1 / 2, (1 - gr) / 2, gr / 2⟩ (by
+  rw [normSq_def']; simp; nlinarith [gr_sq])
+
+theorem pairGroup_sporadic_four :
+    pairGroup (stdJ 2) (stdFrame 2 0) (stdFrame 2 1) (sporadicPairs 4)
+        (swap_mem_sporadicPairs 4) =
+      Subgroup.closure {g | stdMatrix g ∈ pairReflMats {iu, ju, riG} {-1}} := by
+  have : Finite cohenI := QGroup.finite_sub (q := .ico) trivial
+  have hG : riG = iu * ju * σu := Units.ext (by
+    simp only [Units.val_mul, riG, val_qu, val_iu, val_ju, val_σu']; qcomp)
+  refine pairGroup_signedGraphK_eq (K := cohenI) 1 neg_one_mem_cohenI _ ?_ ?_ ?_
+  · rintro _ (rfl | rfl | rfl)
+    · exact iu_mem_cohenI
+    · exact ju_mem_cohenI
+    · rw [hG]
+      exact cohenI.mul_mem (cohenI.mul_mem iu_mem_cohenI ju_mem_cohenI) σu_mem_cohenI
+  · rintro _ (rfl | rfl | rfl) <;> refine Or.inr (conj_one_of_sq (Units.ext ?_)) <;>
+      simp only [Units.val_mul, Units.val_neg, Units.val_one, riG, val_qu, val_iu, val_ju] <;>
+      qcomp
+  · set C := Subgroup.closure ({iu, ju, riG} : Set ℍˣ)
+    have hi : iu ∈ C := Subgroup.subset_closure (Or.inl rfl)
+    have hj : ju ∈ C := Subgroup.subset_closure (Or.inr (Or.inl rfl))
+    have hg : riG ∈ C := Subgroup.subset_closure (Or.inr (Or.inr rfl))
+    rw [← closure_gens_I, Subgroup.closure_le]
+    rintro _ (rfl | rfl | rfl)
+    · exact hi
+    · exact hj
+    · rw [show σu = ju * iu * riG from Units.ext (by
+        simp only [Units.val_mul, riG, val_qu, val_iu, val_ju, val_σu']; qcomp)]
+      exact C.mul_mem (C.mul_mem hj hi) hg
+
+/-- The roots `x` of the twisted transpositions generating the six sporadic groups of pairs. -/
+noncomputable def sporadicReflX : Fin 6 → Set ℍˣ :=
+  ![{rtA, rtB}, {ju, roF1, roF2}, {roE1, roE2}, {iu, riC, riD}, {iu, ju, riG}, {iu, riC, riD}]
+
+/-- The entries `h` of the diagonal reflections generating the six sporadic groups of pairs. -/
+noncomputable def sporadicReflY : Fin 6 → Set ℍˣ := ![{-1}, {-1}, {iu, ju}, ∅, {-1}, {-1}]
+
+/-- **The six sporadic groups of pairs are generated by finitely many reflections**: the
+transposition, the twisted transpositions for `x ∈ sporadicReflX i` and the diagonal reflections
+`diag(h, 1)`, `diag(1, h)` for `h ∈ sporadicReflY i`. -/
+theorem model_pairs_eq_closure_refl (i : Fin 6) :
+    (QRType.pairs i).model = Subgroup.closure
+      {g | stdMatrix g ∈ pairReflMats (sporadicReflX i) (sporadicReflY i)} := by
+  fin_cases i
+  · exact pairGroup_sporadic_zero
+  · exact pairGroup_sporadic_one
+  · exact pairGroup_sporadic_two
+  · exact pairGroup_sporadic_three
+  · exact pairGroup_sporadic_four
+  · exact pairGroup_sporadic_five
+
+end SporadicRefl
+
+/-! ### Finitely many reflections for `O₁`, `O₂` -/
+
+section WittingFinite
+
+open Witting
+
+variable {n : ℕ}
+
+theorem vecMulVec_unit {a : ℂ} (ha : starRingEnd ℂ a * a = 1) (x : Fin n ⊕ Fin n → ℂ) :
+    Matrix.vecMulVec (a • x) (star (a • x)) = Matrix.vecMulVec x (star x) := by
+  refine Matrix.ext fun k l => ?_
+  simp only [Matrix.vecMulVec_apply, Pi.star_apply, Pi.smul_apply, smul_eq_mul, RCLike.star_def,
+    map_mul]
+  linear_combination x k * starRingEnd ℂ (x l) * ha
+
+theorem zreflMatrix_smul (ζ : ℂ) {u : ℂ} (hu : ‖u‖ = 1) (c : Fin n ⊕ Fin n → ℂ) :
+    zreflMatrix ζ (u • c) = zreflMatrix ζ c := by
+  have h1 : starRingEnd ℂ u * u = 1 := by
+    rw [mul_comm, Complex.mul_conj, Complex.normSq_eq_norm_sq, hu]; simp
+  have h2 : starRingEnd ℂ (starRingEnd ℂ u) * starRingEnd ℂ u = 1 := by
+    rw [Complex.conj_conj, mul_comm, h1]
+  have hJ : stdJFun (u • c) = starRingEnd ℂ u • stdJFun c := by
+    funext k; rcases k with k | k <;> simp [stdJFun]
+  rw [zreflMatrix, zreflMatrix, hJ, vecMulVec_unit h1, vecMulVec_unit h2]
+
+theorem qcoords_smul (u : ℂ) (z : Fin 4 → ℂ) : qcoords (u • z) = u • qcoords z := by
+  funext k; rcases k with i | i <;> fin_cases i <;> rfl
+
+/-- The `20` roots `(θ/3) E_T`, `(θ/3) J E_T` of `O₁`. -/
+noncomputable def o1Base : Set (Fin 4 → ℂ) :=
+  {z | ∃ T : Fin 10, z = (θ / 3) • line T ∨ z = (θ / 3) • cJ (line T)}
+
+/-- The `40` roots of `O₂`: those of `O₁` and `(θ/3) E'_T`, `(θ/3) J E'_T`. -/
+noncomputable def o2Base : Set (Fin 4 → ℂ) :=
+  o1Base ∪ {z | ∃ T : Fin 10, z = (θ / 3) • eline T ∨ z = (θ / 3) • cJ (eline T)}
+
+theorem closure_zrefl_of_units {S S₀ : Set (Fin 4 → ℂ)} (h₀ : S₀ ⊆ S)
+    (hS : ∀ z ∈ S, ∃ u : ℂ, ‖u‖ = 1 ∧ ∃ z₀ ∈ S₀, z = u • z₀) :
+    Subgroup.closure {g : QSpace 2 ≃ₗᵢ[ℂ] QSpace 2 |
+        ∃ z ∈ S, ∑ i, ‖z i‖ ^ 2 = 1 ∧ stdMatrix g = zreflMatrix ω (qcoords z)} =
+      Subgroup.closure {g | ∃ z ∈ S₀, ∑ i, ‖z i‖ ^ 2 = 1 ∧
+        stdMatrix g = zreflMatrix ω (qcoords z)} := by
+  congr 1
+  ext g
+  constructor
+  · rintro ⟨z, hz, hn, hg⟩
+    obtain ⟨u, hu, z₀, hz₀, rfl⟩ := hS z hz
+    refine ⟨z₀, hz₀, ?_, ?_⟩
+    · simpa [norm_smul, hu] using hn
+    · rw [hg, qcoords_smul, zreflMatrix_smul _ hu]
+  · rintro ⟨z, hz, hn, hg⟩
+    exact ⟨z, h₀ hz, hn, hg⟩
+
+/-- **The Witting models `O₁`, `O₂` are generated by the reflections of order three in `20`,
+resp. `40` explicit roots.** -/
+theorem model_four_zero_eq_closure_refl :
+    (QRType.primitive (.four 0)).model = Subgroup.closure
+      {g | ∃ z ∈ o1Base, ∑ i, ‖z i‖ ^ 2 = 1 ∧ stdMatrix g = zreflMatrix ω (qcoords z)} := by
+  rw [model_four_zero_eq_closure]
+  refine closure_zrefl_of_units ?_ ?_
+  · rintro z ⟨T, h | h⟩
+    · exact ⟨T, 1, norm_one, Or.inl (by rw [h, one_mul])⟩
+    · exact ⟨T, 1, norm_one, Or.inr (by rw [h, one_mul])⟩
+  · rintro z ⟨T, u, hu, h | h⟩
+    · exact ⟨u, hu, _, ⟨T, Or.inl rfl⟩, by rw [h, mul_smul]⟩
+    · exact ⟨u, hu, _, ⟨T, Or.inr rfl⟩, by rw [h, mul_smul]⟩
+
+theorem model_four_one_eq_closure_refl :
+    (QRType.primitive (.four 1)).model = Subgroup.closure
+      {g | ∃ z ∈ o2Base, ∑ i, ‖z i‖ ^ 2 = 1 ∧ stdMatrix g = zreflMatrix ω (qcoords z)} := by
+  rw [model_four_one_eq_closure]
+  refine closure_zrefl_of_units ?_ ?_
+  · rintro z (⟨T, h | h⟩ | ⟨T, h | h⟩)
+    · exact Or.inl ⟨T, 1, norm_one, Or.inl (by rw [h, one_mul])⟩
+    · exact Or.inl ⟨T, 1, norm_one, Or.inr (by rw [h, one_mul])⟩
+    · exact Or.inr ⟨T, 1, norm_one, Or.inl (by rw [h, one_mul])⟩
+    · exact Or.inr ⟨T, 1, norm_one, Or.inr (by rw [h, one_mul])⟩
+  · rintro z (⟨T, u, hu, h | h⟩ | ⟨T, u, hu, h | h⟩)
+    · exact ⟨u, hu, _, Or.inl ⟨T, Or.inl rfl⟩, by rw [h, mul_smul]⟩
+    · exact ⟨u, hu, _, Or.inl ⟨T, Or.inr rfl⟩, by rw [h, mul_smul]⟩
+    · exact ⟨u, hu, _, Or.inr ⟨T, Or.inl rfl⟩, by rw [h, mul_smul]⟩
+    · exact ⟨u, hu, _, Or.inr ⟨T, Or.inr rfl⟩, by rw [h, mul_smul]⟩
+
+end WittingFinite
+
 end SymplecticReflectionGroup
