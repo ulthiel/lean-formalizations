@@ -18,6 +18,7 @@ public import Ulthiel.LinearAlgebra.UnitaryGroup.Primitive
 public import Ulthiel.LinearAlgebra.UnitaryGroup.Connected
 public import Ulthiel.LinearAlgebra.UnitaryGroup.PrimitiveRankTwo
 public import Ulthiel.LinearAlgebra.UnitaryGroup.RankTwo
+public import Ulthiel.LinearAlgebra.UnitaryGroup.Matrix
 public import Ulthiel.ComplexReflectionGroup.Basic
 public import Ulthiel.ComplexReflectionGroup.Classification.FirstList
 public import Ulthiel.ComplexReflectionGroup.Classification.Consequences
@@ -39,6 +40,7 @@ public import Ulthiel.ComplexReflectionGroup.Classification.LineSystem
 public import Ulthiel.ComplexReflectionGroup.Classification.LowDimension
 public import Ulthiel.ComplexReflectionGroup.Classification.MixedSystems
 public import Ulthiel.ComplexReflectionGroup.Monomial
+public import Ulthiel.ComplexReflectionGroup.MonomialGenerators
 public import Ulthiel.ComplexReflectionGroup.Classification.MonomialCoincidences
 public import Ulthiel.ComplexReflectionGroup.Classification.PrimitiveRankThree
 public import Ulthiel.ComplexReflectionGroup.Classification.RankTwoGroups
