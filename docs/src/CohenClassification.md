@@ -1261,8 +1261,8 @@ $Q$, $U$, $R$, $T$, $O_1$ (corrected), $O_2$, $P_1$, $P_2$, $P_3$ and $O_3$ (cor
 $72$, $180$, $63$, $165$, $315$, $180$, $10$, $20$, $10$, $10$, $40$ and $30$ lines, as listed.
 For every root $a$ the group $K_a=\{\lambda\in U_1(\mathbb H) : a\lambda\in Wa\}$ of 1.7 is a
 binary icosahedral group for $R$ and $T$, a binary tetrahedral group for $S_1$, $S_2$, $S_3$ and
-$U$, and conjugate to $D_3$ for $Q$, to $D_2$ for $P_1$, to $T$ for $P_2$ and to $O$ for $P_3$, as
-listed.
+$U$, and conjugate to $D_3$ for $Q$, to $D_2$ for $P_1$, to $T$ for $P_2$ and $O_3$ and to $O$ for
+$P_3$, as listed.
 
 *Proof sketch.* The frames are explicit: $f$ itself for $S_2$, $S_3$; $(cf_\nu)$ with a unit
 complex $c$ for $Q$; $(if_\nu)$ for $R$; for $T$ the frame with $f_3,f_4$ exchanged and all vectors
@@ -1315,6 +1315,17 @@ have axes $(\pm e_p\pm e_q)/\sqrt2$. The rotation by $\pi/4$ in the plane of $e_
 with the four signed permutations above, so its lift $u$ satisfies $K_{ua}=O$, and the signed
 permutations map the axis of $ua$ to every long axis.
 
+For $O_3$ the axes of the roots are the differences $u_i-u_j$ of the vertices of a regular simplex.
+Take a second simplex $w$ with $w_1-w_0=e_0$ and with $w_2,\dots,w_5$ having first coordinate
+$1/2$ and quaternion parts $-\sqrt6/4+\sqrt2/4\,(\pm i\pm j\pm k)$ with an even number of minus
+signs; an isometry maps $w$ to $u$, and its lift $u'$ gives $K_{u'a}=K_a$, computed in the model
+for $w$. There an element with $ga=\lambda a$ acts as $\pm P_\pi$, where $\pi$ fixes or swaps
+$0,1$; the sum of the vertices gives $\mu=\pm\lambda$, so $q\mapsto\bar\lambda q\lambda$ permutes
+the four quaternion parts. Since only $\pm1$ commute with two of them, $\lambda$ is determined up to
+sign by the images of two, so $|K_a|\le 2\cdot 4\cdot 3=24$. Conjugation by $i$, $j$, $\omega$
+permutes them, so $T\le K_a$ and $K_a=T$. The group moves the axis $\pm(u_1-u_0)$ of $u'a$ to every
+axis $\pm(u_i-u_j)$.
+
 For $Q$ the roots are integral over an order $\mathcal O\subset\mathbb H$ of rank $4$, and the base
 vector $(1/2,1/2,y)$ gives $\lambda\in\mathcal O$ for $\lambda\in K_{e_1}$; this order has exactly
 $12$ units. Pairs of reflections give $i$ and an element $t$ of order $3$ with $it\ne ti$ in
@@ -1351,6 +1362,7 @@ SymplecticReflectionGroup.unitStab_qSet_conj
 SymplecticReflectionGroup.OrderThree.unitStab_cohenP1
 SymplecticReflectionGroup.OrderThree.unitStab_cohenP2
 SymplecticReflectionGroup.OrderThree.unitStab_cohenP3
+SymplecticReflectionGroup.OrderThree.unitStab_cohenO3
 ```
 
 ```result
@@ -1449,7 +1461,7 @@ item: Table II (O₃)
 status: formalized with correction
 sort: 9.74
 
-Root system O₃ with H = C₂, K = T and γᵐ in the second family: in every quaternionic frame its reflections generate O₃, and it has 30 lines.
+Root system O₃ with H = C₂, K = T and γᵐ in the second family: in every quaternionic frame its reflections generate O₃, it has 30 lines, and K_a is conjugate to T for every root.
 ```
 
 ```correction
