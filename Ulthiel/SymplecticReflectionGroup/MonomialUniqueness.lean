@@ -721,12 +721,13 @@ theorem isComplex_monomialGroup [FiniteDimensional ℂ V] {r : ℍˣ} {m : ℕ}
     · exact hmem i
     · exact J.isStable_sup W _ (hmem i)
 
-/-- **`G_n(K, H)` is proper if `-1 ∈ H` and `K` generates `ℍ`.** For an invariant subspace `W`
-with `V = W ⊕ J W`, the element `diag(-1, 1, …, 1)` shows that `W` contains the components
-`q e₁` of its vectors, and the elements `diag(x, x⁻¹, 1, …)` with `x ∈ K` show that the `q` with
-`q e₁ ∈ W` form a right ideal of `ℍ`. -/
-theorem not_isComplex_monomialGroup [Finite K] [FiniteDimensional ℂ V]
-    (hn : 2 ≤ Fintype.card ι) (hHK : H ≤ K) (hm : -1 ∈ H) {a b : ℍˣ} (ha : a ∈ K) (hb : b ∈ K)
+/-- **`G_n(K, H)` is proper if `H ≠ 1` and `K` generates `ℍ`.** For an invariant subspace `W`
+with `V = W ⊕ J W`, the element `diag(h₀, 1, …, 1)`, `h₀ ∈ H`, `h₀ ≠ 1`, shows that `W` contains
+the vectors `q (1 - h₀) e₁` for the components `q e₁` of its vectors, and the elements
+`diag(x, x⁻¹, 1, …)` with `x ∈ K` show that the `q` with `q e₁ ∈ W` form a right ideal of `ℍ`. -/
+theorem not_isComplex_monomialGroup_of_mem [Finite K] [FiniteDimensional ℂ V]
+    (hn : 2 ≤ Fintype.card ι) (hHK : H ≤ K) {h₀ : ℍˣ} (hh₀ : h₀ ∈ H) (hh₁ : h₀ ≠ 1) {a b : ℍˣ}
+    (ha : a ∈ K) (hb : b ∈ K)
     (hab : ∀ h : ℍ, h ∈ Algebra.adjoin ℝ ({(a : ℍ), (b : ℍ)} : Set ℍ)) :
     ¬ IsComplex J (linMaps (monomialGroup J e K H : Set (V ≃ₗᵢ[ℂ] V))) := by
   rintro ⟨W, hinv, hinf, hsup⟩
@@ -734,19 +735,19 @@ theorem not_isComplex_monomialGroup [Finite K] [FiniteDimensional ℂ V]
   have hW : ∀ g ∈ G, ∀ v ∈ W, g v ∈ W := fun g hg v hv => hinv _ ⟨g, hg, rfl⟩ ⟨v, hv, rfl⟩
   have hne : ∀ i, e i ≠ 0 := fun i h0 => by
     have := he.norm_eq i; rw [h0, norm_zero] at this; exact zero_ne_one this
-  -- The components of vectors of `W` lie in `W`.
-  have hproj : ∀ i, ∀ v ∈ W, J.qsmul (J.frameCoeff e i v) (e i) ∈ W := by
+  have hu : (1 : ℍ) - h₀ ≠ 0 := fun e =>
+    hh₁ (Units.ext (by rw [Units.val_one]; exact (sub_eq_zero.mp e).symm))
+  -- The components of vectors of `W`, multiplied by `1 - h₀`, lie in `W`.
+  have hproj : ∀ i, ∀ v ∈ W, J.qsmul (J.frameCoeff e i v * (1 - h₀)) (e i) ∈ W := by
     intro i v hv
-    obtain ⟨s, hsG, hs₀, hsk, -⟩ := exists_diag he hHK i hm
-    have hdiff : v - s v = (2 : ℂ) • J.qsmul (J.frameCoeff e i v) (e i) := by
+    obtain ⟨s, hsG, hs₀, hsk, -⟩ := exists_diag he hHK i hh₀
+    have hdiff : v - s v = J.qsmul (J.frameCoeff e i v * (1 - h₀)) (e i) := by
       conv_lhs => rw [← he.sum_coeff_qsmul v]
       rw [map_sum, ← Finset.sum_sub_distrib, Finset.sum_eq_single i]
-      · rw [J.map_qsmul s hsG.1, hs₀, Units.val_neg, Units.val_one, ← J.mul_qsmul, mul_neg,
-          mul_one, J.neg_qsmul, sub_neg_eq_add, two_smul]
+      · rw [J.map_qsmul s hsG.1, hs₀, ← J.mul_qsmul, mul_sub, mul_one, J.sub_qsmul]
       · intro k _ hk; rw [J.map_qsmul s hsG.1, hsk k hk, sub_self]
       · simp
-    have := W.smul_mem (2 : ℂ)⁻¹ (hdiff ▸ W.sub_mem hv (hW s hsG v hv))
-    rwa [smul_smul, inv_mul_cancel₀ two_ne_zero, one_smul] at this
+    exact hdiff ▸ W.sub_mem hv (hW s hsG v hv)
   -- Right multiplication by elements of `K`.
   have hright : ∀ i (p : ℍ), J.qsmul p (e i) ∈ W → ∀ x ∈ K, J.qsmul (p * x) (e i) ∈ W := by
     intro i p hp x hx
@@ -781,13 +782,14 @@ theorem not_isComplex_monomialGroup [Finite K] [FiniteDimensional ℂ V]
   have hzero : ∀ i, ∀ v ∈ W, J.frameCoeff e i v = 0 := by
     intro i v hv
     by_contra hq
-    set p := J.frameCoeff e i v
+    set p := J.frameCoeff e i v * (1 - h₀)
+    have hp : p ≠ 0 := mul_ne_zero hq hu
     have h1 : e i ∈ W := by
       have := hall i p⁻¹ p (hproj i v hv)
-      rwa [mul_inv_cancel₀ hq, J.one_qsmul] at this
+      rwa [mul_inv_cancel₀ hp, J.one_qsmul] at this
     have h2 : J (e i) ∈ W := by
       have := hall i (p⁻¹ * qj) p (hproj i v hv)
-      rwa [← mul_assoc, mul_inv_cancel₀ hq, one_mul,
+      rwa [← mul_assoc, mul_inv_cancel₀ hp, one_mul,
         show J.qsmul qj (e i) = J (e i) by
           simp only [QuaternionicStructure.qsmul_def, qj, QuaternionicStructure.fst,
             QuaternionicStructure.snd]
@@ -808,6 +810,13 @@ theorem not_isComplex_monomialGroup [Finite K] [FiniteDimensional ℂ V]
   rw [hWbot, QuaternionicStructure.mapSubmodule_bot, bot_sup_eq] at hsup
   obtain ⟨i₀⟩ : Nonempty ι := Fintype.card_pos_iff.mp (by omega)
   exact hne i₀ (by rw [← Submodule.mem_bot ℂ, hsup]; trivial)
+
+/-- **`G_n(K, H)` is proper if `-1 ∈ H` and `K` generates `ℍ`.** -/
+theorem not_isComplex_monomialGroup [Finite K] [FiniteDimensional ℂ V]
+    (hn : 2 ≤ Fintype.card ι) (hHK : H ≤ K) (hm : -1 ∈ H) {a b : ℍˣ} (ha : a ∈ K) (hb : b ∈ K)
+    (hab : ∀ h : ℍ, h ∈ Algebra.adjoin ℝ ({(a : ℍ), (b : ℍ)} : Set ℍ)) :
+    ¬ IsComplex J (linMaps (monomialGroup J e K H : Set (V ≃ₗᵢ[ℂ] V))) :=
+  not_isComplex_monomialGroup_of_mem he hn hHK hm neg_one_ne_one_units ha hb hab
 
 end Complex
 

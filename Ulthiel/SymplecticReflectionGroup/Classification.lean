@@ -49,7 +49,7 @@ theorem classification (hG : IsSymplecticReflectionGroup J G)
       IsSystemOfImprimitivity (linMaps (G : Set (V ≃ₗᵢ[ℂ] V))) 𝒲 ∧ (∀ U ∈ 𝒲, J.IsStable U) ∧
       3 ≤ Fintype.card 𝒲 ∧ ∃ (e : 𝒲 → V) (K H : Subgroup ℍˣ), J.IsFrame e ∧
         (∀ U : 𝒲, (U : Submodule ℂ V) = span ℂ {e U, J (e U)}) ∧
-        H ≤ K ∧ ⁅K, K⁆ ≤ H ∧ G = monomialGroup J e K H) ∨
+        Finite K ∧ H ≤ K ∧ ⁅K, K⁆ ≤ H ∧ G = monomialGroup J e K H) ∨
     (∃ e₁ e₂ : V, J.IsFrame ![e₁, e₂] ∧ ∃ (B : Subgroup (ℍˣ × ℍˣ)) (hB : ∀ p ∈ B, p.swap ∈ B),
       IsCohenRankTwo B ∧ ∃ w : V ≃ₗᵢ[ℂ] V, (∀ x, J (w x) = w (J x)) ∧
         ∀ g, w * g * w⁻¹ ∈ pairGroup J e₁ e₂ B hB ↔ g ∈ G) ∨

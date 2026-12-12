@@ -736,7 +736,7 @@ theorem eq_monomialGroup [Fintype 𝒲] (hG : IsSymplecticReflectionGroup J G)
     (h𝒲J : ∀ W ∈ 𝒲, J.IsStable W) (hn : 3 ≤ Fintype.card 𝒲) :
     ∃ (e : 𝒲 → V) (K H : Subgroup ℍˣ), J.IsFrame e ∧
       (∀ U : 𝒲, (U : Submodule ℂ V) = span ℂ {e U, J (e U)}) ∧
-      H ≤ K ∧ ⁅K, K⁆ ≤ H ∧ G = monomialGroup J e K H := by
+      Finite K ∧ H ≤ K ∧ ⁅K, K⁆ ≤ H ∧ G = monomialGroup J e K H := by
   classical
   have hJG := hG.2.1
   obtain ⟨W₁, W₂, W₃, h12, h13, h23⟩ : ∃ a b c : 𝒲, a ≠ b ∧ a ≠ c ∧ b ≠ c :=
@@ -831,7 +831,17 @@ theorem eq_monomialGroup [Fintype 𝒲] (hG : IsSymplecticReflectionGroup J G)
     have hk : (((k⁻¹ : K) : ℍˣ) : ℍ)⁻¹ = ((k : ℍˣ) : ℍ) := by simp
     rw [← hk, ← tri_swap_second (W₃ := W₃) h12 (Ne.symm hU)]
     exact hgd'
-  refine ⟨e, K, H, he, hspan, hHK, hcomm, le_antisymm ?_ ?_⟩
+  have hKfin : Finite K := by
+    have : Finite G := hG.1
+    choose g hg hgd using fun x : K => hKD x.1 x.2
+    refine Finite.of_injective (fun x : K => (⟨g x, hg x⟩ : G)) fun x y hxy => ?_
+    have hxy' : g x = g y := congrArg Subtype.val hxy
+    have h1 := hgd x W₁
+    have h2 := hgd y W₁
+    simp only [tri, ↓reduceIte] at h1 h2
+    rw [hxy', h2] at h1
+    exact Subtype.ext (Units.ext (he.qsmul_left_injective W₁ h1).symm)
+  refine ⟨e, K, H, he, hspan, hKfin, hHK, hcomm, le_antisymm ?_ ?_⟩
   · -- Every symplectic reflection of `G` lies in `G(K, H)`.
     rw [← hG.2.2, Subgroup.closure_le]
     rintro r ⟨hrG, hr⟩

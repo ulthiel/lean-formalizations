@@ -33,7 +33,7 @@ namespace SymplecticReflectionGroup
 /-- **The corrected list of Cohen's Table I** [Coh80, Theorem 2.6, Table I], as groups of pairs:
 * `G_m(a, b, r)` for `m ≥ 2`, `a ≤ b`, `a, b ∣ m`, `gcd(a, b) = 1`, and `r = 2ab`, or `r = ab`
   with `ab` odd, except `G_m(1, m, 2m)` [Wal25, (5.34)];
-* `(D_m, H, inversion)` for `m ≥ 2` and `C_m ⊆ H ⊄ C_{2m}`;
+* `(D_m, H, inversion)` for `m ≥ 2` and `C_m ⊆ H ⊆ D_m`, `H ⊄ C_{2m}`;
 * `G(T, C₂, c_{o₀})`, `G(T, D₂, inversion)`, `G(T, T, 1)`;
 * `G(O, C₂, 1)`, `G(O, D₂, 1)`, `G(O, T, 1)`, `G(O, O, 1)`;
 * `G(I, 1, α)`, `G(I, C₂, 1)`, `G(I, C₂, α)`, `G(I, I, 1)`. -/
@@ -43,7 +43,8 @@ def IsCohenRankTwo (B : Subgroup (ℍˣ × ℍˣ)) : Prop :=
     B = dicPairs m a b r) ∨
   (∃ (m : ℕ) (H : Subgroup ℍˣ) (hn : ∀ t ∈ dicyclicQ m, ∀ h ∈ H, t * h * t⁻¹ ∈ H)
     (hc : ∀ x ∈ dicyclicQ m, ∀ y ∈ dicyclicQ m, x * y * x⁻¹ * y⁻¹ ∈ H),
-    2 ≤ m ∧ cyclicQ m ≤ H ∧ ¬ H ≤ cyclicQ (2 * m) ∧ B = khPairs (dicyclicQ m) H hn hc) ∨
+    2 ≤ m ∧ cyclicQ m ≤ H ∧ H ≤ dicyclicQ m ∧ ¬ H ≤ cyclicQ (2 * m) ∧
+      B = khPairs (dicyclicQ m) H hn hc) ∨
   B = signedGraph o₀u ∨ B = tD2Pairs ∨ B = tTPairs ∨
   B = signedGraphK cohenO 1 ∨ B = dPairs ∨
   (∃ hn hc, B = khPairs cohenO cohenT hn hc) ∨ (∃ hn hc, B = khPairs cohenO cohenO hn hc) ∨
@@ -52,7 +53,7 @@ def IsCohenRankTwo (B : Subgroup (ℍˣ × ℍˣ)) : Prop :=
 
 theorem swap_mem_of_isCohenRankTwo {B : Subgroup (ℍˣ × ℍˣ)} (hB : IsCohenRankTwo B) :
     ∀ p ∈ B, p.swap ∈ B := by
-  rcases hB with ⟨m, a, b, r, -, -, -, -, -, -, -, -, rfl⟩ | ⟨m, H, hn, hc, -, -, -, rfl⟩ |
+  rcases hB with ⟨m, a, b, r, -, -, -, -, -, -, -, -, rfl⟩ | ⟨m, H, hn, hc, -, -, -, -, rfl⟩ |
     rfl | rfl | rfl | rfl | rfl | ⟨hn, hc, rfl⟩ | ⟨hn, hc, rfl⟩ | rfl | rfl | rfl | ⟨hn, hc, rfl⟩
   · exact swap_mem_dicPairs m a b r
   · exact swap_mem_khPairs
@@ -128,7 +129,7 @@ theorem exists_data_of_isCohenRankTwo {B : Subgroup (ℍˣ × ℍˣ)} (hB : IsCo
   have hall : ∀ {K : Subgroup ℍˣ} {B : Subgroup (ℍˣ × ℍˣ)}, (∀ x ∈ K, (x, x⁻¹) ∈ B) →
       K ≤ Subgroup.closure {x | (x, x⁻¹) ∈ B} := fun h x hx => Subgroup.subset_closure (h x hx)
   have hiO : iu ∈ cohenO := cohenT_le_cohenO iu_mem_cohenT
-  rcases hB with ⟨m, a, b, r, hm, -, -, -, -, hcop, -, -, rfl⟩ | ⟨m, H, hn, hc, hm, -, -, rfl⟩ |
+  rcases hB with ⟨m, a, b, r, hm, -, -, -, -, hcop, -, -, rfl⟩ | ⟨m, H, hn, hc, hm, -, -, -, rfl⟩ |
     rfl | rfl | rfl | rfl | rfl | ⟨hn, hc, rfl⟩ | ⟨hn, hc, rfl⟩ | rfl | rfl | rfl | ⟨hn, hc, rfl⟩
   · have hm0 : 0 < m := by omega
     exact ⟨_, finite_dicyclicQ hm0, map_fst_dicPairs hm0 hcop, dicyclicQ_le_closure_L hm0 hcop,
@@ -190,7 +191,7 @@ theorem isCohenRankTwo_proper [FiniteDimensional ℂ V] {B : Subgroup (ℍˣ × 
   have hiO : iu ∈ cohenO := cohenT_le_cohenO iu_mem_cohenT
   have hjO : ju ∈ cohenO := cohenT_le_cohenO ju_mem_cohenT
   rcases hB with ⟨m, a, b, r, hm, ha, hab, ham, hbm, hcop, hr, hex, rfl⟩ |
-    ⟨m, H, hn, hc, hm, hmH, -, rfl⟩ | rfl | rfl | rfl | rfl | rfl | ⟨hn, hc, rfl⟩ | ⟨hn, hc, rfl⟩ |
+    ⟨m, H, hn, hc, hm, hmH, -, -, rfl⟩ | rfl | rfl | rfl | rfl | rfl | ⟨hn, hc, rfl⟩ | ⟨hn, hc, rfl⟩ |
     rfl | rfl | rfl | ⟨hn, hc, rfl⟩
   · exact (dicPairs_proper hfr hm ha hab ham hbm hcop (hr.imp id And.left) hex).2
   · exact (khPairs_dicyclicQ_proper hfr hm hmH).2
@@ -249,11 +250,11 @@ theorem concl_of_std [FiniteDimensional ℂ V] {A : Subgroup (ℍˣ × ℍˣ)} (
     CohenRankTwoConcl J e₁ e₂ A hA := by
   rcases hK with ⟨m, hm, rfl⟩ | rfl | rfl | rfl
   · rcases classification_cohenD hfr hm hA hfst hgen with hc | ⟨a, b, r, ha, hab, ham, hbm, hcop,
-      hr, hex, hw⟩ | ⟨H, hn, hc, hmH, hHC, he⟩
+      hr, hex, hw⟩ | ⟨H, hn, hc, hmH, hHK, hHC, he⟩
     · exact Or.inl hc
     · exact concl_of_conj_mem (Or.inl ⟨m, a, b, r, hm, ha, hab, ham, hbm, hcop, hr, hex, rfl⟩) hw
     · subst he
-      exact concl_of_eq (Or.inr (Or.inl ⟨m, H, hn, hc, hm, hmH, hHC, rfl⟩))
+      exact concl_of_eq (Or.inr (Or.inl ⟨m, H, hn, hc, hm, hmH, hHK, hHC, rfl⟩))
   · rcases classification_cohenT hfr hA hfst hgen with ⟨w, hw, hwg⟩ | hw | rfl | rfl
     · exact Or.inl (isComplex_of_conj hw hwg (isComplex_pairGroup_of_conj hfr o₀u_sq _
         fun _ hp => (mem_graphPairs.mp hp).2))
