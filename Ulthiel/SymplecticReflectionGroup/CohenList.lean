@@ -190,21 +190,98 @@ theorem isQFrame_std : OrderThree.IsQFrame (stdJ 2) (stdFrame 2 0) (stdFrame 2 1
   ⟨(isFrame_stdFrame 2).norm_eq 0, (isFrame_stdFrame 2).norm_eq 1,
     (isFrame_stdFrame 2).inner_ne (by decide), (isFrame_stdFrame 2).inner_map 0 1⟩
 
-theorem exists_stdSwap : ∃ s, IsCohenSwap (stdJ 2) s (stdFrame 2 0) (stdFrame 2 1) :=
-  exists_isCohenSwap (isLagrangian_stdW 2) (finrank_stdW 2) (subset_span ⟨0, rfl⟩)
-    (subset_span ⟨1, rfl⟩) ((isFrame_stdFrame 2).norm_eq 0) ((isFrame_stdFrame 2).norm_eq 1)
-    ((isFrame_stdFrame 2).inner_ne (by decide))
+/-- The matrix of Cohen's reflection `s` for the standard frame of `ℂ⁴`:
+`(x₁, x₂, y₁, y₂) ↦ (y₂, -y₁, -x₂, x₁)`. -/
+def swapMatrix : Matrix (Fin 2 ⊕ Fin 2) (Fin 2 ⊕ Fin 2) ℂ :=
+  Matrix.fromBlocks 0 !![0, 1; -1, 0] !![0, -1; 1, 0] 0
 
-/-- Cohen's reflection `s` for the standard frame of `ℂ⁴`. -/
-noncomputable def stdSwap : QSpace 2 ≃ₗᵢ[ℂ] QSpace 2 := Classical.choose exists_stdSwap
+theorem swapMatrix_mem_unitaryGroup : swapMatrix ∈ Matrix.unitaryGroup (Fin 2 ⊕ Fin 2) ℂ := by
+  rw [Matrix.mem_unitaryGroup_iff, Matrix.star_eq_conjTranspose, swapMatrix,
+    Matrix.fromBlocks_conjTranspose, Matrix.fromBlocks_multiply, ← Matrix.fromBlocks_one]
+  congr 1 <;> exact Matrix.ext fun i j => by
+    fin_cases i <;> fin_cases j <;> simp [Matrix.vecMul, dotProduct, Fin.sum_univ_two]
 
-theorem isCohenSwap_stdSwap : IsCohenSwap (stdJ 2) stdSwap (stdFrame 2 0) (stdFrame 2 1) :=
-  Classical.choose_spec exists_stdSwap
+theorem swapMatrix_mem_symplecticGroup : swapMatrix ∈ Matrix.symplecticGroup (Fin 2) ℂ := by
+  rw [SymplecticGroup.mem_iff, swapMatrix, Matrix.J, Matrix.fromBlocks_transpose,
+    Matrix.fromBlocks_multiply, Matrix.fromBlocks_multiply]
+  congr 1 <;> exact Matrix.ext fun i j => by
+    fin_cases i <;> fin_cases j <;> simp [Matrix.vecHead, Matrix.vecTail, Function.swap]
+
+/-- Cohen's reflection `s` for the standard frame of `ℂ⁴`, given by `swapMatrix`. -/
+noncomputable def stdSwap : QSpace 2 ≃ₗᵢ[ℂ] QSpace 2 :=
+  toUnitaryMatrix.symm ⟨swapMatrix, swapMatrix_mem_unitaryGroup⟩
+
+theorem stdMatrix_stdSwap : stdMatrix stdSwap = swapMatrix := by
+  have := congrArg Subtype.val
+    (toUnitaryMatrix.apply_symm_apply (⟨swapMatrix, swapMatrix_mem_unitaryGroup⟩ :
+      Matrix.unitaryGroup (Fin 2 ⊕ Fin 2) ℂ))
+  rwa [coe_toUnitaryMatrix] at this
+
+theorem isCohenSwap_stdSwap : IsCohenSwap (stdJ 2) stdSwap (stdFrame 2 0) (stdFrame 2 1) := by
+  refine ⟨(comm_stdJ_iff _).mpr (stdMatrix_stdSwap ▸ swapMatrix_mem_symplecticGroup), ?_, ?_⟩
+  all_goals
+    ext k
+    rw [apply_eq_mulVec, stdMatrix_stdSwap]
+    rcases k with i | i <;> fin_cases i <;>
+      simp [swapMatrix, stdFrame, Matrix.mulVec, dotProduct]
 
 /-- The model of `E(H)` on `ℂ⁴`. -/
 noncomputable def eModel (t n : ℕ) (tw : Bool) : Subgroup (QSpace 2 ≃ₗᵢ[ℂ] QSpace 2) :=
   cohenE (isLagrangian_stdW 2)
     (cohenH ((isFrame_stdFrame 2).spanBasis 0) ((isFrame_stdFrame 2).spanBasis 1) t n tw) stdSwap
+
+theorem stdW_apply_inr {n : ℕ} {w : QSpace n} (hw : w ∈ stdW n) (i : Fin n) :
+    w (Sum.inr i) = 0 := by
+  induction hw using span_induction with
+  | mem x hx => obtain ⟨j, rfl⟩ := hx; simp [stdFrame]
+  | zero => simp
+  | add x y _ _ hx hy => simp [hx, hy]
+  | smul c x _ hx => simp [hx]
+
+/-- The matrix of a unitary map of `stdW n = ℂⁿ × 0` in the standard basis. -/
+noncomputable def wMatrix {n : ℕ} (h : stdW n ≃ₗᵢ[ℂ] stdW n) : Matrix (Fin n) (Fin n) ℂ :=
+  fun i j => (h ⟨stdFrame n j, subset_span (Set.mem_range_self j)⟩ : QSpace n) (Sum.inl i)
+
+/-- **The matrix of a scalar extension** `h_ℍ` is `diag(A, Ā)` for the matrix `A` of `h`. -/
+theorem stdMatrix_extend {n : ℕ} (h : stdW n ≃ₗᵢ[ℂ] stdW n) :
+    stdMatrix (extend (isLagrangian_stdW n) (isLagrangian_stdW n) h) =
+      Matrix.fromBlocks (wMatrix h) 0 0 ((wMatrix h).map star) := by
+  refine Matrix.ext fun k l => ?_
+  rw [stdMatrix_apply]
+  rcases l with j | j
+  · rw [show EuclideanSpace.single (Sum.inl j) (1 : ℂ) = stdFrame n j from rfl,
+      extend_apply_of_mem _ _ _ (subset_span (Set.mem_range_self j))]
+    rcases k with i | i
+    · rfl
+    · simp [stdW_apply_inr (h _).2]
+  · rw [← stdJ_stdFrame, ← extend_map_J,
+      extend_apply_of_mem _ _ _ (subset_span (Set.mem_range_self j))]
+    rcases k with i | i
+    · simp [stdW_apply_inr (h _).2]
+    · simp [wMatrix]
+
+/-- **The matrices of the model of `E(H)`**: the elements are those with matrix `diag(A, Ā)` or
+`diag(A, Ā) S`, for `S = swapMatrix` and `A` the matrix of an element of `H` in the standard basis
+of `ℂ²`. -/
+theorem mem_eModel_iff {t n : ℕ} {tw : Bool} (hpar : IsCohenParam t n tw)
+    (g : QSpace 2 ≃ₗᵢ[ℂ] QSpace 2) :
+    g ∈ eModel t n tw ↔ ∃ h ∈ cohenH ((isFrame_stdFrame 2).spanBasis 0)
+      ((isFrame_stdFrame 2).spanBasis 1) t n tw,
+      stdMatrix g = Matrix.fromBlocks (wMatrix h) 0 0 ((wMatrix h).map star) ∨
+      stdMatrix g = Matrix.fromBlocks (wMatrix h) 0 0 ((wMatrix h).map star) * swapMatrix := by
+  have hb := (isFrame_stdFrame 2).spanBasis.orthonormal
+  have hdet := fun (h : stdW 2 ≃ₗᵢ[ℂ] stdW 2) (hh : h ∈ cohenH ((isFrame_stdFrame 2).spanBasis 0)
+      ((isFrame_stdFrame 2).spanBasis 1) t n tw) =>
+    exists_det_mem_cohenH (V := stdW 2)
+      (by rw [finrank_eq_card_basis (isFrame_stdFrame 2).spanBasis.toBasis, Fintype.card_fin])
+      (hb.1 0) (hb.1 1) (hb.2 (show (0 : Fin 2) ≠ 1 by decide)) hpar hh
+  rw [eModel, isCohenSwap_stdSwap.mem_cohenE (isLagrangian_stdW 2) (finrank_stdW 2)
+    (subset_span (Set.mem_range_self 0)) (subset_span (Set.mem_range_self 1))
+    ((isFrame_stdFrame 2).norm_eq 0) ((isFrame_stdFrame 2).norm_eq 1)
+    ((isFrame_stdFrame 2).inner_ne (by decide)) hdet]
+  refine exists_congr fun h => and_congr_right fun _ => or_congr ?_ ?_
+  · rw [← stdMatrix_extend, stdMatrix_injective.eq_iff]
+  · rw [← stdMatrix_extend, ← stdMatrix_stdSwap, ← stdMatrix_mul, stdMatrix_injective.eq_iff]
 
 open Classical in
 /-- The model of the scalar extension of a unitary reflection group of class `c` on `ℂⁿ`. -/

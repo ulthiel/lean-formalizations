@@ -125,6 +125,14 @@ noncomputable def toUnitaryMatrix :
 @[simp] theorem coe_toUnitaryMatrix (g : QSpace n ≃ₗᵢ[ℂ] QSpace n) :
     (toUnitaryMatrix g : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℂ) = stdMatrix g := rfl
 
+theorem stdMatrix_mul (g h : QSpace n ≃ₗᵢ[ℂ] QSpace n) :
+    stdMatrix (g * h) = stdMatrix g * stdMatrix h := by
+  have := congrArg Subtype.val (map_mul (toUnitaryMatrix (n := n)) g h)
+  simpa only [MulMemClass.coe_mul, coe_toUnitaryMatrix] using this
+
+theorem stdMatrix_injective : Function.Injective (stdMatrix (n := n)) := fun g h e =>
+  toUnitaryMatrix.injective (Subtype.ext (by simpa using e))
+
 /-- The symplectic form of `stdJ n` in coordinates: `ω(x, y) = xᵀ (-J) y`. -/
 theorem inner_stdJ (x y : QSpace n) :
     ⟪stdJ n x, y⟫_ℂ = (fun k => x k) ⬝ᵥ ((-Matrix.J (Fin n) ℂ) *ᵥ (fun k => y k)) := by
