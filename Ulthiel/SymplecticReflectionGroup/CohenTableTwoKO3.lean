@@ -367,13 +367,34 @@ theorem IsQFrame.unitStab_o3w : unitStab J (o3Model h hV o3w_gram) a = cohenT :=
   exact (Subgroup.eq_of_le_of_card_ge hge (by
     rw [card_cohenT]; exact card_le_of_conj_tq fun u hu => h.conj_tq_of_mem_unitStab hV hu)).symm
 
+omit [FiniteDimensional ℂ V] h hV in
+/-- Conjugation by `u` carries `K_a(G')` to `K_{ua}(G)` if it maps `G'` onto `G`. -/
+theorem unitStab_conj {G G' : Subgroup (V ≃ₗᵢ[ℂ] V)} {u : V ≃ₗᵢ[ℂ] V}
+    (huJ : ∀ x, J (u x) = u (J x)) (h1 : ∀ g ∈ G, u⁻¹ * g * u ∈ G')
+    (h2 : ∀ g ∈ G', u * g * u⁻¹ ∈ G) (a : V) : unitStab J G (u a) = unitStab J G' a := by
+  have huJ' := commJ_inv huJ
+  have hmul : ∀ x, u⁻¹ (u x) = x := fun x => by
+    show (u⁻¹ * u) x = x; rw [inv_mul_cancel]; rfl
+  ext t
+  constructor
+  · rintro ⟨g, hg, hgJ, hga⟩
+    refine ⟨u⁻¹ * g * u, h1 g hg, commJ_mul (commJ_mul huJ' hgJ) huJ, ?_⟩
+    show u⁻¹ (g (u a)) = J.qsmul t a
+    rw [hga, map_qsmul J _ huJ', hmul]
+  · rintro ⟨g, hg, hgJ, hga⟩
+    refine ⟨u * g * u⁻¹, h2 g hg, commJ_mul (commJ_mul huJ hgJ) huJ', ?_⟩
+    show u (g (u⁻¹ (u a))) = J.qsmul t (u a)
+    rw [hmul, hga, map_qsmul J _ huJ]
+
 /-- **Change of simplex.** If `w₀ = e₀`, an isometry maps the simplex `w` to `v`; its lift `u`
-gives a unit vector `ua` with axis `±v₀` and `K_{ua}(o3Model v) = K_a(o3Model w)`. -/
-theorem IsQFrame.exists_unitStab_o3Model_eq {v w : Fin 5 → Fin 5 → ℝ}
+has `ua` with axis `±v₀`, and conjugation by `u` maps `o3Model w` onto `o3Model v`. -/
+theorem IsQFrame.exists_conj_o3Model {v w : Fin 5 → Fin 5 → ℝ}
     (hv : ∀ k l, dot (v k) (v l) = if k = l then 1 else 1 / 2)
     (hw : ∀ k l, dot (w k) (w l) = if k = l then 1 else 1 / 2) (hw0 : w 0 = e5 0) :
-    ∃ b : V, ‖b‖ = 1 ∧ (∃ c : ℝ, (c = 1 ∨ c = -1) ∧ axis (qcrd J a f b) = c • v 0) ∧
-      unitStab J (o3Model h hV hv) b = unitStab J (o3Model h hV hw) a := by
+    ∃ u : V ≃ₗᵢ[ℂ] V, (∀ x, J (u x) = u (J x)) ∧
+      (∃ c : ℝ, (c = 1 ∨ c = -1) ∧ axis (qcrd J a f (u a)) = c • v 0) ∧
+      (∀ g ∈ o3Model h hV hv, u⁻¹ * g * u ∈ o3Model h hV hw) ∧
+      (∀ g ∈ o3Model h hV hw, u * g * u⁻¹ ∈ o3Model h hV hv) := by
   obtain ⟨T, hT, hTw⟩ := exists_isometry_of_gram (linearIndependent_of_gramA hw)
     (fun k l => by rw [hv, hw])
   have hTu : ∀ n, T (uvec w n) = uvec v n := fun n => by
@@ -405,29 +426,50 @@ theorem IsQFrame.exists_unitStab_o3Model_eq {v w : Fin 5 → Fin 5 → ℝ}
     intro s π y
     rw [hu, hu, LinearMap.smul_apply, LinearMap.smul_apply, _root_.map_smul, _root_.map_smul, hTP]
     exact smul_comm _ _ _
-  refine ⟨u a, by rw [LinearIsometryEquiv.norm_map, h.norm_a], ⟨c, hc', ?_⟩, ?_⟩
+  refine ⟨u, huJ, ⟨c, hc', ?_⟩, fun g hg => ?_, fun g hg => ?_⟩
   · rw [h.axis_map hV huJ, h.qcrd_a,
       show axis ![(1 : ℍ), 0] = e5 0 by
         funext l; fin_cases l <;> norm_num [axis, e5, Pi.single_apply, normSq_def'],
       hu, ← hw0, hTw]
-  ext t
-  constructor
-  · rintro ⟨g, hg, hgJ, hga⟩
+  · have hgJ := hg.1
     obtain ⟨π, hπ⟩ := (mem_o3Model h hV hv hgJ).mp hg
     have hJ : ∀ x, J ((u⁻¹ * g * u) x) = (u⁻¹ * g * u) (J x) :=
       commJ_mul (commJ_mul huJ' hgJ) huJ
-    refine ⟨u⁻¹ * g * u, (mem_o3Model h hV hw hJ).mpr ⟨π, LinearMap.ext fun y => ?_⟩, hJ, ?_⟩
-    · rw [hρ _ _ (commJ_mul huJ' hgJ) huJ, hρ _ _ huJ' hgJ, hπ, hcomm, hinv2]
-    · show u⁻¹ (g (u a)) = J.qsmul t a
-      rw [hga, map_qsmul J _ huJ', hmul]
-  · rintro ⟨g, hg, hgJ, hga⟩
+    refine (mem_o3Model h hV hw hJ).mpr ⟨π, LinearMap.ext fun y => ?_⟩
+    rw [hρ _ _ (commJ_mul huJ' hgJ) huJ, hρ _ _ huJ' hgJ, hπ, hcomm, hinv2]
+  · have hgJ := hg.1
     obtain ⟨π, hπ⟩ := (mem_o3Model h hV hw hgJ).mp hg
     have hJ : ∀ x, J ((u * g * u⁻¹) x) = (u * g * u⁻¹) (J x) :=
       commJ_mul (commJ_mul huJ hgJ) huJ'
-    refine ⟨u * g * u⁻¹, (mem_o3Model h hV hv hJ).mpr ⟨π, LinearMap.ext fun y => ?_⟩, hJ, ?_⟩
-    · rw [hρ _ _ (commJ_mul huJ hgJ) huJ', hρ _ _ huJ hgJ, hπ, ← hcomm, hinv1]
-    · show u (g (u⁻¹ (u a))) = J.qsmul t (u a)
-      rw [hmul, hga, map_qsmul J _ huJ]
+    refine (mem_o3Model h hV hv hJ).mpr ⟨π, LinearMap.ext fun y => ?_⟩
+    rw [hρ _ _ (commJ_mul huJ hgJ) huJ', hρ _ _ huJ hgJ, hπ, ← hcomm, hinv1]
+
+/-- If `w₀ = e₀`, there is a unit vector `b` with axis `±v₀` and
+`K_b(o3Model v) = K_a(o3Model w)`. -/
+theorem IsQFrame.exists_unitStab_o3Model_eq {v w : Fin 5 → Fin 5 → ℝ}
+    (hv : ∀ k l, dot (v k) (v l) = if k = l then 1 else 1 / 2)
+    (hw : ∀ k l, dot (w k) (w l) = if k = l then 1 else 1 / 2) (hw0 : w 0 = e5 0) :
+    ∃ b : V, ‖b‖ = 1 ∧ (∃ c : ℝ, (c = 1 ∨ c = -1) ∧ axis (qcrd J a f b) = c • v 0) ∧
+      unitStab J (o3Model h hV hv) b = unitStab J (o3Model h hV hw) a := by
+  obtain ⟨u, huJ, hax, h1, h2⟩ := h.exists_conj_o3Model hV hv hw hw0
+  exact ⟨u a, by rw [LinearIsometryEquiv.norm_map, h.norm_a], hax, unitStab_conj huJ h1 h2 a⟩
+
+/-- The roots of `O₃` lie in the line orbit of every unit vector with axis `±o3v 0`. -/
+theorem lineOrbit_cohenO3 {b : V} (hb : ‖b‖ = 1) {c : ℝ} (hc : c = 1 ∨ c = -1)
+    (hbax : axis (qcrd J a f b) = c • o3v 0) {x : Fin 2 → ℍ} (hx : x ∈ cohenO3) {v : V}
+    (hv : qcrd J a f v = cconj x) : LineOrbit J (o3Model h hV o3v_gram) b v ∧ v ≠ 0 := by
+  obtain ⟨i, j, hij, hz⟩ := exists_zax_o3 hx
+  have hN := nsq_ne_zero_of_o3 hx
+  obtain ⟨π, hπ0, hπ1, hs⟩ := exists_perm_pair_sign hij hc
+  obtain ⟨g, hg, hr⟩ := h.exists_mem_o3Model hV o3v_gram π
+  have hn : ‖v‖ ^ 2 = nsq (cconj x) := by rw [← h.normSq_qcrd hV, hv]; rfl
+  have hv0 : v ≠ 0 := fun e => hN (by rw [← hn, e, norm_zero]; norm_num)
+  have hax : axis (cconj x) = nsq (cconj x) • zax (cconj x) := by
+    rw [zax, smul_smul, mul_inv_cancel₀ hN, one_smul]
+  refine ⟨h.lineOrbit_of_rho hV hb hg hg.1 (by
+    rw [hv, hr, hbax, hn, hax, hz, LinearMap.smul_apply, _root_.map_smul,
+      show o3v 0 = uvec o3v 1 - uvec o3v 0 by rw [uvec_zero, sub_zero]; rfl, pmat_sub, hπ0, hπ1,
+      smul_smul ((Perm.sign π : ℤ) : ℝ) c, hs, one_smul]), hv0⟩
 
 /-- **`K` for the roots of `O₃`** [Coh80, Table II]: for every root `x` of `O₃` and every
 `v` with coordinates `x̄`, the group `K_v` is conjugate to `T`. -/
@@ -440,18 +482,7 @@ theorem unitStab_cohenO3 {x : Fin 2 → ℍ} (hx : x ∈ cohenO3) {v : V}
   obtain ⟨b, hb, ⟨c, hc, hbax⟩, hK⟩ := h.exists_unitStab_o3Model_eq hV o3v_gram o3w_gram
     (by funext l; fin_cases l <;> simp [o3w, mk5, e5])
   rw [h.unitStab_o3w hV] at hK
-  obtain ⟨i, j, hij, hz⟩ := exists_zax_o3 hx
-  have hN := nsq_ne_zero_of_o3 hx
-  obtain ⟨π, hπ0, hπ1, hs⟩ := exists_perm_pair_sign hij hc
-  obtain ⟨g, hg, hr⟩ := h.exists_mem_o3Model hV o3v_gram π
-  have hn : ‖v‖ ^ 2 = nsq (cconj x) := by rw [← h.normSq_qcrd hV, hv]; rfl
-  have hv0 : v ≠ 0 := fun e => hN (by rw [← hn, e, norm_zero]; norm_num)
-  have hax : axis (cconj x) = nsq (cconj x) • zax (cconj x) := by
-    rw [zax, smul_smul, mul_inv_cancel₀ hN, one_smul]
-  have hO := h.lineOrbit_of_rho hV hb hg hg.1 (by
-    rw [hv, hr, hbax, hn, hax, hz, LinearMap.smul_apply, _root_.map_smul,
-      show o3v 0 = uvec o3v 1 - uvec o3v 0 by rw [uvec_zero, sub_zero]; rfl, pmat_sub, hπ0, hπ1,
-      smul_smul ((Perm.sign π : ℤ) : ℝ) c, hs, one_smul])
+  obtain ⟨hO, hv0⟩ := lineOrbit_cohenO3 h hV hb hc hbax hx hv
   obtain ⟨n, hn'⟩ := hO.unitStab hv0
   exact exists_map_conj_eq (r := 1) hn' (by rw [hK]; ext; simp)
 

@@ -120,6 +120,7 @@ public import Ulthiel.SymplecticReflectionGroup.CohenTableTwoKQ
 public import Ulthiel.SymplecticReflectionGroup.CohenTableTwoKP
 public import Ulthiel.SymplecticReflectionGroup.CohenTableTwoKO3
 public import Ulthiel.SymplecticReflectionGroup.CohenTableTwoKW
+public import Ulthiel.SymplecticReflectionGroup.CohenTableTwoH
 public import Ulthiel.SymplecticReflectionGroup.CohenTableTwoO3
 public import Ulthiel.SymplecticReflectionGroup.CohenTableTwoR
 public import Ulthiel.SymplecticReflectionGroup.CohenTableTwoP

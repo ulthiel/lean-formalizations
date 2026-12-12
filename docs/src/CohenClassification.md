@@ -655,27 +655,32 @@ Groups with primitive complexification: n ≤ 5, and reflections of order at lea
 
 Cohen's reflections $x\mapsto x-a(1-\eta)(a\mid x)$ on right $\mathbb H$-modules become ours
 after conjugating all coordinates. For a root $a$ let $K_a=\{\lambda : |\lambda|=1,\
-a\lambda\in Wa\}$ [cohen1980finite](@cite), 1.7.
+a\lambda\in Wa\}$, and let $H_a\le K_a$ consist of the $\lambda$ for which the reflection with
+root $a$ and eigenvalue $\lambda$ lies in $W$ [cohen1980finite](@cite), 1.7.
 
-**Theorem.** For every row of Table II, in a suitable frame, Cohen's root lines give the following group, number of lines and $K_a$
-for every root $a$:
+**Theorem.** For every row of Table II, in a suitable frame, Cohen's root lines give the following group, number of lines, $H_a$ and
+$K_a$ for every root $a$:
 
-| Row | Group | $n$ | Lines | $K_a$ |
-|:--|:--|:--|:--|:--|
-| $Q$, $R$ | system $Q$, $R$ | $3$ | $63$, $315$ | $D_3$, $I$ |
-| $S_1$, $S_2$, $S_3$ | system $S_1$, $S_2$, $S_3$ | $4$ | $36$, $72$, $180$ | $T$ |
-| $T$ | system $T$ | $4$ | $180$ | $I$ |
-| $U$ | system $U$ | $5$ | $165$ | $T$ |
-| $O_1$, $O_2$ | $W(\mathcal O_1)$, $W(\mathcal O_2)$ | $2$ | $10$, $20$ | $D_3$ |
-| $O_3$ | $O_3$ | $2$ | $30$ | $T$ |
-| $P_1$, $P_2$, $P_3$ | $P(\pi D_5\pi^{-1})$, $P(A_5)$, $P(S_5)$ | $2$ | $10$, $10$, $40$ | $D_2$, $T$, $O$ |
+| Row | Group | $n$ | Lines | $H_a$ | $K_a$ |
+|:--|:--|:--|:--|:--|:--|
+| $Q$, $R$ | system $Q$, $R$ | $3$ | $63$, $315$ | $C_2$ | $D_3$, $I$ |
+| $S_1$, $S_2$, $S_3$ | system $S_1$, $S_2$, $S_3$ | $4$ | $36$, $72$, $180$ | $C_2$ | $T$ |
+| $T$ | system $T$ | $4$ | $180$ | $C_2$ | $I$ |
+| $U$ | system $U$ | $5$ | $165$ | $C_2$ | $T$ |
+| $O_1$, $O_2$ | $W(\mathcal O_1)$, $W(\mathcal O_2)$ | $2$ | $10$, $20$ | $C_3$ | $D_3$ |
+| $O_3$ | $O_3$ | $2$ | $30$ | $C_2$ | $T$ |
+| $P_1$, $P_2$, $P_3$ | $P(\pi D_5\pi^{-1})$, $P(A_5)$, $P(S_5)$ | $2$ | $10$, $10$, $40$ | $\langle j\rangle$, $D_2$, $C_2$ | $D_2$, $T$, $O$ |
 
-Here $\pi=(2\,4\,3)$; $O_1$ and $O_3$ are corrected, and $K_a$ is determined up to conjugacy.
+Here $\pi=(2\,4\,3)$; $O_1$ and $O_3$ are corrected, and $H_a$, $K_a$ are determined up to
+conjugacy. In rank at least three, $H_a=C_2$ holds for every root of every finite group that is
+primitive over $\mathbb C$.
 
 *Proof sketch.* The frames are explicit, and the lines are counted by representatives. An upper
 bound for $K_a$ comes from integrality (Hurwitz order, the order of $Q$, the Eisenstein lattice) or
 from the model; products of reflections give generators of a lower bound, and the root lines form
-one orbit, so $K_a$ is the same for all roots [cohen1980finite](@cite), Corollary 1.8.
+one orbit, so $K_a$ is the same for all roots [cohen1980finite](@cite), Corollary 1.8. In rank at
+least three every reflection has order two, so $H_a=C_2$; in rank two Cohen's reflections give
+$H\le H_a$, the model gives the upper bound, and for $O_1$, $O_2$ the lattice excludes $-1$.
 
 ```lean-decl
 SymplecticReflectionGroup.reflClosure_cohenS1
@@ -689,6 +694,12 @@ SymplecticReflectionGroup.unitStab_rSet_conj
 SymplecticReflectionGroup.unitStab_qSet_conj
 SymplecticReflectionGroup.OrderThree.unitStab_cohenO3
 SymplecticReflectionGroup.OrderThree.IsQFrame.unitStab_wGroup
+SymplecticReflectionGroup.reflStab_eq_cyclicQ_two
+SymplecticReflectionGroup.OrderThree.IsQFrame.reflStab_wGroup
+SymplecticReflectionGroup.OrderThree.reflStab_cohenP1
+SymplecticReflectionGroup.OrderThree.reflStab_cohenP2
+SymplecticReflectionGroup.OrderThree.reflStab_cohenP3
+SymplecticReflectionGroup.OrderThree.reflStab_cohenO3
 ```
 
 ```result
@@ -721,7 +732,7 @@ item: Table II (O₁)
 status: formalized with correction
 sort: 8
 
-Root lines of O₁: in a suitable frame the roots of the reflections of order 3 of O₁ are 𝒪₁; the corrected list has 10 lines, and K_a is conjugate to D₃ for every root.
+Root lines of O₁: in a suitable frame the roots of the reflections of order 3 of O₁ are 𝒪₁; the corrected list has 10 lines, and H_a, K_a are conjugate to C₃, D₃ for every root.
 ```
 
 ```result
@@ -730,7 +741,7 @@ item: Table II (O₂)
 status: formalized
 sort: 9
 
-Root lines of O₂: in the same frame the roots of O₂ are 𝒪₂, which has 20 lines; in rank 2 the roots of reflections of order 3 form 𝒪₁ or 𝒪₂; K_a is conjugate to D₃ for every root.
+Root lines of O₂: in the same frame the roots of O₂ are 𝒪₂, which has 20 lines; in rank 2 the roots of reflections of order 3 form 𝒪₁ or 𝒪₂; H_a, K_a are conjugate to C₃, D₃ for every root.
 ```
 
 ```correction
@@ -754,7 +765,7 @@ item: Table II (Q)
 status: formalized with changes
 sort: 9.1
 
-Root lines of Q: in a suitable frame their reflections generate the group of the coordinate system Q, there are 63 lines, and K = D₃.
+Root lines of Q: in a suitable frame their reflections generate the group of the coordinate system Q, there are 63 lines, H = C₂ and K = D₃.
 ```
 
 ```result
@@ -763,7 +774,7 @@ item: Table II (S₂)
 status: formalized with changes
 sort: 9.2
 
-Root lines of S₂: they are the lines of the coordinate system S₂, whose group they generate, there are 72 lines, and K = T.
+Root lines of S₂: they are the lines of the coordinate system S₂, whose group they generate, there are 72 lines, H = C₂ and K = T.
 ```
 
 ```result
@@ -772,7 +783,7 @@ item: Table II (S₃)
 status: formalized with changes
 sort: 9.3
 
-Root lines of S₃: they are the lines of the coordinate system S₃, whose group they generate, there are 180 lines, and K = T.
+Root lines of S₃: they are the lines of the coordinate system S₃, whose group they generate, there are 180 lines, H = C₂ and K = T.
 ```
 
 ```result
@@ -781,7 +792,7 @@ item: Table II (S₁)
 status: formalized with changes
 sort: 9.4
 
-Root lines of S₁: in a suitable frame their reflections generate the group of the coordinate system S₁, there are 36 lines, and K = T.
+Root lines of S₁: in a suitable frame their reflections generate the group of the coordinate system S₁, there are 36 lines, H = C₂ and K = T.
 ```
 
 ```result
@@ -790,7 +801,7 @@ item: Table II (U)
 status: formalized with changes
 sort: 9.5
 
-Root lines of U: in a suitable frame their reflections generate the group of the coordinate system U, there are 165 lines, and K = T.
+Root lines of U: in a suitable frame their reflections generate the group of the coordinate system U, there are 165 lines, H = C₂ and K = T.
 ```
 
 ```result
@@ -799,7 +810,7 @@ item: Table II (R)
 status: formalized with changes
 sort: 9.6
 
-Root lines of R: in a suitable frame their reflections generate the group of the coordinate system R, there are 315 lines, and K = I.
+Root lines of R: in a suitable frame their reflections generate the group of the coordinate system R, there are 315 lines, H = C₂ and K = I.
 ```
 
 ```result
@@ -808,7 +819,7 @@ item: Table II (T)
 status: formalized with changes
 sort: 9.7
 
-Root lines of T (with n = 4): in a suitable frame their reflections generate the group of the coordinate system T, there are 180 lines, and K = I.
+Root lines of T (with n = 4): in a suitable frame their reflections generate the group of the coordinate system T, there are 180 lines, H = C₂ and K = I.
 ```
 
 ```result
@@ -817,7 +828,7 @@ item: Table II (P₁)
 status: formalized
 sort: 9.71
 
-Root system P₁ with H = ⟨j⟩, K = D₂: in every quaternionic frame its reflections generate P(πD₅π⁻¹), it has 10 lines, and K_a is conjugate to D₂ for every root.
+Root system P₁ with H = ⟨j⟩, K = D₂: in every quaternionic frame its reflections generate P(πD₅π⁻¹), it has 10 lines, and H_a, K_a are conjugate to ⟨j⟩, D₂ for every root.
 ```
 
 ```result
@@ -826,7 +837,7 @@ item: Table II (P₂)
 status: formalized
 sort: 9.72
 
-Root system P₂ with H = D₂, K = T: in every quaternionic frame its reflections generate P(A₅), it has 10 lines, and K_a is conjugate to T for every root.
+Root system P₂ with H = D₂, K = T: in every quaternionic frame its reflections generate P(A₅), it has 10 lines, and H_a, K_a are conjugate to D₂, T for every root.
 ```
 
 ```result
@@ -835,7 +846,7 @@ item: Table II (P₃)
 status: formalized
 sort: 9.73
 
-Root system P₃ with H = C₂, K = O: in every quaternionic frame its reflections generate P(S₅), it has 40 lines, and K_a is conjugate to O for every root.
+Root system P₃ with H = C₂, K = O: in every quaternionic frame its reflections generate P(S₅), it has 40 lines, H_a = C₂, and K_a is conjugate to O for every root.
 ```
 
 ```result
@@ -844,7 +855,7 @@ item: Table II (O₃)
 status: formalized with correction
 sort: 9.74
 
-Root system O₃ with H = C₂, K = T and γᵐ in the second family: in every quaternionic frame its reflections generate O₃, it has 30 lines, and K_a is conjugate to T for every root.
+Root system O₃ with H = C₂, K = T and γᵐ in the second family: in every quaternionic frame its reflections generate O₃, it has 30 lines, H_a = C₂, and K_a is conjugate to T for every root.
 ```
 
 ```correction

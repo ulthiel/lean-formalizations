@@ -702,14 +702,11 @@ theorem exists_spm_pair {p q : Fin 5} (hpq : p ≠ q) {c₁ c₂ : ℝ} (h₁ : 
   · rw [spm_e5, h0]; rfl
   · rw [spm_e5, h1]; rfl
 
-/-- **`K` for the roots of `P₃`** [Coh80, Table II]: for every root `x` of `P₃` and every
-`v` with coordinates `x̄`, the group `K_v` is conjugate to `O`. -/
-theorem unitStab_cohenP3 {x : Fin 2 → ℍ} (hx : x ∈ cohenP3) {v : V} (hv : qcrd J a f v = cconj x) :
-    ∃ s : ℍˣ, (unitStab J (Subgroup.closure (cohenRefls J a f
-      (cohenSigma cohenP3 cohenO (cyclicQ 2)))) v).map
-        (MulAut.conj s).toMonoidHom = cohenO := by
-  rw [reflClosure_cohenP3 h hV]
-  obtain ⟨b, hb, ⟨c, hc, hbax⟩, hK⟩ := h.exists_unitStab_pModel_top_long hV
+/-- The roots of `P₃` lie in the line orbit of every unit vector with a long axis
+`±(e₀ + e₁)/√2`. -/
+theorem lineOrbit_cohenP3 {b : V} (hb : ‖b‖ = 1) {c : ℝ} (hc : c = 1 ∨ c = -1)
+    (hbax : axis (qcrd J a f b) = c • s2 • (e5 0 + e5 1)) {x : Fin 2 → ℍ} (hx : x ∈ cohenP3)
+    {v : V} (hv : qcrd J a f v = cconj x) : LineOrbit J (pModel h hV ⊤) b v ∧ v ≠ 0 := by
   have hL := isLong_of_mem hx
   have hN := nsq_ne_zero_of_isLong hL
   obtain ⟨p, q, hpq, c₁, c₂, h₁, h₂, hz⟩ := hL
@@ -724,12 +721,22 @@ theorem unitStab_cohenP3 {x : Fin 2 → ℍ} (hx : x ∈ cohenP3) {v : V} (hv : 
   have hv0 : v ≠ 0 := fun e => hN (by rw [← hn, e, norm_zero]; norm_num)
   have hax : axis (cconj x) = nsq (cconj x) • zax (cconj x) := by
     rw [zax, smul_smul, mul_inv_cancel₀ hN, one_smul]
-  have hO := h.lineOrbit_of_rho hV hb hg hg.1 (by
+  refine ⟨h.lineOrbit_of_rho hV hb hg hg.1 (by
     rw [hv, hr, hbax, hn, hax, hz, _root_.map_smul, _root_.map_smul, _root_.map_add, hA0, hA1]
     congr 1
     funext l
     simp only [Pi.smul_apply, Pi.add_apply, smul_eq_mul, s2]
-    linear_combination (-(Real.sqrt 2)⁻¹ * (c₁ * e5 p l + c₂ * e5 q l)) * hcc)
+    linear_combination (-(Real.sqrt 2)⁻¹ * (c₁ * e5 p l + c₂ * e5 q l)) * hcc), hv0⟩
+
+/-- **`K` for the roots of `P₃`** [Coh80, Table II]: for every root `x` of `P₃` and every
+`v` with coordinates `x̄`, the group `K_v` is conjugate to `O`. -/
+theorem unitStab_cohenP3 {x : Fin 2 → ℍ} (hx : x ∈ cohenP3) {v : V} (hv : qcrd J a f v = cconj x) :
+    ∃ s : ℍˣ, (unitStab J (Subgroup.closure (cohenRefls J a f
+      (cohenSigma cohenP3 cohenO (cyclicQ 2)))) v).map
+        (MulAut.conj s).toMonoidHom = cohenO := by
+  rw [reflClosure_cohenP3 h hV]
+  obtain ⟨b, hb, ⟨c, hc, hbax⟩, hK⟩ := h.exists_unitStab_pModel_top_long hV
+  obtain ⟨hO, hv0⟩ := lineOrbit_cohenP3 h hV hb hc hbax hx hv
   obtain ⟨n, hn'⟩ := hO.unitStab hv0
   exact exists_map_conj_eq (r := 1) hn' (by rw [hK]; ext; simp)
 
