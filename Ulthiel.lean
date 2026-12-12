@@ -195,6 +195,7 @@ public import Ulthiel.SymplecticReflectionGroup.CohenListPairs
 public import Ulthiel.SymplecticReflectionGroup.CohenSoundness
 public import Ulthiel.SymplecticReflectionGroup.CohenListComplex
 public import Ulthiel.SymplecticReflectionGroup.CohenList
+public import Ulthiel.SymplecticReflectionGroup.CohenGenerators
 public import Ulthiel.TensorCategory.BraidGroup
 public import Ulthiel.TensorCategory.Center
 public import Ulthiel.TensorCategory.CenterAbelian
