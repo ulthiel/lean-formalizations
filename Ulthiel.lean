@@ -209,6 +209,7 @@ public import Ulthiel.SymplecticReflectionGroup.CohenList
 public import Ulthiel.SymplecticReflectionGroup.CohenGenerators
 public import Ulthiel.SymplecticReflectionGroup.CohenGeneratorsE
 public import Ulthiel.SymplecticReflectionGroup.CohenGeneratorsP
+public import Ulthiel.SymplecticReflectionGroup.CohenGeneratorsPrimitive
 public import Ulthiel.TensorCategory.BraidGroup
 public import Ulthiel.TensorCategory.Center
 public import Ulthiel.TensorCategory.CenterAbelian
