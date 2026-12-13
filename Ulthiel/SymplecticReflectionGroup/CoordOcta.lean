@@ -216,26 +216,49 @@ theorem exists_conj_of_orth {β : Fin 4 → ℍ} (hβ : ∀ i, normSq (β i) = 1
 theorem x0v_one : x0v 1 = dv ![1, qI, qJ, qK] := by
   funext i; simp [x0v]
 
-variable {S : Set (Fin 4 → ℍ)} (hS : IsCoordSystem 4 S)
+/-- The closure properties of a set `S` of coordinate vectors used to show that the vectors
+`x₀ c̄` with `c` in the binary octahedral group lie in `S`: unit multiples, reflections,
+coordinate permutations and sign changes. -/
+structure IsOctaClosed (S : Set (Fin 4 → ℍ)) : Prop where
+  smul_mem : ∀ w ∈ S, ∀ q : ℍ, normSq q = 1 → (fun i => q * w i) ∈ S
+  refl_mem : ∀ a ∈ S, ∀ b ∈ S, (fun i => b i - 2 * cinner a b * a i) ∈ S
+  perm_mem : ∀ w ∈ S, ∀ σ : Equiv.Perm (Fin 4), (fun i => w (σ i)) ∈ S
+  pm_mem : ∀ β β' : Fin 4 → ℍ, dv β ∈ S → (∀ i, β' i = β i ∨ β' i = -β i) → dv β' ∈ S
+
+theorem IsCoordSystem.isOctaClosed {S : Set (Fin 4 → ℍ)} (hS : IsCoordSystem 4 S) :
+    IsOctaClosed S :=
+  ⟨hS.smul_mem, hS.refl_mem, fun _ hw σ => hS.perm_mem hw σ, fun _ _ h hs => hS.dv_mem_of_pm h hs⟩
+
+section OctaClosed
+
+variable {S : Set (Fin 4 → ℍ)} (hS : IsOctaClosed S)
 include hS
 
+theorem IsOctaClosed.smul_mem_iff {w : Fin 4 → ℍ} {q : ℍ} (hq : normSq q = 1) :
+    (fun i => q * w i) ∈ S ↔ w ∈ S := by
+  refine ⟨fun h => ?_, fun h => hS.smul_mem _ h q hq⟩
+  convert hS.smul_mem _ h (star q) (by rw [normSq_star, hq]) using 1
+  funext i; rw [← mul_assoc, star_mul_self, hq, coe_one, one_mul]
+
+theorem IsOctaClosed.dv_mem_of_pm {β β' : Fin 4 → ℍ} (h : dv β ∈ S)
+    (hs : ∀ i, β' i = β i ∨ β' i = -β i) : dv β' ∈ S := hS.pm_mem β β' h hs
+
+theorem IsOctaClosed.perm_mem' {w : Fin 4 → ℍ} (hw : w ∈ S) (σ : Equiv.Perm (Fin 4)) :
+    (fun i => w (σ i)) ∈ S := hS.perm_mem w hw σ
+
+
 /-- `C` is closed under the reflection in its elements. -/
-theorem IsCoordSystem.x0v_refl {c g : ℍ} (hc : x0v c ∈ S) (hg : x0v g ∈ S) :
+theorem IsOctaClosed.x0v_refl {c g : ℍ} (hc : x0v c ∈ S) (hg : x0v g ∈ S) :
     x0v (c - (2 * (star c * g).re : ℝ) • g) ∈ S := by
   have := hS.refl_mem _ hg _ hc
   rwa [cinner_x0v, x0v_sub] at this
 
-theorem IsCoordSystem.x0v_angle {c g : ℍ} (hc : x0v c ∈ S) (hg : x0v g ∈ S) :
-    IsAngle ((star c * g).re ^ 2) := by
-  have := hS.angle _ hg _ hc
-  rwa [cinner_x0v, normSq_coe] at this
-
-theorem IsCoordSystem.x0v_neg {c : ℍ} (hc : x0v c ∈ S) : x0v (-c) ∈ S := by
+theorem IsOctaClosed.x0v_neg {c : ℍ} (hc : x0v c ∈ S) : x0v (-c) ∈ S := by
   convert hS.smul_mem _ hc (-1) (by simp) using 1
   funext i; simp [x0v]
 
 /-- `x₀ d̄ ∈ S` iff `(d eₗ d̄)ₗ / 2 ∈ S`. -/
-theorem IsCoordSystem.x0v_mem_iff {d : ℍ} (hd : normSq d = 1) :
+theorem IsOctaClosed.x0v_mem_iff {d : ℍ} (hd : normSq d = 1) :
     x0v d ∈ S ↔ dv (fun l => d * ![1, qI, qJ, qK] l * star d) ∈ S := by
   rw [← hS.smul_mem_iff hd]
   have e : (fun i => d * x0v d i) = dv (fun l => d * ![1, qI, qJ, qK] l * star d) := by
@@ -248,13 +271,13 @@ section explicit
 variable (hx0 : dv ![1, qI, qJ, qK] ∈ S)
 include hx0
 
-theorem IsCoordSystem.x0_signed {σ : Equiv.Perm (Fin 4)} {β : Fin 4 → ℍ}
+theorem IsOctaClosed.x0_signed {σ : Equiv.Perm (Fin 4)} {β : Fin 4 → ℍ}
     (hβ : ∀ i, β i = ![1, qI, qJ, qK] (σ i) ∨ β i = -![1, qI, qJ, qK] (σ i)) : dv β ∈ S :=
-  hS.dv_mem_of_pm (hS.perm_mem hx0 σ) hβ
+  hS.dv_mem_of_pm (hS.perm_mem' hx0 σ) hβ
 
 /-- `(1 + i)/√2 ∈ C`: after left multiplication by `(1 + i)/√2`, the vector `x₀ d̄` is a signed
 permutation of `x₀`. The same holds for `j`, `k` and `(1 + i + j + k)/2`. -/
-theorem IsCoordSystem.x0v_dI : x0v (isq * (1 + qI)) ∈ S := by
+theorem IsOctaClosed.x0v_dI : x0v (isq * (1 + qI)) ∈ S := by
   rw [hS.x0v_mem_iff (normSq_isq_one_add ⟨by simp [qI], by simp [normSq_def', qI]⟩)]
   refine hS.x0_signed hx0 (σ := Equiv.swap 2 3) fun l => ?_
   have h2 := inv_sqrt_two_sq
@@ -262,7 +285,7 @@ theorem IsCoordSystem.x0v_dI : x0v (isq * (1 + qI)) ∈ S := by
   fin_cases l <;> simp [Equiv.swap_apply_def, Quaternion.ext_iff, qI, qJ, qK] <;>
     first | (left; nlinarith [h2]) | (right; nlinarith [h2])
 
-theorem IsCoordSystem.x0v_dJ : x0v (isq * (1 + qJ)) ∈ S := by
+theorem IsOctaClosed.x0v_dJ : x0v (isq * (1 + qJ)) ∈ S := by
   rw [hS.x0v_mem_iff (normSq_isq_one_add ⟨by simp [qJ], by simp [normSq_def', qJ]⟩)]
   refine hS.x0_signed hx0 (σ := Equiv.swap 1 3) fun l => ?_
   have h2 := inv_sqrt_two_sq
@@ -270,7 +293,7 @@ theorem IsCoordSystem.x0v_dJ : x0v (isq * (1 + qJ)) ∈ S := by
   fin_cases l <;> simp [Equiv.swap_apply_def, Quaternion.ext_iff, qI, qJ, qK] <;>
     first | (left; nlinarith [h2]) | (right; nlinarith [h2])
 
-theorem IsCoordSystem.x0v_dK : x0v (isq * (1 + qK)) ∈ S := by
+theorem IsOctaClosed.x0v_dK : x0v (isq * (1 + qK)) ∈ S := by
   rw [hS.x0v_mem_iff (normSq_isq_one_add ⟨by simp [qK], by simp [normSq_def', qK]⟩)]
   refine hS.x0_signed hx0 (σ := Equiv.swap 1 2) fun l => ?_
   have h2 := inv_sqrt_two_sq
@@ -278,7 +301,7 @@ theorem IsCoordSystem.x0v_dK : x0v (isq * (1 + qK)) ∈ S := by
   fin_cases l <;> simp [Equiv.swap_apply_def, Quaternion.ext_iff, qI, qJ, qK] <;>
     first | (left; nlinarith [h2]) | (right; nlinarith [h2])
 
-theorem IsCoordSystem.x0v_dH : x0v (((1 / 2 : ℝ) : ℍ) * (1 + qI + qJ + qK)) ∈ S := by
+theorem IsOctaClosed.x0v_dH : x0v (((1 / 2 : ℝ) : ℍ) * (1 + qI + qJ + qK)) ∈ S := by
   rw [hS.x0v_mem_iff (by rw [map_mul, normSq_coe]; simp [normSq_def', qI, qJ, qK]; norm_num)]
   refine hS.x0_signed hx0 (σ := Equiv.swap 1 2 * Equiv.swap 2 3) fun l => ?_
   simp only [coe_mul_eq_smul, smul_mul_assoc]
@@ -286,14 +309,14 @@ theorem IsCoordSystem.x0v_dH : x0v (((1 / 2 : ℝ) : ℍ) * (1 + qI + qJ + qK)) 
 
 omit hx0 in
 /-- The reflection of `1` in `(1 + e)/√2` is `-e`. -/
-theorem IsCoordSystem.x0v_neg_of {e : ℍ} (he0 : e.re = 0) (h1 : x0v 1 ∈ S)
+theorem IsOctaClosed.x0v_neg_of {e : ℍ} (he0 : e.re = 0) (h1 : x0v 1 ∈ S)
     (he : x0v (isq * (1 + e)) ∈ S) : x0v (-e) ∈ S := by
   convert hS.x0v_refl h1 he using 2
   have h2 : (Real.sqrt 2)⁻¹ ^ 2 = 1 / 2 := by rw [inv_pow, Real.sq_sqrt (by norm_num)]; norm_num
   simp only [isq, coe_mul_eq_smul, star_one, one_mul]
   ext <;> simp [he0] <;> ring_nf <;> simp only [h2] <;> ring
 
-theorem IsCoordSystem.x0v_qbasis (a : Fin 4) : x0v (qbasis a) ∈ S := by
+theorem IsOctaClosed.x0v_qbasis (a : Fin 4) : x0v (qbasis a) ∈ S := by
   have h1 : x0v 1 ∈ S := by rw [x0v_one]; exact hx0
   fin_cases a
   · simpa [qbasis] using h1
@@ -301,12 +324,12 @@ theorem IsCoordSystem.x0v_qbasis (a : Fin 4) : x0v (qbasis a) ∈ S := by
   · simpa [qbasis] using hS.x0v_neg (hS.x0v_neg_of (by simp [qJ]) h1 (hS.x0v_dJ hx0))
   · simpa [qbasis] using hS.x0v_neg (hS.x0v_neg_of (by simp [qK]) h1 (hS.x0v_dK hx0))
 
-theorem IsCoordSystem.x0v_flip {c : ℍ} (hc : x0v c ∈ S) (a : Fin 4) :
+theorem IsOctaClosed.x0v_flip {c : ℍ} (hc : x0v c ∈ S) (a : Fin 4) :
     x0v (c - (2 * qcomp c a : ℝ) • qbasis a) ∈ S := by
   have := hS.x0v_refl hc (hS.x0v_qbasis hx0 a)
   rwa [re_star_mul_qbasis] at this
 
-theorem IsCoordSystem.x0v_adjust {c : ℍ} (hc : x0v c ∈ S) (a : Fin 4) {s : ℝ}
+theorem IsOctaClosed.x0v_adjust {c : ℍ} (hc : x0v c ∈ S) (a : Fin 4) {s : ℝ}
     (hs : s = qcomp c a ∨ s = -qcomp c a) :
     ∃ d, x0v d ∈ S ∧ qcomp d a = s ∧ ∀ b, b ≠ a → qcomp d b = qcomp c b := by
   rcases hs with rfl | rfl
@@ -315,7 +338,7 @@ theorem IsCoordSystem.x0v_adjust {c : ℍ} (hc : x0v c ∈ S) (a : Fin 4) {s : �
     rw [qcomp_flip]; simp [hb]
 
 /-- Sign changes of the coordinates of elements of `C` stay in `C`. -/
-theorem IsCoordSystem.x0v_pm {c c' : ℍ} (hc : x0v c ∈ S)
+theorem IsOctaClosed.x0v_pm {c c' : ℍ} (hc : x0v c ∈ S)
     (h : ∀ a, qcomp c' a = qcomp c a ∨ qcomp c' a = -qcomp c a) : x0v c' ∈ S := by
   obtain ⟨d0, h0, e0, f0⟩ := hS.x0v_adjust hx0 hc 0 (h 0)
   obtain ⟨d1, h1, e1, f1⟩ := hS.x0v_adjust hx0 h0 1 (by rw [f0 1 (by decide)]; exact h 1)
@@ -336,7 +359,7 @@ theorem IsCoordSystem.x0v_pm {c c' : ℍ} (hc : x0v c ∈ S)
     rw [e3]
 
 omit hx0 in
-theorem IsCoordSystem.x0v_pair_of {e f : ℍ} (he : x0v (isq * (1 + e)) ∈ S)
+theorem IsOctaClosed.x0v_pair_of {e f : ℍ} (he : x0v (isq * (1 + e)) ∈ S)
     (hf : x0v (isq * (1 + f)) ∈ S) (he0 : e.re = 0) (hf0 : f.re = 0) (hef : (star f * e).re = 0)
     {g : ℍ} (hg : ∀ a, qcomp g a = qcomp (isq * (f - e)) a ∨ qcomp g a = -qcomp (isq * (f - e)) a)
     (hx0 : dv ![1, qI, qJ, qK] ∈ S) : x0v g ∈ S := by
@@ -359,7 +382,7 @@ theorem IsCoordSystem.x0v_pair_of {e f : ℍ} (he : x0v (isq * (1 + e)) ∈ S)
   rw [e1] at hr
   exact hS.x0v_pm hx0 hr hg
 
-theorem IsCoordSystem.x0v_pairgen {a b : Fin 4} (hab : a ≠ b) : x0v (pairgen a b) ∈ S := by
+theorem IsOctaClosed.x0v_pairgen {a b : Fin 4} (hab : a ≠ b) : x0v (pairgen a b) ∈ S := by
   have h1 := hS.x0v_dI hx0
   have h2 := hS.x0v_dJ hx0
   have h3 := hS.x0v_dK hx0
@@ -386,12 +409,12 @@ theorem IsCoordSystem.x0v_pairgen {a b : Fin 4} (hab : a ≠ b) : x0v (pairgen a
   · exact key a b h
   · rw [hsym]; exact key b a h
 
-theorem IsCoordSystem.x0v_sq {c g : ℍ} (hg : x0v g ∈ S) (h : ∀ e, qcomp c e ^ 2 = qcomp g e ^ 2) :
+theorem IsOctaClosed.x0v_sq {c g : ℍ} (hg : x0v g ∈ S) (h : ∀ e, qcomp c e ^ 2 = qcomp g e ^ 2) :
     x0v c ∈ S :=
   hS.x0v_pm hx0 hg fun e => sq_eq_sq_iff_eq_or_eq_neg.mp (h e)
 
 /-- **The binary octahedral group lies in `C`.** -/
-theorem IsCoordSystem.x0v_octa {c : ℍ} (hc : c ∈ octa) : x0v c ∈ S := by
+theorem IsOctaClosed.x0v_octa {c : ℍ} (hc : c ∈ octa) : x0v c ∈ S := by
   have h2 : (Real.sqrt 2)⁻¹ ^ 2 = 1 / 2 := by rw [inv_pow, Real.sq_sqrt (by norm_num)]; norm_num
   rcases hc with ⟨a, ha⟩ | ⟨a, b, hab, ha⟩ | ha
   · refine hS.x0v_sq hx0 (hS.x0v_qbasis hx0 a) fun e => ?_
@@ -406,6 +429,23 @@ theorem IsCoordSystem.x0v_octa {c : ℍ} (hc : c ∈ octa) : x0v c ∈ S := by
     simp only [coe_mul_eq_smul]
     fin_cases e <;> simp [qcomp, qI, qJ, qK] <;> norm_num
 
+end explicit
+
+end OctaClosed
+
+variable {S : Set (Fin 4 → ℍ)} (hS : IsCoordSystem 4 S)
+include hS
+
+theorem IsCoordSystem.x0v_angle {c g : ℍ} (hc : x0v c ∈ S) (hg : x0v g ∈ S) :
+    IsAngle ((star c * g).re ^ 2) := by
+  have := hS.angle _ hg _ hc
+  rwa [cinner_x0v, normSq_coe] at this
+
+section explicit
+
+variable (hx0 : dv ![1, qI, qJ, qK] ∈ S)
+include hx0
+
 /-- **`C` lies in the binary octahedral group.** -/
 theorem IsCoordSystem.octa_of_x0v {c : ℍ} (hc : x0v c ∈ S) : c ∈ octa := by
   have h2 : (Real.sqrt 2)⁻¹ ^ 2 = 1 / 2 := by rw [inv_pow, Real.sq_sqrt (by norm_num)]; norm_num
@@ -415,9 +455,9 @@ theorem IsCoordSystem.octa_of_x0v {c : ℍ} (hc : x0v c ∈ S) : c ∈ octa := b
     simp [normSq_def', qI, qJ, qK] at this
     rw [normSq_def']; norm_num at this; linarith
   refine mem_octa hn (fun a => ?_) (fun a b hab => ?_)
-  · have := hS.x0v_angle hc (hS.x0v_qbasis hx0 a)
+  · have := hS.x0v_angle hc (hS.isOctaClosed.x0v_qbasis hx0 a)
     rwa [re_star_mul_qbasis] at this
-  · have := hS.x0v_angle hc (hS.x0v_pairgen hx0 hab)
+  · have := hS.x0v_angle hc (hS.isOctaClosed.x0v_pairgen hx0 hab)
     rw [re_star_mul_pairgen, mul_pow, h2] at this
     convert this using 1; ring
 
@@ -425,7 +465,7 @@ theorem IsCoordSystem.octa_of_x0v {c : ℍ} (hc : x0v c ∈ S) : c ∈ octa := b
 `(1, -1, 1, 1)/2`. -/
 theorem IsCoordSystem.par_mem : dv ![1, -1, 1, 1] ∈ S := by
   have hz : dv ![1, qJ, -qK, qI] ∈ S :=
-    hS.x0_signed hx0 (σ := Equiv.swap 1 2 * Equiv.swap 2 3) fun l => by
+    hS.isOctaClosed.x0_signed hx0 (σ := Equiv.swap 1 2 * Equiv.swap 2 3) fun l => by
       fin_cases l <;> simp [Equiv.swap_apply_def]
   have hr := hS.refl_mem _ hx0 _ hz
   set q : ℍ := ((1 / 2 : ℝ) : ℍ) * (1 + qI - qJ - qK)
@@ -445,8 +485,8 @@ theorem IsCoordSystem.orth_mem_iff {c : ℍ} (hc : normSq c = 1) {β : Fin 4 →
       rcases hβ l with h' | h'
       · left; exact h'.symm
       · right; rw [h', neg_neg]; rfl⟩
-  rw [← e, ← hS.x0v_mem_iff hc]
-  exact ⟨hS.octa_of_x0v hx0, hS.x0v_octa hx0⟩
+  rw [← e, ← hS.isOctaClosed.x0v_mem_iff hc]
+  exact ⟨hS.octa_of_x0v hx0, hS.isOctaClosed.x0v_octa hx0⟩
 
 end explicit
 
