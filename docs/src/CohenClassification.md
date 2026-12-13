@@ -74,17 +74,20 @@ $\rho=(1+\sqrt5)/2$, $\sigma=1-\rho$; these are the finite subgroups up to conju
 
 A group *has type* $\tau$ for one of the following $\tau$ if it is the group of $\tau$ with respect
 to some quaternionic frame (for $E(H)$, some Lagrangian plane with orthonormal basis). The last
-column names the box of the [figure of the proof](#Overview-of-the-proof) in which the groups of
-the family arise.
+column gives the label of the box of the [figure of the proof](#Overview-of-the-proof) in which
+the groups arise.
 
-| Family | Parameters | Conditions | Rank | Part of the proof |
-|:-------|:-----------|:-----------|:-----|:------------------|
-| 1. $G_n(K,H)$ | $n$, a pair $(K,H)$ | see below | $n$ | complex ($K$ cyclic), rank 1, rank 2, rank $n\ge3$ |
-| 2. $G_m(a,b,r)$ | $m,a,b,r$ | $m\ge2$, $1\le a\le b$, $a,b\mid m$, $\gcd(a,b)=1$, $(a,b)\ne(1,1)$; $r=2ab$, or $r=ab$ with $ab$ odd; $(b,r)\ne(m,2m)$, $(a,m,r)\ne(2,2b,2m)$ | 2 | rank 2 |
-| 3. sporadic | one of six | $G(T,C_2,c_{o_0})$, $G(O,C_2,1)$, $G(O,D_2,1)$, $G(I,C_1,\alpha_I)$, $G(I,C_2,1)$, $G(I,C_2,\alpha_I)$ | 2 | rank 2 |
-| 4. $E(H)$ | $M\in\{A_4,S_4,A_5\}$, $\chi$, $d$ | $A_4$: $3\mid d$; $S_4$, $\chi=1$: $2\mid d$; $S_4$, $\chi\ne1$: $4\nmid d$; $A_5$: $2$, $3$ or $5\mid d$; always $d\ne1$, and $d\ne2$ if $\chi=1$ | 2 | imprimitive over $\mathbb C$ |
-| 5. $H_{\mathbb H}$ | a Shephard–Todd type | $G_4,\dots,G_{37}$, or $W(A_n)\cong S_{n+1}$ with $n\ge4$ | that of $H$ | complex |
-| 6. Table II | one of thirteen | $W(\mathcal O_1)$, $W(\mathcal O_2)$, $O_3$, $P_1$, $P_2$, $P_3$; $Q$, $R$; $S_1$, $S_2$, $S_3$, $T$; $U$ | 2; 3; 4; 5 | primitive over $\mathbb C$ |
+| Family | Parameters | Conditions | Rank | Box |
+|:-------|:-----------|:-----------|:-----|:----|
+| 1. $G_n(K,H)$ | $K=C_m$, $H=C_{m/p}$ | see below | $n$ | Complex |
+| | $K$ not cyclic, $n=1$ | $H=K$ | 1 | Rank 1 |
+| | $K$ not cyclic, $n=2$ | see below | 2 | Rank 2 |
+| | $K$ not cyclic, $n\ge3$ | see below | $n$ | Rank n ≥ 3 |
+| 2. $G_m(a,b,r)$ | $m,a,b,r$ | $m\ge2$, $1\le a\le b$, $a,b\mid m$, $\gcd(a,b)=1$, $(a,b)\ne(1,1)$; $r=2ab$, or $r=ab$ with $ab$ odd; $(b,r)\ne(m,2m)$, $(a,m,r)\ne(2,2b,2m)$ | 2 | Rank 2 |
+| 3. sporadic | one of six | $G(T,C_2,c_{o_0})$, $G(O,C_2,1)$, $G(O,D_2,1)$, $G(I,C_1,\alpha_I)$, $G(I,C_2,1)$, $G(I,C_2,\alpha_I)$ | 2 | Rank 2 |
+| 4. $E(H)$ | $M\in\{A_4,S_4,A_5\}$, $\chi$, $d$ | $A_4$: $3\mid d$; $S_4$, $\chi=1$: $2\mid d$; $S_4$, $\chi\ne1$: $4\nmid d$; $A_5$: $2$, $3$ or $5\mid d$; always $d\ne1$, and $d\ne2$ if $\chi=1$ | 2 | Imprimitive over ℂ |
+| 5. $H_{\mathbb H}$ | a Shephard–Todd type | $G_4,\dots,G_{37}$, or $W(A_n)\cong S_{n+1}$ with $n\ge4$ | that of $H$ | Complex |
+| 6. Table II | one of thirteen | $W(\mathcal O_1)$, $W(\mathcal O_2)$, $O_3$, $P_1$, $P_2$, $P_3$; $Q$, $R$; $S_1$, $S_2$, $S_3$, $T$; $U$ | 2; 3; 4; 5 | Primitive over ℂ |
 
 In family 1 the pair $(K,H)$ is one of $(C_m,C_{m/p})$ with $p\mid m$; $(D_m,C_m)$,
 $(D_m,C_{2m})$ with $m\ne2$, $(D_m,D_{m/2})$ with $m$ even, $(D_m,D_m)$, where $m\ge2$;
