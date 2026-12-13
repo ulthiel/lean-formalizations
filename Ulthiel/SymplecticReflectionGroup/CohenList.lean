@@ -792,8 +792,8 @@ theorem mono_cases {n : ℕ} {κ : QPair} (hτ : (mono n κ).Valid) (hp : ¬ (n 
     have h1 := hτ.2.1
     have : n ≠ 2 := fun h => hp ⟨h, hc⟩
     by_cases hn : n = 1
-    · exact Or.inr (Or.inl ⟨hn, hc, by rw [if_pos hn]⟩)
-    · exact Or.inr (Or.inr ⟨by omega, hc, by rw [if_neg hn, if_neg this]⟩)
+    · exact Or.inr (Or.inl ⟨hn, hc, by rw [ite_eq_left hn]⟩)
+    · exact Or.inr (Or.inr ⟨by omega, hc, by rw [ite_eq_right hn, ite_eq_right this]⟩)
   · cases κ with
     | cyc m p =>
       refine Or.inl ⟨m, p, rfl, ?_⟩
@@ -827,11 +827,11 @@ theorem toCohen_inj {τ τ' : QRType} (hτ : τ.Valid) (hτ' : τ'.Valid) (hr : 
     · subst hr
       by_cases hn : n = 1
       · subst hn
-        simp only [if_true, STClass.cyclic.injEq] at h
+        simp only [ite_true, STClass.cyclic.injEq] at h
         obtain rfl : p = 1 := hτ.2.2.1 rfl
         obtain rfl : p' = 1 := hτ'.2.2.1 rfl
         rw [h]
-      · simp only [if_neg hn, STClass.monomial.injEq] at h
+      · simp only [ite_eq_right hn, STClass.monomial.injEq] at h
         obtain ⟨rfl, rfl, -⟩ := h
         rfl
     · obtain ⟨r, hK⟩ := h
@@ -1041,7 +1041,7 @@ theorem IsCohenOf.exists_qrType [FiniteDimensional ℂ V] {G : Subgroup (V ≃�
     have hfull := QPair.isFull_of_H_eq_K hκ hc (hH.symm.trans hK)
     refine ⟨.mono 1 κ, ⟨hκ, le_rfl, fun _ => hfull, fun h => absurd h (by omega),
       fun h => absurd h.1 (by omega)⟩, ?_, h.1⟩
-    rw [QRType.toCohen_mono hc, if_pos rfl]
+    rw [QRType.toCohen_mono hc, ite_eq_left rfl]
     exact ⟨r, hK⟩
   | monomial n K H =>
     obtain ⟨hn, hfin, hHK, hKH, hnc⟩ := hσ
@@ -1051,7 +1051,7 @@ theorem IsCohenOf.exists_qrType [FiniteDimensional ℂ V] {G : Subgroup (V ≃�
     refine ⟨.mono n κ, ⟨hκ, by omega, fun h => absurd h (by omega),
       fun _ h => by rw [h] at hc; exact hc, fun h => absurd h.1 (by omega)⟩, ?_,
       finrank_of_isFrame he⟩
-    rw [QRType.toCohen_mono hc, if_neg (by omega), if_neg (by omega)]
+    rw [QRType.toCohen_mono hc, ite_eq_right (by omega), ite_eq_right (by omega)]
     exact ⟨rfl, r, hK, hH⟩
   | pairs B =>
     obtain ⟨τ, hτ, hp, rfl⟩ := QRType.exists_pairType hσ
@@ -1153,7 +1153,7 @@ theorem exists_conj_model {n : ℕ} {G : Subgroup (QSpace n ≃ₗᵢ[ℂ] QSpac
       (hn ▸ τ.model).map (MulAut.conj w).toMonoidHom = G := by
   have hn : τ.rank = n := by have := h.1; rw [finrank_qspace] at this; omega
   subst hn
-  haveI : Fact τ.Valid := ⟨hτ⟩
+  have : Fact τ.Valid := ⟨hτ⟩
   exact ⟨rfl, ((cohen_compact (J := stdJ τ.rank)).2.2 _ _ τ τ hτ hτ (model_spec hτ).1 h).mpr rfl⟩
 
 end QRType
