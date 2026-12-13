@@ -618,7 +618,7 @@ theorem wMatrix_semiConj (g : EuclideanSpace ℂ (Fin n) ≃ₗᵢ[ℂ] Euclidea
   have hs : (eucToW n).symm ((isFrame_stdFrame n).spanBasis j) = EuclideanSpace.single j 1 := by
     rw [eucToW, LinearIsometryEquiv.symm_symm]
     exact (isFrame_stdFrame n).spanBasis.repr_self j
-  rw [wMatrix, semiConj_apply, hj, eucToW_apply_inl, eucMatrix_apply, hs]
+  rw [wMatrix_apply, semiConj_apply, hj, eucToW_apply_inl, eucMatrix_apply, hs]
 
 /-- The upper left block of a unitary block diagonal matrix is unitary. -/
 theorem mem_unitaryGroup_of_fromBlocks {m : Type*} [Fintype m] [DecidableEq m]

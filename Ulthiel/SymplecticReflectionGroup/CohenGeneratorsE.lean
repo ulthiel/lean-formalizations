@@ -390,13 +390,6 @@ noncomputable def eReflMats (t n : ℕ) (tw : Bool) :
     Set (Matrix (Fin 2 ⊕ Fin 2) (Fin 2 ⊕ Fin 2) ℂ) :=
   {M | ∃ A ∈ eGenMats t n tw, M = fromBlocks A 0 0 (A.map star)} ∪ {swapMatrix, scalSwap n}
 
-theorem wMatrix_mul {n : ℕ} (h h' : stdW n ≃ₗᵢ[ℂ] stdW n) :
-    wMatrix (h * h') = wMatrix h * wMatrix h' := by
-  have := eucMatrix_extend (h * h')
-  rw [extend_mul, eucMatrix_mul, eucMatrix_extend, eucMatrix_extend, fromBlocks_multiply] at this
-  have := congrArg toBlocks₁₁ this
-  simpa using this.symm
-
 /-- The matrix of a map given in coordinates of the standard basis of `stdW 2`. -/
 theorem wMatrix_of_apply {h : stdW 2 ≃ₗᵢ[ℂ] stdW 2} {M : Matrix (Fin 2) (Fin 2) ℂ}
     (hM : ∀ p q : ℂ, h (p • (isFrame_stdFrame 2).spanBasis 0 + q • (isFrame_stdFrame 2).spanBasis 1)
@@ -411,7 +404,7 @@ theorem wMatrix_of_apply {h : stdW 2 ≃ₗᵢ[ℂ] stdW 2} {M : Matrix (Fin 2) 
   have h1 : (isFrame_stdFrame 2).spanBasis 1 = (0 : ℂ) • (isFrame_stdFrame 2).spanBasis 0 +
       (1 : ℂ) • (isFrame_stdFrame 2).spanBasis 1 := by simp
   ext i j
-  fin_cases i <;> fin_cases j <;> simp only [Fin.zero_eta, Fin.mk_one, Fin.isValue, wMatrix, hF]
+  fin_cases i <;> fin_cases j <;> simp only [Fin.zero_eta, Fin.mk_one, Fin.isValue, wMatrix_apply, hF]
   · rw [h0, hM]; simp [(isFrame_stdFrame 2).coe_spanBasis, stdFrame]
   · rw [h1, hM]; simp [(isFrame_stdFrame 2).coe_spanBasis, stdFrame]
   · rw [h0, hM]; simp [(isFrame_stdFrame 2).coe_spanBasis, stdFrame]

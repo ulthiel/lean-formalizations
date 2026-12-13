@@ -423,36 +423,21 @@ theorem pairGroup_congr {e₁ e₂ : V} {A A' : Subgroup (ℍˣ × ℍˣ)} {hA :
     pairGroup J e₁ e₂ A hA = pairGroup J e₁ e₂ A' hA' := by
   subst h; rfl
 
-/-- **Imprimitive symplectic reflection groups of rank two** [Coh80, Theorem 2.2]. A
-symplectically irreducible symplectic reflection group with a system of imprimitivity of two
-quaternionic lines is `G(K, H, α)` with respect to a quaternionic frame `e₁, e₂` of unit vectors in
-the two lines, for a finite group `K` of unit quaternions, a normal subgroup `H` of `K` and an
-automorphism `α` of `K / H` of order at most `2` such that `L_α` generates `K`. -/
-theorem eq_cohenGroup [Fintype 𝒲] (hG : IsSymplecticReflectionGroup J G)
-    (hirr : IsSymplecticallyIrreducible J (linMaps (G : Set (V ≃ₗᵢ[ℂ] V))))
-    (h𝒲 : IsSystemOfImprimitivity (linMaps (G : Set (V ≃ₗᵢ[ℂ] V))) 𝒲)
-    (h𝒲J : ∀ W ∈ 𝒲, J.IsStable W) (hn : Fintype.card 𝒲 = 2) :
-    ∃ (e₁ e₂ : V) (K H : Subgroup ℍˣ) (_ : (H.subgroupOf K).Normal)
-      (α : K ⧸ H.subgroupOf K →* K ⧸ H.subgroupOf K) (hα : ∀ q, α (α q) = q),
-      J.IsFrame ![e₁, e₂] ∧ Finite K ∧ H ≤ K ∧ Subgroup.closure (reflSystem K H α) = ⊤ ∧
-      G = cohenGroup J K H e₁ e₂ α hα := by
+omit [FiniteDimensional ℂ V] in
+/-- **Every swap-invariant group of pairs is Cohen's `(K, H, α)`.** For a subgroup `A` of
+`ℍˣ × ℍˣ` invariant under exchanging the factors, let `K` be its first projection and `H` the set
+of `h` with `(h, 1) ∈ A`. Then `H ⊴ K`, and `A = {(x, y) : y H = α (x H)}` for an automorphism
+`α` of `K / H` of order at most `2`. -/
+theorem exists_cohenPairs_eq (A : Subgroup (ℍˣ × ℍˣ)) (hA : ∀ p ∈ A, p.swap ∈ A) :
+    ∃ (H : Subgroup ℍˣ) (_ : (H.subgroupOf (A.map (MonoidHom.fst ℍˣ ℍˣ))).Normal)
+      (α : A.map (MonoidHom.fst ℍˣ ℍˣ) ⧸ H.subgroupOf (A.map (MonoidHom.fst ℍˣ ℍˣ)) →*
+        A.map (MonoidHom.fst ℍˣ ℍˣ) ⧸ H.subgroupOf (A.map (MonoidHom.fst ℍˣ ℍˣ)))
+      (_ : ∀ q, α (α q) = q),
+      H ≤ A.map (MonoidHom.fst ℍˣ ℍˣ) ∧ (∀ h, h ∈ H ↔ (h, 1) ∈ A) ∧
+        cohenPairs (A.map (MonoidHom.fst ℍˣ ℍˣ)) H α = A := by
   classical
-  obtain ⟨e, W₁, W₂, A, hA, h12, he, hspan, hW, hreal, hGA⟩ := eq_pairGroup hG hirr h𝒲 h𝒲J hn
-  set e₁ := e W₁
-  set e₂ := e W₂
-  have hfr : J.IsFrame ![e₁, e₂] := by
-    have hbij : Function.Bijective ![W₁, W₂] := by
-      refine ⟨fun a b h => ?_, fun U => ?_⟩
-      · fin_cases a <;> fin_cases b <;> simp at h ⊢ <;> first | exact h12 h | exact h12 h.symm
-      · rcases hW U with rfl | rfl
-        · exact ⟨0, rfl⟩
-        · exact ⟨1, rfl⟩
-    have := he.comp_equiv (Equiv.ofBijective _ hbij)
-    convert this using 1
-    funext k; fin_cases k <;> rfl
-  -- Facts about `A`.
   have hswap : ∀ {x y : ℍˣ}, (x, y) ∈ A → (y, x) ∈ A := fun h => hA _ h
-  let K : Subgroup ℍˣ := A.map (MonoidHom.fst ℍˣ ℍˣ)
+  set K : Subgroup ℍˣ := A.map (MonoidHom.fst ℍˣ ℍˣ)
   let H : Subgroup ℍˣ :=
     { carrier := {h | (h, 1) ∈ A}
       one_mem' := A.one_mem
@@ -482,7 +467,6 @@ theorem eq_cohenGroup [Fintype 𝒲] (hG : IsSymplecticReflectionGroup J G)
     have := A.mul_mem (A.mul_mem hy hh) (A.inv_mem hy)
     rw [hpair_inv, hpair_mul, hpair_mul, mul_one, mul_inv_cancel] at this
     exact this
-  -- The map `α`.
   have hchoose : ∀ x : K, ∃ y : K, ((x : ℍˣ), (y : ℍˣ)) ∈ A := fun x => by
     obtain ⟨y, hy⟩ := hKex x x.2
     exact ⟨⟨y, hmemK2 hy⟩, hy⟩
@@ -511,24 +495,66 @@ theorem eq_cohenGroup [Fintype 𝒲] (hG : IsSymplecticReflectionGroup J G)
     intro q
     induction q using QuotientGroup.induction_on with
     | H x => rw [hαmk, hαmk, hcspec (c x) x (hswap (hc x))]
-  -- `A` is Cohen's set of pairs.
-  have hAeq : cohenPairs K H α = A := by
-    ext ⟨x, y⟩
-    constructor
-    · rintro ⟨hx, hy, hxy⟩
-      rw [hαmk, eq_comm, QuotientGroup.eq, Subgroup.mem_subgroupOf] at hxy
-      have h1 := hc ⟨x, hx⟩
-      have h2 : ((1 : ℍˣ), ((c ⟨x, hx⟩ : K) : ℍˣ)⁻¹ * y) ∈ A := hswap hxy
-      have := A.mul_mem h1 h2
-      rwa [hpair_mul, mul_one, mul_inv_cancel_left] at this
-    · intro h
-      exact ⟨hmemK h, hmemK2 h, by rw [hαmk, hcspec ⟨x, hmemK h⟩ ⟨y, hmemK2 h⟩ h]⟩
+  refine ⟨H, hN, α, hα, hHK, fun h => Iff.rfl, ?_⟩
+  ext ⟨x, y⟩
+  constructor
+  · rintro ⟨hx, hy, hxy⟩
+    rw [hαmk, eq_comm, QuotientGroup.eq, Subgroup.mem_subgroupOf] at hxy
+    have h1 := hc ⟨x, hx⟩
+    have h2 : ((1 : ℍˣ), ((c ⟨x, hx⟩ : K) : ℍˣ)⁻¹ * y) ∈ A := hswap hxy
+    have := A.mul_mem h1 h2
+    rwa [hpair_mul, mul_one, mul_inv_cancel_left] at this
+  · intro h
+    exact ⟨hmemK h, hmemK2 h, by rw [hαmk, hcspec ⟨x, hmemK h⟩ ⟨y, hmemK2 h⟩ h]⟩
+
+/-- **Imprimitive symplectic reflection groups of rank two** [Coh80, Theorem 2.2]. A
+symplectically irreducible symplectic reflection group with a system of imprimitivity of two
+quaternionic lines is `G(K, H, α)` with respect to a quaternionic frame `e₁, e₂` of unit vectors in
+the two lines, for a finite group `K` of unit quaternions, a normal subgroup `H` of `K` and an
+automorphism `α` of `K / H` of order at most `2` such that `L_α` generates `K`. -/
+theorem eq_cohenGroup [Fintype 𝒲] (hG : IsSymplecticReflectionGroup J G)
+    (hirr : IsSymplecticallyIrreducible J (linMaps (G : Set (V ≃ₗᵢ[ℂ] V))))
+    (h𝒲 : IsSystemOfImprimitivity (linMaps (G : Set (V ≃ₗᵢ[ℂ] V))) 𝒲)
+    (h𝒲J : ∀ W ∈ 𝒲, J.IsStable W) (hn : Fintype.card 𝒲 = 2) :
+    ∃ (e₁ e₂ : V) (K H : Subgroup ℍˣ) (_ : (H.subgroupOf K).Normal)
+      (α : K ⧸ H.subgroupOf K →* K ⧸ H.subgroupOf K) (hα : ∀ q, α (α q) = q),
+      J.IsFrame ![e₁, e₂] ∧ Finite K ∧ H ≤ K ∧ Subgroup.closure (reflSystem K H α) = ⊤ ∧
+      G = cohenGroup J K H e₁ e₂ α hα := by
+  classical
+  obtain ⟨e, W₁, W₂, A, hA, h12, he, hspan, hW, hreal, hGA⟩ := eq_pairGroup hG hirr h𝒲 h𝒲J hn
+  set e₁ := e W₁
+  set e₂ := e W₂
+  have hfr : J.IsFrame ![e₁, e₂] := by
+    have hbij : Function.Bijective ![W₁, W₂] := by
+      refine ⟨fun a b h => ?_, fun U => ?_⟩
+      · fin_cases a <;> fin_cases b <;> simp at h ⊢ <;> first | exact h12 h | exact h12 h.symm
+      · rcases hW U with rfl | rfl
+        · exact ⟨0, rfl⟩
+        · exact ⟨1, rfl⟩
+    have := he.comp_equiv (Equiv.ofBijective _ hbij)
+    convert this using 1
+    funext k; fin_cases k <;> rfl
+  -- `A` is Cohen's set of pairs for its first projection `K`.
+  have hswap : ∀ {x y : ℍˣ}, (x, y) ∈ A → (y, x) ∈ A := fun h => hA _ h
+  obtain ⟨H, hN, α, hα, hHK, hH, hAeq⟩ := exists_cohenPairs_eq A hA
+  set K : Subgroup ℍˣ := A.map (MonoidHom.fst ℍˣ ℍˣ)
+  have hmemK : ∀ {x y : ℍˣ}, (x, y) ∈ A → x ∈ K := fun h => ⟨_, h, rfl⟩
+  have hmemK2 : ∀ {x y : ℍˣ}, (x, y) ∈ A → y ∈ K := fun h => hmemK (hswap h)
+  have hc : ∀ x : K, ∃ y : ℍˣ, ((x : ℍˣ), y) ∈ A := by
+    rintro ⟨x, p, hp, rfl⟩; exact ⟨p.2, hp⟩
+  have hcα : ∀ {x y : ℍˣ} (h : (x, y) ∈ A),
+      α (QuotientGroup.mk ⟨x, hmemK h⟩) = QuotientGroup.mk ⟨y, hmemK2 h⟩ := by
+    intro x y h
+    have h' : (x, y) ∈ cohenPairs K H α := hAeq.symm ▸ h
+    obtain ⟨_, _, hxy⟩ := h'
+    exact hxy.symm
   have hGc : G = cohenGroup J K H e₁ e₂ α hα := hGA.trans (pairGroup_congr hAeq.symm)
   -- `K` is finite.
   have hfinG : Finite G := hG.1
   have hKfin : Finite K := by
     have hinj : ∀ x : K, ∃ g : G, (g : V ≃ₗᵢ[ℂ] V) e₁ = J.qsmul ((x : ℍˣ) : ℍ) e₁ := fun x => by
-      obtain ⟨g, hg, hg1, -⟩ := hreal _ (hc x)
+      obtain ⟨y, hy⟩ := hc x
+      obtain ⟨g, hg, hg1, -⟩ := hreal _ hy
       exact ⟨⟨g, hg⟩, hg1⟩
     choose f hf using hinj
     refine Finite.of_injective f fun x x' hxx' => Subtype.ext (Units.ext ?_)
@@ -570,21 +596,22 @@ theorem eq_cohenGroup [Fintype 𝒲] (hG : IsSymplecticReflectionGroup J G)
         ⟨hx1, -⟩ | ⟨-, hy1⟩
       · have hx : x = 1 := Units.ext hx1
         subst hx
-        exact ⟨K₀.one_mem, hHL _ (hswap hp)⟩
+        exact ⟨K₀.one_mem, hHL _ ((hH _).mpr (hswap hp))⟩
       · have hy : y = 1 := Units.ext hy1
         subst hy
-        exact ⟨hHL _ hp, K₀.one_mem⟩
+        exact ⟨hHL _ ((hH _).mpr hp), K₀.one_mem⟩
     · have hxy := (isSymplecticReflection_iff_of_antidiag hfr hrJ (hfin r hrG) h1 h2).mp hr
       have hyx : y = x⁻¹ := Units.ext (by rw [Units.val_inv_eq_inv_val]; exact
         (eq_inv_of_mul_eq_one_right hxy))
       subst hyx
       have hxL : (⟨x, hmemK hp⟩ : K) ∈ K₀ := Subgroup.subset_closure (by
         change α (QuotientGroup.mk _) = QuotientGroup.mk _
-        rw [hαmk, hcspec _ ⟨x⁻¹, hmemK2 hp⟩ hp]; rfl)
+        rw [hcα hp]; rfl)
       exact ⟨hxL, K₀.inv_mem hxL⟩
   rw [eq_top_iff]
   rintro x -
-  obtain ⟨g, hg, hg1, hg2⟩ := hreal _ (hc x)
+  obtain ⟨y, hy⟩ := hc x
+  obtain ⟨g, hg, hg1, hg2⟩ := hreal _ hy
   obtain ⟨-, ⟨x', y'⟩, ⟨-, hx'1, -, hx'K, -⟩, hform⟩ := hGB hg
   rcases hform with ⟨h1, -⟩ | ⟨h1, -⟩
   · have := hg1.symm.trans h1
@@ -1095,90 +1122,6 @@ theorem exists_conj_pairGroup {A : Subgroup (ℍˣ × ℍˣ)} (hA : ∀ p ∈ A,
   refine ⟨hf.map hfr, hf.map_comm hfr, fun g => ?_⟩
   rw [mem_pairGroup_conj_iff hA' (hf.map_comm hfr) (by simpa using hf.map_apply hfr 0)
     (by simpa using hf.map_apply hfr 1), pairGroup_scale hA r s hu]
-
-omit hfr in
-/-- **Every swap-invariant group of pairs is Cohen's `(K, H, α)`.** For a subgroup `A` of
-`ℍˣ × ℍˣ` invariant under exchanging the factors, let `K` be its first projection and `H` the set
-of `h` with `(h, 1) ∈ A`. Then `H ⊴ K`, and `A = {(x, y) : y H = α (x H)}` for an automorphism
-`α` of `K / H` of order at most `2`. -/
-theorem exists_cohenPairs_eq (A : Subgroup (ℍˣ × ℍˣ)) (hA : ∀ p ∈ A, p.swap ∈ A) :
-    ∃ (H : Subgroup ℍˣ) (_ : (H.subgroupOf (A.map (MonoidHom.fst ℍˣ ℍˣ))).Normal)
-      (α : A.map (MonoidHom.fst ℍˣ ℍˣ) ⧸ H.subgroupOf (A.map (MonoidHom.fst ℍˣ ℍˣ)) →*
-        A.map (MonoidHom.fst ℍˣ ℍˣ) ⧸ H.subgroupOf (A.map (MonoidHom.fst ℍˣ ℍˣ)))
-      (_ : ∀ q, α (α q) = q),
-      H ≤ A.map (MonoidHom.fst ℍˣ ℍˣ) ∧ (∀ h, h ∈ H ↔ (h, 1) ∈ A) ∧
-        cohenPairs (A.map (MonoidHom.fst ℍˣ ℍˣ)) H α = A := by
-  classical
-  have hswap : ∀ {x y : ℍˣ}, (x, y) ∈ A → (y, x) ∈ A := fun h => hA _ h
-  set K : Subgroup ℍˣ := A.map (MonoidHom.fst ℍˣ ℍˣ)
-  let H : Subgroup ℍˣ :=
-    { carrier := {h | (h, 1) ∈ A}
-      one_mem' := A.one_mem
-      mul_mem' := fun {a b} ha hb => by
-        have := A.mul_mem ha hb
-        rwa [show ((a, 1) * (b, 1) : ℍˣ × ℍˣ) = (a * b, 1) by ext <;> simp] at this
-      inv_mem' := fun {a} ha => by
-        have := A.inv_mem ha
-        rwa [show ((a, 1)⁻¹ : ℍˣ × ℍˣ) = (a⁻¹, 1) by ext <;> simp] at this }
-  have hmemK : ∀ {x y : ℍˣ}, (x, y) ∈ A → x ∈ K := fun h => ⟨_, h, rfl⟩
-  have hmemK2 : ∀ {x y : ℍˣ}, (x, y) ∈ A → y ∈ K := fun h => hmemK (hswap h)
-  have hHK : H ≤ K := fun h hh => hmemK hh
-  have hKex : ∀ x ∈ K, ∃ y : ℍˣ, (x, y) ∈ A := by
-    rintro x ⟨p, hp, rfl⟩; exact ⟨p.2, hp⟩
-  have hpair_mul : ∀ (a b c d : ℍˣ), ((a, b) * (c, d) : ℍˣ × ℍˣ) = (a * c, b * d) :=
-    fun _ _ _ _ => rfl
-  have hpair_inv : ∀ (a b : ℍˣ), ((a, b)⁻¹ : ℍˣ × ℍˣ) = (a⁻¹, b⁻¹) := fun _ _ => rfl
-  have huniq : ∀ {x y y' : ℍˣ}, (x, y) ∈ A → (x, y') ∈ A → y⁻¹ * y' ∈ H := by
-    intro x y y' h h'
-    have := A.mul_mem (A.inv_mem h) h'
-    rw [hpair_inv, hpair_mul, inv_mul_cancel] at this
-    exact hswap this
-  have hN : (H.subgroupOf K).Normal := by
-    refine ⟨fun h hh k => ?_⟩
-    obtain ⟨y, hy⟩ := hKex k k.2
-    rw [Subgroup.mem_subgroupOf] at hh ⊢
-    have := A.mul_mem (A.mul_mem hy hh) (A.inv_mem hy)
-    rw [hpair_inv, hpair_mul, hpair_mul, mul_one, mul_inv_cancel] at this
-    exact this
-  have hchoose : ∀ x : K, ∃ y : K, ((x : ℍˣ), (y : ℍˣ)) ∈ A := fun x => by
-    obtain ⟨y, hy⟩ := hKex x x.2
-    exact ⟨⟨y, hmemK2 hy⟩, hy⟩
-  choose c hc using hchoose
-  have hcspec : ∀ (x y : K), ((x : ℍˣ), (y : ℍˣ)) ∈ A →
-      (QuotientGroup.mk (c x) : K ⧸ H.subgroupOf K) = QuotientGroup.mk y := by
-    intro x y h
-    rw [QuotientGroup.eq, Subgroup.mem_subgroupOf]
-    exact huniq (hc x) h
-  let φ : K →* K ⧸ H.subgroupOf K :=
-    { toFun := fun x => QuotientGroup.mk (c x)
-      map_one' := by
-        rw [hcspec 1 1 A.one_mem]; rfl
-      map_mul' := fun x y => by
-        rw [hcspec (x * y) (c x * c y) (by
-          have := A.mul_mem (hc x) (hc y)
-          rwa [hpair_mul] at this), QuotientGroup.mk_mul] }
-  have hφH : H.subgroupOf K ≤ φ.ker := by
-    intro h hh
-    rw [MonoidHom.mem_ker]
-    change QuotientGroup.mk (c h) = 1
-    rw [hcspec h 1 hh]; rfl
-  let α : K ⧸ H.subgroupOf K →* K ⧸ H.subgroupOf K := QuotientGroup.lift _ φ hφH
-  have hαmk : ∀ x : K, α (QuotientGroup.mk x) = QuotientGroup.mk (c x) := fun x => rfl
-  have hα : ∀ q, α (α q) = q := by
-    intro q
-    induction q using QuotientGroup.induction_on with
-    | H x => rw [hαmk, hαmk, hcspec (c x) x (hswap (hc x))]
-  refine ⟨H, hN, α, hα, hHK, fun h => Iff.rfl, ?_⟩
-  ext ⟨x, y⟩
-  constructor
-  · rintro ⟨hx, hy, hxy⟩
-    rw [hαmk, eq_comm, QuotientGroup.eq, Subgroup.mem_subgroupOf] at hxy
-    have h1 := hc ⟨x, hx⟩
-    have h2 : ((1 : ℍˣ), ((c ⟨x, hx⟩ : K) : ℍˣ)⁻¹ * y) ∈ A := hswap hxy
-    have := A.mul_mem h1 h2
-    rwa [hpair_mul, mul_one, mul_inv_cancel_left] at this
-  · intro h
-    exact ⟨hmemK h, hmemK2 h, by rw [hαmk, hcspec ⟨x, hmemK h⟩ ⟨y, hmemK2 h⟩ h]⟩
 
 omit hfr in
 /-- `exists_cohenPairs_eq` with a prescribed first projection `K`. -/

@@ -227,6 +227,27 @@ theorem map_fst_khPairs {K H : Subgroup ℍˣ}
   · rintro ⟨p, hp, rfl⟩; exact hp.1
   · intro hx; exact ⟨(x, x⁻¹), ⟨hx, K.inv_mem hx, by simp⟩, rfl⟩
 
+omit [NormedAddCommGroup V] [InnerProductSpace ℂ V] in
+/-- In a swap-invariant group of pairs, two pairs `(x, y)`, `(x, y')` with the same first entry
+give the pair `(y⁻¹ y', 1)`. -/
+theorem inv_mul_mem_of_pairs {A : Subgroup (ℍˣ × ℍˣ)} (hA : ∀ p ∈ A, p.swap ∈ A) {x y y' : ℍˣ}
+    (h : (x, y) ∈ A) (h' : (x, y') ∈ A) : (y⁻¹ * y', (1 : ℍˣ)) ∈ A :=
+  hA ((1 : ℍˣ), y⁻¹ * y') (by simpa using A.mul_mem (A.inv_mem h) h')
+
+omit [NormedAddCommGroup V] [InnerProductSpace ℂ V] in
+/-- In a swap-invariant group of pairs whose pairs `(h, 1)` are `(±1, 1)`, the second entry of a
+pair is determined by the first up to sign, and both signs occur. -/
+theorem pairs_of_sign {A : Subgroup (ℍˣ × ℍˣ)} (hA : ∀ p ∈ A, p.swap ∈ A)
+    (hH : ∀ h : ℍˣ, (h, 1) ∈ A ↔ h = 1 ∨ h = -1) :
+    (∀ {x y : ℍˣ}, (x, y) ∈ A → (x, -y) ∈ A) ∧
+      ∀ {x y y' : ℍˣ}, (x, y) ∈ A → (x, y') ∈ A → y' = y ∨ y' = -y := by
+  have h1m : ((1 : ℍˣ), (-1 : ℍˣ)) ∈ A := hA _ ((hH _).mpr (Or.inr rfl))
+  refine ⟨fun h => by simpa using A.mul_mem h h1m, fun {x y y'} h h' => ?_⟩
+  rcases (hH _).mp (inv_mul_mem_of_pairs hA h h') with h2 | h2
+  · exact Or.inl (inv_mul_eq_one.mp h2).symm
+  · right
+    rw [← mul_inv_cancel_left y y', h2]; simp
+
 /-- **Abelian quotients** [Coh80, Remark 2.5]. If `K / H` is abelian and `L` generates `K`, then
 `A = {(x, y) ∈ K × K : x y ∈ H}`. -/
 theorem eq_khPairs {A : Subgroup (ℍˣ × ℍˣ)} (hA : ∀ p ∈ A, p.swap ∈ A) {K H : Subgroup ℍˣ}
@@ -235,10 +256,8 @@ theorem eq_khPairs {A : Subgroup (ℍˣ × ℍˣ)} (hA : ∀ p ∈ A, p.swap ∈
     (hfst : A.map (MonoidHom.fst ℍˣ ℍˣ) = K) (hH : ∀ h : ℍˣ, (h, 1) ∈ A ↔ h ∈ H)
     (hgen : K ≤ Subgroup.closure {x | (x, x⁻¹) ∈ A}) : A = khPairs K H hn hc := by
   have hmemK : ∀ {q : ℍˣ × ℍˣ}, q ∈ A → q.1 ∈ K := fun {q} h => hfst ▸ ⟨q, h, rfl⟩
-  have hY : ∀ {x y y' : ℍˣ}, (x, y) ∈ A → (x, y') ∈ A → y⁻¹ * y' ∈ H := by
-    intro x y y' h h'
-    have h1 : ((1 : ℍˣ), y⁻¹ * y') ∈ A := by simpa using A.mul_mem (A.inv_mem h) h'
-    exact (hH _).mp (hA _ h1)
+  have hY : ∀ {x y y' : ℍˣ}, (x, y) ∈ A → (x, y') ∈ A → y⁻¹ * y' ∈ H :=
+    fun h h' => (hH _).mp (inv_mul_mem_of_pairs hA h h')
   let S : Subgroup ℍˣ :=
     { carrier := {x | x ∈ K ∧ ∃ y, (x, y) ∈ A ∧ x * y ∈ H}
       one_mem' := ⟨K.one_mem, 1, A.one_mem, by simp⟩
@@ -431,7 +450,29 @@ theorem cohenO_le_of_sq {C : Subgroup ℍˣ}
   · rw [Set.mem_singleton_iff.mp hx]; exact hηC
 
 
-set_option linter.unusedSimpArgs false in
+/-- Rewriting rules in a group with `a³ = 1`, `b² = 1` and `b a b⁻¹ = a⁻¹` (a quotient of `S₃`),
+which bring every word in `a, b` to the form `aᵐ bⁿ`. -/
+theorem s3_rules {G : Type*} [Group G] {a b : G} (ha : a ^ 3 = 1) (hb : b ^ 2 = 1)
+    (hab : b * a * b⁻¹ = a⁻¹) :
+    b⁻¹ = b ∧ a * a = a⁻¹ ∧ a⁻¹ * a⁻¹ = a ∧ b * a = a⁻¹ * b ∧ b * a⁻¹ = a * b ∧ b * b = 1 ∧
+      (∀ x, b * (a * x) = a⁻¹ * (b * x)) ∧ (∀ x, b * (a⁻¹ * x) = a * (b * x)) ∧
+      (∀ x, b * (b * x) = x) ∧ (∀ x, a * (a * x) = a⁻¹ * x) ∧
+      (∀ x, a⁻¹ * (a⁻¹ * x) = a * x) := by
+  have hb' : b⁻¹ = b := inv_eq_of_mul_eq_one_right (by rw [← pow_two, hb])
+  have haa : a * a = a⁻¹ := eq_inv_of_mul_eq_one_left (by rw [← pow_two, ← pow_succ, ha])
+  have haa' : a⁻¹ * a⁻¹ = a := by rw [← haa, ← pow_two, ← pow_two, ← pow_mul,
+    show 2 * 2 = 3 + 1 from rfl, pow_succ, ha, one_mul]
+  have hba : b * a = a⁻¹ * b := by
+    calc b * a = b * a * b⁻¹ * b := by group
+      _ = _ := by rw [hab]
+  have hba' : b * a⁻¹ = a * b := by
+    calc b * a⁻¹ = (b * a * b⁻¹)⁻¹ * b := by group
+      _ = _ := by rw [hab, inv_inv]
+  have hbb : b * b = 1 := by rw [← pow_two, hb]
+  exact ⟨hb', haa, haa', hba, hba', hbb, fun x => by rw [← mul_assoc, hba, mul_assoc],
+    fun x => by rw [← mul_assoc, hba', mul_assoc], fun x => by rw [← mul_assoc, hbb, one_mul],
+    fun x => by rw [← mul_assoc, haa], fun x => by rw [← mul_assoc, haa']⟩
+
 /-- **Automorphisms of `S₃` are inner.** In a group, let `a³ = 1`, `b² = 1` and `b a b⁻¹ = a⁻¹`.
 If `α ∈ {a, a⁻¹}` and `β ∈ {b, a b, a⁻¹ b}`, then `α = c a c⁻¹` and `β = c b c⁻¹` for some
 `c = bⁿ aᵐ`. -/
@@ -439,81 +480,28 @@ theorem s3_conj {G : Type*} [Group G] {a b α β : G} (ha : a ^ 3 = 1) (hb : b ^
     (hab : b * a * b⁻¹ = a⁻¹) (hα : α = a ∨ α = a⁻¹) (hβ : β = b ∨ β = a * b ∨ β = a⁻¹ * b) :
     ∃ m < 3, ∃ n < 2, (b ^ n * a ^ m) * a * (b ^ n * a ^ m)⁻¹ = α ∧
       (b ^ n * a ^ m) * b * (b ^ n * a ^ m)⁻¹ = β := by
-  have hb' : b⁻¹ = b := inv_eq_of_mul_eq_one_right (by rw [← pow_two, hb])
-  have haa : a * a = a⁻¹ := eq_inv_of_mul_eq_one_left (by rw [← pow_two, ← pow_succ, ha])
-  have hba : b * a = a⁻¹ * b := by
-    calc b * a = b * a * b⁻¹ * b := by group
-      _ = _ := by rw [hab]
-  have hba' : b * a⁻¹ = a * b := by
-    have : b * a⁻¹ * b⁻¹ = a := by
-      calc b * a⁻¹ * b⁻¹ = (b * a * b⁻¹)⁻¹ := by group
-        _ = a := by rw [hab, inv_inv]
-    calc b * a⁻¹ = b * a⁻¹ * b⁻¹ * b := by group
-      _ = _ := by rw [this]
-  have hbb : b * b = 1 := by rw [← pow_two, hb]
-  have haa' : a⁻¹ * a⁻¹ = a := by
-    rw [← haa]
-    calc (a * a) * (a * a) = a ^ 3 * a := by simp only [pow_succ, pow_zero, one_mul, mul_assoc]
-      _ = a := by rw [ha, one_mul]
-  have r1 : ∀ x, b * (a * x) = a⁻¹ * (b * x) := fun x => by rw [← mul_assoc, hba, mul_assoc]
-  have r2 : ∀ x, b * (a⁻¹ * x) = a * (b * x) := fun x => by rw [← mul_assoc, hba', mul_assoc]
-  have r3 : ∀ x, b * (b * x) = x := fun x => by rw [← mul_assoc, hbb, one_mul]
-  have r4 : ∀ x, a * (a * x) = a⁻¹ * x := fun x => by rw [← mul_assoc, haa]
-  have r5 : ∀ x, a⁻¹ * (a⁻¹ * x) = a * x := fun x => by rw [← mul_assoc, haa']
+  obtain ⟨hb', haa, haa', hba, hba', hbb, r1, r2, r3, r4, r5⟩ := s3_rules ha hb hab
   rcases hα with h1 | h1 <;> rcases hβ with h2 | h2 | h2 <;> rw [h1, h2]
   · exact ⟨0, by norm_num, 0, by norm_num, by group, by group⟩
-  · exact ⟨2, by norm_num, 0, by norm_num, by simp only [pow_zero, mul_one, one_mul, pow_one, pow_two, mul_inv_rev, hb', mul_assoc,
-        r1, r2, r3, r4, r5, hba, hba', haa, haa', hbb, inv_mul_cancel_left, mul_inv_cancel_left,
-        inv_inv, mul_inv_cancel, inv_mul_cancel], by simp only [pow_zero, mul_one, one_mul, pow_one, pow_two, mul_inv_rev, hb', mul_assoc,
-        r1, r2, r3, r4, r5, hba, hba', haa, haa', hbb, inv_mul_cancel_left, mul_inv_cancel_left,
-        inv_inv, mul_inv_cancel, inv_mul_cancel]⟩
-  · exact ⟨1, by norm_num, 0, by norm_num, by simp only [pow_zero, mul_one, one_mul, pow_one, pow_two, mul_inv_rev, hb', mul_assoc,
-        r1, r2, r3, r4, r5, hba, hba', haa, haa', hbb, inv_mul_cancel_left, mul_inv_cancel_left,
-        inv_inv, mul_inv_cancel, inv_mul_cancel], by simp only [pow_zero, mul_one, one_mul, pow_one, pow_two, mul_inv_rev, hb', mul_assoc,
-        r1, r2, r3, r4, r5, hba, hba', haa, haa', hbb, inv_mul_cancel_left, mul_inv_cancel_left,
-        inv_inv, mul_inv_cancel, inv_mul_cancel]⟩
-  · exact ⟨0, by norm_num, 1, by norm_num, by simp only [pow_zero, mul_one, one_mul, pow_one, pow_two, mul_inv_rev, hb', mul_assoc,
-        r1, r2, r3, r4, r5, hba, hba', haa, haa', hbb, inv_mul_cancel_left, mul_inv_cancel_left,
-        inv_inv, mul_inv_cancel, inv_mul_cancel], by simp only [pow_zero, mul_one, one_mul, pow_one, pow_two, mul_inv_rev, hb', mul_assoc,
-        r1, r2, r3, r4, r5, hba, hba', haa, haa', hbb, inv_mul_cancel_left, mul_inv_cancel_left,
-        inv_inv, mul_inv_cancel, inv_mul_cancel]⟩
-  · refine ⟨1, by norm_num, 1, by norm_num, ?_, ?_⟩ <;> simp only [pow_zero, mul_one, one_mul, pow_one, pow_two, mul_inv_rev, hb', mul_assoc,
-        r1, r2, r3, r4, r5, hba, hba', haa, haa', hbb, inv_mul_cancel_left, mul_inv_cancel_left,
-        inv_inv, mul_inv_cancel, inv_mul_cancel]
-  · refine ⟨2, by norm_num, 1, by norm_num, ?_, ?_⟩ <;> simp only [pow_zero, mul_one, one_mul, pow_one, pow_two, mul_inv_rev, hb', mul_assoc,
-        r1, r2, r3, r4, r5, hba, hba', haa, haa', hbb, inv_mul_cancel_left, mul_inv_cancel_left,
-        inv_inv, mul_inv_cancel, inv_mul_cancel]
+  -- The witnesses `(m, n)` of the remaining five cases; their two goals go to the end.
+  refine ⟨2, by norm_num, 0, by norm_num, ?_, ?_⟩; rotate_left 2
+  refine ⟨1, by norm_num, 0, by norm_num, ?_, ?_⟩; rotate_left 2
+  refine ⟨0, by norm_num, 1, by norm_num, ?_, ?_⟩; rotate_left 2
+  refine ⟨1, by norm_num, 1, by norm_num, ?_, ?_⟩; rotate_left 2
+  refine ⟨2, by norm_num, 1, by norm_num, ?_, ?_⟩; rotate_left 2
+  all_goals simp only [pow_zero, mul_one, one_mul, pow_one, pow_two, mul_inv_rev, hb', mul_assoc, r1, r2,
+    r4, r5, hba, hba', haa, haa', hbb, mul_inv_cancel_left, inv_inv,
+    inv_mul_cancel]
 
-set_option linter.unusedSimpArgs false in
 /-- In the situation of `s3_conj` with `a ≠ 1`, if `c = bⁿ aᵐ` and `c²` commutes with `b`, then
 `c² = 1`. -/
 theorem s3_sq {G : Type*} [Group G] {a b : G} (ha : a ^ 3 = 1) (hb : b ^ 2 = 1)
     (hab : b * a * b⁻¹ = a⁻¹) (ha1 : a ≠ 1) {m n : ℕ} (hm : m < 3) (hn : n < 2)
     (h : (b ^ n * a ^ m) ^ 2 * b * ((b ^ n * a ^ m) ^ 2)⁻¹ = b) : (b ^ n * a ^ m) ^ 2 = 1 := by
-  have hb' : b⁻¹ = b := inv_eq_of_mul_eq_one_right (by rw [← pow_two, hb])
-  have haa : a * a = a⁻¹ := eq_inv_of_mul_eq_one_left (by rw [← pow_two, ← pow_succ, ha])
-  have hba : b * a = a⁻¹ * b := by
-    calc b * a = b * a * b⁻¹ * b := by group
-      _ = _ := by rw [hab]
-  have hba' : b * a⁻¹ = a * b := by
-    have : b * a⁻¹ * b⁻¹ = a := by
-      calc b * a⁻¹ * b⁻¹ = (b * a * b⁻¹)⁻¹ := by group
-        _ = a := by rw [hab, inv_inv]
-    calc b * a⁻¹ = b * a⁻¹ * b⁻¹ * b := by group
-      _ = _ := by rw [this]
-  have hbb : b * b = 1 := by rw [← pow_two, hb]
-  have haa' : a⁻¹ * a⁻¹ = a := by
-    rw [← haa]
-    calc (a * a) * (a * a) = a ^ 3 * a := by simp only [pow_succ, pow_zero, one_mul, mul_assoc]
-      _ = a := by rw [ha, one_mul]
-  have r1 : ∀ x, b * (a * x) = a⁻¹ * (b * x) := fun x => by rw [← mul_assoc, hba, mul_assoc]
-  have r2 : ∀ x, b * (a⁻¹ * x) = a * (b * x) := fun x => by rw [← mul_assoc, hba', mul_assoc]
-  have r3 : ∀ x, b * (b * x) = x := fun x => by rw [← mul_assoc, hbb, one_mul]
-  have r4 : ∀ x, a * (a * x) = a⁻¹ * x := fun x => by rw [← mul_assoc, haa]
-  have r5 : ∀ x, a⁻¹ * (a⁻¹ * x) = a * x := fun x => by rw [← mul_assoc, haa']
+  obtain ⟨hb', haa, haa', hba, hba', hbb, r1, r2, r3, r4, r5⟩ := s3_rules ha hb hab
   interval_cases m <;> interval_cases n <;>
-    simp only [pow_zero, mul_one, one_mul, pow_one, pow_two, mul_inv_rev, hb', mul_assoc, r1, r2,
-      r3, r4, r5, hba, hba', haa, haa', hbb, inv_mul_cancel_left, mul_inv_cancel_left,
+    simp only [pow_zero, mul_one, one_mul, pow_one, pow_two, mul_assoc, r1, r2,
+      r4, r5, hba, hba', haa, haa', hbb,
       inv_inv, inv_one, mul_inv_cancel, inv_mul_cancel] at h ⊢
   all_goals first
     | exact absurd (mul_right_cancel (h.trans (one_mul b).symm)) ha1
@@ -823,18 +811,7 @@ theorem exists_conj_mem_of_C2 {A : Subgroup (ℍˣ × ℍˣ)} (hA : ∀ p ∈ A,
     ∃ p ∈ cohenO, ∀ x ∈ cohenT, (x, p * x * p⁻¹) ∈ A := by
   classical
   have hm1 : ((-1 : ℍˣ), (1 : ℍˣ)) ∈ A := (hH _).mpr (Or.inr rfl)
-  have h1m : ((1 : ℍˣ), (-1 : ℍˣ)) ∈ A := hA _ hm1
-  have hsign : ∀ {x y : ℍˣ}, (x, y) ∈ A → (x, -y) ∈ A := fun h => by
-    have := A.mul_mem h h1m; simpa using this
-  have hY : ∀ {x y y' : ℍˣ}, (x, y) ∈ A → (x, y') ∈ A → y' = y ∨ y' = -y := by
-    intro x y y' h h'
-    have h1 : ((1 : ℍˣ), y⁻¹ * y') ∈ A := by simpa using A.mul_mem (A.inv_mem h) h'
-    have h1' : (y⁻¹ * y', (1 : ℍˣ)) ∈ A := hA _ h1
-    rcases (hH _).mp h1' with h2 | h2
-    · left; exact (inv_mul_eq_one.mp h2).symm
-    · right
-      have : y' = y * (y⁻¹ * y') := by group
-      rw [this, h2]; simp
+  obtain ⟨hsign, hY⟩ := pairs_of_sign hA hH
   have hneg1T : (-1 : ℍˣ) ∈ cohenT := by
     have : (-1 : ℍˣ) = iu * iu := Units.ext (by rw [Units.val_mul, val_iu]; ext <;> simp)
     rw [this]; exact cohenT.mul_mem iu_mem_cohenT iu_mem_cohenT
@@ -1000,18 +977,7 @@ theorem conj_signedGraph_of_cohenT {A : Subgroup (ℍˣ × ℍˣ)} (hA : ∀ p �
   classical
   have hmemT : ∀ {x y : ℍˣ}, (x, y) ∈ A → x ∈ cohenT := fun h => hfst ▸ ⟨_, h, rfl⟩
   have hm1 : ((-1 : ℍˣ), (1 : ℍˣ)) ∈ A := (hH _).mpr (Or.inr rfl)
-  have h1m : ((1 : ℍˣ), (-1 : ℍˣ)) ∈ A := hA _ hm1
-  have hsign : ∀ {x y : ℍˣ}, (x, y) ∈ A → (x, -y) ∈ A := fun h => by
-    have := A.mul_mem h h1m; simpa using this
-  have hY : ∀ {x y y' : ℍˣ}, (x, y) ∈ A → (x, y') ∈ A → y' = y ∨ y' = -y := by
-    intro x y y' h h'
-    have h1 : ((1 : ℍˣ), y⁻¹ * y') ∈ A := by simpa using A.mul_mem (A.inv_mem h) h'
-    have h1' : (y⁻¹ * y', (1 : ℍˣ)) ∈ A := hA _ h1
-    rcases (hH _).mp h1' with h2 | h2
-    · left; exact (inv_mul_eq_one.mp h2).symm
-    · right
-      have : y' = y * (y⁻¹ * y') := by group
-      rw [this, h2]; simp
+  obtain ⟨hsign, hY⟩ := pairs_of_sign hA hH
   have hneg1T : (-1 : ℍˣ) ∈ cohenT := hmemT hm1
   obtain ⟨p, hpO, hgraph⟩ := exists_conj_mem_of_C2 hA hH (fun x hx => by
       rw [← hfst] at hx
@@ -1313,10 +1279,8 @@ theorem mem_iff_of_cohenT_dicyclicQ_two {A : Subgroup (ℍˣ × ℍˣ)} (hA : �
   have hD : ∀ {d}, d ∈ dicyclicQ 2 → d ∈ cohenT := fun h => dicyclicQ_two_le_cohenT h
   have hnorm : ∀ {t d}, t ∈ cohenT → d ∈ dicyclicQ 2 → t * d * t⁻¹ ∈ dicyclicQ 2 :=
     fun ht hd => cohenO_normalizes_dicyclicTwo (cohenT_le_cohenO ht) hd
-  have hY : ∀ {x y y' : ℍˣ}, (x, y) ∈ A → (x, y') ∈ A → y⁻¹ * y' ∈ dicyclicQ 2 := by
-    intro x y y' h h'
-    have h1 : ((1 : ℍˣ), y⁻¹ * y') ∈ A := by simpa using A.mul_mem (A.inv_mem h) h'
-    exact (hH _).mp (hA _ h1)
+  have hY : ∀ {x y y' : ℍˣ}, (x, y) ∈ A → (x, y') ∈ A → y⁻¹ * y' ∈ dicyclicQ 2 :=
+    fun h h' => (hH _).mp (inv_mul_mem_of_pairs hA h h')
   -- The `x ∈ T` with some `(x, y) ∈ A`, `x y ∈ D₂`, form a subgroup.
   let S : Subgroup ℍˣ :=
     { carrier := {x | x ∈ cohenT ∧ ∃ y, (x, y) ∈ A ∧ x * y ∈ dicyclicQ 2}
@@ -1598,18 +1562,7 @@ theorem conj_signedGraphK_of_cohenO {A : Subgroup (ℍˣ × ℍˣ)} (hA : ∀ p 
   have hmemO : ∀ {x y : ℍˣ}, (x, y) ∈ A → x ∈ cohenO := fun h => hfst ▸ ⟨_, h, rfl⟩
   have hmemO2 : ∀ {x y : ℍˣ}, (x, y) ∈ A → y ∈ cohenO := fun h => hmemO (hA _ h)
   have hm1 : ((-1 : ℍˣ), (1 : ℍˣ)) ∈ A := (hH _).mpr (Or.inr rfl)
-  have h1m : ((1 : ℍˣ), (-1 : ℍˣ)) ∈ A := hA _ hm1
-  have hsign : ∀ {x y : ℍˣ}, (x, y) ∈ A → (x, -y) ∈ A := fun h => by
-    have := A.mul_mem h h1m; simpa using this
-  have hY : ∀ {x y y' : ℍˣ}, (x, y) ∈ A → (x, y') ∈ A → y' = y ∨ y' = -y := by
-    intro x y y' h h'
-    have h1 : ((1 : ℍˣ), y⁻¹ * y') ∈ A := by simpa using A.mul_mem (A.inv_mem h) h'
-    have h1' : (y⁻¹ * y', (1 : ℍˣ)) ∈ A := hA _ h1
-    rcases (hH _).mp h1' with h2 | h2
-    · left; exact (inv_mul_eq_one.mp h2).symm
-    · right
-      have : y' = y * (y⁻¹ * y') := by group
-      rw [this, h2]; simp
+  obtain ⟨hsign, hY⟩ := pairs_of_sign hA hH
   have hex : ∀ x ∈ cohenO, ∃ y, (x, y) ∈ A := by
     intro x hx
     rw [← hfst] at hx
@@ -1805,10 +1758,8 @@ theorem mem_iff_of_cohenO_dicyclicQ_two {A : Subgroup (ℍˣ × ℍˣ)} (hA : �
   set D := dicyclicQ 2
   have hmemO : ∀ {x y : ℍˣ}, (x, y) ∈ A → x ∈ cohenO := fun h => hfst ▸ ⟨_, h, rfl⟩
   have h1D : ∀ {d : ℍˣ}, d ∈ D → ((1 : ℍˣ), d) ∈ A := fun hd => hA _ ((hH _).mpr hd)
-  have hY : ∀ {x y y' : ℍˣ}, (x, y) ∈ A → (x, y') ∈ A → y⁻¹ * y' ∈ D := by
-    intro x y y' h h'
-    have h1 : ((1 : ℍˣ), y⁻¹ * y') ∈ A := by simpa using A.mul_mem (A.inv_mem h) h'
-    exact (hH _).mp (hA _ h1)
+  have hY : ∀ {x y y' : ℍˣ}, (x, y) ∈ A → (x, y') ∈ A → y⁻¹ * y' ∈ D :=
+    fun h h' => (hH _).mp (inv_mul_mem_of_pairs hA h h')
   have hηO : ηu ∈ cohenO := Subgroup.subset_closure (Or.inr rfl)
   have hωO : ωu ∈ cohenO := cohenT_le_cohenO ωu_mem_cohenT
   let B : Subgroup ℍˣ :=
@@ -1928,10 +1879,8 @@ theorem conj_dPairs_of_cohenO {A : Subgroup (ℍˣ × ℍˣ)} (hA : ∀ p ∈ A,
     obtain ⟨q, hq, rfl⟩ := hx
     exact ⟨q.2, by simpa using hq⟩
   have h1D : ∀ {d : ℍˣ}, d ∈ D → ((1 : ℍˣ), d) ∈ A := fun hd => hA _ ((hH _).mpr hd)
-  have hY : ∀ {x y y' : ℍˣ}, (x, y) ∈ A → (x, y') ∈ A → y⁻¹ * y' ∈ D := by
-    intro x y y' h h'
-    have h1 : ((1 : ℍˣ), y⁻¹ * y') ∈ A := by simpa using A.mul_mem (A.inv_mem h) h'
-    exact (hH _).mp (hA _ h1)
+  have hY : ∀ {x y y' : ℍˣ}, (x, y) ∈ A → (x, y') ∈ A → y⁻¹ * y' ∈ D :=
+    fun h h' => (hH _).mp (inv_mul_mem_of_pairs hA h h')
   have hT2 : ∀ {x y : ℍˣ}, x ∈ cohenT → (x, y) ∈ A → y ∈ cohenT := fun hx h =>
     mem_cohenT_of_mem_pairs hA hfst (fun h hh => dicyclicQ_two_le_cohenT ((hH h).mp hh)) hx h
   have hηO : ηu ∈ cohenO := Subgroup.subset_closure (Or.inr rfl)

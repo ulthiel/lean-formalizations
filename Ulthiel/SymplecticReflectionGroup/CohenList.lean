@@ -240,8 +240,21 @@ theorem stdW_apply_inr {n : ℕ} {w : QSpace n} (hw : w ∈ stdW n) (i : Fin n) 
   | smul c x _ hx => simp [hx]
 
 /-- The matrix of a unitary map of `stdW n = ℂⁿ × 0` in the standard basis. -/
-noncomputable def wMatrix {n : ℕ} (h : stdW n ≃ₗᵢ[ℂ] stdW n) : Matrix (Fin n) (Fin n) ℂ :=
-  fun i j => (h ⟨stdFrame n j, subset_span (Set.mem_range_self j)⟩ : QSpace n) (Sum.inl i)
+noncomputable abbrev wMatrix {n : ℕ} (h : stdW n ≃ₗᵢ[ℂ] stdW n) : Matrix (Fin n) (Fin n) ℂ :=
+  basisMatrix (isFrame_stdFrame n).spanBasis h
+
+theorem wMatrix_apply {n : ℕ} (h : stdW n ≃ₗᵢ[ℂ] stdW n) (i j : Fin n) :
+    wMatrix h i j =
+      (h ⟨stdFrame n j, subset_span (Set.mem_range_self j)⟩ : QSpace n) (Sum.inl i) := by
+  rw [wMatrix, basisMatrix_apply, OrthonormalBasis.repr_apply_apply,
+    show (isFrame_stdFrame n).spanBasis j = ⟨stdFrame n j, subset_span (Set.mem_range_self j)⟩ from
+      Subtype.ext ((isFrame_stdFrame n).coe_spanBasis j), Submodule.coe_inner,
+    (isFrame_stdFrame n).coe_spanBasis]
+  simp [stdFrame, EuclideanSpace.inner_single_left]
+
+theorem wMatrix_mul {n : ℕ} (h h' : stdW n ≃ₗᵢ[ℂ] stdW n) :
+    wMatrix (h * h') = wMatrix h * wMatrix h' := by
+  simp only [wMatrix, basisMatrix_mul]
 
 /-- **The matrix of a scalar extension** `h_ℍ` is `diag(A, Ā)` for the matrix `A` of `h`. -/
 theorem eucMatrix_extend {n : ℕ} (h : stdW n ≃ₗᵢ[ℂ] stdW n) :
@@ -253,13 +266,13 @@ theorem eucMatrix_extend {n : ℕ} (h : stdW n ≃ₗᵢ[ℂ] stdW n) :
   · rw [show EuclideanSpace.single (Sum.inl j) (1 : ℂ) = stdFrame n j from rfl,
       extend_apply_of_mem _ _ _ (subset_span (Set.mem_range_self j))]
     rcases k with i | i
-    · rfl
+    · rw [Matrix.fromBlocks_apply₁₁, wMatrix_apply]
     · simp [stdW_apply_inr (h _).2]
   · rw [← stdJ_stdFrame, ← extend_map_J,
       extend_apply_of_mem _ _ _ (subset_span (Set.mem_range_self j))]
     rcases k with i | i
     · simp [stdW_apply_inr (h _).2]
-    · simp [wMatrix]
+    · simp [wMatrix_apply]
 
 /-- **The matrices of the model of `E(H)`**: the elements are those with matrix `diag(A, Ā)` or
 `diag(A, Ā) S`, for `S = swapMatrix` and `A` the matrix of an element of `H` in the standard basis

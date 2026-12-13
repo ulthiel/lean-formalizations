@@ -98,4 +98,31 @@ theorem exists_eucMatrix_eq {A : Matrix ι ι ℂ} (hA : A ∈ unitaryGroup ι �
   ⟨toUnitary.symm ⟨A, hA⟩, by
     rw [← coe_toUnitary, MulEquiv.apply_symm_apply]⟩
 
+section Basis
+
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] (b : OrthonormalBasis ι ℂ E)
+
+/-- The matrix of a unitary transformation of `E` in an orthonormal basis `b`: the matrix of its
+transport to `ℂ^ι` by the coordinate map of `b`. -/
+noncomputable def basisMatrix (g : E ≃ₗᵢ[ℂ] E) : Matrix ι ι ℂ :=
+  eucMatrix (b.repr.symm.trans (g.trans b.repr))
+
+theorem basisMatrix_apply (g : E ≃ₗᵢ[ℂ] E) (i j : ι) : basisMatrix b g i j = b.repr (g (b j)) i := by
+  rw [basisMatrix, eucMatrix_apply]
+  simp
+
+theorem basisMatrix_mul (g h : E ≃ₗᵢ[ℂ] E) :
+    basisMatrix b (g * h) = basisMatrix b g * basisMatrix b h := by
+  rw [basisMatrix, basisMatrix, basisMatrix, ← eucMatrix_mul]
+  congr 1
+  ext x : 1
+  simp
+
+theorem basisMatrix_injective : Function.Injective (basisMatrix b) := fun g h e => by
+  have := eucMatrix_injective e
+  ext x : 1
+  simpa using congrArg (fun f => b.repr.symm (f (b.repr x))) this
+
+end Basis
+
 end UnitaryGroup
