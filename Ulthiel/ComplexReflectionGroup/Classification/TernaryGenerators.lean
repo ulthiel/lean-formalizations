@@ -227,18 +227,46 @@ theorem isPrimGroup_l4 :
     · exact Or.inl (Or.inl (Or.inr (Or.inr ⟨(0, 0), by
         simp only [pow_zero, one_smul, hx]; congr 1⟩)))
 
-/-- The roots of `M₃`: those of `L₃` for reflections of order `3`, and `(1, -1, 0)` for a
-reflection of order `2` [LT, §8.5]. -/
+/-- The roots `e₁, (1, 1, 1)` of `M₃` for reflections of order `3` [LT, §8.5]. -/
+noncomputable def m3Roots : Set (EuclideanSpace ℂ (Fin 3)) :=
+  {stdVec 3 1, WithLp.toLp 2 ![1, 1, 1]}
+
+/-- The reflections of order `3` in the roots `m3Roots` and the reflection of order `2` in
+`(1, -1, 0)` generate `W(M₃)` [LT, §8.5]. -/
 theorem isPrimGroup_m3 :
-    IsPrimGroup (Subgroup.closure {g | eucMatrix g ∈ (fun a => reflMat a omega) '' l3Roots ∪
+    IsPrimGroup (Subgroup.closure {g | eucMatrix g ∈ (fun a => reflMat a omega) '' m3Roots ∪
       {reflMat (WithLp.toLp 2 ![1, -1, 0]) (-1)}}) .M3 := by
   set f := stdVec 3
   have hf : Orthonormal ℂ f := orthonormal_stdVec 3
   have hd : (WithLp.toLp 2 ![1, -1, 0] : EuclideanSpace ℂ (Fin 3)) = f 0 - f 1 := by
     ext k; fin_cases k <;> simp [f]
   set K := Subgroup.closure (ternRefl '' l3Roots ∪ {lineReflection (ℂ ∙ (f 0 - f 1))})
-  have hK : Subgroup.closure {g | eucMatrix g ∈ (fun a => reflMat a omega) '' l3Roots ∪
+  -- The generators with `e₀` added: the reflection in `e₀ - e₁` conjugates `ternRefl e₁` to
+  -- `ternRefl e₀`.
+  have hK' : Subgroup.closure (ternRefl '' m3Roots ∪ {lineReflection (ℂ ∙ (f 0 - f 1))}) = K := by
+    refine le_antisymm (Subgroup.closure_mono (Set.union_subset_union_left _ (Set.image_mono
+      fun a ha => by rcases ha with rfl | rfl; exacts [Or.inr (Or.inl rfl), Or.inr (Or.inr rfl)])))
+      ?_
+    set K' := Subgroup.closure (ternRefl '' m3Roots ∪ {lineReflection (ℂ ∙ (f 0 - f 1))})
+    have hs : lineReflection (ℂ ∙ (f 0 - f 1)) ∈ K' := Subgroup.subset_closure (Or.inr rfl)
+    rw [Subgroup.closure_le]
+    rintro _ (⟨a, ha, rfl⟩ | rfl)
+    · rcases ha with rfl | rfl | rfl
+      · have h10 : lineReflection (ℂ ∙ (f 0 - f 1)) (f 1) = f 0 := by
+          rw [lineReflection_apply_of_inner_self_eq_two (inner_sub_self_eq_two hf (by decide)),
+            sub_inner_smul_swap hf (by decide)]
+          rfl
+        have := ternRefl_conj (lineReflection (ℂ ∙ (f 0 - f 1))) (f 1)
+        rw [h10] at this
+        rw [this]
+        exact K'.mul_mem (K'.mul_mem hs (Subgroup.subset_closure (Or.inl ⟨_, Or.inl rfl, rfl⟩)))
+          (K'.inv_mem hs)
+      · exact Subgroup.subset_closure (Or.inl ⟨_, Or.inl rfl, rfl⟩)
+      · exact Subgroup.subset_closure (Or.inl ⟨_, Or.inr rfl, rfl⟩)
+    · exact hs
+  have hK : Subgroup.closure {g | eucMatrix g ∈ (fun a => reflMat a omega) '' m3Roots ∪
       {reflMat (WithLp.toLp 2 ![1, -1, 0]) (-1)}} = K := by
+    rw [← hK']
     congr 1
     ext g
     simp only [Set.mem_ofPred_eq, Set.mem_union, Set.mem_image, Set.mem_singleton_iff]

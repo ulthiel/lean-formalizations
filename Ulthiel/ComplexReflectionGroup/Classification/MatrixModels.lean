@@ -52,7 +52,7 @@ noncomputable def primMats (n : ℕ) : PrimType → Set (Matrix (Fin n) (Fin n) 
   | .J35 => matsTo n ((fun a => reflMat a (-1)) '' j35Roots)
   | .H4 => matsTo n ((fun a => reflMat a (-1)) '' h4Roots)
   | .L3 => matsTo n ((fun a => reflMat a omega) '' l3Roots)
-  | .M3 => matsTo n ((fun a => reflMat a omega) '' l3Roots ∪
+  | .M3 => matsTo n ((fun a => reflMat a omega) '' m3Roots ∪
       {reflMat (WithLp.toLp 2 ![1, -1, 0]) (-1)})
   | .L4 => matsTo n ((fun a => reflMat a omega) '' l4Roots)
 

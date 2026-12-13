@@ -276,8 +276,8 @@ theorem triple_h3Vec : inner ℂ (stdVec 3 0) h1Vec * inner ℂ h1Vec h3Vec *
   simp [PiLp.inner_apply, Fin.sum_univ_three, conj_tau, conj_omega]
   linear_combination (tau * omega - omega ^ 2 - omega) * tau_sq - 2 * omega_sq
 
-/-- The roots `e₁, (1, τ, τ⁻¹), e₀, (τ + ω, τ⁻¹ ω - 1, 0)` of `J₃^{(5)}` [LT, §7.6.3]. -/
-noncomputable def j35Roots : Set (EuclideanSpace ℂ (Fin 3)) := insert h3Vec h3Roots
+/-- The roots `(τ + ω, τ⁻¹ ω - 1, 0), (1, τ, τ⁻¹), e₀` of `J₃^{(5)}` [LT, §7.6.3]. -/
+noncomputable def j35Roots : Set (EuclideanSpace ℂ (Fin 3)) := {h3Vec, h1Vec, stdVec 3 0}
 
 theorem isPrimGroup_j35 :
     IsPrimGroup (Subgroup.closure {g | eucMatrix g ∈ (fun a => reflMat a (-1)) '' j35Roots})
@@ -406,10 +406,45 @@ theorem isPrimGroup_j35 :
   obtain ⟨e0, e1, u, hst, hu, hN⟩ :=
     eq_j3Lines_of_not_isRealSet hK hind hS finrank_euclideanSpace_fin hR hD
   refine ⟨finrank_euclideanSpace_fin, e0, e1, u, hst, hu, ?_⟩
-  have himg : (fun a => ℂ ∙ a) '' j35Roots = S := by
-    simp [j35Roots, h3Roots, Set.image_insert_eq, S, S₀]
-  rw [closure_reflMat, himg, ← hN]
-  exact (lineReflectionGroup_starClosure hM.2.1 hSM).symm
+  -- The star-closure of the lines of `j35Roots` is `N`: it contains `ℂ e₁`, the image of `ℂ e₀`
+  -- under the reflection in `h₃ = (τ + ω) (1, ω, 0)`.
+  set S' : Set (Submodule ℂ (EuclideanSpace ℂ (Fin 3))) :=
+    {ℂ ∙ h3Vec, ℂ ∙ h1Vec, ℂ ∙ stdVec 3 0}
+  have himg : (fun a => ℂ ∙ a) '' j35Roots = S' := by
+    simp [j35Roots, Set.image_insert_eq, S']
+  have hS'S : S' ⊆ S := by
+    rintro _ (rfl | rfl | rfl)
+    exacts [Or.inl rfl, Or.inr (Or.inr (Or.inl rfl)), Or.inr (Or.inr (Or.inr rfl))]
+  have hS'M : S' ⊆ M := hS'S.trans hSM
+  have h1' : ℂ ∙ stdVec 3 1 ∈ starClosure M S' := by
+    set u : EuclideanSpace ℂ (Fin 3) := WithLp.toLp 2 ![1, omega, 0]
+    have hu : ℂ ∙ u ∈ starClosure M S' := by
+      have hh : h3Vec = (tau + omega) • u := by
+        ext k; fin_cases k <;> simp [u]
+        linear_combination -omega_sq
+      have := subset_starClosure (M := M) (X := S') (show ℂ ∙ h3Vec ∈ S' from Or.inl rfl)
+      rwa [hh, Submodule.span_singleton_smul_eq (IsUnit.mk0 _ hw0)] at this
+    have h0 : ℂ ∙ stdVec 3 0 ∈ starClosure M S' := subset_starClosure (Or.inr (Or.inr rfl))
+    refine span_reflect_mem_of_eq isStarClosed_starClosure hu h0 (p := 2) (q := 1)
+      (c := -omega) ?_ ?_ (neg_ne_zero.mpr omega_ne_zero) ?_
+    · have hn : (‖omega‖ : ℂ) ^ 2 = 1 := by
+        rw [← Complex.mul_conj', conj_omega]; linear_combination -omega_sq
+      simp only [PiLp.inner_apply, Fin.sum_univ_three]
+      simp [u]
+      linear_combination hn
+    · simp only [PiLp.inner_apply, Fin.sum_univ_three]; simp [u]
+    · ext k; fin_cases k <;> simp [u]
+  have hNM : N ⊆ M := starClosure_subset_of le_rfl hM.2.1 hSM
+  have hN' : starClosure M S' = N := by
+    refine le_antisymm (starClosure_subset_of hNM hNs (hS'S.trans subset_starClosure))
+      (starClosure_subset_of (starClosure_subset_of le_rfl hM.2.1 hS'M) isStarClosed_starClosure
+        ?_)
+    rintro _ (rfl | rfl | rfl | rfl)
+    · exact subset_starClosure (Or.inl rfl)
+    · exact h1'
+    · exact subset_starClosure (Or.inr (Or.inl rfl))
+    · exact subset_starClosure (Or.inr (Or.inr rfl))
+  rw [closure_reflMat, himg, ← lineReflectionGroup_starClosure hM.2.1 hS'M, hN', ← hN]
 
 /-- `1/√2`. -/
 noncomputable def rt2 : ℂ := ((√2)⁻¹ : ℝ)

@@ -62,6 +62,14 @@ theorem span_reflect_mem' {N : Set (Submodule ℂ V)} (hN : IsStarClosed N) {w x
   push_cast
   ring
 
+/-- `span_reflect_mem'` for a line given by a nonzero multiple `c y` of `r_w x`, with
+`(w, w) = p` and `(w, x) = q`. -/
+theorem span_reflect_mem_of_eq {N : Set (Submodule ℂ V)} (hN : IsStarClosed N) {w x y : V}
+    (hwN : ℂ ∙ w ∈ N) (hxN : ℂ ∙ x ∈ N) {p q c : ℂ} (hp : inner ℂ w w = p)
+    (hq : inner ℂ w x = q) (hc : c ≠ 0) (h : x - (2 / p * q) • w = c • y) : ℂ ∙ y ∈ N := by
+  have := span_reflect_mem' hN hwN hxN
+  rwa [hp, hq, h, Submodule.span_singleton_smul_eq (IsUnit.mk0 _ hc)] at this
+
 section DLines
 
 variable {ι : Type*} [DecidableEq ι] {f : ι → V}

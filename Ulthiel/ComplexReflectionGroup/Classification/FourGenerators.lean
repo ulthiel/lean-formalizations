@@ -108,10 +108,10 @@ theorem isPrimGroup_f4 :
   calc f4Model f = _ := hLX
     _ ⊆ N := starClosure_subset_of hNL hNs hXN
 
-/-- The roots `e₀ - e₁, e₁ - e₂, e₂ - e₃, e₀ - i e₁, (1, 1, 1, 1)` of `N₄` [LT, §7.6.2]. -/
+/-- The roots `e₀ - e₁, e₁ - e₂, e₀ - i e₁, (1, 1, 1, 1)` of `N₄` [LT, §7.6.2]. -/
 noncomputable def n4Roots : Set (EuclideanSpace ℂ (Fin 4)) :=
-  {stdVec 4 0 - stdVec 4 1, stdVec 4 1 - stdVec 4 2, stdVec 4 2 - stdVec 4 3,
-    stdVec 4 0 - Complex.I • stdVec 4 1, WithLp.toLp 2 ![1, 1, 1, 1]}
+  {stdVec 4 0 - stdVec 4 1, stdVec 4 1 - stdVec 4 2, stdVec 4 0 - Complex.I • stdVec 4 1,
+    WithLp.toLp 2 ![1, 1, 1, 1]}
 
 /-- The lines of `D₄^{(4)}` and of `e₀ + ⋯ + e₃` lie in a star-closed set containing the lines of
 the roots of `N₄`; hence so do all pattern lines with `∏ ζ i = 1`. -/
@@ -119,15 +119,47 @@ theorem n4_subset {N : Set (Submodule ℂ (EuclideanSpace ℂ (Fin 4)))} (hN : I
     (hR : ∀ a ∈ n4Roots, ℂ ∙ a ∈ N) :
     dLines (stdVec 4) 4 ⊆ N ∧ patternLines (stdVec 4) (· = 1) ⊆ N := by
   have hf := orthonormal_stdVec 4
+  set f := stdVec 4
+  have h01 := hR _ (Or.inl rfl)
+  have h12 := hR _ (Or.inr (Or.inl rfl))
+  have hi := hR _ (Or.inr (Or.inr (Or.inl rfl)))
+  have hs := hR _ (Or.inr (Or.inr (Or.inr rfl)))
+  -- `e₂ - e₃` by reflections in roots of norm `2` and in `(1, 1, 1, 1)`:
+  -- `e₀ - e₁ ↦ e₀ + e₁ ↦ e₂ + e₃`, `e₀ - e₁ ↦ e₀ - e₂`, `e₀ + e₁ ↦ e₁ + e₂`,
+  -- `e₂ + e₃ ↦ e₁ - e₃`, `e₁ - e₂ ↦ e₂ - e₃`.
+  have h01' : ℂ ∙ (f 0 + f 1) ∈ N := span_reflect_mem_of_eq hN hi h01 (p := 2) (q := 1 - .I)
+    (by simp only [PiLp.inner_apply, Fin.sum_univ_four]; simp; norm_num)
+    (by simp only [PiLp.inner_apply, Fin.sum_univ_four]; simp; ring) Complex.I_ne_zero
+    (by ext k; fin_cases k <;> simp [f]; ring_nf; simp)
+  have h23' : ℂ ∙ (f 2 + f 3) ∈ N := span_reflect_mem_of_eq hN hs h01' (p := 4) (q := 2) (c := -1)
+    (by simp only [PiLp.inner_apply, Fin.sum_univ_four]; simp; norm_num)
+    (by simp only [PiLp.inner_apply, Fin.sum_univ_four]; simp [f]; norm_num) (by norm_num)
+    (by ext k; fin_cases k <;> simp [f] <;> norm_num)
+  have h02 : ℂ ∙ (f 0 - f 2) ∈ N := span_reflect_mem_of_eq hN h12 h01 (p := 2) (q := -1)
+    (by simp only [PiLp.inner_apply, Fin.sum_univ_four]; simp; norm_num)
+    (by simp only [PiLp.inner_apply, Fin.sum_univ_four]; simp) one_ne_zero
+    (by ext k; fin_cases k <;> simp [f])
+  have h12' : ℂ ∙ (f 1 + f 2) ∈ N := span_reflect_mem_of_eq hN h02 h01' (p := 2) (q := 1)
+    (by simp only [PiLp.inner_apply, Fin.sum_univ_four]; simp [f]; norm_num)
+    (by simp only [PiLp.inner_apply, Fin.sum_univ_four]; simp [f]) one_ne_zero
+    (by ext k; fin_cases k <;> simp [f])
+  have h13 : ℂ ∙ (f 1 - f 3) ∈ N := span_reflect_mem_of_eq hN h12' h23' (p := 2) (q := 1)
+    (c := -1) (by simp only [PiLp.inner_apply, Fin.sum_univ_four]; simp [f]; norm_num)
+    (by simp only [PiLp.inner_apply, Fin.sum_univ_four]; simp [f]) (by norm_num)
+    (by ext k; fin_cases k <;> simp [f])
+  have h23 : ℂ ∙ (f 2 - f 3) ∈ N := span_reflect_mem_of_eq hN h13 h12 (p := 2) (q := 1)
+    (c := -1) (by simp only [PiLp.inner_apply, Fin.sum_univ_four]; simp [f]; norm_num)
+    (by simp only [PiLp.inner_apply, Fin.sum_univ_four]; simp [f]) (by norm_num)
+    (by ext k; fin_cases k <;> simp [f])
   have hD : dLines (stdVec 4) 4 ⊆ N := by
     refine dLines_subset_of_simple (n := 1) hf (by norm_num) Complex.isPrimitiveRoot_I hN
-      (fun k => ?_) (a₀ := 0) (b₀ := 1) (by simp) (hR _ (Or.inr (Or.inr (Or.inr (Or.inl rfl)))))
+      (fun k => ?_) (a₀ := 0) (b₀ := 1) (by simp) hi
     fin_cases k
-    · exact hR _ (Or.inl rfl)
-    · exact hR _ (Or.inr (Or.inl rfl))
-    · exact hR _ (Or.inr (Or.inr (Or.inl rfl)))
+    · exact h01
+    · exact h12
+    · exact h23
   have hsum : ℂ ∙ patternVec (stdVec 4) (fun _ => 1) ∈ N := by
-    have := hR _ (Or.inr (Or.inr (Or.inr (Or.inr rfl))))
+    have := hs
     convert this using 3
     ext k; fin_cases k <;> simp [patternVec, Fin.sum_univ_four]
   refine ⟨hD, ?_⟩
@@ -143,10 +175,9 @@ theorem isPrimGroup_n4 :
   have hSL : S ⊆ n4Model f 1 := by
     rintro _ ⟨a, ha, rfl⟩
     simp only [n4Roots, Set.mem_insert_iff, Set.mem_singleton_iff] at ha
-    rcases ha with rfl | rfl | rfl | rfl | rfl
+    rcases ha with rfl | rfl | rfl | rfl
     · exact Or.inl ⟨0, 1, by simp, 1, one_pow 4, by rw [one_smul]⟩
     · exact Or.inl ⟨1, 2, by simp, 1, one_pow 4, by rw [one_smul]⟩
-    · exact Or.inl ⟨2, 3, by simp, 1, one_pow 4, by rw [one_smul]⟩
     · exact Or.inl ⟨0, 1, by simp, Complex.I, Complex.I_pow_four, rfl⟩
     · refine Or.inr ⟨fun _ => 1, fun _ => one_pow 4, by simp, ?_⟩
       congr 1; ext k; fin_cases k <;> simp [f, patternVec, Fin.sum_univ_four]
@@ -160,7 +191,8 @@ theorem isPrimGroup_n4 :
   · exact hD h
   · exact hP h
 
-/-- The roots `e₀ - e₁, e₁ - e₂, e₂ - e₃, e₀ - i e₁, (1, 1, 1, 1), e₀` of `O₄` [LT, §7.6.2]. -/
+/-- The roots `e₀, e₀ - e₁, e₁ - e₂, e₀ - i e₁, (1, 1, 1, 1)` of `O₄`: those of `N₄` and `e₀`
+[LT, §7.6.2]. -/
 noncomputable def o4Roots : Set (EuclideanSpace ℂ (Fin 4)) := insert (stdVec 4 0) n4Roots
 
 theorem isPrimGroup_o4 :
@@ -174,11 +206,10 @@ theorem isPrimGroup_o4 :
   have hSL : S ⊆ o4Model f 1 := by
     rintro _ ⟨a, ha, rfl⟩
     simp only [o4Roots, n4Roots, Set.mem_insert_iff, Set.mem_singleton_iff] at ha
-    rcases ha with rfl | rfl | rfl | rfl | rfl | rfl
+    rcases ha with rfl | rfl | rfl | rfl | rfl
     · exact Or.inl (Or.inr ⟨0, rfl⟩)
     · exact Or.inl (Or.inl ⟨0, 1, by simp, 1, one_pow 4, by rw [one_smul]⟩)
     · exact Or.inl (Or.inl ⟨1, 2, by simp, 1, one_pow 4, by rw [one_smul]⟩)
-    · exact Or.inl (Or.inl ⟨2, 3, by simp, 1, one_pow 4, by rw [one_smul]⟩)
     · exact Or.inl (Or.inl ⟨0, 1, by simp, Complex.I, Complex.I_pow_four, rfl⟩)
     · refine Or.inr ⟨fun _ => 1, fun _ => one_pow 4, by simp, ?_⟩
       congr 1; ext k; fin_cases k <;> simp [f, patternVec, Fin.sum_univ_four]
@@ -205,10 +236,9 @@ theorem isPrimGroup_o4 :
     · exact pattern_mem_of_prod_eq hf hNs hD hζ₁ hζ h₁ (by
         rw [h, Fin.prod_univ_four]; simp [ζ₁])
 
-/-- The roots `e₀ - e₁, e₁ - e₂, e₂, (λ, λ, 2)` of `J₃^{(4)}`, `λ = ½(-1 - i√7)`
-[LT, §7.6.2]. -/
+/-- The roots `e₁ - e₂, e₂, (λ, λ, 2)` of `J₃^{(4)}`, `λ = ½(-1 - i√7)` [LT, §7.6.2]. -/
 noncomputable def j34Roots : Set (EuclideanSpace ℂ (Fin 3)) :=
-  {stdVec 3 0 - stdVec 3 1, stdVec 3 1 - stdVec 3 2, stdVec 3 2, WithLp.toLp 2 ![lam, lam, 2]}
+  {stdVec 3 1 - stdVec 3 2, stdVec 3 2, WithLp.toLp 2 ![lam, lam, 2]}
 
 theorem isPrimGroup_j34 :
     IsPrimGroup (Subgroup.closure {g | eucMatrix g ∈ (fun a => reflMat a (-1)) '' j34Roots})
@@ -229,17 +259,38 @@ theorem isPrimGroup_j34 :
   have hSL : S ⊆ j3Model f lam := by
     rintro _ ⟨a, ha, rfl⟩
     simp only [j34Roots, Set.mem_insert_iff, Set.mem_singleton_iff] at ha
-    rcases ha with rfl | rfl | rfl | rfl
-    · exact Or.inl (Or.inl ⟨0, 1, by simp, 1, one_pow 2, by rw [one_smul]⟩)
+    rcases ha with rfl | rfl | rfl
     · exact Or.inl (Or.inl ⟨1, 2, by simp, 1, one_pow 2, by rw [one_smul]⟩)
     · exact Or.inl (Or.inr ⟨2, rfl⟩)
     · exact Or.inr ⟨ζ₀, hζ₀, hpat⟩
   set N := starClosure (j3Model f lam) S
   have hNs : IsStarClosed N := isStarClosed_starClosure
   have hR : ∀ a ∈ j34Roots, ℂ ∙ a ∈ N := fun a ha => subset_starClosure ⟨a, ha, rfl⟩
-  have h2 := hR _ (Or.inr (Or.inr (Or.inl rfl)))
+  have h12 := hR _ (Or.inl rfl)
+  have h2 := hR _ (Or.inr (Or.inl rfl))
+  have hh := hR _ (Or.inr (Or.inr rfl))
+  -- `e₀ - e₁`: `e₂ ↦ e₁` (in `e₁ - e₂`), `e₂ ↦ -½λ (e₀ + e₁)` (in `(λ, λ, 2)`), `e₀ + e₁ ↦ e₀ - e₁`
+  -- (in `e₁`).
+  have h1 : ℂ ∙ f 1 ∈ N := span_reflect_mem_of_eq hNs h12 h2 (p := 2) (q := -1)
+    (by simp only [PiLp.inner_apply, Fin.sum_univ_three]; simp; norm_num)
+    (by simp only [PiLp.inner_apply, Fin.sum_univ_three]; simp) one_ne_zero
+    (by ext k; fin_cases k <;> simp [f])
+  have hlam : lam ≠ 0 := fun h => by simpa [h] using lam_mul_conj
+  have h01' : ℂ ∙ (f 0 + f 1) ∈ N := span_reflect_mem_of_eq hNs hh h2 (p := 8) (q := 2)
+    (c := -lam / 2)
+    (by
+      have hn : (‖lam‖ : ℂ) ^ 2 = 2 := by rw [← Complex.mul_conj', conj_lam]; exact lam_mul_conj
+      simp only [PiLp.inner_apply, Fin.sum_univ_three]; simp
+      linear_combination 2 * hn)
+    (by simp only [PiLp.inner_apply, Fin.sum_univ_three]; simp [Complex.conj_ofNat])
+    (by simpa using hlam)
+    (by ext k; fin_cases k <;> simp [f] <;> ring)
+  have h01 : ℂ ∙ (f 0 - f 1) ∈ N := span_reflect_mem_of_eq hNs h1 h01' (p := 1) (q := 1)
+    (by simp only [PiLp.inner_apply, Fin.sum_univ_three]; simp [f])
+    (by simp only [PiLp.inner_apply, Fin.sum_univ_three]; simp [f]) one_ne_zero
+    (by ext k; fin_cases k <;> simp [f]; norm_num)
   have h12' : ℂ ∙ (f 1 + f 2) ∈ N := by
-    have := span_reflect_mem' hNs h2 (hR _ (Or.inr (Or.inl rfl)))
+    have := span_reflect_mem' hNs h2 h12
     convert this using 3
     ext k
     fin_cases k <;> simp [f, PiLp.inner_apply]
@@ -247,13 +298,13 @@ theorem isPrimGroup_j34 :
   have hD : dLines f 2 ⊆ N := by
     refine dLines_two_subset_of_simple (n := 1) hf hNs (fun k => ?_) h12'
     fin_cases k
-    · exact hR _ (Or.inl rfl)
-    · exact hR _ (Or.inr (Or.inl rfl))
+    · exact h01
+    · exact h12
   have hB : bLines f 2 ⊆ N := by
     rintro _ (h | ⟨i, rfl⟩)
     · exact hD h
     · exact span_mem_of_span_mem hf hNs hD h2 i
-  have h₀N : ℂ ∙ patternVec f ζ₀ ∈ N := hpat ▸ hR _ (Or.inr (Or.inr (Or.inr rfl)))
+  have h₀N : ℂ ∙ patternVec f ζ₀ ∈ N := hpat ▸ hh
   refine ⟨f, hf, span_stdVec_le fun i => Submodule.subset_span ⟨i, rfl⟩, lam, Or.inl rfl, ?_⟩
   rw [closure_reflMat]
   refine (lineReflectionGroup_eq_of_subset hL hSL ?_).symm
