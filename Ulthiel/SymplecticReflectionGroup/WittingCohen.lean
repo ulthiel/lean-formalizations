@@ -64,13 +64,6 @@ theorem hvec_mul_complex (v : ℍ[ℝ] × ℍ[ℝ]) (c : ℂ) : hvec (rmul v (of
   funext i
   fin_cases i <;> apply Complex.ext <;> simp [hvec, rmul, ofC, qx, qw] <;> ring
 
-theorem qx_cohenInner (x y : ℍ[ℝ] × ℍ[ℝ]) : qx (cohenInner x y) = cinner (hvec x) (hvec y) := by
-  apply Complex.ext <;> simp [qx, qw, hvec, cohenInner, cinner, Fin.sum_univ_four] <;> ring
-
-theorem qw_cohenInner (x y : ℍ[ℝ] × ℍ[ℝ]) :
-    qw (cohenInner x y) = cinner (cJ (hvec x)) (hvec y) := by
-  apply Complex.ext <;> simp [qx, qw, hvec, cohenInner, cinner, cJ, Fin.sum_univ_four] <;> ring
-
 /-- Cohen's reflection with a complex eigenvalue is the reflection `crefl` of the model. -/
 theorem hvec_cohenRefl (a x : ℍ[ℝ] × ℍ[ℝ]) (ξ : ℂ) :
     hvec (cohenRefl a (ofC ξ) x) = crefl ξ (hvec a) (hvec x) := by
@@ -221,12 +214,6 @@ theorem ccrd_cohenO1 (i : Fin 10) : ccrd (hvec (cohenO1 i)) = (-ε * μ1 i) • 
 
 theorem cJ_cJ (z : Fin 4 → ℂ) : cJ (cJ z) = -z := by
   funext i; fin_cases i <;> simp [cJ]
-
-theorem cinner_cJ_right (x z : Fin 4 → ℂ) : cinner x (cJ z) = -conj (cinner (cJ x) z) := by
-  simp [cinner, cJ, Fin.sum_univ_four]; ring
-
-theorem cinner_cJ_cJ (x z : Fin 4 → ℂ) : cinner (cJ x) (cJ z) = conj (cinner x z) := by
-  simp [cinner, cJ, Fin.sum_univ_four]; ring
 
 theorem cinner_smul_right (c : ℂ) (x z : Fin 4 → ℂ) : cinner x (c • z) = c * cinner x z := by
   simp [cinner, Finset.mul_sum]; exact Finset.sum_congr rfl fun _ _ => by ring

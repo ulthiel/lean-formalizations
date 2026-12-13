@@ -101,9 +101,6 @@ theorem gq_gm : gq 3 (-1) = (3 - Real.sqrt 5) / 8 := by simp [gq]; ring
 theorem gq_sp : gq 5 1 = (5 + Real.sqrt 5) / 8 := by simp [gq]
 theorem gq_sm : gq 5 (-1) = (5 - Real.sqrt 5) / 8 := by simp [gq]; ring
 
-theorem gq_ne_zero {A B : ℤ} (h : A ≠ 0) : gq A B ≠ 0 := by
-  rw [← gq_zero, Ne, gq_eq_gq]; omega
-
 /-- Three coordinates of a root with respect to orthonormal roots. Here `s` is their sum, and
 `g± = (3 ± √5)/8`. Either all vanish; or `s = 1` and one of them is `1`, or none vanishes and one
 is `g₊`; or `s = 3/4` and two do not vanish; or `s = (5 ± √5)/8` and one is `g±`; or `s = 1/2`

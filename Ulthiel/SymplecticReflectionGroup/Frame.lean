@@ -68,9 +68,6 @@ theorem mul_qsmul (p q : ℍ) (v : V) : J.qsmul (p * q) v = J.qsmul p (J.qsmul q
 
 theorem coe_qsmul (z : ℂ) (v : V) : J.qsmul z v = z • v := by simp [qsmul_def]
 
-theorem qsmul_smul (q : ℍ) (c : ℂ) (v : V) : J.qsmul q (c • v) = J.qsmul (q * c) v := by
-  rw [mul_qsmul, coe_qsmul]
-
 /-- A complex-linear map commuting with `J` commutes with the quaternionic scalars. -/
 theorem map_qsmul {F : Type*} [FunLike F V V] [LinearMapClass F ℂ V V] (g : F)
     (hg : ∀ x, J (g x) = g (J x)) (q : ℍ) (v : V) : g (J.qsmul q v) = J.qsmul q (g v) := by

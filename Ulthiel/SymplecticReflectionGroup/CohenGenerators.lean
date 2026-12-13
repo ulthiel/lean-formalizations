@@ -11,7 +11,7 @@ matrices in the standard basis of `ℂ²ⁿ`.
 
 @[expose] public section
 
-open Module Quaternion Submodule
+open Module Quaternion Submodule UnitaryGroup
 
 namespace SymplecticReflectionGroup
 
@@ -195,9 +195,9 @@ def monoMatrix (π : Equiv.Perm (Fin n)) (d : Fin n → ℍ) :
   | .inl a, .inr i => if i = π.symm a then -conj (snd (d i)) else 0
   | .inr a, .inr i => if i = π.symm a then conj (fst (d i)) else 0
 
-theorem stdMatrix_eq_monoMatrix_iff (g : QSpace n ≃ₗᵢ[ℂ] QSpace n) (π : Equiv.Perm (Fin n))
+theorem eucMatrix_eq_monoMatrix_iff (g : QSpace n ≃ₗᵢ[ℂ] QSpace n) (π : Equiv.Perm (Fin n))
     (d : Fin n → ℍ) :
-    stdMatrix g = monoMatrix π d ↔ (∀ x, stdJ n (g x) = g (stdJ n x)) ∧
+    eucMatrix g = monoMatrix π d ↔ (∀ x, stdJ n (g x) = g (stdJ n x)) ∧
       ∀ i, g (stdFrame n i) = (stdJ n).qsmul (d i) (stdFrame n (π i)) := by
   have hc : ∀ i a, (i = π.symm a) ↔ (a = π i) := fun i a => by rw [Equiv.eq_symm_apply, eq_comm]
   constructor
@@ -214,7 +214,7 @@ theorem stdMatrix_eq_monoMatrix_iff (g : QSpace n ≃ₗᵢ[ℂ] QSpace n) (π :
         simp [Matrix.mulVec, dotProduct, monoMatrix, qsmul_def, stdFrame, hc]
   · rintro ⟨hJ, hg⟩
     refine Matrix.ext fun k l => ?_
-    rw [stdMatrix_apply]
+    rw [eucMatrix_apply]
     rcases l with i | i
     · rw [show EuclideanSpace.single (Sum.inl i) (1 : ℂ) = stdFrame n i from rfl, hg]
       rcases k with a | a <;>
@@ -339,10 +339,10 @@ def monoGenMats (i₀ : Fin n) (SK SH : Set ℍˣ) : Set (Matrix (Fin n ⊕ Fin 
       (fun X => if X = i₀ then ((k⁻¹ : ℍˣ) : ℍ) else if X = U then (k : ℍ) else 1)) ∨
     (∃ h ∈ SH, M = monoMatrix 1 (fun X => if X = i₀ then (h : ℍ) else 1))}
 
-theorem stdMatrix_mem_monoGenMats_iff (i₀ : Fin n) (SK SH : Set ℍˣ)
+theorem eucMatrix_mem_monoGenMats_iff (i₀ : Fin n) (SK SH : Set ℍˣ)
     (g : QSpace n ≃ₗᵢ[ℂ] QSpace n) :
-    stdMatrix g ∈ monoGenMats i₀ SK SH ↔ g ∈ monoGens (stdJ n) (stdFrame n) i₀ SK SH := by
-  simp only [monoGenMats, monoGens, IsDiag, Set.mem_ofPred_eq, stdMatrix_eq_monoMatrix_iff,
+    eucMatrix g ∈ monoGenMats i₀ SK SH ↔ g ∈ monoGens (stdJ n) (stdFrame n) i₀ SK SH := by
+  simp only [monoGenMats, monoGens, IsDiag, Set.mem_ofPred_eq, eucMatrix_eq_monoMatrix_iff,
     Equiv.Perm.one_apply, Pi.one_apply, (stdJ n).one_qsmul]
   constructor
   · rintro (⟨i, j, hij, hJ, h⟩ | ⟨k, hk, U, hU, hJ, h⟩ | ⟨h, hh, hJ, hd⟩)
@@ -358,11 +358,11 @@ theorem stdMatrix_mem_monoGenMats_iff (i₀ : Fin n) (SK SH : Set ℍˣ)
 unitary transformations whose matrices in the standard basis are the matrices `monoGenMats` for the
 generators `QGroup.gens` of `K` and `QPair.gensH` of `H`. -/
 theorem model_mono_eq_closure {κ : QPair} (hτ : (QRType.mono n κ).Valid) :
-    (QRType.mono n κ).model = Subgroup.closure {g | stdMatrix g ∈
+    (QRType.mono n κ).model = Subgroup.closure {g | eucMatrix g ∈
       monoGenMats ⟨0, hτ.2.1⟩ κ.qgroup.gens κ.gensH} := by
   have hκ := hτ.1
   have := QPair.finite_K hκ
-  simp only [stdMatrix_mem_monoGenMats_iff]
+  simp only [eucMatrix_mem_monoGenMats_iff]
   exact monomialGroup_eq_closure (isFrame_stdFrame n) (QPair.H_le_K hκ) (QPair.commutator_le_H hκ)
     (QGroup.closure_gens (QPair.qgroup_valid hκ)) (QPair.closure_gensH hκ) _
 
@@ -377,8 +377,8 @@ open QuaternionicStructure
 theorem eq_of_frame {n : ℕ} {g g' : QSpace n ≃ₗᵢ[ℂ] QSpace n}
     (hg : ∀ x, stdJ n (g x) = g (stdJ n x)) (hg' : ∀ x, stdJ n (g' x) = g' (stdJ n x))
     (h : ∀ i, g (stdFrame n i) = g' (stdFrame n i)) : g = g' := by
-  refine stdMatrix_injective (Matrix.ext fun k l => ?_)
-  rw [stdMatrix_apply, stdMatrix_apply]
+  refine eucMatrix_injective (Matrix.ext fun k l => ?_)
+  rw [eucMatrix_apply, eucMatrix_apply]
   rcases l with i | i
   · exact congrFun (congrArg _ (h i)) k
   · rw [← stdJ_stdFrame, ← hg, ← hg', h]
@@ -392,17 +392,17 @@ def pairGenMats (S : Set (ℍˣ × ℍˣ)) : Set (Matrix (Fin 2 ⊕ Fin 2) (Fin 
 theorem pairGroup_eq_closure {B : Subgroup (ℍˣ × ℍˣ)} (hB : ∀ p ∈ B, p.swap ∈ B) {K : Subgroup ℍˣ}
     [Finite K] (hBK : ∀ p ∈ B, p.1 ∈ K) {S : Set (ℍˣ × ℍˣ)} (hS : Subgroup.closure S = B) :
     pairGroup (stdJ 2) (stdFrame 2 0) (stdFrame 2 1) B hB =
-      Subgroup.closure {g | stdMatrix g ∈ pairGenMats S} := by
-  set C := Subgroup.closure {g | stdMatrix g ∈ pairGenMats S}
+      Subgroup.closure {g | eucMatrix g ∈ pairGenMats S} := by
+  set C := Subgroup.closure {g | eucMatrix g ∈ pairGenMats S}
   have he := isFrame_stdFrame 2
   have hnorm : ∀ p ∈ B, ∀ i, ‖((![(p.1 : ℍ), (p.2 : ℍ)] : Fin 2 → ℍ) i)‖ = 1 := fun p hp i => by
     fin_cases i
     · exact norm_eq_one_of_mem (⟨p.1, hBK p hp⟩ : K)
     · exact norm_eq_one_of_mem (⟨p.2, hBK _ (hB p hp)⟩ : K)
-  have hgenJ : ∀ g ∈ {g | stdMatrix g ∈ pairGenMats S}, ∀ x, stdJ 2 (g x) = g (stdJ 2 x) := by
+  have hgenJ : ∀ g ∈ {g | eucMatrix g ∈ pairGenMats S}, ∀ x, stdJ 2 (g x) = g (stdJ 2 x) := by
     intro g hg
-    obtain h | ⟨p, -, h⟩ := (hg : stdMatrix g ∈ pairGenMats S) <;>
-      exact ((stdMatrix_eq_monoMatrix_iff _ _ _).mp h).1
+    obtain h | ⟨p, -, h⟩ := (hg : eucMatrix g ∈ pairGenMats S) <;>
+      exact ((eucMatrix_eq_monoMatrix_iff _ _ _).mp h).1
   have hCJ : ∀ g ∈ C, ∀ x, stdJ 2 (g x) = g (stdJ 2 x) := fun g hg => comm_of_mem_closure hgenJ hg
   -- the element with given values on the frame
   have hex : ∀ (π : Equiv.Perm (Fin 2)) (d : Fin 2 → ℍ), (∀ i, ‖d i‖ = 1) →
@@ -419,7 +419,7 @@ theorem pairGroup_eq_closure {B : Subgroup (ℍˣ × ℍˣ)} (hB : ∀ p ∈ B, 
     | mem p hpS =>
       obtain ⟨g, hgJ, hg⟩ := hex 1 _ (hnorm p (hS ▸ Subgroup.subset_closure hpS))
       exact ⟨g, Subgroup.subset_closure (Or.inr ⟨p, hpS,
-        (stdMatrix_eq_monoMatrix_iff _ _ _).mpr ⟨hgJ, hg⟩⟩), hg⟩
+        (eucMatrix_eq_monoMatrix_iff _ _ _).mpr ⟨hgJ, hg⟩⟩), hg⟩
     | one => exact ⟨1, C.one_mem, fun i => by fin_cases i <;> simp⟩
     | mul p q _ _ hp hq =>
       obtain ⟨cp, hcp, hp⟩ := hp
@@ -438,7 +438,7 @@ theorem pairGroup_eq_closure {B : Subgroup (ℍˣ × ℍˣ)} (hB : ∀ p ∈ B, 
   -- the transposition
   obtain ⟨sw, hswJ, hsw⟩ := hex (Equiv.swap 0 1) 1 (fun _ => by simp)
   have hswC : sw ∈ C := Subgroup.subset_closure
-    (Or.inl ((stdMatrix_eq_monoMatrix_iff _ _ _).mpr ⟨hswJ, hsw⟩))
+    (Or.inl ((eucMatrix_eq_monoMatrix_iff _ _ _).mpr ⟨hswJ, hsw⟩))
   refine le_antisymm (fun g hg => ?_) ((Subgroup.closure_le _).mpr ?_)
   · obtain ⟨hgJ, p, hp, hg⟩ := hg
     obtain ⟨c, hc, hcd⟩ := hdiag p hp
@@ -456,12 +456,12 @@ theorem pairGroup_eq_closure {B : Subgroup (ℍˣ × ℍˣ)} (hB : ∀ p ∈ B, 
       rw [this]
       exact C.mul_mem hc hswC
   · intro g hg
-    obtain h | ⟨p, hpS, h⟩ := (hg : stdMatrix g ∈ pairGenMats S)
-    · obtain ⟨hgJ, hg⟩ := (stdMatrix_eq_monoMatrix_iff _ _ _).mp h
+    obtain h | ⟨p, hpS, h⟩ := (hg : eucMatrix g ∈ pairGenMats S)
+    · obtain ⟨hgJ, hg⟩ := (eucMatrix_eq_monoMatrix_iff _ _ _).mp h
       refine ⟨hgJ, 1, B.one_mem, Or.inr ⟨?_, ?_⟩⟩
       · simpa using hg 0
       · simpa using hg 1
-    · obtain ⟨hgJ, hg⟩ := (stdMatrix_eq_monoMatrix_iff _ _ _).mp h
+    · obtain ⟨hgJ, hg⟩ := (eucMatrix_eq_monoMatrix_iff _ _ _).mp h
       refine ⟨hgJ, p, hS ▸ Subgroup.subset_closure hpS, Or.inl ⟨?_, ?_⟩⟩
       · simpa using hg 0
       · simpa using hg 1
@@ -469,7 +469,7 @@ theorem pairGroup_eq_closure {B : Subgroup (ℍˣ × ℍˣ)} (hB : ∀ p ∈ B, 
 /-- **Generators of the models of Waldron's groups** `G_m(a, b, r)`. -/
 theorem model_dic_eq_closure {m a b r : ℕ} (hτ : (QRType.dic m a b r).Valid) :
     (QRType.dic m a b r).model =
-      Subgroup.closure {g | stdMatrix g ∈ pairGenMats (dicGens m a b r kD)} := by
+      Subgroup.closure {g | eucMatrix g ∈ pairGenMats (dicGens m a b r kD)} := by
   have hD := hτ.1
   have : Finite (dicyclicQ m) := QGroup.finite_sub (q := .dic m) hD.1
   exact pairGroup_eq_closure (K := dicyclicQ m) (swap_mem_dicPairs m a b r) (fun p hp => by
@@ -569,7 +569,7 @@ theorem closure_sporadicGens (i : Fin 6) :
 /-- **Generators of the models of the six sporadic groups of pairs.** -/
 theorem model_pairs_eq_closure (i : Fin 6) :
     (QRType.pairs i).model =
-      Subgroup.closure {g | stdMatrix g ∈ pairGenMats (sporadicGens i)} := by
+      Subgroup.closure {g | eucMatrix g ∈ pairGenMats (sporadicGens i)} := by
   have hTO : cohenT ≤ cohenO := fun x hx => Subgroup.subset_closure (Or.inl hx)
   have : Finite cohenO := QGroup.finite_sub (q := .oct) trivial
   have : Finite cohenI := QGroup.finite_sub (q := .ico) trivial
@@ -640,7 +640,7 @@ noncomputable def complexGenMats (c : STClass) (n : ℕ) :
 scalar extension of the group of class `c` on `ℂ²ⁿ` is generated by the elements whose matrices
 in the standard basis lie in `complexGenMats c n`. -/
 theorem model_complex_eq_closure (c : STClass) (n : ℕ) :
-    (QRType.complex c n).model = Subgroup.closure {g | stdMatrix g ∈ complexGenMats c n} := by
+    (QRType.complex c n).model = Subgroup.closure {g | eucMatrix g ∈ complexGenMats c n} := by
   change complexModel c n = _
   rw [complexModel, extendGroup, complexModelW, Subgroup.map_map, MonoidHom.map_closure]
   congr 1
@@ -649,12 +649,12 @@ theorem model_complex_eq_closure (c : STClass) (n : ℕ) :
     MulEquiv.coe_toMonoidHom, Function.comp_apply, extendHom_apply]
   constructor
   · rintro ⟨h, hh, rfl⟩
-    exact ⟨_, hh, by rw [stdMatrix_extend, wMatrix_semiConj]⟩
+    exact ⟨_, hh, by rw [eucMatrix_extend, wMatrix_semiConj]⟩
   · rintro ⟨A, hA, hg⟩
-    have hU := stdMatrix_mem_unitaryGroup g
+    have hU := eucMatrix_mem_unitaryGroup g
     rw [hg] at hU
     obtain ⟨h, rfl⟩ := exists_eucMatrix_eq (mem_unitaryGroup_of_fromBlocks hU)
-    exact ⟨h, hA, stdMatrix_injective (by rw [stdMatrix_extend, wMatrix_semiConj, hg])⟩
+    exact ⟨h, hA, eucMatrix_injective (by rw [eucMatrix_extend, wMatrix_semiConj, hg])⟩
 
 end ComplexModel
 
@@ -684,8 +684,8 @@ theorem qrefl_single_apply (a : QSpace n) (k l : Fin n ⊕ Fin n) :
 
 /-- **The matrix of a reflection of order two.** A unitary map is the reflection `qrefl` in `a`
 exactly if its matrix is `reflMatrix` of the coordinates of `a`. -/
-theorem stdMatrix_eq_reflMatrix_iff (g : QSpace n ≃ₗᵢ[ℂ] QSpace n) (a : QSpace n) :
-    stdMatrix g = reflMatrix (fun k => a k) ↔ ∀ v, g v = qrefl (stdJ n) a v := by
+theorem eucMatrix_eq_reflMatrix_iff (g : QSpace n ≃ₗᵢ[ℂ] QSpace n) (a : QSpace n) :
+    eucMatrix g = reflMatrix (fun k => a k) ↔ ∀ v, g v = qrefl (stdJ n) a v := by
   constructor
   · intro h
     have hL : (g : QSpace n →ₗ[ℂ] QSpace n) = LinearMap.id - (2 : ℂ) • qproj (stdJ n) a := by
@@ -693,13 +693,13 @@ theorem stdMatrix_eq_reflMatrix_iff (g : QSpace n ≃ₗᵢ[ℂ] QSpace n) (a : 
       ext k
       simp only [OrthonormalBasis.coe_toBasis, EuclideanSpace.basisFun_apply,
         LinearMap.sub_apply, LinearMap.id_apply, LinearMap.smul_apply]
-      rw [← qrefl_eq_sub_qproj, qrefl_single_apply, ← h, stdMatrix_apply]
+      rw [← qrefl_eq_sub_qproj, qrefl_single_apply, ← h, eucMatrix_apply]
       rfl
     intro v
     rw [qrefl_eq_sub_qproj]
     exact congrArg (fun L : QSpace n →ₗ[ℂ] QSpace n => L v) hL
   · intro h
-    exact Matrix.ext fun k l => by rw [stdMatrix_apply, h, qrefl_single_apply]
+    exact Matrix.ext fun k l => by rw [eucMatrix_apply, h, qrefl_single_apply]
 
 /-- The coordinates of `∑ wᵢ eᵢ`: `(fst wᵢ)` in the first and `(snd wᵢ)` in the second half. -/
 noncomputable def rootCoords (w : Fin n → ℍ) : Fin n ⊕ Fin n → ℂ :=
@@ -715,7 +715,7 @@ theorem fcomb_stdFrame_apply (w : Fin n → ℍ) (k : Fin n ⊕ Fin n) :
 transformations with the matrices `reflMatrix (rootCoords w)`. -/
 theorem reflClosure_fcomb_eq (X : Set (Fin n → ℍ)) :
     reflClosure (stdJ n) (fcomb (stdJ n) (stdFrame n) '' X) =
-      Subgroup.closure {g | ∃ w ∈ X, stdMatrix g = reflMatrix (rootCoords w)} := by
+      Subgroup.closure {g | ∃ w ∈ X, eucMatrix g = reflMatrix (rootCoords w)} := by
   rw [reflClosure]
   congr 1
   ext g
@@ -724,25 +724,25 @@ theorem reflClosure_fcomb_eq (X : Set (Fin n → ℍ)) :
     refine ⟨w, hw, ?_⟩
     rw [show rootCoords w = fun k => fcomb (stdJ n) (stdFrame n) w k from
       funext fun k => (fcomb_stdFrame_apply w k).symm]
-    exact (stdMatrix_eq_reflMatrix_iff _ _).mpr h
+    exact (eucMatrix_eq_reflMatrix_iff _ _).mpr h
   · rintro ⟨w, hw, h⟩
-    refine ⟨_, ⟨w, hw, rfl⟩, (stdMatrix_eq_reflMatrix_iff _ _).mp ?_⟩
+    refine ⟨_, ⟨w, hw, rfl⟩, (eucMatrix_eq_reflMatrix_iff _ _).mp ?_⟩
     rw [h]; congr 1; exact funext fun k => (fcomb_stdFrame_apply w k).symm
 
 /-- **Generators of the primitive models of rank `3`, `4` and `5`.** -/
 theorem model_six_eq_closure (i : Fin 2) :
     (QRType.primitive (.six i)).model =
-      Subgroup.closure {g | ∃ w ∈ sixSets i, stdMatrix g = reflMatrix (rootCoords w)} :=
+      Subgroup.closure {g | ∃ w ∈ sixSets i, eucMatrix g = reflMatrix (rootCoords w)} :=
   reflClosure_fcomb_eq _
 
 theorem model_eight_eq_closure (i : Fin 4) :
     (QRType.primitive (.eight i)).model =
-      Subgroup.closure {g | ∃ w ∈ eightSets i, stdMatrix g = reflMatrix (rootCoords w)} :=
+      Subgroup.closure {g | ∃ w ∈ eightSets i, eucMatrix g = reflMatrix (rootCoords w)} :=
   reflClosure_fcomb_eq _
 
 theorem model_ten_eq_closure :
     (QRType.primitive .ten).model =
-      Subgroup.closure {g | ∃ w ∈ uSet, stdMatrix g = reflMatrix (rootCoords w)} :=
+      Subgroup.closure {g | ∃ w ∈ uSet, eucMatrix g = reflMatrix (rootCoords w)} :=
   reflClosure_fcomb_eq _
 
 end Reflections
@@ -762,10 +762,10 @@ noncomputable def zreflMatrix (ζ : ℂ) (u : Fin n ⊕ Fin n → ℂ) :
   1 + (ζ - 1) • Matrix.vecMulVec u (star u) +
     (starRingEnd ℂ ζ - 1) • Matrix.vecMulVec (stdJFun u) (star (stdJFun u))
 
-theorem stdMatrix_zreflIso {b : QSpace n} (hb : ‖b‖ = 1) {ζ : ℂ} (hζ : ‖ζ‖ = 1) :
-    stdMatrix (zreflIso (stdJ n) hb hζ) = zreflMatrix ζ (fun k => b k) := by
+theorem eucMatrix_zreflIso {b : QSpace n} (hb : ‖b‖ = 1) {ζ : ℂ} (hζ : ‖ζ‖ = 1) :
+    eucMatrix (zreflIso (stdJ n) hb hζ) = zreflMatrix ζ (fun k => b k) := by
   refine Matrix.ext fun k l => ?_
-  rw [stdMatrix_apply, (isQRoot_zreflIso hb hζ).2.2]
+  rw [eucMatrix_apply, (isQRoot_zreflIso hb hζ).2.2]
   simp only [EuclideanSpace.inner_single_right, one_mul, PiLp.add_apply, PiLp.smul_apply,
     smul_eq_mul, zreflMatrix, Matrix.add_apply, Matrix.smul_apply, Matrix.vecMulVec_apply,
     Pi.star_apply, RCLike.star_def, PiLp.single_apply, Matrix.one_apply]
@@ -806,31 +806,31 @@ theorem norm_sq_std (b : QSpace 2) :
 matrices `zreflMatrix ω (qcoords z)`, `z ∈ S` a unit vector. -/
 theorem wGroup_std_eq (S : Set (Fin 4 → ℂ)) :
     wGroup (stdJ 2) (stdFrame 2 0) (stdFrame 2 1) S = Subgroup.closure
-      {g | ∃ z ∈ S, ∑ i, ‖z i‖ ^ 2 = 1 ∧ stdMatrix g = zreflMatrix ω (qcoords z)} := by
+      {g | ∃ z ∈ S, ∑ i, ‖z i‖ ^ 2 = 1 ∧ eucMatrix g = zreflMatrix ω (qcoords z)} := by
   rw [wGroup]
   congr 1
   ext g
   constructor
   · rintro ⟨b, hb, hS, rfl⟩
     refine ⟨_, hS, by rw [← norm_sq_std, hb, one_pow], ?_⟩
-    rw [stdMatrix_zreflIso, qcoords_crd_std]
+    rw [eucMatrix_zreflIso, qcoords_crd_std]
   · rintro ⟨z, hz, hn, h⟩
     have hb : ‖(WithLp.toLp 2 (qcoords z) : QSpace 2)‖ = 1 := by
       have := norm_sq_std (WithLp.toLp 2 (qcoords z))
       rw [crd_std_toLp, hn] at this
       nlinarith [norm_nonneg (WithLp.toLp 2 (qcoords z) : QSpace 2)]
-    refine ⟨_, hb, by rw [crd_std_toLp]; exact hz, stdMatrix_injective ?_⟩
-    rw [h, stdMatrix_zreflIso]
+    refine ⟨_, hb, by rw [crd_std_toLp]; exact hz, eucMatrix_injective ?_⟩
+    rw [h, eucMatrix_zreflIso]
 
 /-- **Generators of the Witting models `O₁`, `O₂`.** -/
 theorem model_four_zero_eq_closure :
     (QRType.primitive (.four 0)).model = Subgroup.closure
-      {g | ∃ z ∈ o1Set, ∑ i, ‖z i‖ ^ 2 = 1 ∧ stdMatrix g = zreflMatrix ω (qcoords z)} :=
+      {g | ∃ z ∈ o1Set, ∑ i, ‖z i‖ ^ 2 = 1 ∧ eucMatrix g = zreflMatrix ω (qcoords z)} :=
   wGroup_std_eq _
 
 theorem model_four_one_eq_closure :
     (QRType.primitive (.four 1)).model = Subgroup.closure
-      {g | ∃ z ∈ o2Set, ∑ i, ‖z i‖ ^ 2 = 1 ∧ stdMatrix g = zreflMatrix ω (qcoords z)} :=
+      {g | ∃ z ∈ o2Set, ∑ i, ‖z i‖ ^ 2 = 1 ∧ eucMatrix g = zreflMatrix ω (qcoords z)} :=
   wGroup_std_eq _
 
 end Witting
@@ -849,17 +849,17 @@ theorem closure_eq_closure_of {G : Type*} [Group G] {A B : Set G}
   le_antisymm ((Subgroup.closure_le _).mpr hA) ((Subgroup.closure_le _).mpr hB)
 
 theorem exists_stdMatrix_eq_monoMatrix (π : Equiv.Perm (Fin n)) {d : Fin n → ℍ}
-    (hd : ∀ i, ‖d i‖ = 1) : ∃ g : QSpace n ≃ₗᵢ[ℂ] QSpace n, stdMatrix g = monoMatrix π d := by
+    (hd : ∀ i, ‖d i‖ = 1) : ∃ g : QSpace n ≃ₗᵢ[ℂ] QSpace n, eucMatrix g = monoMatrix π d := by
   have he := isFrame_stdFrame n
   have hf := he.qsmul_perm π hd
-  exact ⟨he.map hf, (stdMatrix_eq_monoMatrix_iff _ _ _).mpr ⟨he.map_comm hf, he.map_apply hf⟩⟩
+  exact ⟨he.map hf, (eucMatrix_eq_monoMatrix_iff _ _ _).mpr ⟨he.map_comm hf, he.map_apply hf⟩⟩
 
-theorem stdMatrix_mul_of_mono {g h : QSpace n ≃ₗᵢ[ℂ] QSpace n} {π σ : Equiv.Perm (Fin n)}
-    {d d' : Fin n → ℍ} (hg : stdMatrix g = monoMatrix π d) (hh : stdMatrix h = monoMatrix σ d') :
-    stdMatrix (g * h) = monoMatrix (π * σ) (fun i => d' i * d (σ i)) := by
-  obtain ⟨hgJ, hgf⟩ := (stdMatrix_eq_monoMatrix_iff _ _ _).mp hg
-  obtain ⟨hhJ, hhf⟩ := (stdMatrix_eq_monoMatrix_iff _ _ _).mp hh
-  refine (stdMatrix_eq_monoMatrix_iff _ _ _).mpr ⟨fun x => ?_, fun i => ?_⟩
+theorem eucMatrix_mul_of_mono {g h : QSpace n ≃ₗᵢ[ℂ] QSpace n} {π σ : Equiv.Perm (Fin n)}
+    {d d' : Fin n → ℍ} (hg : eucMatrix g = monoMatrix π d) (hh : eucMatrix h = monoMatrix σ d') :
+    eucMatrix (g * h) = monoMatrix (π * σ) (fun i => d' i * d (σ i)) := by
+  obtain ⟨hgJ, hgf⟩ := (eucMatrix_eq_monoMatrix_iff _ _ _).mp hg
+  obtain ⟨hhJ, hhf⟩ := (eucMatrix_eq_monoMatrix_iff _ _ _).mp hh
+  refine (eucMatrix_eq_monoMatrix_iff _ _ _).mpr ⟨fun x => ?_, fun i => ?_⟩
   · change stdJ n (g (h x)) = g (h (stdJ n x)); rw [hgJ, hhJ]
   · change g (h _) = _
     rw [hhf, (stdJ n).map_qsmul g hgJ, hgf, ← (stdJ n).mul_qsmul]; rfl
@@ -876,8 +876,8 @@ def monoReflMats (i₀ : Fin n) (SK SH : Set ℍˣ) :
 
 theorem closure_monoReflMats (i₀ : Fin n) {SK : Set ℍˣ} (SH : Set ℍˣ)
     (hSK : ∀ k ∈ SK, ‖(k : ℍ)‖ = 1) :
-    Subgroup.closure {g : QSpace n ≃ₗᵢ[ℂ] QSpace n | stdMatrix g ∈ monoReflMats i₀ SK SH} =
-      Subgroup.closure {g | stdMatrix g ∈ monoGenMats i₀ SK SH} := by
+    Subgroup.closure {g : QSpace n ≃ₗᵢ[ℂ] QSpace n | eucMatrix g ∈ monoReflMats i₀ SK SH} =
+      Subgroup.closure {g | eucMatrix g ∈ monoGenMats i₀ SK SH} := by
   have hn1 : ‖((1 : ℍˣ) : ℍ)‖ = 1 := by simp
   have hnorm : ∀ k ∈ SK, ∀ U : Fin n, ∀ X : Fin n,
       ‖(if X = i₀ then (k : ℍ) else if X = U then ((k⁻¹ : ℍˣ) : ℍ) else 1)‖ = 1 ∧
@@ -887,7 +887,7 @@ theorem closure_monoReflMats (i₀ : Fin n) {SK : Set ℍˣ} (SH : Set ℍˣ)
     have h2 : ‖((k⁻¹ : ℍˣ) : ℍ)‖ = 1 := by rw [Units.val_inv_eq_inv_val, norm_inv, h1, inv_one]
     constructor <;> split_ifs <;> simp [h1]
   have hswap : ∀ i j : Fin n, ∃ s : QSpace n ≃ₗᵢ[ℂ] QSpace n,
-      stdMatrix s = monoMatrix (Equiv.swap i j) 1 := fun i j =>
+      eucMatrix s = monoMatrix (Equiv.swap i j) 1 := fun i j =>
     exists_stdMatrix_eq_monoMatrix _ (fun _ => by simp)
   -- `T_k = D_k s` and `D_k = T_k s`
   have hfun1 : ∀ (k : ℍˣ) (U : Fin n), U ≠ i₀ →
@@ -914,24 +914,24 @@ theorem closure_monoReflMats (i₀ : Fin n) {SK : Set ℍˣ} (SH : Set ℍˣ)
       · simp [Equiv.swap_apply_of_ne_of_ne h0 h1, h0, h1]
   apply closure_eq_closure_of
   · intro g hg
-    obtain h | ⟨k, hk, U, hU, h⟩ | h := (hg : stdMatrix g ∈ monoReflMats i₀ SK SH)
+    obtain h | ⟨k, hk, U, hU, h⟩ | h := (hg : eucMatrix g ∈ monoReflMats i₀ SK SH)
     · exact Subgroup.subset_closure (Or.inl h)
     · obtain ⟨D, hD⟩ := exists_stdMatrix_eq_monoMatrix 1 (fun X => (hnorm k hk U X).2)
       obtain ⟨s, hs⟩ := hswap i₀ U
-      have : g = D * s := stdMatrix_injective (by
-        rw [h, stdMatrix_mul_of_mono hD hs, one_mul, hfun1 k U hU])
+      have : g = D * s := eucMatrix_injective (by
+        rw [h, eucMatrix_mul_of_mono hD hs, one_mul, hfun1 k U hU])
       rw [this]
       exact Subgroup.mul_mem _ (Subgroup.subset_closure (Or.inr (Or.inl ⟨k, hk, U, hU, hD⟩)))
         (Subgroup.subset_closure (Or.inl ⟨i₀, U, hU.symm, hs⟩))
     · exact Subgroup.subset_closure (Or.inr (Or.inr h))
   · intro g hg
-    obtain h | ⟨k, hk, U, hU, h⟩ | h := (hg : stdMatrix g ∈ monoGenMats i₀ SK SH)
+    obtain h | ⟨k, hk, U, hU, h⟩ | h := (hg : eucMatrix g ∈ monoGenMats i₀ SK SH)
     · exact Subgroup.subset_closure (Or.inl h)
     · obtain ⟨T, hT⟩ := exists_stdMatrix_eq_monoMatrix (Equiv.swap i₀ U)
         (fun X => (hnorm k hk U X).1)
       obtain ⟨s, hs⟩ := hswap i₀ U
-      have : g = T * s := stdMatrix_injective (by
-        rw [h, stdMatrix_mul_of_mono hT hs, Equiv.swap_mul_self, hfun2 k U hU])
+      have : g = T * s := eucMatrix_injective (by
+        rw [h, eucMatrix_mul_of_mono hT hs, Equiv.swap_mul_self, hfun2 k U hU])
       rw [this]
       exact Subgroup.mul_mem _ (Subgroup.subset_closure (Or.inr (Or.inl ⟨k, hk, U, hU, hT⟩)))
         (Subgroup.subset_closure (Or.inl ⟨i₀, U, hU.symm, hs⟩))
@@ -941,7 +941,7 @@ theorem closure_monoReflMats (i₀ : Fin n) {SK : Set ℍˣ} (SH : Set ℍˣ)
 twisted transpositions for the generators `QGroup.gens` of `K` and the diagonal reflections for
 the generators `QPair.gensH` of `H`. -/
 theorem model_mono_eq_closure_refl {κ : QPair} (hτ : (QRType.mono n κ).Valid) :
-    (QRType.mono n κ).model = Subgroup.closure {g | stdMatrix g ∈
+    (QRType.mono n κ).model = Subgroup.closure {g | eucMatrix g ∈
       monoReflMats ⟨0, hτ.2.1⟩ κ.qgroup.gens κ.gensH} := by
   have hκ := hτ.1
   have : Finite κ.K := QPair.finite_K hκ
@@ -990,22 +990,22 @@ def pairReflMats (X Y : Set ℍˣ) : Set (Matrix (Fin 2 ⊕ Fin 2) (Fin 2 ⊕ Fi
     (∃ h ∈ Y, M = monoMatrix 1 ![(h : ℍ), 1] ∨ M = monoMatrix 1 ![1, (h : ℍ)])}
 
 theorem closure_pairReflMats {X : Set ℍˣ} (Y : Set ℍˣ) (hX : ∀ x ∈ X, ‖(x : ℍ)‖ = 1) :
-    Subgroup.closure {g : QSpace 2 ≃ₗᵢ[ℂ] QSpace 2 | stdMatrix g ∈ pairReflMats X Y} =
-      Subgroup.closure {g | stdMatrix g ∈ pairGenMats (pairsOf X Y)} := by
+    Subgroup.closure {g : QSpace 2 ≃ₗᵢ[ℂ] QSpace 2 | eucMatrix g ∈ pairReflMats X Y} =
+      Subgroup.closure {g | eucMatrix g ∈ pairGenMats (pairsOf X Y)} := by
   have hinv : ∀ x ∈ X, ‖((x⁻¹ : ℍˣ) : ℍ)‖ = 1 := fun x hx => by
     rw [Units.val_inv_eq_inv_val, norm_inv, hX x hx, inv_one]
   obtain ⟨s, hs⟩ := exists_stdMatrix_eq_monoMatrix (Equiv.swap (0 : Fin 2) 1)
     (d := 1) (fun _ => by simp)
-  have hsC : ∀ {S : Set (ℍˣ × ℍˣ)}, s ∈ Subgroup.closure {g | stdMatrix g ∈ pairGenMats S} :=
+  have hsC : ∀ {S : Set (ℍˣ × ℍˣ)}, s ∈ Subgroup.closure {g | eucMatrix g ∈ pairGenMats S} :=
     Subgroup.subset_closure (Or.inl hs)
   apply closure_eq_closure_of
   · intro g hg
-    obtain h | ⟨x, hx, h⟩ | ⟨h, hh, e | e⟩ := (hg : stdMatrix g ∈ pairReflMats X Y)
+    obtain h | ⟨x, hx, h⟩ | ⟨h, hh, e | e⟩ := (hg : eucMatrix g ∈ pairReflMats X Y)
     · exact Subgroup.subset_closure (Or.inl h)
     · obtain ⟨D, hD⟩ := exists_stdMatrix_eq_monoMatrix 1
         (d := ![(x : ℍ), ((x⁻¹ : ℍˣ) : ℍ)]) (Fin.forall_fin_two.mpr ⟨hX x hx, hinv x hx⟩)
-      have : g = D * s := stdMatrix_injective (by
-        rw [h, stdMatrix_mul_of_mono hD hs, one_mul]
+      have : g = D * s := eucMatrix_injective (by
+        rw [h, eucMatrix_mul_of_mono hD hs, one_mul]
         congr 1; funext i; fin_cases i <;> simp)
       rw [this]
       exact Subgroup.mul_mem _
@@ -1013,13 +1013,13 @@ theorem closure_pairReflMats {X : Set ℍˣ} (Y : Set ℍˣ) (hX : ∀ x ∈ X, 
     · exact Subgroup.subset_closure (Or.inr ⟨(h, 1), Or.inr (Or.inl ⟨h, hh, rfl⟩), e⟩)
     · exact Subgroup.subset_closure (Or.inr ⟨(1, h), Or.inr (Or.inr ⟨h, hh, rfl⟩), e⟩)
   · intro g hg
-    obtain h | ⟨p, hp, h⟩ := (hg : stdMatrix g ∈ pairGenMats (pairsOf X Y))
+    obtain h | ⟨p, hp, h⟩ := (hg : eucMatrix g ∈ pairGenMats (pairsOf X Y))
     · exact Subgroup.subset_closure (Or.inl h)
     · obtain ⟨x, hx, rfl⟩ | ⟨h', hh', rfl⟩ | ⟨h', hh', rfl⟩ := hp
       · obtain ⟨T, hT⟩ := exists_stdMatrix_eq_monoMatrix (Equiv.swap (0 : Fin 2) 1)
           (d := ![((x⁻¹ : ℍˣ) : ℍ), (x : ℍ)]) (Fin.forall_fin_two.mpr ⟨hinv x hx, hX x hx⟩)
-        have : g = T * s := stdMatrix_injective (by
-          rw [h, stdMatrix_mul_of_mono hT hs, Equiv.swap_mul_self]
+        have : g = T * s := eucMatrix_injective (by
+          rw [h, eucMatrix_mul_of_mono hT hs, Equiv.swap_mul_self]
           congr 1; funext i; fin_cases i <;> simp)
         rw [this]
         exact Subgroup.mul_mem _ (Subgroup.subset_closure (Or.inr (Or.inl ⟨x, hx, hT⟩)))
@@ -1033,7 +1033,7 @@ theorem pairGroup_eq_closure_refl {B : Subgroup (ℍˣ × ℍˣ)} (hB : ∀ p �
     (hXY : pairsOf X Y ⊆ B) (hK : ∀ p ∈ B, p.1 ∈ Subgroup.closure X)
     (hN : ∀ h, (h, 1) ∈ B → h ∈ Subgroup.closure Y) :
     pairGroup (stdJ 2) (stdFrame 2 0) (stdFrame 2 1) B hB =
-      Subgroup.closure {g | stdMatrix g ∈ pairReflMats X Y} := by
+      Subgroup.closure {g | eucMatrix g ∈ pairReflMats X Y} := by
   have hX : ∀ x ∈ X, ‖(x : ℍ)‖ = 1 := fun x hx =>
     norm_eq_one_of_mem (⟨x, hBK _ (hXY (Or.inl ⟨x, hx, rfl⟩))⟩ : K)
   rw [closure_pairReflMats Y hX]
@@ -1057,7 +1057,7 @@ theorem pairsOf_dic (m a b r : ℕ) :
 the twisted transpositions for `ω^a, k, ω^b k` and `diag(ω^r, 1)`, `diag(1, ω^r)`, where
 `ω = e^{πi/m}`. -/
 theorem model_dic_eq_closure_refl {m a b r : ℕ} (hτ : (QRType.dic m a b r).Valid) :
-    (QRType.dic m a b r).model = Subgroup.closure {g | stdMatrix g ∈
+    (QRType.dic m a b r).model = Subgroup.closure {g | eucMatrix g ∈
       pairReflMats {ωD m ^ a, kD, ωD m ^ b * kD} {ωD m ^ r}} := by
   have hD := hτ.1
   have : Finite (dicyclicQ m) := QGroup.finite_sub (q := .dic m) hD.1
@@ -1253,19 +1253,19 @@ theorem unitSpans_eight (i : Fin 4) : UnitSpans (eightBase i) (eightSets i) := b
 many explicit roots.** -/
 theorem model_six_eq_closure_refl (i : Fin 2) :
     (QRType.primitive (.six i)).model =
-      Subgroup.closure {g | ∃ w ∈ sixBase i, stdMatrix g = reflMatrix (rootCoords w)} := by
+      Subgroup.closure {g | ∃ w ∈ sixBase i, eucMatrix g = reflMatrix (rootCoords w)} := by
   change reflClosure _ _ = _
   rw [reflClosure_fcomb_of_unitSpans (unitSpans_six i), reflClosure_fcomb_eq]
 
 theorem model_eight_eq_closure_refl (i : Fin 4) :
     (QRType.primitive (.eight i)).model =
-      Subgroup.closure {g | ∃ w ∈ eightBase i, stdMatrix g = reflMatrix (rootCoords w)} := by
+      Subgroup.closure {g | ∃ w ∈ eightBase i, eucMatrix g = reflMatrix (rootCoords w)} := by
   change reflClosure _ _ = _
   rw [reflClosure_fcomb_of_unitSpans (unitSpans_eight i), reflClosure_fcomb_eq]
 
 theorem model_ten_eq_closure_refl :
     (QRType.primitive .ten).model =
-      Subgroup.closure {g | ∃ w ∈ uRootBase, stdMatrix g = reflMatrix (rootCoords w)} := by
+      Subgroup.closure {g | ∃ w ∈ uRootBase, eucMatrix g = reflMatrix (rootCoords w)} := by
   change reflClosure _ _ = _
   rw [reflClosure_fcomb_of_unitSpans unitSpans_uSet, reflClosure_fcomb_eq]
 
@@ -1312,7 +1312,7 @@ theorem pairGroup_signedGraphK_eq {K : Subgroup ℍˣ} [Finite K] (o : ℍˣ) (h
     (hX : ∀ x ∈ X, o * x * o⁻¹ = x⁻¹ ∨ o * x * o⁻¹ = -x⁻¹)
     (hgen : K ≤ Subgroup.closure X) :
     pairGroup (stdJ 2) (stdFrame 2 0) (stdFrame 2 1) (signedGraphK K o) hB =
-      Subgroup.closure {g | stdMatrix g ∈ pairReflMats X {-1}} := by
+      Subgroup.closure {g | eucMatrix g ∈ pairReflMats X {-1}} := by
   refine pairGroup_eq_closure_refl hB (K := K) (fun p hp => hp.1) ?_ (fun p hp => hgen hp.1) ?_
   · rintro _ (⟨x, hx, rfl⟩ | ⟨h, rfl, rfl⟩ | ⟨h, rfl, rfl⟩)
     · refine ⟨hXK hx, ?_⟩
@@ -1346,7 +1346,7 @@ theorem tB_mul_ωu : rtB * ωu = iu := Units.ext (by
 theorem pairGroup_sporadic_zero :
     pairGroup (stdJ 2) (stdFrame 2 0) (stdFrame 2 1) (sporadicPairs 0)
         (swap_mem_sporadicPairs 0) =
-      Subgroup.closure {g | stdMatrix g ∈ pairReflMats {rtA, rtB} {-1}} := by
+      Subgroup.closure {g | eucMatrix g ∈ pairReflMats {rtA, rtB} {-1}} := by
   have : Finite cohenT := QGroup.finite_sub (q := .tet) trivial
   have hA : rtA ∈ cohenT := by
     rw [eq_inv_mul_of_mul_eq ju_mul_tA]
@@ -1398,7 +1398,7 @@ theorem ηu_mem_cohenO : ηu ∈ cohenO := Subgroup.subset_closure (Or.inr rfl)
 theorem pairGroup_sporadic_one :
     pairGroup (stdJ 2) (stdFrame 2 0) (stdFrame 2 1) (sporadicPairs 1)
         (swap_mem_sporadicPairs 1) =
-      Subgroup.closure {g | stdMatrix g ∈ pairReflMats {ju, roF1, roF2} {-1}} := by
+      Subgroup.closure {g | eucMatrix g ∈ pairReflMats {ju, roF1, roF2} {-1}} := by
   have : Finite cohenO := QGroup.finite_sub (q := .oct) trivial
   have hj : ju ∈ cohenO := cohenT_le_cohenO ju_mem_cohenT
   have hF1 : roF1 = ηu * ju * ωu := Units.ext (by
@@ -1441,7 +1441,7 @@ noncomputable def roE2 : ℍˣ := qu ⟨s2, 0, s2, 0⟩ (by rw [normSq_def']; si
 theorem pairGroup_sporadic_two :
     pairGroup (stdJ 2) (stdFrame 2 0) (stdFrame 2 1) (sporadicPairs 2)
         (swap_mem_sporadicPairs 2) =
-      Subgroup.closure {g | stdMatrix g ∈ pairReflMats {roE1, roE2} {iu, ju}} := by
+      Subgroup.closure {g | eucMatrix g ∈ pairReflMats {roE1, roE2} {iu, ju}} := by
   have : Finite cohenO := QGroup.finite_sub (q := .oct) trivial
   have hTO := cohenT_le_cohenO
   have hE1 : roE1 * iu = ηu := Units.ext (by
@@ -1553,7 +1553,7 @@ theorem cohenI_le_closure_riCD : cohenI ≤ Subgroup.closure ({iu, riC, riD} : S
 theorem pairGroup_sporadic_three :
     pairGroup (stdJ 2) (stdFrame 2 0) (stdFrame 2 1) (sporadicPairs 3)
         (swap_mem_sporadicPairs 3) =
-      Subgroup.closure {g | stdMatrix g ∈ pairReflMats {iu, riC, riD} ∅} := by
+      Subgroup.closure {g | eucMatrix g ∈ pairReflMats {iu, riC, riD} ∅} := by
   have : Finite cohenI := QGroup.finite_sub (q := .ico) trivial
   have hI : ∀ p ∈ galPairs, p.1 ∈ cohenI := fun p hp => by
     rw [← map_fst_galPairs]; exact ⟨p, hp, rfl⟩
@@ -1572,7 +1572,7 @@ theorem pairGroup_sporadic_three :
 theorem pairGroup_sporadic_five :
     pairGroup (stdJ 2) (stdFrame 2 0) (stdFrame 2 1) (sporadicPairs 5)
         (swap_mem_sporadicPairs 5) =
-      Subgroup.closure {g | stdMatrix g ∈ pairReflMats {iu, riC, riD} {-1}} := by
+      Subgroup.closure {g | eucMatrix g ∈ pairReflMats {iu, riC, riD} {-1}} := by
   have : Finite cohenI := QGroup.finite_sub (q := .ico) trivial
   have hI : ∀ p ∈ galPairsC2, p.1 ∈ cohenI := fun p hp => by
     rw [← map_fst_galPairsC2]; exact ⟨p, hp, rfl⟩
@@ -1603,7 +1603,7 @@ noncomputable def riG : ℍˣ := qu ⟨0, 1 / 2, (1 - gr) / 2, gr / 2⟩ (by
 theorem pairGroup_sporadic_four :
     pairGroup (stdJ 2) (stdFrame 2 0) (stdFrame 2 1) (sporadicPairs 4)
         (swap_mem_sporadicPairs 4) =
-      Subgroup.closure {g | stdMatrix g ∈ pairReflMats {iu, ju, riG} {-1}} := by
+      Subgroup.closure {g | eucMatrix g ∈ pairReflMats {iu, ju, riG} {-1}} := by
   have : Finite cohenI := QGroup.finite_sub (q := .ico) trivial
   have hG : riG = iu * ju * σu := Units.ext (by
     simp only [Units.val_mul, riG, val_qu, val_iu, val_ju, val_σu']; qcomp)
@@ -1640,7 +1640,7 @@ transposition, the twisted transpositions for `x ∈ sporadicReflX i` and the di
 `diag(h, 1)`, `diag(1, h)` for `h ∈ sporadicReflY i`. -/
 theorem model_pairs_eq_closure_refl (i : Fin 6) :
     (QRType.pairs i).model = Subgroup.closure
-      {g | stdMatrix g ∈ pairReflMats (sporadicReflX i) (sporadicReflY i)} := by
+      {g | eucMatrix g ∈ pairReflMats (sporadicReflX i) (sporadicReflY i)} := by
   fin_cases i
   · exact pairGroup_sporadic_zero
   · exact pairGroup_sporadic_one
@@ -1690,9 +1690,9 @@ noncomputable def o2Base : Set (Fin 4 → ℂ) :=
 theorem closure_zrefl_of_units {S S₀ : Set (Fin 4 → ℂ)} (h₀ : S₀ ⊆ S)
     (hS : ∀ z ∈ S, ∃ u : ℂ, ‖u‖ = 1 ∧ ∃ z₀ ∈ S₀, z = u • z₀) :
     Subgroup.closure {g : QSpace 2 ≃ₗᵢ[ℂ] QSpace 2 |
-        ∃ z ∈ S, ∑ i, ‖z i‖ ^ 2 = 1 ∧ stdMatrix g = zreflMatrix ω (qcoords z)} =
+        ∃ z ∈ S, ∑ i, ‖z i‖ ^ 2 = 1 ∧ eucMatrix g = zreflMatrix ω (qcoords z)} =
       Subgroup.closure {g | ∃ z ∈ S₀, ∑ i, ‖z i‖ ^ 2 = 1 ∧
-        stdMatrix g = zreflMatrix ω (qcoords z)} := by
+        eucMatrix g = zreflMatrix ω (qcoords z)} := by
   congr 1
   ext g
   constructor
@@ -1708,7 +1708,7 @@ theorem closure_zrefl_of_units {S S₀ : Set (Fin 4 → ℂ)} (h₀ : S₀ ⊆ S
 resp. `40` explicit roots.** -/
 theorem model_four_zero_eq_closure_refl :
     (QRType.primitive (.four 0)).model = Subgroup.closure
-      {g | ∃ z ∈ o1Base, ∑ i, ‖z i‖ ^ 2 = 1 ∧ stdMatrix g = zreflMatrix ω (qcoords z)} := by
+      {g | ∃ z ∈ o1Base, ∑ i, ‖z i‖ ^ 2 = 1 ∧ eucMatrix g = zreflMatrix ω (qcoords z)} := by
   rw [model_four_zero_eq_closure]
   refine closure_zrefl_of_units ?_ ?_
   · rintro z ⟨T, h | h⟩
@@ -1720,7 +1720,7 @@ theorem model_four_zero_eq_closure_refl :
 
 theorem model_four_one_eq_closure_refl :
     (QRType.primitive (.four 1)).model = Subgroup.closure
-      {g | ∃ z ∈ o2Base, ∑ i, ‖z i‖ ^ 2 = 1 ∧ stdMatrix g = zreflMatrix ω (qcoords z)} := by
+      {g | ∃ z ∈ o2Base, ∑ i, ‖z i‖ ^ 2 = 1 ∧ eucMatrix g = zreflMatrix ω (qcoords z)} := by
   rw [model_four_one_eq_closure]
   refine closure_zrefl_of_units ?_ ?_
   · rintro z (⟨T, h | h⟩ | ⟨T, h | h⟩)

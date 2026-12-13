@@ -156,16 +156,6 @@ theorem hasPath_skip {R : Set V} {k : ℕ} {f : ℕ → V} (hfk : f k = J (f 0))
       · simp only [show ¬ m ≤ i by omega, hmi, ite_false]
         exact hf (m + 1) (by omega)
 
-theorem norm_sub_one_sq (hζ1 : ‖ζ‖ = 1) (hζ : ζ.re = -1 / 2) : ‖ζ - 1‖ ^ 2 = 3 := by
-  rw [Complex.sq_norm, Complex.normSq_apply] at *
-  have h1 : ζ.re * ζ.re + ζ.im * ζ.im = 1 := by
-    have := congrArg (· ^ 2) hζ1
-    simp only [one_pow] at this
-    rw [Complex.sq_norm, Complex.normSq_apply] at this
-    exact this
-  simp only [Complex.sub_re, Complex.one_re, Complex.sub_im, Complex.one_im, sub_zero]
-  nlinarith [h1, hζ]
-
 theorem ne_one_of_re (hζ : ζ.re = -1 / 2) : ζ - 1 ≠ 0 := fun h => by
   have := congrArg Complex.re h
   simp [hζ] at this

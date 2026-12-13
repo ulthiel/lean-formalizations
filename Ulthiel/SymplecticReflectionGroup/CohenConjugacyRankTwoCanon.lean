@@ -107,10 +107,6 @@ theorem comap_inl_khPairs {K H : Subgroup ℍˣ} {hn : ∀ t ∈ K, ∀ h ∈ H,
   rw [mul_one]
   exact ⟨fun h => h.2.2, fun hh => ⟨hHK hh, K.one_mem, hh⟩⟩
 
-theorem card_comap_inl_pm {B : Subgroup (ℍˣ × ℍˣ)} (hB : ∀ h, (h, 1) ∈ B ↔ h = 1 ∨ h = -1) :
-    Nat.card (B.comap (MonoidHom.inl ℍˣ ℍˣ)) = 2 :=
-  card_eq_two_of_pm hB
-
 /-- The profile `(|K|, |H|, K has an element of order |K|/2)` of a group of pairs. -/
 def Prof (B : Subgroup (ℍˣ × ℍˣ)) (κ η : ℕ) (half : Prop) : Prop :=
   Nat.card (B.map (MonoidHom.fst ℍˣ ℍˣ)) = κ ∧ Nat.card (B.comap (MonoidHom.inl ℍˣ ℍˣ)) = η ∧

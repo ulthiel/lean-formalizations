@@ -181,9 +181,6 @@ theorem card_le_of_conj_tq {K : Subgroup ℍˣ} [Finite K]
 theorem mk5_sub_mk5 (c c' : ℝ) (q q' : ℍ) : mk5 c q - mk5 c' q' = mk5 (c - c') (q - q') := by
   funext l; fin_cases l <;> simp [mk5]
 
-theorem neg_mk5 (c : ℝ) (q : ℍ) : -mk5 c q = mk5 (-c) (-q) := by
-  funext l; fin_cases l <;> simp [mk5]
-
 theorem pmat_sum_uvec {v : Fin 5 → Fin 5 → ℝ}
     (hv : ∀ k l, dot (v k) (v l) = if k = l then 1 else 1 / 2) (π : Perm (Fin 6)) :
     pmat hv π (∑ k, uvec v k) = ∑ k, uvec v k - (6 : ℝ) • uvec v (π 0) := by

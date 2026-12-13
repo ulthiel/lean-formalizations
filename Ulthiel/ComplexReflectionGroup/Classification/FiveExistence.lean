@@ -28,39 +28,6 @@ theorem lineReflection_lineReflection (ℓ : Submodule ℂ V) (v : V) :
   have := congrArg (fun g : V ≃ₗᵢ[ℂ] V => g v) (lineReflection_mul_self ℓ)
   simpa using this
 
-/-- Conjugating the reflection in `⟨w⟩` by an involutive isometry `g`. -/
-theorem lineReflection_conj {g : V ≃ₗᵢ[ℂ] V} (hg : ∀ v, g (g v) = v) (w x : V) :
-    lineReflection (ℂ ∙ g w) x = g (lineReflection (ℂ ∙ w) (g x)) := by
-  rw [lineReflection_apply, lineReflection_apply, Submodule.starProjection_singleton,
-    Submodule.starProjection_singleton, map_sub, map_smul, map_smul, hg, LinearIsometryEquiv.norm_map]
-  congr 3
-  rw [← g.inner_map_map w (g x), hg]
-
-/-- If the reflection in `⟨w⟩` sends `x` to `c y`, it sends the lines `⟨x⟩` and `⟨y⟩` to each
-other. -/
-theorem reflect_pair {w x y : V} {c : ℂ} (hw : inner ℂ w w = (2 : ℂ)) (hx : x ≠ 0)
-    (heq : x - inner ℂ w x • w = c • y) :
-    ℂ ∙ lineReflection (ℂ ∙ w) x = ℂ ∙ y ∧ ℂ ∙ lineReflection (ℂ ∙ w) y = ℂ ∙ x := by
-  have hr := lineReflection_apply_of_inner_self_eq_two hw
-  have hc : c ≠ 0 := by
-    rintro rfl
-    rw [zero_smul, ← hr] at heq
-    exact hx ((LinearIsometryEquiv.map_eq_zero_iff _).mp heq)
-  rw [← hr] at heq
-  refine ⟨by rw [heq]; exact Submodule.span_singleton_smul_eq (IsUnit.mk0 _ hc) _, ?_⟩
-  have hy : y = c⁻¹ • lineReflection (ℂ ∙ w) x := by rw [heq, smul_smul, inv_mul_cancel₀ hc, one_smul]
-  rw [hy, map_smul, lineReflection_lineReflection]
-  exact Submodule.span_singleton_smul_eq (IsUnit.mk0 _ (inv_ne_zero hc)) _
-
-theorem reflect_orth {w x : V} (hw : inner ℂ w w = (2 : ℂ)) (h0 : inner ℂ w x = 0) :
-    lineReflection (ℂ ∙ w) x = x := by
-  rw [lineReflection_apply_of_inner_self_eq_two hw, h0, zero_smul, sub_zero]
-
-theorem reflect_self {w : V} : ℂ ∙ lineReflection (ℂ ∙ w) w = ℂ ∙ w := by
-  rw [lineReflection_apply_of_mem (mem_span_singleton_self w), ← neg_one_smul ℂ w]
-  exact Submodule.span_singleton_smul_eq (IsUnit.mk0 (-1 : ℂ) (by norm_num)) w
-
-
 /-- A line system containing an indecomposable subsystem `C` that meets every line
 non-orthogonally is indecomposable. -/
 theorem not_isDecomposable_of_core {C L : Set (Submodule ℂ V)} (hCL : C ⊆ L)
@@ -294,10 +261,6 @@ theorem h3_basis_orthonormal : Orthonormal ℂ ![e0, e1, u] := by
 
 variable (hspan : Submodule.span ℂ (Set.range ![e0, e1, u]) = ⊤)
 include hspan
-
-theorem finrank_h3 : finrank ℂ V = 3 := by
-  rw [← finrank_top ℂ V, ← hspan, finrank_span_eq_card (h3_basis_orthonormal h hu).linearIndependent,
-    Fintype.card_fin]
 
 theorem sSup_h3Lines : sSup (h3Lines e0 e1 u) = ⊤ := by
   rw [eq_top_iff, ← hspan, Submodule.span_le]

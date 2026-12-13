@@ -22,9 +22,6 @@ noncomputable def zax (u : Fin 2 → ℍ) : Fin 5 → ℝ := (nsq u)⁻¹ • ax
 /-- The quaternion `x` in the last four coordinates of `ℝ⁵`. -/
 def qv (x : ℍ) : Fin 5 → ℝ := ![0, x.re, x.imI, x.imJ, x.imK]
 
-theorem qv_add (x y : ℍ) : qv (x + y) = qv x + qv y := by
-  funext l; fin_cases l <;> simp [qv]
-
 theorem qv_smul (c : ℝ) (x : ℍ) : qv (c • x) = c • qv x := by
   funext l; fin_cases l <;> simp [qv]
 

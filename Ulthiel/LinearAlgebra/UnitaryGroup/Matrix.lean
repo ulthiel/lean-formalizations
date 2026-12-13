@@ -73,6 +73,25 @@ theorem eucMatrix_mul (g h : EuclideanSpace ℂ ι ≃ₗᵢ[ℂ] EuclideanSpace
 theorem eucMatrix_injective : Function.Injective (eucMatrix (ι := ι)) := fun g h e =>
   toUnitary.injective (Subtype.ext (by simpa using e))
 
+theorem eucMatrix_one : eucMatrix (1 : EuclideanSpace ℂ ι ≃ₗᵢ[ℂ] EuclideanSpace ℂ ι) = 1 := by
+  have := congrArg Subtype.val (map_one (toUnitary (ι := ι)))
+  simpa only [coe_toUnitary, OneMemClass.coe_one] using this
+
+theorem eucMatrix_inv (g : EuclideanSpace ℂ ι ≃ₗᵢ[ℂ] EuclideanSpace ℂ ι) :
+    eucMatrix g⁻¹ = (eucMatrix g)⁻¹ :=
+  (Matrix.inv_eq_left_inv (by rw [← eucMatrix_mul, inv_mul_cancel, eucMatrix_one])).symm
+
+theorem eucMatrix_pow (g : EuclideanSpace ℂ ι ≃ₗᵢ[ℂ] EuclideanSpace ℂ ι) (n : ℕ) :
+    eucMatrix (g ^ n) = eucMatrix g ^ n := by
+  induction n with
+  | zero => rw [pow_zero, pow_zero, eucMatrix_one]
+  | succ n ih => rw [pow_succ, pow_succ, eucMatrix_mul, ih]
+
+/-- The unitary transformations whose matrices lie in the image of `S` are those of `S`. -/
+theorem setOf_eucMatrix_mem_image (S : Set (EuclideanSpace ℂ ι ≃ₗᵢ[ℂ] EuclideanSpace ℂ ι)) :
+    {g | eucMatrix g ∈ eucMatrix '' S} = S :=
+  Set.preimage_image_eq S eucMatrix_injective
+
 /-- Every unitary matrix is the matrix of a unitary transformation. -/
 theorem exists_eucMatrix_eq {A : Matrix ι ι ℂ} (hA : A ∈ unitaryGroup ι ℂ) :
     ∃ g : EuclideanSpace ℂ ι ≃ₗᵢ[ℂ] EuclideanSpace ℂ ι, eucMatrix g = A :=

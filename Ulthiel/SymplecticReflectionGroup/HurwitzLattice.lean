@@ -212,9 +212,6 @@ theorem hCong_mul {x y : ℍ} (hx : x ∈ phQ8) (hy : y ∈ phQ8) : HCong (x * y
   have hi : IsHurwitz ⟨0, 1, 0, 0⟩ := ⟨0, 0, 1, 0, 0, by ext <;> simp⟩
   exact (hi.mul hc).mul hh'
 
-theorem hCong_mul_comm {x y : ℍ} (hx : x ∈ phQ8) (hy : y ∈ phQ8) : HCong (x * y) (y * x) :=
-  (hCong_mul hx hy).trans (by rw [add_comm x y]; exact (hCong_mul hy hx).symm)
-
 theorem hCong_star {x : ℍ} (hx : x ∈ phQ8) : HCong (star x) x := by
   have hs : star x = x ∨ star x = -x := by
     rcases hx with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>

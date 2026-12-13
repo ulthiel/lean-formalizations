@@ -40,17 +40,8 @@ theorem dmat_unitary {l m : ℍ} (hl : normSq l = 1) (hm : normSq m = 1) :
   fin_cases i <;> fin_cases j <;>
     simp [diagQ, Matrix.mul_apply, Fin.sum_univ_two, Quaternion.self_mul_star, hl, hm]
 
-theorem dmat_conjTranspose_mul {l m : ℍ} (hl : normSq l = 1) (hm : normSq m = 1) :
-    (diagQ l m)ᴴ * diagQ l m = 1 := by
-  refine Matrix.ext fun i j => ?_
-  fin_cases i <;> fin_cases j <;>
-    simp [diagQ, Matrix.mul_apply, Fin.sum_univ_two, Quaternion.star_mul_self, hl, hm]
-
 /-- The quaternion of the last four coordinates. -/
 def qpart (y : Fin 5 → ℝ) : ℍ := ⟨y 1, y 2, y 3, y 4⟩
-
-theorem mk5_qpart (y : Fin 5 → ℝ) : mk5 (y 0) (qpart y) = y := by
-  funext k; fin_cases k <;> rfl
 
 /-- **`ρ(diag(λ, μ))`** fixes the first coordinate and acts by `q ↦ λ̄ q μ` on `ℍ`. -/
 theorem rho_dmat {l m : ℍ} (hl : normSq l = 1) (hm : normSq m = 1) (c : ℝ) (q : ℍ) :

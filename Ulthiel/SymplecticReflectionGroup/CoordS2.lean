@@ -201,10 +201,6 @@ theorem dv_eq_zero_iff {β : Fin 4 → ℍ} {i : Fin 4} : dv β i = 0 ↔ β i =
   rw [dv, mul_eq_zero, or_iff_right]
   intro h; have := congrArg QuaternionAlgebra.re h; rw [Quaternion.re_coe] at this; norm_num at this
 
-omit hS in
-theorem normSq_dv (β : Fin 4 → ℍ) (i : Fin 4) : normSq (dv β i) = normSq (β i) / 4 := by
-  simp only [dv, map_mul, normSq_coe]; ring
-
 /-- The reflection of `dv γ` in `dv β` when `⟨dv β, dv γ⟩ = 1/2`. -/
 theorem IsCoordSystem.dv_sub_mem {β γ : Fin 4 → ℍ} (hx : dv β ∈ S) (hy : dv γ ∈ S)
     (hc : cinner β γ = 2) : dv (fun i => γ i - β i) ∈ S := by

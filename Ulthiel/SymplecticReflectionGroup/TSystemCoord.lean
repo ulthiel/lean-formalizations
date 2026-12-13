@@ -120,8 +120,6 @@ theorem gl_sq : gl ^ 2 = (3 - Real.sqrt 5) / 8 := by simp only [gl]; ring5
 
 theorem gh_sq : gh ^ 2 = (3 + Real.sqrt 5) / 8 := by simp only [gh]; ring5
 
-theorem gl_pos : 0 < gl := by simp only [gl]; nlinarith [sqrt5_lo]
-
 theorem gh_pos : 0 < gh := by simp only [gh]; positivity
 
 theorem eq_of_sq_eq {v c : ℝ} (hv : 0 ≤ v) (hc : 0 ≤ c) (h : v ^ 2 = c ^ 2) : v = c :=

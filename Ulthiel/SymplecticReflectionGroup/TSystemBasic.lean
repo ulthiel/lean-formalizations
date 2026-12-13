@@ -61,14 +61,6 @@ macro "qring" : tactic => `(tactic| (ext <;> simp only [Quaternion.re_mul, Quate
   Matrix.tail_cons, Fin.zero_eta, Fin.mk_one, Fin.isValue, Fin.reduceFinMk, Matrix.cons_val] <;>
   ring))
 
-theorem sum_qc_qb (x : ℍ) : ∑ μ, (qcomp x μ : ℍ) * qbasis μ = x := by
-  simp only [Fin.sum_univ_four]; qring
-
-theorem qdot_comm (x y : ℍ) : qdot x y = qdot y x := by simp only [qdot]; ring
-
-theorem normSq_eq_qdot (x : ℍ) : normSq x = qdot x x := by
-  rw [normSq_def']; simp only [qdot]; ring
-
 theorem re_mul_star (x y : ℍ) : (x * star y).re = qdot x y := by
   simp only [qdot, Quaternion.re_mul, Quaternion.re_star, Quaternion.imI_star,
     Quaternion.imJ_star, Quaternion.imK_star]; ring

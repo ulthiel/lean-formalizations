@@ -134,9 +134,6 @@ section FiveStar
 noncomputable def starValue (α β : ℂ) (k : ℕ) : ℝ :=
   ‖α - starRingEnd ℂ (fifthRoot k) * β‖ ^ 2
 
-theorem starValue_add_five (α β : ℂ) (k : ℕ) : starValue α β (k + 5) = starValue α β k := by
-  rw [starValue, starValue, fifthRoot_add_five]
-
 theorem norm_fifthRoot (k : ℕ) : ‖fifthRoot k‖ = 1 :=
   norm_eq_one_of_pow (by norm_num) (fifthRoot_pow_five k)
 

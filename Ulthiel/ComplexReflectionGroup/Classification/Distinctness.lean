@@ -802,12 +802,6 @@ theorem finrank_frame_add {n : ℕ} {f : Fin n → V} (hf : Orthonormal ℂ f) {
     rw [Fin.range_cons, Set.union_singleton]
   rw [← finrank_top ℂ V, ← hspan, ← hr, finrank_span_eq_card hli, Fintype.card_fin]
 
-omit [FiniteDimensional ℂ V] in
-theorem finrank_frame_zero {n : ℕ} {f : Fin n → V} (hf : Orthonormal ℂ f)
-    (hspan : Submodule.span ℂ (Set.range f ∪ {0}) = ⊤) : finrank ℂ V = n := by
-  rw [Set.union_singleton, Submodule.span_insert_zero] at hspan
-  exact finrank_of_frame hf hspan
-
 /-- `H₃` is a `5`-system. -/
 theorem isKSystem_h3Lines {e0 e1 u : V} (h3 : finrank ℂ V = 3) (hst : IsStarFrame e0 e1)
     (hu : IsStarDir e0 e1 u) : IsKSystem 5 (h3Lines e0 e1 u) := by

@@ -523,12 +523,6 @@ theorem conj_lam : starRingEnd ℂ lam = -1 - lam := by
 
 theorem lam_mul_conj : lam * (-1 - lam) = 2 := by linear_combination (-1 : ℂ) * lam_sq
 
-theorem lam_ne_zero : lam ≠ 0 := by
-  intro h; have := lam_mul_conj; rw [h] at this; norm_num at this
-
-theorem conj_lam_ne_zero : -1 - lam ≠ 0 := by
-  intro h; have := lam_mul_conj; rw [h] at this; norm_num at this
-
 /-- The ring `ℤ[λ]`. -/
 noncomputable def lamRing : Subring ℂ :=
   quadraticInt lam (-1) (-2) (by rw [lam_sq]; push_cast; ring)

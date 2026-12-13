@@ -42,8 +42,6 @@ theorem omega_cocycle {r : ℍ} (hr : r ∈ phQ8) :
 
 /-! ### Normal forms -/
 
-theorem qsg_star (e : Bool) : star (qsg e) = qsg e := by cases e <;> simp
-
 theorem r_eq_of_prod {a b r : ℍ} (ha : a ∈ phQ8) (hb : b ∈ phQ8) {e : Bool}
     (h : a * b * r = qsg e) : r = qsg e * (star b * star a) := by
   have hP := isPhaseGroup_phQ8

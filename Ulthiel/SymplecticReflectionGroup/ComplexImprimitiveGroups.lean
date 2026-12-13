@@ -65,22 +65,6 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [FiniteDim
   (hV : finrank ℂ V = 2)
 include hV
 
-omit hV in
-/-- The root line of a reflection `r ∈ reflSet a ζ`, `ζ ≠ 1`, is `ℂ a`. -/
-theorem range_eq_of_mem_reflSet {a : V} (ha : ‖a‖ = 1) {ζ : ℂ} (hζ1 : ζ ≠ 1)
-    {r : V ≃ₗᵢ[ℂ] V} (hr : r ∈ reflSet a ζ) (hrefl : IsReflection (linMap r)) :
-    LinearMap.range (1 - linMap r) = ℂ ∙ a := by
-  have ha0 : a ≠ 0 := by rintro rfl; simp at ha
-  refine (Submodule.eq_of_le_of_finrank_eq ?_ ?_).symm
-  · rw [Submodule.span_singleton_le_iff_mem]
-    refine ⟨(1 - ζ)⁻¹ • a, ?_⟩
-    have h1z : (1 : ℂ) - ζ ≠ 0 := sub_ne_zero.mpr (Ne.symm hζ1)
-    simp only [LinearMap.sub_apply, one_apply_eq_self, map_smul, linMap_apply,
-      reflSet_apply_self ha hr]
-    rw [show a - ζ • a = (1 - ζ) • a by rw [sub_smul, one_smul], smul_smul, inv_mul_cancel₀ h1z,
-      one_smul]
-  · rw [finrank_span_singleton ha0, hrefl.2]
-
 /-- The lines fixed by a reflection `r ∈ reflSet a ζ`, `ζ ≠ 1`, of a plane are `ℂ a` and its
 orthogonal line. -/
 theorem map_eq_iff_of_mem_reflSet {a : V} (ha : ‖a‖ = 1) {ζ : ℂ} (hζ1 : ζ ≠ 1)

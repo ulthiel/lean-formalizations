@@ -454,8 +454,6 @@ theorem mem_dicyclicQ_two_of_star {u : ℍˣ} {c : ℝ} (hc : c = 1 ∨ c = -1) 
   · simp [qb, qI, qJ, qK] at e0 e1 e2 e3
     exact ⟨-c, by rcases hc with rfl | rfl <;> norm_num, Or.inr (by ext <;> simp [qk] <;> linarith)⟩
 
-theorem neg_ju_mem_zpowers : ju ^ 3 ∈ Subgroup.zpowers ju := Subgroup.pow_mem _ (Subgroup.mem_zpowers _) 3
-
 theorem ju_sq : ((ju ^ 2 : ℍˣ) : ℍ) = -1 := by
   rw [Units.val_pow_eq_pow_val, val_ju, sq]; ext <;> simp
 

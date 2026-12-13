@@ -40,9 +40,6 @@ theorem uvec_succ (k : Fin 5) : uvec v k.succ = v k := rfl
 
 include hv
 
-omit hv in
-theorem if_pos_rfl'' {α : Type*} {k : Fin 6} {a b : α} : (if k = k then a else b) = a := by simp
-
 theorem dot_uvec (i j : Fin 6) : dot (uvec v i) (uvec v j) =
     ((if i = 0 then 0 else 1) + (if j = 0 then 0 else 1) - 1 + (if i = j then 1 else 0)) / 2 := by
   rw [uvec, uvec, dot_cons hv]

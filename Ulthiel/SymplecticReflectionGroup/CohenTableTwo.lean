@@ -309,9 +309,6 @@ theorem conj_qijk_inj {c : ℍ} (hc : normSq c = 1) {m m' : Fin 3}
       simpa only [mul_neg, neg_mul, back] using this
   fin_cases m <;> fin_cases m' <;> simp_all [qijk, qI, qJ, qK, Quaternion.ext_iff]
 
-theorem star_eq_of_mem_phC2 {u : ℍ} (hu : u ∈ phC2) : star u = u := by
-  rcases hu with rfl | rfl <;> simp
-
 /-- The root lines of `S₂` in [Coh80, Table II], spanned by the printed vectors
 `(ε_s ± ε_t)(1 - i)`, `2 ε_s`, `(1, ±1, ±1, ±1)` and `(1, ±p, ±q, ±r)` with `{p, q, r} = {i, j, k}`,
 each divided by its norm `2`, in Cohen's coordinates. -/
@@ -428,10 +425,6 @@ theorem fcomb_frameChange (A : Fin k → Fin k → ℍ) (u : Fin k → ℍ) :
   simp only [fcomb, frameChange, qsmul_sum, ← mul_qsmul, sum_qsmul']
   exact Finset.sum_comm
 
-theorem coordChange_lsmul (A : Fin k → Fin k → ℍ) (q : ℍ) (w : Fin k → ℍ) :
-    coordChange A (fun j => q * w j) = fun ν => q * coordChange A w ν := by
-  funext ν; simp only [coordChange, Finset.mul_sum, mul_assoc]
-
 variable {A : Fin k → Fin k → ℍ}
   (hrow : ∀ j l, ∑ ν, A j ν * star (A l ν) = if j = l then 1 else 0)
 include hrow
@@ -516,9 +509,6 @@ theorem conj_isCx {x c : ℍ} (hx : IsCx x) (hc : IsCx c) (hc1 : normSq c = 1) :
   rw [← isCx_comm hx hc, mul_assoc, self_mul_star, hc1, Quaternion.coe_one, mul_one]
 
 theorem isCx_real (r : ℝ) : IsCx (r : ℍ) := ⟨by simp, by simp⟩
-
-theorem star_mem_phC4 {p : ℍ} (hp : p ∈ phC4) : star p ∈ phC4 := by
-  rcases hp with rfl | rfl | rfl | rfl <;> simp [phC4, qI, Quaternion.ext_iff]
 
 theorem isCx_cbasis (i j : Fin k) : IsCx (cbasis i j) := by
   unfold cbasis; split_ifs <;> simp [IsCx]

@@ -201,9 +201,6 @@ theorem ncard_tVec {e : Fin 4 → ℍ} (he0 : e 0 = 1) (he1 : e 1 = qI ∨ e 1 =
 
 theorem sgn_mul_self (b : Bool) : sgn b * sgn b = 1 := by cases b <;> norm_num [sgn]
 
-theorem sgn_beq (a b : Bool) : sgn (a == b) = sgn b * sgn a := by
-  cases a <;> cases b <;> norm_num [sgn]
-
 @[simp] theorem sgn_true' : sgn true = 1 := by simp [sgn]
 
 theorem sgn_mul_mul_sgn (u v : Bool) (r : ℝ) : sgn v * r * sgn u = sgn (u == v) * r := by

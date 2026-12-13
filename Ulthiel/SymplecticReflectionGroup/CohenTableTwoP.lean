@@ -91,23 +91,6 @@ theorem lmat_lmul (t : ℍ) (u : Fin 2 → ℍ) (c : ℍ) :
   · ring
   · noncomm_ring
 
-/-- Multiplying the root by a unit conjugates the eigenvalue. -/
-theorem cmat_lmul {t : ℍ} (ht : normSq t = 1) (u : Fin 2 → ℍ) (η : ℍ) :
-    cmat (fun i => t * u i) η = cmat u (star t * η * t) := by
-  have hst : star t * t = 1 := by rw [Quaternion.star_mul_self, ht, Quaternion.coe_one]
-  rw [cmat, lmat_lmul, ht, inv_one, one_smul, cmat, star_mul, star_mul, star_star]
-  congr 2
-  rw [mul_sub, sub_mul, mul_one, hst, mul_assoc]
-
-/-- Multiplying the root by a nonzero real number does not change the reflection. -/
-theorem cmat_real_smul {r : ℝ} (hr : r ≠ 0) (u : Fin 2 → ℍ) (η : ℍ) :
-    cmat (fun i => (r : ℍ) * u i) η = cmat u η := by
-  rw [cmat, lmat_lmul, cmat]
-  congr 2
-  rw [Quaternion.star_coe, ← Quaternion.coe_commutes, ← mul_assoc, ← Quaternion.coe_mul,
-    Quaternion.normSq_coe, Quaternion.coe_mul_eq_smul, smul_smul, ← pow_two,
-    inv_mul_cancel₀ (pow_ne_zero 2 hr), one_smul]
-
 theorem cmat_conjTranspose_mul {u : Fin 2 → ℍ} (hu : nsq u ≠ 0) {η : ℍ} (hη : normSq η = 1) :
     (cmat u η)ᴴ * cmat u η = 1 :=
   mul_eq_one_comm.mp (cmat_unitary hu hη)
@@ -163,8 +146,6 @@ theorem rho_eq_spm {M : Matrix (Fin 2) (Fin 2) ℍ} (hM : Mᴴ * M = 1) {σ : Pe
     {ε : Fin 5 → ℝ} (h : ∀ w, axis (w ᵥ* M) = fun l => ε (σ.symm l) * axis w (σ.symm l)) :
     rho M = spm σ ε :=
   ext_axis fun w => by rw [← axis_vecMul w hM, h]; rfl
-
-theorem cconj_apply' {k : ℕ} (w : Fin k → ℍ) (i : Fin k) : cconj w i = star (w i) := rfl
 
 /-- `(1 - i)/2`. -/
 noncomputable def cIm : ℍ := ⟨1 / 2, -1 / 2, 0, 0⟩

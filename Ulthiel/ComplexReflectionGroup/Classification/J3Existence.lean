@@ -62,9 +62,6 @@ theorem conj_mem_tauEis : ∀ z ∈ tauEis, starRingEnd ℂ z ∈ tauEis := by
   rintro _ ⟨α, hα, β, hβ, rfl⟩
   exact ⟨_, conj_mem_eisenstein α hα, _, conj_mem_eisenstein β hβ, by simp [conj_tau]⟩
 
-theorem conj_omega_mul : starRingEnd ℂ omega * omega = 1 := by
-  rw [conj_omega]; linear_combination -omega_sq
-
 /-- The norm of `a + b ω`. -/
 theorem normSq_eis (a b : ℤ) :
     starRingEnd ℂ (a + b * omega) * (a + b * omega) = ((a ^ 2 - a * b + b ^ 2 : ℤ) : ℂ) := by

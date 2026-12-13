@@ -237,25 +237,6 @@ theorem half_lt_angleA {m : ℕ} (hm : 5 ≤ m) : 1 / 2 < angleA m := by
   linarith
 
 omit [FiniteDimensional ℂ V] in
-theorem cos_nonpos_of_le_four {m : ℕ} (hm : 2 ≤ m) (hm4 : m ≤ 4) :
-    Real.cos (2 * Real.pi / m) ≤ 0 := by
-  have hπ := Real.pi_pos
-  have h1 : (0 : ℝ) < m := by exact_mod_cast (by omega : 0 < m)
-  refine Real.cos_nonpos_of_pi_div_two_le_of_le ?_ ?_
-  · rw [le_div_iff₀ h1]; have : (m : ℝ) ≤ 4 := by exact_mod_cast hm4
-    nlinarith
-  · rw [div_le_iff₀ h1]; have : (2 : ℝ) ≤ m := by exact_mod_cast hm
-    nlinarith
-
-omit [FiniteDimensional ℂ V] in
-theorem cos_le_neg_half {m : ℕ} (hm : 2 ≤ m) (hm3 : m ≤ 3) :
-    Real.cos (2 * Real.pi / m) ≤ -1 / 2 := by
-  rcases (by omega : m = 2 ∨ m = 3) with rfl | rfl
-  · norm_num
-  · rw [show 2 * Real.pi / ((3 : ℕ) : ℝ) = Real.pi - Real.pi / 3 by push_cast; ring,
-      Real.cos_pi_sub, Real.cos_pi_div_three]; norm_num
-
-omit [FiniteDimensional ℂ V] in
 theorem normSq_one_add {ξ : ℂ} (hξ : ‖ξ‖ = 1) : ‖1 + ξ‖ ^ 2 = 2 + 2 * ξ.re := by
   rw [Complex.sq_norm, Complex.normSq_apply]
   have := Complex.sq_norm ξ

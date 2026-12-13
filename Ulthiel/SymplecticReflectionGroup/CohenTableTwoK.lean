@@ -609,9 +609,6 @@ theorem rTv_mem_rSet {u : ℍ} (hu : u ∈ phQ8) : rTv u ∈ rSet := by
   refine Or.inl ⟨1, normSq.map_one, Or.inr (Or.inr ⟨1, u, hu, 1, one_mem_phQ8, ?_⟩)⟩
   funext j; fin_cases j <;> simp [rTv]
 
-theorem sum_normSq_rTv {u : ℍ} (hu : normSq u = 1) : ∑ i, normSq (rTv u i) = 1 := by
-  simp [Fin.sum_univ_three, rTv, hu, normSq_ry, normSq_coe]; norm_num
-
 /-- The reflection in `(1/2, u/2, r ū)` maps `e₂` to `-u r̄ (1, u, 0)`. -/
 theorem crefl_rTv_two {u : ℍ} (hu : normSq u = 1) :
     crefl (rTv u) (cbasis 2) = fun j => (-(u * star ry)) * ![1, u, 0] j := by

@@ -115,10 +115,6 @@ theorem half_comm' (x : ℍ) : half * x = x * half := Quaternion.coe_commutes _ 
 
 theorem gr_comm (x : ℍ) : (gr : ℍ) * x = x * gr := Quaternion.coe_commutes _ x
 
-theorem one_sub_gr_comm (x : ℍ) : ((1 - gr : ℝ) : ℍ) * x = x * ((1 - gr : ℝ) : ℍ) :=
-  Quaternion.coe_commutes _ x
-
-
 /-- The unit relating the fourth printed vector of `R` to a reflection. -/
 noncomputable def rq4 : ℍ := ⟨0, (gr - 1) / 2, gr / 2, -1 / 2⟩
 

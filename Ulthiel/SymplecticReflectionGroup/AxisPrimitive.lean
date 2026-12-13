@@ -92,8 +92,6 @@ theorem dot_comb (α β γ δ : ℝ) (y y' : Fin 5 → ℝ) :
   simp only [dot, Fin.sum_univ_five, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
   ring
 
-theorem vecMul_one' (c : Fin 2 → ℍ) : c ᵥ* (1 : Matrix (Fin 2) (Fin 2) ℍ) = c := vecMul_one c
-
 /-- `ℝ⁵` as a Euclidean space. -/
 abbrev E5 := EuclideanSpace ℝ (Fin 5)
 

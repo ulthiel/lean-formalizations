@@ -259,11 +259,6 @@ variable {Γ : Set ((Fin 5 → ℝ) →ₗ[ℝ] (Fin 5 → ℝ))} {hid : LinearM
   {hinv : ∀ A ∈ Γ, ∃ B ∈ Γ, B ∘ₗ A = LinearMap.id ∧ A ∘ₗ B = LinearMap.id}
 
 omit [FiniteDimensional ℂ V] in
-theorem mem_rhoPre {g : V ≃ₗᵢ[ℂ] V} :
-    g ∈ rhoPre h hV Γ hid hmul hinv ↔ (∀ x, J (g x) = g (J x)) ∧ rho (qmat J a f g) ∈ Γ :=
-  Iff.rfl
-
-omit [FiniteDimensional ℂ V] in
 /-- The preimage of a finite set is finite, since the kernel of `ρ` is `±1`. -/
 theorem finite_rhoPre (hΓ : Γ.Finite) : Finite (rhoPre h hV Γ hid hmul hinv) := by
   change Finite ({g | (∀ x, J (g x) = g (J x)) ∧ rho (qmat J a f g) ∈ Γ} : Set (V ≃ₗᵢ[ℂ] V))

@@ -723,9 +723,6 @@ theorem vtxSet_finite (v : ℕ → V) (N : ℕ) : (vtxSet v N).Finite := by
     exact ⟨fun ⟨i, hi, h⟩ => ⟨i, hi, h.symm⟩, fun ⟨i, hi, h⟩ => ⟨i, hi, h.symm⟩⟩
   rw [this]; exact (Set.finite_Iio N).image _
 
-theorem span_mem_vtxSet {v : ℕ → V} {N i : ℕ} (hi : i < N) : ℂ ∙ v i ∈ vtxSet v N :=
-  ⟨i, hi, rfl⟩
-
 theorem map_mem_vtxSet {v : ℕ → V} {N : ℕ} (hv : ∀ i < N, v i ≠ 0) {g : V ≃ₗᵢ[ℂ] V}
     (h : ∀ i < N, ∃ j < N, ∃ lam : ℂ, g (v i) = lam • v j) :
     ∀ ℓ ∈ vtxSet v N, ℓ.map (linMap g) ∈ vtxSet v N := by
@@ -828,11 +825,6 @@ noncomputable def linePerm (K : Subgroup (V ≃ₗᵢ[ℂ] V)) (X : Set (Submodu
         rw [← map_linMap_mul, mul_inv_cancel, map_linMap_one]) }
   map_one' := Equiv.ext fun ℓ => Subtype.ext (map_linMap_one ℓ.1)
   map_mul' g h := Equiv.ext fun ℓ => Subtype.ext (map_linMap_mul ℓ.1 g.1 h.1)
-
-omit hV [FiniteDimensional ℂ V] in
-theorem linePerm_apply {K : Subgroup (V ≃ₗᵢ[ℂ] V)} {X : Set (Submodule ℂ V)}
-    {hK : ∀ g ∈ K, ∀ ℓ ∈ X, ℓ.map (linMap g) ∈ X} (g : K) (ℓ : X) :
-    ((linePerm K X hK g ℓ : X) : Submodule ℂ V) = ℓ.1.map (linMap g.1) := rfl
 
 /-- **Finiteness from an invariant set of lines.** A group of unitary transformations of a plane
 whose determinants are `n`-th roots of unity and which permutes a finite set containing three

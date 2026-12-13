@@ -210,19 +210,19 @@ theorem swapMatrix_mem_symplecticGroup : swapMatrix ∈ Matrix.symplecticGroup (
 
 /-- Cohen's reflection `s` for the standard frame of `ℂ⁴`, given by `swapMatrix`. -/
 noncomputable def stdSwap : QSpace 2 ≃ₗᵢ[ℂ] QSpace 2 :=
-  toUnitaryMatrix.symm ⟨swapMatrix, swapMatrix_mem_unitaryGroup⟩
+  toUnitary.symm ⟨swapMatrix, swapMatrix_mem_unitaryGroup⟩
 
-theorem stdMatrix_stdSwap : stdMatrix stdSwap = swapMatrix := by
+theorem eucMatrix_stdSwap : eucMatrix stdSwap = swapMatrix := by
   have := congrArg Subtype.val
-    (toUnitaryMatrix.apply_symm_apply (⟨swapMatrix, swapMatrix_mem_unitaryGroup⟩ :
+    (toUnitary.apply_symm_apply (⟨swapMatrix, swapMatrix_mem_unitaryGroup⟩ :
       Matrix.unitaryGroup (Fin 2 ⊕ Fin 2) ℂ))
-  rwa [coe_toUnitaryMatrix] at this
+  rwa [coe_toUnitary] at this
 
 theorem isCohenSwap_stdSwap : IsCohenSwap (stdJ 2) stdSwap (stdFrame 2 0) (stdFrame 2 1) := by
-  refine ⟨(comm_stdJ_iff _).mpr (stdMatrix_stdSwap ▸ swapMatrix_mem_symplecticGroup), ?_, ?_⟩
+  refine ⟨(comm_stdJ_iff _).mpr (eucMatrix_stdSwap ▸ swapMatrix_mem_symplecticGroup), ?_, ?_⟩
   all_goals
     ext k
-    rw [apply_eq_mulVec, stdMatrix_stdSwap]
+    rw [apply_eq_mulVec, eucMatrix_stdSwap]
     rcases k with i | i <;> fin_cases i <;>
       simp [swapMatrix, stdFrame, Matrix.mulVec, dotProduct]
 
@@ -244,11 +244,11 @@ noncomputable def wMatrix {n : ℕ} (h : stdW n ≃ₗᵢ[ℂ] stdW n) : Matrix 
   fun i j => (h ⟨stdFrame n j, subset_span (Set.mem_range_self j)⟩ : QSpace n) (Sum.inl i)
 
 /-- **The matrix of a scalar extension** `h_ℍ` is `diag(A, Ā)` for the matrix `A` of `h`. -/
-theorem stdMatrix_extend {n : ℕ} (h : stdW n ≃ₗᵢ[ℂ] stdW n) :
-    stdMatrix (extend (isLagrangian_stdW n) (isLagrangian_stdW n) h) =
+theorem eucMatrix_extend {n : ℕ} (h : stdW n ≃ₗᵢ[ℂ] stdW n) :
+    eucMatrix (extend (isLagrangian_stdW n) (isLagrangian_stdW n) h) =
       Matrix.fromBlocks (wMatrix h) 0 0 ((wMatrix h).map star) := by
   refine Matrix.ext fun k l => ?_
-  rw [stdMatrix_apply]
+  rw [eucMatrix_apply]
   rcases l with j | j
   · rw [show EuclideanSpace.single (Sum.inl j) (1 : ℂ) = stdFrame n j from rfl,
       extend_apply_of_mem _ _ _ (subset_span (Set.mem_range_self j))]
@@ -268,8 +268,8 @@ theorem mem_eModel_iff {t n : ℕ} {tw : Bool} (hpar : IsCohenParam t n tw)
     (g : QSpace 2 ≃ₗᵢ[ℂ] QSpace 2) :
     g ∈ eModel t n tw ↔ ∃ h ∈ cohenH ((isFrame_stdFrame 2).spanBasis 0)
       ((isFrame_stdFrame 2).spanBasis 1) t n tw,
-      stdMatrix g = Matrix.fromBlocks (wMatrix h) 0 0 ((wMatrix h).map star) ∨
-      stdMatrix g = Matrix.fromBlocks (wMatrix h) 0 0 ((wMatrix h).map star) * swapMatrix := by
+      eucMatrix g = Matrix.fromBlocks (wMatrix h) 0 0 ((wMatrix h).map star) ∨
+      eucMatrix g = Matrix.fromBlocks (wMatrix h) 0 0 ((wMatrix h).map star) * swapMatrix := by
   have hb := (isFrame_stdFrame 2).spanBasis.orthonormal
   have hdet := fun (h : stdW 2 ≃ₗᵢ[ℂ] stdW 2) (hh : h ∈ cohenH ((isFrame_stdFrame 2).spanBasis 0)
       ((isFrame_stdFrame 2).spanBasis 1) t n tw) =>
@@ -281,8 +281,8 @@ theorem mem_eModel_iff {t n : ℕ} {tw : Bool} (hpar : IsCohenParam t n tw)
     ((isFrame_stdFrame 2).norm_eq 0) ((isFrame_stdFrame 2).norm_eq 1)
     ((isFrame_stdFrame 2).inner_ne (by decide)) hdet]
   refine exists_congr fun h => and_congr_right fun _ => or_congr ?_ ?_
-  · rw [← stdMatrix_extend, stdMatrix_injective.eq_iff]
-  · rw [← stdMatrix_extend, ← stdMatrix_stdSwap, ← stdMatrix_mul, stdMatrix_injective.eq_iff]
+  · rw [← eucMatrix_extend, eucMatrix_injective.eq_iff]
+  · rw [← eucMatrix_extend, ← eucMatrix_stdSwap, ← eucMatrix_mul, eucMatrix_injective.eq_iff]
 
 /-- The isometry `ℂⁿ ≅ stdW n` mapping the standard basis to the standard frame. -/
 noncomputable def eucToW (n : ℕ) :=
@@ -1138,11 +1138,11 @@ theorem model_spec {τ : QRType} (hτ : τ.Valid) :
       IsSymplecticReflectionGroup (stdJ τ.rank) τ.model ∧
       IsSymplecticallyIrreducible (stdJ τ.rank)
         (linMaps (τ.model : Set (QSpace τ.rank ≃ₗᵢ[ℂ] QSpace τ.rank))) ∧
-      ∀ g ∈ τ.model, stdMatrix g ∈ Matrix.unitaryGroup (Fin τ.rank ⊕ Fin τ.rank) ℂ ∧
-        stdMatrix g ∈ Matrix.symplecticGroup (Fin τ.rank) ℂ := by
+      ∀ g ∈ τ.model, eucMatrix g ∈ Matrix.unitaryGroup (Fin τ.rank ⊕ Fin τ.rank) ℂ ∧
+        eucMatrix g ∈ Matrix.symplecticGroup (Fin τ.rank) ℂ := by
   obtain ⟨hG, hirr⟩ := model_sound hτ
   exact ⟨⟨finrank_qspace _, isCohenOf_model hτ⟩, hG, hirr, fun g hg =>
-    ⟨stdMatrix_mem_unitaryGroup g, (comm_stdJ_iff g).mp (hG.2.1 g hg)⟩⟩
+    ⟨eucMatrix_mem_unitaryGroup g, (comm_stdJ_iff g).mp (hG.2.1 g hg)⟩⟩
 
 /-- **Every group of type `τ` on `ℂ²ⁿ` with the standard quaternionic structure is conjugate to the
 model of `τ`**, by a unitary transformation commuting with `J`, that is, by a unitary symplectic

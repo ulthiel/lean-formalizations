@@ -114,10 +114,6 @@ variable {e₁ e₂ : V} (hfr : J.IsFrame ![e₁, e₂])
 /-- `u e₁ + v e₂`. -/
 noncomputable def pcomb (J : QuaternionicStructure V) (e₁ e₂ : V) (u v : ℍ) : V := J.qsmul u e₁ + J.qsmul v e₂
 
-theorem pcomb_add (u v u' v' : ℍ) : pcomb J e₁ e₂ u v + pcomb J e₁ e₂ u' v' =
-    pcomb J e₁ e₂ (u + u') (v + v') := by
-  simp only [pcomb, J.add_qsmul]; abel
-
 theorem pcomb_sub (u v u' v' : ℍ) : pcomb J e₁ e₂ u v - pcomb J e₁ e₂ u' v' =
     pcomb J e₁ e₂ (u - u') (v - v') := by
   simp only [pcomb, J.sub_qsmul]; abel

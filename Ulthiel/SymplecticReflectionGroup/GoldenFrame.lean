@@ -206,10 +206,6 @@ theorem normSq_cv (hv : IsPureUnit v) (a b : ℝ) : normSq (cv v a b) = a ^ 2 + 
 
 theorem cv_one_zero : cv v 1 0 = 1 := by simp [cv]
 
-theorem re_mul_cv (x : ℍ) (a b : ℝ) : (x * cv v a b).re = a * x.re + b * (x * v).re := by
-  rw [cv, mul_add, Quaternion.re_add, mul_coe_eq_smul, ← mul_assoc, mul_coe_eq_smul,
-    smul_mul_assoc, Quaternion.re_smul, Quaternion.re_smul, smul_eq_mul, smul_eq_mul]
-
 /-- The fifth root of unity `ζ = cos(2π/5) + sin(2π/5) v`. -/
 noncomputable def zeta (v : ℍ) : ℍ := cv v cosA sinA
 

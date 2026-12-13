@@ -101,15 +101,6 @@ noncomputable def tval (z : Fin 4 → ℂ) (T : Fin 10) : ℝ := 2 * cang (line 
 theorem sq_norm_eq (u : ℂ) : (‖u‖ : ℂ) ^ 2 = u * conj u := by
   rw [Complex.mul_conj, Complex.normSq_eq_norm_sq]; push_cast; rfl
 
-/-- `t_T(z)` as a polynomial in `z`, `z̄` and `ω`. -/
-theorem tval_eq (z : Fin 4 → ℂ) (T : Fin 10) :
-    ((tval z T : ℝ) : ℂ) = 2 * (cinner (line T) z * conj (cinner (line T) z) +
-      cinner (cJ (line T)) z * conj (cinner (cJ (line T)) z)) / 3 -
-      ∑ i, z i * conj (z i) := by
-  simp only [tval, cang, nsq]
-  push_cast
-  simp only [sq_norm_eq]
-
 theorem ω_cube : ω ^ 3 = 1 := by linear_combination (ω - 1) * ω_sq
 
 /-! ### The embedding of quaternionic lines into `ℝ⁵` -/

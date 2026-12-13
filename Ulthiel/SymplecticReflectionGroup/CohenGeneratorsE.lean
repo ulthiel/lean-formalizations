@@ -392,8 +392,8 @@ noncomputable def eReflMats (t n : ℕ) (tw : Bool) :
 
 theorem wMatrix_mul {n : ℕ} (h h' : stdW n ≃ₗᵢ[ℂ] stdW n) :
     wMatrix (h * h') = wMatrix h * wMatrix h' := by
-  have := stdMatrix_extend (h * h')
-  rw [extend_mul, stdMatrix_mul, stdMatrix_extend, stdMatrix_extend, fromBlocks_multiply] at this
+  have := eucMatrix_extend (h * h')
+  rw [extend_mul, eucMatrix_mul, eucMatrix_extend, eucMatrix_extend, fromBlocks_multiply] at this
   have := congrArg toBlocks₁₁ this
   simpa using this.symm
 
@@ -466,25 +466,25 @@ end Std
 /-- **Generating reflections of the model of `E(H)`.** The model of `E(H)` on `ℂ⁴` is generated
 by the elements whose matrices in the standard basis lie in `eReflMats`. -/
 theorem eModel_eq_closure {t n : ℕ} {tw : Bool} (hpar : IsCohenParam t n tw) :
-    eModel t n tw = Subgroup.closure {g | stdMatrix g ∈ eReflMats t n tw} := by
+    eModel t n tw = Subgroup.closure {g | eucMatrix g ∈ eReflMats t n tw} := by
   have hb := (isFrame_stdFrame 2).spanBasis.orthonormal
   have hH := cohenH_eq_closure_eGens (finrank_stdW 2) (hb.1 0) (hb.1 1) (hb.2 (by decide)) hpar
     (reflIso_mem _ _ _ _) (reflIso_mem _ _ _ _) (ra := stdRa t) (rb := stdRb t)
   set ζs := scalarIso (V := stdW 2) (zetaT (2 * n)) (norm_zetaT _)
   set E := extendHom (isLagrangian_stdW 2)
-  have hT : ∀ g, stdMatrix g ∈ eReflMats t n tw ↔
+  have hT : ∀ g, eucMatrix g ∈ eReflMats t n tw ↔
       (∃ h ∈ eGens (V := stdW 2) t n tw (stdRa t) (stdRb t), E h = g) ∨ g = stdSwap ∨ g = E ζs * stdSwap := by
     intro g
     simp only [eReflMats, eGenMats_eq_image, Set.mem_union, Set.mem_image,
       Set.mem_insert_iff, Set.mem_singleton_iff]
     refine or_congr ⟨?_, ?_⟩ (or_congr ?_ ?_)
     · rintro ⟨_, ⟨h, hh, rfl⟩, hg⟩
-      exact ⟨h, hh, stdMatrix_injective (by rw [hg]; exact stdMatrix_extend h)⟩
+      exact ⟨h, hh, eucMatrix_injective (by rw [hg]; exact eucMatrix_extend h)⟩
     · rintro ⟨h, hh, rfl⟩
-      exact ⟨_, ⟨h, hh, rfl⟩, stdMatrix_extend h⟩
-    · rw [← stdMatrix_stdSwap, stdMatrix_injective.eq_iff]
-    · rw [scalSwap, ← wMatrix_scalarIso, ← stdMatrix_extend, ← stdMatrix_stdSwap, ← stdMatrix_mul,
-        stdMatrix_injective.eq_iff]
+      exact ⟨_, ⟨h, hh, rfl⟩, eucMatrix_extend h⟩
+    · rw [← eucMatrix_stdSwap, eucMatrix_injective.eq_iff]
+    · rw [scalSwap, ← wMatrix_scalarIso, ← eucMatrix_extend, ← eucMatrix_stdSwap, ← eucMatrix_mul,
+        eucMatrix_injective.eq_iff]
       rfl
   rw [eModel, cohenE, hH, extendGroup, MonoidHom.map_closure, Subgroup.zpowers_eq_closure,
     ← Subgroup.closure_union]

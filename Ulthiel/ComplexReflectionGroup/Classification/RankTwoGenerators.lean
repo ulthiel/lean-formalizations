@@ -23,7 +23,6 @@ unitary matrices `rk2Mats k`.
 
 open Module End Submodule UnitaryGroup
 
-set_option linter.unusedSimpArgs false
 
 namespace ComplexReflectionGroup
 
@@ -259,21 +258,21 @@ theorem O_rel_twelve : (r₁⁻¹ * (c * (r₁ * r₁ * r₂)) * r₁) * (c * (r
     (r₁ * (c * (r₁ * r₁ * r₂)) * r₁⁻¹) * r₁⁻¹ ∈ scalars := by
   have : Nontrivial V := Module.nontrivial_of_finrank_eq_succ hV
   refine mem_scalars_of_fix_vO hV he₁ he₂ h₁₂ ?_ ?_ ?_ <;>
-    simp only [map_eq_of_mem_scalars hc, map_eq_of_mem_scalars (scalars.inv_mem hc), mul_inv_rev, map_linMap_mul, lO_one_0 he₁ he₂ h₁₂ h1, lO_one_inv_0 he₁ he₂ h₁₂ h1, lO_one_1 he₁ he₂ h₁₂ h1, lO_one_inv_1 he₁ he₂ h₁₂ h1, lO_one_2 he₁ he₂ h₁₂ h1, lO_one_inv_5 he₁ he₂ h₁₂ h1, lO_one_3 he₁ he₂ h₁₂ h1, lO_one_inv_2 he₁ he₂ h₁₂ h1, lO_one_4 he₁ he₂ h₁₂ h1, lO_one_inv_3 he₁ he₂ h₁₂ h1, lO_one_5 he₁ he₂ h₁₂ h1, lO_one_inv_4 he₁ he₂ h₁₂ h1, lO_two_0 he₁ he₂ h₁₂ h2, lO_two_inv_3 he₁ he₂ h₁₂ h2, lO_two_1 he₁ he₂ h₁₂ h2, lO_two_inv_5 he₁ he₂ h₁₂ h2, lO_two_2 he₁ he₂ h₁₂ h2, lO_two_inv_2 he₁ he₂ h₁₂ h2, lO_two_3 he₁ he₂ h₁₂ h2, lO_two_inv_1 he₁ he₂ h₁₂ h2, lO_two_4 he₁ he₂ h₁₂ h2, lO_two_inv_4 he₁ he₂ h₁₂ h2, lO_two_5 he₁ he₂ h₁₂ h2, lO_two_inv_0 he₁ he₂ h₁₂ h2]
+    simp only [map_eq_of_mem_scalars hc, map_linMap_mul, lO_one_0 he₁ he₂ h₁₂ h1, lO_one_inv_0 he₁ he₂ h₁₂ h1, lO_one_1 he₁ he₂ h₁₂ h1, lO_one_inv_1 he₁ he₂ h₁₂ h1, lO_one_2 he₁ he₂ h₁₂ h1, lO_one_inv_5 he₁ he₂ h₁₂ h1, lO_one_3 he₁ he₂ h₁₂ h1, lO_one_inv_2 he₁ he₂ h₁₂ h1, lO_one_4 he₁ he₂ h₁₂ h1, lO_one_inv_3 he₁ he₂ h₁₂ h1, lO_one_5 he₁ he₂ h₁₂ h1, lO_two_0 he₁ he₂ h₁₂ h2, lO_two_1 he₁ he₂ h₁₂ h2, lO_two_2 he₁ he₂ h₁₂ h2, lO_two_3 he₁ he₂ h₁₂ h2, lO_two_4 he₁ he₂ h₁₂ h2, lO_two_5 he₁ he₂ h₁₂ h2]
 
 /-- A relation for the generators of `G₁₃`. -/
 theorem O_rel_thirteen : (c * (r₁ * r₁ * r₂)) * (r₁⁻¹ * (c * (r₁ * r₁ * r₂)) * r₁) * (r₁ * r₁) *
     (c * (r₁ * r₁ * r₂)) * r₁⁻¹ ∈ scalars := by
   have : Nontrivial V := Module.nontrivial_of_finrank_eq_succ hV
   refine mem_scalars_of_fix_vO hV he₁ he₂ h₁₂ ?_ ?_ ?_ <;>
-    simp only [map_eq_of_mem_scalars hc, map_eq_of_mem_scalars (scalars.inv_mem hc), mul_inv_rev, map_linMap_mul, lO_one_0 he₁ he₂ h₁₂ h1, lO_one_inv_0 he₁ he₂ h₁₂ h1, lO_one_1 he₁ he₂ h₁₂ h1, lO_one_inv_1 he₁ he₂ h₁₂ h1, lO_one_2 he₁ he₂ h₁₂ h1, lO_one_inv_5 he₁ he₂ h₁₂ h1, lO_one_3 he₁ he₂ h₁₂ h1, lO_one_inv_2 he₁ he₂ h₁₂ h1, lO_one_4 he₁ he₂ h₁₂ h1, lO_one_inv_3 he₁ he₂ h₁₂ h1, lO_one_5 he₁ he₂ h₁₂ h1, lO_one_inv_4 he₁ he₂ h₁₂ h1, lO_two_0 he₁ he₂ h₁₂ h2, lO_two_inv_3 he₁ he₂ h₁₂ h2, lO_two_1 he₁ he₂ h₁₂ h2, lO_two_inv_5 he₁ he₂ h₁₂ h2, lO_two_2 he₁ he₂ h₁₂ h2, lO_two_inv_2 he₁ he₂ h₁₂ h2, lO_two_3 he₁ he₂ h₁₂ h2, lO_two_inv_1 he₁ he₂ h₁₂ h2, lO_two_4 he₁ he₂ h₁₂ h2, lO_two_inv_4 he₁ he₂ h₁₂ h2, lO_two_5 he₁ he₂ h₁₂ h2, lO_two_inv_0 he₁ he₂ h₁₂ h2]
+    simp only [map_eq_of_mem_scalars hc, map_linMap_mul, lO_one_0 he₁ he₂ h₁₂ h1, lO_one_inv_0 he₁ he₂ h₁₂ h1, lO_one_1 he₁ he₂ h₁₂ h1, lO_one_inv_1 he₁ he₂ h₁₂ h1, lO_one_2 he₁ he₂ h₁₂ h1, lO_one_3 he₁ he₂ h₁₂ h1, lO_one_inv_2 he₁ he₂ h₁₂ h1, lO_one_4 he₁ he₂ h₁₂ h1, lO_one_inv_3 he₁ he₂ h₁₂ h1, lO_one_5 he₁ he₂ h₁₂ h1, lO_one_inv_4 he₁ he₂ h₁₂ h1, lO_two_0 he₁ he₂ h₁₂ h2, lO_two_1 he₁ he₂ h₁₂ h2, lO_two_2 he₁ he₂ h₁₂ h2, lO_two_3 he₁ he₂ h₁₂ h2, lO_two_4 he₁ he₂ h₁₂ h2, lO_two_5 he₁ he₂ h₁₂ h2]
 
 include hc' in
 /-- A relation for the generators of `G₁₄`. -/
 theorem O_rel_fourteen : (c * (r₁ * r₁ * r₂)) * (c' * (r₁ * r₂))⁻¹ * r₁⁻¹ ∈ scalars := by
   have : Nontrivial V := Module.nontrivial_of_finrank_eq_succ hV
   refine mem_scalars_of_fix_vO hV he₁ he₂ h₁₂ ?_ ?_ ?_ <;>
-    simp only [map_eq_of_mem_scalars hc, map_eq_of_mem_scalars hc', map_eq_of_mem_scalars (scalars.inv_mem hc), map_eq_of_mem_scalars (scalars.inv_mem hc'), mul_inv_rev, map_linMap_mul, lO_one_0 he₁ he₂ h₁₂ h1, lO_one_inv_0 he₁ he₂ h₁₂ h1, lO_one_1 he₁ he₂ h₁₂ h1, lO_one_inv_1 he₁ he₂ h₁₂ h1, lO_one_2 he₁ he₂ h₁₂ h1, lO_one_inv_5 he₁ he₂ h₁₂ h1, lO_one_3 he₁ he₂ h₁₂ h1, lO_one_inv_2 he₁ he₂ h₁₂ h1, lO_one_4 he₁ he₂ h₁₂ h1, lO_one_inv_3 he₁ he₂ h₁₂ h1, lO_one_5 he₁ he₂ h₁₂ h1, lO_one_inv_4 he₁ he₂ h₁₂ h1, lO_two_0 he₁ he₂ h₁₂ h2, lO_two_inv_3 he₁ he₂ h₁₂ h2, lO_two_1 he₁ he₂ h₁₂ h2, lO_two_inv_5 he₁ he₂ h₁₂ h2, lO_two_2 he₁ he₂ h₁₂ h2, lO_two_inv_2 he₁ he₂ h₁₂ h2, lO_two_3 he₁ he₂ h₁₂ h2, lO_two_inv_1 he₁ he₂ h₁₂ h2, lO_two_4 he₁ he₂ h₁₂ h2, lO_two_inv_4 he₁ he₂ h₁₂ h2, lO_two_5 he₁ he₂ h₁₂ h2, lO_two_inv_0 he₁ he₂ h₁₂ h2]
+    simp only [map_eq_of_mem_scalars hc, map_eq_of_mem_scalars (scalars.inv_mem hc'), mul_inv_rev, map_linMap_mul, lO_one_0 he₁ he₂ h₁₂ h1, lO_one_inv_0 he₁ he₂ h₁₂ h1, lO_one_1 he₁ he₂ h₁₂ h1, lO_one_inv_1 he₁ he₂ h₁₂ h1, lO_one_3 he₁ he₂ h₁₂ h1, lO_one_inv_2 he₁ he₂ h₁₂ h1, lO_one_4 he₁ he₂ h₁₂ h1, lO_one_inv_3 he₁ he₂ h₁₂ h1, lO_two_3 he₁ he₂ h₁₂ h2, lO_two_inv_1 he₁ he₂ h₁₂ h2, lO_two_4 he₁ he₂ h₁₂ h2, lO_two_inv_4 he₁ he₂ h₁₂ h2, lO_two_5 he₁ he₂ h₁₂ h2, lO_two_inv_0 he₁ he₂ h₁₂ h2]
 
 end Octahedral
 
@@ -287,25 +286,40 @@ theorem I_rel_twenty : (r₁⁻¹ * (c * (r₁ * r₂)) * r₁) * (c * (r₁ * r
     (r₁⁻¹ * (c * (r₁ * r₂)) * r₁) * (c * (r₁ * r₂)) * r₁⁻¹ ∈ scalars := by
   have : Nontrivial V := Module.nontrivial_of_finrank_eq_succ hV
   refine mem_scalars_of_fix_vI hV he₁ he₂ h₁₂ ?_ ?_ ?_ <;>
-    simp only [map_eq_of_mem_scalars hc, map_eq_of_mem_scalars (scalars.inv_mem hc), mul_inv_rev, map_linMap_mul, lI_one_0 he₁ he₂ h₁₂ h1, lI_one_inv_0 he₁ he₂ h₁₂ h1, lI_one_1 he₁ he₂ h₁₂ h1, lI_one_inv_1 he₁ he₂ h₁₂ h1, lI_one_2 he₁ he₂ h₁₂ h1, lI_one_inv_6 he₁ he₂ h₁₂ h1, lI_one_3 he₁ he₂ h₁₂ h1, lI_one_inv_2 he₁ he₂ h₁₂ h1, lI_one_4 he₁ he₂ h₁₂ h1, lI_one_inv_3 he₁ he₂ h₁₂ h1, lI_one_5 he₁ he₂ h₁₂ h1, lI_one_inv_4 he₁ he₂ h₁₂ h1, lI_one_6 he₁ he₂ h₁₂ h1, lI_one_inv_5 he₁ he₂ h₁₂ h1, lI_one_7 he₁ he₂ h₁₂ h1, lI_one_inv_11 he₁ he₂ h₁₂ h1, lI_one_8 he₁ he₂ h₁₂ h1, lI_one_inv_7 he₁ he₂ h₁₂ h1, lI_one_9 he₁ he₂ h₁₂ h1, lI_one_inv_8 he₁ he₂ h₁₂ h1, lI_one_10 he₁ he₂ h₁₂ h1, lI_one_inv_9 he₁ he₂ h₁₂ h1, lI_one_11 he₁ he₂ h₁₂ h1, lI_one_inv_10 he₁ he₂ h₁₂ h1, lI_two_0 he₁ he₂ h₁₂ h2, lI_two_inv_3 he₁ he₂ h₁₂ h2, lI_two_1 he₁ he₂ h₁₂ h2, lI_two_inv_8 he₁ he₂ h₁₂ h2, lI_two_2 he₁ he₂ h₁₂ h2, lI_two_inv_2 he₁ he₂ h₁₂ h2, lI_two_3 he₁ he₂ h₁₂ h2, lI_two_inv_10 he₁ he₂ h₁₂ h2, lI_two_4 he₁ he₂ h₁₂ h2, lI_two_inv_11 he₁ he₂ h₁₂ h2, lI_two_5 he₁ he₂ h₁₂ h2, lI_two_inv_4 he₁ he₂ h₁₂ h2, lI_two_6 he₁ he₂ h₁₂ h2, lI_two_inv_0 he₁ he₂ h₁₂ h2, lI_two_7 he₁ he₂ h₁₂ h2, lI_two_inv_7 he₁ he₂ h₁₂ h2, lI_two_8 he₁ he₂ h₁₂ h2, lI_two_inv_5 he₁ he₂ h₁₂ h2, lI_two_9 he₁ he₂ h₁₂ h2, lI_two_inv_6 he₁ he₂ h₁₂ h2, lI_two_10 he₁ he₂ h₁₂ h2, lI_two_inv_9 he₁ he₂ h₁₂ h2, lI_two_11 he₁ he₂ h₁₂ h2, lI_two_inv_1 he₁ he₂ h₁₂ h2]
+    simp only [map_eq_of_mem_scalars hc, map_linMap_mul, lI_one_0 he₁ he₂ h₁₂ h1, lI_one_inv_0 he₁ he₂ h₁₂ h1, lI_one_1 he₁ he₂ h₁₂ h1, lI_one_inv_1 he₁ he₂ h₁₂ h1, lI_one_2 he₁ he₂ h₁₂ h1, lI_one_inv_6 he₁ he₂ h₁₂ h1, lI_one_3 he₁ he₂ h₁₂ h1, lI_one_inv_2 he₁ he₂ h₁₂ h1, lI_one_4 he₁ he₂ h₁₂ h1, lI_one_5 he₁ he₂ h₁₂ h1, lI_one_inv_4 he₁ he₂ h₁₂ h1, lI_one_7 he₁ he₂ h₁₂ h1, lI_one_8 he₁ he₂ h₁₂ h1, lI_one_9 he₁ he₂ h₁₂ h1, lI_one_10 he₁ he₂ h₁₂ h1, lI_two_0 he₁ he₂ h₁₂ h2, lI_two_1 he₁ he₂ h₁₂ h2, lI_two_2 he₁ he₂ h₁₂ h2, lI_two_3 he₁ he₂ h₁₂ h2, lI_two_5 he₁ he₂ h₁₂ h2, lI_two_6 he₁ he₂ h₁₂ h2, lI_two_8 he₁ he₂ h₁₂ h2, lI_two_11 he₁ he₂ h₁₂ h2]
 
 include hc' in
 /-- A relation for the generators of `G₂₁`. -/
 theorem I_rel_twentyone : (c * (r₁ * r₁ * r₂)) * (c' * (r₁ * r₂))⁻¹ * r₁⁻¹ ∈ scalars := by
   have : Nontrivial V := Module.nontrivial_of_finrank_eq_succ hV
   refine mem_scalars_of_fix_vI hV he₁ he₂ h₁₂ ?_ ?_ ?_ <;>
-    simp only [map_eq_of_mem_scalars hc, map_eq_of_mem_scalars hc', map_eq_of_mem_scalars (scalars.inv_mem hc), map_eq_of_mem_scalars (scalars.inv_mem hc'), mul_inv_rev, map_linMap_mul, lI_one_0 he₁ he₂ h₁₂ h1, lI_one_inv_0 he₁ he₂ h₁₂ h1, lI_one_1 he₁ he₂ h₁₂ h1, lI_one_inv_1 he₁ he₂ h₁₂ h1, lI_one_2 he₁ he₂ h₁₂ h1, lI_one_inv_6 he₁ he₂ h₁₂ h1, lI_one_3 he₁ he₂ h₁₂ h1, lI_one_inv_2 he₁ he₂ h₁₂ h1, lI_one_4 he₁ he₂ h₁₂ h1, lI_one_inv_3 he₁ he₂ h₁₂ h1, lI_one_5 he₁ he₂ h₁₂ h1, lI_one_inv_4 he₁ he₂ h₁₂ h1, lI_one_6 he₁ he₂ h₁₂ h1, lI_one_inv_5 he₁ he₂ h₁₂ h1, lI_one_7 he₁ he₂ h₁₂ h1, lI_one_inv_11 he₁ he₂ h₁₂ h1, lI_one_8 he₁ he₂ h₁₂ h1, lI_one_inv_7 he₁ he₂ h₁₂ h1, lI_one_9 he₁ he₂ h₁₂ h1, lI_one_inv_8 he₁ he₂ h₁₂ h1, lI_one_10 he₁ he₂ h₁₂ h1, lI_one_inv_9 he₁ he₂ h₁₂ h1, lI_one_11 he₁ he₂ h₁₂ h1, lI_one_inv_10 he₁ he₂ h₁₂ h1, lI_two_0 he₁ he₂ h₁₂ h2, lI_two_inv_3 he₁ he₂ h₁₂ h2, lI_two_1 he₁ he₂ h₁₂ h2, lI_two_inv_8 he₁ he₂ h₁₂ h2, lI_two_2 he₁ he₂ h₁₂ h2, lI_two_inv_2 he₁ he₂ h₁₂ h2, lI_two_3 he₁ he₂ h₁₂ h2, lI_two_inv_10 he₁ he₂ h₁₂ h2, lI_two_4 he₁ he₂ h₁₂ h2, lI_two_inv_11 he₁ he₂ h₁₂ h2, lI_two_5 he₁ he₂ h₁₂ h2, lI_two_inv_4 he₁ he₂ h₁₂ h2, lI_two_6 he₁ he₂ h₁₂ h2, lI_two_inv_0 he₁ he₂ h₁₂ h2, lI_two_7 he₁ he₂ h₁₂ h2, lI_two_inv_7 he₁ he₂ h₁₂ h2, lI_two_8 he₁ he₂ h₁₂ h2, lI_two_inv_5 he₁ he₂ h₁₂ h2, lI_two_9 he₁ he₂ h₁₂ h2, lI_two_inv_6 he₁ he₂ h₁₂ h2, lI_two_10 he₁ he₂ h₁₂ h2, lI_two_inv_9 he₁ he₂ h₁₂ h2, lI_two_11 he₁ he₂ h₁₂ h2, lI_two_inv_1 he₁ he₂ h₁₂ h2]
+    simp only [map_eq_of_mem_scalars hc, map_eq_of_mem_scalars (scalars.inv_mem hc'), mul_inv_rev, map_linMap_mul, lI_one_0 he₁ he₂ h₁₂ h1, lI_one_inv_0 he₁ he₂ h₁₂ h1, lI_one_1 he₁ he₂ h₁₂ h1, lI_one_inv_1 he₁ he₂ h₁₂ h1, lI_one_3 he₁ he₂ h₁₂ h1, lI_one_inv_2 he₁ he₂ h₁₂ h1, lI_one_4 he₁ he₂ h₁₂ h1, lI_one_inv_3 he₁ he₂ h₁₂ h1, lI_two_5 he₁ he₂ h₁₂ h2, lI_two_inv_4 he₁ he₂ h₁₂ h2, lI_two_6 he₁ he₂ h₁₂ h2, lI_two_inv_0 he₁ he₂ h₁₂ h2, lI_two_11 he₁ he₂ h₁₂ h2, lI_two_inv_1 he₁ he₂ h₁₂ h2]
 
 /-- A relation for the generators of `G₂₂`. -/
 theorem I_rel_twentytwo : (r₂ * (c * (r₁ * r₁ * r₂)) * r₂⁻¹) * (r₁ * (c * (r₁ * r₁ * r₂)) * r₁⁻¹) *
     (c * (r₁ * r₁ * r₂)) * (r₂ * (c * (r₁ * r₁ * r₂)) * r₂⁻¹) * r₁⁻¹ ∈ scalars := by
   have : Nontrivial V := Module.nontrivial_of_finrank_eq_succ hV
   refine mem_scalars_of_fix_vI hV he₁ he₂ h₁₂ ?_ ?_ ?_ <;>
-    simp only [map_eq_of_mem_scalars hc, map_eq_of_mem_scalars (scalars.inv_mem hc), mul_inv_rev, map_linMap_mul, lI_one_0 he₁ he₂ h₁₂ h1, lI_one_inv_0 he₁ he₂ h₁₂ h1, lI_one_1 he₁ he₂ h₁₂ h1, lI_one_inv_1 he₁ he₂ h₁₂ h1, lI_one_2 he₁ he₂ h₁₂ h1, lI_one_inv_6 he₁ he₂ h₁₂ h1, lI_one_3 he₁ he₂ h₁₂ h1, lI_one_inv_2 he₁ he₂ h₁₂ h1, lI_one_4 he₁ he₂ h₁₂ h1, lI_one_inv_3 he₁ he₂ h₁₂ h1, lI_one_5 he₁ he₂ h₁₂ h1, lI_one_inv_4 he₁ he₂ h₁₂ h1, lI_one_6 he₁ he₂ h₁₂ h1, lI_one_inv_5 he₁ he₂ h₁₂ h1, lI_one_7 he₁ he₂ h₁₂ h1, lI_one_inv_11 he₁ he₂ h₁₂ h1, lI_one_8 he₁ he₂ h₁₂ h1, lI_one_inv_7 he₁ he₂ h₁₂ h1, lI_one_9 he₁ he₂ h₁₂ h1, lI_one_inv_8 he₁ he₂ h₁₂ h1, lI_one_10 he₁ he₂ h₁₂ h1, lI_one_inv_9 he₁ he₂ h₁₂ h1, lI_one_11 he₁ he₂ h₁₂ h1, lI_one_inv_10 he₁ he₂ h₁₂ h1, lI_two_0 he₁ he₂ h₁₂ h2, lI_two_inv_3 he₁ he₂ h₁₂ h2, lI_two_1 he₁ he₂ h₁₂ h2, lI_two_inv_8 he₁ he₂ h₁₂ h2, lI_two_2 he₁ he₂ h₁₂ h2, lI_two_inv_2 he₁ he₂ h₁₂ h2, lI_two_3 he₁ he₂ h₁₂ h2, lI_two_inv_10 he₁ he₂ h₁₂ h2, lI_two_4 he₁ he₂ h₁₂ h2, lI_two_inv_11 he₁ he₂ h₁₂ h2, lI_two_5 he₁ he₂ h₁₂ h2, lI_two_inv_4 he₁ he₂ h₁₂ h2, lI_two_6 he₁ he₂ h₁₂ h2, lI_two_inv_0 he₁ he₂ h₁₂ h2, lI_two_7 he₁ he₂ h₁₂ h2, lI_two_inv_7 he₁ he₂ h₁₂ h2, lI_two_8 he₁ he₂ h₁₂ h2, lI_two_inv_5 he₁ he₂ h₁₂ h2, lI_two_9 he₁ he₂ h₁₂ h2, lI_two_inv_6 he₁ he₂ h₁₂ h2, lI_two_10 he₁ he₂ h₁₂ h2, lI_two_inv_9 he₁ he₂ h₁₂ h2, lI_two_11 he₁ he₂ h₁₂ h2, lI_two_inv_1 he₁ he₂ h₁₂ h2]
+    simp only [map_eq_of_mem_scalars hc, map_linMap_mul, lI_one_0 he₁ he₂ h₁₂ h1, lI_one_inv_0 he₁ he₂ h₁₂ h1, lI_one_1 he₁ he₂ h₁₂ h1, lI_one_inv_1 he₁ he₂ h₁₂ h1, lI_one_2 he₁ he₂ h₁₂ h1, lI_one_inv_6 he₁ he₂ h₁₂ h1, lI_one_3 he₁ he₂ h₁₂ h1, lI_one_inv_2 he₁ he₂ h₁₂ h1, lI_one_4 he₁ he₂ h₁₂ h1, lI_one_inv_3 he₁ he₂ h₁₂ h1, lI_one_5 he₁ he₂ h₁₂ h1, lI_one_6 he₁ he₂ h₁₂ h1, lI_one_7 he₁ he₂ h₁₂ h1, lI_one_8 he₁ he₂ h₁₂ h1, lI_one_9 he₁ he₂ h₁₂ h1, lI_one_inv_8 he₁ he₂ h₁₂ h1, lI_one_10 he₁ he₂ h₁₂ h1, lI_one_11 he₁ he₂ h₁₂ h1, lI_two_0 he₁ he₂ h₁₂ h2, lI_two_inv_3 he₁ he₂ h₁₂ h2, lI_two_1 he₁ he₂ h₁₂ h2, lI_two_inv_8 he₁ he₂ h₁₂ h2, lI_two_2 he₁ he₂ h₁₂ h2, lI_two_3 he₁ he₂ h₁₂ h2, lI_two_4 he₁ he₂ h₁₂ h2, lI_two_5 he₁ he₂ h₁₂ h2, lI_two_inv_4 he₁ he₂ h₁₂ h2, lI_two_6 he₁ he₂ h₁₂ h2, lI_two_inv_0 he₁ he₂ h₁₂ h2, lI_two_8 he₁ he₂ h₁₂ h2, lI_two_9 he₁ he₂ h₁₂ h2, lI_two_11 he₁ he₂ h₁₂ h2, lI_two_inv_1 he₁ he₂ h₁₂ h2]
 
 end Icosahedral
 
 end Relations
+
+section Sup
+
+theorem mem_sup_of_mul_mem {W : Subgroup (V ≃ₗᵢ[ℂ] V)} {c a b : V ≃ₗᵢ[ℂ] V} (hc : c ∈ scalars)
+    (ha : a ∈ W ⊔ scalars) (h : c * (a * b) ∈ W) : b ∈ W ⊔ scalars := by
+  rw [show b = a⁻¹ * (c⁻¹ * (c * (a * b))) by group]
+  exact Subgroup.mul_mem _ (Subgroup.inv_mem _ ha)
+    (Subgroup.mul_mem _ (Subgroup.mem_sup_right (scalars.inv_mem hc)) (le_sup_left (b := scalars) h))
+
+theorem mem_sup_of_mul_inv_mem {W : Subgroup (V ≃ₗᵢ[ℂ] V)} {w r : V ≃ₗᵢ[ℂ] V} (hw : w ∈ W)
+    (h : w * r⁻¹ ∈ scalars) : r ∈ W ⊔ scalars := by
+  rw [show r = (w * r⁻¹)⁻¹ * w by group]
+  exact Subgroup.mul_mem _ (Subgroup.mem_sup_right (scalars.inv_mem h)) (le_sup_left (b := scalars) hw)
+
+end Sup
 
 section Generators
 
@@ -428,6 +442,8 @@ theorem inOrbit_r₂ :
   · rw [h4] at h1 h2 ⊢; rw [vtx_four, O_move hV he₁ he₂ h₁₂ h1 h2, span_normRoot_four]
   · rw [h5] at h1 h2 ⊢; rw [vtx_five, I_move_cube hV he₁ he₂ h₁₂ h1 h2, span_normRoot_five]
 
+
+
 end Generators
 
 section Tetrahedral
@@ -509,160 +525,6 @@ theorem ts_spec {k : ℕ} (hk4 : 4 ≤ k) (hk7 : k ≤ 7) (h1 : r₁ ∈ reflSet
 
 end Tetrahedral
 
-section TetrahedralGroups
-
-variable [FiniteDimensional ℂ V] (hV : finrank ℂ V = 2) {e₁ e₂ : V} (he₁ : ‖e₁‖ = 1)
-  (he₂ : ‖e₂‖ = 1) (h₁₂ : inner ℂ e₁ e₂ = 0)
-include hV he₁ he₂ h₁₂
-
-variable {r₁ r₂ q : V ≃ₗᵢ[ℂ] V} (h1 : r₁ ∈ reflSet e₁ (zetaT 3))
-  (h2 : r₂ ∈ reflSet (normRoot e₁ e₂ (cT 3)) (zetaT 3))
-include h1 h2
-
-/-- `G₄` is generated by `r₁` and `r₂`. -/
-theorem stGroup_four_eq : stGroup 4 e₁ e₂ = Subgroup.closure {r₁, r₂} := by
-  have h1' : r₁ ∈ reflSet e₁ (zetaT (stType 4)) := h1
-  have h2' : r₂ ∈ reflSet (normRoot e₁ e₂ (cT (stType 4))) (zetaT (stType 4)) := h2
-  obtain ⟨hr₁H, hr₂H⟩ := gens_mem hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) h1' h2'
-  obtain ⟨hr₁, ho₁⟩ := isReflection_r₁ he₁ (k := 4) h1'
-  obtain ⟨hr₂, ho₂⟩ := isReflection_r₂ he₁ he₂ h₁₂ (k := 4) h2'
-  have hp₁ := inOrbit_r₁ he₁ (e₂ := e₂) (k := 4) h1'
-  have hp₂ := inOrbit_r₂ hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) h1' h2'
-  set W := Subgroup.closure ({r₁, r₂} : Set (V ≃ₗᵢ[ℂ] V))
-  have hW1 : r₁ ∈ W := Subgroup.subset_closure (by simp)
-  have hW2 : r₂ ∈ W := Subgroup.subset_closure (by simp)
-  have hinv := stGroup_invariants hV he₁ he₂ h₁₂ (k := 4) (by norm_num) (by norm_num)
-  refine (eq_stGroup_of_witnesses hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) (W := W)
-    ((Subgroup.closure_le _).mpr ?_)
-    (stGroup_le_of_gens hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) h1' h2'
-      (le_sup_left (b := scalars) hW1) (le_sup_left (b := scalars) hW2))
-    (fun n hn => ⟨r₁, hW1, hr₁, by rw [ho₁]; exact (hasRefl_type hV he₁ he₂ h₁₂
-      (by norm_num) (by norm_num) hn).2.2, hp₁⟩)
-    (fun h => absurd (hinv.1.mp h) (by simp))
-    (fun _ h => absurd (hinv.2.2.2.2.2.mp (h rfl)) (by simp))).symm
-  rintro x (rfl | rfl)
-  · exact mem_stGroup_of_label hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) hr₁H hr₁
-      (fun q => by rw [ho₁]; simp [stLabel, stType, hp₁])
-  · exact mem_stGroup_of_label hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) hr₂H hr₂
-      (fun q => by rw [ho₂]; simp [stLabel, stType, hp₂])
-
-/-- `G₅` is generated by `q` and `r₂`. -/
-theorem stGroup_five_eq (hq : q ∈ reflSet e₂ (zetaT 3)) :
-    stGroup 5 e₁ e₂ = Subgroup.closure {q, r₂} := by
-  have h1' : r₁ ∈ reflSet e₁ (zetaT (stType 5)) := h1
-  have h2' : r₂ ∈ reflSet (normRoot e₁ e₂ (cT (stType 5))) (zetaT (stType 5)) := h2
-  obtain ⟨hr₁H, hr₂H⟩ := gens_mem hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) h1' h2'
-  obtain ⟨hr₁, ho₁⟩ := isReflection_r₁ he₁ (k := 5) h1'
-  obtain ⟨hr₂, ho₂⟩ := isReflection_r₂ he₁ he₂ h₁₂ (k := 5) h2'
-  have hp₁ := inOrbit_r₁ he₁ (e₂ := e₂) (k := 5) h1'
-  have hp₂ := inOrbit_r₂ hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) h1' h2'
-  have hinv := stGroup_invariants hV he₁ he₂ h₁₂ (k := 5) (by norm_num) (by norm_num)
-  obtain ⟨hqr, hqH, hq', hqo, hqn⟩ := tq_spec hV he₁ he₂ h₁₂ (k := 5) (by norm_num) (by norm_num) h1 hq
-  set W := Subgroup.closure ({q, r₂} : Set (V ≃ₗᵢ[ℂ] V))
-  have hWq : q ∈ W := Subgroup.subset_closure (by simp)
-  have hW2 : r₂ ∈ W := Subgroup.subset_closure (by simp)
-  have hW1 : r₁ ∈ W ⊔ scalars := by
-    rw [show r₁ = q⁻¹ * (q * r₁) by group]
-    exact Subgroup.mul_mem _ (le_sup_left (b := scalars) (W.inv_mem hWq))
-      (Subgroup.mem_sup_right hqr)
-  refine (eq_stGroup_of_witnesses hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) (W := W)
-    ((Subgroup.closure_le _).mpr ?_)
-    (stGroup_le_of_gens hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) h1' h2' hW1
-      (le_sup_left (b := scalars) hW2))
-    (fun n hn => ⟨r₂, hW2, hr₂, by rw [ho₂]; exact (hasRefl_type hV he₁ he₂ h₁₂
-      (by norm_num) (by norm_num) hn).2.2, hp₂⟩)
-    (fun h => absurd (hinv.1.mp h) (by simp))
-    (fun _ _ => ⟨q, hWq, hq', hqo, hqn⟩)).symm
-  rintro x (rfl | rfl)
-  · exact mem_stGroup_of_label hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) hqH hq'
-      (fun q => by rw [hqo]; simp [stLabel, stType, hqn])
-  · exact mem_stGroup_of_label hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) hr₂H hr₂
-      (fun q => by rw [ho₂]; simp [stLabel, stType, hp₂])
-
-/-- `G₆` is generated by `s = i r₁ r₂²` and `r₁`. -/
-theorem stGroup_six_eq :
-    stGroup 6 e₁ e₂ = Subgroup.closure {scalarIso Complex.I Complex.norm_I * (r₁ * r₂ ^ 2), r₁} := by
-  have h1' : r₁ ∈ reflSet e₁ (zetaT (stType 6)) := h1
-  have h2' : r₂ ∈ reflSet (normRoot e₁ e₂ (cT (stType 6))) (zetaT (stType 6)) := h2
-  obtain ⟨hr₁H, hr₂H⟩ := gens_mem hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) h1' h2'
-  obtain ⟨hr₁, ho₁⟩ := isReflection_r₁ he₁ (k := 6) h1'
-  obtain ⟨hr₂, ho₂⟩ := isReflection_r₂ he₁ he₂ h₁₂ (k := 6) h2'
-  have hp₁ := inOrbit_r₁ he₁ (e₂ := e₂) (k := 6) h1'
-  have hp₂ := inOrbit_r₂ hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) h1' h2'
-  have hinv := stGroup_invariants hV he₁ he₂ h₁₂ (k := 6) (by norm_num) (by norm_num)
-  obtain ⟨hsH, hs, hso, hsn⟩ := ts_spec hV he₁ he₂ h₁₂ (k := 6) (by norm_num) (by norm_num) h1 h2
-  set c : V ≃ₗᵢ[ℂ] V := scalarIso Complex.I Complex.norm_I
-  set W := Subgroup.closure ({c * (r₁ * r₂ ^ 2), r₁} : Set (V ≃ₗᵢ[ℂ] V))
-  have hWs : c * (r₁ * r₂ ^ 2) ∈ W := Subgroup.subset_closure (by simp)
-  have hW1 : r₁ ∈ W := Subgroup.subset_closure (by simp)
-  have hW2 : r₂ ∈ W ⊔ scalars := by
-    have h22 : r₂ ^ 2 ∈ W ⊔ scalars := by
-      rw [show r₂ ^ 2 = r₁⁻¹ * (c⁻¹ * (c * (r₁ * r₂ ^ 2))) by group]
-      exact Subgroup.mul_mem _ (le_sup_left (b := scalars) (W.inv_mem hW1))
-        (Subgroup.mul_mem _ (Subgroup.mem_sup_right (scalars.inv_mem (scalarIso_mem _ _)))
-          (le_sup_left (b := scalars) hWs))
-    have h3 : r₂ ^ 3 = 1 := by rw [show (3 : ℕ) = orderOf r₂ from ho₂.symm]; exact pow_orderOf_eq_one r₂
-    rw [show r₂ = (r₂ ^ 2) ^ 2 by rw [← pow_mul, show 2 * 2 = 3 + 1 by rfl, pow_succ, h3, one_mul]]
-    exact Subgroup.pow_mem _ h22 2
-  refine (eq_stGroup_of_witnesses hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) (W := W)
-    ((Subgroup.closure_le _).mpr ?_)
-    (stGroup_le_of_gens hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) h1' h2'
-      (le_sup_left (b := scalars) hW1) hW2)
-    (fun n hn => ⟨r₁, hW1, hr₁, by rw [ho₁]; exact (hasRefl_type hV he₁ he₂ h₁₂
-      (by norm_num) (by norm_num) hn).2.2, hp₁⟩)
-    (fun _ => ⟨_, hWs, hs, hso, hsn⟩)
-    (fun _ h => absurd (hinv.2.2.2.2.2.mp (h rfl)) (by simp))).symm
-  rintro x (rfl | rfl)
-  · exact mem_stGroup_of_label hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) hsH hs
-      (fun q => by rw [hso]; simp [stLabel, stType, hsn])
-  · exact mem_stGroup_of_label hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) hr₁H hr₁
-      (fun q => by rw [ho₁]; simp [stLabel, stType, hp₁])
-
-/-- `G₇` is generated by `s = i r₁ r₂²`, `r₁` and `q`. -/
-theorem stGroup_seven_eq (hq : q ∈ reflSet e₂ (zetaT 3)) :
-    stGroup 7 e₁ e₂ =
-      Subgroup.closure {scalarIso Complex.I Complex.norm_I * (r₁ * r₂ ^ 2), r₁, q} := by
-  have h1' : r₁ ∈ reflSet e₁ (zetaT (stType 7)) := h1
-  have h2' : r₂ ∈ reflSet (normRoot e₁ e₂ (cT (stType 7))) (zetaT (stType 7)) := h2
-  obtain ⟨hr₁H, hr₂H⟩ := gens_mem hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) h1' h2'
-  obtain ⟨hr₁, ho₁⟩ := isReflection_r₁ he₁ (k := 7) h1'
-  obtain ⟨hr₂, ho₂⟩ := isReflection_r₂ he₁ he₂ h₁₂ (k := 7) h2'
-  have hp₁ := inOrbit_r₁ he₁ (e₂ := e₂) (k := 7) h1'
-  have hp₂ := inOrbit_r₂ hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) h1' h2'
-  have hinv := stGroup_invariants hV he₁ he₂ h₁₂ (k := 7) (by norm_num) (by norm_num)
-  obtain ⟨hsH, hs, hso, hsn⟩ := ts_spec hV he₁ he₂ h₁₂ (k := 7) (by norm_num) (by norm_num) h1 h2
-  obtain ⟨-, hqH, hq', hqo, hqn⟩ := tq_spec hV he₁ he₂ h₁₂ (k := 7) (by norm_num) (by norm_num) h1 hq
-  set c : V ≃ₗᵢ[ℂ] V := scalarIso Complex.I Complex.norm_I
-  set W := Subgroup.closure ({c * (r₁ * r₂ ^ 2), r₁, q} : Set (V ≃ₗᵢ[ℂ] V))
-  have hWs : c * (r₁ * r₂ ^ 2) ∈ W := Subgroup.subset_closure (by simp)
-  have hW1 : r₁ ∈ W := Subgroup.subset_closure (by simp)
-  have hWq : q ∈ W := Subgroup.subset_closure (by simp)
-  have hW2 : r₂ ∈ W ⊔ scalars := by
-    have h22 : r₂ ^ 2 ∈ W ⊔ scalars := by
-      rw [show r₂ ^ 2 = r₁⁻¹ * (c⁻¹ * (c * (r₁ * r₂ ^ 2))) by group]
-      exact Subgroup.mul_mem _ (le_sup_left (b := scalars) (W.inv_mem hW1))
-        (Subgroup.mul_mem _ (Subgroup.mem_sup_right (scalars.inv_mem (scalarIso_mem _ _)))
-          (le_sup_left (b := scalars) hWs))
-    have h3 : r₂ ^ 3 = 1 := by rw [show (3 : ℕ) = orderOf r₂ from ho₂.symm]; exact pow_orderOf_eq_one r₂
-    rw [show r₂ = (r₂ ^ 2) ^ 2 by rw [← pow_mul, show 2 * 2 = 3 + 1 by rfl, pow_succ, h3, one_mul]]
-    exact Subgroup.pow_mem _ h22 2
-  refine (eq_stGroup_of_witnesses hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) (W := W)
-    ((Subgroup.closure_le _).mpr ?_)
-    (stGroup_le_of_gens hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) h1' h2'
-      (le_sup_left (b := scalars) hW1) hW2)
-    (fun n hn => ⟨r₁, hW1, hr₁, by rw [ho₁]; exact (hasRefl_type hV he₁ he₂ h₁₂
-      (by norm_num) (by norm_num) hn).2.2, hp₁⟩)
-    (fun _ => ⟨_, hWs, hs, hso, hsn⟩)
-    (fun _ _ => ⟨q, hWq, hq', hqo, hqn⟩)).symm
-  rintro x (rfl | rfl | rfl)
-  · exact mem_stGroup_of_label hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) hsH hs
-      (fun q => by rw [hso]; simp [stLabel, stType, hsn])
-  · exact mem_stGroup_of_label hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) hr₁H hr₁
-      (fun q => by rw [ho₁]; simp [stLabel, stType, hp₁])
-  · exact mem_stGroup_of_label hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) hqH hq'
-      (fun q => by rw [hqo]; simp [stLabel, stType, hqn])
-
-end TetrahedralGroups
 
 section Octahedral
 
@@ -800,391 +662,6 @@ theorem or1sq_spec :
 
 end Octahedral
 
-section OctahedralGroups
-
-variable [FiniteDimensional ℂ V] (hV : finrank ℂ V = 2) {e₁ e₂ : V} (he₁ : ‖e₁‖ = 1)
-  (he₂ : ‖e₂‖ = 1) (h₁₂ : inner ℂ e₁ e₂ = 0)
-include hV he₁ he₂ h₁₂
-
-variable {r₁ r₂ : V ≃ₗᵢ[ℂ] V} (h1 : r₁ ∈ reflSet e₁ (zetaT 4))
-  (h2 : r₂ ∈ reflSet (normRoot e₁ e₂ (cT 4)) (zetaT 4))
-include h1 h2
-
-/-- `G_{8}` is generated by `r₁`, `r₂`. -/
-theorem stGroup_eight_eq :
-    stGroup 8 e₁ e₂ = Subgroup.closure {r₁, r₂} := by
-  have h1' : r₁ ∈ reflSet e₁ (zetaT (stType 8)) := h1
-  have h2' : r₂ ∈ reflSet (normRoot e₁ e₂ (cT (stType 8))) (zetaT (stType 8)) := h2
-  obtain ⟨hr₁H, hr₂H⟩ := octa_gens_mem hV he₁ he₂ h₁₂ (k := 8) (by norm_num) (by norm_num) h1 h2
-  obtain ⟨hr₁, ho₁⟩ := isReflection_r₁ he₁ (k := 8) h1'
-  obtain ⟨hr₂, ho₂⟩ := isReflection_r₂ he₁ he₂ h₁₂ (k := 8) h2'
-  have hp₁ := inOrbit_r₁ he₁ (e₂ := e₂) (k := 8) h1'
-  have hp₂ := inOrbit_r₂ hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) h1' h2'
-  obtain ⟨hsH, hs, hso, hsn⟩ := os2_spec hV he₁ he₂ h₁₂ (k := 8) (by norm_num) (by norm_num) h1 h2
-  obtain ⟨htH, ht, hto, htn⟩ := os3_spec hV he₁ he₂ h₁₂ (k := 8) (by norm_num) (by norm_num) h1 h2
-  obtain ⟨hqH, hq, hqo, hqp⟩ := or1sq_spec hV he₁ he₂ h₁₂ (k := 8) (by norm_num) (by norm_num) h1 h2
-  have hinv := stGroup_invariants hV he₁ he₂ h₁₂ (k := 8) (by norm_num) (by norm_num)
-  have hc₂ : (scalarIso oC norm_oC : V ≃ₗᵢ[ℂ] V) ∈ scalars := scalarIso_mem _ _
-  have hc₃ : (scalarIso (Complex.I * zetaT 3 ^ 2) norm_oC' : V ≃ₗᵢ[ℂ] V) ∈ scalars :=
-    scalarIso_mem _ _
-  set c₂ : V ≃ₗᵢ[ℂ] V := scalarIso oC norm_oC
-  set c₃ : V ≃ₗᵢ[ℂ] V := scalarIso (Complex.I * zetaT 3 ^ 2) norm_oC'
-  set W := Subgroup.closure ({r₁, r₂} : Set (V ≃ₗᵢ[ℂ] V))
-  have hW1 : r₁ ∈ W := Subgroup.subset_closure (by simp)
-  have hW2 : r₂ ∈ W := Subgroup.subset_closure (by simp)
-  have hA1 : r₁ ∈ W ⊔ scalars := le_sup_left (b := scalars) hW1
-  have hA2 : r₂ ∈ W ⊔ scalars := le_sup_left (b := scalars) hW2
-  refine (eq_stGroup_of_witnesses hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) (W := W)
-    ((Subgroup.closure_le _).mpr ?_)
-    (stGroup_le_of_gens hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) h1' h2' hA1 hA2)
-    (fun n hn => ⟨r₁, hW1, hr₁, by rw [ho₁]; exact (hasRefl_type hV he₁ he₂ h₁₂
-      (by norm_num) (by norm_num) hn).2.2, hp₁⟩)
-    (fun h => absurd (hinv.1.mp h) (by simp))
-    (fun h _ => absurd (hinv.2.1.mp h) (by simp))).symm
-  rintro x (rfl | rfl)
-  · exact mem_stGroup_of_label hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) hr₁H hr₁
-      (fun q => by rw [ho₁]; simp [stLabel, stType, hp₁])
-  · exact mem_stGroup_of_label hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) hr₂H hr₂
-      (fun q => by rw [ho₂]; simp [stLabel, stType, hp₂])
-
-/-- `G_{9}` is generated by `oC r₁² r₂`, `r₁`. -/
-theorem stGroup_nine_eq :
-    stGroup 9 e₁ e₂ = Subgroup.closure {scalarIso oC norm_oC * (r₁ * r₁ * r₂), r₁} := by
-  have h1' : r₁ ∈ reflSet e₁ (zetaT (stType 9)) := h1
-  have h2' : r₂ ∈ reflSet (normRoot e₁ e₂ (cT (stType 9))) (zetaT (stType 9)) := h2
-  obtain ⟨hr₁H, hr₂H⟩ := octa_gens_mem hV he₁ he₂ h₁₂ (k := 9) (by norm_num) (by norm_num) h1 h2
-  obtain ⟨hr₁, ho₁⟩ := isReflection_r₁ he₁ (k := 9) h1'
-  obtain ⟨hr₂, ho₂⟩ := isReflection_r₂ he₁ he₂ h₁₂ (k := 9) h2'
-  have hp₁ := inOrbit_r₁ he₁ (e₂ := e₂) (k := 9) h1'
-  have hp₂ := inOrbit_r₂ hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) h1' h2'
-  obtain ⟨hsH, hs, hso, hsn⟩ := os2_spec hV he₁ he₂ h₁₂ (k := 9) (by norm_num) (by norm_num) h1 h2
-  obtain ⟨htH, ht, hto, htn⟩ := os3_spec hV he₁ he₂ h₁₂ (k := 9) (by norm_num) (by norm_num) h1 h2
-  obtain ⟨hqH, hq, hqo, hqp⟩ := or1sq_spec hV he₁ he₂ h₁₂ (k := 9) (by norm_num) (by norm_num) h1 h2
-  have hinv := stGroup_invariants hV he₁ he₂ h₁₂ (k := 9) (by norm_num) (by norm_num)
-  have hc₂ : (scalarIso oC norm_oC : V ≃ₗᵢ[ℂ] V) ∈ scalars := scalarIso_mem _ _
-  have hc₃ : (scalarIso (Complex.I * zetaT 3 ^ 2) norm_oC' : V ≃ₗᵢ[ℂ] V) ∈ scalars :=
-    scalarIso_mem _ _
-  set c₂ : V ≃ₗᵢ[ℂ] V := scalarIso oC norm_oC
-  set c₃ : V ≃ₗᵢ[ℂ] V := scalarIso (Complex.I * zetaT 3 ^ 2) norm_oC'
-  set W := Subgroup.closure ({c₂ * (r₁ * r₁ * r₂), r₁} : Set (V ≃ₗᵢ[ℂ] V))
-  have hWs : c₂ * (r₁ * r₁ * r₂) ∈ W := Subgroup.subset_closure (by simp)
-  have hW1 : r₁ ∈ W := Subgroup.subset_closure (by simp)
-  have hA1 : r₁ ∈ W ⊔ scalars := le_sup_left (b := scalars) hW1
-  have hA2 : r₂ ∈ W ⊔ scalars := by
-    rw [show r₂ = (r₁ * r₁)⁻¹ * (c₂⁻¹ * (c₂ * (r₁ * r₁ * r₂))) by group]
-    exact Subgroup.mul_mem _ (Subgroup.inv_mem _ (Subgroup.mul_mem _ hA1 hA1)) (Subgroup.mul_mem _
-      (Subgroup.mem_sup_right (scalars.inv_mem hc₂)) (le_sup_left (b := scalars) hWs))
-  refine (eq_stGroup_of_witnesses hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) (W := W)
-    ((Subgroup.closure_le _).mpr ?_)
-    (stGroup_le_of_gens hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) h1' h2' hA1 hA2)
-    (fun n hn => ⟨r₁, hW1, hr₁, by rw [ho₁]; exact (hasRefl_type hV he₁ he₂ h₁₂
-      (by norm_num) (by norm_num) hn).2.2, hp₁⟩)
-    (fun _ => ⟨_, hWs, hs, hso, hsn⟩)
-    (fun h _ => absurd (hinv.2.1.mp h) (by simp))).symm
-  rintro x (rfl | rfl)
-  · exact mem_stGroup_of_label hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) hsH hs
-      (fun q => by rw [hso]; simp [stLabel, stType, hsn])
-  · exact mem_stGroup_of_label hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) hr₁H hr₁
-      (fun q => by rw [ho₁]; simp [stLabel, stType, hp₁])
-
-/-- `G_{10}` is generated by `i ω² r₁ r₂`, `r₁`. -/
-theorem stGroup_ten_eq :
-    stGroup 10 e₁ e₂ = Subgroup.closure {scalarIso (Complex.I * zetaT 3 ^ 2) norm_oC' * (r₁ * r₂), r₁} := by
-  have h1' : r₁ ∈ reflSet e₁ (zetaT (stType 10)) := h1
-  have h2' : r₂ ∈ reflSet (normRoot e₁ e₂ (cT (stType 10))) (zetaT (stType 10)) := h2
-  obtain ⟨hr₁H, hr₂H⟩ := octa_gens_mem hV he₁ he₂ h₁₂ (k := 10) (by norm_num) (by norm_num) h1 h2
-  obtain ⟨hr₁, ho₁⟩ := isReflection_r₁ he₁ (k := 10) h1'
-  obtain ⟨hr₂, ho₂⟩ := isReflection_r₂ he₁ he₂ h₁₂ (k := 10) h2'
-  have hp₁ := inOrbit_r₁ he₁ (e₂ := e₂) (k := 10) h1'
-  have hp₂ := inOrbit_r₂ hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) h1' h2'
-  obtain ⟨hsH, hs, hso, hsn⟩ := os2_spec hV he₁ he₂ h₁₂ (k := 10) (by norm_num) (by norm_num) h1 h2
-  obtain ⟨htH, ht, hto, htn⟩ := os3_spec hV he₁ he₂ h₁₂ (k := 10) (by norm_num) (by norm_num) h1 h2
-  obtain ⟨hqH, hq, hqo, hqp⟩ := or1sq_spec hV he₁ he₂ h₁₂ (k := 10) (by norm_num) (by norm_num) h1 h2
-  have hinv := stGroup_invariants hV he₁ he₂ h₁₂ (k := 10) (by norm_num) (by norm_num)
-  have hc₂ : (scalarIso oC norm_oC : V ≃ₗᵢ[ℂ] V) ∈ scalars := scalarIso_mem _ _
-  have hc₃ : (scalarIso (Complex.I * zetaT 3 ^ 2) norm_oC' : V ≃ₗᵢ[ℂ] V) ∈ scalars :=
-    scalarIso_mem _ _
-  set c₂ : V ≃ₗᵢ[ℂ] V := scalarIso oC norm_oC
-  set c₃ : V ≃ₗᵢ[ℂ] V := scalarIso (Complex.I * zetaT 3 ^ 2) norm_oC'
-  set W := Subgroup.closure ({c₃ * (r₁ * r₂), r₁} : Set (V ≃ₗᵢ[ℂ] V))
-  have hWt : c₃ * (r₁ * r₂) ∈ W := Subgroup.subset_closure (by simp)
-  have hW1 : r₁ ∈ W := Subgroup.subset_closure (by simp)
-  have hA1 : r₁ ∈ W ⊔ scalars := le_sup_left (b := scalars) hW1
-  have hA2 : r₂ ∈ W ⊔ scalars := by
-    rw [show r₂ = r₁⁻¹ * (c₃⁻¹ * (c₃ * (r₁ * r₂))) by group]
-    exact Subgroup.mul_mem _ (Subgroup.inv_mem _ hA1) (Subgroup.mul_mem _
-      (Subgroup.mem_sup_right (scalars.inv_mem hc₃)) (le_sup_left (b := scalars) hWt))
-  refine (eq_stGroup_of_witnesses hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) (W := W)
-    ((Subgroup.closure_le _).mpr ?_)
-    (stGroup_le_of_gens hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) h1' h2' hA1 hA2)
-    (fun n hn => ⟨r₁, hW1, hr₁, by rw [ho₁]; exact (hasRefl_type hV he₁ he₂ h₁₂
-      (by norm_num) (by norm_num) hn).2.2, hp₁⟩)
-    (fun h => absurd (hinv.1.mp h) (by simp))
-    (fun _ _ => ⟨_, hWt, ht, hto, htn⟩)).symm
-  rintro x (rfl | rfl)
-  · exact mem_stGroup_of_label hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) htH ht
-      (fun q => by rw [hto]; simp [stLabel, stType, htn])
-  · exact mem_stGroup_of_label hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) hr₁H hr₁
-      (fun q => by rw [ho₁]; simp [stLabel, stType, hp₁])
-
-/-- `G_{11}` is generated by `i ω² r₁ r₂`, `oC r₁² r₂`, `r₁`. -/
-theorem stGroup_eleven_eq :
-    stGroup 11 e₁ e₂ = Subgroup.closure {scalarIso (Complex.I * zetaT 3 ^ 2) norm_oC' * (r₁ * r₂), scalarIso oC norm_oC * (r₁ * r₁ * r₂), r₁} := by
-  have h1' : r₁ ∈ reflSet e₁ (zetaT (stType 11)) := h1
-  have h2' : r₂ ∈ reflSet (normRoot e₁ e₂ (cT (stType 11))) (zetaT (stType 11)) := h2
-  obtain ⟨hr₁H, hr₂H⟩ := octa_gens_mem hV he₁ he₂ h₁₂ (k := 11) (by norm_num) (by norm_num) h1 h2
-  obtain ⟨hr₁, ho₁⟩ := isReflection_r₁ he₁ (k := 11) h1'
-  obtain ⟨hr₂, ho₂⟩ := isReflection_r₂ he₁ he₂ h₁₂ (k := 11) h2'
-  have hp₁ := inOrbit_r₁ he₁ (e₂ := e₂) (k := 11) h1'
-  have hp₂ := inOrbit_r₂ hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) h1' h2'
-  obtain ⟨hsH, hs, hso, hsn⟩ := os2_spec hV he₁ he₂ h₁₂ (k := 11) (by norm_num) (by norm_num) h1 h2
-  obtain ⟨htH, ht, hto, htn⟩ := os3_spec hV he₁ he₂ h₁₂ (k := 11) (by norm_num) (by norm_num) h1 h2
-  obtain ⟨hqH, hq, hqo, hqp⟩ := or1sq_spec hV he₁ he₂ h₁₂ (k := 11) (by norm_num) (by norm_num) h1 h2
-  have hinv := stGroup_invariants hV he₁ he₂ h₁₂ (k := 11) (by norm_num) (by norm_num)
-  have hc₂ : (scalarIso oC norm_oC : V ≃ₗᵢ[ℂ] V) ∈ scalars := scalarIso_mem _ _
-  have hc₃ : (scalarIso (Complex.I * zetaT 3 ^ 2) norm_oC' : V ≃ₗᵢ[ℂ] V) ∈ scalars :=
-    scalarIso_mem _ _
-  set c₂ : V ≃ₗᵢ[ℂ] V := scalarIso oC norm_oC
-  set c₃ : V ≃ₗᵢ[ℂ] V := scalarIso (Complex.I * zetaT 3 ^ 2) norm_oC'
-  set W := Subgroup.closure ({c₃ * (r₁ * r₂), c₂ * (r₁ * r₁ * r₂), r₁} : Set (V ≃ₗᵢ[ℂ] V))
-  have hWt : c₃ * (r₁ * r₂) ∈ W := Subgroup.subset_closure (by simp)
-  have hWs : c₂ * (r₁ * r₁ * r₂) ∈ W := Subgroup.subset_closure (by simp)
-  have hW1 : r₁ ∈ W := Subgroup.subset_closure (by simp)
-  have hA1 : r₁ ∈ W ⊔ scalars := le_sup_left (b := scalars) hW1
-  have hA2 : r₂ ∈ W ⊔ scalars := by
-    rw [show r₂ = r₁⁻¹ * (c₃⁻¹ * (c₃ * (r₁ * r₂))) by group]
-    exact Subgroup.mul_mem _ (Subgroup.inv_mem _ hA1) (Subgroup.mul_mem _
-      (Subgroup.mem_sup_right (scalars.inv_mem hc₃)) (le_sup_left (b := scalars) hWt))
-  refine (eq_stGroup_of_witnesses hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) (W := W)
-    ((Subgroup.closure_le _).mpr ?_)
-    (stGroup_le_of_gens hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) h1' h2' hA1 hA2)
-    (fun n hn => ⟨r₁, hW1, hr₁, by rw [ho₁]; exact (hasRefl_type hV he₁ he₂ h₁₂
-      (by norm_num) (by norm_num) hn).2.2, hp₁⟩)
-    (fun _ => ⟨_, hWs, hs, hso, hsn⟩)
-    (fun _ _ => ⟨_, hWt, ht, hto, htn⟩)).symm
-  rintro x (rfl | rfl | rfl)
-  · exact mem_stGroup_of_label hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) htH ht
-      (fun q => by rw [hto]; simp [stLabel, stType, htn])
-  · exact mem_stGroup_of_label hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) hsH hs
-      (fun q => by rw [hso]; simp [stLabel, stType, hsn])
-  · exact mem_stGroup_of_label hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) hr₁H hr₁
-      (fun q => by rw [ho₁]; simp [stLabel, stType, hp₁])
-
-/-- `G_{12}` is generated by `oC r₁² r₂`, `r₁⁻¹ (oC r₁² r₂) r₁`, `r₁ (oC r₁² r₂) r₁⁻¹`. -/
-theorem stGroup_twelve_eq :
-    stGroup 12 e₁ e₂ = Subgroup.closure {scalarIso oC norm_oC * (r₁ * r₁ * r₂), r₁⁻¹ * (scalarIso oC norm_oC * (r₁ * r₁ * r₂)) * r₁, r₁ * (scalarIso oC norm_oC * (r₁ * r₁ * r₂)) * r₁⁻¹} := by
-  have h1' : r₁ ∈ reflSet e₁ (zetaT (stType 12)) := h1
-  have h2' : r₂ ∈ reflSet (normRoot e₁ e₂ (cT (stType 12))) (zetaT (stType 12)) := h2
-  obtain ⟨hr₁H, hr₂H⟩ := octa_gens_mem hV he₁ he₂ h₁₂ (k := 12) (by norm_num) (by norm_num) h1 h2
-  obtain ⟨hr₁, ho₁⟩ := isReflection_r₁ he₁ (k := 12) h1'
-  obtain ⟨hr₂, ho₂⟩ := isReflection_r₂ he₁ he₂ h₁₂ (k := 12) h2'
-  have hp₁ := inOrbit_r₁ he₁ (e₂ := e₂) (k := 12) h1'
-  have hp₂ := inOrbit_r₂ hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) h1' h2'
-  obtain ⟨hsH, hs, hso, hsn⟩ := os2_spec hV he₁ he₂ h₁₂ (k := 12) (by norm_num) (by norm_num) h1 h2
-  obtain ⟨htH, ht, hto, htn⟩ := os3_spec hV he₁ he₂ h₁₂ (k := 12) (by norm_num) (by norm_num) h1 h2
-  obtain ⟨hqH, hq, hqo, hqp⟩ := or1sq_spec hV he₁ he₂ h₁₂ (k := 12) (by norm_num) (by norm_num) h1 h2
-  have hinv := stGroup_invariants hV he₁ he₂ h₁₂ (k := 12) (by norm_num) (by norm_num)
-  have hc₂ : (scalarIso oC norm_oC : V ≃ₗᵢ[ℂ] V) ∈ scalars := scalarIso_mem _ _
-  have hc₃ : (scalarIso (Complex.I * zetaT 3 ^ 2) norm_oC' : V ≃ₗᵢ[ℂ] V) ∈ scalars :=
-    scalarIso_mem _ _
-  set c₂ : V ≃ₗᵢ[ℂ] V := scalarIso oC norm_oC
-  set c₃ : V ≃ₗᵢ[ℂ] V := scalarIso (Complex.I * zetaT 3 ^ 2) norm_oC'
-  set W := Subgroup.closure ({c₂ * (r₁ * r₁ * r₂), r₁⁻¹ * (c₂ * (r₁ * r₁ * r₂)) * r₁, r₁ * (c₂ * (r₁ * r₁ * r₂)) * r₁⁻¹} : Set (V ≃ₗᵢ[ℂ] V))
-  have hWs : c₂ * (r₁ * r₁ * r₂) ∈ W := Subgroup.subset_closure (by simp)
-  have hWm : r₁⁻¹ * (c₂ * (r₁ * r₁ * r₂)) * r₁ ∈ W := Subgroup.subset_closure (by simp)
-  have hWp : r₁ * (c₂ * (r₁ * r₁ * r₂)) * r₁⁻¹ ∈ W := Subgroup.subset_closure (by simp)
-  have hY := O_rel_twelve hV he₁ he₂ h₁₂ hc₂ h1 h2
-  have hA1 : r₁ ∈ W ⊔ scalars := by
-    rw [show r₁ = (r₁⁻¹ * (c₂ * (r₁ * r₁ * r₂)) * r₁ * (c₂ * (r₁ * r₁ * r₂)) *
-      (r₁ * (c₂ * (r₁ * r₁ * r₂)) * r₁⁻¹) * r₁⁻¹)⁻¹ * (r₁⁻¹ * (c₂ * (r₁ * r₁ * r₂)) * r₁ *
-      (c₂ * (r₁ * r₁ * r₂)) * (r₁ * (c₂ * (r₁ * r₁ * r₂)) * r₁⁻¹)) by group]
-    exact Subgroup.mul_mem _ (Subgroup.mem_sup_right (scalars.inv_mem hY))
-      (le_sup_left (b := scalars) (W.mul_mem (W.mul_mem hWm hWs) hWp))
-  have hA2 : r₂ ∈ W ⊔ scalars := by
-    rw [show r₂ = (r₁ * r₁)⁻¹ * (c₂⁻¹ * (c₂ * (r₁ * r₁ * r₂))) by group]
-    exact Subgroup.mul_mem _ (Subgroup.inv_mem _ (Subgroup.mul_mem _ hA1 hA1)) (Subgroup.mul_mem _
-      (Subgroup.mem_sup_right (scalars.inv_mem hc₂)) (le_sup_left (b := scalars) hWs))
-  refine (eq_stGroup_of_witnesses hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) (W := W)
-    ((Subgroup.closure_le _).mpr ?_)
-    (stGroup_le_of_gens hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) h1' h2' hA1 hA2)
-    (fun n hn => by
-      obtain ⟨-, hd, h4⟩ := hasRefl_type hV he₁ he₂ h₁₂ (k := 12) (by norm_num) (by norm_num) hn
-      obtain ⟨r, -, hr, rfl, -⟩ := id hn
-      have h2r := two_le_orderOf hV hr
-      have := Nat.le_of_dvd (n := 2) (by norm_num) (by simpa [stOrd, stType] using Nat.dvd_gcd h4 hd)
-      have hr2 : orderOf r = 2 := by omega
-      rw [hr2] at hn
-      exact absurd (hinv.2.2.2.1.mp hn) (by simp))
-    (fun _ => ⟨_, hWs, hs, hso, hsn⟩)
-    (fun h _ => absurd (hinv.2.1.mp h) (by simp))).symm
-  have hsG : c₂ * (r₁ * r₁ * r₂) ∈ stGroup 12 e₁ e₂ :=
-    mem_stGroup_of_label hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) hsH hs
-      (fun q => by rw [hso]; simp [stLabel, stType, hsn])
-  have hr₁M : r₁ ∈ modelGroup e₁ e₂ (stType 12) := by
-    rw [← stGroup_sup_scalars hV he₁ he₂ h₁₂ (by norm_num) (by norm_num)]; exact hr₁H
-  rintro x (rfl | rfl | rfl)
-  · exact mem_stGroup_of_label hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) hsH hs
-      (fun q => by rw [hso]; simp [stLabel, stType, hsn])
-  · have := conj_mem_labelGroup (h := r₁⁻¹) (Subgroup.inv_mem _ hr₁M) hsG
-    rwa [inv_inv] at this
-  · exact conj_mem_labelGroup hr₁M hsG
-
-/-- `G_{13}` is generated by `r₁²`, `oC r₁² r₂`, `r₁⁻¹ (oC r₁² r₂) r₁`. -/
-theorem stGroup_thirteen_eq :
-    stGroup 13 e₁ e₂ = Subgroup.closure {r₁ * r₁, scalarIso oC norm_oC * (r₁ * r₁ * r₂), r₁⁻¹ * (scalarIso oC norm_oC * (r₁ * r₁ * r₂)) * r₁} := by
-  have h1' : r₁ ∈ reflSet e₁ (zetaT (stType 13)) := h1
-  have h2' : r₂ ∈ reflSet (normRoot e₁ e₂ (cT (stType 13))) (zetaT (stType 13)) := h2
-  obtain ⟨hr₁H, hr₂H⟩ := octa_gens_mem hV he₁ he₂ h₁₂ (k := 13) (by norm_num) (by norm_num) h1 h2
-  obtain ⟨hr₁, ho₁⟩ := isReflection_r₁ he₁ (k := 13) h1'
-  obtain ⟨hr₂, ho₂⟩ := isReflection_r₂ he₁ he₂ h₁₂ (k := 13) h2'
-  have hp₁ := inOrbit_r₁ he₁ (e₂ := e₂) (k := 13) h1'
-  have hp₂ := inOrbit_r₂ hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) h1' h2'
-  obtain ⟨hsH, hs, hso, hsn⟩ := os2_spec hV he₁ he₂ h₁₂ (k := 13) (by norm_num) (by norm_num) h1 h2
-  obtain ⟨htH, ht, hto, htn⟩ := os3_spec hV he₁ he₂ h₁₂ (k := 13) (by norm_num) (by norm_num) h1 h2
-  obtain ⟨hqH, hq, hqo, hqp⟩ := or1sq_spec hV he₁ he₂ h₁₂ (k := 13) (by norm_num) (by norm_num) h1 h2
-  have hinv := stGroup_invariants hV he₁ he₂ h₁₂ (k := 13) (by norm_num) (by norm_num)
-  have hc₂ : (scalarIso oC norm_oC : V ≃ₗᵢ[ℂ] V) ∈ scalars := scalarIso_mem _ _
-  have hc₃ : (scalarIso (Complex.I * zetaT 3 ^ 2) norm_oC' : V ≃ₗᵢ[ℂ] V) ∈ scalars :=
-    scalarIso_mem _ _
-  set c₂ : V ≃ₗᵢ[ℂ] V := scalarIso oC norm_oC
-  set c₃ : V ≃ₗᵢ[ℂ] V := scalarIso (Complex.I * zetaT 3 ^ 2) norm_oC'
-  set W := Subgroup.closure ({r₁ * r₁, c₂ * (r₁ * r₁ * r₂), r₁⁻¹ * (c₂ * (r₁ * r₁ * r₂)) * r₁} : Set (V ≃ₗᵢ[ℂ] V))
-  have hWq : r₁ * r₁ ∈ W := Subgroup.subset_closure (by simp)
-  have hWs : c₂ * (r₁ * r₁ * r₂) ∈ W := Subgroup.subset_closure (by simp)
-  have hWm : r₁⁻¹ * (c₂ * (r₁ * r₁ * r₂)) * r₁ ∈ W := Subgroup.subset_closure (by simp)
-  have hY := O_rel_thirteen hV he₁ he₂ h₁₂ hc₂ h1 h2
-  have hA1 : r₁ ∈ W ⊔ scalars := by
-    rw [show r₁ = ((c₂ * (r₁ * r₁ * r₂)) * (r₁⁻¹ * (c₂ * (r₁ * r₁ * r₂)) * r₁) * (r₁ * r₁) *
-      (c₂ * (r₁ * r₁ * r₂)) * r₁⁻¹)⁻¹ * ((c₂ * (r₁ * r₁ * r₂)) *
-      (r₁⁻¹ * (c₂ * (r₁ * r₁ * r₂)) * r₁) * (r₁ * r₁) * (c₂ * (r₁ * r₁ * r₂))) by group]
-    exact Subgroup.mul_mem _ (Subgroup.mem_sup_right (scalars.inv_mem hY))
-      (le_sup_left (b := scalars) (W.mul_mem (W.mul_mem (W.mul_mem hWs hWm) hWq) hWs))
-  have hA2 : r₂ ∈ W ⊔ scalars := by
-    rw [show r₂ = (r₁ * r₁)⁻¹ * (c₂⁻¹ * (c₂ * (r₁ * r₁ * r₂))) by group]
-    exact Subgroup.mul_mem _ (Subgroup.inv_mem _ (Subgroup.mul_mem _ hA1 hA1)) (Subgroup.mul_mem _
-      (Subgroup.mem_sup_right (scalars.inv_mem hc₂)) (le_sup_left (b := scalars) hWs))
-  refine (eq_stGroup_of_witnesses hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) (W := W)
-    ((Subgroup.closure_le _).mpr ?_)
-    (stGroup_le_of_gens hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) h1' h2' hA1 hA2)
-    (fun n hn => ⟨r₁ * r₁, hWq, hq, by
-      obtain ⟨-, hd, h4⟩ := hasRefl_type hV he₁ he₂ h₁₂ (k := 13) (by norm_num) (by norm_num) hn
-      rw [hqo]; simpa [stOrd, stType] using Nat.dvd_gcd h4 hd, hqp⟩)
-    (fun _ => ⟨_, hWs, hs, hso, hsn⟩)
-    (fun h _ => absurd (hinv.2.1.mp h) (by simp))).symm
-  have hsG : c₂ * (r₁ * r₁ * r₂) ∈ stGroup 13 e₁ e₂ :=
-    mem_stGroup_of_label hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) hsH hs
-      (fun q => by rw [hso]; simp [stLabel, stType, hsn])
-  have hr₁M : r₁ ∈ modelGroup e₁ e₂ (stType 13) := by
-    rw [← stGroup_sup_scalars hV he₁ he₂ h₁₂ (by norm_num) (by norm_num)]; exact hr₁H
-  rintro x (rfl | rfl | rfl)
-  · exact mem_stGroup_of_label hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) hqH hq
-      (fun q => by rw [hqo]; simp [stLabel, stType, hqp])
-  · exact mem_stGroup_of_label hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) hsH hs
-      (fun q => by rw [hso]; simp [stLabel, stType, hsn])
-  · have := conj_mem_labelGroup (h := r₁⁻¹) (Subgroup.inv_mem _ hr₁M) hsG
-    rwa [inv_inv] at this
-
-/-- `G_{14}` is generated by `i ω² r₁ r₂`, `oC r₁² r₂`. -/
-theorem stGroup_fourteen_eq :
-    stGroup 14 e₁ e₂ = Subgroup.closure {scalarIso (Complex.I * zetaT 3 ^ 2) norm_oC' * (r₁ * r₂), scalarIso oC norm_oC * (r₁ * r₁ * r₂)} := by
-  have h1' : r₁ ∈ reflSet e₁ (zetaT (stType 14)) := h1
-  have h2' : r₂ ∈ reflSet (normRoot e₁ e₂ (cT (stType 14))) (zetaT (stType 14)) := h2
-  obtain ⟨hr₁H, hr₂H⟩ := octa_gens_mem hV he₁ he₂ h₁₂ (k := 14) (by norm_num) (by norm_num) h1 h2
-  obtain ⟨hr₁, ho₁⟩ := isReflection_r₁ he₁ (k := 14) h1'
-  obtain ⟨hr₂, ho₂⟩ := isReflection_r₂ he₁ he₂ h₁₂ (k := 14) h2'
-  have hp₁ := inOrbit_r₁ he₁ (e₂ := e₂) (k := 14) h1'
-  have hp₂ := inOrbit_r₂ hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) h1' h2'
-  obtain ⟨hsH, hs, hso, hsn⟩ := os2_spec hV he₁ he₂ h₁₂ (k := 14) (by norm_num) (by norm_num) h1 h2
-  obtain ⟨htH, ht, hto, htn⟩ := os3_spec hV he₁ he₂ h₁₂ (k := 14) (by norm_num) (by norm_num) h1 h2
-  obtain ⟨hqH, hq, hqo, hqp⟩ := or1sq_spec hV he₁ he₂ h₁₂ (k := 14) (by norm_num) (by norm_num) h1 h2
-  have hinv := stGroup_invariants hV he₁ he₂ h₁₂ (k := 14) (by norm_num) (by norm_num)
-  have hc₂ : (scalarIso oC norm_oC : V ≃ₗᵢ[ℂ] V) ∈ scalars := scalarIso_mem _ _
-  have hc₃ : (scalarIso (Complex.I * zetaT 3 ^ 2) norm_oC' : V ≃ₗᵢ[ℂ] V) ∈ scalars :=
-    scalarIso_mem _ _
-  set c₂ : V ≃ₗᵢ[ℂ] V := scalarIso oC norm_oC
-  set c₃ : V ≃ₗᵢ[ℂ] V := scalarIso (Complex.I * zetaT 3 ^ 2) norm_oC'
-  set W := Subgroup.closure ({c₃ * (r₁ * r₂), c₂ * (r₁ * r₁ * r₂)} : Set (V ≃ₗᵢ[ℂ] V))
-  have hWt : c₃ * (r₁ * r₂) ∈ W := Subgroup.subset_closure (by simp)
-  have hWs : c₂ * (r₁ * r₁ * r₂) ∈ W := Subgroup.subset_closure (by simp)
-  have hY := O_rel_fourteen hV he₁ he₂ h₁₂ hc₂ hc₃ h1 h2
-  have hA1 : r₁ ∈ W ⊔ scalars := by
-    rw [show r₁ = ((c₂ * (r₁ * r₁ * r₂)) * (c₃ * (r₁ * r₂))⁻¹ * r₁⁻¹)⁻¹ *
-      ((c₂ * (r₁ * r₁ * r₂)) * (c₃ * (r₁ * r₂))⁻¹) by group]
-    exact Subgroup.mul_mem _ (Subgroup.mem_sup_right (scalars.inv_mem hY))
-      (le_sup_left (b := scalars) (W.mul_mem hWs (W.inv_mem hWt)))
-  have hA2 : r₂ ∈ W ⊔ scalars := by
-    rw [show r₂ = r₁⁻¹ * (c₃⁻¹ * (c₃ * (r₁ * r₂))) by group]
-    exact Subgroup.mul_mem _ (Subgroup.inv_mem _ hA1) (Subgroup.mul_mem _
-      (Subgroup.mem_sup_right (scalars.inv_mem hc₃)) (le_sup_left (b := scalars) hWt))
-  refine (eq_stGroup_of_witnesses hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) (W := W)
-    ((Subgroup.closure_le _).mpr ?_)
-    (stGroup_le_of_gens hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) h1' h2' hA1 hA2)
-    (fun n hn => by
-      obtain ⟨-, hd, h4⟩ := hasRefl_type hV he₁ he₂ h₁₂ (k := 14) (by norm_num) (by norm_num) hn
-      obtain ⟨r, -, hr, rfl, -⟩ := id hn
-      have h2r := two_le_orderOf hV hr
-      have := Nat.le_of_dvd (n := 2) (by norm_num) (by simpa [stOrd, stType] using Nat.dvd_gcd h4 hd)
-      have hr2 : orderOf r = 2 := by omega
-      rw [hr2] at hn
-      exact absurd (hinv.2.2.2.1.mp hn) (by simp))
-    (fun _ => ⟨_, hWs, hs, hso, hsn⟩)
-    (fun _ _ => ⟨_, hWt, ht, hto, htn⟩)).symm
-  rintro x (rfl | rfl)
-  · exact mem_stGroup_of_label hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) htH ht
-      (fun q => by rw [hto]; simp [stLabel, stType, htn])
-  · exact mem_stGroup_of_label hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) hsH hs
-      (fun q => by rw [hso]; simp [stLabel, stType, hsn])
-
-/-- `G_{15}` is generated by `r₁²`, `i ω² r₁ r₂`, `oC r₁² r₂`. -/
-theorem stGroup_fifteen_eq :
-    stGroup 15 e₁ e₂ = Subgroup.closure {r₁ * r₁, scalarIso (Complex.I * zetaT 3 ^ 2) norm_oC' * (r₁ * r₂), scalarIso oC norm_oC * (r₁ * r₁ * r₂)} := by
-  have h1' : r₁ ∈ reflSet e₁ (zetaT (stType 15)) := h1
-  have h2' : r₂ ∈ reflSet (normRoot e₁ e₂ (cT (stType 15))) (zetaT (stType 15)) := h2
-  obtain ⟨hr₁H, hr₂H⟩ := octa_gens_mem hV he₁ he₂ h₁₂ (k := 15) (by norm_num) (by norm_num) h1 h2
-  obtain ⟨hr₁, ho₁⟩ := isReflection_r₁ he₁ (k := 15) h1'
-  obtain ⟨hr₂, ho₂⟩ := isReflection_r₂ he₁ he₂ h₁₂ (k := 15) h2'
-  have hp₁ := inOrbit_r₁ he₁ (e₂ := e₂) (k := 15) h1'
-  have hp₂ := inOrbit_r₂ hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) h1' h2'
-  obtain ⟨hsH, hs, hso, hsn⟩ := os2_spec hV he₁ he₂ h₁₂ (k := 15) (by norm_num) (by norm_num) h1 h2
-  obtain ⟨htH, ht, hto, htn⟩ := os3_spec hV he₁ he₂ h₁₂ (k := 15) (by norm_num) (by norm_num) h1 h2
-  obtain ⟨hqH, hq, hqo, hqp⟩ := or1sq_spec hV he₁ he₂ h₁₂ (k := 15) (by norm_num) (by norm_num) h1 h2
-  have hinv := stGroup_invariants hV he₁ he₂ h₁₂ (k := 15) (by norm_num) (by norm_num)
-  have hc₂ : (scalarIso oC norm_oC : V ≃ₗᵢ[ℂ] V) ∈ scalars := scalarIso_mem _ _
-  have hc₃ : (scalarIso (Complex.I * zetaT 3 ^ 2) norm_oC' : V ≃ₗᵢ[ℂ] V) ∈ scalars :=
-    scalarIso_mem _ _
-  set c₂ : V ≃ₗᵢ[ℂ] V := scalarIso oC norm_oC
-  set c₃ : V ≃ₗᵢ[ℂ] V := scalarIso (Complex.I * zetaT 3 ^ 2) norm_oC'
-  set W := Subgroup.closure ({r₁ * r₁, c₃ * (r₁ * r₂), c₂ * (r₁ * r₁ * r₂)} : Set (V ≃ₗᵢ[ℂ] V))
-  have hWq : r₁ * r₁ ∈ W := Subgroup.subset_closure (by simp)
-  have hWt : c₃ * (r₁ * r₂) ∈ W := Subgroup.subset_closure (by simp)
-  have hWs : c₂ * (r₁ * r₁ * r₂) ∈ W := Subgroup.subset_closure (by simp)
-  have hY := O_rel_fourteen hV he₁ he₂ h₁₂ hc₂ hc₃ h1 h2
-  have hA1 : r₁ ∈ W ⊔ scalars := by
-    rw [show r₁ = ((c₂ * (r₁ * r₁ * r₂)) * (c₃ * (r₁ * r₂))⁻¹ * r₁⁻¹)⁻¹ *
-      ((c₂ * (r₁ * r₁ * r₂)) * (c₃ * (r₁ * r₂))⁻¹) by group]
-    exact Subgroup.mul_mem _ (Subgroup.mem_sup_right (scalars.inv_mem hY))
-      (le_sup_left (b := scalars) (W.mul_mem hWs (W.inv_mem hWt)))
-  have hA2 : r₂ ∈ W ⊔ scalars := by
-    rw [show r₂ = r₁⁻¹ * (c₃⁻¹ * (c₃ * (r₁ * r₂))) by group]
-    exact Subgroup.mul_mem _ (Subgroup.inv_mem _ hA1) (Subgroup.mul_mem _
-      (Subgroup.mem_sup_right (scalars.inv_mem hc₃)) (le_sup_left (b := scalars) hWt))
-  refine (eq_stGroup_of_witnesses hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) (W := W)
-    ((Subgroup.closure_le _).mpr ?_)
-    (stGroup_le_of_gens hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) h1' h2' hA1 hA2)
-    (fun n hn => ⟨r₁ * r₁, hWq, hq, by
-      obtain ⟨-, hd, h4⟩ := hasRefl_type hV he₁ he₂ h₁₂ (k := 15) (by norm_num) (by norm_num) hn
-      rw [hqo]; simpa [stOrd, stType] using Nat.dvd_gcd h4 hd, hqp⟩)
-    (fun _ => ⟨_, hWs, hs, hso, hsn⟩)
-    (fun _ _ => ⟨_, hWt, ht, hto, htn⟩)).symm
-  rintro x (rfl | rfl | rfl)
-  · exact mem_stGroup_of_label hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) hqH hq
-      (fun q => by rw [hqo]; simp [stLabel, stType, hqp])
-  · exact mem_stGroup_of_label hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) htH ht
-      (fun q => by rw [hto]; simp [stLabel, stType, htn])
-  · exact mem_stGroup_of_label hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) hsH hs
-      (fun q => by rw [hso]; simp [stLabel, stType, hsn])
-
-end OctahedralGroups
 
 section Icosahedral
 
@@ -1279,337 +756,487 @@ theorem is3_spec :
 
 end Icosahedral
 
-section IcosahedralGroups
+
+section Words
+
+/-- The reflection `i r₁ r₂²` of order `2` (tetrahedral type). -/
+noncomputable abbrev tS (r₁ r₂ : V ≃ₗᵢ[ℂ] V) : V ≃ₗᵢ[ℂ] V :=
+  scalarIso Complex.I Complex.norm_I * (r₁ * r₂ ^ 2)
+
+/-- The reflection `oC r₁² r₂` of order `2` (octahedral type). -/
+noncomputable abbrev oS₂ (r₁ r₂ : V ≃ₗᵢ[ℂ] V) : V ≃ₗᵢ[ℂ] V := scalarIso oC norm_oC * (r₁ * r₁ * r₂)
+
+/-- The reflection `i ω² r₁ r₂` of order `3` (octahedral type). -/
+noncomputable abbrev oS₃ (r₁ r₂ : V ≃ₗᵢ[ℂ] V) : V ≃ₗᵢ[ℂ] V :=
+  scalarIso (Complex.I * zetaT 3 ^ 2) norm_oC' * (r₁ * r₂)
+
+/-- The reflection `i ζ r₁² r₂` of order `2` (icosahedral type). -/
+noncomputable abbrev iS₂ (r₁ r₂ : V ≃ₗᵢ[ℂ] V) : V ≃ₗᵢ[ℂ] V :=
+  scalarIso (Complex.I * zetaT 5) norm_iC2 * (r₁ * r₁ * r₂)
+
+/-- The reflection `-ω² ζ⁴ r₁ r₂` of order `3` (icosahedral type). -/
+noncomputable abbrev iS₃ (r₁ r₂ : V ≃ₗᵢ[ℂ] V) : V ≃ₗᵢ[ℂ] V :=
+  scalarIso (-(zetaT 3 ^ 2 * zetaT 5 ^ 4)) norm_iC3 * (r₁ * r₂)
+
+/-- **Generating reflections of `G_k`**, `4 ≤ k ≤ 22`, as words in the two reflections `r₁`, `r₂`
+of the model of type `t` (`t = 3, 4, 5` for `k ≤ 7`, `k ≤ 15`, `k ≤ 22`), times scalars, and the
+reflection `q` with root `e₂` and eigenvalue `exp(2πi/3)` (used for `k = 5, 7`). -/
+noncomputable def rk2Gens (k : ℕ) (r₁ r₂ q : V ≃ₗᵢ[ℂ] V) : Set (V ≃ₗᵢ[ℂ] V) :=
+  match k with
+  | 4 => {r₁, r₂}
+  | 5 => {q, r₂}
+  | 6 => {tS r₁ r₂, r₁}
+  | 7 => {tS r₁ r₂, r₁, q}
+  | 8 => {r₁, r₂}
+  | 9 => {oS₂ r₁ r₂, r₁}
+  | 10 => {oS₃ r₁ r₂, r₁}
+  | 11 => {oS₃ r₁ r₂, oS₂ r₁ r₂, r₁}
+  | 12 => {oS₂ r₁ r₂, r₁⁻¹ * oS₂ r₁ r₂ * r₁, r₁ * oS₂ r₁ r₂ * r₁⁻¹}
+  | 13 => {r₁ * r₁, oS₂ r₁ r₂, r₁⁻¹ * oS₂ r₁ r₂ * r₁}
+  | 14 => {oS₃ r₁ r₂, oS₂ r₁ r₂}
+  | 15 => {r₁ * r₁, oS₃ r₁ r₂, oS₂ r₁ r₂}
+  | 16 => {r₁, r₂}
+  | 17 => {r₁, iS₂ r₁ r₂}
+  | 18 => {r₁, iS₃ r₁ r₂}
+  | 19 => {iS₂ r₁ r₂, iS₃ r₁ r₂, r₁}
+  | 20 => {iS₃ r₁ r₂, r₁⁻¹ * iS₃ r₁ r₂ * r₁}
+  | 21 => {iS₃ r₁ r₂, iS₂ r₁ r₂}
+  | 22 => {iS₂ r₁ r₂, r₁ * iS₂ r₁ r₂ * r₁⁻¹, r₂ * iS₂ r₁ r₂ * r₂⁻¹}
+  | _ => ∅
+
+end Words
+section Groups
 
 variable [FiniteDimensional ℂ V] (hV : finrank ℂ V = 2) {e₁ e₂ : V} (he₁ : ‖e₁‖ = 1)
   (he₂ : ‖e₂‖ = 1) (h₁₂ : inner ℂ e₁ e₂ = 0)
 include hV he₁ he₂ h₁₂
 
-variable {r₁ r₂ : V ≃ₗᵢ[ℂ] V} (h1 : r₁ ∈ reflSet e₁ (zetaT 5))
-  (h2 : r₂ ∈ reflSet (normRoot e₁ e₂ (cT 5)) (zetaT 5))
-include h1 h2
+variable {r₁ r₂ q : V ≃ₗᵢ[ℂ] V}
 
-/-- `G_{16}` is generated by `r₁`, `r₂`. -/
-theorem stGroup_sixteen_eq :
-    stGroup 16 e₁ e₂ = Subgroup.closure {r₁, r₂} := by
-  have h1' : r₁ ∈ reflSet e₁ (zetaT (stType 16)) := h1
-  have h2' : r₂ ∈ reflSet (normRoot e₁ e₂ (cT (stType 16))) (zetaT (stType 16)) := h2
-  obtain ⟨hr₁H, hr₂H⟩ := icosa_gens_mem hV he₁ he₂ h₁₂ (k := 16) (by norm_num) (by norm_num) h1 h2
-  obtain ⟨hr₁, ho₁⟩ := isReflection_r₁ he₁ (k := 16) h1'
-  obtain ⟨hr₂, ho₂⟩ := isReflection_r₂ he₁ he₂ h₁₂ (k := 16) h2'
-  have hp₁ := inOrbit_r₁ he₁ (e₂ := e₂) (k := 16) h1'
-  have hp₂ := inOrbit_r₂ hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) h1' h2'
-  obtain ⟨hsH, hs, hso, hsn⟩ := is2_spec hV he₁ he₂ h₁₂ (k := 16) (by norm_num) (by norm_num) h1 h2
-  obtain ⟨htH, ht, hto, htn⟩ := is3_spec hV he₁ he₂ h₁₂ (k := 16) (by norm_num) (by norm_num) h1 h2
-  have hinv := stGroup_invariants hV he₁ he₂ h₁₂ (k := 16) (by norm_num) (by norm_num)
-  have hc₂ : (scalarIso (Complex.I * zetaT 5) norm_iC2 : V ≃ₗᵢ[ℂ] V) ∈ scalars := scalarIso_mem _ _
+/-- **Generating reflections of `G₄, …, G₇`.** -/
+theorem stGroup_eq_closure_tetra {k : ℕ} (hk4 : 4 ≤ k) (hk7 : k ≤ 7)
+    (h1 : r₁ ∈ reflSet e₁ (zetaT 3)) (h2 : r₂ ∈ reflSet (normRoot e₁ e₂ (cT 3)) (zetaT 3))
+    (hq : q ∈ reflSet e₂ (zetaT 3)) :
+    stGroup k e₁ e₂ = Subgroup.closure (rk2Gens k r₁ r₂ q) := by
+  have h3 : stType k = 3 := by rw [stType, ite_eq_left (by omega)]
+  have h1' : r₁ ∈ reflSet e₁ (zetaT (stType k)) := by rwa [h3]
+  have h2' : r₂ ∈ reflSet (normRoot e₁ e₂ (cT (stType k))) (zetaT (stType k)) := by rwa [h3]
+  obtain ⟨hr₁H, hr₂H⟩ := gens_mem hV he₁ he₂ h₁₂ hk4 (by omega) h1' h2'
+  obtain ⟨hr₁, ho₁⟩ := isReflection_r₁ he₁ h1'
+  obtain ⟨hr₂, ho₂⟩ := isReflection_r₂ he₁ he₂ h₁₂ h2'
+  have hp₁ := inOrbit_r₁ he₁ (e₂ := e₂) h1'
+  have hp₂ := inOrbit_r₂ hV he₁ he₂ h₁₂ hk4 (by omega) h1' h2'
+  obtain ⟨hqr, hqH, hq', hqo, hqn⟩ := tq_spec hV he₁ he₂ h₁₂ hk4 hk7 h1 hq
+  obtain ⟨hsH, hs, hso, hsn⟩ := ts_spec hV he₁ he₂ h₁₂ hk4 hk7 h1 h2
+  have memG : ∀ {x}, x ∈ stGroup k e₁ e₂ ⊔ scalars → IsReflection (linMap x) →
+      (∀ p, stLabel k (orderOf x)
+        (InOrbit (stGroup k e₁ e₂ ⊔ scalars) (ℂ ∙ e₁) (LinearMap.range (1 - linMap x))) p) →
+      x ∈ stGroup k e₁ e₂ :=
+    mem_stGroup_of_label hV he₁ he₂ h₁₂ (by omega) (by omega)
+  have hP₁ : ∀ {W : Subgroup (V ≃ₗᵢ[ℂ] V)}, r₁ ∈ W → ∀ n, HasRefl (stGroup k e₁ e₂) n (stType k) →
+      ∃ s ∈ W, IsReflection (linMap s) ∧ n ∣ orderOf s ∧
+        InOrbit (stGroup k e₁ e₂ ⊔ scalars) (ℂ ∙ e₁) (LinearMap.range (1 - linMap s)) :=
+    fun hW n hn => ⟨r₁, hW, hr₁, by
+      rw [ho₁]; exact (hasRefl_type hV he₁ he₂ h₁₂ (by omega) (by omega) hn).2.2, hp₁⟩
+  have hinv := stGroup_invariants hV he₁ he₂ h₁₂ (k := k) (by omega) (by omega)
+  have gen : ∀ {x}, x ∈ rk2Gens k r₁ r₂ q → x ∈ Subgroup.closure (rk2Gens k r₁ r₂ q) :=
+    fun h => Subgroup.subset_closure h
+  -- `r₂ = (r₂²)²`, and `r₂²` is `r₁⁻¹` times a scalar times `i r₁ r₂²`.
+  have hr₂s : ∀ {W : Subgroup (V ≃ₗᵢ[ℂ] V)}, r₁ ∈ W → tS r₁ r₂ ∈ W → r₂ ∈ W ⊔ scalars := by
+    intro W h1W hsW
+    have h22 := mem_sup_of_mul_mem (scalarIso_mem _ _) (le_sup_left (b := scalars) h1W) hsW
+    have h3' : r₂ ^ 3 = 1 := by rw [← h3, ← ho₂]; exact pow_orderOf_eq_one r₂
+    rw [show r₂ = (r₂ ^ 2) ^ 2 by
+      rw [← pow_mul, show 2 * 2 = 3 + 1 from rfl, pow_succ, h3', one_mul]]
+    exact Subgroup.pow_mem _ h22 2
+  interval_cases k
+  · -- `G_{4}`
+    have hA1 : r₁ ∈ Subgroup.closure (rk2Gens 4 r₁ r₂ q) ⊔ scalars := le_sup_left (b := scalars) (gen (by simp [rk2Gens]))
+    have hA2 : r₂ ∈ Subgroup.closure (rk2Gens 4 r₁ r₂ q) ⊔ scalars := le_sup_left (b := scalars) (gen (by simp [rk2Gens]))
+    refine (eq_stGroup_of_witnesses hV he₁ he₂ h₁₂ (by norm_num) (by norm_num)
+      ((Subgroup.closure_le _).mpr ?_)
+      (stGroup_le_of_gens hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) h1' h2' hA1 hA2)
+      (hP₁ (gen (by simp [rk2Gens]))) (fun h => absurd (hinv.1.mp h) (by simp))
+      (fun _ h => absurd (hinv.2.2.2.2.2.mp (h rfl)) (by simp))).symm
+    intro x hx
+    simp only [rk2Gens, Set.mem_insert_iff, Set.mem_singleton_iff] at hx
+    rcases hx with rfl | rfl
+    · exact memG hr₁H hr₁ (fun _ => by rw [ho₁]; simp [stLabel, stType, hp₁])
+    · exact memG hr₂H hr₂ (fun _ => by rw [ho₂]; simp [stLabel, stType, hp₂])
+  · -- `G_{5}`
+    have hA1 : r₁ ∈ Subgroup.closure (rk2Gens 5 r₁ r₂ q) ⊔ scalars := by
+      rw [show r₁ = q⁻¹ * (q * r₁) by group]
+      exact Subgroup.mul_mem _ (le_sup_left (b := scalars) (Subgroup.inv_mem _
+        (gen (by simp [rk2Gens])))) (Subgroup.mem_sup_right hqr)
+    have hA2 : r₂ ∈ Subgroup.closure (rk2Gens 5 r₁ r₂ q) ⊔ scalars := le_sup_left (b := scalars) (gen (by simp [rk2Gens]))
+    refine (eq_stGroup_of_witnesses hV he₁ he₂ h₁₂ (by norm_num) (by norm_num)
+      ((Subgroup.closure_le _).mpr ?_)
+      (stGroup_le_of_gens hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) h1' h2' hA1 hA2)
+      (fun n hn => ⟨r₂, gen (by simp [rk2Gens]), hr₂, by
+        rw [ho₂]; exact (hasRefl_type hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) hn).2.2, hp₂⟩) (fun h => absurd (hinv.1.mp h) (by simp))
+      (fun _ _ => ⟨q, gen (by simp [rk2Gens]), hq', hqo, hqn⟩)).symm
+    intro x hx
+    simp only [rk2Gens, Set.mem_insert_iff, Set.mem_singleton_iff] at hx
+    rcases hx with rfl | rfl
+    · exact memG hqH hq' (fun _ => by rw [hqo]; simp [stLabel, hqn])
+    · exact memG hr₂H hr₂ (fun _ => by rw [ho₂]; simp [stLabel, stType, hp₂])
+  · -- `G_{6}`
+    have hA1 : r₁ ∈ Subgroup.closure (rk2Gens 6 r₁ r₂ q) ⊔ scalars := le_sup_left (b := scalars) (gen (by simp [rk2Gens]))
+    have hA2 : r₂ ∈ Subgroup.closure (rk2Gens 6 r₁ r₂ q) ⊔ scalars := hr₂s (gen (by simp [rk2Gens])) (gen (by simp [rk2Gens]))
+    refine (eq_stGroup_of_witnesses hV he₁ he₂ h₁₂ (by norm_num) (by norm_num)
+      ((Subgroup.closure_le _).mpr ?_)
+      (stGroup_le_of_gens hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) h1' h2' hA1 hA2)
+      (hP₁ (gen (by simp [rk2Gens]))) (fun _ => ⟨_, gen (by simp [rk2Gens]), hs, hso, hsn⟩)
+      (fun _ h => absurd (hinv.2.2.2.2.2.mp (h rfl)) (by simp))).symm
+    intro x hx
+    simp only [rk2Gens, Set.mem_insert_iff, Set.mem_singleton_iff] at hx
+    rcases hx with rfl | rfl
+    · exact memG hsH hs (fun _ => by rw [hso]; simp [stLabel, hsn])
+    · exact memG hr₁H hr₁ (fun _ => by rw [ho₁]; simp [stLabel, stType, hp₁])
+  · -- `G_{7}`
+    have hA1 : r₁ ∈ Subgroup.closure (rk2Gens 7 r₁ r₂ q) ⊔ scalars := le_sup_left (b := scalars) (gen (by simp [rk2Gens]))
+    have hA2 : r₂ ∈ Subgroup.closure (rk2Gens 7 r₁ r₂ q) ⊔ scalars := hr₂s (gen (by simp [rk2Gens])) (gen (by simp [rk2Gens]))
+    refine (eq_stGroup_of_witnesses hV he₁ he₂ h₁₂ (by norm_num) (by norm_num)
+      ((Subgroup.closure_le _).mpr ?_)
+      (stGroup_le_of_gens hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) h1' h2' hA1 hA2)
+      (hP₁ (gen (by simp [rk2Gens]))) (fun _ => ⟨_, gen (by simp [rk2Gens]), hs, hso, hsn⟩)
+      (fun _ _ => ⟨q, gen (by simp [rk2Gens]), hq', hqo, hqn⟩)).symm
+    intro x hx
+    simp only [rk2Gens, Set.mem_insert_iff, Set.mem_singleton_iff] at hx
+    rcases hx with rfl | rfl | rfl
+    · exact memG hsH hs (fun _ => by rw [hso]; simp [stLabel, hsn])
+    · exact memG hr₁H hr₁ (fun _ => by rw [ho₁]; simp [stLabel, stType, hp₁])
+    · exact memG hqH hq' (fun _ => by rw [hqo]; simp [stLabel, hqn])
+
+/-- **Generating reflections of `G₈, …, G₁₅`.** -/
+theorem stGroup_eq_closure_octa {k : ℕ} (hk8 : 8 ≤ k) (hk15 : k ≤ 15)
+    (h1 : r₁ ∈ reflSet e₁ (zetaT 4)) (h2 : r₂ ∈ reflSet (normRoot e₁ e₂ (cT 4)) (zetaT 4)) :
+    stGroup k e₁ e₂ = Subgroup.closure (rk2Gens k r₁ r₂ q) := by
+  have h4 := stType_octa hk8 hk15
+  have h1' : r₁ ∈ reflSet e₁ (zetaT (stType k)) := by rwa [h4]
+  have h2' : r₂ ∈ reflSet (normRoot e₁ e₂ (cT (stType k))) (zetaT (stType k)) := by rwa [h4]
+  obtain ⟨hr₁H, hr₂H⟩ := octa_gens_mem hV he₁ he₂ h₁₂ hk8 hk15 h1 h2
+  obtain ⟨hr₁, ho₁⟩ := isReflection_r₁ he₁ h1'
+  obtain ⟨hr₂, ho₂⟩ := isReflection_r₂ he₁ he₂ h₁₂ h2'
+  have hp₁ := inOrbit_r₁ he₁ (e₂ := e₂) h1'
+  have hp₂ := inOrbit_r₂ hV he₁ he₂ h₁₂ (by omega) (by omega) h1' h2'
+  obtain ⟨hsH, hs, hso, hsn⟩ := os2_spec hV he₁ he₂ h₁₂ hk8 hk15 h1 h2
+  obtain ⟨htH, ht, hto, htn⟩ := os3_spec hV he₁ he₂ h₁₂ hk8 hk15 h1 h2
+  obtain ⟨hqH, hq, hqo, hqp⟩ := or1sq_spec hV he₁ he₂ h₁₂ hk8 hk15 h1 h2
+  have memG : ∀ {x}, x ∈ stGroup k e₁ e₂ ⊔ scalars → IsReflection (linMap x) →
+      (∀ p, stLabel k (orderOf x)
+        (InOrbit (stGroup k e₁ e₂ ⊔ scalars) (ℂ ∙ e₁) (LinearMap.range (1 - linMap x))) p) →
+      x ∈ stGroup k e₁ e₂ :=
+    mem_stGroup_of_label hV he₁ he₂ h₁₂ (by omega) (by omega)
+  have hP₁ : ∀ {W : Subgroup (V ≃ₗᵢ[ℂ] V)}, r₁ ∈ W → ∀ n, HasRefl (stGroup k e₁ e₂) n (stType k) →
+      ∃ s ∈ W, IsReflection (linMap s) ∧ n ∣ orderOf s ∧
+        InOrbit (stGroup k e₁ e₂ ⊔ scalars) (ℂ ∙ e₁) (LinearMap.range (1 - linMap s)) :=
+    fun hW n hn => ⟨r₁, hW, hr₁, by
+      rw [ho₁]; exact (hasRefl_type hV he₁ he₂ h₁₂ (by omega) (by omega) hn).2.2, hp₁⟩
+  have hinv := stGroup_invariants hV he₁ he₂ h₁₂ (k := k) (by omega) (by omega)
+  have gen : ∀ {x}, x ∈ rk2Gens k r₁ r₂ q → x ∈ Subgroup.closure (rk2Gens k r₁ r₂ q) :=
+    fun h => Subgroup.subset_closure h
+  have hc₂ : (scalarIso oC norm_oC : V ≃ₗᵢ[ℂ] V) ∈ scalars := scalarIso_mem _ _
+  have hc₃ : (scalarIso (Complex.I * zetaT 3 ^ 2) norm_oC' : V ≃ₗᵢ[ℂ] V) ∈ scalars :=
+    scalarIso_mem _ _
+  have hr₁M : r₁ ∈ modelGroup e₁ e₂ (stType k) := by
+    rw [← stGroup_sup_scalars hV he₁ he₂ h₁₂ (by omega) (by omega)]; exact hr₁H
+  have hsG : k = 12 ∨ k = 13 → oS₂ r₁ r₂ ∈ stGroup k e₁ e₂ := fun h =>
+    memG hsH hs (fun _ => by rw [hso]; obtain rfl | rfl := h <;> simp [stLabel, hsn])
+  interval_cases k
+  · -- `G_{8}`
+    have hA1 : r₁ ∈ Subgroup.closure (rk2Gens 8 r₁ r₂ q) ⊔ scalars := le_sup_left (b := scalars) (gen (by simp [rk2Gens]))
+    have hA2 : r₂ ∈ Subgroup.closure (rk2Gens 8 r₁ r₂ q) ⊔ scalars := le_sup_left (b := scalars) (gen (by simp [rk2Gens]))
+    refine (eq_stGroup_of_witnesses hV he₁ he₂ h₁₂ (by norm_num) (by norm_num)
+      ((Subgroup.closure_le _).mpr ?_)
+      (stGroup_le_of_gens hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) h1' h2' hA1 hA2)
+      (hP₁ (gen (by simp [rk2Gens]))) (fun h => absurd (hinv.1.mp h) (by simp))
+      (fun h _ => absurd (hinv.2.1.mp h) (by simp))).symm
+    intro x hx
+    simp only [rk2Gens, Set.mem_insert_iff, Set.mem_singleton_iff] at hx
+    rcases hx with rfl | rfl
+    · exact memG hr₁H hr₁ (fun _ => by rw [ho₁]; simp [stLabel, stType, hp₁])
+    · exact memG hr₂H hr₂ (fun _ => by rw [ho₂]; simp [stLabel, stType, hp₂])
+  · -- `G_{9}`
+    have hA1 : r₁ ∈ Subgroup.closure (rk2Gens 9 r₁ r₂ q) ⊔ scalars := le_sup_left (b := scalars) (gen (by simp [rk2Gens]))
+    have hA2 : r₂ ∈ Subgroup.closure (rk2Gens 9 r₁ r₂ q) ⊔ scalars := mem_sup_of_mul_mem hc₂ (Subgroup.mul_mem _ hA1 hA1) (gen (by simp [rk2Gens]))
+    refine (eq_stGroup_of_witnesses hV he₁ he₂ h₁₂ (by norm_num) (by norm_num)
+      ((Subgroup.closure_le _).mpr ?_)
+      (stGroup_le_of_gens hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) h1' h2' hA1 hA2)
+      (hP₁ (gen (by simp [rk2Gens]))) (fun _ => ⟨_, gen (by simp [rk2Gens]), hs, hso, hsn⟩)
+      (fun h _ => absurd (hinv.2.1.mp h) (by simp))).symm
+    intro x hx
+    simp only [rk2Gens, Set.mem_insert_iff, Set.mem_singleton_iff] at hx
+    rcases hx with rfl | rfl
+    · exact memG hsH hs (fun _ => by rw [hso]; simp [stLabel, hsn])
+    · exact memG hr₁H hr₁ (fun _ => by rw [ho₁]; simp [stLabel, stType, hp₁])
+  · -- `G_{10}`
+    have hA1 : r₁ ∈ Subgroup.closure (rk2Gens 10 r₁ r₂ q) ⊔ scalars := le_sup_left (b := scalars) (gen (by simp [rk2Gens]))
+    have hA2 : r₂ ∈ Subgroup.closure (rk2Gens 10 r₁ r₂ q) ⊔ scalars := mem_sup_of_mul_mem hc₃ hA1 (gen (by simp [rk2Gens]))
+    refine (eq_stGroup_of_witnesses hV he₁ he₂ h₁₂ (by norm_num) (by norm_num)
+      ((Subgroup.closure_le _).mpr ?_)
+      (stGroup_le_of_gens hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) h1' h2' hA1 hA2)
+      (hP₁ (gen (by simp [rk2Gens]))) (fun h => absurd (hinv.1.mp h) (by simp))
+      (fun _ _ => ⟨_, gen (by simp [rk2Gens]), ht, hto, htn⟩)).symm
+    intro x hx
+    simp only [rk2Gens, Set.mem_insert_iff, Set.mem_singleton_iff] at hx
+    rcases hx with rfl | rfl
+    · exact memG htH ht (fun _ => by rw [hto]; simp [stLabel, htn])
+    · exact memG hr₁H hr₁ (fun _ => by rw [ho₁]; simp [stLabel, stType, hp₁])
+  · -- `G_{11}`
+    have hA1 : r₁ ∈ Subgroup.closure (rk2Gens 11 r₁ r₂ q) ⊔ scalars := le_sup_left (b := scalars) (gen (by simp [rk2Gens]))
+    have hA2 : r₂ ∈ Subgroup.closure (rk2Gens 11 r₁ r₂ q) ⊔ scalars := mem_sup_of_mul_mem hc₃ hA1 (gen (by simp [rk2Gens]))
+    refine (eq_stGroup_of_witnesses hV he₁ he₂ h₁₂ (by norm_num) (by norm_num)
+      ((Subgroup.closure_le _).mpr ?_)
+      (stGroup_le_of_gens hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) h1' h2' hA1 hA2)
+      (hP₁ (gen (by simp [rk2Gens]))) (fun _ => ⟨_, gen (by simp [rk2Gens]), hs, hso, hsn⟩)
+      (fun _ _ => ⟨_, gen (by simp [rk2Gens]), ht, hto, htn⟩)).symm
+    intro x hx
+    simp only [rk2Gens, Set.mem_insert_iff, Set.mem_singleton_iff] at hx
+    rcases hx with rfl | rfl | rfl
+    · exact memG htH ht (fun _ => by rw [hto]; simp [stLabel, htn])
+    · exact memG hsH hs (fun _ => by rw [hso]; simp [stLabel, hsn])
+    · exact memG hr₁H hr₁ (fun _ => by rw [ho₁]; simp [stLabel, stType, hp₁])
+  · -- `G_{12}`
+    have hA1 : r₁ ∈ Subgroup.closure (rk2Gens 12 r₁ r₂ q) ⊔ scalars := mem_sup_of_mul_inv_mem
+      (Subgroup.mul_mem _ (Subgroup.mul_mem _ (gen (by simp [rk2Gens])) (gen (by simp [rk2Gens]))) (gen (by simp [rk2Gens])))
+      (O_rel_twelve hV he₁ he₂ h₁₂ hc₂ h1 h2)
+    have hA2 : r₂ ∈ Subgroup.closure (rk2Gens 12 r₁ r₂ q) ⊔ scalars := mem_sup_of_mul_mem hc₂ (Subgroup.mul_mem _ hA1 hA1) (gen (by simp [rk2Gens]))
+    refine (eq_stGroup_of_witnesses hV he₁ he₂ h₁₂ (by norm_num) (by norm_num)
+      ((Subgroup.closure_le _).mpr ?_)
+      (stGroup_le_of_gens hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) h1' h2' hA1 hA2)
+      (fun n hn => by
+        obtain ⟨-, hd, h4⟩ := hasRefl_type hV he₁ he₂ h₁₂ (k := 12) (by norm_num) (by norm_num) hn
+        obtain ⟨r, -, hr, rfl, -⟩ := id hn
+        have := Nat.le_of_dvd (n := 2) (by norm_num) (by simpa [stOrd, stType] using Nat.dvd_gcd h4 hd)
+        rw [show orderOf r = 2 by have := two_le_orderOf hV hr; omega] at hn
+        exact absurd (hinv.2.2.2.1.mp hn) (by simp)) (fun _ => ⟨_, gen (by simp [rk2Gens]), hs, hso, hsn⟩)
+      (fun h _ => absurd (hinv.2.1.mp h) (by simp))).symm
+    intro x hx
+    simp only [rk2Gens, Set.mem_insert_iff, Set.mem_singleton_iff] at hx
+    rcases hx with rfl | rfl | rfl
+    · exact memG hsH hs (fun _ => by rw [hso]; simp [stLabel, hsn])
+    · have := conj_mem_labelGroup (h := r₁⁻¹) (Subgroup.inv_mem _ hr₁M) (hsG (by norm_num))
+      rwa [inv_inv] at this
+    · exact conj_mem_labelGroup hr₁M (hsG (by norm_num))
+  · -- `G_{13}`
+    have hA1 : r₁ ∈ Subgroup.closure (rk2Gens 13 r₁ r₂ q) ⊔ scalars := mem_sup_of_mul_inv_mem
+      (Subgroup.mul_mem _ (Subgroup.mul_mem _ (Subgroup.mul_mem _ (gen (by simp [rk2Gens])) (gen (by simp [rk2Gens]))) (gen (by simp [rk2Gens]))) (gen (by simp [rk2Gens])))
+      (O_rel_thirteen hV he₁ he₂ h₁₂ hc₂ h1 h2)
+    have hA2 : r₂ ∈ Subgroup.closure (rk2Gens 13 r₁ r₂ q) ⊔ scalars := mem_sup_of_mul_mem hc₂ (Subgroup.mul_mem _ hA1 hA1) (gen (by simp [rk2Gens]))
+    refine (eq_stGroup_of_witnesses hV he₁ he₂ h₁₂ (by norm_num) (by norm_num)
+      ((Subgroup.closure_le _).mpr ?_)
+      (stGroup_le_of_gens hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) h1' h2' hA1 hA2)
+      (fun n hn => ⟨r₁ * r₁, gen (by simp [rk2Gens]), hq, by
+        obtain ⟨-, hd, h4⟩ := hasRefl_type hV he₁ he₂ h₁₂ (k := 13) (by norm_num) (by norm_num) hn
+        rw [hqo]; simpa [stOrd, stType] using Nat.dvd_gcd h4 hd, hqp⟩) (fun _ => ⟨_, gen (by simp [rk2Gens]), hs, hso, hsn⟩)
+      (fun h _ => absurd (hinv.2.1.mp h) (by simp))).symm
+    intro x hx
+    simp only [rk2Gens, Set.mem_insert_iff, Set.mem_singleton_iff] at hx
+    rcases hx with rfl | rfl | rfl
+    · exact memG hqH hq (fun _ => by rw [hqo]; simp [stLabel, hqp])
+    · exact memG hsH hs (fun _ => by rw [hso]; simp [stLabel, hsn])
+    · have := conj_mem_labelGroup (h := r₁⁻¹) (Subgroup.inv_mem _ hr₁M) (hsG (by norm_num))
+      rwa [inv_inv] at this
+  · -- `G_{14}`
+    have hA1 : r₁ ∈ Subgroup.closure (rk2Gens 14 r₁ r₂ q) ⊔ scalars := mem_sup_of_mul_inv_mem
+      (Subgroup.mul_mem _ (gen (by simp [rk2Gens])) (Subgroup.inv_mem _ (gen (by simp [rk2Gens]))))
+      (O_rel_fourteen hV he₁ he₂ h₁₂ hc₂ hc₃ h1 h2)
+    have hA2 : r₂ ∈ Subgroup.closure (rk2Gens 14 r₁ r₂ q) ⊔ scalars := mem_sup_of_mul_mem hc₃ hA1 (gen (by simp [rk2Gens]))
+    refine (eq_stGroup_of_witnesses hV he₁ he₂ h₁₂ (by norm_num) (by norm_num)
+      ((Subgroup.closure_le _).mpr ?_)
+      (stGroup_le_of_gens hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) h1' h2' hA1 hA2)
+      (fun n hn => by
+        obtain ⟨-, hd, h4⟩ := hasRefl_type hV he₁ he₂ h₁₂ (k := 14) (by norm_num) (by norm_num) hn
+        obtain ⟨r, -, hr, rfl, -⟩ := id hn
+        have := Nat.le_of_dvd (n := 2) (by norm_num) (by simpa [stOrd, stType] using Nat.dvd_gcd h4 hd)
+        rw [show orderOf r = 2 by have := two_le_orderOf hV hr; omega] at hn
+        exact absurd (hinv.2.2.2.1.mp hn) (by simp)) (fun _ => ⟨_, gen (by simp [rk2Gens]), hs, hso, hsn⟩)
+      (fun _ _ => ⟨_, gen (by simp [rk2Gens]), ht, hto, htn⟩)).symm
+    intro x hx
+    simp only [rk2Gens, Set.mem_insert_iff, Set.mem_singleton_iff] at hx
+    rcases hx with rfl | rfl
+    · exact memG htH ht (fun _ => by rw [hto]; simp [stLabel, htn])
+    · exact memG hsH hs (fun _ => by rw [hso]; simp [stLabel, hsn])
+  · -- `G_{15}`
+    have hA1 : r₁ ∈ Subgroup.closure (rk2Gens 15 r₁ r₂ q) ⊔ scalars := mem_sup_of_mul_inv_mem
+      (Subgroup.mul_mem _ (gen (by simp [rk2Gens])) (Subgroup.inv_mem _ (gen (by simp [rk2Gens]))))
+      (O_rel_fourteen hV he₁ he₂ h₁₂ hc₂ hc₃ h1 h2)
+    have hA2 : r₂ ∈ Subgroup.closure (rk2Gens 15 r₁ r₂ q) ⊔ scalars := mem_sup_of_mul_mem hc₃ hA1 (gen (by simp [rk2Gens]))
+    refine (eq_stGroup_of_witnesses hV he₁ he₂ h₁₂ (by norm_num) (by norm_num)
+      ((Subgroup.closure_le _).mpr ?_)
+      (stGroup_le_of_gens hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) h1' h2' hA1 hA2)
+      (fun n hn => ⟨r₁ * r₁, gen (by simp [rk2Gens]), hq, by
+        obtain ⟨-, hd, h4⟩ := hasRefl_type hV he₁ he₂ h₁₂ (k := 15) (by norm_num) (by norm_num) hn
+        rw [hqo]; simpa [stOrd, stType] using Nat.dvd_gcd h4 hd, hqp⟩) (fun _ => ⟨_, gen (by simp [rk2Gens]), hs, hso, hsn⟩)
+      (fun _ _ => ⟨_, gen (by simp [rk2Gens]), ht, hto, htn⟩)).symm
+    intro x hx
+    simp only [rk2Gens, Set.mem_insert_iff, Set.mem_singleton_iff] at hx
+    rcases hx with rfl | rfl | rfl
+    · exact memG hqH hq (fun _ => by rw [hqo]; simp [stLabel, hqp])
+    · exact memG htH ht (fun _ => by rw [hto]; simp [stLabel, htn])
+    · exact memG hsH hs (fun _ => by rw [hso]; simp [stLabel, hsn])
+
+/-- **Generating reflections of `G₁₆, …, G₂₂`.** -/
+theorem stGroup_eq_closure_icosa {k : ℕ} (hk16 : 16 ≤ k) (hk22 : k ≤ 22)
+    (h1 : r₁ ∈ reflSet e₁ (zetaT 5)) (h2 : r₂ ∈ reflSet (normRoot e₁ e₂ (cT 5)) (zetaT 5)) :
+    stGroup k e₁ e₂ = Subgroup.closure (rk2Gens k r₁ r₂ q) := by
+  have h5 := stType_icosa hk16 hk22
+  have h1' : r₁ ∈ reflSet e₁ (zetaT (stType k)) := by rwa [h5]
+  have h2' : r₂ ∈ reflSet (normRoot e₁ e₂ (cT (stType k))) (zetaT (stType k)) := by rwa [h5]
+  obtain ⟨hr₁H, hr₂H⟩ := icosa_gens_mem hV he₁ he₂ h₁₂ hk16 hk22 h1 h2
+  obtain ⟨hr₁, ho₁⟩ := isReflection_r₁ he₁ h1'
+  obtain ⟨hr₂, ho₂⟩ := isReflection_r₂ he₁ he₂ h₁₂ h2'
+  have hp₁ := inOrbit_r₁ he₁ (e₂ := e₂) h1'
+  have hp₂ := inOrbit_r₂ hV he₁ he₂ h₁₂ (by omega) (by omega) h1' h2'
+  obtain ⟨hsH, hs, hso, hsn⟩ := is2_spec hV he₁ he₂ h₁₂ hk16 hk22 h1 h2
+  obtain ⟨htH, ht, hto, htn⟩ := is3_spec hV he₁ he₂ h₁₂ hk16 hk22 h1 h2
+  have memG : ∀ {x}, x ∈ stGroup k e₁ e₂ ⊔ scalars → IsReflection (linMap x) →
+      (∀ p, stLabel k (orderOf x)
+        (InOrbit (stGroup k e₁ e₂ ⊔ scalars) (ℂ ∙ e₁) (LinearMap.range (1 - linMap x))) p) →
+      x ∈ stGroup k e₁ e₂ :=
+    mem_stGroup_of_label hV he₁ he₂ h₁₂ (by omega) (by omega)
+  have hP₁ : ∀ {W : Subgroup (V ≃ₗᵢ[ℂ] V)}, r₁ ∈ W → ∀ n, HasRefl (stGroup k e₁ e₂) n (stType k) →
+      ∃ s ∈ W, IsReflection (linMap s) ∧ n ∣ orderOf s ∧
+        InOrbit (stGroup k e₁ e₂ ⊔ scalars) (ℂ ∙ e₁) (LinearMap.range (1 - linMap s)) :=
+    fun hW n hn => ⟨r₁, hW, hr₁, by
+      rw [ho₁]; exact (hasRefl_type hV he₁ he₂ h₁₂ (by omega) (by omega) hn).2.2, hp₁⟩
+  have hinv := stGroup_invariants hV he₁ he₂ h₁₂ (k := k) (by omega) (by omega)
+  have gen : ∀ {x}, x ∈ rk2Gens k r₁ r₂ q → x ∈ Subgroup.closure (rk2Gens k r₁ r₂ q) :=
+    fun h => Subgroup.subset_closure h
+  have hc₂ : (scalarIso (Complex.I * zetaT 5) norm_iC2 : V ≃ₗᵢ[ℂ] V) ∈ scalars :=
+    scalarIso_mem _ _
   have hc₃ : (scalarIso (-(zetaT 3 ^ 2 * zetaT 5 ^ 4)) norm_iC3 : V ≃ₗᵢ[ℂ] V) ∈ scalars :=
     scalarIso_mem _ _
-  set c₂ : V ≃ₗᵢ[ℂ] V := scalarIso (Complex.I * zetaT 5) norm_iC2
-  set c₃ : V ≃ₗᵢ[ℂ] V := scalarIso (-(zetaT 3 ^ 2 * zetaT 5 ^ 4)) norm_iC3
-  set W := Subgroup.closure ({r₁, r₂} : Set (V ≃ₗᵢ[ℂ] V))
-  have hW1 : r₁ ∈ W := Subgroup.subset_closure (by simp)
-  have hW2 : r₂ ∈ W := Subgroup.subset_closure (by simp)
-  have hA1 : r₁ ∈ W ⊔ scalars := le_sup_left (b := scalars) hW1
-  have hA2 : r₂ ∈ W ⊔ scalars := le_sup_left (b := scalars) hW2
-  refine (eq_stGroup_of_witnesses hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) (W := W)
-    ((Subgroup.closure_le _).mpr ?_)
-    (stGroup_le_of_gens hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) h1' h2' hA1 hA2)
-    (fun n hn => ⟨r₁, hW1, hr₁, by rw [ho₁]; exact (hasRefl_type hV he₁ he₂ h₁₂
-      (by norm_num) (by norm_num) hn).2.2, hp₁⟩)
-    (fun h => absurd (hinv.1.mp h) (by simp))
-    (fun h _ => absurd (hinv.2.1.mp h) (by simp))).symm
-  rintro x (rfl | rfl)
-  · exact mem_stGroup_of_label hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) hr₁H hr₁
-      (fun q => by rw [ho₁]; simp [stLabel, stType, hp₁])
-  · exact mem_stGroup_of_label hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) hr₂H hr₂
-      (fun q => by rw [ho₂]; simp [stLabel, stType, hp₂])
+  have hr₁M : r₁ ∈ modelGroup e₁ e₂ (stType k) := by
+    rw [← stGroup_sup_scalars hV he₁ he₂ h₁₂ (by omega) (by omega)]; exact hr₁H
+  have hr₂M : r₂ ∈ modelGroup e₁ e₂ (stType k) := by
+    rw [← stGroup_sup_scalars hV he₁ he₂ h₁₂ (by omega) (by omega)]; exact hr₂H
+  have hsG : k = 22 → iS₂ r₁ r₂ ∈ stGroup k e₁ e₂ := fun h =>
+    memG hsH hs (fun _ => by rw [hso]; subst h; simp [stLabel])
+  have htG : k = 20 → iS₃ r₁ r₂ ∈ stGroup k e₁ e₂ := fun h =>
+    memG htH ht (fun _ => by rw [hto]; subst h; simp [stLabel])
+  interval_cases k
+  · -- `G_{16}`
+    have hA1 : r₁ ∈ Subgroup.closure (rk2Gens 16 r₁ r₂ q) ⊔ scalars := le_sup_left (b := scalars) (gen (by simp [rk2Gens]))
+    have hA2 : r₂ ∈ Subgroup.closure (rk2Gens 16 r₁ r₂ q) ⊔ scalars := le_sup_left (b := scalars) (gen (by simp [rk2Gens]))
+    refine (eq_stGroup_of_witnesses hV he₁ he₂ h₁₂ (by norm_num) (by norm_num)
+      ((Subgroup.closure_le _).mpr ?_)
+      (stGroup_le_of_gens hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) h1' h2' hA1 hA2)
+      (hP₁ (gen (by simp [rk2Gens]))) (fun h => absurd (hinv.1.mp h) (by simp))
+      (fun h _ => absurd (hinv.2.1.mp h) (by simp))).symm
+    intro x hx
+    simp only [rk2Gens, Set.mem_insert_iff, Set.mem_singleton_iff] at hx
+    rcases hx with rfl | rfl
+    · exact memG hr₁H hr₁ (fun _ => by rw [ho₁]; simp [stLabel, stType, hp₁])
+    · exact memG hr₂H hr₂ (fun _ => by rw [ho₂]; simp [stLabel, stType, hp₂])
+  · -- `G_{17}`
+    have hA1 : r₁ ∈ Subgroup.closure (rk2Gens 17 r₁ r₂ q) ⊔ scalars := le_sup_left (b := scalars) (gen (by simp [rk2Gens]))
+    have hA2 : r₂ ∈ Subgroup.closure (rk2Gens 17 r₁ r₂ q) ⊔ scalars := mem_sup_of_mul_mem hc₂ (Subgroup.mul_mem _ hA1 hA1) (gen (by simp [rk2Gens]))
+    refine (eq_stGroup_of_witnesses hV he₁ he₂ h₁₂ (by norm_num) (by norm_num)
+      ((Subgroup.closure_le _).mpr ?_)
+      (stGroup_le_of_gens hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) h1' h2' hA1 hA2)
+      (hP₁ (gen (by simp [rk2Gens]))) (fun _ => ⟨_, gen (by simp [rk2Gens]), hs, hso, hsn⟩)
+      (fun h _ => absurd (hinv.2.1.mp h) (by simp))).symm
+    intro x hx
+    simp only [rk2Gens, Set.mem_insert_iff, Set.mem_singleton_iff] at hx
+    rcases hx with rfl | rfl
+    · exact memG hr₁H hr₁ (fun _ => by rw [ho₁]; simp [stLabel, stType, hp₁])
+    · exact memG hsH hs (fun _ => by rw [hso]; simp [stLabel, hsn])
+  · -- `G_{18}`
+    have hA1 : r₁ ∈ Subgroup.closure (rk2Gens 18 r₁ r₂ q) ⊔ scalars := le_sup_left (b := scalars) (gen (by simp [rk2Gens]))
+    have hA2 : r₂ ∈ Subgroup.closure (rk2Gens 18 r₁ r₂ q) ⊔ scalars := mem_sup_of_mul_mem hc₃ hA1 (gen (by simp [rk2Gens]))
+    refine (eq_stGroup_of_witnesses hV he₁ he₂ h₁₂ (by norm_num) (by norm_num)
+      ((Subgroup.closure_le _).mpr ?_)
+      (stGroup_le_of_gens hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) h1' h2' hA1 hA2)
+      (hP₁ (gen (by simp [rk2Gens]))) (fun h => absurd (hinv.1.mp h) (by simp))
+      (fun _ _ => ⟨_, gen (by simp [rk2Gens]), ht, hto, htn⟩)).symm
+    intro x hx
+    simp only [rk2Gens, Set.mem_insert_iff, Set.mem_singleton_iff] at hx
+    rcases hx with rfl | rfl
+    · exact memG hr₁H hr₁ (fun _ => by rw [ho₁]; simp [stLabel, stType, hp₁])
+    · exact memG htH ht (fun _ => by rw [hto]; simp [stLabel, htn])
+  · -- `G_{19}`
+    have hA1 : r₁ ∈ Subgroup.closure (rk2Gens 19 r₁ r₂ q) ⊔ scalars := le_sup_left (b := scalars) (gen (by simp [rk2Gens]))
+    have hA2 : r₂ ∈ Subgroup.closure (rk2Gens 19 r₁ r₂ q) ⊔ scalars := mem_sup_of_mul_mem hc₃ hA1 (gen (by simp [rk2Gens]))
+    refine (eq_stGroup_of_witnesses hV he₁ he₂ h₁₂ (by norm_num) (by norm_num)
+      ((Subgroup.closure_le _).mpr ?_)
+      (stGroup_le_of_gens hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) h1' h2' hA1 hA2)
+      (hP₁ (gen (by simp [rk2Gens]))) (fun _ => ⟨_, gen (by simp [rk2Gens]), hs, hso, hsn⟩)
+      (fun _ _ => ⟨_, gen (by simp [rk2Gens]), ht, hto, htn⟩)).symm
+    intro x hx
+    simp only [rk2Gens, Set.mem_insert_iff, Set.mem_singleton_iff] at hx
+    rcases hx with rfl | rfl | rfl
+    · exact memG hsH hs (fun _ => by rw [hso]; simp [stLabel, hsn])
+    · exact memG htH ht (fun _ => by rw [hto]; simp [stLabel, htn])
+    · exact memG hr₁H hr₁ (fun _ => by rw [ho₁]; simp [stLabel, stType, hp₁])
+  · -- `G_{20}`
+    have hA1 : r₁ ∈ Subgroup.closure (rk2Gens 20 r₁ r₂ q) ⊔ scalars := mem_sup_of_mul_inv_mem
+      (Subgroup.mul_mem _ (Subgroup.mul_mem _ (Subgroup.mul_mem _ (gen (by simp [rk2Gens])) (gen (by simp [rk2Gens]))) (gen (by simp [rk2Gens]))) (gen (by simp [rk2Gens])))
+      (I_rel_twenty hV he₁ he₂ h₁₂ hc₃ h1 h2)
+    have hA2 : r₂ ∈ Subgroup.closure (rk2Gens 20 r₁ r₂ q) ⊔ scalars := mem_sup_of_mul_mem hc₃ hA1 (gen (by simp [rk2Gens]))
+    refine (eq_stGroup_of_witnesses hV he₁ he₂ h₁₂ (by norm_num) (by norm_num)
+      ((Subgroup.closure_le _).mpr ?_)
+      (stGroup_le_of_gens hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) h1' h2' hA1 hA2)
+      (fun n hn => by
+        obtain ⟨-, hd, h5⟩ := hasRefl_type hV he₁ he₂ h₁₂ (k := 20) (by norm_num) (by norm_num) hn
+        obtain ⟨r, -, hr, rfl, -⟩ := id hn
+        have hr1 : r = 1 := by simpa [stOrd, stType] using Nat.dvd_gcd h5 hd
+        have := two_le_orderOf hV hr
+        rw [hr1, orderOf_one] at this
+        omega) (fun h => absurd (hinv.1.mp h) (by simp))
+      (fun _ _ => ⟨_, gen (by simp [rk2Gens]), ht, hto, htn⟩)).symm
+    intro x hx
+    simp only [rk2Gens, Set.mem_insert_iff, Set.mem_singleton_iff] at hx
+    rcases hx with rfl | rfl
+    · exact memG htH ht (fun _ => by rw [hto]; simp [stLabel, htn])
+    · have := conj_mem_labelGroup (h := r₁⁻¹) (Subgroup.inv_mem _ hr₁M) (htG (by norm_num))
+      rwa [inv_inv] at this
+  · -- `G_{21}`
+    have hA1 : r₁ ∈ Subgroup.closure (rk2Gens 21 r₁ r₂ q) ⊔ scalars := mem_sup_of_mul_inv_mem
+      (Subgroup.mul_mem _ (gen (by simp [rk2Gens])) (Subgroup.inv_mem _ (gen (by simp [rk2Gens]))))
+      (I_rel_twentyone hV he₁ he₂ h₁₂ hc₂ hc₃ h1 h2)
+    have hA2 : r₂ ∈ Subgroup.closure (rk2Gens 21 r₁ r₂ q) ⊔ scalars := mem_sup_of_mul_mem hc₃ hA1 (gen (by simp [rk2Gens]))
+    refine (eq_stGroup_of_witnesses hV he₁ he₂ h₁₂ (by norm_num) (by norm_num)
+      ((Subgroup.closure_le _).mpr ?_)
+      (stGroup_le_of_gens hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) h1' h2' hA1 hA2)
+      (fun n hn => by
+        obtain ⟨-, hd, h5⟩ := hasRefl_type hV he₁ he₂ h₁₂ (k := 21) (by norm_num) (by norm_num) hn
+        obtain ⟨r, -, hr, rfl, -⟩ := id hn
+        have hr1 : r = 1 := by simpa [stOrd, stType] using Nat.dvd_gcd h5 hd
+        have := two_le_orderOf hV hr
+        rw [hr1, orderOf_one] at this
+        omega) (fun _ => ⟨_, gen (by simp [rk2Gens]), hs, hso, hsn⟩)
+      (fun _ _ => ⟨_, gen (by simp [rk2Gens]), ht, hto, htn⟩)).symm
+    intro x hx
+    simp only [rk2Gens, Set.mem_insert_iff, Set.mem_singleton_iff] at hx
+    rcases hx with rfl | rfl
+    · exact memG htH ht (fun _ => by rw [hto]; simp [stLabel, htn])
+    · exact memG hsH hs (fun _ => by rw [hso]; simp [stLabel, hsn])
+  · -- `G_{22}`
+    have hA1 : r₁ ∈ Subgroup.closure (rk2Gens 22 r₁ r₂ q) ⊔ scalars := mem_sup_of_mul_inv_mem
+      (Subgroup.mul_mem _ (Subgroup.mul_mem _ (Subgroup.mul_mem _ (gen (by simp [rk2Gens])) (gen (by simp [rk2Gens]))) (gen (by simp [rk2Gens]))) (gen (by simp [rk2Gens])))
+      (I_rel_twentytwo hV he₁ he₂ h₁₂ hc₂ h1 h2)
+    have hA2 : r₂ ∈ Subgroup.closure (rk2Gens 22 r₁ r₂ q) ⊔ scalars := mem_sup_of_mul_mem hc₂ (Subgroup.mul_mem _ hA1 hA1) (gen (by simp [rk2Gens]))
+    refine (eq_stGroup_of_witnesses hV he₁ he₂ h₁₂ (by norm_num) (by norm_num)
+      ((Subgroup.closure_le _).mpr ?_)
+      (stGroup_le_of_gens hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) h1' h2' hA1 hA2)
+      (fun n hn => by
+        obtain ⟨-, hd, h5⟩ := hasRefl_type hV he₁ he₂ h₁₂ (k := 22) (by norm_num) (by norm_num) hn
+        obtain ⟨r, -, hr, rfl, -⟩ := id hn
+        have hr1 : r = 1 := by simpa [stOrd, stType] using Nat.dvd_gcd h5 hd
+        have := two_le_orderOf hV hr
+        rw [hr1, orderOf_one] at this
+        omega) (fun _ => ⟨_, gen (by simp [rk2Gens]), hs, hso, hsn⟩)
+      (fun h _ => absurd (hinv.2.1.mp h) (by simp))).symm
+    intro x hx
+    simp only [rk2Gens, Set.mem_insert_iff, Set.mem_singleton_iff] at hx
+    rcases hx with rfl | rfl | rfl
+    · exact memG hsH hs (fun _ => by rw [hso]; simp [stLabel, hsn])
+    · exact conj_mem_labelGroup hr₁M (hsG (by norm_num))
+    · exact conj_mem_labelGroup hr₂M (hsG (by norm_num))
 
-/-- `G_{17}` is generated by `r₁`, `iζ r₁² r₂`. -/
-theorem stGroup_seventeen_eq :
-    stGroup 17 e₁ e₂ = Subgroup.closure {r₁, scalarIso (Complex.I * zetaT 5) norm_iC2 * (r₁ * r₁ * r₂)} := by
-  have h1' : r₁ ∈ reflSet e₁ (zetaT (stType 17)) := h1
-  have h2' : r₂ ∈ reflSet (normRoot e₁ e₂ (cT (stType 17))) (zetaT (stType 17)) := h2
-  obtain ⟨hr₁H, hr₂H⟩ := icosa_gens_mem hV he₁ he₂ h₁₂ (k := 17) (by norm_num) (by norm_num) h1 h2
-  obtain ⟨hr₁, ho₁⟩ := isReflection_r₁ he₁ (k := 17) h1'
-  obtain ⟨hr₂, ho₂⟩ := isReflection_r₂ he₁ he₂ h₁₂ (k := 17) h2'
-  have hp₁ := inOrbit_r₁ he₁ (e₂ := e₂) (k := 17) h1'
-  have hp₂ := inOrbit_r₂ hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) h1' h2'
-  obtain ⟨hsH, hs, hso, hsn⟩ := is2_spec hV he₁ he₂ h₁₂ (k := 17) (by norm_num) (by norm_num) h1 h2
-  obtain ⟨htH, ht, hto, htn⟩ := is3_spec hV he₁ he₂ h₁₂ (k := 17) (by norm_num) (by norm_num) h1 h2
-  have hinv := stGroup_invariants hV he₁ he₂ h₁₂ (k := 17) (by norm_num) (by norm_num)
-  have hc₂ : (scalarIso (Complex.I * zetaT 5) norm_iC2 : V ≃ₗᵢ[ℂ] V) ∈ scalars := scalarIso_mem _ _
-  have hc₃ : (scalarIso (-(zetaT 3 ^ 2 * zetaT 5 ^ 4)) norm_iC3 : V ≃ₗᵢ[ℂ] V) ∈ scalars :=
-    scalarIso_mem _ _
-  set c₂ : V ≃ₗᵢ[ℂ] V := scalarIso (Complex.I * zetaT 5) norm_iC2
-  set c₃ : V ≃ₗᵢ[ℂ] V := scalarIso (-(zetaT 3 ^ 2 * zetaT 5 ^ 4)) norm_iC3
-  set W := Subgroup.closure ({r₁, c₂ * (r₁ * r₁ * r₂)} : Set (V ≃ₗᵢ[ℂ] V))
-  have hW1 : r₁ ∈ W := Subgroup.subset_closure (by simp)
-  have hWs : c₂ * (r₁ * r₁ * r₂) ∈ W := Subgroup.subset_closure (by simp)
-  have hA1 : r₁ ∈ W ⊔ scalars := le_sup_left (b := scalars) hW1
-  have hA2 : r₂ ∈ W ⊔ scalars := by
-    rw [show r₂ = (r₁ * r₁)⁻¹ * (c₂⁻¹ * (c₂ * (r₁ * r₁ * r₂))) by group]
-    exact Subgroup.mul_mem _ (Subgroup.inv_mem _ (Subgroup.mul_mem _ hA1 hA1)) (Subgroup.mul_mem _
-      (Subgroup.mem_sup_right (scalars.inv_mem hc₂)) (le_sup_left (b := scalars) hWs))
-  refine (eq_stGroup_of_witnesses hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) (W := W)
-    ((Subgroup.closure_le _).mpr ?_)
-    (stGroup_le_of_gens hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) h1' h2' hA1 hA2)
-    (fun n hn => ⟨r₁, hW1, hr₁, by rw [ho₁]; exact (hasRefl_type hV he₁ he₂ h₁₂
-      (by norm_num) (by norm_num) hn).2.2, hp₁⟩)
-    (fun _ => ⟨_, hWs, hs, hso, hsn⟩)
-    (fun h _ => absurd (hinv.2.1.mp h) (by simp))).symm
-  rintro x (rfl | rfl)
-  · exact mem_stGroup_of_label hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) hr₁H hr₁
-      (fun q => by rw [ho₁]; simp [stLabel, stType, hp₁])
-  · exact mem_stGroup_of_label hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) hsH hs
-      (fun q => by rw [hso]; simp [stLabel, stType, hsn])
-
-/-- `G_{18}` is generated by `r₁`, `-ω²ζ⁴ r₁ r₂`. -/
-theorem stGroup_eighteen_eq :
-    stGroup 18 e₁ e₂ = Subgroup.closure {r₁, scalarIso (-(zetaT 3 ^ 2 * zetaT 5 ^ 4)) norm_iC3 * (r₁ * r₂)} := by
-  have h1' : r₁ ∈ reflSet e₁ (zetaT (stType 18)) := h1
-  have h2' : r₂ ∈ reflSet (normRoot e₁ e₂ (cT (stType 18))) (zetaT (stType 18)) := h2
-  obtain ⟨hr₁H, hr₂H⟩ := icosa_gens_mem hV he₁ he₂ h₁₂ (k := 18) (by norm_num) (by norm_num) h1 h2
-  obtain ⟨hr₁, ho₁⟩ := isReflection_r₁ he₁ (k := 18) h1'
-  obtain ⟨hr₂, ho₂⟩ := isReflection_r₂ he₁ he₂ h₁₂ (k := 18) h2'
-  have hp₁ := inOrbit_r₁ he₁ (e₂ := e₂) (k := 18) h1'
-  have hp₂ := inOrbit_r₂ hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) h1' h2'
-  obtain ⟨hsH, hs, hso, hsn⟩ := is2_spec hV he₁ he₂ h₁₂ (k := 18) (by norm_num) (by norm_num) h1 h2
-  obtain ⟨htH, ht, hto, htn⟩ := is3_spec hV he₁ he₂ h₁₂ (k := 18) (by norm_num) (by norm_num) h1 h2
-  have hinv := stGroup_invariants hV he₁ he₂ h₁₂ (k := 18) (by norm_num) (by norm_num)
-  have hc₂ : (scalarIso (Complex.I * zetaT 5) norm_iC2 : V ≃ₗᵢ[ℂ] V) ∈ scalars := scalarIso_mem _ _
-  have hc₃ : (scalarIso (-(zetaT 3 ^ 2 * zetaT 5 ^ 4)) norm_iC3 : V ≃ₗᵢ[ℂ] V) ∈ scalars :=
-    scalarIso_mem _ _
-  set c₂ : V ≃ₗᵢ[ℂ] V := scalarIso (Complex.I * zetaT 5) norm_iC2
-  set c₃ : V ≃ₗᵢ[ℂ] V := scalarIso (-(zetaT 3 ^ 2 * zetaT 5 ^ 4)) norm_iC3
-  set W := Subgroup.closure ({r₁, c₃ * (r₁ * r₂)} : Set (V ≃ₗᵢ[ℂ] V))
-  have hW1 : r₁ ∈ W := Subgroup.subset_closure (by simp)
-  have hWt : c₃ * (r₁ * r₂) ∈ W := Subgroup.subset_closure (by simp)
-  have hA1 : r₁ ∈ W ⊔ scalars := le_sup_left (b := scalars) hW1
-  have hA2 : r₂ ∈ W ⊔ scalars := by
-    rw [show r₂ = r₁⁻¹ * (c₃⁻¹ * (c₃ * (r₁ * r₂))) by group]
-    exact Subgroup.mul_mem _ (Subgroup.inv_mem _ hA1) (Subgroup.mul_mem _
-      (Subgroup.mem_sup_right (scalars.inv_mem hc₃)) (le_sup_left (b := scalars) hWt))
-  refine (eq_stGroup_of_witnesses hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) (W := W)
-    ((Subgroup.closure_le _).mpr ?_)
-    (stGroup_le_of_gens hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) h1' h2' hA1 hA2)
-    (fun n hn => ⟨r₁, hW1, hr₁, by rw [ho₁]; exact (hasRefl_type hV he₁ he₂ h₁₂
-      (by norm_num) (by norm_num) hn).2.2, hp₁⟩)
-    (fun h => absurd (hinv.1.mp h) (by simp))
-    (fun _ _ => ⟨_, hWt, ht, hto, htn⟩)).symm
-  rintro x (rfl | rfl)
-  · exact mem_stGroup_of_label hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) hr₁H hr₁
-      (fun q => by rw [ho₁]; simp [stLabel, stType, hp₁])
-  · exact mem_stGroup_of_label hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) htH ht
-      (fun q => by rw [hto]; simp [stLabel, stType, htn])
-
-/-- `G_{19}` is generated by `iζ r₁² r₂`, `-ω²ζ⁴ r₁ r₂`, `r₁`. -/
-theorem stGroup_nineteen_eq :
-    stGroup 19 e₁ e₂ = Subgroup.closure {scalarIso (Complex.I * zetaT 5) norm_iC2 * (r₁ * r₁ * r₂), scalarIso (-(zetaT 3 ^ 2 * zetaT 5 ^ 4)) norm_iC3 * (r₁ * r₂), r₁} := by
-  have h1' : r₁ ∈ reflSet e₁ (zetaT (stType 19)) := h1
-  have h2' : r₂ ∈ reflSet (normRoot e₁ e₂ (cT (stType 19))) (zetaT (stType 19)) := h2
-  obtain ⟨hr₁H, hr₂H⟩ := icosa_gens_mem hV he₁ he₂ h₁₂ (k := 19) (by norm_num) (by norm_num) h1 h2
-  obtain ⟨hr₁, ho₁⟩ := isReflection_r₁ he₁ (k := 19) h1'
-  obtain ⟨hr₂, ho₂⟩ := isReflection_r₂ he₁ he₂ h₁₂ (k := 19) h2'
-  have hp₁ := inOrbit_r₁ he₁ (e₂ := e₂) (k := 19) h1'
-  have hp₂ := inOrbit_r₂ hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) h1' h2'
-  obtain ⟨hsH, hs, hso, hsn⟩ := is2_spec hV he₁ he₂ h₁₂ (k := 19) (by norm_num) (by norm_num) h1 h2
-  obtain ⟨htH, ht, hto, htn⟩ := is3_spec hV he₁ he₂ h₁₂ (k := 19) (by norm_num) (by norm_num) h1 h2
-  have hinv := stGroup_invariants hV he₁ he₂ h₁₂ (k := 19) (by norm_num) (by norm_num)
-  have hc₂ : (scalarIso (Complex.I * zetaT 5) norm_iC2 : V ≃ₗᵢ[ℂ] V) ∈ scalars := scalarIso_mem _ _
-  have hc₃ : (scalarIso (-(zetaT 3 ^ 2 * zetaT 5 ^ 4)) norm_iC3 : V ≃ₗᵢ[ℂ] V) ∈ scalars :=
-    scalarIso_mem _ _
-  set c₂ : V ≃ₗᵢ[ℂ] V := scalarIso (Complex.I * zetaT 5) norm_iC2
-  set c₃ : V ≃ₗᵢ[ℂ] V := scalarIso (-(zetaT 3 ^ 2 * zetaT 5 ^ 4)) norm_iC3
-  set W := Subgroup.closure ({c₂ * (r₁ * r₁ * r₂), c₃ * (r₁ * r₂), r₁} : Set (V ≃ₗᵢ[ℂ] V))
-  have hWs : c₂ * (r₁ * r₁ * r₂) ∈ W := Subgroup.subset_closure (by simp)
-  have hWt : c₃ * (r₁ * r₂) ∈ W := Subgroup.subset_closure (by simp)
-  have hW1 : r₁ ∈ W := Subgroup.subset_closure (by simp)
-  have hA1 : r₁ ∈ W ⊔ scalars := le_sup_left (b := scalars) hW1
-  have hA2 : r₂ ∈ W ⊔ scalars := by
-    rw [show r₂ = r₁⁻¹ * (c₃⁻¹ * (c₃ * (r₁ * r₂))) by group]
-    exact Subgroup.mul_mem _ (Subgroup.inv_mem _ hA1) (Subgroup.mul_mem _
-      (Subgroup.mem_sup_right (scalars.inv_mem hc₃)) (le_sup_left (b := scalars) hWt))
-  refine (eq_stGroup_of_witnesses hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) (W := W)
-    ((Subgroup.closure_le _).mpr ?_)
-    (stGroup_le_of_gens hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) h1' h2' hA1 hA2)
-    (fun n hn => ⟨r₁, hW1, hr₁, by rw [ho₁]; exact (hasRefl_type hV he₁ he₂ h₁₂
-      (by norm_num) (by norm_num) hn).2.2, hp₁⟩)
-    (fun _ => ⟨_, hWs, hs, hso, hsn⟩)
-    (fun _ _ => ⟨_, hWt, ht, hto, htn⟩)).symm
-  rintro x (rfl | rfl | rfl)
-  · exact mem_stGroup_of_label hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) hsH hs
-      (fun q => by rw [hso]; simp [stLabel, stType, hsn])
-  · exact mem_stGroup_of_label hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) htH ht
-      (fun q => by rw [hto]; simp [stLabel, stType, htn])
-  · exact mem_stGroup_of_label hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) hr₁H hr₁
-      (fun q => by rw [ho₁]; simp [stLabel, stType, hp₁])
-
-/-- `G_{20}` is generated by `-ω²ζ⁴ r₁ r₂`, `r₁⁻¹ (-ω²ζ⁴ r₁ r₂) r₁`. -/
-theorem stGroup_twenty_eq :
-    stGroup 20 e₁ e₂ = Subgroup.closure {scalarIso (-(zetaT 3 ^ 2 * zetaT 5 ^ 4)) norm_iC3 * (r₁ * r₂), r₁⁻¹ * (scalarIso (-(zetaT 3 ^ 2 * zetaT 5 ^ 4)) norm_iC3 * (r₁ * r₂)) * r₁} := by
-  have h1' : r₁ ∈ reflSet e₁ (zetaT (stType 20)) := h1
-  have h2' : r₂ ∈ reflSet (normRoot e₁ e₂ (cT (stType 20))) (zetaT (stType 20)) := h2
-  obtain ⟨hr₁H, hr₂H⟩ := icosa_gens_mem hV he₁ he₂ h₁₂ (k := 20) (by norm_num) (by norm_num) h1 h2
-  obtain ⟨hr₁, ho₁⟩ := isReflection_r₁ he₁ (k := 20) h1'
-  obtain ⟨hr₂, ho₂⟩ := isReflection_r₂ he₁ he₂ h₁₂ (k := 20) h2'
-  have hp₁ := inOrbit_r₁ he₁ (e₂ := e₂) (k := 20) h1'
-  have hp₂ := inOrbit_r₂ hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) h1' h2'
-  obtain ⟨hsH, hs, hso, hsn⟩ := is2_spec hV he₁ he₂ h₁₂ (k := 20) (by norm_num) (by norm_num) h1 h2
-  obtain ⟨htH, ht, hto, htn⟩ := is3_spec hV he₁ he₂ h₁₂ (k := 20) (by norm_num) (by norm_num) h1 h2
-  have hinv := stGroup_invariants hV he₁ he₂ h₁₂ (k := 20) (by norm_num) (by norm_num)
-  have hc₂ : (scalarIso (Complex.I * zetaT 5) norm_iC2 : V ≃ₗᵢ[ℂ] V) ∈ scalars := scalarIso_mem _ _
-  have hc₃ : (scalarIso (-(zetaT 3 ^ 2 * zetaT 5 ^ 4)) norm_iC3 : V ≃ₗᵢ[ℂ] V) ∈ scalars :=
-    scalarIso_mem _ _
-  set c₂ : V ≃ₗᵢ[ℂ] V := scalarIso (Complex.I * zetaT 5) norm_iC2
-  set c₃ : V ≃ₗᵢ[ℂ] V := scalarIso (-(zetaT 3 ^ 2 * zetaT 5 ^ 4)) norm_iC3
-  set W := Subgroup.closure ({c₃ * (r₁ * r₂), r₁⁻¹ * (c₃ * (r₁ * r₂)) * r₁} : Set (V ≃ₗᵢ[ℂ] V))
-  have hWt : c₃ * (r₁ * r₂) ∈ W := Subgroup.subset_closure (by simp)
-  have hWm : r₁⁻¹ * (c₃ * (r₁ * r₂)) * r₁ ∈ W := Subgroup.subset_closure (by simp)
-  have hY := I_rel_twenty hV he₁ he₂ h₁₂ hc₃ h1 h2
-  have hA1 : r₁ ∈ W ⊔ scalars := by
-    rw [show r₁ = ((r₁⁻¹ * (c₃ * (r₁ * r₂)) * r₁) * (c₃ * (r₁ * r₂)) *
-      (r₁⁻¹ * (c₃ * (r₁ * r₂)) * r₁) * (c₃ * (r₁ * r₂)) * r₁⁻¹)⁻¹ *
-      ((r₁⁻¹ * (c₃ * (r₁ * r₂)) * r₁) * (c₃ * (r₁ * r₂)) *
-      (r₁⁻¹ * (c₃ * (r₁ * r₂)) * r₁) * (c₃ * (r₁ * r₂))) by group]
-    exact Subgroup.mul_mem _ (Subgroup.mem_sup_right (scalars.inv_mem hY))
-      (le_sup_left (b := scalars) (W.mul_mem (W.mul_mem (W.mul_mem hWm hWt) hWm) hWt))
-  have hA2 : r₂ ∈ W ⊔ scalars := by
-    rw [show r₂ = r₁⁻¹ * (c₃⁻¹ * (c₃ * (r₁ * r₂))) by group]
-    exact Subgroup.mul_mem _ (Subgroup.inv_mem _ hA1) (Subgroup.mul_mem _
-      (Subgroup.mem_sup_right (scalars.inv_mem hc₃)) (le_sup_left (b := scalars) hWt))
-  refine (eq_stGroup_of_witnesses hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) (W := W)
-    ((Subgroup.closure_le _).mpr ?_)
-    (stGroup_le_of_gens hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) h1' h2' hA1 hA2)
-    (fun n hn => by
-      obtain ⟨-, hd, h5⟩ := hasRefl_type hV he₁ he₂ h₁₂ (k := 20) (by norm_num) (by norm_num) hn
-      obtain ⟨r, -, hr, rfl, -⟩ := id hn
-      have h2r := two_le_orderOf hV hr
-      have hr1 : r = 1 := by simpa [stOrd, stType] using Nat.dvd_gcd h5 hd
-      rw [hr1, orderOf_one] at h2r
-      omega)
-    (fun h => absurd (hinv.1.mp h) (by simp))
-    (fun _ _ => ⟨_, hWt, ht, hto, htn⟩)).symm
-  have htG : c₃ * (r₁ * r₂) ∈ stGroup 20 e₁ e₂ :=
-    mem_stGroup_of_label hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) htH ht
-      (fun q => by rw [hto]; simp [stLabel, stType, htn])
-  have hr₁M : r₁ ∈ modelGroup e₁ e₂ (stType 20) := by
-    rw [← stGroup_sup_scalars hV he₁ he₂ h₁₂ (by norm_num) (by norm_num)]; exact hr₁H
-  rintro x (rfl | rfl)
-  · exact mem_stGroup_of_label hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) htH ht
-      (fun q => by rw [hto]; simp [stLabel, stType, htn])
-  · have := conj_mem_labelGroup (h := r₁⁻¹) (Subgroup.inv_mem _ hr₁M) htG
-    rwa [inv_inv] at this
-
-/-- `G_{21}` is generated by `-ω²ζ⁴ r₁ r₂`, `iζ r₁² r₂`. -/
-theorem stGroup_twentyone_eq :
-    stGroup 21 e₁ e₂ = Subgroup.closure {scalarIso (-(zetaT 3 ^ 2 * zetaT 5 ^ 4)) norm_iC3 * (r₁ * r₂), scalarIso (Complex.I * zetaT 5) norm_iC2 * (r₁ * r₁ * r₂)} := by
-  have h1' : r₁ ∈ reflSet e₁ (zetaT (stType 21)) := h1
-  have h2' : r₂ ∈ reflSet (normRoot e₁ e₂ (cT (stType 21))) (zetaT (stType 21)) := h2
-  obtain ⟨hr₁H, hr₂H⟩ := icosa_gens_mem hV he₁ he₂ h₁₂ (k := 21) (by norm_num) (by norm_num) h1 h2
-  obtain ⟨hr₁, ho₁⟩ := isReflection_r₁ he₁ (k := 21) h1'
-  obtain ⟨hr₂, ho₂⟩ := isReflection_r₂ he₁ he₂ h₁₂ (k := 21) h2'
-  have hp₁ := inOrbit_r₁ he₁ (e₂ := e₂) (k := 21) h1'
-  have hp₂ := inOrbit_r₂ hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) h1' h2'
-  obtain ⟨hsH, hs, hso, hsn⟩ := is2_spec hV he₁ he₂ h₁₂ (k := 21) (by norm_num) (by norm_num) h1 h2
-  obtain ⟨htH, ht, hto, htn⟩ := is3_spec hV he₁ he₂ h₁₂ (k := 21) (by norm_num) (by norm_num) h1 h2
-  have hinv := stGroup_invariants hV he₁ he₂ h₁₂ (k := 21) (by norm_num) (by norm_num)
-  have hc₂ : (scalarIso (Complex.I * zetaT 5) norm_iC2 : V ≃ₗᵢ[ℂ] V) ∈ scalars := scalarIso_mem _ _
-  have hc₃ : (scalarIso (-(zetaT 3 ^ 2 * zetaT 5 ^ 4)) norm_iC3 : V ≃ₗᵢ[ℂ] V) ∈ scalars :=
-    scalarIso_mem _ _
-  set c₂ : V ≃ₗᵢ[ℂ] V := scalarIso (Complex.I * zetaT 5) norm_iC2
-  set c₃ : V ≃ₗᵢ[ℂ] V := scalarIso (-(zetaT 3 ^ 2 * zetaT 5 ^ 4)) norm_iC3
-  set W := Subgroup.closure ({c₃ * (r₁ * r₂), c₂ * (r₁ * r₁ * r₂)} : Set (V ≃ₗᵢ[ℂ] V))
-  have hWt : c₃ * (r₁ * r₂) ∈ W := Subgroup.subset_closure (by simp)
-  have hWs : c₂ * (r₁ * r₁ * r₂) ∈ W := Subgroup.subset_closure (by simp)
-  have hY := I_rel_twentyone hV he₁ he₂ h₁₂ hc₂ hc₃ h1 h2
-  have hA1 : r₁ ∈ W ⊔ scalars := by
-    rw [show r₁ = ((c₂ * (r₁ * r₁ * r₂)) * (c₃ * (r₁ * r₂))⁻¹ * r₁⁻¹)⁻¹ *
-      ((c₂ * (r₁ * r₁ * r₂)) * (c₃ * (r₁ * r₂))⁻¹) by group]
-    exact Subgroup.mul_mem _ (Subgroup.mem_sup_right (scalars.inv_mem hY))
-      (le_sup_left (b := scalars) (W.mul_mem hWs (W.inv_mem hWt)))
-  have hA2 : r₂ ∈ W ⊔ scalars := by
-    rw [show r₂ = r₁⁻¹ * (c₃⁻¹ * (c₃ * (r₁ * r₂))) by group]
-    exact Subgroup.mul_mem _ (Subgroup.inv_mem _ hA1) (Subgroup.mul_mem _
-      (Subgroup.mem_sup_right (scalars.inv_mem hc₃)) (le_sup_left (b := scalars) hWt))
-  refine (eq_stGroup_of_witnesses hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) (W := W)
-    ((Subgroup.closure_le _).mpr ?_)
-    (stGroup_le_of_gens hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) h1' h2' hA1 hA2)
-    (fun n hn => by
-      obtain ⟨-, hd, h5⟩ := hasRefl_type hV he₁ he₂ h₁₂ (k := 21) (by norm_num) (by norm_num) hn
-      obtain ⟨r, -, hr, rfl, -⟩ := id hn
-      have h2r := two_le_orderOf hV hr
-      have hr1 : r = 1 := by simpa [stOrd, stType] using Nat.dvd_gcd h5 hd
-      rw [hr1, orderOf_one] at h2r
-      omega)
-    (fun _ => ⟨_, hWs, hs, hso, hsn⟩)
-    (fun _ _ => ⟨_, hWt, ht, hto, htn⟩)).symm
-  rintro x (rfl | rfl)
-  · exact mem_stGroup_of_label hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) htH ht
-      (fun q => by rw [hto]; simp [stLabel, stType, htn])
-  · exact mem_stGroup_of_label hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) hsH hs
-      (fun q => by rw [hso]; simp [stLabel, stType, hsn])
-
-/-- `G_{22}` is generated by `iζ r₁² r₂`, `r₁ (iζ r₁² r₂) r₁⁻¹`, `r₂ (iζ r₁² r₂) r₂⁻¹`. -/
-theorem stGroup_twentytwo_eq :
-    stGroup 22 e₁ e₂ = Subgroup.closure {scalarIso (Complex.I * zetaT 5) norm_iC2 * (r₁ * r₁ * r₂), r₁ * (scalarIso (Complex.I * zetaT 5) norm_iC2 * (r₁ * r₁ * r₂)) * r₁⁻¹, r₂ * (scalarIso (Complex.I * zetaT 5) norm_iC2 * (r₁ * r₁ * r₂)) * r₂⁻¹} := by
-  have h1' : r₁ ∈ reflSet e₁ (zetaT (stType 22)) := h1
-  have h2' : r₂ ∈ reflSet (normRoot e₁ e₂ (cT (stType 22))) (zetaT (stType 22)) := h2
-  obtain ⟨hr₁H, hr₂H⟩ := icosa_gens_mem hV he₁ he₂ h₁₂ (k := 22) (by norm_num) (by norm_num) h1 h2
-  obtain ⟨hr₁, ho₁⟩ := isReflection_r₁ he₁ (k := 22) h1'
-  obtain ⟨hr₂, ho₂⟩ := isReflection_r₂ he₁ he₂ h₁₂ (k := 22) h2'
-  have hp₁ := inOrbit_r₁ he₁ (e₂ := e₂) (k := 22) h1'
-  have hp₂ := inOrbit_r₂ hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) h1' h2'
-  obtain ⟨hsH, hs, hso, hsn⟩ := is2_spec hV he₁ he₂ h₁₂ (k := 22) (by norm_num) (by norm_num) h1 h2
-  obtain ⟨htH, ht, hto, htn⟩ := is3_spec hV he₁ he₂ h₁₂ (k := 22) (by norm_num) (by norm_num) h1 h2
-  have hinv := stGroup_invariants hV he₁ he₂ h₁₂ (k := 22) (by norm_num) (by norm_num)
-  have hc₂ : (scalarIso (Complex.I * zetaT 5) norm_iC2 : V ≃ₗᵢ[ℂ] V) ∈ scalars := scalarIso_mem _ _
-  have hc₃ : (scalarIso (-(zetaT 3 ^ 2 * zetaT 5 ^ 4)) norm_iC3 : V ≃ₗᵢ[ℂ] V) ∈ scalars :=
-    scalarIso_mem _ _
-  set c₂ : V ≃ₗᵢ[ℂ] V := scalarIso (Complex.I * zetaT 5) norm_iC2
-  set c₃ : V ≃ₗᵢ[ℂ] V := scalarIso (-(zetaT 3 ^ 2 * zetaT 5 ^ 4)) norm_iC3
-  set W := Subgroup.closure ({c₂ * (r₁ * r₁ * r₂), r₁ * (c₂ * (r₁ * r₁ * r₂)) * r₁⁻¹, r₂ * (c₂ * (r₁ * r₁ * r₂)) * r₂⁻¹} : Set (V ≃ₗᵢ[ℂ] V))
-  have hWs : c₂ * (r₁ * r₁ * r₂) ∈ W := Subgroup.subset_closure (by simp)
-  have hWp : r₁ * (c₂ * (r₁ * r₁ * r₂)) * r₁⁻¹ ∈ W := Subgroup.subset_closure (by simp)
-  have hWr : r₂ * (c₂ * (r₁ * r₁ * r₂)) * r₂⁻¹ ∈ W := Subgroup.subset_closure (by simp)
-  have hY := I_rel_twentytwo hV he₁ he₂ h₁₂ hc₂ h1 h2
-  have hA1 : r₁ ∈ W ⊔ scalars := by
-    rw [show r₁ = ((r₂ * (c₂ * (r₁ * r₁ * r₂)) * r₂⁻¹) * (r₁ * (c₂ * (r₁ * r₁ * r₂)) * r₁⁻¹) *
-      (c₂ * (r₁ * r₁ * r₂)) * (r₂ * (c₂ * (r₁ * r₁ * r₂)) * r₂⁻¹) * r₁⁻¹)⁻¹ *
-      ((r₂ * (c₂ * (r₁ * r₁ * r₂)) * r₂⁻¹) * (r₁ * (c₂ * (r₁ * r₁ * r₂)) * r₁⁻¹) *
-      (c₂ * (r₁ * r₁ * r₂)) * (r₂ * (c₂ * (r₁ * r₁ * r₂)) * r₂⁻¹)) by group]
-    exact Subgroup.mul_mem _ (Subgroup.mem_sup_right (scalars.inv_mem hY))
-      (le_sup_left (b := scalars) (W.mul_mem (W.mul_mem (W.mul_mem hWr hWp) hWs) hWr))
-  have hA2 : r₂ ∈ W ⊔ scalars := by
-    rw [show r₂ = (r₁ * r₁)⁻¹ * (c₂⁻¹ * (c₂ * (r₁ * r₁ * r₂))) by group]
-    exact Subgroup.mul_mem _ (Subgroup.inv_mem _ (Subgroup.mul_mem _ hA1 hA1)) (Subgroup.mul_mem _
-      (Subgroup.mem_sup_right (scalars.inv_mem hc₂)) (le_sup_left (b := scalars) hWs))
-  refine (eq_stGroup_of_witnesses hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) (W := W)
-    ((Subgroup.closure_le _).mpr ?_)
-    (stGroup_le_of_gens hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) h1' h2' hA1 hA2)
-    (fun n hn => by
-      obtain ⟨-, hd, h5⟩ := hasRefl_type hV he₁ he₂ h₁₂ (k := 22) (by norm_num) (by norm_num) hn
-      obtain ⟨r, -, hr, rfl, -⟩ := id hn
-      have h2r := two_le_orderOf hV hr
-      have hr1 : r = 1 := by simpa [stOrd, stType] using Nat.dvd_gcd h5 hd
-      rw [hr1, orderOf_one] at h2r
-      omega)
-    (fun _ => ⟨_, hWs, hs, hso, hsn⟩)
-    (fun h _ => absurd (hinv.2.1.mp h) (by simp))).symm
-  have hsG : c₂ * (r₁ * r₁ * r₂) ∈ stGroup 22 e₁ e₂ :=
-    mem_stGroup_of_label hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) hsH hs
-      (fun q => by rw [hso]; simp [stLabel, stType, hsn])
-  have hr₁M : r₁ ∈ modelGroup e₁ e₂ (stType 22) := by
-    rw [← stGroup_sup_scalars hV he₁ he₂ h₁₂ (by norm_num) (by norm_num)]; exact hr₁H
-  have hr₂M : r₂ ∈ modelGroup e₁ e₂ (stType 22) := by
-    rw [← stGroup_sup_scalars hV he₁ he₂ h₁₂ (by norm_num) (by norm_num)]; exact hr₂H
-  rintro x (rfl | rfl | rfl)
-  · exact mem_stGroup_of_label hV he₁ he₂ h₁₂ (by norm_num) (by norm_num) hsH hs
-      (fun q => by rw [hso]; simp [stLabel, stType, hsn])
-  · exact conj_mem_labelGroup hr₁M hsG
-  · exact conj_mem_labelGroup hr₂M hsG
-
-end IcosahedralGroups
+end Groups
 
 section MatrixHelpers
 
@@ -1626,14 +1253,6 @@ theorem eucMatrix_of_mem_reflSet {a : EuclideanSpace ℂ ι} (ha : ‖a‖ = 1) 
   by_cases hkl : k = l
   · subst hkl; simp; ring
   · simp [hkl]; ring
-
-theorem eucMatrix_one' : eucMatrix (1 : EuclideanSpace ℂ ι ≃ₗᵢ[ℂ] EuclideanSpace ℂ ι) = 1 := by
-  have := congrArg Subtype.val (map_one (toUnitary (ι := ι)))
-  simpa only [coe_toUnitary, OneMemClass.coe_one] using this
-
-theorem eucMatrix_inv (g : EuclideanSpace ℂ ι ≃ₗᵢ[ℂ] EuclideanSpace ℂ ι) :
-    eucMatrix g⁻¹ = (eucMatrix g)⁻¹ :=
-  (Matrix.inv_eq_left_inv (by rw [← eucMatrix_mul, inv_mul_cancel, eucMatrix_one'])).symm
 
 theorem eucMatrix_scalarIso (c : ℂ) (hc : ‖c‖ = 1) :
     eucMatrix (scalarIso c hc : EuclideanSpace ℂ ι ≃ₗᵢ[ℂ] EuclideanSpace ℂ ι) = c • 1 := by
@@ -1656,16 +1275,6 @@ theorem reflMat_smul (a : EuclideanSpace ℂ ι) {c : ℂ} (hc : c ≠ 0) (ζ : 
   · rw [mul_pow, show c * a k * (starRingEnd ℂ c * starRingEnd ℂ (a l)) =
       (c * starRingEnd ℂ c) * (a k * starRingEnd ℂ (a l)) by ring, h]
     field_simp
-
-theorem eucMatrix_pow (g : EuclideanSpace ℂ ι ≃ₗᵢ[ℂ] EuclideanSpace ℂ ι) (n : ℕ) :
-    eucMatrix (g ^ n) = eucMatrix g ^ n := by
-  induction n with
-  | zero => rw [pow_zero, pow_zero, eucMatrix_one']
-  | succ n ih => rw [pow_succ, pow_succ, eucMatrix_mul, ih]
-
-theorem setOf_eucMatrix_mem_image (S : Set (EuclideanSpace ℂ ι ≃ₗᵢ[ℂ] EuclideanSpace ℂ ι)) :
-    {g | eucMatrix g ∈ eucMatrix '' S} = S :=
-  Set.preimage_image_eq S eucMatrix_injective
 
 end MatrixHelpers
 
@@ -1814,181 +1423,32 @@ noncomputable def rk2Mats : ℕ → Set (Matrix (Fin 2) (Fin 2) ℂ)
         rk2R₂ 5 * ((Complex.I * zetaT 5) • (rk2R₁ 5 * rk2R₁ 5 * rk2R₂ 5)) * (rk2R₂ 5)⁻¹}
   | _ => ∅
 
-theorem stGroup_four_eq_rk2Mats :
-    stGroup 4 (stdVec 2 0) (stdVec 2 1) = Subgroup.closure {g | eucMatrix g ∈ rk2Mats 4} := by
-  rw [stGroup_four_eq finrank_rk2 (norm_stdVec2 0) (norm_stdVec2 1) inner_stdVec2 (rk2r₁_mem 3) (rk2r₂_mem 3),
-    ← setOf_eucMatrix_mem_image {rk2r₁ 3, rk2r₂ 3}]
-  simp only [Set.image_insert_eq, Set.image_singleton, eucMatrix_mul, eucMatrix_inv, eucMatrix_pow,
-    eucMatrix_scalarIso, smul_one_mul, eucMatrix_rk2r₁, eucMatrix_rk2r₂ 3 (by norm_num), eucMatrix_rk2q, rk2Mats]
-
-
-theorem stGroup_five_eq_rk2Mats :
-    stGroup 5 (stdVec 2 0) (stdVec 2 1) = Subgroup.closure {g | eucMatrix g ∈ rk2Mats 5} := by
-  rw [stGroup_five_eq finrank_rk2 (norm_stdVec2 0) (norm_stdVec2 1) inner_stdVec2 (rk2r₁_mem 3) (rk2r₂_mem 3) rk2q_mem,
-    ← setOf_eucMatrix_mem_image {rk2q, rk2r₂ 3}]
-  simp only [Set.image_insert_eq, Set.image_singleton, eucMatrix_mul, eucMatrix_inv, eucMatrix_pow,
-    eucMatrix_scalarIso, smul_one_mul, eucMatrix_rk2r₁, eucMatrix_rk2r₂ 3 (by norm_num), eucMatrix_rk2q, rk2Mats]
-
-
-theorem stGroup_six_eq_rk2Mats :
-    stGroup 6 (stdVec 2 0) (stdVec 2 1) = Subgroup.closure {g | eucMatrix g ∈ rk2Mats 6} := by
-  rw [stGroup_six_eq finrank_rk2 (norm_stdVec2 0) (norm_stdVec2 1) inner_stdVec2 (rk2r₁_mem 3) (rk2r₂_mem 3),
-    ← setOf_eucMatrix_mem_image {scalarIso Complex.I Complex.norm_I * (rk2r₁ 3 * rk2r₂ 3 ^ 2), rk2r₁ 3}]
-  simp only [Set.image_insert_eq, Set.image_singleton, eucMatrix_mul, eucMatrix_inv, eucMatrix_pow,
-    eucMatrix_scalarIso, smul_one_mul, eucMatrix_rk2r₁, eucMatrix_rk2r₂ 3 (by norm_num), eucMatrix_rk2q, rk2Mats]
-
-
-theorem stGroup_seven_eq_rk2Mats :
-    stGroup 7 (stdVec 2 0) (stdVec 2 1) = Subgroup.closure {g | eucMatrix g ∈ rk2Mats 7} := by
-  rw [stGroup_seven_eq finrank_rk2 (norm_stdVec2 0) (norm_stdVec2 1) inner_stdVec2 (rk2r₁_mem 3) (rk2r₂_mem 3) rk2q_mem,
-    ← setOf_eucMatrix_mem_image {scalarIso Complex.I Complex.norm_I * (rk2r₁ 3 * rk2r₂ 3 ^ 2), rk2r₁ 3, rk2q}]
-  simp only [Set.image_insert_eq, Set.image_singleton, eucMatrix_mul, eucMatrix_inv, eucMatrix_pow,
-    eucMatrix_scalarIso, smul_one_mul, eucMatrix_rk2r₁, eucMatrix_rk2r₂ 3 (by norm_num), eucMatrix_rk2q, rk2Mats]
-
-
-theorem stGroup_eight_eq_rk2Mats :
-    stGroup 8 (stdVec 2 0) (stdVec 2 1) = Subgroup.closure {g | eucMatrix g ∈ rk2Mats 8} := by
-  rw [stGroup_eight_eq finrank_rk2 (norm_stdVec2 0) (norm_stdVec2 1) inner_stdVec2 (rk2r₁_mem 4) (rk2r₂_mem 4),
-    ← setOf_eucMatrix_mem_image {rk2r₁ 4, rk2r₂ 4}]
-  simp only [Set.image_insert_eq, Set.image_singleton, eucMatrix_mul, eucMatrix_inv, eucMatrix_pow,
-    eucMatrix_scalarIso, smul_one_mul, eucMatrix_rk2r₁, eucMatrix_rk2r₂ 4 (by norm_num), eucMatrix_rk2q, rk2Mats]
-
-
-theorem stGroup_nine_eq_rk2Mats :
-    stGroup 9 (stdVec 2 0) (stdVec 2 1) = Subgroup.closure {g | eucMatrix g ∈ rk2Mats 9} := by
-  rw [stGroup_nine_eq finrank_rk2 (norm_stdVec2 0) (norm_stdVec2 1) inner_stdVec2 (rk2r₁_mem 4) (rk2r₂_mem 4),
-    ← setOf_eucMatrix_mem_image {scalarIso (oC) norm_oC * (rk2r₁ 4 * rk2r₁ 4 * rk2r₂ 4), rk2r₁ 4}]
-  simp only [Set.image_insert_eq, Set.image_singleton, eucMatrix_mul, eucMatrix_inv, eucMatrix_pow,
-    eucMatrix_scalarIso, smul_one_mul, eucMatrix_rk2r₁, eucMatrix_rk2r₂ 4 (by norm_num), eucMatrix_rk2q, rk2Mats]
-
-
-theorem stGroup_ten_eq_rk2Mats :
-    stGroup 10 (stdVec 2 0) (stdVec 2 1) = Subgroup.closure {g | eucMatrix g ∈ rk2Mats 10} := by
-  rw [stGroup_ten_eq finrank_rk2 (norm_stdVec2 0) (norm_stdVec2 1) inner_stdVec2 (rk2r₁_mem 4) (rk2r₂_mem 4),
-    ← setOf_eucMatrix_mem_image {scalarIso (Complex.I * zetaT 3 ^ 2) norm_oC' * (rk2r₁ 4 * rk2r₂ 4), rk2r₁ 4}]
-  simp only [Set.image_insert_eq, Set.image_singleton, eucMatrix_mul, eucMatrix_inv, eucMatrix_pow,
-    eucMatrix_scalarIso, smul_one_mul, eucMatrix_rk2r₁, eucMatrix_rk2r₂ 4 (by norm_num), eucMatrix_rk2q, rk2Mats]
-
-
-theorem stGroup_eleven_eq_rk2Mats :
-    stGroup 11 (stdVec 2 0) (stdVec 2 1) = Subgroup.closure {g | eucMatrix g ∈ rk2Mats 11} := by
-  rw [stGroup_eleven_eq finrank_rk2 (norm_stdVec2 0) (norm_stdVec2 1) inner_stdVec2 (rk2r₁_mem 4) (rk2r₂_mem 4),
-    ← setOf_eucMatrix_mem_image {scalarIso (Complex.I * zetaT 3 ^ 2) norm_oC' * (rk2r₁ 4 * rk2r₂ 4), scalarIso (oC) norm_oC * (rk2r₁ 4 * rk2r₁ 4 * rk2r₂ 4), rk2r₁ 4}]
-  simp only [Set.image_insert_eq, Set.image_singleton, eucMatrix_mul, eucMatrix_inv, eucMatrix_pow,
-    eucMatrix_scalarIso, smul_one_mul, eucMatrix_rk2r₁, eucMatrix_rk2r₂ 4 (by norm_num), eucMatrix_rk2q, rk2Mats]
-
-
-theorem stGroup_twelve_eq_rk2Mats :
-    stGroup 12 (stdVec 2 0) (stdVec 2 1) = Subgroup.closure {g | eucMatrix g ∈ rk2Mats 12} := by
-  rw [stGroup_twelve_eq finrank_rk2 (norm_stdVec2 0) (norm_stdVec2 1) inner_stdVec2 (rk2r₁_mem 4) (rk2r₂_mem 4),
-    ← setOf_eucMatrix_mem_image {scalarIso (oC) norm_oC * (rk2r₁ 4 * rk2r₁ 4 * rk2r₂ 4), (rk2r₁ 4)⁻¹ * (scalarIso (oC) norm_oC * (rk2r₁ 4 * rk2r₁ 4 * rk2r₂ 4)) * rk2r₁ 4, rk2r₁ 4 * (scalarIso (oC) norm_oC * (rk2r₁ 4 * rk2r₁ 4 * rk2r₂ 4)) * (rk2r₁ 4)⁻¹}]
-  simp only [Set.image_insert_eq, Set.image_singleton, eucMatrix_mul, eucMatrix_inv, eucMatrix_pow,
-    eucMatrix_scalarIso, smul_one_mul, eucMatrix_rk2r₁, eucMatrix_rk2r₂ 4 (by norm_num), eucMatrix_rk2q, rk2Mats]
-
-
-theorem stGroup_thirteen_eq_rk2Mats :
-    stGroup 13 (stdVec 2 0) (stdVec 2 1) = Subgroup.closure {g | eucMatrix g ∈ rk2Mats 13} := by
-  rw [stGroup_thirteen_eq finrank_rk2 (norm_stdVec2 0) (norm_stdVec2 1) inner_stdVec2 (rk2r₁_mem 4) (rk2r₂_mem 4),
-    ← setOf_eucMatrix_mem_image {rk2r₁ 4 * rk2r₁ 4, scalarIso (oC) norm_oC * (rk2r₁ 4 * rk2r₁ 4 * rk2r₂ 4), (rk2r₁ 4)⁻¹ * (scalarIso (oC) norm_oC * (rk2r₁ 4 * rk2r₁ 4 * rk2r₂ 4)) * rk2r₁ 4}]
-  simp only [Set.image_insert_eq, Set.image_singleton, eucMatrix_mul, eucMatrix_inv, eucMatrix_pow,
-    eucMatrix_scalarIso, smul_one_mul, eucMatrix_rk2r₁, eucMatrix_rk2r₂ 4 (by norm_num), eucMatrix_rk2q, rk2Mats]
-
-
-theorem stGroup_fourteen_eq_rk2Mats :
-    stGroup 14 (stdVec 2 0) (stdVec 2 1) = Subgroup.closure {g | eucMatrix g ∈ rk2Mats 14} := by
-  rw [stGroup_fourteen_eq finrank_rk2 (norm_stdVec2 0) (norm_stdVec2 1) inner_stdVec2 (rk2r₁_mem 4) (rk2r₂_mem 4),
-    ← setOf_eucMatrix_mem_image {scalarIso (Complex.I * zetaT 3 ^ 2) norm_oC' * (rk2r₁ 4 * rk2r₂ 4), scalarIso (oC) norm_oC * (rk2r₁ 4 * rk2r₁ 4 * rk2r₂ 4)}]
-  simp only [Set.image_insert_eq, Set.image_singleton, eucMatrix_mul, eucMatrix_inv, eucMatrix_pow,
-    eucMatrix_scalarIso, smul_one_mul, eucMatrix_rk2r₁, eucMatrix_rk2r₂ 4 (by norm_num), eucMatrix_rk2q, rk2Mats]
-
-
-theorem stGroup_fifteen_eq_rk2Mats :
-    stGroup 15 (stdVec 2 0) (stdVec 2 1) = Subgroup.closure {g | eucMatrix g ∈ rk2Mats 15} := by
-  rw [stGroup_fifteen_eq finrank_rk2 (norm_stdVec2 0) (norm_stdVec2 1) inner_stdVec2 (rk2r₁_mem 4) (rk2r₂_mem 4),
-    ← setOf_eucMatrix_mem_image {rk2r₁ 4 * rk2r₁ 4, scalarIso (Complex.I * zetaT 3 ^ 2) norm_oC' * (rk2r₁ 4 * rk2r₂ 4), scalarIso (oC) norm_oC * (rk2r₁ 4 * rk2r₁ 4 * rk2r₂ 4)}]
-  simp only [Set.image_insert_eq, Set.image_singleton, eucMatrix_mul, eucMatrix_inv, eucMatrix_pow,
-    eucMatrix_scalarIso, smul_one_mul, eucMatrix_rk2r₁, eucMatrix_rk2r₂ 4 (by norm_num), eucMatrix_rk2q, rk2Mats]
-
-
-theorem stGroup_sixteen_eq_rk2Mats :
-    stGroup 16 (stdVec 2 0) (stdVec 2 1) = Subgroup.closure {g | eucMatrix g ∈ rk2Mats 16} := by
-  rw [stGroup_sixteen_eq finrank_rk2 (norm_stdVec2 0) (norm_stdVec2 1) inner_stdVec2 (rk2r₁_mem 5) (rk2r₂_mem 5),
-    ← setOf_eucMatrix_mem_image {rk2r₁ 5, rk2r₂ 5}]
-  simp only [Set.image_insert_eq, Set.image_singleton, eucMatrix_mul, eucMatrix_inv, eucMatrix_pow,
-    eucMatrix_scalarIso, smul_one_mul, eucMatrix_rk2r₁, eucMatrix_rk2r₂ 5 (by norm_num), eucMatrix_rk2q, rk2Mats]
-
-
-theorem stGroup_seventeen_eq_rk2Mats :
-    stGroup 17 (stdVec 2 0) (stdVec 2 1) = Subgroup.closure {g | eucMatrix g ∈ rk2Mats 17} := by
-  rw [stGroup_seventeen_eq finrank_rk2 (norm_stdVec2 0) (norm_stdVec2 1) inner_stdVec2 (rk2r₁_mem 5) (rk2r₂_mem 5),
-    ← setOf_eucMatrix_mem_image {rk2r₁ 5, scalarIso (Complex.I * zetaT 5) norm_iC2 * (rk2r₁ 5 * rk2r₁ 5 * rk2r₂ 5)}]
-  simp only [Set.image_insert_eq, Set.image_singleton, eucMatrix_mul, eucMatrix_inv, eucMatrix_pow,
-    eucMatrix_scalarIso, smul_one_mul, eucMatrix_rk2r₁, eucMatrix_rk2r₂ 5 (by norm_num), eucMatrix_rk2q, rk2Mats]
-
-
-theorem stGroup_eighteen_eq_rk2Mats :
-    stGroup 18 (stdVec 2 0) (stdVec 2 1) = Subgroup.closure {g | eucMatrix g ∈ rk2Mats 18} := by
-  rw [stGroup_eighteen_eq finrank_rk2 (norm_stdVec2 0) (norm_stdVec2 1) inner_stdVec2 (rk2r₁_mem 5) (rk2r₂_mem 5),
-    ← setOf_eucMatrix_mem_image {rk2r₁ 5, scalarIso (-(zetaT 3 ^ 2 * zetaT 5 ^ 4)) norm_iC3 * (rk2r₁ 5 * rk2r₂ 5)}]
-  simp only [Set.image_insert_eq, Set.image_singleton, eucMatrix_mul, eucMatrix_inv, eucMatrix_pow,
-    eucMatrix_scalarIso, smul_one_mul, eucMatrix_rk2r₁, eucMatrix_rk2r₂ 5 (by norm_num), eucMatrix_rk2q, rk2Mats]
-
-
-theorem stGroup_nineteen_eq_rk2Mats :
-    stGroup 19 (stdVec 2 0) (stdVec 2 1) = Subgroup.closure {g | eucMatrix g ∈ rk2Mats 19} := by
-  rw [stGroup_nineteen_eq finrank_rk2 (norm_stdVec2 0) (norm_stdVec2 1) inner_stdVec2 (rk2r₁_mem 5) (rk2r₂_mem 5),
-    ← setOf_eucMatrix_mem_image {scalarIso (Complex.I * zetaT 5) norm_iC2 * (rk2r₁ 5 * rk2r₁ 5 * rk2r₂ 5), scalarIso (-(zetaT 3 ^ 2 * zetaT 5 ^ 4)) norm_iC3 * (rk2r₁ 5 * rk2r₂ 5), rk2r₁ 5}]
-  simp only [Set.image_insert_eq, Set.image_singleton, eucMatrix_mul, eucMatrix_inv, eucMatrix_pow,
-    eucMatrix_scalarIso, smul_one_mul, eucMatrix_rk2r₁, eucMatrix_rk2r₂ 5 (by norm_num), eucMatrix_rk2q, rk2Mats]
-
-
-theorem stGroup_twenty_eq_rk2Mats :
-    stGroup 20 (stdVec 2 0) (stdVec 2 1) = Subgroup.closure {g | eucMatrix g ∈ rk2Mats 20} := by
-  rw [stGroup_twenty_eq finrank_rk2 (norm_stdVec2 0) (norm_stdVec2 1) inner_stdVec2 (rk2r₁_mem 5) (rk2r₂_mem 5),
-    ← setOf_eucMatrix_mem_image {scalarIso (-(zetaT 3 ^ 2 * zetaT 5 ^ 4)) norm_iC3 * (rk2r₁ 5 * rk2r₂ 5), (rk2r₁ 5)⁻¹ * (scalarIso (-(zetaT 3 ^ 2 * zetaT 5 ^ 4)) norm_iC3 * (rk2r₁ 5 * rk2r₂ 5)) * rk2r₁ 5}]
-  simp only [Set.image_insert_eq, Set.image_singleton, eucMatrix_mul, eucMatrix_inv, eucMatrix_pow,
-    eucMatrix_scalarIso, smul_one_mul, eucMatrix_rk2r₁, eucMatrix_rk2r₂ 5 (by norm_num), eucMatrix_rk2q, rk2Mats]
-
-
-theorem stGroup_twentyone_eq_rk2Mats :
-    stGroup 21 (stdVec 2 0) (stdVec 2 1) = Subgroup.closure {g | eucMatrix g ∈ rk2Mats 21} := by
-  rw [stGroup_twentyone_eq finrank_rk2 (norm_stdVec2 0) (norm_stdVec2 1) inner_stdVec2 (rk2r₁_mem 5) (rk2r₂_mem 5),
-    ← setOf_eucMatrix_mem_image {scalarIso (-(zetaT 3 ^ 2 * zetaT 5 ^ 4)) norm_iC3 * (rk2r₁ 5 * rk2r₂ 5), scalarIso (Complex.I * zetaT 5) norm_iC2 * (rk2r₁ 5 * rk2r₁ 5 * rk2r₂ 5)}]
-  simp only [Set.image_insert_eq, Set.image_singleton, eucMatrix_mul, eucMatrix_inv, eucMatrix_pow,
-    eucMatrix_scalarIso, smul_one_mul, eucMatrix_rk2r₁, eucMatrix_rk2r₂ 5 (by norm_num), eucMatrix_rk2q, rk2Mats]
-
-
-theorem stGroup_twentytwo_eq_rk2Mats :
-    stGroup 22 (stdVec 2 0) (stdVec 2 1) = Subgroup.closure {g | eucMatrix g ∈ rk2Mats 22} := by
-  rw [stGroup_twentytwo_eq finrank_rk2 (norm_stdVec2 0) (norm_stdVec2 1) inner_stdVec2 (rk2r₁_mem 5) (rk2r₂_mem 5),
-    ← setOf_eucMatrix_mem_image {scalarIso (Complex.I * zetaT 5) norm_iC2 * (rk2r₁ 5 * rk2r₁ 5 * rk2r₂ 5), rk2r₁ 5 * (scalarIso (Complex.I * zetaT 5) norm_iC2 * (rk2r₁ 5 * rk2r₁ 5 * rk2r₂ 5)) * (rk2r₁ 5)⁻¹, rk2r₂ 5 * (scalarIso (Complex.I * zetaT 5) norm_iC2 * (rk2r₁ 5 * rk2r₁ 5 * rk2r₂ 5)) * (rk2r₂ 5)⁻¹}]
-  simp only [Set.image_insert_eq, Set.image_singleton, eucMatrix_mul, eucMatrix_inv, eucMatrix_pow,
-    eucMatrix_scalarIso, smul_one_mul, eucMatrix_rk2r₁, eucMatrix_rk2r₂ 5 (by norm_num), eucMatrix_rk2q, rk2Mats]
+/-- The matrices `rk2Mats k` are the matrices of the words `rk2Gens k` in the standard frame. -/
+theorem rk2Mats_eq {k : ℕ} (hk4 : 4 ≤ k) (hk22 : k ≤ 22) :
+    rk2Mats k = eucMatrix '' rk2Gens k (rk2r₁ (stType k)) (rk2r₂ (stType k)) rk2q := by
+  interval_cases k <;>
+  simp (disch := norm_num) only [rk2Gens, rk2Mats, stType, Set.image_insert_eq,
+    Set.image_singleton, eucMatrix_mul, eucMatrix_inv, eucMatrix_pow, eucMatrix_scalarIso,
+    smul_one_mul, eucMatrix_rk2r₁, eucMatrix_rk2r₂, eucMatrix_rk2q, tS, oS₂, oS₃, iS₂, iS₃,
+    ite_true, ite_false, Nat.reduceLeDiff]
 
 /-- **Matrix generators of the primitive groups of rank `2`**: `G_k` in the standard frame of `ℂ²`
 is generated by the unitary reflection matrices `rk2Mats k`. -/
 theorem stGroup_eq_closure_rk2Mats {k : ℕ} (hk4 : 4 ≤ k) (hk22 : k ≤ 22) :
     stGroup k (stdVec 2 0) (stdVec 2 1) = Subgroup.closure {g | eucMatrix g ∈ rk2Mats k} := by
-  interval_cases k
-  · exact stGroup_four_eq_rk2Mats
-  · exact stGroup_five_eq_rk2Mats
-  · exact stGroup_six_eq_rk2Mats
-  · exact stGroup_seven_eq_rk2Mats
-  · exact stGroup_eight_eq_rk2Mats
-  · exact stGroup_nine_eq_rk2Mats
-  · exact stGroup_ten_eq_rk2Mats
-  · exact stGroup_eleven_eq_rk2Mats
-  · exact stGroup_twelve_eq_rk2Mats
-  · exact stGroup_thirteen_eq_rk2Mats
-  · exact stGroup_fourteen_eq_rk2Mats
-  · exact stGroup_fifteen_eq_rk2Mats
-  · exact stGroup_sixteen_eq_rk2Mats
-  · exact stGroup_seventeen_eq_rk2Mats
-  · exact stGroup_eighteen_eq_rk2Mats
-  · exact stGroup_nineteen_eq_rk2Mats
-  · exact stGroup_twenty_eq_rk2Mats
-  · exact stGroup_twentyone_eq_rk2Mats
-  · exact stGroup_twentytwo_eq_rk2Mats
+  rw [rk2Mats_eq hk4 hk22, setOf_eucMatrix_mem_image]
+  have hV := finrank_rk2
+  have he₁ := norm_stdVec2 0
+  have he₂ := norm_stdVec2 1
+  have h₁₂ := inner_stdVec2
+  rcases (show k ≤ 7 ∨ (8 ≤ k ∧ k ≤ 15) ∨ 16 ≤ k by omega) with h | ⟨h8, h15⟩ | h16
+  · have h3 : stType k = 3 := by rw [stType, ite_eq_left h]
+    rw [h3]
+    exact stGroup_eq_closure_tetra hV he₁ he₂ h₁₂ hk4 h (rk2r₁_mem 3) (rk2r₂_mem 3) rk2q_mem
+  · rw [stType_octa h8 h15]
+    exact stGroup_eq_closure_octa hV he₁ he₂ h₁₂ h8 h15 (rk2r₁_mem 4) (rk2r₂_mem 4)
+  · rw [stType_icosa h16 hk22]
+    exact stGroup_eq_closure_icosa hV he₁ he₂ h₁₂ h16 hk22 (rk2r₁_mem 5) (rk2r₂_mem 5)
 
 end StandardFrame
 

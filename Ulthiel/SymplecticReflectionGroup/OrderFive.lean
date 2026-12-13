@@ -243,8 +243,6 @@ theorem IsQ5.mul {z w : ℝ} (hz : IsQ5 z) (hw : IsQ5 w) : IsQ5 (z * w) := by
   obtain ⟨c, d, rfl⟩ := hw
   exact ⟨a * c + 5 * b * d, a * d + b * c, by push_cast; linear_combination b * d * s_sq⟩
 
-theorem isQ5_lin (a b : ℚ) : IsQ5 (a + b * s) := ⟨a, b, rfl⟩
-
 theorem IsQ5.neg {z : ℝ} (hz : IsQ5 z) : IsQ5 (-z) := by
   obtain ⟨a, b, rfl⟩ := hz
   exact ⟨-a, -b, by push_cast; ring⟩

@@ -399,12 +399,6 @@ theorem lsmul_mem_triSet {w : Fin 4 → ℍ} (hw : w ∈ triSet P) {q : ℍ} (hq
   obtain ⟨u, h, hu, hh, hw | hw | hw⟩ := hw <;> subst hw <;>
     refine ⟨q * u, h, by rw [map_mul, hq, hu, one_mul], hh, ?_⟩ <;> simp [lsmul_lsmul]
 
-theorem sum_normSq_of_mem_triSet (hP : IsUnitPred P) {w : Fin 4 → ℍ} (hw : w ∈ triSet P) :
-    ∑ i, normSq (w i) = 1 := by
-  obtain ⟨u, h, hu, hh, rfl | rfl | rfl⟩ := hw <;>
-    rw [sum_normSq_lsmul, hu, one_mul] <;>
-    simp only [sum_normSq_rv, sum_normSq_pvec, sum_normSq_ivec, hP.norm hh]
-
 /-- **The three families are closed under reflections.** -/
 theorem crefl_mem_triSet (hP : IsUnitPred P) {a b : Fin 4 → ℍ} (ha : a ∈ triSet P)
     (hb : b ∈ triSet P) : crefl a b ∈ triSet P := by

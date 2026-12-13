@@ -147,8 +147,6 @@ theorem eq_theta_mul_of_congr {a b c d : ℤ} (h1 : a ^ 2 - a * b + b ^ 2 = 3)
   rcases units_of_norm_one h2 with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ |
     ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;> omega
 
-theorem theta_eq : theta = 1 + 2 * omega := rfl
-
 /-- `θ (c + d ω) = (c - 2d) + (2c - d) ω`. -/
 theorem theta_mul_coords (c d : ℤ) :
     theta * ((c : ℂ) + d * omega) = ((c - 2 * d : ℤ) : ℂ) + ((2 * c - d : ℤ) : ℂ) * omega := by
@@ -264,8 +262,6 @@ theorem InMulO.of_mul {z : ℂ} (h : InMulO 4 z) : InMulO 2 z := by
   exact ⟨2 * t, eisenstein.mul_mem (int_mem_eisenstein 2) ht, by ring⟩
 
 theorem InMulO.zero (k : ℂ) : InMulO k 0 := ⟨0, eisenstein.zero_mem, by ring⟩
-
-theorem inMulO_mul_self (k : ℂ) {t : ℂ} (ht : t ∈ eisenstein) : InMulO k (k * t) := ⟨t, ht, rfl⟩
 
 /-- An integer in `2 ℤ[ω]` is even. -/
 theorem even_of_inMulO_two {N : ℤ} (h : InMulO 2 N) : Even N := by

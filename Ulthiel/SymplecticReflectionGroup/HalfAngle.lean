@@ -419,10 +419,6 @@ theorem qrefl_of_orth {a v : V} (h : J.qinner a v = 0) : qrefl J a v = v := by
 
 theorem two_isq_isq' : 2 * isq * isq = 1 := by rw [mul_assoc, two_isq_isq]
 
-theorem qinner_isq_sub_right (a v w : V) :
-    J.qinner a (J.qsmul isq (v - w)) = isq * (J.qinner a v - J.qinner a w) := by
-  rw [qinner_qsmul_right, qinner_sub_right]
-
 theorem qinner_ba {a b : V} (hab : J.qinner a b = 0) : J.qinner b a = 0 := by
   rw [J.qinner_comm, hab, star_zero]
 
@@ -431,12 +427,6 @@ theorem qrefl_swap_left {a b : V} (haa : J.qinner a a = 1) (hab : J.qinner a b =
     qrefl J (J.qsmul isq (a - b)) a = b := by
   rw [qrefl, qinner_isq_left_sub, haa, qinner_ba hab, sub_zero, one_mul, ← mul_qsmul,
     two_isq_isq', one_qsmul, sub_sub_cancel]
-
-/-- `r_{(a - b)/√2}` maps `b` to `a`. -/
-theorem qrefl_swap_right {a b : V} (hbb : J.qinner b b = 1) (hab : J.qinner a b = 0) :
-    qrefl J (J.qsmul isq (a - b)) b = a := by
-  rw [qrefl, qinner_isq_left_sub, hab, hbb, zero_sub, neg_one_mul, mul_neg, neg_qsmul, ← mul_qsmul,
-    two_isq_isq', one_qsmul, sub_neg_eq_add, add_sub_cancel]
 
 /-- `r_{(a + b)/√2}` maps `a` to `-b`. -/
 theorem qrefl_plus_left {a b : V} (haa : J.qinner a a = 1) (hab : J.qinner a b = 0) :

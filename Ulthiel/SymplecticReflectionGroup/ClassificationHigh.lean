@@ -119,25 +119,6 @@ theorem eq_ext5 (w : Fin 5 → ℍ) : w = ext5 (fun i => w (Fin.castSucc i)) (w 
   · rw [ext5_last]
   · rw [ext5_castSucc]
 
-omit hf in
-theorem cbasis_castSucc_five (i : Fin 4) : cbasis (Fin.castSucc i) = ext5 (cbasis i) 0 := by
-  funext j
-  refine Fin.lastCases ?_ (fun m => ?_) j
-  · rw [ext5_last]; simp [cbasis, Fin.ext_iff]; omega
-  · rw [ext5_castSucc]; simp [cbasis]
-
-omit hf in
-theorem cbasis_last_five : cbasis (Fin.last 4) = ext5 0 1 := by
-  funext j
-  refine Fin.lastCases ?_ (fun m => ?_) j
-  · rw [ext5_last]; simp [cbasis]
-  · rw [ext5_castSucc]; simp [cbasis, Fin.ext_iff]; omega
-
-omit hf in
-theorem mul_ext5 (q : ℍ) (z : Fin 4 → ℍ) (x : ℍ) :
-    (fun i => q * ext5 z x i) = ext5 (fun i => q * z i) (q * x) := by
-  rw [eq_ext5 (fun i => q * ext5 z x i)]; simp only [ext5_castSucc]; rw [ext5_last]
-
 variable {h : V} (hfh : ∀ i, J.qinner (f i) h = 0) (hh : ‖h + h‖ = 1)
 include hfh hh
 

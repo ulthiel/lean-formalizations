@@ -109,9 +109,6 @@ theorem cinner_mem_wLat {x x' : Fin 4 → ℂ} (hx : x ∈ wLat) (hx' : x' ∈ w
     simp only [hθ]
     ring
 
-theorem cJ_add (x y : Fin 4 → ℂ) : cJ (x + y) = cJ x + cJ y := by
-  funext i; fin_cases i <;> simp [cJ] <;> ring
-
 /-- **`L` is stable under `J`.** -/
 theorem cJ_mem_wLat {x : Fin 4 → ℂ} (hx : x ∈ wLat) : cJ x ∈ wLat := by
   obtain ⟨c₁, h₁, c₂, h₂, y, hy, rfl⟩ := hx
