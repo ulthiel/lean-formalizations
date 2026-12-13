@@ -48,6 +48,7 @@ public import Ulthiel.ComplexReflectionGroup.Classification.FourGenerators
 public import Ulthiel.ComplexReflectionGroup.Classification.StarGenerators
 public import Ulthiel.ComplexReflectionGroup.Classification.TernaryGenerators
 public import Ulthiel.ComplexReflectionGroup.Classification.AGenerators
+public import Ulthiel.ComplexReflectionGroup.Classification.RankTwoGenerators
 public import Ulthiel.ComplexReflectionGroup.Classification.MonomialCoincidences
 public import Ulthiel.ComplexReflectionGroup.Classification.PrimitiveRankThree
 public import Ulthiel.ComplexReflectionGroup.Classification.RankTwoGroups
