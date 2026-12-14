@@ -1,0 +1,380 @@
+\chapter{Primitive groups that are imprimitive over \texorpdfstring{$\CC$}{C}}\label{ch:eh}
+
+A primitive group permutes no decomposition of $V$ into quaternionic subspaces, but it may permute
+a decomposition into complex subspaces. This chapter shows that this happens only in rank two, for
+a system $\{W,JW\}$ with a Lagrangian plane $W$, and that the groups are Cohen's groups $E(H)$
+\cite[\S3]{cohen1980finite}. Cohen's proof that the system has this form has a gap; we replace his
+case analysis by a block argument (Section~\ref{sec:eh-blocks}). Three groups of Cohen's list turn
+out to be imprimitive \cite{waldron2026imprimitive}.
+
+Throughout, $G$ is a proper symplectically irreducible symplectic reflection group, so $G$ acts
+irreducibly on $V$ by Proposition~\ref{prop:proper-irreducible}, and $G$ is primitive.
+
+\section{Systems of imprimitivity over \texorpdfstring{$\CC$}{C}}\label{sec:eh-systems}
+
+\begin{lemma}\label{lem:eh-systems}
+Let $\W$ be a system of imprimitivity of $G$. Then:
+\begin{enumerate}
+\item $G$ permutes $\W$ transitively, and the members of $\W$ are pairwise orthogonal
+  \cite[Proposition~1.2\,(ii)]{cohen1980finite};
+\item every member $W$ is isotropic, $\omega_J(x,y)=0$ for $x,y\in W$
+  \cite[Proposition~1.2\,(iii)]{cohen1980finite};
+\item every member has dimension at most two \cite[Lemma~3.4\,(i)]{cohen1980finite};
+\item for a nonempty proper subset $\mathcal S\subset\W$, the sum of the members of $\mathcal S$ is
+  not quaternionic.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) The sum of an orbit is invariant, hence $V$. Orthogonality follows as in
+Proposition~\ref{prop:qblocks}, now with Schur's lemma over $\CC$.
+
+(2) The map $A=\sum_{U\in\W}P_UJP_UJ$ is complex linear and commutes with $G$, so $A=c$. For $y$ in a
+member $W$ we have $P_Uy=0$ for $U\ne W$, so $AJy=-\sum_UP_UJP_Uy=-P_WJy$, that is, $P_W(Jy)=-cJy$.
+If $c\ne0$, every member would be quaternionic, contradicting primitivity. So $P_W(JW)=0$, and
+$\omega_J(x,y)=\ci{Jx}y=0$ for $x,y\in W$.
+
+(3) As in Proposition~\ref{prop:qblocks}: some symplectic reflection $r$ moves $W$, and then $W$
+meets the fixed space of $r$, of codimension two, only in $0$.
+
+(4) Suppose some nonempty proper subset has quaternionic sum, and let $\mathcal S$ be a minimal
+one. For $g,h\in G$ the sum of $g\mathcal S\cap h\mathcal S$ is the intersection of the sums of
+$g\mathcal S$ and $h\mathcal S$, since the members are independent, so it is quaternionic. By
+minimality $g\mathcal S$ and $h\mathcal S$ coincide or are disjoint. The translates of $\mathcal S$
+therefore partition $\W$, and their sums form a system of imprimitivity with quaternionic members,
+contradicting primitivity.
+\end{proof}
+
+\section{The block argument}\label{sec:eh-blocks}
+
+Fix a system of imprimitivity $\W$ of $G$ with the least number $t$ of members. Then $G$ permutes
+$\W$ primitively, since a nontrivial block would give a system with fewer members. If $t=2$, then
+$\W=\{W,W'\}$ with $W'=W^\perp$, and $JW=W^\perp$ by Lemma~\ref{lem:eh-systems}\,(2); so
+$\W=\{W,JW\}$ with $W$ Lagrangian. We show that $t\ge3$ is impossible. By
+Lemma~\ref{lem:eh-systems}\,(3) the members are planes or lines.
+
+\begin{lemma}[{\cite[Lemma~3.4\,(iii)]{cohen1980finite}}]\label{lem:eh-planes}
+If the members of $\W$ are planes, then $t=2$.
+\end{lemma}
+
+\begin{proof}
+Let $r\in G$ be a symplectic reflection mapping $W_1\in\W$ to $U\ne W_1$. Since $1-r$ is injective
+on $W_1$, its image, of dimension two, is $(1-r)W_1\subseteq W_1\oplus U$; so $r$ interchanges
+$W_1$ and $U$ and fixes all other members pointwise. Hence $r$ acts on $\W$ as a transposition, and
+by Jordan's theorem the primitive permutation group induced by $G$ is the full symmetric group. So
+every $U\ne W_1$ is the image of $W_1$ under some reflection $r_U$. For $x\in W_1$ let $v=P_UJx$.
+The map $r_U$ changes $Jx$ only in its component $v$, since $P_{W_1}Jx=0$, so $J(r_Ux-x)=r_Uv-v$.
+Applying $J$ and projecting onto $W_1$, where $P_{W_1}J(r_Uv)=0$ because $r_Uv\in W_1$ is
+isotropic, gives
+\[
+  x=-P_{W_1}JP_UJx .
+\]
+Summing over the $t-1$ members $U\ne W_1$ and using $\sum_{U\ne W_1}P_UJx=Jx$ gives
+$(t-1)x=-P_{W_1}J^2x=x$, so $t=2$.
+\end{proof}
+
+Now let the members be lines. A symplectic reflection $r$ permutes the lines; on the sum of the
+lines of a cycle of length $c$ its fixed space has codimension at least $c-1$, and a line mapped to
+itself contributes one if $r$ acts on it nontrivially. Since the codimension is two, $r$ acts on
+$\W$ as a transposition, a $3$-cycle, a product of two transpositions, or trivially.
+
+\begin{lemma}\label{lem:eh-lines}
+Let the members of $\W$ be lines and $t\ge3$.
+\begin{enumerate}
+\item No symplectic reflection of $G$ maps every line to itself.
+\item If a reflection $r$ interchanges two lines $W_a$, $W_b$, then $\omega_J(x,y)=0$ for $x\in
+  W_a$, $y\in W_b$.
+\item Call two lines \emph{interchanged} if some reflection of $G$ interchanges them. This is an
+  equivalence relation on $\W$, after adding equality.
+\item No reflection interchanges two lines.
+\item If a reflection permutes three lines cyclically, then $t\le4$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) The image of $1-r$ would be the sum of the lines on which $r$ acts nontrivially, a quaternionic
+sum of a nonempty proper subset, against Lemma~\ref{lem:eh-systems}\,(4).
+
+(2) The image $(1-r)(W_a+W_b)$ is a line $\CC u$, $u=x-rx$; otherwise it would be the whole image of
+$1-r$, which is quaternionic, against Lemma~\ref{lem:eh-systems}\,(4). The projection onto
+$W_a+W_b$ commutes with $r$, so it maps $Ju$, which lies in the image of $1-r$, into $\CC u$; since
+$\ci{Ju}u=0$, it maps $Ju$ to $0$. Expanding $u$ gives the claim.
+
+(3) Let $r$ interchange $U,V_1$ and $p$ interchange $V_1,V_2$. If $r$ fixes $V_2$, the reflection
+$rpr^{-1}$ interchanges $U$ and $V_2$, and similarly if $p$ fixes $U$. Otherwise $r=(U\,V_1)(V_2\,E)$
+and $p=(V_1\,V_2)(U\,A)$ on $\W$. Suppose $A=E$. The image of $1-r$ is spanned by $x-rx$ and $z-rz$
+for nonzero $x\in U$, $z\in V_2$, and no nonzero combination of these has component zero in $V_1$
+and nonzero component in $U$, as $x-px$ does. So the images of $1-r$ and $1-p$ are distinct
+quaternionic planes in $U+V_1+V_2+E$, which is therefore quaternionic; by~(2), $JU$ is orthogonal to $V_1$, $E$ and
+$U$, hence $JU=V_2$, and then $U+V_2$ is a quaternionic partial sum, against
+Lemma~\ref{lem:eh-systems}\,(4). If $A\ne E$, the reflection $q=rpr^{-1}$ interchanges $U$ and $E$
+and fixes $V_2$, and $qrq^{-1}$ interchanges $U$ and $V_2$.
+
+(4) The classes of the relation of~(3) are blocks for $G$. Since $G$ permutes $\W$ primitively, the
+class of $U$ is $\{U\}$ or $\W$. In the second case, by~(2), $JU$ is orthogonal to every line, so
+$JU=0$, which is absurd.
+
+(5) Call the set of lines moved by a reflection its support. If $q$ has support $\mathcal S_q$, the
+image of $1-q$ lies in the sum of the lines of $\mathcal S_q$. Let $q,q'$ be reflections with
+$\mathcal S_q\ne\mathcal S_{q'}$ and $|\mathcal S_q\cup\mathcal S_{q'}|\le4$. Then the images of
+$1-q$ and $1-q'$ are distinct quaternionic planes, and their sum, of dimension four, is the sum of
+the at most four lines of $\mathcal S_q\cup\mathcal S_{q'}$. By Lemma~\ref{lem:eh-systems}\,(4),
+$\mathcal S_q\cup\mathcal S_{q'}=\W$ and $t\le4$.
+
+Now let $r$ permute $\mathcal S=\{W_a,W_b,W_c\}$ cyclically; it fixes the other lines pointwise.
+If $t\ge5$, then $\mathcal S$ is not a block, so some translate $\mathcal S'=g\mathcal S$ meets
+$\mathcal S$ without being equal to it, and $\mathcal S'$ is the support of $grg^{-1}$. If
+$\mathcal S$ and $\mathcal S'$ share two lines, the previous paragraph applies to $r$ and $grg^{-1}$.
+If they share one line $E$, it applies to $grg^{-1}$ and $r\,grg^{-1}r^{-1}$, whose supports are
+$\mathcal S'$ and $r\mathcal S'$, which share the two lines of $\mathcal S'\setminus\{E\}$. In
+both cases $t\le4$.
+\end{proof}
+
+\begin{lemma}\label{lem:eh-real}
+There is no orthonormal basis of $V$ in which all symplectic reflections of $G$ have real matrices.
+\end{lemma}
+
+\begin{proof}
+Otherwise the coordinatewise complex conjugation $C$ commutes with $G$. Then $JC$ is complex linear
+and commutes with $G$, so $JC=\lambda$ by Schur's lemma, and $J^2=\lambda C\lambda C=|\lambda|^2$,
+which is not $-1$.
+\end{proof}
+
+\begin{theorem}[{\cite[Theorem~3.6]{cohen1980finite}}]\label{thm:eh-system}
+Every system of imprimitivity of $G$ with the least number of members is $\{W,JW\}$ for a
+Lagrangian subspace $W$. If $G$ has rank at least two, then $W$ is a plane and $G$ has rank
+two.\footnote{Lean: \lean{SymplecticReflectionGroup.exists_eq_pair},
+\lean{SymplecticReflectionGroup.finrank_le_four}.}
+\end{theorem}
+
+\begin{proof}
+Suppose $t\ge3$. By Lemma~\ref{lem:eh-planes} the members are lines. By
+Lemma~\ref{lem:eh-lines}\,(1) and~(4) and the list of possible permutations, every symplectic
+reflection of $G$ permutes three lines cyclically and fixes the others pointwise, and $t\le4$ by
+Lemma~\ref{lem:eh-lines}\,(5). Three lines span a space of odd dimension, which is not
+quaternionic, so $t=4$. Let $r$ permute $W_a,W_b,W_c$ cyclically and fix $W_d$ pointwise. Choose a
+unit vector $x_a\in W_a$ and put $x_b=rx_a$, $x_c=rx_b$; then $rx_c=\lambda x_a$ with $|\lambda|=1$.
+Let $x_d\in W_d$ be a unit vector. Since $r$ fixes $x_d$ and preserves the bilinear form
+$\omega_J$,
+\[
+  \omega_J(x_a,x_d)=\omega_J(x_b,x_d)=\omega_J(x_c,x_d)=\lambda\,\omega_J(x_a,x_d).
+\]
+This common value $\mu$ is nonzero, since otherwise $Jx_d$ would be orthogonal to all four lines.
+So $\lambda=1$, and in the same way $w=\omega_J(x_a,x_b)=\omega_J(x_b,x_c)=\omega_J(x_c,x_a)$. If
+$w=0$, then $Jx_a$ would lie in $W_d$ and $W_a+W_d$ would be quaternionic; so $w\ne0$. Multiplying
+$x_d$ by a unit scalar we may assume $\mu\in\RR w$. As $\omega_J$ is alternating, all values
+$\omega_J(x_h,x_l)$ with $h\ne l$ are then nonzero real multiples of $w$.
+
+Now let $q$ be any symplectic reflection of $G$. It fixes one of the vectors, say $x_l$, and maps
+each $x_h$ to $c_hx_{\pi(h)}$ with $|c_h|=1$, where $\pi$ is a permutation of $\{a,b,c,d\}$ fixing
+$l$. For $h\ne l$, invariance of $\omega_J$ gives $c_h\,\omega_J(x_{\pi(h)},x_l)=\omega_J(x_h,x_l)$,
+so $c_h$ is real and $c_h=\pm1$. Thus all symplectic reflections of $G$ have real matrices in the
+orthonormal basis $x_a,x_b,x_c,x_d$, contradicting Lemma~\ref{lem:eh-real}.
+
+So $t=2$, and $\W=\{W,JW\}$ as shown at the beginning of this section. By
+Lemma~\ref{lem:eh-systems}\,(3), $\dim W\le2$, and $\dim W=1$ means rank one.
+\end{proof}
+
+Cohen's proof treats reflections acting on lines as $(1\,2)$ and $(1\,2)(3\,4)$ by a case analysis.
+For $r=(1\,2)(3\,4)$ he asserts the existence of a reflection acting as $(1\,3)(h\,l)$, which
+primitivity of the permutation group does not provide: it gives a conjugate of $r$ moving $1$, but
+for instance $(1\,5)(3\,6)$ is not reduced to the cases treated. Lemma~\ref{lem:eh-lines}\,(3) and~(4)
+replace this case analysis.
+
+\section{The groups \texorpdfstring{$E(H)$}{E(H)}}\label{sec:eh-groups}
+
+From now on $V$ has rank two and $W$ is a Lagrangian plane. Let $u_1,u_2$ be an orthonormal basis of
+$W$, and let $s\in\U(V,J)$ be the map with
+\[
+  s(u_1)=Ju_2,\qquad s(u_2)=-Ju_1 .
+\]
+It is an involution interchanging $W$ and $JW$, and a symplectic reflection: its fixed space
+$\{x+sx:x\in W\}$ has dimension two.
+
+\begin{definition}[{\cite[\S3]{cohen1980finite}}]\label{def:EH}
+For a finite group $H$ of unitary maps of $W$, let $E(H)$ be the group generated by $H_\HH$ and
+$s$.
+\end{definition}
+
+The structure of a group $G$ with system $\{W,JW\}$ is controlled by the following lemma. Let $G_1$
+be the stabilizer of $W$, of index two in $G$, and $H=\{g|_W:g\in G_1\}$.
+
+\begin{lemma}[{\cite[proof of Lemma~3.3]{cohen1980finite}, \cite[Lemma~2.1, (2.9)]{waldron2026imprimitive}}]
+\label{lem:eh-structure}
+\leavevmode
+\begin{enumerate}
+\item A symplectic reflection $r\in G_1$ restricts to a reflection of $W$: the image of $1-r$ is
+  $(1-r)W\oplus J(1-r)W$.
+\item Every symplectic reflection of $G$ interchanging $W$ and $JW$ has order two. Two involutions
+  in $\U(V,J)$ interchanging $W$ and $JW$ agree on $W$ up to a scalar.
+\item Let $s'\in\U(V,J)$ be an involution interchanging $W$ and $JW$, and let $g\in\U(V,J)$ map
+  $W$ to itself, with restriction $h$. Then $s'g^{-1}s'g$ is the scalar $\det h$ on $W$. In
+  particular $H$ contains the scalar $\det h$ for every $h\in H$.
+\item $H$ acts irreducibly and primitively on $W$.
+\item $G=E(H)$ for a suitable orthonormal basis $u_1,u_2$ of $W$, and $H$ is generated by its
+  reflections and its scalars.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) $W$ and $JW$ are $r$-invariant, and the image of $1-r$ is quaternionic of dimension two.
+
+(2) Let $r(W)=JW$. For $x\in W$ the vector $c=r^2x-x$ lies in $W$ and in the image $L$ of $1-r$.
+If $c\ne0$, then $L=\CC c\oplus\CC Jc$, and a nonzero $y\in W$ orthogonal to $c$ is orthogonal to
+$Jc\in JW$ as well, so $y\perp L$ and $ry=y$, which is impossible since $r(W)=JW$. So $r^2=1$ on
+$W$, hence on $JW$ and on $V$. For an involution $r\in\U(V,J)$ interchanging $W$ and $JW$, the form
+$\beta_r(x,y)=\omega_J(rx,y)$ on $W$ is bilinear and nondegenerate, since $J(rx)$ runs through $W$.
+It is alternating: $\omega_J(rx,x)=\omega_J(r^2x,rx)=-\omega_J(rx,x)$. Two such forms on the plane
+$W$ are proportional, $\beta_{r'}=c\beta_r$. Then $z=r'x-c\,rx\in JW$ satisfies $\omega_J(z,y)=0$ for
+all $y\in W$, and $Jz\in W$ gives $z=0$; so $r'=c\,r$ on $W$.
+
+(3) The form $\beta_{s'}$ is alternating on the plane $W$, so $\beta_{s'}(hx,hy)=\det h\cdot
+\beta_{s'}(x,y)$. Since $g$ preserves $\omega_J$, the vector $z=g^{-1}s'g\,x-\det h\cdot s'x\in JW$
+satisfies $\omega_J(z,y)=0$ for all $y\in W$. As $Jz\in W$, this gives $z=0$. So
+$g^{-1}s'g=\det h\cdot s'$ on $W$, and with $s'^2=1$ the claim follows. If $g\in G_1$, a
+symplectic reflection $s'\in G\setminus G_1$, which exists because $G$ is generated by symplectic
+reflections, is an involution by~(2), and $s'g^{-1}s'g\in G_1$ restricts to $\det h$.
+
+(4) If $G_1$ mapped a line $\ell\subset W$ to $\ell$ or to its orthogonal complement $\ell'$ in $W$,
+then $\ell+J\ell$ and $\ell'+J\ell'$ would form a system of imprimitivity with quaternionic members:
+$G_1$ permutes them, and a reflection interchanging $W$ and $JW$ maps $\ell$ to $J\ell'$, since
+$\ci{J(s'x)}x=0$ for the alternating form of~(2). This contradicts primitivity.
+
+(5) Fix a symplectic reflection $s'\in G\setminus G_1$, and let $S\le G_1$ be the subgroup
+generated by the symplectic reflections in $G_1$ and the elements acting on $W$ as scalars. By~(2),
+every symplectic reflection outside $G_1$ lies in $s'S$, and conjugation by $s'$ maps $S$ to itself.
+So $S\cup s'S$ is a group containing all symplectic reflections of $G$; hence $G=S\cup s'S$,
+$G_1=S$, and $H$ is generated by reflections and scalars by~(1). By~(2), $s'$ acts on $W$ as a
+multiple of $s$. Replacing $u_1,u_2$ by $cu_1,cu_2$ multiplies $s$ by $\bar c^{\,2}$ on $W$, so
+for suitable $c$ we get $s'=s$ on $W$, hence on $V$. An element of $G_1$ commutes with $J$ and is
+determined by its restriction to $W$, so $G_1=H_\HH$ and $G=H_\HH\cup sH_\HH=E(H)$.
+\end{proof}
+
+By Lemma~\ref{lem:eh-structure}\,(4), $H$ is a finite primitive subgroup of $\U(W)$. Let $S$ be
+the group of all unitary scalars of $W$. By \cite[Theorem~5.14, Theorem~6.1]{lehrer2009unitary},
+there are an orthonormal basis $f_1,f_2$ of $W$ and $t\in\{3,4,5\}$ such that $HS=M_t$, where $M_t$
+is generated by $S$ and the two reflections $r_1,r_2$ with eigenvalue $\zeta_t=e^{2\pi i/t}$ and
+roots $f_1$ and $\sqrt c\,f_1+\sqrt{1-c}\,f_2$, for $c=1/3$, $1/2$, $(5+\sqrt5)/10$
+respectively.\footnote{Lean: \lean{UnitaryGroup.primitive_rankTwo_of_pole}.} Thus $M_t=S\cdot B$
+for the binary tetrahedral, octahedral or icosahedral group $B\subset\mathrm{SU}(W)$, and $M_t/S$ is
+the rotation group $A_4$, $S_4$ or $A_5$ of a tetrahedron, an octahedron or an icosahedron. The
+group $M_4$ permutes the six lines of $W$ that correspond to the vertices of the octahedron; let
+$\chi$ be the sign of this permutation.
+
+\begin{definition}[{\cite[Lemma~3.3]{cohen1980finite}}]\label{def:cohen-H}
+For $t\in\{3,4,5\}$, $d\ge1$ and a character $\chi$ that is trivial or, for $t=4$, the sign of the
+permutation of the vertex lines, let
+\[
+  H(t,d,\chi)=\{x\in M_t:\det(x)^d=\chi(x)\}.
+\]
+\end{definition}
+
+The scalars in $H(t,d,\chi)$ are the $2d$-th roots of unity. In Cohen's notation, with $m=2d$,
+$H(3,d,1)$, $H(4,d,1)$, $H(5,d,1)$ are $\mu_mT$, $\mu_mO$, $\mu_mI$, and $H(4,d,\mathrm{sgn})$ is
+$(\mu_{2m}\mid\mu_m;O\mid T)$.
+
+\begin{proposition}[{\cite[Lemma~3.3]{cohen1980finite}}]\label{prop:cohen-H}
+Let $H$ be a finite primitive subgroup of $\U(W)$, generated by reflections and scalars, which
+contains $\det h$ for every $h\in H$. Then $H=H(t,d,\chi)$ in a suitable orthonormal basis, where
+$2d$ is the number of scalars in $H$, and
+\[
+  t=3,\ 3\mid d;\quad t=4,\ \chi=1,\ 2\mid d;\quad t=4,\ \chi=\mathrm{sgn},\ 4\nmid d;\quad
+  t=5,\ 2\mid d\text{ or }3\mid d\text{ or }5\mid d.
+\]
+Conversely, for these parameters $H(t,d,\chi)$ has these properties.\footnote{Lean:
+\lean{SymplecticReflectionGroup.exists_eq_cohenH}.}
+\end{proposition}
+
+\begin{proof}
+Let $M=HS=M_t$. Choose $g\in H$ whose image in $M/S$ has order two; then $g=\lambda g_0$ with
+$\lambda\in S$ and $g_0^2=-1$. So $g^2=-\lambda^2$ and $\det g=\lambda^2$ both lie in $H$, and
+$-1\in H$. The scalars of $H$ thus form the group $\mu_{2d}$ of $2d$-th roots of unity for some
+$d\ge1$. For $h\in H$ the scalar $\det h$ lies in $H$, so $\det(h)^d=\pm1$. Hence
+$\varepsilon(\lambda h)=\det(h)^d$, for $\lambda\in S$ and $h\in H$, is a well-defined homomorphism
+$M\to\{\pm1\}$, trivial on $S$, and
+\[
+  H=\{x\in M:\det(x)^d=\varepsilon(x)\},
+\]
+since for $x=\lambda h$ the condition says $\lambda^{2d}=1$, that is, $\lambda\in H$. Of the groups
+$M/S=A_4$, $S_4$, $A_5$ only $S_4$ has a nontrivial homomorphism to $\{\pm1\}$, the sign. On $S_4$ the
+sign equals $\chi$: both are $-1$ on the rotations by $\pi/2$ about the vertex axes, which are the
+elements of order four and generate $S_4$. So $\varepsilon=\chi$ and $H=H(t,d,\chi)$.
+
+It remains to determine for which parameters $H=H(t,d,\chi)$ is generated by reflections and
+scalars; the other properties hold for all parameters, since $HS=M$ and $\det(h)^d=\chi(h)=\pm1$
+puts $\det h$ into $\mu_{2d}\subseteq H$. Because $HS=M$ and $H\cap S=\mu_{2d}$, the group $H$ is
+generated by reflections and scalars if and only if the images in $M/S$ of the reflections of $H$
+generate $M/S$. Let $g$ be an element of the binary group with eigenvalues $\theta^{\pm1}$. The
+element $\lambda g$ of $M$ is a reflection exactly for $\lambda=\theta^{\pm1}$, with nontrivial
+eigenvalue, and determinant, $\zeta=\theta^{\pm2}$; the image of $g$ in $M/S$ is a rotation whose
+order $k$ is the order of $\theta^2$. So over every rotation $\rho\ne1$ of order $k$ lie two
+reflections, with determinants $\zeta^{\pm1}$ for a primitive $k$-th root of unity $\zeta$, and they
+belong to $H$ if and only if $\zeta^d=\chi(\rho)$.
+\begin{itemize}
+\item $t=3$, $M/S=A_4$: the rotations of order two generate the Klein four group, those of order
+  three generate $A_4$. Reflections of order three lie in $H$ if and only if $3\mid d$.
+\item $t=4$, $\chi=1$, $M/S=S_4$: the transpositions generate $S_4$, the elements of order three
+  only $A_4$, and reflections of order $k$ lie in $H$ if and only if $k\mid d$. So the condition is
+  $2\mid d$.
+\item $t=4$, $\chi=\mathrm{sgn}$: reflections over transpositions lie in $H$ if and only if
+  $(-1)^d=-1$, over $4$-cycles if and only if $(\pm i)^d=-1$, and over even permutations, which
+  generate only $A_4$, if and only if the condition holds for $\chi=1$. So $H$ is generated by
+  reflections and scalars if and only if $d$ is odd or $d\equiv2\pmod4$, that is, $4\nmid d$.
+\item $t=5$, $M/S=A_5$ is simple, and the reflections of any one order generate. Reflections of
+  orders $2$, $3$, $5$ exist, so the condition is $2\mid d$, $3\mid d$ or $5\mid d$.\qedhere
+\end{itemize}
+\end{proof}
+
+Since $H/\mu_{2d}\cong M_t/S$, the group $H(t,d,\chi)$ has order $24d$, $48d$ or $120d$ for $t=3,4,5$.
+For $d=1$ and $\chi=\mathrm{sgn}$ it is the Shephard--Todd group $G_{12}$, of order $48$; for $d=2$
+and $\chi=1$ the groups $H(4,2,1)$ and $H(5,2,1)$, of orders $96$ and $240$, are $G_{13}$ and
+$G_{22}$.
+
+\begin{theorem}[{\cite[Lemma~3.2, Theorem~3.6]{cohen1980finite}, \cite[Theorem~2.1, Lemma~2.4]{waldron2026imprimitive}}]
+\label{thm:eh}
+Let $G$ be a proper symplectically irreducible symplectic reflection group of rank $n\ge2$ which is
+imprimitive over $\CC$. Then $G$ is primitive if and only if $n=2$ and
+\[
+  G=E(H(t,d,\chi))
+\]
+for a Lagrangian plane $W$, orthonormal bases $f_1,f_2$ and $u_1,u_2$ of $W$, and parameters as in
+Proposition~\ref{prop:cohen-H} other than $d=1$, and $d=2$ with $\chi=1$. For all these
+parameters, $E(H)$ is a symplectic reflection group which acts irreducibly on $V$, consists of the
+maps $h_\HH$ and $h_\HH s$ for $h\in H$, and has order $2|H|$.\footnote{Lean:
+\lean{SymplecticReflectionGroup.classification_complexImprimitive}.}
+\end{theorem}
+
+\begin{proof}
+If $G$ is primitive, Theorem~\ref{thm:eh-system} gives $n=2$ and the system $\{W,JW\}$, and
+Lemma~\ref{lem:eh-structure} and Proposition~\ref{prop:cohen-H} give $G=E(H(t,d,\chi))$. The
+excluded parameters give $H=G_{12}$ ($d=1$), $H=\mu_4O=G_{13}$ and $H=\mu_4I=G_{22}$ ($d=2$,
+$\chi=1$). For them $\det(h)^2=1$ for all $h\in H$, so by Lemma~\ref{lem:eh-structure}\,(3) every
+element of $E(H)$ commutes or anticommutes with $s$. The eigenspaces of $s$ for $\pm1$ are then
+quaternionic planes forming a system of imprimitivity, so $E(H)$ is imprimitive.
+
+Conversely, let the parameters be as stated, and put $H=H(t,d,\chi)$. By
+Lemma~\ref{lem:eh-structure}\,(3), applied to $s$ and $h_\HH^{-1}$, we have
+$sh_\HH s=(\det h)^{-1}_\HH h_\HH$ for $h\in H$, and $(\det h)^{-1}\in H$ by
+Proposition~\ref{prop:cohen-H}. So $E(H)=H_\HH\cup H_\HH s$, and $|E(H)|=2|H|$ because $H_\HH$
+maps $W$ to itself and $H_\HH s$ maps $W$ to $JW$. The group $E(H)$ is generated by symplectic
+reflections: the reflections of $H$ extend to symplectic reflections, and for a scalar
+$\lambda\in H$ the map $\lambda_\HH s$ is an involution, as $s\lambda_\HH s=\lambda^{-1}_\HH$,
+interchanging $W$ and $JW$; like $s$ it is a symplectic reflection, and
+$\lambda_\HH=(\lambda_\HH s)s$. As $H$ is generated by reflections and scalars, this suffices.
+
+For $d\ge2$ the group $H$ contains the non-real scalar $\zeta_{2d}=e^{\pi i/d}$, which acts on $W$
+as $\zeta_{2d}$ and on $JW$ as $\bar\zeta_{2d}$. So an $E(H)$-invariant subspace is the sum of its
+intersections with $W$ and $JW$; since $H$ is irreducible and $s$ interchanges $W$ and $JW$, $E(H)$
+acts irreducibly. Finally,
+some $x\in H$ has a non-real scalar square: $\zeta_{2d}$ itself if $d\ge3$, and for $d=2$, where
+$\chi=\mathrm{sgn}$, the element $x=r_1^2r_2$ of $M_4$. It has trace zero and determinant $-i$, so
+$x^2=i$, and it lies in $H$ because $\det(x)^2=-1=\chi(x)$. If $E(H)$ permuted two quaternionic lines, $x_\HH^2$ would
+map each to itself, and as its eigenspaces are $W$ and $JW$, the lines would be $\HH w_1$, $\HH w_2$
+with orthogonal $w_1,w_2\in W$. Then $H$ would permute $\CC w_1,\CC w_2$, contradicting primitivity
+of $H$.
+\end{proof}
+
+Cohen's Lemma~3.2 asserts that $E(H)$ is primitive for all groups of his list. The proof assumes
+that the projections onto $W$ of the members of a system of imprimitivity are lines, while they can
+be all of $W$. Waldron found that $E(G_{12})$, $E(G_{13})$ and $E(G_{22})$ are imprimitive
+\cite[Lemma~2.4]{waldron2026imprimitive}.

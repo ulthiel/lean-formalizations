@@ -1,0 +1,198 @@
+\chapter{Quaternionic linear algebra}\label{ch:quaternionic}
+
+A symplectic reflection group acts on a complex vector space that carries two structures at once:
+a positive definite hermitian form and a symplectic form compatible with it. Together they make the
+space a module over the quaternions. This chapter sets up this dictionary. Everything here is
+standard; we fix conventions, since the rest of the book computes in them.
+
+\section{Quaternions}\label{sec:quaternions}
+
+We write $\HH=\CC\oplus\CC j$ for the quaternions, with $j^2=-1$ and $jz=\bar zj$ for $z\in\CC$,
+and $k=ij$. For $q=a+bi+cj+dk$ with real $a,b,c,d$ let $\bar q=a-bi-cj-dk$, $\Re q=a$ and
+$|q|^2=q\bar q=a^2+b^2+c^2+d^2$. Conjugation is an anti-automorphism, $|qr|=|q||r|$, and every
+quaternion satisfies
+\begin{equation}\label{eq:quadratic}
+  q^2-2\Re(q)\,q+|q|^2=0
+\end{equation}
+\cite[Proposition~5.1]{lehrer2009unitary}. The real inner product $\Re(q\bar r)$ makes $\HH$ a
+Euclidean space $\RR^4$ with orthonormal basis $1,i,j,k$. A quaternion is \emph{pure} if its real
+part is zero; the pure quaternions form the orthogonal complement $\RR^3$ of $\RR$.
+
+We use the following facts from \cite[Chapter~5]{lehrer2009unitary}.
+\begin{enumerate}[label=(\alph*)]
+\item Two nonzero quaternions are conjugate by a unit quaternion if and only if they have the same
+  norm and the same real part \cite[Proposition~5.3]{lehrer2009unitary}. In particular every unit
+  quaternion is conjugate to a complex number of absolute value one.
+\item The map sending a unit quaternion $q$ to the rotation $x\mapsto qx\bar q$ of the pure
+  quaternions is a surjective homomorphism from the group $S^3$ of unit quaternions onto $\SO(3)$
+  with kernel $\{\pm1\}$ \cite[Proposition~5.4]{lehrer2009unitary}. So every rotation of the pure
+  quaternions is a conjugation.
+\item If $q$ is not real, the quaternions commuting with $q$ form the subalgebra $\RR[q]$, which is
+  isomorphic to $\CC$.
+\end{enumerate}
+By (a) and \eqref{eq:quadratic} the order of a unit quaternion $x$ is determined by $c=2\Re x$:
+$x=\pm1$ if $c=\pm2$, and otherwise $x$ is conjugate to $e^{\pm i\theta}$ with $2\cos\theta=c$. For
+example $x$ has order four if and only if $c=0$, and order three or six if and only if $c=\mp1$.
+
+\section{Quaternionic structures}\label{sec:qstructures}
+
+Throughout, $V$ is a finite-dimensional complex vector space with a positive definite hermitian
+form $\ci xy$, conjugate-linear in $x$ and linear in $y$.
+
+\begin{definition}\label{def:qstructure}
+A \emph{quaternionic structure} on $V$ is a conjugate-linear map $J\colon V\to V$ with
+\[
+  J^2=-1\qquad\text{and}\qquad \ci{Jx}{Jy}=\ci yx\quad\text{for all }x,y\in V.
+\]
+Its \emph{symplectic form} is $\omega_J(x,y)=\ci{Jx}y$.
+\end{definition}
+
+The form $\omega_J$ is complex bilinear, since both $J$ and the first argument of $\ci{}{}$ are
+conjugate-linear. It is alternating: the second axiom for $x$ and $Jx$ gives
+$\ci{Jx}{-x}=\ci{Jx}{x}$, so $\omega_J(x,x)=0$. It is nondegenerate, since
+$\omega_J(-Jx,x)=\ci xx$.
+
+A quaternion $q=z+wj$ with $z,w\in\CC$ acts on $V$ by
+\[
+  q\cdot v=zv+wJv.
+\]
+The relations $J^2=-1$ and $Jz=\bar zJ$ are the relations $j^2=-1$ and $jz=\bar zj$, so this makes
+$V$ a left $\HH$-module, and $|q\cdot v|=|q|\,|v|$. A complex linear map is $\HH$-linear if and only
+if it commutes with $J$. A complex subspace is an $\HH$-submodule if and only if it is $J$-stable;
+we call such subspaces \emph{quaternionic}. A nonzero quaternionic subspace contains $v$ and $Jv$,
+which are orthogonal, since $\ci v{Jv}=\overline{\omega_J(v,v)}=0$. So the complex dimension of a
+quaternionic subspace is even, and
+the \emph{rank} of $V$ is $n=\frac12\dim_\CC V$, its dimension over $\HH$.
+
+\begin{proposition}\label{prop:unitary-symplectic}
+A unitary map $g$ of $V$ commutes with $J$ if and only if it preserves $\omega_J$.
+\end{proposition}
+
+\begin{proof}
+$\omega_J(gx,gy)=\ci{Jgx}{gy}$ and $\omega_J(x,y)=\ci{Jx}y=\ci{gJx}{gy}$. These agree for all
+$x,y$ if and only if $Jg=gJ$.
+\end{proof}
+
+The unitary maps commuting with $J$ form the compact symplectic group of $(V,J)$; we denote it by
+$\U(V,J)$.
+
+\section{The quaternionic inner product and frames}\label{sec:frames}
+
+\begin{definition}\label{def:qinner}
+The \emph{quaternionic inner product} of $a,v\in V$ is
+\[
+  \qi av=\ci av+\ci{Ja}v\,j\in\HH.
+\]
+\end{definition}
+
+It is the hermitian form of $V$ as a left $\HH$-module \cite[\S1]{cohen1980finite}:
+\begin{gather*}
+  \qi a{q\cdot v}=q\,\qi av,\qquad \qi{q\cdot a}v=\qi av\,\bar q,\qquad
+  \qi va=\overline{\qi av},\qquad \qi aa=|a|^2,\\
+  |\qi av|^2=|\ci av|^2+|\ci{Ja}v|^2,
+\end{gather*}
+and $\U(V,J)$ consists of the $\HH$-linear maps preserving it: the maps in $\U(V,J)$ preserve
+both components, and an $\HH$-linear map preserving $\qi av$ preserves its complex part $\ci av$. So $\U(V,J)$ is the unitary group of $V$ as a quaternionic hermitian space. For a
+unit vector $a$ the orthogonal projection onto the
+quaternionic line $\HH a=\CC a\oplus\CC Ja$ is
+\[
+  P_a(v)=\qi av\cdot a=\ci av\,a+\ci{Ja}v\,Ja .
+\]
+For unit vectors $a,b$ we call $|\qi ab|^2\in[0,1]$ the \emph{angle} of $a$ and $b$; it depends
+only on the lines $\HH a$ and $\HH b$. This is the quaternionic analogue of the angle $|(a,b)|^2$
+of two lines in $\CC^n$ used by Lehrer and Taylor.
+
+A \emph{quaternionic frame} is a family $e_1,\dots,e_n$ such that the vectors $e_i$ and $Je_i$
+together form an orthonormal basis of $V$; equivalently, $\qi{e_i}{e_l}=\delta_{il}$ and the
+$e_i$ span $V$ over $\HH$. Gram--Schmidt over $\HH$ shows that frames exist, and that every
+orthonormal family over $\HH$ extends to a frame. Every vector is
+\[
+  v=\sum_i q_i\cdot e_i,\qquad q_i=\qi{e_i}v,
+\]
+and $\qi av=\sum_i q_i\bar p_i$ if $a$ has the coordinates $p_i$. An $\HH$-linear map $g$ is
+determined by the matrix $M\in\HH^{n\times n}$ with $g(e_i)=\sum_l M_{il}\cdot e_l$. Since scalars
+act on the left, $g$ acts on coordinate row vectors from the right: the coordinates of $g(v)$ are
+$qM$. The map $g$ is unitary if and only if $MM^*=1$, where $M^*=\bar M^{t}$.
+
+\begin{example}[The standard space]\label{ex:standard}
+On $\CC^{2n}=\CC^n\oplus\CC^n$ with the standard hermitian form let
+\[
+  J(x,y)=(-\bar y,\bar x).
+\]
+This is a quaternionic structure, the \emph{standard} one. The vectors $e_i=(\delta_i,0)$ form a
+quaternionic frame with $Je_i=(0,\delta_i)$, and the vector $(x,y)$ has the quaternionic
+coordinates $q_i=x_i+y_ij$. The symplectic form is $\omega_J(u,v)=u^t\Omega v$ with
+$\Omega=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$, so $\U(\CC^{2n},J)$ is the
+group $\U(2n)\cap\Sp(2n,\CC)$. An $\HH$-linear map with quaternionic matrix $M=Z+Wj$, where
+$Z,W\in\CC^{n\times n}$, has the complex matrix
+\[
+  \begin{pmatrix} Z^t & -\bar W^t\\ W^t & \bar Z^t\end{pmatrix}
+\]
+in the basis $e_1,\dots,e_n,Je_1,\dots,Je_n$. Every space $(V,J)$ of rank $n$ is isomorphic to the
+standard space by a unitary map carrying $J$ to the standard structure: send a frame to the
+standard frame.
+\end{example}
+
+\begin{example}[Rank one]\label{ex:rankone}
+Let $V$ have rank one and let $u$ be a unit vector. Every vector is $q\cdot u$, and a map
+$g\in\U(V,J)$ is determined by $g(u)=\lambda\cdot u$ with $|\lambda|=1$. Then
+$g(q\cdot u)=(q\lambda)\cdot u$: in the coordinate $q$, $g$ is the right multiplication by
+$\lambda$. Since $(gh)(u)=g(\lambda_h u)=\lambda_h\lambda_g u$, the map $g\mapsto\lambda_g$ is an
+anti-isomorphism from $\U(V,J)$ onto $S^3$.
+\end{example}
+
+\section{Symplectic forms and quaternionic structures}\label{sec:symplectic-forms}
+
+A finite group generated by symplectic reflections preserves a symplectic form and, after
+averaging, a hermitian form, but the two need not be related as in
+Definition~\ref{def:qstructure}. The next proposition shows that they can be made so. This is the
+reason why the classification of the finite symplectic reflection groups is the classification
+of the finite quaternionic reflection groups.
+
+\begin{proposition}[{\cite[Proposition~1.4]{cohen1980finite}}]\label{prop:cohen14}
+Let $\omega$ be a nondegenerate alternating bilinear form on $V$, and let $S$ be a set of unitary
+maps preserving $\omega$. Then there are a quaternionic structure $J$ and an invertible linear map
+$T$, both commuting with every element of $S$, such that $\omega(x,y)=\omega_J(Tx,Ty)$ for all
+$x,y$.
+\end{proposition}
+
+So $T$ is a symplectic isomorphism from $(V,\omega)$ to $(V,\omega_J)$ which commutes with $S$.
+Cohen assumes that $S$ is a finite irreducible group; neither assumption is needed.\footnote{Lean:
+\lean{QuaternionicStructure.exists_of_isAlt}.}
+
+\begin{proof}
+Let $A$ be the conjugate-linear map with $\ci{Ax}y=\omega(x,y)$. Since $\omega$ is alternating,
+$\ci{Ax}y=-\ci{Ay}x$. The complex linear map $P=-A^2$ satisfies
+\[
+  \ci{Px}y=-\omega(Ax,y)=\omega(y,Ax)=\ci{Ay}{Ax}.
+\]
+So $P$ is self-adjoint and $\ci{Px}x=|Ax|^2$, which is positive for $x\ne0$ because $\omega$ is
+nondegenerate. Since $PA=AP$ and $A$ is conjugate-linear, $A$ maps each eigenspace of $P$, whose
+eigenvalue is real, into itself; hence $A$ commutes with every real function of $P$. Put
+\[
+  J=AP^{-1/2},\qquad T=P^{1/4}.
+\]
+Then $J^2=A^2P^{-1}=-1$, and with $\ci{Au}{Av}=\ci{Pv}u$,
+\[
+  \ci{Jx}{Jy}=\ci{P\cdot P^{-1/2}y}{P^{-1/2}x}=\ci yx .
+\]
+Moreover $\omega_J(Tx,Ty)=\ci{AP^{-1/4}x}{P^{1/4}y}=\ci{Ax}y=\omega(x,y)$, using that $P^{1/4}$ is
+self-adjoint and commutes with $A$. Finally, an element $g\in S$ satisfies
+$\ci{Agx}{gy}=\omega(gx,gy)=\omega(x,y)=\ci{Ax}y=\ci{gAx}{gy}$, so $gA=Ag$. Hence $g$ commutes with
+$P$, with all real functions of $P$, and with $J$ and $T$.
+\end{proof}
+
+\section{Cohen's conventions}\label{sec:cohen-conventions}
+
+Cohen writes vectors of $\HH^n$ with scalars on the right, uses the form
+$(x\mid y)=\sum_i\bar x_iy_i$, and writes the reflection with root $a$, $(a\mid a)=1$, and
+eigenvalue $\xi$ as $s_{a,\xi}(x)=x-a(1-\xi)(a\mid x)$ \cite[1.5]{cohen1980finite}. Let $c$ be the
+map conjugating every coordinate. It turns right scalars into left scalars,
+$c(x\lambda)=\bar\lambda\, c(x)$, and $\qi{c(x)}{c(y)}=\overline{(x\mid y)}$ for the coordinate form
+$\qi pq=\sum_iq_i\bar p_i$ of Section~\ref{sec:frames}. Applying $c$ to $s_{a,\xi}(x)$ gives
+\[
+  c(s_{a,\xi}(x))=c(x)-\qi{c(a)}{c(x)}(1-\bar\xi)\cdot c(a).
+\]
+This is the reflection with root $c(a)$ and eigenvalue $\bar\xi$ in the sense of
+Section~\ref{sec:reflections}. So conjugating all coordinates carries Cohen's root vectors,
+reflections and groups to ours; for reflections of order two, $\bar\xi=\xi=-1$.

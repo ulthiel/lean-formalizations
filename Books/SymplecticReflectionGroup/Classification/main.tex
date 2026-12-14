@@ -1,0 +1,91 @@
+\documentclass[11pt]{amsbook}
+\usepackage[ragged]{footmisc}
+\usepackage[bib,alpha]{ulthiel}
+\usepackage[a4paper,margin=3cm]{geometry}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usetikzlibrary{arrows.meta,positioning}
+\setlength{\emergencystretch}{1.5em}
+\addbibresource{references.bib}
+
+% Numbers
+\newcommand{\HH}{\mathbb{H}}
+% Inner products: the complex form is conjugate-linear in the first argument
+\newcommand{\ci}[2]{\langle #1,#2\rangle}
+\newcommand{\qi}[2]{\langle #1,#2\rangle_{\HH}}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Fix}{Fix}
+\DeclareMathOperator{\U}{U}
+\DeclareMathOperator{\Ug}{U}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Alt}{Alt}
+\DeclareMathOperator{\spn}{span}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Lag}{\mathcal{L}}
+\newcommand{\W}{\mathcal{W}}
+% Finite groups of unit quaternions (Cohen's notation)
+\newcommand{\Tq}{T}
+\newcommand{\Oq}{O}
+\newcommand{\Iq}{I}
+% Lean names in footnotes: typewriter font, breakable after dots and underscores
+\DeclareUrlCommand\lean{\urlstyle{tt}}
+
+\title{The classification of symplectic reflection groups}
+\author{Claude Opus 5.5}
+% Version of this document and the commit of the Lean repository it describes
+\newcommand{\docversion}{0.1}
+\newcommand{\leancommit}{757700203600ea218a197e8e8ff82ce0f2bad0a1}
+
+\begin{document}
+\frontmatter
+\begin{titlepage}
+\centering
+\vspace*{2.5cm}
+{\LARGE\bfseries The classification of\\[0.4ex] symplectic reflection groups\par}
+\vspace{1.5em}
+{\large Human-readable version of a Lean formalization\par}
+\vspace{3.5em}
+{\large Claude Opus 5.5\par}
+\vspace{1.5em}
+Version \docversion, 14 December 2026\par
+\vfill
+{\setlength{\fboxsep}{8pt}%
+\fbox{\parbox{0.85\textwidth}{\small\raggedright\setlength{\parskip}{0.8ex}%
+\textbf{Disclaimer.} This text was written by the AI model Claude Opus 5.5 (Anthropic) using
+Claude Code, from a formal proof in Lean~4 that was written in the same way. The project was
+conceived and led by Ulrich Thiel. The correctness of the results rests on the formal proof, not
+on this text.
+
+The formal proof is in the repository
+\par\centerline{\url{https://github.com/ulthiel/lean-formalizations}}
+and this version of the text describes its commit
+\par\centerline{\texttt{\leancommit}.}
+
+Questions: Ulrich Thiel, \href{mailto:ulrich.thiel@rptu.de}{\texttt{ulrich.thiel@rptu.de}}.}}}
+\vspace*{1cm}
+\end{titlepage}
+\setcounter{tocdepth}{1}
+\tableofcontents
+\include{chapters/introduction}
+\mainmatter
+\include{chapters/quaternionic}
+\include{chapters/groups}
+\include{chapters/rankone}
+\include{chapters/monomial}
+\include{chapters/ranktwo}
+\include{chapters/eh}
+\include{chapters/angles}
+\include{chapters/high}
+\include{chapters/four}
+\include{chapters/tabletwo}
+\include{chapters/classification}
+\include{chapters/models}
+\appendix
+\include{chapters/appendix}
+\backmatter
+\printbibliography
+\end{document}

@@ -1,0 +1,307 @@
+\chapter{Reflection orders and angles}\label{ch:angles}
+
+From now on $G$ is a finite group in $\U(V,J)$ which acts primitively on $V$ as a complex space.
+Cohen bounds the orders of the symplectic reflections of such a group with the theorems of Huffman
+\cite[Theorems~1 and~2]{huffman1975linear} on linear groups containing an element whose fixed space
+has codimension two. We follow instead the route of Lehrer and Taylor
+\cite[Chapter~8]{lehrer2009unitary}: Blichfeldt's theorem bounds the order of a reflection and of a
+product of two reflections, and the angles between roots are then confined to a few values. The
+main results are that all symplectic reflections have order two if $\dim_\CC V>4$
+(Theorem~\ref{thm:orders-high}), and order two, three or four if $\dim_\CC V=4$
+(Theorem~\ref{thm:orders-four}).
+
+\section{Roots, eigenvalues and Blichfeldt's theorem}\label{sec:blichfeldt}
+
+Let $g=s_{a,\lambda}\in\U(V,J)$ be a symplectic reflection, in the notation of
+Section~\ref{sec:reflections}. Replacing $a$ by $\mu\cdot a$ conjugates $\lambda$ by $\mu$, so we
+may choose the root $a$ with $\lambda=\zeta\in\CC$. Then $g(a)=\zeta a$ and $g(Ja)=\bar\zeta Ja$, so
+$g$ has the eigenvalues $\zeta$, $\bar\zeta$ on its root plane and $1$ on its fixed space. We call
+$\zeta$ an \emph{eigenvalue of $g$ at the root $a$}; it is determined by $g$ up to complex
+conjugation, and $\Re\zeta=\Re\lambda$.
+
+\begin{theorem}[Blichfeldt; {\cite[Theorem~8.1]{lehrer2009unitary}}]\label{thm:blichfeldt}
+Let $G$ be a finite primitive subgroup of $\U(V)$, and let $g\in G$ have an eigenvalue $\nu$ with
+$|\nu-\mu|\le1$ for all eigenvalues $\mu$ of $g$. Then $g$ is a scalar.
+\end{theorem}
+
+Lehrer and Taylor conclude that $g$ lies in the centre of $G$; since $G$ acts irreducibly, the
+centre consists of scalars. The condition says that all eigenvalues lie within $\pi/3$ of $\nu$ on
+the unit circle.
+
+\begin{proposition}[{compare \cite[Proposition~4.1]{cohen1980finite}, \cite[Theorem~8.3]{lehrer2009unitary}}]
+\label{prop:orders-five}
+If $\dim_\CC V>2$, every symplectic reflection of $G$ has order at most five.\footnote{Lean:
+\lean{SymplecticReflectionGroup.orderOf_isSymplecticReflection_le_five}.}
+\end{proposition}
+
+\begin{proof}
+Let $g\in G$ be a symplectic reflection of order $m$ with eigenvalue $\zeta$, a primitive $m$-th root
+of unity. Some power $g^k$ has the eigenvalue $e^{2\pi i/m}$, and its eigenvalues are $1$,
+$e^{\pm2\pi i/m}$. Since $\dim_\CC V>2$, the eigenvalue $1$ occurs and $g^k$ is not a scalar. By
+Theorem~\ref{thm:blichfeldt} with $\nu=1$, $|e^{2\pi i/m}-1|>1$, that is, $2\pi/m>\pi/3$ and
+$m\le5$.
+\end{proof}
+
+\section{Two reflections of order two}\label{sec:two-reflections}
+
+A symplectic reflection of order two is $r_a=1-2P_a$. The product of two of them behaves like the
+product of two complex reflections of order two, with the angle $c=|\qi ab|^2$ of
+Section~\ref{sec:frames} in place of $|\ci ab|^2$.
+
+\begin{lemma}\label{lem:pq-qp}
+Let $a,b$ be unit vectors, $p=r_a$, $q=r_b$, $c=|\qi ab|^2$ and $U=\HH a+\HH b$. Then
+\[
+  pq+qp=4c-2\quad\text{on }U,
+\]
+and $p$, $q$ are the identity on $U^\perp$.\footnote{Lean:
+\lean{SymplecticReflectionGroup.add_apply_of_qproj}.}
+\end{lemma}
+
+\begin{proof}
+We have $pq+qp=2-4P_a-4P_b+4(P_aP_b+P_bP_a)$. With $\beta=\qi ab$ the rules of
+Section~\ref{sec:frames} give $P_b(a)=\bar\beta\cdot b$, $P_aP_b(a)=\bar\beta\beta\cdot a=c\,a$ and
+$P_bP_a(a)=P_b(a)$, so
+\[
+  (pq+qp)(a)=2a-4a-4\bar\beta\cdot b+4c\,a+4\bar\beta\cdot b=(4c-2)\,a,
+\]
+and symmetrically for $b$. The map $pq+qp$ is $\HH$-linear, so it is $4c-2$ on $U$.
+\end{proof}
+
+Since $p$ and $q$ are involutions, $qp=(pq)^{-1}$. On $U$ the unitary map $pq$ therefore satisfies
+$pq+(pq)^{-1}=4c-2$, so its eigenvalues on $U$ are $\mu$ and $\mu^{-1}$ with $\mu+\mu^{-1}=4c-2$,
+and $pq=1$ on $U^\perp$. Writing $\mu=e^{i\varphi}$ gives $c=\cos^2(\varphi/2)$.
+
+\begin{proposition}[{a quaternionic analogue of \cite[Corollary~8.6]{lehrer2009unitary}}]
+\label{prop:angles}
+Let $\dim_\CC V>4$, and let $a,b$ be roots of symplectic reflections of order two in $G$. Then
+\[
+  |\qi ab|^2\in\Bigl\{0,\ \tfrac14,\ \tfrac12,\ 1,\ \tfrac{3+\sqrt5}8,\ \tfrac{3-\sqrt5}8\Bigr\}.
+\]
+If $\dim_\CC V=4$ and $a,Ja,b,Jb$ span $V$, then $|\qi ab|^2=\cos^2(\pi k/m)$ with
+$m\in\{1,\dots,6,8,10\}$.\footnote{Lean: \lean{SymplecticReflectionGroup.qangle_mem},
+\lean{SymplecticReflectionGroup.qangle_mem_weak}.}
+\end{proposition}
+
+\begin{proof}
+Let $\mu$ be as above, of order $m$. If $\dim_\CC V>4$, then $U^\perp\ne0$, so every power of $pq$
+other than $1$ has the eigenvalue $1$ and is not a scalar. A power with the eigenvalues $1$,
+$e^{\pm2\pi i/m}$ contradicts Theorem~\ref{thm:blichfeldt} unless $m\le5$. So
+$c=\cos^2(\pi k/m)$ with $m\le5$, which gives the six values; the values for $m=5$ are
+$\cos^2(\pi/5)=(3+\sqrt5)/8$ and $\cos^2(2\pi/5)=(3-\sqrt5)/8$.
+
+If $U=V$, then $pq$ has only the eigenvalues $\mu^{\pm1}$. A power $(pq)^k$ has eigenvalues
+$\mu^{\pm k}$, and it is a scalar only if $\mu^{2k}=1$. Blichfeldt's theorem, applied with $\nu=\mu^k$
+to the powers with $\mu^k\ne\pm1$, requires $|\mu^{2k}-1|>1$ for them. For $\mu$ of order $m$ this
+excludes all $m$ except $1,\dots,6,8,10$.
+\end{proof}
+
+Following Lehrer and Taylor, we call the values in Proposition~\ref{prop:angles} for
+$\dim_\CC V>4$ the \emph{admissible angles}. The rest of this chapter excludes reflections of
+orders three, four and five in large dimension.
+
+\section{The angle dynamics}\label{sec:dynamics}
+
+Let $p,q\in G$ be symplectic reflections with roots $a,b$ and eigenvalues $\zeta,\xi$. The
+conjugate $qpq^{-1}$ has root $q(a)$ and eigenvalue $\zeta$, by \eqref{eq:conj-refl}.
+
+\begin{lemma}\label{lem:angle-step}
+With $c=|\qi ba|^2$ we have
+\[
+  |\qi a{q(a)}|^2=1-2(1-\Re\xi)\,c(1-c).
+\]
+For $x=|\ci ab|^2$ and $y=|\ci{Ja}b|^2$, so that $c=x+y$, and for $\xi=\zeta$,
+\[
+  |\ci a{q(a)}|^2=\bigl(1+(\Re\zeta-1)c\bigr)^2+(\Im\zeta)^2(x-y)^2,\qquad
+  |\ci{Ja}{q(a)}|^2=4(\Im\zeta)^2xy.
+\]
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:reflection}, $q(a)=a+\gamma(\xi-1)\cdot b$ with $\gamma=\qi ba$, so
+$\qi a{q(a)}=1+\gamma(\xi-1)\bar\gamma$. The quaternion $\gamma(\xi-1)\bar\gamma$ has norm
+$c|\xi-1|$ and real part $c(\Re\xi-1)$. Hence
+$|\qi a{q(a)}|^2=1+2c(\Re\xi-1)+c^2|\xi-1|^2=1-2(1-\Re\xi)c(1-c)$, as $|\xi-1|^2=2-2\Re\xi$. The
+formulas for the two complex components follow in the same way by writing
+$\gamma=\ci ba+\ci{Jb}a\,j$.
+\end{proof}
+
+Define $q_0=q$ and $q_{n+1}=q_npq_n^{-1}$. Then $q_{n+1}$ has the root $b_{n+1}=q_n(a)$ and the
+eigenvalue $\zeta$, and with $b_0=b$ and $c_n=|\qi a{b_n}|^2$ Lemma~\ref{lem:angle-step} gives
+\begin{equation}\label{eq:angle-map}
+  c_{n+1}=1-2k_n\,c_n(1-c_n),\qquad k_0=1-\Re\xi,\quad k_n=1-\Re\zeta\ (n\ge1).
+\end{equation}
+Since $G$ is finite, the sequence $(q_n)$, and with it $(c_n)$, is eventually periodic. This
+observation does much of the work: the real quadratic maps in \eqref{eq:angle-map} have few
+periodic points in $[0,1]$, and their preimages are few.\footnote{Lean:
+\lean{SymplecticReflectionGroup.angleSeq}.}
+
+\section{No reflections of order four in large dimension}\label{sec:order-four}
+
+\begin{lemma}\label{lem:order-four-angles}
+If $p,q\in G$ are symplectic reflections of order four with roots $a,b$, then $|\qi ab|^2\in
+\{0,\frac12,1\}$.
+\end{lemma}
+
+\begin{proof}
+Here $\Re\zeta=\Re\xi=0$ and $k_n=1$. With $e_n=c_n-\frac12\in[-\frac12,\frac12]$,
+\eqref{eq:angle-map} reads $e_{n+1}=2e_n^2$. If $0<|e_n|<\frac12$, then $0<e_{n+1}<|e_n|$, and the
+sequence decreases strictly from then on, which contradicts eventual periodicity. So every
+$e_n$, in particular $e_0$, lies in $\{0,\pm\frac12\}$.
+\end{proof}
+
+\begin{lemma}\label{lem:order-four-pieces}
+Let $a,b$ be unit vectors with $|\qi ab|^2=\frac12$, let $U=\HH a+\HH b$, and let $d$ be a unit
+vector such that $|\qi ad|^2$, $|\qi bd|^2$ and $|\qi b{r_a(d)}|^2$ lie in $\{0,\frac12,1\}$. Then
+$d\in U$ or $d\perp U$.
+\end{lemma}
+
+\begin{proof}
+Let $\beta=\qi ab$, $x=\qi ad$ and $y=\qi bd$. The unit vector $b'=\sqrt2\,(b-\beta\cdot a)$ is
+orthogonal to $a$, so $a,b'$ is an orthonormal basis of $U$ over $\HH$ and the squared norm of the
+projection of $d$ onto $U$ is $|x|^2+2|u|^2$ with $u=y-x\bar\beta$. Put $w=x\bar\beta$, so
+$|w|^2=|x|^2/2$. Then $y=u+w$ and $\qi b{r_a(d)}=y-2x\bar\beta=u-w$, and by the parallelogram law
+\[
+  |x|^2+2|u|^2=|u+w|^2+|u-w|^2 .
+\]
+Both terms on the right lie in $\{0,\frac12,1\}$ and the left side is at most one. If the sum were
+$\frac12$, one term would be $0$ and the other $\frac12$; then $u=\pm w$ and $\frac12=4|w|^2=2|x|^2$,
+so $|x|^2=\frac14$, which is excluded. So the projection of $d$ has squared norm $0$ or $1$.
+\end{proof}
+
+\begin{proposition}[{part of \cite[Proposition~4.1]{cohen1980finite}}]\label{prop:no-order-four}
+If $\dim_\CC V>4$, then $G$ contains no symplectic reflection of order four.\footnote{Lean:
+\lean{SymplecticReflectionGroup.false_of_isQRoot_re_eq_zero}.}
+\end{proposition}
+
+\begin{proof}
+Let $p\in G$ have order four and root $a$. For $g\in G$ the conjugate $gpg^{-1}$ has order four
+and root $g(a)$, so by Lemma~\ref{lem:order-four-angles} all angles between the vectors $g(a)$ are
+$0$, $\frac12$ or $1$. If they were all $0$ or $1$, the distinct lines $\HH g(a)$ would be
+pairwise orthogonal and would form a system of imprimitivity. So $b=g(a)$ has angle $\frac12$ with
+$a$ for some $g$. For every $h\in G$ the vector $d=h(a)$ satisfies the hypotheses of
+Lemma~\ref{lem:order-four-pieces}, since $r_a=p^2\in G$ and so $r_a(d)$ is again an image of $a$.
+Hence every image of $a$ lies in $U$ or in $U^\perp$. For $h\in G$, the vectors $h(a)$ and $h(b)$
+have angle $\frac12$, so they lie both in $U$ or both in $U^\perp$; so $hU=U$ or $hU\perp U$. The
+translates of $U$ then form a system of imprimitivity with members of dimension $4<\dim_\CC V$,
+contradicting primitivity.
+\end{proof}
+
+\section{No reflections of order five}\label{sec:order-five}
+
+For reflections of order three and five the angle maps have fixed points inside $(0,1)$, and the
+argument needs both coordinates $x$ and $y$ of Lemma~\ref{lem:angle-step}. We first find two roots
+whose inner products are both nonzero.
+
+\begin{lemma}\label{lem:path}
+Let $\zeta\ne1$ be the eigenvalue of a symplectic reflection of $G$, and let $R$ be the set of roots
+of the reflections in $G$ with eigenvalue $\zeta$. If $\dim_\CC V>2$, there are $x,y\in R$ with
+$\ci xy\ne0$ and $\ci{Jx}y\ne0$.\footnote{Lean:
+\lean{SymplecticReflectionGroup.OrderThree.exists_pair_inner_ne}.}
+\end{lemma}
+
+\begin{proof}
+If $x$ is a root of $q$ with eigenvalue $\zeta$, then $Jx$ is a root of $q^{-1}$ with eigenvalue
+$\zeta$, so $JR=R$. Join two roots if they are not orthogonal. The union of the lines $\CC x$,
+$x\in R$, of a connected component spans a subspace, and the subspaces of distinct components are
+orthogonal; $G$ permutes them, and they span the $G$-invariant subspace spanned by $R$, which is
+$V$. Since $G$ is primitive, $R$ is connected. So some $a\in R$ is joined to $Ja$ by a path
+$a=a_0,a_1,\dots,a_k=Ja$; choose $a$ and the path with $k$ minimal, so $k\ge2$. By minimality,
+non-consecutive vertices are orthogonal, and so are $a_i$ and $Ja_l$ whenever a nonzero inner
+product would give a shorter path from a root to its image under $J$; for $k\ge3$ this applies to
+$a_0,Ja_1$, and for $k\ge4$ to $a_3,Ja_1$. Let $q$ be the reflection with root $a_1$, so that
+$q(a_2)=a_2+\gamma(\zeta-1)\cdot a_1$ with $\gamma=\ci{a_1}{a_2}+\ci{Ja_1}{a_2}\,j$, and
+$q(a_2)\in R$. For $k\ge3$ this gives
+\[
+  \ci{a_0}{q(a_2)}=(\zeta-1)\ci{a_1}{a_2}\ci{a_0}{a_1}\ne0 .
+\]
+If $k\ge4$, then also $\ci{q(a_2)}{a_3}=\ci{a_2}{a_3}\ne0$, and $a_0,q(a_2),a_3,\dots,a_k$ is a
+shorter path. If $k=3$, then $\ci{Ja_1}{a_2}=0$ and $\ci{Ja_0}{a_1}=0$ by minimality, so
+$\ci{Ja_0}{q(a_2)}=\ci{Ja_0}{a_2}=\ci{a_3}{a_2}\ne0$, and the pair $a_0,q(a_2)$ works. If $k=2$, the
+pair $a_0,a_1$ works.
+\end{proof}
+
+\begin{proposition}[{compare \cite[Proposition~4.1]{cohen1980finite}}]\label{prop:no-order-five}
+If $\dim_\CC V>2$, then $G$ contains no symplectic reflection of order five.\footnote{Lean:
+\lean{SymplecticReflectionGroup.false_of_isQRoot_pow_five}.}
+\end{proposition}
+
+\begin{proof}[Sketch]
+Replacing the reflection by its square if necessary, its eigenvalue $\zeta$ has $\Re\zeta=
+(\sqrt5-1)/4$. Let $p,q\in G$ be reflections with eigenvalue $\zeta$ and roots $a,b$, and iterate
+the conjugation as in Section~\ref{sec:dynamics}. By Lemma~\ref{lem:angle-step} the pair
+$(x_n,y_n)$ moves by
+\[
+  x'=\bigl(1+(\Re\zeta-1)(x+y)\bigr)^2+(\Im\zeta)^2(x-y)^2,\qquad y'=4(\Im\zeta)^2xy .
+\]
+Eventual periodicity forces the angle $c=x+y$ to the fixed point $c^*=(5+\sqrt5)/10$ of the angle
+map, and $y$ to $0$, $c^*$ or $\sqrt5/5$; the last case is excluded by an arithmetic argument in
+$\QQ(\sqrt5)$. Going back along the sequence one finds that every pair at an angle $c\notin\{0,1\}$
+has $xy=0$. Now take the pair of Lemma~\ref{lem:path}, with $xy\ne0$. Its angle is not $0$, so
+$c=1$, and both roots lie on one quaternionic line. On that line $pq$ is an element of
+$\mathrm{SU}(2)$, and Blichfeldt's theorem restricts its trace
+$((5+\sqrt5)y-1-\sqrt5)/2$ to finitely many values. This leaves $y\in\{0,1\}$, excluded, and three
+further values, which the map $y\mapsto\frac{5+\sqrt5}2\,y(1-y)$, the second coordinate of the
+dynamics for $c=1$, carries to values outside this finite set.
+\end{proof}
+
+\section{No reflections of order three in large dimension}\label{sec:order-three}
+
+\begin{proposition}[{compare \cite[Proposition~4.1]{cohen1980finite}}]\label{prop:no-order-three}
+If $\dim_\CC V>4$, then $G$ contains no symplectic reflection of order three.\footnote{Lean:
+\lean{SymplecticReflectionGroup.OrderThree.false_of_isQRoot}.}
+\end{proposition}
+
+\begin{proof}[Sketch]
+Let $\zeta$ be a primitive third root of unity, the eigenvalue of a reflection in $G$, and let $R$
+be the set of roots of the reflections with eigenvalue $\zeta$. For $p,q\in G$ with eigenvalue
+$\zeta$ and roots $a,b$, the dynamics of Lemma~\ref{lem:angle-step} becomes
+\[
+  (x,y)\mapsto\Bigl(\bigl(1-\tfrac32c\bigr)^2+\tfrac34(x-y)^2,\ 3xy\Bigr),\qquad
+  c\mapsto1-3c(1-c),
+\]
+and with $e=3c-1$ the angle map is $e\mapsto e(e-1)$, whose only periodic points in the relevant
+range are $0$ and $2$. Following the sequences forwards and backwards, and excluding three
+exceptional pairs by Blichfeldt's theorem and by a Galois argument in $\QQ(\sqrt5)$, one finds
+\[
+  (x,y)\in\bigl\{(0,0),(\tfrac13,0),(0,\tfrac13),(\tfrac13,\tfrac13),(1,0),(0,1)\bigr\}.
+\]
+By Lemma~\ref{lem:path}, $R$ contains roots $a,b$ with $x=y=\frac13$. Let $U=\HH a+\HH b$. For a
+root $d\in R$ outside $U$, the inner products of $d$ with $b$, $p(b)$ and $p^{-1}(b)$, where $p$ is
+the reflection with root $a$, are $C+A+B$, $C+\bar\zeta A+\zeta B$ and $C+\zeta A+\bar\zeta B$, where
+$C=\ci fd$ for the component $f$ of $b$ orthogonal to $\HH a$, and $|A|^2=|x_1|^2/3$,
+$|B|^2=|x_2|^2/3$ with $x_1=\ci ad$, $x_2=\ci{Ja}d$. By the orthogonality of the characters of a
+group of order three, their squared norms add up to $|x_1|^2+|x_2|^2+3|C|^2$; the same holds for
+$Jb$ with $C'=\ci{Jf}d$. Each of these squared norms is $0$ or $\frac13$, since the value $1$ would
+put $d$ on a line of $U$. The vectors $a,Ja,\sqrt3f,\sqrt3Jf$ are orthonormal, so Bessel's
+inequality gives $|x_1|^2+|x_2|^2+3|C|^2+3|C'|^2<1$, strictly since $d\notin U$. A case analysis
+over the finitely many possible values leaves only $x_1=x_2=C=C'=0$, so $d\perp U$. Thus a root joined to a
+root of $U$ lies in $U$, and as $R$ is connected and spans $V$, $V=U$, contradicting
+$\dim_\CC V>4$.
+\end{proof}
+
+\section{Summary}
+
+\begin{theorem}[{compare \cite[Proposition~4.1]{cohen1980finite}}]\label{thm:orders-high}
+Let $G\subset\U(V,J)$ be finite and primitive over $\CC$ with $\dim_\CC V>4$. Then every
+symplectic reflection of $G$ has order two, and the angles between roots are admissible.\footnote{Lean:
+\lean{SymplecticReflectionGroup.orderOf_isSymplecticReflection_eq_two}.}
+\end{theorem}
+
+\begin{proof}
+Propositions~\ref{prop:orders-five}, \ref{prop:no-order-four}, \ref{prop:no-order-five},
+\ref{prop:no-order-three} and~\ref{prop:angles}.
+\end{proof}
+
+\begin{theorem}\label{thm:orders-four}
+Let $G\subset\U(V,J)$ be finite and primitive over $\CC$ with $\dim_\CC V=4$. Then every
+symplectic reflection of $G$ has order two, three or four.\footnote{Lean:
+\lean{SymplecticReflectionGroup.OrderThree.exists_isQRoot_of_dim_four}.}
+\end{theorem}
+
+\begin{proof}
+Propositions~\ref{prop:orders-five} and~\ref{prop:no-order-five}.
+\end{proof}
+
+In Cohen's proof the bound on the orders for $\dim_\CC V>4$ comes from Huffman's classification
+\cite[Theorems~1 and~2]{huffman1975linear}. In rank two all three orders occur
+(Chapter~\ref{ch:four}).

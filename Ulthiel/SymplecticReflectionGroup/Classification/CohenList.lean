@@ -32,7 +32,7 @@ namespace SymplecticReflectionGroup
 /-! ### Groups of pairs -/
 
 /-- The six groups of pairs of rank two which are not monomial: `(T, C₂, α)`, `(O, C₂, 1)`,
-`(O, D₂, α)`, `(I, C₁, α)`, `(I, C₂, 1)`, `(I, C₂, α)`. -/
+`(O, D₂, 1)`, `(I, C₁, α)`, `(I, C₂, 1)`, `(I, C₂, α)`. -/
 noncomputable def sporadicPairs : Fin 6 → Subgroup (ℍˣ × ℍˣ) :=
   ![signedGraph o₀u, signedGraphK cohenO 1, dPairs, galPairs, signedGraphK cohenI 1, galPairsC2]
 

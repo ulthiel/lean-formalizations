@@ -1,0 +1,436 @@
+\chapter{Primitive groups of rank two}\label{ch:four}
+
+In this chapter $\dim_\CC V=4$, and $G$ is a symplectic reflection group on $V$ which is primitive
+over $\CC$. By Theorem~\ref{thm:orders-four} its symplectic reflections have order two, three or
+four. Cohen takes these groups from the lists of finite primitive linear groups in four variables
+\cite[Chapter~IV]{blichfeldt1917finite}, \cite[Proposition~4.1]{cohen1980finite}. We use instead the
+classical homomorphism $\mathrm{Sp}(2)\to\mathrm{SO}(5)$. It turns the roots of the reflections of
+order two into a set of unit vectors in $\RR^5$, whose lines are classified by Lehrer and Taylor.
+The groups without reflections of order two are treated separately (Section~\ref{sec:witting}).
+
+\section{The axis map}\label{sec:axis}
+
+Fix a quaternionic frame $a,f$ of $V$, so that every vector has quaternionic coordinates
+$w=(w_0,w_1)\in\HH^2$. The \emph{axis} of $w$ is
+\[
+  \operatorname{ax}(w)=\bigl(|w_0|^2-|w_1|^2,\ 2\bar w_0w_1\bigr)\in\RR\times\HH=\RR^5 ,
+\]
+and the axis of a vector of $V$ is the axis of its coordinates. We write $e_0,\dots,e_4$ for the
+standard basis of $\RR\times\HH$, that is, $(1,0)$, $(0,1)$, $(0,i)$, $(0,j)$, $(0,k)$, and
+$(\cdot,\cdot)$ for the standard inner product. The axis is invariant under left multiplication by
+unit quaternions, so it depends only on the line $\HH w$. For $w,w'\in\HH^2$,
+\begin{equation}\label{eq:axis-dot}
+  \bigl(\operatorname{ax}(w),\operatorname{ax}(w')\bigr)=2|\qi w{w'}|^2-|w|^2|w'|^2,
+\end{equation}
+as one checks by expanding both sides, using $\Re(xy)=\Re(yx)$. For unit vectors the inner product
+of the axes is $2c-1$, where $c$ is the angle of the two lines. In particular unit vectors have unit
+axes, and orthogonal lines have opposite axes. Every unit vector $(t,h)$ of $\RR^5$ is an axis: of
+$(0,1)$ if $t=-1$, and of $\bigl(\sqrt{(1+t)/2},\,h/\sqrt{2(1+t)}\bigr)$ otherwise. The reflection
+$r_b$ of order two in a unit vector $b$ acts on axes by
+\begin{equation}\label{eq:axis-refl}
+  \operatorname{ax}(r_b(w))=2\bigl(\operatorname{ax}(b),\operatorname{ax}(w)\bigr)\operatorname{ax}(b)-\operatorname{ax}(w),
+\end{equation}
+the negative $-\sigma_z$ of the reflection $\sigma_z$ of $\RR^5$ in $z=\operatorname{ax}(b)$.
+
+For $y=(t,h)\in\RR^5$ let $\hat y=\bigl(\begin{smallmatrix}t&h\\ \bar h&-t\end{smallmatrix}\bigr)$.
+For a row vector $w\in\HH^2$ the hermitian matrix $w^*w=(\bar w_iw_l)$ is the matrix of the orthogonal
+projection onto $\HH w$, and
+\[
+  w^*w=\tfrac12|w|^2+\tfrac12\widehat{\operatorname{ax}(w)} .
+\]
+So the axis of a unit vector determines its line. A map $g\in\U(V,J)$ acts on coordinates by
+$w\mapsto wM$ with $MM^*=M^*M=1$ (Section~\ref{sec:frames}), and $(wM)^*(wM)=M^*(w^*w)M$. Hence there
+is a linear map $\rho(g)$ of $\RR^5$ with $\operatorname{ax}(g(w))=\rho(g)\operatorname{ax}(w)$,
+namely $\widehat{\rho(g)y}=M^*\hat yM$. The Clifford relation $\hat y\hat y'+\hat y'\hat y=2(y,y')$
+shows that $\rho(g)$ is orthogonal, and $\rho$ is a homomorphism since the axes span $\RR^5$. This is
+the classical homomorphism $\mathrm{Sp}(2)\to\mathrm{SO}(5)$. If the frame $a,f$ is replaced by
+$g^{-1}(a),g^{-1}(f)$, the new coordinates of $v$ are the old coordinates of $g(v)$; so all axes are
+replaced by their images under $\rho(g)$, and $\rho$ by its conjugate under $\rho(g)$.
+
+\begin{lemma}\label{lem:rho}
+\leavevmode
+\begin{enumerate}
+\item The kernel of $\rho$ is $\{\pm1\}$, and $-1$ is not of the form $\rho(g)$.
+\item Every orthogonal map of $\RR^5$ is $\pm\rho(g)$ for some $g\in\U(V,J)$, and $\det\rho(g)=1$.
+\item Let $r=s_{b,\lambda}$ and $z=\operatorname{ax}(b)$. Then $\rho(r)$ fixes $z$, and in a frame with
+  first vector $b$ it is $(t,h)\mapsto(t,\bar\lambda h)$. In particular
+  $\operatorname{tr}\rho(r)=1+4\Re\lambda$, and $\rho(r_b)=-\sigma_z$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) If $\rho(g)=1$, then $g$ maps every quaternionic line to itself, $g(v)=q_v\cdot v$, and
+$\HH$-linearity forces $q_v$ to be one central unit, so $g=\pm1$. Suppose $\rho(g)=-1$. Then $g$ maps
+every line to the orthogonal line, so $\qi v{g(v)}=0$ for all $v$, and $g^2=\pm1$ since $\rho(g^2)=1$.
+Let $v\ne0$. If $g^2=1$, then $x=v+g(v)$ is fixed by $g$ and nonzero, since $g(v)\perp v$. If
+$g^2=-1$, put $w=g(v)$ and $x=v+i\cdot w$; then $g(x)=w-i\cdot v$ and $\qi x{g(x)}=-2i|v|^2$. In both
+cases $\qi x{g(x)}\ne0$, a contradiction.
+
+(2) If $z=\operatorname{ax}(b)$, then $\sigma_z=-\rho(r_b)$ by \eqref{eq:axis-refl}, and every unit
+vector $z$ is an axis. By the Cartan--Dieudonné theorem every orthogonal map is a product of
+reflections $\sigma_z$, hence of the form $\pm\rho(g')$ with $g'$ a product of reflections $r_b$.
+Then $\det\rho(g')=1$, since $\det(-\sigma_z)=1$ in dimension five. Applied to $\rho(g)$ this gives
+$\rho(g)=\pm\rho(g')$, and by~(1) the sign is $+$.
+
+(3) In the frame $b,f'$ the map $r$ has the matrix $\operatorname{diag}(\lambda,1)$
+(Section~\ref{sec:reflections}), so it maps coordinates $(w_0,w_1)$ to $(w_0\lambda,w_1)$, and
+$2\overline{w_0\lambda}\,w_1=\bar\lambda\cdot2\bar w_0w_1$. The axis $z$ is $e_0$ in this frame.
+\end{proof}
+
+\section{Primitivity and the axis representation}\label{sec:axis-primitive}
+
+\begin{lemma}\label{lem:rho-primitive}
+\leavevmode
+\begin{enumerate}
+\item If a group $G\subseteq\U(V,J)$ is primitive over $\CC$, then $\rho(G)$ acts irreducibly on
+  $\RR^5$.\footnote{Lean: \lean{SymplecticReflectionGroup.OrderThree.IsQFrame.eq_bot_or_eq_top}.}
+\item If a symplectic reflection group $G$ on $V$ has $\rho(G)$ irreducible, then $G$ is primitive
+  over $\CC$.\footnote{Lean:
+  \lean{SymplecticReflectionGroup.OrderThree.IsQFrame.isPrimitive_of_irreducible}.}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Let $K$ be a $2\times2$ quaternionic matrix with $KK^*=1$ and $K^2=\mu^2$ for a complex unit $\mu$.
+The map $w\mapsto wK$ is $\HH$-linear and unitary, and $w\mapsto\mu w$ is complex linear and commutes
+with it. So the vectors whose coordinates satisfy $wK=\mu w$, resp.\ $wK=-\mu w$, form complex
+subspaces $E_+$, $E_-$ with $V=E_+\oplus E_-$ orthogonally. If $MK=\pm KM$ for the matrix $M$ of every
+$g\in G$, then $G$ permutes $\{E_+,E_-\}$, and $G$ is not primitive over $\CC$.
+
+Suppose that $\rho(G)$ leaves a line $\RR y$ invariant, $|y|=1$. Then $M^*\hat yM=\pm\hat y$ for
+every $g\in G$, so $K=\hat y$ and $\mu=1$ satisfy the above; $E_\pm$ are the quaternionic lines with
+axes $\pm y$. Suppose that $\rho(G)$ leaves a plane invariant, with orthonormal basis $y_1,y_2$.
+Then $\rho(g)$ maps $y_1,y_2$ to an orthonormal basis $y_1',y_2'$ of the same plane, and
+$\hat y_1'\hat y_2'=\pm\hat y_1\hat y_2$ by the Clifford relation. So $K=\hat y_1\hat y_2$ and $\mu=i$
+satisfy the above, with $K^2=-1$. Finally, an invariant subspace of dimension three or four has an
+invariant orthogonal complement of dimension two or one.
+
+(2) Suppose that $G$ is not primitive over $\CC$. By the list of cases at the end of
+Section~\ref{sec:imprimitivity}, one of the following holds, and each gives a proper
+$\rho(G)$-invariant subspace of $\RR^5$:
+\begin{itemize}
+\item $G$ leaves a quaternionic line invariant, or permutes two orthogonal quaternionic lines
+  (Proposition~\ref{prop:qblocks}). Since orthogonal lines have opposite axes, the line spanned by
+  their axes is invariant.
+\item $G$ is complex, and then leaves a Lagrangian subspace $W$ invariant
+  (Proposition~\ref{prop:lagrangian}); or $G$ is primitive and permutes $W$ and $JW$ for a
+  Lagrangian subspace $W$ (Theorem~\ref{thm:eh-system}). Let $E_W$ be the span of the axes of the
+  vectors of $W$. Since $J$ is left multiplication by $j$, the vectors $w$ and $Jw$ have the same
+  axis, so $E_W=E_{JW}$ is invariant. An orthonormal basis $u_1,u_2$ of $W$ is a quaternionic frame,
+  and in this frame the vectors of $W$ have complex coordinates, so their axes lie in the span of
+  $e_0,e_1,e_2$. Changing the frame applies an orthogonal map, so $\dim E_W\le3$.\qedhere
+\end{itemize}
+\end{proof}
+
+\section{Axes of the reflections of order two}\label{sec:axes}
+
+Let $Y\subset\RR^5$ be the set of axes of the roots of the reflections of order two in $G$; all roots
+of one reflection have the same axis. Let $u_0=0,u_1,\dots,u_5$ be the vertices of a regular simplex
+in $\RR^5$ with edges of length one. Consider the three sets
+\[
+  A_1^5=\{\pm e_l\},\qquad
+  B_5=\{\pm e_l\}\cup\{(\pm e_l\pm e_m)/\sqrt2:\ l\ne m\},\qquad
+  A_5=\{u_l-u_m:\ l\ne m\}.
+\]
+
+\begin{proposition}\label{prop:axes}
+Suppose that $G$ has a reflection of order two.
+\begin{enumerate}
+\item $Y$ is finite, closed under $y'\mapsto2(y,y')y-y'$ for $y,y'\in Y$, and
+  $(y,y')^2\in\{0,\frac14,\frac12,\frac{3+\sqrt5}8,\frac{3-\sqrt5}8,1\}$ for $y,y'\in Y$.
+\item In a suitable frame $Y$ is $A_1^5$, $B_5$ or $A_5$.\footnote{Lean:
+  \lean{SymplecticReflectionGroup.OrderThree.IsQFrame.axisSet_normal}.}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) $Y$ is finite because $G$ is. If $r_b,r_{b'}\in G$ have axes $y,y'$, then $r_b r_{b'}r_b^{-1}=
+r_{r_b(b')}$ lies in $G$, and its root $r_b(b')$ has the axis $2(y,y')y-y'$ by \eqref{eq:axis-refl}.
+By \eqref{eq:axis-dot}, $(y,y')=2c-1$ for the angle $c$ of $b$ and $b'$. If $b,b'$ span $V$ over
+$\HH$, Proposition~\ref{prop:angles} gives $c=\cos^2(\pi k/m)$ with $m\in\{1,\dots,6,8,10\}$, so
+$(y,y')^2=\cos^2(2\pi k/m)$ lies in the given set; otherwise $c=1$.
+
+(2) The span of $Y$ is a nonzero $\rho(G)$-invariant subspace, so $Y$ spans $\RR^5$ by
+Lemma~\ref{lem:rho-primitive}\,(1). Call $y,y'\in Y$ connected if they are joined by a chain of
+consecutive non-orthogonal vectors of $Y$. Distinct components span orthogonal subspaces, and
+$\rho(G)$ maps components to components. Let $d$ be the largest dimension of the span of a component.
+The sum of the spans of dimension $d$ is a nonzero invariant subspace, hence $\RR^5$, and it is an
+orthogonal sum of spaces of dimension $d$; so $d$ divides $5$.
+
+If $d=1$, the lines of $Y$ are pairwise orthogonal and span $\RR^5$, so there are five of them.
+
+If $d=5$, $Y$ is connected. By~(1), the lines $\CC y\subset\CC^5$, $y\in Y$, form an indecomposable
+star-closed line system spanning $\CC^5$ in which the product of the reflections in two lines has
+order at most five, a $k$-system with $k\le5$ in the sense of \cite[Definition~7.6]{lehrer2009unitary}.
+By the classification of these systems \cite[Theorems~7.31, 7.39, 7.40, 8.19]{lehrer2009unitary},
+such a system is $A_5$, $D_5$ or $B_5$, or has rank different from five, or contains the lines of
+$g_0-g_1$, $g_1-\zeta g_2$, $g_2-g_0$ for orthonormal $g_0,g_1,g_2$ and a non-real root of unity
+$\zeta$. In the last case the unit vectors $x,y,z$ on these lines have the non-real product
+$\ci xy\ci yz\ci zx$, which does not depend on the choice of the unit vectors; for lines spanned by
+real vectors it is real. So the lines of $Y$ are those of $A_5$, $D_5$ or $B_5$: the lines of $b_l-b_m$
+for vectors $b_0,\dots,b_5$ with $\ci{b_l-b_0}{b_m-b_0}=1+\delta_{lm}$ for $l,m\ge1$ (the vertices
+of a regular simplex), or the lines of $g_l\pm
+g_m$, together with those of $g_l$ for $B_5$, for an orthonormal basis $g_0,\dots,g_4$ of $\CC^5$.
+
+The system $D_5$ does not occur. Choose $y_1,\dots,y_4\in Y$ on the lines of $g_1-g_2$, $g_1+g_2$,
+$g_3-g_4$, $g_3+g_4$, and a unit vector $z\in\RR^5$ orthogonal to them. The product $h$ of the four
+reflections of order two with axes $y_1,\dots,y_4$ has $\rho(h)=\prod_i(-\sigma_{y_i})$, which is $-1$
+on the $y_i$ and $1$ on $z$; so $\rho(h)=-\sigma_z=\rho(r_c)$ for a unit vector $c$ with axis $z$.
+By Lemma~\ref{lem:rho}\,(1), $h=\pm r_c$. Now $-r_c$ is the reflection of order two in the line
+orthogonal to $c$, with axis $-z$. So $z$ or $-z$ lies in $Y$. But $\CC z$ is orthogonal to
+$g_1,\dots,g_4$, so it is the line of $g_0$, which is not a line of $D_5$.
+
+In each of the remaining systems every line is orthogonal to another one. If $y'\in Y$ is orthogonal
+to $y\in Y$, then $2(y',y)y'-y=-y$ lies in $Y$ by~(1). So $Y=-Y$, and $Y$ consists of the two real unit
+vectors on each of its lines. We now find an orthogonal map of $\RR^5$ that carries $Y$ to $A_1^5$,
+$B_5$ or $A_5$. By Lemma~\ref{lem:rho}\,(2) it is $\pm\rho(g)$ for some $g\in\U(V,J)$, and replacing the
+frame $a,f$ by $g^{-1}(a),g^{-1}(f)$ applies it to $Y$; the sign does not matter since $Y=-Y$.
+
+For $d=1$, choose $x_l\in Y$ on the five lines; they form an orthonormal basis, and $Y=\{\pm x_l\}$.
+For $B_5$, choose $x_l\in Y$ on the line of $g_l$, so that $g_l=\alpha_lx_l$ with $|\alpha_l|=1$. A real
+unit vector on the line of $g_l\pm g_m$ is a multiple of $\alpha_lx_l\pm\alpha_mx_m$, hence equal to
+$(\pm x_l\pm x_m)/\sqrt2$, and $Y=\{\pm x_l,(\pm x_l\pm x_m)/\sqrt2\}$. In both cases the orthogonal map
+$x_l\mapsto e_l$ does it. For $A_5$, choose $y_l\in Y$ on the line of $b_0-b_l$, $l=1,\dots,5$, so that
+$y_l=\alpha_l(b_0-b_l)/\sqrt2$ with $|\alpha_l|=1$. For $l\ne m$, $(y_l,y_m)=\bar\alpha_l\alpha_m/2$ is
+real, so $\alpha_m=\pm\alpha_1$, and replacing $y_m$ by $-y_m$ we may assume $\alpha_m=\alpha_1$. Then
+$0,y_1,\dots,y_5$ are the vertices of a regular simplex with edges of length one, and $y_l-y_m$ lies
+on the line of $b_l-b_m$. So $Y$ is the set of differences of these vertices, and the orthogonal map
+$y_l\mapsto u_l$ does it.
+\end{proof}
+
+\begin{lemma}\label{lem:minus-one}
+If $G$ has a reflection of order two, then $-1\in G$, and $G$ consists of all $g\in\U(V,J)$ with
+$\rho(g)\in\rho(G)$.\footnote{Lean: \lean{SymplecticReflectionGroup.OrderThree.IsQFrame.neg_one_mem},
+\lean{SymplecticReflectionGroup.OrderThree.IsQFrame.mem_of_rho_eq}.}
+\end{lemma}
+
+\begin{proof}
+Let $r_b\in G$ have the axis $y$. By Proposition~\ref{prop:axes}, $-y\in Y$ is the axis of a root $b'$
+of a reflection $r_{b'}\in G$, and since an axis determines the line, $b'$ is orthogonal to $b$. Then
+$r_br_{b'}=1-2P_b-2P_{b'}=-1$. If $\rho(g)=\rho(k)$ with $k\in G$, then $gk^{-1}=\pm1\in G$ by
+Lemma~\ref{lem:rho}\,(1).
+\end{proof}
+
+\begin{lemma}\label{lem:axes-orders}
+If $Y=A_5$, the reflections of $G$ have order two or three. If $Y=A_1^5$ or $Y=B_5$, they have order
+two or four.\footnote{Lean: \lean{SymplecticReflectionGroup.OrderThree.IsQFrame.axes_and_orders}.}
+\end{lemma}
+
+\begin{proof}
+Let $r$ have order four with root $b$. Then $r^2$ is a reflection of order two with the same root, so
+$z=\operatorname{ax}(b)\in Y$. By Lemma~\ref{lem:rho}\,(3), $\rho(r)$ fixes $z$ and acts on $z^\perp$ by
+a map whose square is $-1$, so every $\rho(r)$-invariant subspace of $z^\perp$ has even dimension.
+If $Y=A_5$ and $z=u_l-u_m$, the vectors of $A_5$ orthogonal to $z$ are the differences of the other
+four vertices. They span a space of dimension three, which $\rho(r)$ maps to itself, a contradiction.
+
+Let $r$ have order three, with eigenvalue $\zeta$, and let $Y=A_1^5$ or $B_5$. An isometry preserving
+$Y$ maps $\{\pm e_l\}$ to itself; in $B_5$ these are the vectors orthogonal to $32$ others, the
+remaining ones being orthogonal to only $20$. So $\rho(r)$ is a signed permutation of order three.
+Its permutation is a $3$-cycle with two fixed points, at which the signs are $1$, so
+$\operatorname{tr}\rho(r)=2$. But $\operatorname{tr}\rho(r)=1+4\Re\zeta=-1$ by
+Lemma~\ref{lem:rho}\,(3).
+\end{proof}
+
+\section{Groups without reflections of order two}\label{sec:witting}
+
+Let $\omega=e^{2\pi i/3}$ and $\theta=\omega-\omega^2=i\sqrt3$. In complex coordinates
+$z=(z_1,z_2,z_3,z_4)$ with respect to the orthonormal basis $a,Ja,f,Jf$, consider the ten vectors
+\begin{equation}\label{eq:o1-lines}
+  (\theta,0,0,0),\qquad(0,1,-\alpha,-\beta)\ \ (\alpha\ne\beta\in\mu_3),\qquad
+  (1,\epsilon,\bar\epsilon,0)\ \ (\epsilon\in\mu_3)
+\end{equation}
+of squared norm three. Their quaternionic coordinates are $(z_1+z_2j,\,z_3+z_4j)$. The angles between
+the lines of two distinct vectors of~\eqref{eq:o1-lines} are $\frac13$ and $\frac23$.
+
+\begin{definition}[{\cite[Table~II]{cohen1980finite}}]\label{def:o1o2}
+Let $W(\mathcal O_1)$ be the group generated by the reflections $s_{x,\omega}$ for the unit vectors
+$x=(\theta/3)T$, $T$ in~\eqref{eq:o1-lines}, and let $W(\mathcal O_2)$ be the group generated by
+$W(\mathcal O_1)$ and $s_{f,\omega}$. Let $\mathcal O_1$ and $\mathcal O_2$ be the sets of roots of the
+reflections in these groups with eigenvalue $\omega$.
+\end{definition}
+
+Two or three reflections generate these groups. Let $b=(\theta/3)(1,1,1,0)$, with quaternionic
+coordinates $\frac1{\sqrt3}(i+k,\,i)$. Ten explicit words in $s_{a,\omega}$, $s_{b,\omega}$ and
+$s_{b,\omega}^{-1}$ carry $a$ to unit multiples of the ten vectors $(\theta/3)T$. By
+\eqref{eq:conj-refl}, $W(\mathcal O_1)=\langle s_{a,\omega},s_{b,\omega}\rangle$ and
+$W(\mathcal O_2)=\langle s_{a,\omega},s_{b,\omega},s_{f,\omega}\rangle$. The same words carry $f$ to ten further
+roots of $W(\mathcal O_2)$, on lines different from those of $W(\mathcal O_1)$.\footnote{Lean:
+\lean{SymplecticReflectionGroup.Witting.word_a}, \lean{SymplecticReflectionGroup.Witting.word_f}.}
+
+\begin{proposition}\label{prop:witting}
+If $G$ has no reflection of order two, then in a suitable frame $G=W(\mathcal O_1)$ or $G=W(\mathcal O_2)$.\footnote{Lean:
+\lean{SymplecticReflectionGroup.OrderThree.eq_wGroup},
+\lean{SymplecticReflectionGroup.OrderThree.roots_eq_o1_or_o2}.}
+\end{proposition}
+
+\begin{proof}[Sketch]
+A reflection of order four has a square of order two, so all reflections of $G$ have order three.
+The quaternions of order three are conjugate to $\omega$, so by the remark after
+\eqref{eq:reflection} every reflection of $G$ is $s_{d,\omega}$ for a suitable root $d$. Let $R$ be
+the set of these roots, so that $G$ is generated by the $s_{d,\omega}$, $d\in R$. For $d,d'\in R$
+put $x=|\ci d{d'}|^2$ and $y=|\ci{Jd}{d'}|^2$. The dynamics in the proof of
+Proposition~\ref{prop:no-order-three} needs only $\dim_\CC V>2$, except for the pairs with $xy=0$.
+It shows that $(x,y)$ is one of the six pairs listed there, or that $xy=0$ and
+$x+y\in\{0,\frac13,\frac23,1,\frac{3\pm\sqrt5}6\}$.\footnote{Lean:
+\lean{SymplecticReflectionGroup.OrderThree.pair_mem_weak},
+\lean{SymplecticReflectionGroup.OrderThree.complexPair_mem}.}
+
+By Lemma~\ref{lem:path} there are $d,d'\in R$ with $x=y=\frac13$. Multiplying them by complex units
+and choosing $f$ suitably, they become $a$ and $b$ in a frame $a,f$. The ten words then show that
+$R$ contains the roots of $W(\mathcal O_1)$. Let $d\in R$. For each vector $T$ of~\eqref{eq:o1-lines} let
+$t_T=2c_T-1$, where $c_T$ is the angle between $d$ and $T$; it lies in
+$\{\pm1,\pm\frac13,\pm\frac{\sqrt5}3\}$. The ten lines of~\eqref{eq:o1-lines} form a tight frame in
+the $4$-sphere of quaternionic lines of $V$:
+\[
+  \sum_Tt_T^2=2,\qquad \sum_Sg_{TS}\,t_S=2\,t_T,
+\]
+where $g_{TS}\in\{1,\pm\frac13\}$ is the inner product of the axes of $T$ and $S$. A finite check of
+these identities over the possible values shows that some $t_T$ is $\pm1$. So $d$ lies on the line of
+$T$ or on the orthogonal line. The word that carries $a$ to the line of $T$ carries $f$ to the
+orthogonal line; applying its inverse, we may assume that $d$ has angle $1$ or $0$ with $a$. In the
+first case the pair $(x,y)$ for $a,d$ shows that $d$ is a unit multiple of $a$ or $Ja$; in the second
+case the pair for $b,d$ shows that $d$ is a unit multiple of $f$ or $Jf$. So every root in $R$ is a
+root of $W(\mathcal O_2)$, and of $W(\mathcal O_1)$ unless a unit multiple of $f$ lies in $R$. Hence $G=W(\mathcal O_1)$ or $G=W(\mathcal O_2)$.
+\end{proof}
+
+\begin{proposition}\label{prop:witting-exist}
+In every frame, $W(\mathcal O_1)$ and $W(\mathcal O_2)$ are symplectic reflection groups which are primitive over
+$\CC$.\footnote{Lean: \lean{SymplecticReflectionGroup.OrderThree.IsQFrame.wGroup_spec}.}
+\end{proposition}
+
+\begin{proof}
+Let $E=\ZZ[\omega]$. The \emph{tetracode} is the subspace of $\mathbb F_3^4$ spanned by
+$(0,1,-1,-1)$ and $(1,1,1,0)$; it is self-orthogonal. Let $L\subset E^4$ be the lattice of vectors
+whose reduction modulo $\theta$ lies in the tetracode, with coordinates with respect to $a,Ja,f,Jf$.
+All inner products of vectors of $L$ lie in $\theta E$, and $JL=L$. Let $t\in L$ and $|u|=1$. As a complex linear map, the reflection with root $x=u(\theta/3)t$ and
+eigenvalue $\omega$ multiplies $x$ by $\omega$ and $Jx$ by $\bar\omega$, and fixes the orthogonal
+complement; since $|\theta|^2=3$, it is
+\[
+  v\mapsto v+\tfrac{\omega-1}3\,\ci tv\,t+\tfrac{\bar\omega-1}3\,\ci{Jt}v\,Jt .
+\]
+For $v\in L$ the inner products $\ci tv$ and $\ci{Jt}v$ lie in $\theta E$, and $(\omega-1)\theta/3=\omega^2$
+and $(\bar\omega-1)\theta/3=-\omega$ lie in $E$; so the reflection maps $L$ to itself. The generators
+$s_{a,\omega}$, $s_{b,\omega}$, $s_{f,\omega}$ have roots of this form, since $a=-(\theta/3)(\theta,0,0,0)$,
+$b=(\theta/3)(1,1,1,0)$ and $f=-(\theta/3)(0,0,\theta,0)$. So $W(\mathcal O_1)$ and $W(\mathcal O_2)$ permute the finitely many
+vectors of squared norm three in $L$, among them $\theta a$, $\theta Ja$, $\theta f$, $\theta Jf$. These
+vectors span $\CC^4$, so both groups are finite.
+
+For primitivity, let $r$ be a reflection with eigenvalue $\zeta$, $\Re\zeta=-\frac12$, and root of
+axis $z$. By Lemma~\ref{lem:rho}\,(3), $1+\rho(r)+\rho(r)^2=3P_z$ for the orthogonal projection $P_z$
+onto $\RR z$. So a $\rho(G)$-invariant subspace containing a vector not orthogonal to $z$ contains
+$z$. The axes of the ten lines~\eqref{eq:o1-lines} span $\RR^5$ and are pairwise non-orthogonal,
+with inner products $\pm\frac13$. Hence a nonzero invariant subspace contains one of these axes, then
+all of them, and is $\RR^5$. So $\rho(W(\mathcal O_1))$ and $\rho(W(\mathcal O_2))$ are irreducible, and
+Lemma~\ref{lem:rho-primitive}\,(2) applies.
+\end{proof}
+
+\section{The groups \texorpdfstring{$O_3$, $P_1$, $P_2$, $P_3$}{O3, P1, P2, P3}}\label{sec:p-groups}
+
+The remaining groups are described by their images under $\rho$. For a permutation $\sigma$ of
+$\{0,\dots,4\}$ and signs $\varepsilon_l$, let $\operatorname{spm}(\sigma,\varepsilon)$ be the signed
+permutation $e_l\mapsto\varepsilon_le_{\sigma(l)}$; its determinant is
+$\operatorname{sgn}(\sigma)\prod_l\varepsilon_l$. Let $D_5\le S_5$ be the dihedral group generated by
+$x\mapsto x+1$ and $x\mapsto-x$ on $\ZZ/5$. For a permutation $\pi$ of $\{0,\dots,5\}$ let $P_\pi$ be
+the linear map with $P_\pi(u_l-u_m)=u_{\pi(l)}-u_{\pi(m)}$. A transposition $(l\,m)$ acts as the
+reflection in $u_l-u_m$, so $\det P_\pi=\operatorname{sgn}(\pi)$.
+
+\begin{definition}[{\cite[Table~II]{cohen1980finite}}]\label{def:p-groups}
+In a quaternionic frame $a,f$ let $O_3$, $P_1$, $P_2$, $P_3$ be the sets of $g\in\U(V,J)$ with
+\begin{align*}
+  O_3:&\quad\rho(g)=\operatorname{sgn}(\pi)P_\pi,\ \pi\in S_6,\\
+  P_1:&\quad\rho(g)=\operatorname{spm}(\sigma,\varepsilon),\ \sigma\in D_5,\ \textstyle\prod\varepsilon_l=\operatorname{sgn}\sigma,\\
+  P_2:&\quad\rho(g)=\operatorname{spm}(\sigma,\varepsilon),\ \sigma\in A_5,\ \textstyle\prod\varepsilon_l=1,\\
+  P_3:&\quad\rho(g)=\operatorname{spm}(\sigma,\varepsilon),\ \sigma\in S_5,\ \textstyle\prod\varepsilon_l=\operatorname{sgn}\sigma.
+\end{align*}
+\end{definition}
+
+Each of the four sets of orthogonal maps on the right is a group of maps of determinant one. By
+Lemma~\ref{lem:rho}\,(1) and~(2) every such map is $\rho(g)$ for exactly two elements $\pm g$, so
+$O_3$, $P_1$, $P_2$, $P_3$ are groups of orders $1440$, $320$, $1920$ and $3840$. Another choice of
+the simplex changes $O_3$ by conjugation in $\U(V,J)$.
+
+\begin{proposition}\label{prop:p-groups}
+If $G$ has a reflection of order two, then in a suitable frame $G$ is $O_3$ (axes $A_5$), $P_1$ or
+$P_2$ (axes $A_1^5$), or $P_3$ (axes $B_5$).\footnote{Lean:
+\lean{SymplecticReflectionGroup.OrderThree.IsQFrame.pGroups},
+\lean{SymplecticReflectionGroup.OrderThree.IsQFrame.eq_o3Model}.}
+\end{proposition}
+
+\begin{proof}
+Take the frame of Proposition~\ref{prop:axes}\,(2). By Lemma~\ref{lem:minus-one}, $G$ is determined
+by $\rho(G)$, which maps $Y$ to itself and consists of maps of determinant one.
+
+\emph{Axes $A_5$.} An isometry mapping $A_5$ to itself is $\pm P_\pi$ for some $\pi$: the five vectors
+$u_l-u_m$, $m\ne l$, have pairwise inner products $\frac12$, and a set of five vectors of $A_5$ with
+this property consists of the differences starting at one vertex or of those ending at one vertex.
+So $\rho(G)$ consists of maps $\operatorname{sgn}(\pi)P_\pi$. Conversely, for $y=u_l-u_m\in Y$ the
+reflection of order two with axis $y$ has $\rho=-\sigma_y=-P_{(l\,m)}$, and these maps generate all
+$\operatorname{sgn}(\pi)P_\pi$. So $G=O_3$.
+
+\emph{Axes $A_1^5$ or $B_5$.} An isometry mapping $Y$ to itself maps $\{\pm e_l\}$ to itself, as in
+the proof of Lemma~\ref{lem:axes-orders}, so $\rho(G)$ consists of signed permutations
+$\operatorname{spm}(\sigma,\varepsilon)$ with $\prod\varepsilon_l=\operatorname{sgn}\sigma$. The
+reflection of order two with axis $e_l$ has $\rho=-\sigma_{e_l}$, which changes the signs of the four
+coordinates other than $l$, and these maps generate all even sign changes. So $\rho(G)$ consists of
+all $\operatorname{spm}(\sigma,\varepsilon)$ with $\prod\varepsilon_l=\operatorname{sgn}\sigma$ and $\sigma$
+in the group $T\le S_5$ of permutations induced by $G$.
+
+For $B_5$ the reflections with axes $(e_l-e_m)/\sqrt2$ induce all transpositions, so $T=S_5$ and
+$G=P_3$. For $A_1^5$ the reflections have order two or four by Lemma~\ref{lem:axes-orders}. One of
+order two induces the identity. One of order four, $r$, has an axis $e_l$, and $\rho(r)$ acts on
+$e_l^\perp$ as a signed permutation whose square is $-1$; so it induces a product of two disjoint
+transpositions fixing $l$. Since $G$ is generated by its reflections, $T\le A_5$ is generated by
+such involutions, and $T$ is transitive, because $\rho(G)$ is irreducible. Such a group is $A_5$ or
+conjugate to $D_5$.\footnote{Lean: \lean{SymplecticReflectionGroup.eq_alternatingGroup_or_conj_dihedral5}.}
+Indeed, five divides $|T|$, which divides $60$. If the Sylow $5$-subgroup is not normal, there are six
+of them, $30$ divides $|T|$, and $T=A_5$, since $A_5$ is simple. If it is normal, generated by a
+$5$-cycle $c$, every involution $t\in T$ satisfies $tct=c^{-1}$, because the centralizer of $c$ in
+$S_5$ is $\langle c\rangle$. After conjugating $c$ to $x\mapsto x+1$, this means $t(x)=t(0)-x$; so
+$T=D_5$. A permutation matrix is $\pm\rho(g)$ for some $g$, and changing the frame by $g$ replaces $T$
+by a conjugate. So in a suitable frame $G=P_2$ or $G=P_1$.
+\end{proof}
+
+\section{Existence and the theorem of rank two}\label{sec:four-existence}
+
+\begin{proposition}\label{prop:four-existence}
+In every frame, $O_3$, $P_1$, $P_2$, $P_3$ are symplectic reflection groups which are primitive over
+$\CC$.\footnote{Lean: \lean{SymplecticReflectionGroup.OrderThree.exists_pModel},
+\lean{SymplecticReflectionGroup.OrderThree.o3Model_spec}.}
+\end{proposition}
+
+\begin{proof}
+The groups are finite. Let $H$ be the subgroup generated by their symplectic reflections. By
+Lemma~\ref{lem:rho}\,(3), the reflection with root $a$ and eigenvalue $i$ has
+$\rho:(t,h)\mapsto(t,-ih)$, the signed permutation with permutation $(1\,2)(3\,4)$ and sign product
+$1$. Conjugating it by elements $g$ with $\rho(g)$ a permutation matrix gives reflections of order
+four inducing every involution of $\{0,\dots,4\}$ with one fixed point, again with sign product $1$.
+Those whose permutation lies in $D_5$, $A_5$ or $S_5$ belong to $P_1$, $P_2$ or $P_3$. The reflections
+of order two with axes $\pm e_l$ give the even sign changes; those with axes $(e_l-e_m)/\sqrt2$ lie
+in $P_3$ and induce the transpositions; and those with axes $u_l-u_m$ lie in $O_3$ and give the maps
+$-P_{(l\,m)}$. Since $S_5$ is generated by transpositions, $A_5$ by its involutions with one fixed
+point, $D_5$ by the maps $x\mapsto k-x$, and $S_6$ by transpositions, $\rho(H)$ is the whole image in
+each case. For each of these reflections $r_b$ of order two, the opposite axis $-\operatorname{ax}(b)$
+occurs as well, and $-r_b$ is the reflection of order two with this axis; so $-1=r_b\cdot(-r_b)\in H$,
+and $H$ is the whole group by Lemma~\ref{lem:rho}\,(1).
+
+For primitivity we use Lemma~\ref{lem:rho-primitive}\,(2). Let $Z$ be $\{\pm e_l\}$ for $P_1$, $P_2$,
+$P_3$, and $A_5$ for $O_3$. Then $\rho(G)$ contains $-\sigma_z$ for $z\in Z$, and it acts
+transitively on the lines of $Z$, since $D_5$, $A_5$, $S_5$ are transitive on five points and $S_6$ on
+pairs. Let $U\ne0$ be an invariant subspace. As $Z$ spans $\RR^5$, some $u\in U$ and $z\in Z$ have
+$(z,u)\ne0$, and then $z\in U$, since $-\sigma_z(u)=2(z,u)z-u$. By transitivity $U$ contains $Z$, so
+$U=\RR^5$.
+\end{proof}
+
+\begin{theorem}[{\cite[Theorem~4.2]{cohen1980finite}, rank two}]\label{thm:four}
+Let $G$ be a symplectic reflection group on $V$, $\dim_\CC V=4$, which is primitive over $\CC$. Then
+in a suitable quaternionic frame $G$ is one of $W(\mathcal O_1)$, $W(\mathcal O_2)$, $O_3$, $P_1$, $P_2$, $P_3$. Conversely,
+these six groups are symplectic reflection groups which are primitive over $\CC$.\footnote{Lean:
+\lean{SymplecticReflectionGroup.OrderThree.classification_four}.}
+\end{theorem}
+
+\begin{proof}
+Propositions~\ref{prop:witting}, \ref{prop:p-groups}, \ref{prop:witting-exist}
+and~\ref{prop:four-existence}.
+\end{proof}
+
+Chapter~\ref{ch:tabletwo} compares these groups with the root systems of Cohen's Table~II.
