@@ -32,15 +32,15 @@ $\HH$, and thirteen exceptional groups of ranks two to five. The list has errors
 remarked that it ``includes some improper groups and mutually conjugate groups''
 \cite[\S6]{yamagishi2018smoothness}. Waldron \cite{waldron2025elementary} and Taylor
 \cite{taylor2025systems} reworked the imprimitive groups of rank two and found groups missing
-from Cohen's Table~I, and Waldron \cite{waldron2026imprimitive} found three groups that Cohen calls
-primitive to be imprimitive. For the groups which stay primitive after complexification, Cohen
+from Cohen's Table~I, and Taylor \cite{taylor2025systems} found three groups that Cohen calls
+primitive to be imprimitive (see also \cite{waldron2026imprimitive}). For the groups which stay primitive after complexification, Cohen
 relies on the classifications of Huffman, Wales and Blichfeldt
 \cite{huffman1975linear,huffman1977linear,wales1978linear,blichfeldt1917finite}, long case
 analyses which in turn use further classification results and have not been reworked since.
 
 The classification has now been formalized in the proof assistant Lean~4 with its library
 Mathlib \cite{moura2021lean,mathlib2020}; the formal proof is in the repository
-\cite{thiel2026lean}, and the report \cite{thiel2026report} describes it. It proves a corrected list in which every group occurs exactly once: every
+\cite{thiel2026lean}, and the report \cite{thiel2026report} describes it. It proves a corrected list that contains every group exactly once up to conjugacy: every
 listed group is an irreducible symplectic reflection group, every such group is conjugate to
 exactly one listed group, and groups of different entries are not conjugate. Beyond the problems
 found by Yamagishi, Waldron and Taylor, the formalization found gaps in proofs of true statements

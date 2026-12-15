@@ -355,6 +355,61 @@ Proposition~\ref{prop:pair-conjugacy}, since $|H|>2$, and then $H$ conjugate to 
 of Table~I with $K=D_m$ and $H$ cyclic have $|H|=2m$, $|H|\mid m$, $|H|=2$ or $H=1$, and $2m/ab$
 divides none of these.
 
+Taylor revises the same part of Table~I in Cohen's notation \cite[Table~5]{taylor2025systems}.
+Let $2m=n\ell$ and $H=C_\ell=\langle\omega_m^n\rangle$. His groups are $G(D_m,C_\ell,\psi_r)$, where
+$\psi_r$ is the automorphism of $D_m/H$ with $\psi_r(\omega_m^iH)=\omega_m^{ri}H$ and
+$\psi_r(kH)=k^{-1}H$ \cite[Definition~4.12]{taylor2025systems}. Since $k^{-1}=\omega_m^mk$, the
+pairs of this group are the $(\omega_m^i,\omega_m^j)$ and $(\omega_m^ik,\omega_m^{j+m}k)$ with
+$j\equiv ri\pmod n$. Taylor shows that it is a reflection group if and only if, up to conjugacy,
+$r=1$ or $1<r\le n/2$, and $\gcd(r,n)=\gcd(\kappa,\nu)=1$ for $\kappa=n/\gcd(n,r+1)$ and
+$\nu=n/\gcd(n,r-1)$ \cite[Theorem~4.13]{taylor2025systems}. His groups are Waldron's.
+
+\begin{proposition}\label{prop:taylor}
+\begin{enumerate}
+\item If $n\mid a(r+1)$, $n\mid b(r-1)$ and $\gcd(a,b)=1$, then $G(D_m,C_\ell,\psi_r)=G_m(a,b,n)$.
+\item If $n\mid2m$, $r\ge1$, $\gcd(r,n)=1$ and $\gcd(\kappa,\nu)=1$, then $n\mid\kappa(r+1)$,
+  $n\mid\nu(r-1)$, $\kappa,\nu\mid m$, and $n=2\kappa\nu$, or $n=\kappa\nu$ with $\kappa\nu$ odd.
+\item For $a,b\mid m$ with $\gcd(a,b)=1$, and $n=2ab$, or $n=ab$ with $ab$ odd, there is $r\ge1$
+  with $\gcd(r,n)=\gcd(\kappa,\nu)=1$ and $G_m(a,b,n)=G(D_m,C_\ell,\psi_r)$. Moreover
+  $G(D_m,C_\ell,\psi_{n-r})=G_m(b,a,n)$.
+\end{enumerate}
+\end{proposition}
+
+So the groups of Theorem~\ref{thm:waldron} are exactly Taylor's groups, with $a=\kappa$ and
+$b=\nu$.\footnote{Lean: \lean{SymplecticReflectionGroup.mem_taylorPairs_iff},
+\lean{SymplecticReflectionGroup.taylor_params},
+\lean{SymplecticReflectionGroup.exists_taylor_param},
+\lean{SymplecticReflectionGroup.mem_taylorPairs_sub_iff}.}
+
+\begin{proof}
+(1) The generators of $G_m(a,b,n)$ satisfy the congruence: $-a\equiv ra$ and $b\equiv rb$ modulo $n$
+by assumption, $(k,k^{-1})=(k,\omega_m^mk)$, and $(\omega_m^bk)^{-1}=\omega_m^{b+m}k$. Conversely,
+every element of $G_m(a,b,n)$ has exponents $(i,j)=x(a,-a)+y(b,b)+z(n,0)+w(0,n)$, and
+$j-ri=-xa(r+1)-yb(r-1)+n(w-rz)$ is divisible by $n$. For the other inclusion let $n\mid j-ri$ and
+write $i=xa+yb$, which is possible since $\gcd(a,b)=1$. Then
+$j\equiv ri=-xa+yb+xa(r+1)+yb(r-1)\equiv-xa+yb$ modulo $n$, so $(i,j)$ lies in the lattice of
+$G_m(a,b,n)$, and $(\omega_m^ik,\omega_m^{j+m}k)=(\omega_m^i,\omega_m^j)(k,k^{-1})$.
+
+(2) Since $\gcd(n,r+1)$ divides $r+1$, $n$ divides $\kappa(r+1)$; likewise $n\mid\nu(r-1)$. If $n$ is
+even, then $r$ is odd and $\gcd(n,r\pm1)$ is even, so $2\kappa\mid n\mid2m$ and $\kappa\mid m$; if $n$
+is odd, then $n\mid m$. The same holds for $\nu$. As coprime divisors of $n$, $\kappa\nu\mid n$, and $n$
+divides $\kappa\nu(r+1)-\kappa\nu(r-1)=2\kappa\nu$. If $n=\kappa\nu$ were even, then
+$\gcd(n,r+1)=\nu$ and $\gcd(n,r-1)=\kappa$ would both be even, contradicting $\gcd(\kappa,\nu)=1$.
+
+(3) By the Chinese remainder theorem there is $r\ge1$ with $r\equiv1\pmod a$ and $r\equiv-1\pmod b$ if
+$n=ab$, and $r=2s+1$ with $s\equiv0\pmod a$ and $s\equiv-1\pmod b$ if $n=2ab$. In both cases
+$n\mid a(r+1)$ and $n\mid b(r-1)$. A common divisor of $r$ and $n$ divides $a(r+1)-ar=a$ and
+$br-b(r-1)=b$, so $\gcd(r,n)=1$. Since $n\mid a(r+1)$, $\kappa$ divides $a$; likewise $\nu\mid b$,
+so $\gcd(\kappa,\nu)=1$. Part~(1) gives $G_m(a,b,n)=G(D_m,C_\ell,\psi_r)$, and, with the roles of
+$a$ and $b$ exchanged, $G(D_m,C_\ell,\psi_{n-r})=G_m(b,a,n)$.
+\end{proof}
+
+Taylor's Table~5 lists these groups only for $\ell\ne1$. This omits proper groups: for $m=12$ and
+$r=7$ we have $\ell=1$, $\gcd(7,24)=1$, $\kappa=3$ and $\nu=4$, and $G(D_{12},1,\psi_7)=G_{12}(3,4,24)$
+is proper by Theorem~\ref{thm:waldron}.\footnote{Lean:
+\lean{SymplecticReflectionGroup.taylorPairs_twelve}.} The condition should read $\ell\ne1$ or
+$r\ne1$; for $\ell=r=1$ the group is complex \cite[Theorem~7.5]{taylor2025systems}.
+
 \section{The list in rank two}\label{sec:ranktwo-list}
 
 Collecting Propositions~\ref{prop:cyclic-K}--\ref{prop:I-cases} and Theorem~\ref{thm:waldron} gives

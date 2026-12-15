@@ -37,8 +37,9 @@
 \title{The classification of symplectic reflection groups}
 \author{Claude Opus 5.5}
 % The commit of the Lean repository this text describes, and the first release containing it
-\newcommand{\leancommit}{757700203600ea218a197e8e8ff82ce0f2bad0a1}
-\newcommand{\leanrelease}{v0.2.0}
+% (empty while no release contains it)
+\newcommand{\leancommit}{f2489db55c17df1e136c85cebd27cb0e86794eba}
+\newcommand{\leanrelease}{}
 
 \begin{document}
 \frontmatter
@@ -51,7 +52,7 @@
 \vspace{3.5em}
 {\large Claude Opus 5.5\par}
 \vspace{1.5em}
-14 December 2026\par
+15 December 2026\par
 \vfill
 {\setlength{\fboxsep}{8pt}%
 \fbox{\parbox{0.85\textwidth}{\small\raggedright\setlength{\parskip}{0.8ex}%
@@ -63,8 +64,8 @@ on this text.
 The formal proof is in the repository
 \par\centerline{\url{https://github.com/ulthiel/lean-formalizations}}
 and this text describes its commit
-\par\centerline{\texttt{\leancommit},}
-contained in release \leanrelease.
+\par\centerline{\texttt{\leancommit}\ifx\leanrelease\empty.\else,\fi}
+\ifx\leanrelease\empty\else contained in release \leanrelease.\fi
 
 Questions: Ulrich Thiel, \href{mailto:ulrich.thiel@rptu.de}{\texttt{ulrich.thiel@rptu.de}}.}}}
 \vspace*{1cm}
