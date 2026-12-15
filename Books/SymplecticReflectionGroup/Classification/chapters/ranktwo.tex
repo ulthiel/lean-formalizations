@@ -358,11 +358,11 @@ divides none of these.
 Taylor revises the same part of Table~I in Cohen's notation \cite[Table~5]{taylor2025systems}.
 Let $2m=n\ell$ and $H=C_\ell=\langle\omega_m^n\rangle$. His groups are $G(D_m,C_\ell,\psi_r)$, where
 $\psi_r$ is the automorphism of $D_m/H$ with $\psi_r(\omega_m^iH)=\omega_m^{ri}H$ and
-$\psi_r(kH)=k^{-1}H$ \cite[Definition~4.12]{taylor2025systems}. Since $k^{-1}=\omega_m^mk$, the
+$\psi_r(kH)=k^{-1}H$ \cite[Definition~4.13]{taylor2025systems}. Since $k^{-1}=\omega_m^mk$, the
 pairs of this group are the $(\omega_m^i,\omega_m^j)$ and $(\omega_m^ik,\omega_m^{j+m}k)$ with
 $j\equiv ri\pmod n$. Taylor shows that it is a reflection group if and only if, up to conjugacy,
 $r=1$ or $1<r\le n/2$, and $\gcd(r,n)=\gcd(\kappa,\nu)=1$ for $\kappa=n/\gcd(n,r+1)$ and
-$\nu=n/\gcd(n,r-1)$ \cite[Theorem~4.13]{taylor2025systems}. His groups are Waldron's.
+$\nu=n/\gcd(n,r-1)$ \cite[Theorem~4.14]{taylor2025systems}. His groups are Waldron's.
 
 \begin{proposition}\label{prop:taylor}
 \begin{enumerate}
@@ -404,11 +404,11 @@ so $\gcd(\kappa,\nu)=1$. Part~(1) gives $G_m(a,b,n)=G(D_m,C_\ell,\psi_r)$, and, 
 $a$ and $b$ exchanged, $G(D_m,C_\ell,\psi_{n-r})=G_m(b,a,n)$.
 \end{proof}
 
-Taylor's Table~5 lists these groups only for $\ell\ne1$. This omits proper groups: for $m=12$ and
-$r=7$ we have $\ell=1$, $\gcd(7,24)=1$, $\kappa=3$ and $\nu=4$, and $G(D_{12},1,\psi_7)=G_{12}(3,4,24)$
-is proper by Theorem~\ref{thm:waldron}.\footnote{Lean:
-\lean{SymplecticReflectionGroup.taylorPairs_twelve}.} The condition should read $\ell\ne1$ or
-$r\ne1$; for $\ell=r=1$ the group is complex \cite[Theorem~7.5]{taylor2025systems}.
+For example, Taylor's Table~5 has the row $G(D_m,1,\psi_r)$ with $r\ne1$; for $m=12$ and $r=7$ we
+have $\ell=1$, $\gcd(7,24)=1$, $\kappa=3$ and $\nu=4$, and $G(D_{12},1,\psi_7)=G_{12}(3,4,24)$ is
+proper by Theorem~\ref{thm:waldron}.\footnote{Lean:
+\lean{SymplecticReflectionGroup.taylorPairs_twelve}.} For $\ell=r=1$ the group is complex
+\cite[Theorem~7.5]{taylor2025systems}.
 
 \section{The list in rank two}\label{sec:ranktwo-list}
 

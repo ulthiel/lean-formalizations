@@ -7,7 +7,7 @@ public import Ulthiel.SymplecticReflectionGroup.Classification.RankTwoDicyclic
 
 Taylor parametrizes the imprimitive groups of rank two with `K = D_m` and `H = C_ℓ` cyclic,
 `2m = nℓ`, by Cohen's groups `G(D_m, C_ℓ, ψ_r)`, where `ψ_r` is the automorphism of `D_m / C_ℓ`
-with `ψ_r(Hx) = Hx^r` and `ψ_r(Hy) = Hy⁻¹` [Tay25, Definition 4.12]. By [Tay25, Theorem 4.13],
+with `ψ_r(Hx) = Hx^r` and `ψ_r(Hy) = Hy⁻¹` [Tay25, Definition 4.13]. By [Tay25, Theorem 4.14],
 such a group is a reflection group if and only if, up to conjugacy, `r = 1` or `1 < r ≤ n/2`,
 and `gcd(r, n) = gcd(κ, ν) = 1` for `κ = n / gcd(n, r + 1)` and `ν = n / gcd(n, r - 1)`.
 
@@ -18,8 +18,8 @@ the group of pairs of `G(D_m, C_ℓ, ψ_r)` is that of `G_m(a, b, n)` whenever `
 conversely every group `G_m(a, b, n)` of the classification arises from some `r` satisfying
 Taylor's conditions (`exists_taylor_param`).
 
-Taylor's Table 5 lists only `ℓ ≠ 1` [Tay25, Table 5]. This omits proper groups: the group
-`G(D_12, 1, ψ_7)` is `G_12(3, 4, 24)`, a symplectic reflection group which is not complex
+For example, the group `G(D_12, 1, ψ_7)` of the row `G(D_m, 1, ψ_r)`, `r ≠ 1`, of
+[Tay25, Table 5] is `G_12(3, 4, 24)`, a symplectic reflection group which is not complex
 (`taylorPairs_twelve`).
 
 ## References
@@ -38,7 +38,7 @@ section Taylor
 
 variable {m : ℕ}
 
-/-- **Taylor's group `G(D_m, C_ℓ, ψ_r)`** [Tay25, Definition 4.12], for `2m = nℓ`, as a set of
+/-- **Taylor's group `G(D_m, C_ℓ, ψ_r)`** [Tay25, Definition 4.13], for `2m = nℓ`, as a set of
 pairs, with `x = ω` and `y = k`: the pairs `(x, y) ∈ D_m × D_m` with `yH = ψ_r(xH)`, where
 `H = ⟨ω^n⟩` and `ψ_r(ω^i) = ω^(ri)`, `ψ_r(ω^i k) = ω^(ri) k⁻¹ = ω^(ri + m) k`. -/
 def taylorPairs (m n : ℕ) (r : ℤ) : Set (ℍˣ × ℍˣ) :=
@@ -125,7 +125,7 @@ theorem dvd_div_gcd_mul (n c : ℕ) : n ∣ n / Nat.gcd n c * c := by
     _ = n * e := by rw [← mul_assoc, Nat.div_mul_cancel (Nat.gcd_dvd_left n c)]
 
 
-/-- **Taylor's conditions give the conditions of the classification** [Tay25, Theorem 4.13]. Let
+/-- **Taylor's conditions give the conditions of the classification** [Tay25, Theorem 4.14]. Let
 `n ∣ 2m`, `1 ≤ r`, `gcd(r, n) = 1`, and `gcd(κ, ν) = 1` for `κ = n / gcd(n, r + 1)` and
 `ν = n / gcd(n, r - 1)`. Then `n ∣ κ(r + 1)`, `n ∣ ν(r - 1)`, `κ` and `ν` divide `m`, and
 `n = 2κν`, or `n = κν` with `κν` odd. So `G(D_m, C_ℓ, ψ_r)` is `G_m(κ, ν, n)`. -/
@@ -273,10 +273,10 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V] {J : Quate
 variable {e₁ e₂ : V} (hfr : J.IsFrame ![e₁, e₂])
 
 include hfr in
-/-- **Correction to [Tay25, Table 5].** Table 5 lists the groups `G(D_m, C_ℓ, ψ_r)` only for
-`ℓ ≠ 1`. But `G(D_12, 1, ψ_7)` (`m = 12`, `n = 24`, `r = 7`) satisfies the conditions of
-[Tay25, Theorem 4.13], with `κ = 3` and `ν = 4`, and it is `G_12(3, 4, 24)`, a symplectic
-reflection group which is not complex. -/
+/-- **An example from [Tay25, Table 5].** The group `G(D_12, 1, ψ_7)` (`m = 12`, `n = 24`,
+`r = 7`) of the row `G(D_m, 1, ψ_r)`, `r ≠ 1`, satisfies the conditions of [Tay25, Theorem 4.14],
+with `κ = 3` and `ν = 4`, and it is `G_12(3, 4, 24)`, a symplectic reflection group which is not
+complex. -/
 theorem taylorPairs_twelve [FiniteDimensional ℂ V] :
     Nat.Coprime 7 24 ∧ Nat.Coprime (24 / Nat.gcd 24 (7 + 1)) (24 / Nat.gcd 24 (7 - 1)) ∧
     (∀ p, p ∈ dicPairs 12 3 4 24 ↔ p ∈ taylorPairs 12 24 7) ∧

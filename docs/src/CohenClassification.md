@@ -230,15 +230,15 @@ list uses his groups. Taylor revises the same part of Cohen's list in Cohen's no
 $G(K,H,\varphi)$, by determining the groups with more than one system of imprimitivity
 [taylor2025systems](@cite), Table 5. For $K=D_m$, $H=C_\ell$ and $2m=n\ell$, his groups are
 $G(D_m,C_\ell,\psi_r)$, where $\psi_r$ raises the image of $C_{2m}$ in $D_m/H$ to the $r$-th power
-and inverts the image of $k$ [taylor2025systems](@cite), Definition 4.12. These are Waldron's
+and inverts the image of $k$ [taylor2025systems](@cite), Definition 4.13. These are Waldron's
 groups: if $n\mid a(r+1)$, $n\mid b(r-1)$ and $\gcd(a,b)=1$, the groups of pairs of
 $G(D_m,C_\ell,\psi_r)$ and $G_m(a,b,n)$ coincide. Taylor's conditions in
-[taylor2025systems](@cite), Theorem 4.13, $\gcd(r,n)=\gcd(\kappa,\nu)=1$ with
+[taylor2025systems](@cite), Theorem 4.14, $\gcd(r,n)=\gcd(\kappa,\nu)=1$ with
 $\kappa=n/\gcd(n,r+1)$ and $\nu=n/\gcd(n,r-1)$, give $a=\kappa$ and $b=\nu$ with the conditions of
 the list, and conversely every group $G_m(a,b,n)$ of the list is $G(D_m,C_\ell,\psi_r)$ for some $r$
 satisfying them; replacing $r$ by $n-r$ exchanges $a$ and $b$. The rows of Table 5 with
-$K=T,O,I$ are the groups of the list with these $K$. Table 5 omits the groups with $\ell=1$ and
-$r\ne1$ (see the corrections below).
+$K=T,O,I$ are the groups of the list with these $K$. For example, the group $G(D_{12},1,\psi_7)$
+of the row $G(D_m,1,\psi_r)$, $r\ne1$, is $G_{12}(3,4,24)$.
 
 ```lean-decl
 SymplecticReflectionGroup.taylorPairs
@@ -247,6 +247,14 @@ SymplecticReflectionGroup.taylor_params
 SymplecticReflectionGroup.exists_taylor_param
 SymplecticReflectionGroup.mem_taylorPairs_sub_iff
 SymplecticReflectionGroup.taylorPairs_twelve
+```
+
+```result
+source: taylor2025systems
+item: Definition 4.13, Theorem 4.14
+status: formalized with changes
+
+The groups $G(D_m,C_\ell,\psi_r)$ under the conditions of Theorem 4.14 are Waldron's groups $G_m(a,b,n)$ of the list, and conversely.
 ```
 
 ```lean-decl
@@ -721,7 +729,7 @@ status: not formalized
 Table I gives $|L_1|=14$ for $G(O,C_2,1)$. Here $L_1=\{x\in O : x^2\in C_2\}$ consists of $\pm1$
 and the $18$ elements of order $4$ of $O$; they map onto the identity, the six transpositions and
 the three double transpositions of $O/C_2\cong\mathrm{Sym}(4)$, each with two preimages. So
-$|L_1|=20$.
+$|L_1|=20$, as in [waldron2025elementary](@cite), Example 4.3.
 ```
 
 ```correction
@@ -838,16 +846,4 @@ status: formalized
 A misprint: Theorem 5.2 states $H_L=C_{2n/ab}=\langle\omega^{2b}\rangle$ for the higher order
 group. The element $\omega^{2b}$ has order $n/b$, so this should be
 $H_L=C_{2n/ab}=\langle\omega^{ab}\rangle$.
-```
-
-```correction
-source: taylor2025systems
-item: Table 5
-status: not formalized
-
-Table 5 lists the groups $G(D_m,C_\ell,\psi_r)$, $2m=n\ell$, only for $\ell\ne1$. This omits
-proper groups that satisfy the conditions of Theorem 4.13. For $m=12$, $\ell=1$ and $r=7$ one has
-$\gcd(7,24)=1$, $\kappa=3$ and $\nu=4$, and $G(D_{12},1,\psi_7)$ is Waldron's group $G_{12}(3,4,24)$
-[waldron2025elementary](@cite), (5.35), of order $96$, a symplectic reflection group that is not complex. The condition should read
-$\ell\ne1$ or $r\ne1$: for $\ell=r=1$ the group is complex (Theorem 7.5).
 ```
