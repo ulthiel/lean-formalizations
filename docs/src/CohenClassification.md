@@ -170,9 +170,8 @@ linear algebra in `Ulthiel/LinearAlgebra` are not counted.
 | Non-conjugacy (step 7) | 7,600 |
 | List, models and generating matrices | 5,800 |
 
-It was written with Claude Code (claude-opus-5-5) between December 7 and 13, 2026, partly in
-parallel sessions. The session logs give about 68 hours of wall-clock working time, or 86 hours
-summed over the sessions, counting pauses longer than ten minutes as ten minutes.
+It was written with Claude Code (claude-opus-5-5). The AI worked on it for about 86 hours, in
+about 8,800 model calls with about 15 million output tokens.
 
 ## Departures from Cohen
 
