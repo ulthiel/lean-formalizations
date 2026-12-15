@@ -598,8 +598,9 @@ sort: 9.74
 Root system O₃ with H = C₂, K = T and γᵐ in the second family: in every quaternionic frame its reflections generate O₃, it has 30 lines, H_a = C₂, and K_a is conjugate to T for every root.
 ```
 
-**The list.** Cohen states pairwise non-conjugacy only for the imprimitive groups
-([cohen1980finite](@cite), Theorems 2.6 and 2.9), and for his Table I it is false. Here
+**The list.** Cohen claims pairwise non-conjugacy for his Table I ([cohen1980finite](@cite),
+Theorem 2.6), where it is false, and for $n\ge3$ the uniqueness of $K$ (Theorem 2.9); for the
+other groups he does not address it. Here
 groups of different families are separated by being complex, by the rank, by their systems of
 imprimitivity and by primitivity, and groups of one family by the data that the classification
 determines up to conjugacy. The list is arranged so that every group occurs exactly once up to conjugacy: the
