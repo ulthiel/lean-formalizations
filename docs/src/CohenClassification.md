@@ -156,14 +156,14 @@ Groups with primitive complexification: thirteen groups, existing, primitive and
 
 ### Size and duration
 
-The formalization consists of about 78,800 lines of Lean, including documentation, in 149 files in
+The formalization consists of about 79,100 lines of Lean, including documentation, in 150 files in
 the directory `Ulthiel/SymplecticReflectionGroup`; the Shephard–Todd classification and shared
 linear algebra in `Ulthiel/LinearAlgebra` are not counted.
 
 | Part | Lines |
 |:-----|------:|
 | Basics, reductions, rank one, finite groups of unit quaternions | 9,100 |
-| Imprimitive groups (step 4) | 9,900 |
+| Imprimitive groups (step 4) | 10,200 |
 | Groups $E(H)$ (step 5) | 6,000 |
 | Groups primitive over $\mathbb C$ (step 6) | 30,100 |
 | Comparison with Table II | 10,300 |
@@ -229,8 +229,26 @@ reflection systems instead of automorphisms and gives explicit generators
 [waldron2025elementary](@cite), (5.35); the proofs work with these generators, which is why the
 list uses his groups. Taylor revises the same part of Cohen's list in Cohen's notation
 $G(K,H,\varphi)$, by determining the groups with more than one system of imprimitivity
-[taylor2025systems](@cite), Table 5. His table has not been compared entry by entry with the list
-above.
+[taylor2025systems](@cite), Table 5. For $K=D_m$, $H=C_\ell$ and $2m=n\ell$, his groups are
+$G(D_m,C_\ell,\psi_r)$, where $\psi_r$ raises the image of $C_{2m}$ in $D_m/H$ to the $r$-th power
+and inverts the image of $k$ [taylor2025systems](@cite), Definition 4.12. These are Waldron's
+groups: if $n\mid a(r+1)$, $n\mid b(r-1)$ and $\gcd(a,b)=1$, the groups of pairs of
+$G(D_m,C_\ell,\psi_r)$ and $G_m(a,b,n)$ coincide. Taylor's conditions in
+[taylor2025systems](@cite), Theorem 4.13, $\gcd(r,n)=\gcd(\kappa,\nu)=1$ with
+$\kappa=n/\gcd(n,r+1)$ and $\nu=n/\gcd(n,r-1)$, give $a=\kappa$ and $b=\nu$ with the conditions of
+the list, and conversely every group $G_m(a,b,n)$ of the list is $G(D_m,C_\ell,\psi_r)$ for some $r$
+satisfying them; replacing $r$ by $n-r$ exchanges $a$ and $b$. The rows of Table 5 with
+$K=T,O,I$ are the groups of the list with these $K$. Table 5 omits the groups with $\ell=1$ and
+$r\ne1$ (see the corrections below).
+
+```lean-decl
+SymplecticReflectionGroup.taylorPairs
+SymplecticReflectionGroup.mem_taylorPairs_iff
+SymplecticReflectionGroup.taylor_params
+SymplecticReflectionGroup.exists_taylor_param
+SymplecticReflectionGroup.mem_taylorPairs_sub_iff
+SymplecticReflectionGroup.taylorPairs_twelve
+```
 
 ```lean-decl
 SymplecticReflectionGroup.eq_monomialGroup
@@ -576,10 +594,10 @@ Root system O₃ with H = C₂, K = T and γᵐ in the second family: in every q
 **The list.** Cohen does not prove that the groups of his list are pairwise non-conjugate. Here
 groups of different families are separated by being complex, by the rank, by their systems of
 imprimitivity and by primitivity, and groups of one family by the data that the classification
-determines up to conjugacy. The list is arranged so that every group occurs exactly once: the
+determines up to conjugacy. The list is arranged so that every group occurs exactly once up to conjugacy: the
 complex groups $G(m,p,n)_{\mathbb H}$ and the groups of rank one are monomial groups, and of three
-families of conjugate pairs in rank $2$, such as $G_n(1,n,n)$ and $G_{2n}(2,n,4n)$ for odd $n$,
-one group is kept; this is the reason for the last condition in item 2.
+families of conjugate pairs in rank $2$, such as $G_n(1,n,n)$ and $G_{2n}(2,n,4n)$ for odd $n$
+[taylor2025systems](@cite), Theorem 7.7, one group is kept; this is the reason for the last condition in item 2.
 
 ```lean-decl
 SymplecticReflectionGroup.cohen_classification
@@ -649,7 +667,7 @@ status: formalized
 Table I lists a group with $K=T$, $H=1$ and $\alpha$ the conjugation by $i-j$, of order
 $48$, among the proper quaternionic reflection groups. Every group $G(T,1,\alpha)$ with $L_\alpha$
 generating $T$ is complex: the complex subspace $\{ae_1+(iao^{-1})e_2 : a\in\mathbb H\}$ is
-invariant, where $\alpha$ is the conjugation by $o$. Waldron shows that this group is isomorphic
+invariant, where $\alpha$ is the conjugation by $o$. As Taylor observed, this group is isomorphic
 to the complex reflection group $G_{12}$ [waldron2025elementary](@cite), (4.19).
 ```
 
@@ -661,7 +679,7 @@ status: formalized
 Table I lists a group with $K=O$, $H=1$ and $\alpha=c_b$, $b=-k$, of order $96$, among the
 proper quaternionic reflection groups. Since $b^2=-1$, the complex subspace
 $\{ae_1+(iab^{-1})e_2 : a\in\mathbb H\}$ is invariant, so the group is complex. It is conjugate to
-$G(O,1,c_{o_0})$. Waldron shows that this group is isomorphic to the complex reflection group
+$G(O,1,c_{o_0})$. As Taylor observed, this group is isomorphic to the complex reflection group
 $G_{13}$ [waldron2025elementary](@cite), (4.19).
 ```
 
@@ -683,7 +701,7 @@ status: formalized
 
 Table I lists a group with $K=I$, $H=1$ and $\alpha=c_j$, of order $240$, among the proper
 quaternionic reflection groups. Since $j^2=-1$, the complex subspace
-$\{ae_1+(iaj^{-1})e_2 : a\in\mathbb H\}$ is invariant, so the group is complex. Waldron shows that
+$\{ae_1+(iaj^{-1})e_2 : a\in\mathbb H\}$ is invariant, so the group is complex. As Taylor observed,
 it is isomorphic to the complex reflection group $G_{22}$ [waldron2025elementary](@cite), (4.19).
 ```
 
@@ -693,7 +711,7 @@ item: Theorem 2.6, Table I
 status: formalized
 
 Table I gives the order $14400$ for $G(I,I,1)$. The order of $G(K,H,\alpha)$ is $2|K||H|$, so
-$|G(I,I,1)|=2\cdot120\cdot120=28800$.
+$|G(I,I,1)|=2\cdot120\cdot120=28800$ [waldron2025elementary](@cite), Example 4.5.
 ```
 
 ```correction
@@ -821,4 +839,16 @@ status: formalized
 A misprint: Theorem 5.2 states $H_L=C_{2n/ab}=\langle\omega^{2b}\rangle$ for the higher order
 group. The element $\omega^{2b}$ has order $n/b$, so this should be
 $H_L=C_{2n/ab}=\langle\omega^{ab}\rangle$.
+```
+
+```correction
+source: taylor2025systems
+item: Table 5
+status: not formalized
+
+Table 5 lists the groups $G(D_m,C_\ell,\psi_r)$, $2m=n\ell$, only for $\ell\ne1$. This omits
+proper groups that satisfy the conditions of Theorem 4.13. For $m=12$, $\ell=1$ and $r=7$ one has
+$\gcd(7,24)=1$, $\kappa=3$ and $\nu=4$, and $G(D_{12},1,\psi_7)$ is Waldron's group $G_{12}(3,4,24)$
+[waldron2025elementary](@cite), (5.35), of order $96$, a symplectic reflection group that is not complex. The condition should read
+$\ell\ne1$ or $r\ne1$: for $\ell=r=1$ the group is complex (Theorem 7.5).
 ```

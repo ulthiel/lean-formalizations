@@ -76,6 +76,7 @@ public import Ulthiel.SymplecticReflectionGroup.Classification.RankTwo
 public import Ulthiel.SymplecticReflectionGroup.Classification.RankTwoClassification
 public import Ulthiel.SymplecticReflectionGroup.Classification.RankTwoIcosahedral
 public import Ulthiel.SymplecticReflectionGroup.Classification.RankTwoDicyclic
+public import Ulthiel.SymplecticReflectionGroup.Classification.RankTwoTaylor
 public import Ulthiel.SymplecticReflectionGroup.Classification.RankTwoTheorem
 public import Ulthiel.SymplecticReflectionGroup.Classification.MonomialUniqueness
 public import Ulthiel.SymplecticReflectionGroup.Classification.ComplexImprimitive
