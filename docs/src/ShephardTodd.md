@@ -151,19 +151,20 @@ The classification of the finite irreducible unitary reflection groups up to con
 
 ### Size and duration
 
-The formalization consists of about 37,000 lines of Lean, including documentation, in the
+The formalization consists of about 42,000 lines of Lean, including documentation, in the
 directory `Ulthiel/ComplexReflectionGroup`.
 
 | Part | Lines |
 |:-----|------:|
 | Basics, decomposition, Blichfeldt's theorem | 1,700 |
 | Imprimitive groups $G(m,p,n)$ | 1,500 |
-| Primitive groups of rank $2$ | 5,000 |
+| Primitive groups of rank $2$ | 5,100 |
 | Reflections of order $3$ | 3,300 |
-| Line systems: general theory | 3,400 |
-| $3$-, $4$- and $5$-systems | 8,200 |
-| Lattices and existence in rank $\ge3$ | 9,800 |
-| Non-conjugacy and assembly | 4,200 |
+| Line systems: general theory | 3,300 |
+| $3$-, $4$- and $5$-systems | 8,300 |
+| Lattices and existence in rank $\ge3$ | 9,700 |
+| Non-conjugacy and assembly | 4,800 |
+| Matrix models | 4,300 |
 
 It was written with Claude Code (claude-opus-5-5). The AI worked on it for about 27 hours.
 
