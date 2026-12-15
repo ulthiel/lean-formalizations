@@ -10,7 +10,33 @@ permissions:
   contents: read
 
 jobs:
+  # The PDFs of the books in Books/. They are built only when Books/ changes; otherwise they come
+  # from the cache.
+  books:
+    runs-on: ubuntu-latest
+    env:
+      ULTHIEL_STY: f00bc73e9d6b0acb979c6c6ad07e0202e7973cd3
+    steps:
+      - uses: actions/checkout@v4
+      - id: cache
+        uses: actions/cache@v4
+        with:
+          path: books-pdf
+          key: books-${{ env.ULTHIEL_STY }}-${{ hashFiles('Books/**') }}
+      - if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p .texmf
+          curl -sSfL -o .texmf/ulthiel.sty \
+            "https://raw.githubusercontent.com/ulthiel/ulthiel.sty/$ULTHIEL_STY/ulthiel.sty"
+          docker run --rm -v "$PWD":/w -w /w -e TEXINPUTS=/w/.texmf: \
+            texlive/texlive:latest sh Books/build.sh books-pdf
+      - uses: actions/upload-artifact@v4
+        with:
+          name: books
+          path: books-pdf
+
   build:
+    needs: books
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -20,6 +46,10 @@ jobs:
           version: '1'
       - run: julia --project=docs --startup-file=no -e 'using Pkg; Pkg.instantiate()'
       - run: julia --project=docs --startup-file=no docs/make.jl
+      - uses: actions/download-artifact@v4
+        with:
+          name: books
+          path: docs/build/books
       - uses: actions/upload-pages-artifact@v3
         if: github.ref == 'refs/heads/master'
         with:

@@ -58,6 +58,7 @@ makedocs(
             "The Shephard–Todd classification" => "ShephardTodd.md",
             "The Cohen classification" => "CohenClassification.md",
         ],
+        "Books" => "Books.md",
         "Literature" => ["Overview" => "Literature.md", literature...],
         "References" => "References.md",
     ],
