@@ -44,7 +44,7 @@ Mathlib \cite{moura2021lean,mathlib2020}; the formal proof is in the repository
 listed group is an irreducible symplectic reflection group, every such group is conjugate to
 exactly one listed group, and groups of different entries are not conjugate. Beyond the problems
 found by Yamagishi, Waldron and Taylor, the formalization found gaps in proofs of true statements
-and misprints in tables, but no further missing or superfluous group. The Julia package
+and misprints, but no further missing or superfluous group. The Julia package
 ReflectionGroups.jl \cite{thiel2026reflectiongroups}, based on the open source computer algebra
 system OSCAR \cite{OSCAR,OSCAR-book}, constructs all groups of the list as explicit matrix groups.
 
@@ -114,8 +114,8 @@ subgroups of $\mathrm{PGL}_4(\CC)$. The Shephard--Todd classification faces the 
 proof reads the primitive groups off Blichfeldt's lists. Lehrer and Taylor give a different proof
 \cite[Chapters~7--8]{lehrer2009unitary}. Blichfeldt's theorem bounds the order of a reflection;
 the trace of a product of two reflections restricts the angle between their roots; the root
-lines then form line systems with few angles, which can be classified; and every such system
-spans an integral lattice, which gives existence and finiteness of the group. The same chain of
+lines then form line systems with few angles, which can be classified; and suitable integral
+realizations of these systems give existence and finiteness of the groups. The same chain of
 ideas works over the quaternions, and this book follows it:
 \begin{itemize}
 \item Blichfeldt's theorem and the dynamics of angles under conjugation show that all reflections
@@ -123,8 +123,8 @@ ideas works over the quaternions, and this book follows it:
   (Chapter~\ref{ch:angles}).
 \item The angles between roots of reflections of order two take only six values, and the root
   lines form quaternionic line systems. In rank at least three they are the root systems $Q$, $R$,
-  $S_1$, $S_2$, $S_3$, $T$, $U$ of ranks three to five, and integral lattices give their existence
-  (Chapter~\ref{ch:high}).
+  $S_1$, $S_2$, $S_3$, $T$, $U$ of ranks three to five, and suitable integral realizations show that
+  their reflections generate finite groups (Chapter~\ref{ch:high}).
 \item In rank two the covering $\Sp(2)\to\SO(5)$ turns the roots of reflections of order two into
   a line system in $\RR^5$, and the classification of real line systems applies. This gives the
   groups $O_3$, $P_1$, $P_2$, $P_3$; the groups $W(\mathcal O_1)$ and $W(\mathcal O_2)$ have only
