@@ -6,6 +6,13 @@ public import Ulthiel.SymplecticReflectionGroup.Classification.CohenConjugacyRan
 # Completeness of the irredundant rank-two list
 
 Every group of the list `IsCohenRankTwo` is conjugate to a group of `IsCohenRankTwoCanon`.
+
+## References
+
+* [Wal25] S. Waldron, *An elementary classification of the quaternionic reflection groups of rank
+  two*, arXiv:2509.01849, 2025.
+* [Tay26] D. E. Taylor, *Systems of imprimitivity for rank two quaternionic reflection groups*,
+  J. London Math. Soc. 114 (2026), e70751; arXiv:2510.22134.
 -/
 
 @[expose] public section
@@ -354,7 +361,8 @@ theorem pairGroup_rf_eq {n : ℕ} (hn : Odd n) :
 
 include hfr in
 /-- **`G_n(1, n, n)` and `G_{2n}(2, n, 4n)` are conjugate** for odd `n`, by the transformation
-with matrix `(1/√2) [[1, j], [j, 1]]` [Wal25, Theorem 5.3] (where only an isomorphism is given). -/
+with matrix `(1/√2) [[1, j], [j, 1]]` [Tay26, Theorem 7.7]; Waldron gives an isomorphism
+[Wal25, Theorem 5.3]. -/
 theorem conj_dicPairs_odd {n : ℕ} (hn : Odd n) :
     ∃ w : V ≃ₗᵢ[ℂ] V, (∀ x, J (w x) = w (J x)) ∧ ∀ g,
       w * g * w⁻¹ ∈ pairGroup J e₁ e₂ (dicPairs n 1 n n) (swap_mem_dicPairs n 1 n n) ↔

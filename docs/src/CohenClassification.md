@@ -1,10 +1,12 @@
 # The Cohen classification
 
 Cohen classified the finite quaternionic reflection groups, equivalently the finite symplectic
-reflection groups, in 1980 [cohen1980finite](@cite). His list contains errors: some listed groups
-are complex, two are conjugate, some groups are missing, and two proofs have gaps
-[waldron2025elementary](@cite), [waldron2026imprimitive](@cite), [taylor2025systems](@cite). The
-classification below is formalized in Lean, with existence and non-conjugacy of all listed groups.
+reflection groups, in 1980 [cohen1980finite](@cite). Yamagishi, Waldron and Taylor found errors in
+his list [yamagishi2018smoothness](@cite), [waldron2025elementary](@cite),
+[taylor2025systems](@cite), [waldron2026imprimitive](@cite): some listed groups are complex, two
+are conjugate, some groups are missing, and three groups listed as primitive are imprimitive. The
+formalization found gaps in proofs of true statements, and misprints. The classification below is
+formalized in Lean, with existence and non-conjugacy of all listed groups.
 
 ## Symplectic reflection groups
 
@@ -661,9 +663,10 @@ item: Lemma 2.3
 status: formalized
 
 Cohen states, without proof, that $G(K,H,\alpha)$ and $G(K',H',\beta)$ are not conjugate if $K$
-and $K'$ are not conjugate. This is false: Waldron shows that a group $G(O,1,\alpha)$ is
-conjugate to a group $G(T,C_2,\beta)$ [waldron2025elementary](@cite), Example 4.4; this
-counterexample is not checked in Lean. The correct statement is that conjugate groups have
+and $K'$ are not conjugate. This is false [waldron2025elementary](@cite), Example 4.4:
+$G(O,1,\varepsilon)$ is conjugate to $G(T,C_2,c_{o_0})$, where $\varepsilon$ is the identity on
+$T$ and $x\mapsto-x$ on $O\setminus T$, and $c_{o_0}$ is the conjugation by $o_0=(i+j)/\sqrt2$.
+The correct statement is that conjugate groups have
 conjugate $K$ unless $H\subseteq\{\pm1\}$: a conjugating transformation that does not preserve
 the pair of lines $\mathbb He_1,\mathbb He_2$ forces $h^2=1$ for all $h\in H$.
 ```
@@ -697,9 +700,11 @@ source: cohen1980finite
 item: Theorem 2.6, Table I
 status: formalized
 
-Table I lists $G(O,1,\sigma)$ and $G(T,C_2,c_{o_0})$, both of order $96$, as nonconjugate groups.
-They are conjugate: in the basis $f_1=(e_1+e_2)/\sqrt2$, $f_2=o_0(e_1-e_2)/\sqrt2$ with
-$o_0=(i+j)/\sqrt2$, every element of $G(O,1,\sigma)$ has the form of an element of
+Table I lists $G(O,1,\varepsilon)$ and $G(T,C_2,c_{o_0})$, both of order $96$, as nonconjugate
+groups; here $\varepsilon$ (Cohen's $\sigma$) is the identity on $T$ and $x\mapsto-x$ on
+$O\setminus T$. They are conjugate: in the basis $f_1=(e_1+e_2)/\sqrt2$,
+$f_2=o_0(e_1-e_2)/\sqrt2$ with $o_0=(i+j)/\sqrt2$, every element of $G(O,1,\varepsilon)$ has the
+form of an element of
 $G(T,C_2,c_{o_0})$, and the orders agree [waldron2025elementary](@cite), Example 4.4. Yamagishi
 found this conjugacy first: the two groups are his types $(Q)$ and $(J)$
 [yamagishi2018smoothness](@cite), pp. 628, 631.
@@ -755,7 +760,8 @@ status: formalized
 
 Table I misses the groups $G_n(a,b,ab)$ with $ab$ odd and $1<ab<n$, in the notation of the
 classification theorem on the page of the Cohen classification, as found by Waldron
-[waldron2025elementary](@cite), (5.43) and Example 5.3. The first is $G_6(1,3,3)$, of order $192$
+[waldron2025elementary](@cite), (5.43) and Example 5.3, and Taylor [taylor2025systems](@cite),
+Table 5. The first is $G_6(1,3,3)$, of order $192$
 with $H=C_4$. These groups are proper symplectic reflection groups with $K=D_n$ and $H$ cyclic of
 order $2n/ab$, and $4\le 2n/ab<2n$. A group $G(K',H',\beta)$ conjugate to one of them has $K'$
 conjugate to $D_n$, since $|H|>2$ (corrected Lemma 2.3), and then $H'$ conjugate to $H$. The rows

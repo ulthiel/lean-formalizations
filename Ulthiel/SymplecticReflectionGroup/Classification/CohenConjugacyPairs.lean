@@ -6,15 +6,22 @@ public import Ulthiel.SymplecticReflectionGroup.Classification.RankTwoTheorem
 # Conjugacy invariants of the groups `G(A)`
 
 Two groups `G(A)` and `G(A')` of rank two can be conjugate by a transformation which does not
-preserve the system of imprimitivity `{ℍ e₁, ℍ e₂}` [Wal25, Example 4.4]. To separate such groups
-we use invariants of the group itself: its order, the orders of products of two of its
-reflections, the existence of an element of order `15`, and the existence of an element `g` with
-`g + g⁻¹` a given scalar.
+preserve the system of imprimitivity `{ℍ e₁, ℍ e₂}` ([Yam18, pp. 628, 631]; [Wal25, Example 4.4]).
+To separate such groups we use invariants of the group itself: its order, the orders of products of
+two of its reflections, the existence of an element of order `15`, and the existence of an element
+`g` with `g + g⁻¹` a given scalar.
 
 For `G(A)` with `H = {h : (h, 1) ∈ A} ⊆ {±1}`, the reflections are `diag(±1, ±1)` and the
 antidiagonal maps `e₁ ↦ x⁻¹ e₂, e₂ ↦ x e₁` with `(x, x⁻¹) ∈ A`. The product of two antidiagonal
 reflections is `diag(x₂⁻¹ x₁, x₂ x₁⁻¹)`, and every other product of two reflections has fourth
 power `1`.
+
+## References
+
+* [Yam18] R. Yamagishi, *On smoothness of minimal models of quotient singularities by finite
+  subgroups of SL_n(C)*, Glasgow Math. J. 60 (2018), 603–634.
+* [Wal25] S. Waldron, *An elementary classification of the quaternionic reflection groups of rank
+  two*, arXiv:2509.01849, 2025.
 -/
 
 @[expose] public section

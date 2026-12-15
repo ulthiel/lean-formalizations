@@ -20,6 +20,21 @@ The list `QRType` of the symplectically irreducible symplectic reflection groups
 6. the thirteen groups primitive over `ℂ`.
 
 Every type has a model on the standard space `ℂ²ⁿ` with the standard quaternionic structure.
+
+The list is Cohen's [Coh80] with the corrections found by Yamagishi [Yam18], Waldron
+[Wal25, Wal26b], Taylor [Tay26] and in this formalization.
+
+## References
+
+* [Coh80] A. M. Cohen, *Finite quaternionic reflection groups*, J. Algebra 64 (1980), 293–324.
+* [Yam18] R. Yamagishi, *On smoothness of minimal models of quotient singularities by finite
+  subgroups of SL_n(C)*, Glasgow Math. J. 60 (2018), 603–634.
+* [Wal25] S. Waldron, *An elementary classification of the quaternionic reflection groups of rank
+  two*, arXiv:2509.01849, 2025.
+* [Tay26] D. E. Taylor, *Systems of imprimitivity for rank two quaternionic reflection groups*,
+  J. London Math. Soc. 114 (2026), e70751; arXiv:2510.22134.
+* [Wal26b] S. Waldron, *The quaternionic reflection groups with imprimitive complexifications
+  and the finite subgroups of GL(C²)*, arXiv:2611.08691.
 -/
 
 @[expose] public section
@@ -1086,7 +1101,7 @@ def IsQRTypeOf [FiniteDimensional ℂ V] (J : QuaternionicStructure V) (G : Subg
   finrank ℂ V = 2 * τ.rank ∧ IsCohenOf J G τ.toCohen
 
 /-- **The classification of the finite quaternionic reflection groups, compact form**
-([Coh80, Table II], with the corrections of [Wal26b]), as an irredundant list `QRType`.
+([Coh80, Table II], corrected), as an irredundant list `QRType`.
 
 1. Every group with a type is a symplectically irreducible symplectic reflection group.
 2. Every symplectically irreducible symplectic reflection group has exactly one type.

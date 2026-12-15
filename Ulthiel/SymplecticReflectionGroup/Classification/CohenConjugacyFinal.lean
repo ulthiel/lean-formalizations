@@ -5,15 +5,22 @@ public import Ulthiel.SymplecticReflectionGroup.Classification.CohenConjugacyCon
 /-!
 # The classification of the finite quaternionic reflection groups up to conjugacy
 
-Cohen's classification [Coh80], with the corrections of [Wal26b], lists the symplectically
-irreducible symplectic reflection groups by types. This file shows that the list is complete and
-irredundant: every such group has a type, two groups are conjugate by a unitary transformation
-commuting with `J` exactly if their types agree (up to conjugation of the quaternion groups
-`K`, `H` in the families of rank one and of monomial groups).
+Cohen's classification [Coh80] lists the symplectically irreducible symplectic reflection groups
+by types. The list here is Cohen's with the corrections found by Yamagishi [Yam18], Waldron
+[Wal25, Wal26b], Taylor [Tay26] and in this formalization. This file shows that the list is complete
+and irredundant: every such group has a type, two groups are conjugate by a unitary transformation
+commuting with `J` exactly if their types agree (up to conjugation of the quaternion groups `K`, `H`
+in the families of rank one and of monomial groups).
 
 ## References
 
 * [Coh80] A. M. Cohen, *Finite quaternionic reflection groups*, J. Algebra 64 (1980), 293–324.
+* [Yam18] R. Yamagishi, *On smoothness of minimal models of quotient singularities by finite
+  subgroups of SL_n(C)*, Glasgow Math. J. 60 (2018), 603–634.
+* [Wal25] S. Waldron, *An elementary classification of the quaternionic reflection groups of rank
+  two*, arXiv:2509.01849, 2025.
+* [Tay26] D. E. Taylor, *Systems of imprimitivity for rank two quaternionic reflection groups*,
+  J. London Math. Soc. 114 (2026), e70751; arXiv:2510.22134.
 * [Wal26b] S. Waldron, *The quaternionic reflection groups with imprimitive complexifications
   and the finite subgroups of GL(C²)*, arXiv:2611.08691.
 -/
@@ -156,7 +163,7 @@ theorem map_conj_inv {G G' : Subgroup (V ≃ₗᵢ[ℂ] V)} {w : V ≃ₗᵢ[ℂ
 /-! ### The types -/
 
 /-- The types of the symplectically irreducible symplectic reflection groups ([Coh80, Table II],
-corrected by [Wal26b]):
+corrected):
 1. `complex c`: complex, the extension of an irreducible unitary reflection group of
    Shephard–Todd class `c`;
 2. `rankOne K`: `dim_ℂ V = 2`, the group of the finite subgroup `K` of `ℍˣ`;
@@ -359,7 +366,7 @@ theorem IsCohenOf.equiv_of_conj [Nontrivial V] {G G' : Subgroup (V ≃ₗᵢ[ℂ
     exact CohenPrimType.eq_of_conj h h' hwJ e
 
 /-- **Every symplectically irreducible symplectic reflection group has a type** ([Coh80],
-corrected by [Wal26b]). -/
+corrected). -/
 theorem exists_isCohenOf [Nontrivial V] {G : Subgroup (V ≃ₗᵢ[ℂ] V)}
     (hG : IsSymplecticReflectionGroup J G)
     (hirr : IsSymplecticallyIrreducible J (linMaps (G : Set (V ≃ₗᵢ[ℂ] V)))) :
@@ -413,7 +420,7 @@ theorem exists_isCohenOf [Nontrivial V] {G : Subgroup (V ≃ₗᵢ[ℂ] V)}
     exact ⟨.primitive t, trivial, ht⟩
 
 /-- **Cohen's classification of the finite quaternionic reflection groups up to conjugacy**
-([Coh80, Table II], with the corrections of [Wal26b]).
+([Coh80, Table II], corrected).
 1. Every symplectically irreducible symplectic reflection group has a type `τ`
    (`CohenType`).
 2. Two groups with types `τ` and `τ'` are conjugate by a unitary transformation commuting

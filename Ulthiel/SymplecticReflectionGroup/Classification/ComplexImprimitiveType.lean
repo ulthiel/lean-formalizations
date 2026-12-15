@@ -14,9 +14,11 @@ shows that `H` acts primitively on `W`, so that `H S` is one of the model groups
 `4`, `5` (`UnitaryGroup.primitive_rankTwo`), where `S` is the group of scalars: the collineation
 group of `H` is `A₄`, `S₄` or `A₅`.
 
-## Reference
+## References
 
 * [Coh80] A. M. Cohen, *Finite quaternionic reflection groups*, J. Algebra 64 (1980), 293–324.
+* [Wal26b] S. Waldron, *The quaternionic reflection groups with imprimitive complexifications
+  and the finite subgroups of GL(C²)*, arXiv:2611.08691.
 -/
 
 @[expose] public section

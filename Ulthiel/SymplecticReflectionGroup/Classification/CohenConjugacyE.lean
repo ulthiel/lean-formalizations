@@ -10,6 +10,14 @@ invariants: the scalars in `H` are the `2n`-th roots of unity, `|H| = N |Z(H)|` 
 `N = 12, 24, 60` for `t = 3, 4, 5`, and `det(h)^n = 1` for all `h ∈ H` if and only if `χ = 1`.
 A conjugation of `E(H)` onto `E(H')` maps the system `{W, J W}` onto `{W', J W'}`, hence conjugates
 `H` onto `H'`.
+
+## References
+
+* [Coh80] A. M. Cohen, *Finite quaternionic reflection groups*, J. Algebra 64 (1980), 293–324.
+* [Tay26] D. E. Taylor, *Systems of imprimitivity for rank two quaternionic reflection groups*,
+  J. London Math. Soc. 114 (2026), e70751; arXiv:2510.22134.
+* [Wal26b] S. Waldron, *The quaternionic reflection groups with imprimitive complexifications
+  and the finite subgroups of GL(C²)*, arXiv:2611.08691.
 -/
 
 @[expose] public section
@@ -322,7 +330,8 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [FiniteDim
   {J : QuaternionicStructure V}
 
 /-- `G` is Cohen's group `E(H)` for `H = cohenH f₁ f₂ t n χ` with parameters in Cohen's list
-other than the three excluded ones ([Coh80, Lemma 3.3 and Theorem 3.6]; [Wal26b, Lemma 2.4]). -/
+other than the three excluded ones ([Coh80, Lemma 3.3 and Theorem 3.6]; [Tay26, Theorem 7.9];
+[Wal26b, Lemma 2.4]). -/
 def IsCohenEOf (J : QuaternionicStructure V) (G : Subgroup (V ≃ₗᵢ[ℂ] V)) (t n : ℕ) (tw : Bool) :
     Prop :=
   ∃ W : Submodule ℂ V, ∃ hW : IsLagrangian J W, finrank ℂ W = 2 ∧

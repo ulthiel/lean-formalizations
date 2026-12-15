@@ -24,8 +24,12 @@ is complex (`SymplecticReflectionGroup.isComplex_of_cohenT_one`): the complex su
 ## References
 
 * [Coh80] A. M. Cohen, *Finite quaternionic reflection groups*, J. Algebra 64 (1980), 293–324.
+* [Yam18] R. Yamagishi, *On smoothness of minimal models of quotient singularities by finite
+  subgroups of SL_n(C)*, Glasgow Math. J. 60 (2018), 603–634.
 * [Wal25] S. Waldron, *An elementary classification of the quaternionic reflection groups of rank
   two*, arXiv:2509.01849, 2025.
+* [Tay26] D. E. Taylor, *Systems of imprimitivity for rank two quaternionic reflection groups*,
+  J. London Math. Soc. 114 (2026), e70751; arXiv:2510.22134.
 -/
 
 @[expose] public section
@@ -786,8 +790,8 @@ theorem isComplex_pairGroup_of_conj {o : ℍˣ} (ho2 : o ^ 2 = -1) {A : Subgroup
 
 /-- **No proper groups with `K = T`, `H = 1`.** Every group `G(T, 1, α)` with `L_α` generating `T`
 is complex. Cohen's Table I lists such a group, of order `48`, among the proper groups
-[Coh80, Table I]; Waldron shows that it is isomorphic to the complex group `G₁₂`
-[Wal25, (4.19)]. -/
+[Coh80, Table I]; Taylor shows that it is isomorphic to the complex group `G₁₂`
+[Tay26, Theorem 7.3]. -/
 theorem isComplex_of_cohenT_one {A : Subgroup (ℍˣ × ℍˣ)} (hA : ∀ p ∈ A, p.swap ∈ A)
     (hfst : A.map (MonoidHom.fst ℍˣ ℍˣ) = cohenT) (hH : ∀ h : ℍˣ, (h, 1) ∈ A → h = 1)
     (hgen : cohenT ≤ Subgroup.closure {x | (x, x⁻¹) ∈ A}) :
@@ -2061,8 +2065,8 @@ theorem swap_mem_graphPairsO {o : ℍˣ} (ho : o ∈ cohenO) (ho2 : o ^ 2 = -1) 
   calc p.1 = (o * o) * p.1 * (o⁻¹ * o⁻¹) := by rw [hc, hci]; simp
     _ = o * (o * p.1 * o⁻¹) * o⁻¹ := by group
 
-/-- The pairs `(x, x)`, `x ∈ T`, and `(x, -x)`, `x ∈ O \ T`: Cohen's `(O, 1, σ)` for the
-automorphism `σ` of `O` that is the identity on `T` and `-1` on `O \ T`. -/
+/-- The pairs `(x, x)`, `x ∈ T`, and `(x, -x)`, `x ∈ O \ T`: `(O, 1, ε)` for the
+automorphism `ε` of `O` that is the identity on `T` and `-1` on `O \ T` (Cohen's `σ`). -/
 def sgnPairs : Subgroup (ℍˣ × ℍˣ) where
   carrier := {p | p.1 ∈ cohenO ∧ (p.1 ∈ cohenT → p.2 = p.1) ∧ (p.1 ∉ cohenT → p.2 = -p.1)}
   one_mem' := ⟨cohenO.one_mem, fun _ => rfl, fun h => absurd cohenT.one_mem h⟩
@@ -2212,8 +2216,8 @@ theorem conj_graphPairsO_of {A : Subgroup (ℍˣ × ℍˣ)} (hA : ∀ p ∈ A, p
   refine ⟨w, hw, fun g => ?_⟩
   rw [← hwg, pairGroup_congr (hA' := hA') hmap.symm]
 
-/-- **The twist to `(O, 1, σ)`.** If `A = {(x, o y o⁻¹) : (x, y) ∈ (O, 1, σ)}` and
-`(o⁻¹, o) ∈ (O, 1, σ)`, then `G(A)` is conjugate to `G(O, 1, σ)`; the move is
+/-- **The twist to `(O, 1, ε)`.** If `A = {(x, o y o⁻¹) : (x, y) ∈ (O, 1, ε)}` and
+`(o⁻¹, o) ∈ (O, 1, ε)`, then `G(A)` is conjugate to `G(O, 1, ε)`; the move is
 `(x, y) ↦ (x, o⁻¹ y o)`. -/
 theorem conj_sgnPairs_of {A : Subgroup (ℍˣ × ℍˣ)} (hA : ∀ p ∈ A, p.swap ∈ A) {o : ℍˣ}
     (hoO : o ∈ cohenO) (hAeq : A = sgnPairs.map (conjPair 1 o)) (ho : (o⁻¹, o) ∈ sgnPairs) :
@@ -2240,7 +2244,7 @@ theorem conj_sgnPairs_of {A : Subgroup (ℍˣ × ℍˣ)} (hA : ∀ p ∈ A, p.sw
 
 /-- **Cohen's groups with `K = O`, `H = 1`** [Coh80, Theorem 2.6, Table I]. If a group of pairs
 `A` has first projection `O`, `H = 1`, and `L` generates `O`, then `G(A)` is conjugate to
-`G(O, 1, c_{o₀})` or to `G(O, 1, σ)`. The automorphism of `O` defined by `A` is `c_o` or `σ c_o`
+`G(O, 1, c_{o₀})` or to `G(O, 1, ε)`. The automorphism of `O` defined by `A` is `c_o` or `ε c_o`
 for some `o ∈ O` with `o² = ±1`; the cases `o = ±1` in the first and `o ∈ T`, `o² = -1` in the
 second form do not give reflection groups. -/
 theorem conj_of_cohenO_one {A : Subgroup (ℍˣ × ℍˣ)} (hA : ∀ p ∈ A, p.swap ∈ A)
@@ -2334,7 +2338,7 @@ theorem conj_of_cohenO_one {A : Subgroup (ℍˣ × ℍˣ)} (hA : ∀ p ∈ A, p.
       rcases (mem_cyclicQ_two_iff).mp (hle (hgen hηO)) with h | h <;> rw [h] at h0 <;>
         simp at h0 <;> linarith [s2_pos]
     · left; exact conj_graphPairsO_of hfr hA hoO ho2 hAiff
-  · -- `A` is the graph of `σ c_o`.
+  · -- `A` is the graph of `ε c_o`.
     have hAeq : A = sgnPairs.map (conjPair 1 o) :=
       eq_map_conjPair_of_gen hmemO huniq hsO hsu
         (fun x hx => ⟨x, ⟨cohenT_le_cohenO hx, fun _ => rfl, fun h => absurd hx h⟩,
@@ -2504,7 +2508,7 @@ theorem graphPairsO_complex [FiniteDimensional ℂ V] :
       cohenO_le_closure_graphPairsO,
     isComplex_pairGroup_of_conj hfr o₀u_sq _ fun _ hp => (mem_graphPairsO.mp hp).2⟩
 
-/-- **`G(O, 1, σ)` is a symplectic reflection group**: `L` contains the elements of order `4`
+/-- **`G(O, 1, ε)` is a symplectic reflection group**: `L` contains the elements of order `4`
 in `O \ T`. -/
 theorem isSymplecticReflectionGroup_sgnPairs [FiniteDimensional ℂ V] :
     IsSymplecticReflectionGroup J (pairGroup J e₁ e₂ sgnPairs swap_mem_sgnPairs) :=
@@ -2517,7 +2521,7 @@ theorem isSymplecticReflectionGroup_sgnPairs [FiniteDimensional ℂ V] :
 
 end OOne
 
-/-! ### `G(O, 1, σ)` is `G(T, C₂, c_{o₀})` -/
+/-! ### `G(O, 1, ε)` is `G(T, C₂, c_{o₀})` -/
 
 section SgnT
 
@@ -2728,8 +2732,10 @@ theorem mem_bot_iff_sgnPairs (h : ℍˣ) : h ∈ (⊥ : Subgroup ℍˣ) ↔ (h, 
       have : h = -1 := neg_eq_iff_eq_neg.mp (show (1 : ℍˣ) = -h from h2 hT).symm
       exact hT (this ▸ neg_one_mem_of iu_mem_cohenT)
 
-/-- **`G(O, 1, σ)` is conjugate to `G(T, C₂, c_{o₀})`.** In the frame `f₁ = (e₁ + e₂)/√2`,
-`f₂ = o₀ (e₁ - e₂)/√2`, the group `G(O, 1, σ)` is the group `G(T, C₂, c_{o₀})`. -/
+/-- **`G(O, 1, ε)` is conjugate to `G(T, C₂, c_{o₀})`.** In the frame `f₁ = (e₁ + e₂)/√2`,
+`f₂ = o₀ (e₁ - e₂)/√2`, the group `G(O, 1, ε)` is the group `G(T, C₂, c_{o₀})`. Cohen's Table I
+lists the two groups as nonconjugate [Coh80, Table I]. Yamagishi found this conjugacy first: the
+two groups are his types `(Q)` and `(J)` [Yam18, pp. 628, 631]; see also [Wal25, Example 4.4]. -/
 theorem conj_sgnPairs_signedGraph [FiniteDimensional ℂ V] :
     ∃ w : V ≃ₗᵢ[ℂ] V, (∀ x, J (w x) = w (J x)) ∧ ∀ g,
       w * g * w⁻¹ ∈ pairGroup J e₁ e₂ sgnPairs swap_mem_sgnPairs ↔
@@ -2751,7 +2757,7 @@ theorem conj_sgnPairs_signedGraph [FiniteDimensional ℂ V] :
   rw [heq]
   exact mem_pairGroup_conj_iff _ (hfr.map_comm hf) (hfr.map_apply hf 0) (hfr.map_apply hf 1) g
 
-/-- **`G(O, 1, σ)` is not complex**, since it is conjugate to `G(T, C₂, c_{o₀})`. -/
+/-- **`G(O, 1, ε)` is not complex**, since it is conjugate to `G(T, C₂, c_{o₀})`. -/
 theorem sgnPairs_proper [FiniteDimensional ℂ V] :
     IsSymplecticReflectionGroup J (pairGroup J e₁ e₂ sgnPairs swap_mem_sgnPairs) ∧
     ¬ IsComplex J (linMaps (pairGroup J e₁ e₂ sgnPairs swap_mem_sgnPairs :
@@ -2767,7 +2773,7 @@ end SgnT
 
 /-- **Classification for `K = O`** [Coh80, Theorem 2.6, Table I]. Let `A` be a group of pairs
 with first projection `O` such that `L` generates `O`. Then `G(A)` is conjugate to
-`G(O, 1, c_{o₀})` (complex), to `G(O, 1, σ)`, to `G(O, C₂, 1)` or to `G(O, D₂, 1)`, or `A` is
+`G(O, 1, c_{o₀})` (complex), to `G(O, 1, ε)`, to `G(O, C₂, 1)` or to `G(O, D₂, 1)`, or `A` is
 `(O, T, 1)` or `(O, O, 1)`. -/
 theorem classification_cohenO {A : Subgroup (ℍˣ × ℍˣ)} (hA : ∀ p ∈ A, p.swap ∈ A)
     (hfst : A.map (MonoidHom.fst ℍˣ ℍˣ) = cohenO)

@@ -265,7 +265,7 @@ theorem concl_of_std [FiniteDimensional ℂ V] {A : Subgroup (ℍˣ × ℍˣ)} (
       ⟨hn, hc, rfl⟩ | ⟨hn, hc, rfl⟩
     · exact Or.inl (isComplex_of_conj hw hwg (isComplex_pairGroup_of_conj hfr o₀u_sq _
         fun _ hp => (mem_graphPairsO.mp hp).2))
-    · -- `G(O, 1, σ)` is conjugate to `G(T, C₂, c_{o₀})`.
+    · -- `G(O, 1, ε)` is conjugate to `G(T, C₂, c_{o₀})`.
       obtain ⟨u, hu, hug⟩ := conj_sgnPairs_signedGraph hfr
       have hu' : ∀ x, J (u⁻¹ x) = u⁻¹ (J x) := fun x => by
         change J (u.symm x) = u.symm (J x)

@@ -12,9 +12,18 @@ groups [Coh80] which are formalized: a symplectically irreducible symplectic ref
 complex, of rank one, imprimitive (monomial of rank at least three, or of rank two), a group
 `E(H)`, or primitive as a complex group. The last case, [Coh80, §4], is not treated here.
 
-## Reference
+The list here is Cohen's with the corrections found by Yamagishi [Yam18], Waldron
+[Wal25, Wal26b], Taylor [Tay26] and in this formalization.
+
+## References
 
 * [Coh80] A. M. Cohen, *Finite quaternionic reflection groups*, J. Algebra 64 (1980), 293–324.
+* [Yam18] R. Yamagishi, *On smoothness of minimal models of quotient singularities by finite
+  subgroups of SL_n(C)*, Glasgow Math. J. 60 (2018), 603–634.
+* [Wal25] S. Waldron, *An elementary classification of the quaternionic reflection groups of rank
+  two*, arXiv:2509.01849, 2025.
+* [Tay26] D. E. Taylor, *Systems of imprimitivity for rank two quaternionic reflection groups*,
+  J. London Math. Soc. 114 (2026), e70751; arXiv:2510.22134.
 * [Wal26b] S. Waldron, *The quaternionic reflection groups with imprimitive complexifications
   and the finite subgroups of GL(C²)*, arXiv:2611.08691.
 -/
@@ -30,8 +39,8 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [FiniteDim
   [Nontrivial V] {J : QuaternionicStructure V} {G : Subgroup (V ≃ₗᵢ[ℂ] V)}
 
 /-- **Classification up to the primitive case** ([Coh80, Example 1.1, Theorems 2.6, 2.9 and 3.6,
-Lemma 3.3], with the corrections of [Wal26b]). A symplectically irreducible symplectic reflection
-group `G` is one of the following:
+Lemma 3.3], corrected). A symplectically irreducible symplectic reflection group `G` is one of the
+following:
 1. complex (it comes from an irreducible unitary reflection group, `extendGroup_restrictGroup`);
 2. of rank one, `dim_ℂ V = 2`, and then cyclic, dicyclic, tetrahedral, octahedral or icosahedral
    (`rankOne_classification`);
