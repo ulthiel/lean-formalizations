@@ -181,7 +181,7 @@ $p=\sum_ja_j\otimes f_j$. In a spherical fusion category, the left and the right
 [EGNO; Proposition 4.7.3](@cite). So both traces are
 $\sum_ja_j\otimes\operatorname{Tr}^L(f_j)$. The fourth statement is Theorem 2.1 of
 [maurer2024computing](@cite) applied to $\mathcal C\boxtimes K$, see
-[The center](Center.md#The-induction-functor).
+[The induction functor](CenterInduction.md).
 
 ## The center of $\mathcal C\boxtimes K$
 

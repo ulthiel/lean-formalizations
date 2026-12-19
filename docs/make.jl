@@ -40,21 +40,39 @@ makedocs(
     pages = [
         "Home" => "index.md",
         "Tensor categories" => [
-            "Conventions" => "TensorCategory/Conventions.md",
-            "Duals" => "TensorCategory/Duals.md",
-            "Fusion categories" => "TensorCategory/Fusion.md",
-            "The Grothendieck ring" => "TensorCategory/GrothendieckRing.md",
-            "Frobenius–Perron dimension" => "TensorCategory/FPdim.md",
-            "Pivotal and spherical categories" => "TensorCategory/Pivotal.md",
-            "Ribbon categories" => "TensorCategory/Ribbon.md",
-            "Braid group actions" => "TensorCategory/BraidGroup.md",
-            "Unitary categories" => "TensorCategory/Unitary.md",
-            "The center" => "TensorCategory/Center.md",
+            "Basics" => [
+                "Conventions" => "TensorCategory/Conventions.md",
+                "Duals" => "TensorCategory/Duals.md",
+                "Fusion categories" => "TensorCategory/Fusion.md",
+                "The Grothendieck ring" => "TensorCategory/GrothendieckRing.md",
+                "Frobenius–Perron dimension" => "TensorCategory/FPdim.md",
+            ],
+            "Additional structure" => [
+                "Pivotal and spherical categories" => "TensorCategory/Pivotal.md",
+                "Ribbon categories" => "TensorCategory/Ribbon.md",
+                "Braid group actions" => "TensorCategory/BraidGroup.md",
+                "Unitary categories" => "TensorCategory/Unitary.md",
+            ],
+            "The Drinfeld center" => [
+                "The center" => "TensorCategory/Center.md",
+                "Semisimplicity" => "TensorCategory/CenterSemisimple.md",
+                "The induction functor" => "TensorCategory/CenterInduction.md",
+                "Computing the simple objects" => "TensorCategory/CenterSimples.md",
+                "The dimension of the center" => "TensorCategory/CenterDimension.md",
+                "The unitary center" => "TensorCategory/CenterUnitary.md",
+            ],
+            "Modular categories" => [
+                "Modular categories" => "TensorCategory/Modular.md",
+                "Modularity of centers" => "TensorCategory/ModularCenter.md",
+            ],
             "Scalar extension" => "TensorCategory/ScalarExtension.md",
-            "Skeletal data" => "TensorCategory/Skeletal.md",
-            "Modular categories" => "TensorCategory/Modular.md",
+            "Skeletal data" => [
+                "Skeletal data" => "TensorCategory/Skeletal.md",
+                "Rigidity, pivotal structures and braidings" => "TensorCategory/SkeletalStructures.md",
+                "Checking skeletal data" => "TensorCategory/SkeletalCheck.md",
+            ],
         ],
-        "Various topics" => [
+        "Reflection groups" => [
             "The Shephard–Todd classification" => "ShephardTodd.md",
             "The Cohen classification" => "CohenClassification.md",
         ],

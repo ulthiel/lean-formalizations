@@ -8,4 +8,4 @@ $\mathcal C$ is a pivotal fusion category over a field $k$ with $\dim(\mathcal C
 $\mathcal Z(\mathcal C)$ and $I$ the induction functor.
 
 The output of the implementation can be checked independently of the algorithms by the
-[certificate for the simple objects of the center](../TensorCategory/Center.md#A-certificate-for-the-simple-objects).
+[certificate for the simple objects of the center](../TensorCategory/CenterSimples.md#A-certificate-for-the-simple-objects).
