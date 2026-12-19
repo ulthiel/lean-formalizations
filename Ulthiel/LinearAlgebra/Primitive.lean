@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Mathlib.Algebra.Module.Submodule.Map
@@ -8,7 +14,9 @@ public import Mathlib.Order.SupIndep
 
 A set of linear maps of a vector space `V` acts *imprimitively* if `V` is the direct sum of at
 least two nonzero subspaces which the maps permute, and *primitively* otherwise
-[LT, Definition 2.1].
+[LT, Definition 2.1]. These notions are used throughout the Shephard–Todd classification
+(`ComplexReflectionGroup.shephardTodd_classification`) and the Cohen classification
+(`SymplecticReflectionGroup.cohen_compact`).
 
 ## Reference
 

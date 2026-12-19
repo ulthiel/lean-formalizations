@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.CohenConjugacyFinal
@@ -8,6 +14,17 @@ public import Ulthiel.SymplecticReflectionGroup.Classification.CohenConjugacyFin
 Every finite subgroup of `ℍˣ` is conjugate to exactly one of `C_m` (`m ≥ 1`), `D_m` (`m ≥ 2`),
 `T`, `O`, `I` (`QGroup`). These are the parameters `K` of the rank-one groups `Q(K)` and of the
 monomial groups `G_n(K, H)`.
+
+The pairs `(K, H)` with `[K, K] ≤ H ≤ K`, up to simultaneous conjugacy, are listed in the same way
+(`QPair`); the possible `H` come from the normal subgroups of `T`, `O`, `I`
+(`Ulthiel.SymplecticReflectionGroup.Classification.QuaternionNormal`). These lists parametrize the
+list of all groups (`SymplecticReflectionGroup.cohen_classification`).
+
+The groups are Cohen's representatives [Coh80, Example 1.1]. The proofs here are our own.
+
+## Reference
+
+* [Coh80] A. M. Cohen, *Finite quaternionic reflection groups*, J. Algebra 64 (1980), 293–324.
 -/
 
 @[expose] public section

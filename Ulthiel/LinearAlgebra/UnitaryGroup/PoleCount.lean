@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Mathlib.GroupTheory.GroupAction.Quotient
@@ -30,7 +36,16 @@ where `O` runs over the orbits, `N = |α| / |Z|` and `n_O = |α_b| / |Z|` for `b
 If every orbit has at least three points, the only solutions are three orbits with
 `(n_O) = (2, 3, 3), (2, 3, 4), (2, 3, 5)` and `N = 12, 24, 60` (`pole_numeric`). These are the
 tetrahedral, octahedral and icosahedral cases of the classification of the finite rotation groups
-[LT, §5.2]; the orbits with at most two points belong to the cyclic and dihedral groups.
+[LT, Theorem 5.13]; the orbits with at most two points belong to the cyclic and dihedral groups.
+
+The count is the one in the proof of [LT, Theorem 5.12], where a finite group of unit quaternions
+acts by conjugation on the sphere of pure unit quaternions, with `Z = {±1}`. It yields the orders
+of the finite primitive unitary groups of rank two modulo scalars (`UnitaryGroup.poleType`).
+
+## Reference
+
+* [LT] G. I. Lehrer, D. E. Taylor, *Unitary reflection groups*, Australian Mathematical Society
+  Lecture Series 20, Cambridge University Press, 2009.
 -/
 
 @[expose] public section

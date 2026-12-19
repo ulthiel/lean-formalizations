@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.ComplexReflectionGroup.Classification.Lattice
@@ -8,8 +14,10 @@ public import Ulthiel.ComplexReflectionGroup.Classification.LowDimension
 
 This file contains the tools for the classification of the indecomposable `k`-systems by
 simple extensions [LT, §7.8–7.12]: the possible angles between the lines of a `k`-system with
-`k ≤ 5`, the coordinates of a root with respect to an orthonormal family, and the extension
-theorems.
+`k ≤ 5`, the coordinates of a root with respect to an orthonormal family, and the first steps of
+the extensions of `D_n^{(k)}` [LT, Lemma 7.20, Theorems 7.21, 7.22]. They are used in the
+classifications of the `3`-, `4`- and `5`-systems (`ThreeSystems`, `RealThreeSystems`,
+`FourSystems`, `FiveSystems`).
 
 Roots are normalized to `(a, a) = 2`, as in [LT]. In [LT] the form is linear in the first
 argument; in Lean it is linear in the second, so `(u, v)` of [LT] is `inner ℂ v u`.

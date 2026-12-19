@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.ComplexImprimitive
@@ -19,6 +25,8 @@ In Cohen's notation, where `G` is the complexification `E(H)` and `H` is the gro
 restrictions to `W` of the elements of `G` stabilizing `W`, the second statement is the condition
 `det(h) 1 ∈ H` for `h ∈ H`. In Waldron's notation it is the identity `g^s = det(g)⁻¹ g`
 [Wal26b, (2.9)].
+
+Both statements serve the description of the groups `E(H)` in `ComplexImprimitiveGroups`.
 
 ## References
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.FrameCoords
@@ -14,6 +20,9 @@ A *phase* is a unit `u` with `(eₗ + u eₘ)/√2 ∈ S`; by the symmetries thi
 the pair `l ≠ m`. The phases form a group `P` (for `k ≥ 3`), and `Re (u v̄) ∈ {0, ±1}` for
 phases `u, v`, because both `(eₗ ± v eₘ)/√2` are roots and the angle between `(eₗ + u eₘ)/√2`
 and `(eₗ ± v eₘ)/√2` is `(1 ± Re (u v̄))/2`.
+
+Used for the case of two roots at angle `1/2` in the classification of the primitive groups with
+`dim_ℂ V > 4` (`SymplecticReflectionGroup.classification_high`). The arguments are our own.
 -/
 
 @[expose] public section

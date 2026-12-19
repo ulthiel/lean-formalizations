@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.AxisMap
@@ -14,6 +20,10 @@ map `g` commuting with `J` acts on coordinates by a matrix `M_g` with `M_g M_g�
 transforms under `g` by the orthogonal map `ρ(M_g)` (`SymplecticReflectionGroup.OrderThree.IsQFrame.axis_map`),
 and under the reflection of order two in a unit vector `b` by `y ↦ 2 ⟨axis b, y⟩ axis b - y`
 (`SymplecticReflectionGroup.OrderThree.IsQFrame.axis_qrefl`).
+
+These facts carry the axis map of `AxisMap` over to symplectic reflection groups, for the
+classification of the primitive groups of rank two
+(`SymplecticReflectionGroup.OrderThree.classification_four`). The arguments are our own.
 -/
 
 @[expose] public section

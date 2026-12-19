@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.CohenConjugacyFour
@@ -10,6 +16,14 @@ frame. `IsCohenPrimitiveOf J G t` records which one, by a type `t : CohenPrimTyp
 by a unitary map commuting with `J` preserves the type (`CohenPrimType.eq_of_conj`): the dimension
 separates the ranks, and within a rank the separations of `CohenConjugacy` and
 `CohenConjugacyFour` apply.
+
+This is the part of the classification up to conjugacy
+(`SymplecticReflectionGroup.cohen_classification`) for the groups primitive over `ℂ`. The
+arguments are our own.
+
+## Reference
+
+* [Coh80] A. M. Cohen, *Finite quaternionic reflection groups*, J. Algebra 64 (1980), 293–324.
 -/
 
 @[expose] public section

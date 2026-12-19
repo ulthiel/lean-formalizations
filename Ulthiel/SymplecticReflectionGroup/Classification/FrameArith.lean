@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.AngleArith
@@ -10,6 +16,9 @@ roots. They are angles, and so is `(1 - 2s)²` for every partial sum `s` of them
 (`SymplecticReflectionGroup.isAngle_partial`). This file draws the arithmetic consequences: at
 most four of them are nonzero (`SymplecticReflectionGroup.false_of_five`), and three nonzero ones
 with sum less than `1` are all `1/4` (`SymplecticReflectionGroup.triple_cases`).
+
+Used for the case of two roots at angle `1/2` in the classification of the primitive groups with
+`dim_ℂ V > 4` (`SymplecticReflectionGroup.classification_high`). The arguments are our own.
 -/
 
 @[expose] public section

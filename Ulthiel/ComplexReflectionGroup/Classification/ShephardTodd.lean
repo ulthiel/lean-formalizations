@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.ComplexReflectionGroup.Classification.MonomialCoincidences
@@ -8,7 +14,18 @@ public import Ulthiel.ComplexReflectionGroup.Classification.ModelTransport
 
 Every irreducible finite unitary reflection group is conjugate to exactly one group of the list
 of Shephard and Todd [LT, Theorem 8.29]: a cyclic group, a group `G(m, p, n)` with `n ≥ 2`, one of
-the `19` primitive groups of rank `2`, or one of the primitive groups of rank at least `3`.
+the `19` primitive groups of rank `2`, or one of the primitive groups of rank at least `3`
+(`shephardTodd_classification`).
+
+This is the final form of the classification. It combines `FirstList` with the existence and
+conjugacy results of `RankTwoExistence`, `Distinctness`, `MonomialCoincidences` and
+`ModelTransport`. It is used for the matrix models (`MatrixModels`) and for the classification of
+the finite quaternionic reflection groups (`SymplecticReflectionGroup`).
+
+## Reference
+
+* [LT] G. I. Lehrer, D. E. Taylor, *Unitary reflection groups*, Australian Mathematical Society
+  Lecture Series 20, Cambridge University Press, 2009.
 -/
 
 @[expose] public section

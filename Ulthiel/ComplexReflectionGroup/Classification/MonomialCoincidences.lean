@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.ComplexReflectionGroup.Classification.Distinctness
@@ -17,6 +23,15 @@ and `G(4, 4, 2)` (`monomialGroup_eq_of_conj`); these two are conjugate
   otherwise, which determines `m ≥ 5`;
 * the angle value `1/2`, three lines pairwise at `45°`, and realness, which separate the remaining
   cases.
+
+These results give the uniqueness of the class in `shephardTodd_classification` (`ShephardTodd`)
+for the groups `G(m, p, n)`. The conjugacy of `G(2, 1, 2)` and `G(4, 4, 2)` is
+[LT, Example 2.11 (vii)]; the invariants and the other arguments are our own.
+
+## Reference
+
+* [LT] G. I. Lehrer, D. E. Taylor, *Unitary reflection groups*, Australian Mathematical Society
+  Lecture Series 20, Cambridge University Press, 2009.
 -/
 
 @[expose] public section

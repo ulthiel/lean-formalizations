@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Mathlib.CategoryTheory.Idempotents.Karoubi
@@ -19,10 +25,18 @@ The coherence axioms are reduced to those of `C`: every structure morphism of `K
 given by the corresponding morphism of `C` composed with the idempotent of its source
 (`IsGiven`), and this is stable under composition and whiskering.
 
+The Karoubi envelope is needed for the scalar extension `C ⊠ K = Karoubi (C ⊗ K)` of a linear
+monoidal category [MT, Section 5.1], see `Ulthiel.TensorCategory.ScalarExtensionFusion`. The
+constructions and proofs are our own.
+
 ## Main definitions
 
 * `TensorCategory.KaroubiMonoidal.exactPairing`: an exact pairing of `C` with compatible
   idempotents gives an exact pairing in `Karoubi C`.
+
+## Reference
+
+* [MT] F. Mäurer, U. Thiel, *Computing the center of a fusion category*, arXiv:2406.13438.
 -/
 
 @[expose] public noncomputable section

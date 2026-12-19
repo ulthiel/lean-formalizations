@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Mathlib.GroupTheory.PresentedGroup
@@ -27,7 +33,8 @@ For a twist `θ` [EGNO, Definition 8.10.1], the full twist `(σ_1 ⋯ σ_{n-1})^
 `(σ_1 ⋯ σ_{n-1})^n = (σ_1 ⋯ σ_{n-2})^{n-1} σ_{n-1} ⋯ σ_1 σ_1 ⋯ σ_{n-1}`, and `σ_{n-1} ⋯ σ_1 σ_1 ⋯ σ_{n-1}` acts
 on `P_n = P_{n-1} ⊗ X` by `c_{X,P_{n-1}} ∘ c_{P_{n-1},X}`, so that [EGNO, (8.32)] applies. If the twists of `T`
 and `X` are scalars `t` and `x`, the full twist acts on `Hom(T, P_n)` by the scalar `t x^{-n}`, see
-`fullTwist_smul`. This holds for simple `T` and `X` if the category is split.
+`fullTwist_smul`. This holds for simple `T` and `X` if the category is split. The computation of
+the full twist is our own.
 
 The conventions are those of TensorCategories.jl: the braiding `c_{X,Y} : X ⊗ Y → Y ⊗ X` is that of
 [EGNO, Definition 8.1.1] and the associator is `(X ⊗ Y) ⊗ Z → X ⊗ (Y ⊗ Z)`.

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.CohenConjugacyPairs
@@ -9,6 +15,16 @@ The antidiagonal reflections of `G_m(a, b, r)` are given by the `x` with `(x, x�
 of pairs: `x = ω^i` with `a ∣ i`, or `x = ω^i k` with `b ∣ i`. Hence the product of two
 reflections has order dividing `2m/a`, `2m/b` or `4` (if `H ⊆ {±1}`), and the orders `2m/a`
 and `2m/b` occur.
+
+These invariants serve the non-conjugacy of the groups of rank two
+(`SymplecticReflectionGroup.isCohenPM_eq_of_conj`) in the classification up to conjugacy
+(`SymplecticReflectionGroup.cohen_classification`). The groups `G_m(a, b, r)` are Waldron's
+[Wal25, Theorems 5.1, 5.2]; the arguments are our own.
+
+## References
+
+* [Wal25] S. Waldron, *An elementary classification of the quaternionic reflection groups of rank
+  two*, arXiv:2509.01849, 2025.
 -/
 
 @[expose] public section

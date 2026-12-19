@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.QuaternionicInner
@@ -13,6 +19,10 @@ set `R` of unit vectors, closed under multiplication by unit quaternions and und
 (`SymplecticReflectionGroup.IsThreeSystem`). These are the quaternionic analogues of the
 `3`-systems of [LT, Definition 7.6]: two reflections in `R` commute or generate a group of order
 `6`.
+
+Used for the case of angles in `{0, 1/4, 1}` in the classification of the primitive groups with
+`dim_ℂ V > 4` (`SymplecticReflectionGroup.classification_high`), which leads to the systems `S₁` and
+`U`. The arguments are our own.
 
 ## Local normalization
 

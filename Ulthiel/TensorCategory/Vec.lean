@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.TensorCategory.Fusion
@@ -13,7 +19,8 @@ public import Mathlib.LinearAlgebra.Dimension.Constructions
 
 The category of finite-dimensional vector spaces over a field is a fusion category
 [EGNO, Example 4.1.2]. Mathlib only chooses duals on one side; the duals on the other side come from
-the symmetric braiding.
+the symmetric braiding. It is the basic example for the definitions of
+`Ulthiel.TensorCategory.Fusion`.
 
 ## References
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.AxisDFive
@@ -8,6 +14,9 @@ public import Ulthiel.SymplecticReflectionGroup.Classification.AxisDFive
 We write the systems of axes found in `IsQFrame.axisSet_cases'` in real coordinates: five pairwise
 orthogonal pairs `±xₖ` (`A₁⁵`), the system `B₅` in an orthonormal family, and `A₅` in a family
 `v₁, …, v₅` with `(vᵢ, vⱼ) = (1 + δᵢⱼ)/2`.
+
+This is a step in the classification of the primitive groups of rank two
+(`SymplecticReflectionGroup.OrderThree.classification_four`). The arguments are our own.
 -/
 
 @[expose] public section

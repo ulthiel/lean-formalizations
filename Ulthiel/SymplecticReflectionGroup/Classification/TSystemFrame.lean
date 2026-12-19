@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.TSystemCoord
@@ -29,6 +35,14 @@ whose first coordinate has the square `(3 ± √5)/8`.
    coordinates `⟨eᵢ, v⟩` has rank one. So a unit multiple of `v` has real coordinates on `H₃`
    (`SymplecticReflectionGroup.exists_real_gold`), and a unit multiple of `e₄` makes the fourth
    coordinate real.
+
+Used for the case of a golden angle `(3 ± √5)/8` without the angle `1/2` in the classification of
+the primitive groups with `dim_ℂ V > 4` (`SymplecticReflectionGroup.classification_high`), which
+leads to the system `T`. The arguments are our own.
+
+## Reference
+
+* [Coh80] A. M. Cohen, *Finite quaternionic reflection groups*, J. Algebra 64 (1980), 293–324.
 -/
 
 @[expose] public section

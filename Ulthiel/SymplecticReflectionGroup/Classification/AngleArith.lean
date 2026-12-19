@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
@@ -9,6 +15,10 @@ The squared angles `|⟨a, b⟩|²` of two roots of order two of a primitive sym
 with `dim_ℂ V > 4` lie in `{0, 1/4, 1/2, 1}` or are roots of `16 t² - 12 t + 1`
 (`SymplecticReflectionGroup.qangle_mem`). This file classifies the squared coordinates of a root
 with respect to the two orthonormal frames of a `B₂`-plane (`SymplecticReflectionGroup.pattern_cases`).
+
+It serves the classification of the primitive groups of rank at least three
+(`SymplecticReflectionGroup.classification_high`), in the files `HalfAngle` and `CoordThree`.
+The arithmetic is our own.
 -/
 
 @[expose] public section

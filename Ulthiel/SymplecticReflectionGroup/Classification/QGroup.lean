@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.S3Group
@@ -14,6 +20,13 @@ inner products. The reflections in the vectors `(eₗ + u eₘ)/√2` permute th
 them by phases; they carry `(1/2, 1/2, y₀)` to all vectors of the third kind of the system `Q` of
 [Coh80, Table II]. Hence the reflections in the vectors of `Q` generate a symplectic reflection
 group (`SymplecticReflectionGroup.isSymplecticReflectionGroup_qSet`).
+
+Used for the converse part of `SymplecticReflectionGroup.classification_high`: the group of the
+system `Q` exists. The construction is our own.
+
+## Reference
+
+* [Coh80] A. M. Cohen, *Finite quaternionic reflection groups*, J. Algebra 64 (1980), 293–324.
 -/
 
 @[expose] public section

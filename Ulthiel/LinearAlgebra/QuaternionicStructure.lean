@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Spectrum
@@ -28,7 +34,12 @@ transformations preserves some symplectic form `ω`, then there is a quaternioni
 commuting with it and an invertible map `T` commuting with it such that
 `ω x y = ω_J (T x) (T y)` (`QuaternionicStructure.exists_of_isAlt`). This is the direction
 (iii) ⇒ (ii) of [Coh80, Proposition 1.4], without the hypothesis that the group is finite and
-irreducible.
+irreducible. The proof is not Cohen's: `J` comes from the polar decomposition of the
+conjugate-linear map `A` with `⟪A x, y⟫ = ω x y`.
+
+Quaternionic structures are the setting of the symplectic reflection groups
+(`SymplecticReflectionGroup.IsSymplecticReflectionGroup`) and of their classification
+(`SymplecticReflectionGroup.cohen_compact`).
 
 ## Reference
 

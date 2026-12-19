@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.Monomial
@@ -41,6 +47,11 @@ with `p u ↦ (p q) u`. A finite subgroup `K` of `ℍˣ` thus corresponds to the
 one conjugacy class for each order in `{24, 48, 120}`. The cyclic case gives `C_m`; the dicyclic
 case gives `⟨C_{2m}, j⟩`, which conjugation by `(1 + i)/√2` maps to `D_m`. Cohen's groups `T`,
 `O`, `I` represent the three remaining classes (`Ulthiel.SymplecticReflectionGroup.Classification.QuaternionGroups`).
+
+Used for the groups of rank one in the classification (`SymplecticReflectionGroup.classification`)
+and for the finite subgroups of `ℍˣ`, which parametrize the groups of higher rank. Cohen states the
+list of these subgroups [Coh80, Example 1.1] and refers to Du Val's book for the proof. Here it is
+derived from the groups of rank one; apart from [LT, Theorem 5.14], the arguments are our own.
 
 ## References
 

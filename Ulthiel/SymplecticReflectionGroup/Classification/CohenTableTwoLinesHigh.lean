@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.CohenTableTwoLines
@@ -11,6 +17,13 @@ every line of the system is the line of some `f i`, that every `f i` spans a lin
 and that different indices give different lines. For the last point two invariants of a line
 suffice: the set of coordinates that vanish, and, if two vectors of a line agree in a nonzero
 coordinate, they are equal.
+
+This checks the column "lines" of Cohen's table (`CohenTableTwoLines`) for `Q`, `S₁`, `S₂`, `S₃`
+and `U`. The counts are our own.
+
+## Reference
+
+* [Coh80] A. M. Cohen, *Finite quaternionic reflection groups*, J. Algebra 64 (1980), 293–324.
 -/
 @[expose] public section
 

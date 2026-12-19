@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.TensorCategory.SkeletalBasis
@@ -16,6 +22,8 @@ F-matrices, and its compatibility with the unit constraints is the normalization
 
 If `C` is split semisimple with finitely many simple objects and the `X_c` represent all simple
 objects, the functor is essentially surjective, hence a monoidal equivalence [TY, Section 2].
+TensorCategories.jl uses this to certify that skeletal data describe a given category
+(`FusionBasis.functor_isEquivalence`). The proofs are our own.
 
 ## References
 

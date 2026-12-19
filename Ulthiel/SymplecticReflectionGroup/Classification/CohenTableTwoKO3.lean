@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.CohenTableTwoKP
@@ -18,6 +24,13 @@ vertices.
 * Lower bound: `q ↦ t̄ q t` permutes the `tq r` for `t = i, j, ω`, so `T ≤ K_a`.
 * All roots: an isometry maps `o3w` to `o3v`; its lift `u` has `K_{ua} = K_a = T`, and the axis
   of `ua` is `±(u₁ - u₀)`, which the group moves to every axis `±(uᵢ - uⱼ)`.
+
+This checks an entry of the column `K` of Cohen's table (`CohenTableTwoK`). The computation is our
+own.
+
+## Reference
+
+* [Coh80] A. M. Cohen, *Finite quaternionic reflection groups*, J. Algebra 64 (1980), 293–324.
 -/
 
 @[expose] public section

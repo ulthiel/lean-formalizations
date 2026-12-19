@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.TensorCategory.ScalarExtensionCenter
@@ -12,7 +18,8 @@ fully faithful braided monoidal functor `Z(C) ⊠ K ⥤ Z(C ⊠ K)` of
 `Ulthiel.TensorCategory.ScalarExtensionCenter` is an equivalence (`centerScalarExt_isEquivalence`),
 so `Z(C) ⊠ K` and `Z(C ⊠ K)` are equivalent as braided monoidal categories. [MT, Algorithm 4]
 computes the center over an extension field and relies on this equivalence; the paper does not
-discuss it.
+discuss it. The equivalence also gives the dimension of a center that is not split
+(`Ulthiel.TensorCategory.CoendCenter`). The proof is our own.
 
 It remains to show that every object `Z` of `Z(C ⊠ K)` is a retract of an object coming from
 `Z(C)`. The category `C ⊠ K` is a pivotal fusion category over `K` with `dim(C ⊠ K) = dim(C) ≠ 0`,

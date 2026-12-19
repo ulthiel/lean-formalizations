@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Mathlib.Algebra.BigOperators.Ring.Finset
@@ -19,7 +25,9 @@ and 3.1.7], `A` is a *multifusion ring* if
 * `τ (b i * b j) = 1` if `i = j*` and `0` otherwise, where `τ : A → ℤ` is the linear map with
   `τ (b i) = 1` if `b i` occurs in `1` and `τ (b i) = 0` otherwise.
 
-It is a *fusion ring* if in addition `1` is a basis element.
+It is a *fusion ring* if in addition `1` is a basis element. The fusion rules of a multifusion
+category form a multifusion ring (`Ulthiel.TensorCategory.GrothendieckRing`), and Frobenius–Perron
+dimensions are defined for fusion rings (`Ulthiel.TensorCategory.FPdim`).
 
 The ring `A` is determined by `N` and `unit`. We therefore describe a multifusion ring by these data,
 see `MultifusionRing`, and construct the ring `MultifusionRing.Elem` from them. In terms of the

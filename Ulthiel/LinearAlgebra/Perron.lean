@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Rayleigh
@@ -8,10 +14,10 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 # The Perron vector of a positive symmetric matrix
 
 Let `M` be a real square matrix with strictly positive entries. By the Frobenius–Perron theorem
-[EGNO, Theorem 3.2.1(2)], `M` has a positive eigenvalue `r` with an eigenvector with strictly
+[EGNO, Theorem 3.2.1(2), (3)], `M` has a positive eigenvalue `r` with an eigenvector with strictly
 positive entries, every real eigenvector for `r` is a multiple of it, and a nonnegative
-eigenvector of `M` has eigenvalue `r`. We prove these statements for symmetric `M`, which is all we
-need for fusion rings.
+eigenvector of `M` has eigenvalue `r`. We prove these statements for symmetric `M`, which suffices
+for the Frobenius–Perron dimension of fusion rings (`MultifusionRing.fpdim`).
 
 The proof of existence differs from EGNO, who use the Brouwer fixed point theorem. Since `M` is
 symmetric, a maximum `x` of `⟨M x, x⟩` on the unit sphere is an eigenvector. The vector `|x|` of
@@ -35,7 +41,8 @@ theorem toEuclideanLin_apply' (M : Matrix I I ℝ) (x : EuclideanSpace ℝ I) :
     toEuclideanLin M x = WithLp.toLp 2 (M *ᵥ WithLp.ofLp x) := rfl
 
 /-- A real symmetric matrix with strictly positive entries has a positive eigenvalue with an
-eigenvector with strictly positive entries. -/
+eigenvector with strictly positive entries. This is part of [EGNO, Theorem 3.2.1(2)], restricted to
+symmetric `M`; the proof differs. -/
 theorem exists_pos_eigenvector_of_isSymm [Nonempty I] (M : Matrix I I ℝ) (hM : M.IsSymm)
     (hpos : ∀ i j, 0 < M i j) : ∃ (r : ℝ) (v : I → ℝ), 0 < r ∧ (∀ i, 0 < v i) ∧ M *ᵥ v = r • v := by
   have hH : M.IsHermitian := by
@@ -151,7 +158,8 @@ theorem eq_smul_of_mulVec_eq (M : Matrix I I ℝ) (hpos : ∀ i j, 0 < M i j) {r
 
 omit [DecidableEq I] in
 /-- For a symmetric matrix `M` with an eigenvector `v` with strictly positive entries and
-eigenvalue `r`, every nonzero eigenvector with nonnegative entries has eigenvalue `r`. -/
+eigenvalue `r`, every nonzero eigenvector with nonnegative entries has eigenvalue `r`. This is a
+variant of [EGNO, Theorem 3.2.1(3)], which concerns eigenvectors with strictly positive entries. -/
 theorem eigenvalue_eq_of_nonneg (M : Matrix I I ℝ) (hM : M.IsSymm) {r s : ℝ} {v c : I → ℝ}
     (hv : ∀ i, 0 < v i) (hMv : M *ᵥ v = r • v) (hc : ∀ i, 0 ≤ c i) (hc0 : c ≠ 0)
     (hMc : M *ᵥ c = s • c) : s = r := by

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.RankTwoClassification
@@ -16,6 +22,9 @@ by `σ` (order `10`) and `-ω` (order `6`), and `σ · (-ω)` has order `4`. A g
 `t = 1 - ρ`. By the rigidity of pairs of quaternions (`SymplecticReflectionGroup.exists_conj_of_re`),
 `(y₁, y₂)` is conjugate to `(σ, -ω)` in the first case and to `(α(σ), α(-ω))` in the second, where
 `α` is the automorphism induced by the Galois twist `√5 ↦ -√5`.
+
+Used for the classification of the imprimitive groups of rank two
+(`SymplecticReflectionGroup.cohen_rankTwo`). The argument for `H ⊆ {±1}` is our own.
 
 ## References
 

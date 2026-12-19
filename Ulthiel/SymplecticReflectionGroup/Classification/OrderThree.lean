@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.OrderFive
@@ -12,6 +18,10 @@ form one of the pairs `(0, 0)`, `(1/3, 0)`, `(0, 1/3)`, `(1/3, 1/3)`, `(1, 0)`, 
 (`OrderThree.pair_mem`). This is the first step towards excluding reflections of order three for
 `dim_ℂ V > 4`, which [Coh80, Proposition 4.1] takes from [Huffman 1975, Theorem 2]. The argument
 parallels the one for order five (`false_of_isQRoot_pow_five`).
+
+Used for `SymplecticReflectionGroup.orderOf_isSymplecticReflection_eq_two` and for the groups `O₁`,
+`O₂` in rank two (`SymplecticReflectionGroup.OrderThree.roots_eq_o1_or_o2`). The arguments are our
+own.
 
 Iterated conjugation by `p` moves `(x, y)` by
 `(x, y) ↦ ((1 - 3c/2)² + 3 (x - y)²/4, 3 x y)` with `c = x + y`, and `c ↦ 1 - 3 c (1 - c)`. In a
@@ -30,6 +40,12 @@ or one of three exceptional pairs (`OrderThree.pull_real`):
 For `c = 1` the second coordinate follows `y ↦ 3 y (1 - y)`, which is the angle map for `1 - y`.
 It reaches `y = 2/3` unless `y ∈ {0, 1}`; then `p q` acts on the quaternionic line of `a` as an
 element of `SU(2)` with trace `1`, which Blichfeldt's theorem excludes (`OrderThree.false_of_line`).
+
+## References
+
+* [Coh80] A. M. Cohen, *Finite quaternionic reflection groups*, J. Algebra 64 (1980), 293–324.
+* [Huffman 1975] W. C. Huffman, *Linear groups containing an element with an eigenspace of
+  codimension two*, J. Algebra 34 (1975), 260–287.
 -/
 
 @[expose] public section

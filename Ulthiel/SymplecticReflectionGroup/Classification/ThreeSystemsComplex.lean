@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.ThreeSystemsS
@@ -21,6 +27,10 @@ Every root `d` that is not orthogonal to `B` is a unit multiple of a vector of `
 `b - r_d b` (`SymplecticReflectionGroup.IsThreeSystem.exists_qsmul_of_qinner_ne_zero`). Thus, if
 `R` is indecomposable, every root is a unit multiple of a vector of the complex form `W`
 (`SymplecticReflectionGroup.IsThreeSystem.isSConfig_or_complex`).
+
+Used for the case of angles in `{0, 1/4, 1}` in the classification of the primitive groups with
+`dim_ℂ V > 4` (`SymplecticReflectionGroup.classification_high`), which leads to the systems `S₁` and
+`U`. The arguments are our own.
 -/
 
 @[expose] public section

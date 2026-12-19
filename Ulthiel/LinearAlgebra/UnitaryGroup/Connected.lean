@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.LinearAlgebra.UnitaryGroup.Primitive
@@ -9,7 +15,10 @@ Let `G` be a group of unitary maps acting primitively on `V` and `R` a nonempty 
 of nonzero vectors. Join two vectors of `R` if they are not orthogonal. Then any two vectors of
 `R` are connected by a path (`UnitaryGroup.reflTransGen_of_isPrimitive`): otherwise the spans of
 the connected components are mutually orthogonal and permuted by `G`, or `R` spans a proper
-invariant subspace.
+invariant subspace. The argument is our own.
+
+The Cohen classification applies this to the roots of the reflections of order three
+(`SymplecticReflectionGroup.OrderThree.exists_pair_inner_ne`).
 -/
 
 @[expose] public section

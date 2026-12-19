@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.HurwitzLattice
@@ -12,6 +18,13 @@ vectors are, up to units, a frame vector or a sign change of one of the four typ
 (`SymplecticReflectionGroup.isSymplecticReflectionGroup_sSet`). These are the lines of the system
 `S₁` of [Coh80, Table II]. Twice the coordinates of a type are units of `Q₈`, and twice the inner
 products of the representatives are Hurwitz quaternions.
+
+Used for the converse part of `SymplecticReflectionGroup.classification_high`: the group of the
+system `S₁` exists. The construction is our own.
+
+## Reference
+
+* [Coh80] A. M. Cohen, *Finite quaternionic reflection groups*, J. Algebra 64 (1980), 293–324.
 -/
 
 @[expose] public section

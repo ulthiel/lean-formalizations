@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Mathlib.NumberTheory.Cyclotomic.Basic
@@ -15,7 +21,12 @@ sum of `m`-th roots of unity, so every Galois conjugate of the trace is the trac
 if `trace g = a + b √d` with `a, b, d` rational and `d` not a square, then `|a - b √d| ≤ dim V`.
 
 For a root of unity `μ` and a rational polynomial `P` with `P(μ + μ⁻¹) = √d`, some power `μ^c`
-gives `P(μ^c + μ^{-c}) = -√d` (`exists_pow_aeval_eq_neg`).
+gives `P(μ^c + μ^{-c}) = -√d` (`exists_pow_aeval_eq_neg`). The classification of the symplectic
+reflection groups uses this to exclude angles between roots of reflections of order three
+(`SymplecticReflectionGroup.OrderThree.complexPair_mem`).
+
+Both statements rest on the standard fact that an automorphism of a cyclotomic field raises all
+roots of unity to the same power; the arguments are our own.
 -/
 
 @[expose] public section

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.Decomposition
@@ -26,6 +32,9 @@ Conversely, a symplectic reflection group `G` leaving `W` invariant is the scala
 restriction to `W` (`SymplecticReflectionGroup.extendGroup_restrictGroup`). So the symplectically
 irreducible complex symplectic reflection groups are exactly the groups `H_ℍ` for the irreducible
 unitary reflection groups `H` on Lagrangian subspaces [Coh80, §1].
+
+Used for the complex groups in the classification (`SymplecticReflectionGroup.classification`) and
+for the construction of Cohen's groups `E(H)` (`SymplecticReflectionGroup.cohenE`).
 
 ## Reference
 

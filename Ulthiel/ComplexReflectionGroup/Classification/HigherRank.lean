@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.ComplexReflectionGroup.Classification.LineGroups
@@ -16,7 +22,20 @@ If `W(L)` is imprimitive and no two lines of `L` are at `45°`, then `L` lies in
 
 Both cases are excluded for the lattices `E₆, E₇, E₈, K₅, K₆` by a frame lemma for the embedded
 system `D_n^{(k)}` and the root `h = ∑ α f i + w` (`IsFrameModel`): `W(L)` is primitive and its
-root lines are the lines of `L` (`IsFrameModel.isPrimitive`, `IsFrameModel.rootLines_eq`).
+root lines are the lines of `L` (`IsFrameModel.isPrimitive`, `IsFrameModel.rootLines_eq`). The
+same holds for the models of `F₄`, `O₄`, `N₄` and `J₃^{(4)}` (for example `isPrimitive_f4Model`,
+`rootLines_f4Model`).
+
+This is the existence of the primitive groups `W(L)` for the `3`- and `4`-systems of the
+classification of Shephard and Todd; the root lines are used to separate the groups
+(`Distinctness`). [LT, §7.6.1, §7.6.2] define these line systems by lists of roots; here they are
+given by lattices and frames, and the arguments are our own. `dLines_subset_of_imprimitive` uses
+[LT, Theorem 2.14].
+
+## Reference
+
+* [LT] G. I. Lehrer, D. E. Taylor, *Unitary reflection groups*, Australian Mathematical Society
+  Lecture Series 20, Cambridge University Press, 2009.
 -/
 
 @[expose] public section

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.TensorCategory.SkeletalClassification
@@ -19,6 +25,9 @@ the entry of `F^{aa'a}_a` at the unit labels. Rescaling `s^{aa'}_1` by its inver
 pairing of `X_a` and `X_{a'}`: one zigzag identity holds by construction, and the other zigzag
 composite is a scalar that agrees with the first one. Direct sums of exact pairings are exact
 pairings.
+
+TensorCategories.jl uses these results to certify that computed skeletal data are rigid
+(`rigidCategory`). The proofs are our own.
 
 ## References
 

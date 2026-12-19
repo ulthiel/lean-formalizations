@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.AxisTransfer
@@ -12,6 +18,10 @@ The signed permutation `spm σ ε` maps `eₖ` to `εₖ e_{σ k}`. Its determin
 permutation (`exists_eq_spm`). The maps `-σ_z` for `z = eₖ` and for `z = (eᵢ - eⱼ)/√2` are signed
 permutations (`negRefl_e5`, `negRefl_short`), and the even sign changes are products of the
 first kind (`exists_prod_negRefl`).
+
+These facts serve the axes `A₁⁵` and `B₅` (`AxisPGroups`) in the classification of the primitive
+groups of rank two (`SymplecticReflectionGroup.OrderThree.classification_four`). The arguments are
+our own.
 -/
 
 @[expose] public section

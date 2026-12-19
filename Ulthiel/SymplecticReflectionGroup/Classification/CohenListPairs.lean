@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.QuaternionList
@@ -7,7 +13,17 @@ public import Ulthiel.SymplecticReflectionGroup.Classification.QuaternionList
 
 For `n = 1` the monomial group `G_1(K, K)` is the rank-one group `Q(K)`, and for `n = 2` the
 monomial group `G_2(K, H)` is the group `G(A)` of the pairs `(x, y) ∈ K × K` with `x y ∈ H`.
-Waldron's groups `G_m(1, 1, r)` are the groups `G_2(D_m, C_{2m/r})`.
+Waldron's groups `G_m(1, 1, r)` [Wal25, Theorems 5.1, 5.2] are the groups `G_2(D_m, C_{2m/r})`.
+
+The case `n = 2` is the remark in [Coh80, 2.8] that `G_2(K, H)` is one of the groups
+`G(K, H, α)`. These identifications place the groups of rank one and two in the list
+(`CohenList`). The arguments are our own.
+
+## References
+
+* [Coh80] A. M. Cohen, *Finite quaternionic reflection groups*, J. Algebra 64 (1980), 293–324.
+* [Wal25] S. Waldron, *An elementary classification of the quaternionic reflection groups of rank
+  two*, arXiv:2509.01849, 2025.
 -/
 
 @[expose] public section

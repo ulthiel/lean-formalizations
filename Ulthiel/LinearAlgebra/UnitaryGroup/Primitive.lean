@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.LinearAlgebra.UnitaryGroup.Basic
@@ -25,6 +31,16 @@ The second statement is used in the proof of Blichfeldt's theorem
 (`UnitaryGroup.blichfeldt`). Finally, if `G` acts primitively and `dim V ≥ 2`, then
 for every unit vector `v` there is `g ∈ G` with `0 < |(v, gv)| < 1`
 (`UnitaryGroup.exists_inner_ne_zero_norm_lt_one`).
+
+The first statement is standard. The second is our own; it fills a gap in the proof of
+[LT, Theorem 8.1] (see `UnitaryGroup.blichfeldt`). The last is a step in the proof of
+[LT, Theorem 8.4] and is used for that theorem
+(`ComplexReflectionGroup.orderOf_isReflection_le_three`).
+
+## Reference
+
+* [LT] G. I. Lehrer, D. E. Taylor, *Unitary reflection groups*, Australian Mathematical Society
+  Lecture Series 20, Cambridge University Press, 2009.
 -/
 
 @[expose] public section

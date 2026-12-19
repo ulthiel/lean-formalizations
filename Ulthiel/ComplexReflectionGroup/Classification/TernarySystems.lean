@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.ComplexReflectionGroup.Classification.Consequences
@@ -14,6 +20,9 @@ roots, whose tall roots are orthogonal or have `|(a, b)|² = 3`. We classify the
 ternary systems: `L₁`, `L₂`, `L₃` and `L₄` [LT, Lemmas 8.22–8.25]
 (`ternarySystem_classification`). `L₃` and `L₄` are described in orthonormal frames; `L₄` is the
 union of four copies of `L₃`.
+
+This is the first step for primitive groups of rank at least `3` with reflections of order `3`
+(`PrimitiveRankThree`).
 
 ## Comparison with the literature
 

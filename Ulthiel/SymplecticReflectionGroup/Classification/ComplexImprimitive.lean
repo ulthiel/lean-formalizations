@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.Imprimitive
@@ -23,6 +29,13 @@ The last statement is the assertion that Cohen uses repeatedly in the proof of
 [Coh80, Theorem 3.6]: a minimal nonempty subset of `𝒲` with `J`-stable sum is a block of the
 permutation action of `G` on `𝒲`. Here the translates of such a minimal subset give a system of
 `J`-stable subspaces, so no hypothesis on the permutation action is needed.
+
+From these properties the file derives the first part of [Coh80, Theorem 3.6]: a system of
+imprimitivity with the least number of members is `{W, J W}` (`exists_eq_pair`), and `V` has rank
+two (`finrank_le_four`). This serves the case of primitive groups with imprimitive
+complexification in the classification
+(`SymplecticReflectionGroup.classification_complexImprimitive`). For systems of lines, Cohen's case
+analysis has a gap; our own block argument replaces it (`not_isSwapped`).
 
 ## Reference
 

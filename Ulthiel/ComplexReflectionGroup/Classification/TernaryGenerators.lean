@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.ComplexReflectionGroup.Classification.StarGenerators
@@ -13,6 +19,13 @@ A group `K` containing the reflections of order `3` in the roots contains, for e
 smallest ternary closed set of lines containing the roots, a reflection of order `3` with this
 line (`closure_ternRefl_eq`). By [LT, Lemmas 8.23, 8.24] (`l3Lines_subset`, `l4Lines_subset`)
 this set contains the lines of `L₃`, resp. `L₄`.
+
+The roots give the matrix models of `MatrixModels`.
+
+## Reference
+
+* [LT] G. I. Lehrer, D. E. Taylor, *Unitary reflection groups*, Australian Mathematical Society
+  Lecture Series 20, Cambridge University Press, 2009.
 -/
 
 @[expose] public section

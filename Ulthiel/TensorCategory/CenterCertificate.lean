@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.TensorCategory.Induction
@@ -20,7 +26,8 @@ The center need not be split. If it is, `d_a = 1`, condition 1 holds trivially, 
 
 `certificate_of_families` states the same in terms of objects `Z_a` of `C` and the values of
 their half-braidings on the simple objects, as produced by a computer program; it rests on
-[MT, Lemma 3.1] (`halfBraidingEquiv`).
+[MT, Lemma 3.1] (`halfBraidingEquiv`). TensorCategories.jl checks its hypotheses to certify the
+simple objects of a center it has computed. The certificate is our own.
 
 The right side of 3 is computed from the fusion rules of `C`, since
 `F(I(X_i)) = ⨁_j (X_j ⊗ X_i) ⊗ X_j*` (`mult_obj`).

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Mathlib.Algebra.Central.Basic
@@ -19,14 +25,16 @@ public import Mathlib.RingTheory.Unramified.Field
 Let `k` be a perfect field, `A` a finite-dimensional semisimple `k`-algebra and `K/k` a field
 extension. Then `K ⊗_k A` is semisimple (`isSemisimpleRing_tensorProduct`). Over an imperfect field
 this fails: for `k = 𝔽_p(t)` and `L = k(t^{1/p})`, the ring `L ⊗_k L` has nonzero nilpotent
-elements.
+elements. The theorem is used for the extension of scalars of weak fusion categories over a
+perfect field (`TensorCategory.ScalarExt.isWeakFusion_of_perfectField`).
 
 The proof reduces, by the Wedderburn–Artin theorem, to a finite-dimensional division algebra `D`
 over `k`. Let `L` be the center of `D`. It is a finite extension of `k`, separable since `k` is
 perfect. So `L ⊗_k K` is reduced and Artinian, hence a finite product of fields `F`, and
 `K ⊗_k D ≅ D ⊗_L (L ⊗_k K)` is the product of the rings `D ⊗_L F`. These are simple, since `D` is
 central over `L` (`isSimpleRing_tensorProduct_of_isCentral`), and finite-dimensional over `F`,
-hence semisimple.
+hence semisimple. Both results are standard facts on central simple and separable algebras,
+proved here because Mathlib lacks them.
 
 ## Main results
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Mathlib.CategoryTheory.Monoidal.Rigid.Basic
@@ -10,7 +16,8 @@ public import Mathlib.Tactic.CategoryTheory.Monoidal.Basic
 
 Let `Z` and `W` be objects of a braided monoidal category. For morphisms `cup : 𝟙 ⟶ Z ⊗ W` and `cap : Z ⊗ W ⟶ 𝟙` we
 consider the partial trace of the braiding of `Z` with itself with respect to `cup` and `cap`. This is the
-endomorphism of `Z` given by a strand with a kink.
+endomorphism of `Z` given by a strand with a kink. The twist of a unitary braided fusion category
+is built from kinks (`Ulthiel.TensorCategory.UnitaryRibbon`). The proofs are our own.
 -/
 
 @[expose] public noncomputable section

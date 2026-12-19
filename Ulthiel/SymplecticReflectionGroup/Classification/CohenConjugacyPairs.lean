@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.RankTwoTheorem
@@ -15,6 +21,10 @@ For `G(A)` with `H = {h : (h, 1) ∈ A} ⊆ {±1}`, the reflections are `diag(±
 antidiagonal maps `e₁ ↦ x⁻¹ e₂, e₂ ↦ x e₁` with `(x, x⁻¹) ∈ A`. The product of two antidiagonal
 reflections is `diag(x₂⁻¹ x₁, x₂ x₁⁻¹)`, and every other product of two reflections has fourth
 power `1`.
+
+These invariants serve the non-conjugacy of the groups of rank two
+(`SymplecticReflectionGroup.isCohenPM_eq_of_conj`) in the classification up to conjugacy
+(`SymplecticReflectionGroup.cohen_classification`). The arguments are our own.
 
 ## References
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.TensorCategory.KaroubiBraided
@@ -15,6 +21,10 @@ half-braiding (`cHalfBraiding`); this gives a fully faithful braided monoidal fu
 
 The extended half-braiding at `(Y, p)` is given by `γ_Y` in the sense of `IsGiven`, so its
 coherence follows from that of `γ`.
+
+The functor `Karoubi (Z(D)) ⥤ Z(Karoubi D)` is one step of the comparison of `Z(C) ⊠ K` with
+`Z(C ⊠ K)` in `Ulthiel.TensorCategory.ScalarExtensionCenter`. The constructions and proofs are our
+own.
 -/
 
 @[expose] public noncomputable section

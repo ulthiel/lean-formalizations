@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.TensorCategory.CenterDimension
@@ -12,7 +18,9 @@ coend, its dimension is the left dimension of the coend [BV, Section 3D], [MT, (
 
 For a fusion category, `⨁ᵢ Xᵢ* ⊗ Xᵢ` over the simple objects is a coend [MT, (2.2)], so the
 dimension is `∑ᵢ dim(Xᵢ) dim(Xᵢ*)` (`coendDim_eq_globalDim`), the dimension used so far
-[EGNO, Definition 7.21.3], [MT, (2.4)].
+[EGNO, Definition 7.21.3], [MT, (2.4)]. For a weak fusion category, `⨁ᵢ Xᵢ* ⊗_{End(Xᵢ)} Xᵢ` is a
+coend (`Weak.hasCoend`). This is how the dimension of a center that is not split is defined, see
+`Ulthiel.TensorCategory.CoendCenter`.
 
 ## Main definitions
 
@@ -22,7 +30,9 @@ dimension is `∑ᵢ dim(Xᵢ) dim(Xᵢ*)` (`coendDim_eq_globalDim`), the dimens
 ## Main results
 
 * `TensorCategory.coendDim_eq`: the dimension can be computed from any coend.
-* `TensorCategory.Split.isColimit_cowedge`: for a fusion category, `⨁ᵢ Xᵢ* ⊗ Xᵢ` is a coend.
+* `TensorCategory.Split.isColimitCowedge`: for a fusion category, `⨁ᵢ Xᵢ* ⊗ Xᵢ` is a coend.
+* `TensorCategory.Weak.isColimitCowedge`, `TensorCategory.Weak.hasCoend`: for a weak fusion
+  category, `⨁ᵢ Xᵢ* ⊗_{End(Xᵢ)} Xᵢ` is a coend.
 * `TensorCategory.coendDim_eq_globalDim`: for a fusion category, the dimension is
   `∑ᵢ dim(Xᵢ) dim(Xᵢ*)`.
 
@@ -31,6 +41,8 @@ dimension is `∑ᵢ dim(Xᵢ) dim(Xᵢ*)` (`coendDim_eq_globalDim`), the dimens
 * BV use the functor `(X, Y) ↦ ∨X ⊗ Y` with EGNO's right dual `∨X`; MT write the coend of a fusion
   category as `⨁ᵢ Xᵢ ⊗ Xᵢ*`. We use Mathlib's right dual `X*`, which is EGNO's left dual. The three
   coends are isomorphic via the pivotal structure; the dimension does not depend on the choice.
+* [MT, Section 2.2] state that every weak fusion category has a coend. The explicit coend of a weak
+  fusion category is our own.
 
 ## References
 

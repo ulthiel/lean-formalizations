@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.Frame
@@ -17,6 +23,15 @@ quaternionic frame with `stdJ e_i = (0, δ_i)`.
 A unitary transformation commutes with `stdJ` if and only if its matrix lies in the symplectic
 group. Hence the groups of unitary transformations commuting with `stdJ` are the subgroups of
 `U(2n) ∩ Sp(2n, ℂ)`, the compact symplectic group.
+
+Cohen identifies `U(2n) ∩ Sp(2n, ℂ)` with the quaternionic unitary group `U_n(ℍ)` by
+complexification [Coh80, §1]. The standard space carries the models of the groups of the list
+(`Ulthiel.SymplecticReflectionGroup.Classification.CohenList`). The material is elementary linear
+algebra.
+
+## Reference
+
+* [Coh80] A. M. Cohen, *Finite quaternionic reflection groups*, J. Algebra 64 (1980), 293–324.
 -/
 
 @[expose] public section

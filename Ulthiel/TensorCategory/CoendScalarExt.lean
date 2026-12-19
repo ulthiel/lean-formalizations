@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.TensorCategory.Coend
@@ -9,7 +15,9 @@ public import Ulthiel.TensorCategory.ScalarExtensionModular
 Let `C` be a semisimple rigid category over `k` with finitely many simple objects and
 finite-dimensional morphism spaces, and let `K/k` be a field extension. The image in `C ⊠ K` of the
 coend `⨁ᵢ Xᵢ* ⊗_{End(Xᵢ)} Xᵢ` of `C` (`Ulthiel.TensorCategory.Coend`) is a coend of `C ⊠ K`. Hence
-the dimension of `C ⊠ K` is the image of the dimension of `C` (`coendDim_scalarExt`).
+the dimension of `C ⊠ K` is the image of the dimension of `C` (`coendDim_scalarExt`). This is
+used in `Ulthiel.TensorCategory.CoendCenter` to compute the dimension of a center that is not
+split over an algebraic closure. The arguments are our own.
 
 The structure morphism at an object `(X, p)` of `C ⊠ K` is `(p* ⊗ p) ≫ (1 ⊗ ι_X)`. For the universal
 property, the projections `qᵢ : Xᵢ* ⊗ Xᵢ ⟶ Xᵢ* ⊗_{End(Xᵢ)} Xᵢ` split in `C`, and the complement of the

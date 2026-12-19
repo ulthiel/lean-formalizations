@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.ComplexImprimitiveRankTwo
@@ -12,7 +18,8 @@ The elements of `G` mapping `W` into itself form a subgroup `G₁`, and their re
 form a finite group `H` of unitary transformations of `W` [Coh80, proof of Lemma 3.3]. This file
 shows that `H` acts primitively on `W`, so that `H S` is one of the model groups of types `3`,
 `4`, `5` (`UnitaryGroup.primitive_rankTwo`), where `S` is the group of scalars: the collineation
-group of `H` is `A₄`, `S₄` or `A₅`.
+group of `H` is `A₄`, `S₄` or `A₅`. This serves the description of the groups `E(H)` in
+`ComplexImprimitiveGroups`.
 
 ## References
 

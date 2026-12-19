@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.CohenTableTwoLinesHigh
@@ -11,6 +17,13 @@ lines `(eₛ + u eₜ)/√2` with `u ∈ Q₈`, `192` lines with the entry `α` 
 `96` lines `(ρ p ω², σ q ω j, r)` in one of six orders. The third family is normalized by the
 rigidity of `α`: if `X α Y = α` with `X, Y ∈ Q₈`, then `X = Y = ±1`. The fourth family is
 normalized because `ω` and `j` normalize `Q₈`.
+
+This checks an entry of the column "lines" of Cohen's table (`CohenTableTwoLines`). The count is
+our own.
+
+## Reference
+
+* [Coh80] A. M. Cohen, *Finite quaternionic reflection groups*, J. Algebra 64 (1980), 293–324.
 -/
 @[expose] public section
 

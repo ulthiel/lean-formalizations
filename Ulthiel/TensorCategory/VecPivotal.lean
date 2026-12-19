@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.TensorCategory.Vec
@@ -8,7 +14,8 @@ public import Ulthiel.TensorCategory.PivotalFusion
 
 The canonical isomorphism `X ≅ X**` of a finite-dimensional vector space is a pivotal structure
 on `Vec k`, see [EGNO, Example 4.7.10]. It is spherical, and the dimension of `X` is
-`dim_k X` as an element of `k`.
+`dim_k X` as an element of `k`. It is the basic example for the definitions of
+`Ulthiel.TensorCategory.Pivotal`.
 
 The mate of a linear map is its transpose, see `rightAdjointMate_eq`.
 

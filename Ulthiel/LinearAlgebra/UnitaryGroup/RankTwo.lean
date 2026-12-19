@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.LinearAlgebra.UnitaryGroup.Primitive
@@ -20,7 +26,16 @@ For a finite group `G` of unitary transformations, the *poles* are the eigenline
 of `G` which are not scalars. Counting them (`MulAction.sum_pole_orbits`, `pole_numeric`) gives the
 classification of the finite rotation groups. If `G` acts primitively, every orbit of poles has at
 least three elements, and `G` modulo scalars has order `12`, `24` or `60`
-(`UnitaryGroup.poleType`).
+(`UnitaryGroup.poleType`). This is the first step of the classification of the finite primitive
+unitary groups of rank two (`UnitaryGroup.primitive_rankTwo`).
+
+The count of poles follows the proof of [LT, Theorem 5.12], where unit quaternions act on the
+sphere of pure unit quaternions instead of the projective line; the other arguments are our own.
+
+## Reference
+
+* [LT] G. I. Lehrer, D. E. Taylor, *Unitary reflection groups*, Australian Mathematical Society
+  Lecture Series 20, Cambridge University Press, 2009.
 -/
 
 @[expose] public section
@@ -467,7 +482,7 @@ theorem card_stabilizer_out {G : Subgroup (V ≃ₗᵢ[ℂ] V)} (ℓ : poles G) 
 group of unitary transformations of a space of dimension `2` acting primitively, and let `Z` be
 the group of scalars in `G`. Then there is `t ∈ {3, 4, 5}` such that `|G| = N |Z|` with
 `N = 12, 24, 60`, and there are exactly three orbits of poles, with stabilizers of orders `2 |Z|`,
-`3 |Z|` and `t |Z|`. This is the classification of the finite rotation groups [LT, §5.2], applied to
+`3 |Z|` and `t |Z|`. This is the count of poles in the proof of [LT, Theorem 5.12], applied to
 the action on the projective line. -/
 theorem poleOrbits {G : Subgroup (V ≃ₗᵢ[ℂ] V)} [Finite G]
     (hG : Module.End.IsPrimitive (linMaps (G : Set (V ≃ₗᵢ[ℂ] V)))) :

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.TensorCategory.SkeletalCategory
@@ -14,6 +20,9 @@ The hexagon axiom is checked as the pentagon axiom: the indices of the six brack
 `Z` are brought into a common normal form (labels `a, b, c`, an element of `X_a × Y_b × Z_c`, and a
 path), in which the six morphisms are block matrices of F- and R-entries; their products are the two
 sides of the hexagon equation.
+
+TensorCategories.jl uses this to certify that computed R-symbols define a braiding
+(`SkeletalData.Cat.braided`). The proofs are our own.
 
 ## References
 

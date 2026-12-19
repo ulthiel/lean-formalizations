@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.CoordS3
@@ -15,6 +21,9 @@ If the phases are `±1, ±i`, every `φₗₘ` lies in `{±1, ±i}` or in `ℝj 
 complex, some root has a coordinate quotient in `ℝj + ℝk`, and then twists and one reflection
 produce a root `(1 + i, 0, (i - 1) b, 0)/2` (up to the order of coordinates) whose phase `i b`
 lies in `ℝj + ℝk`: a contradiction (`SymplecticReflectionGroup.IsCoordSystem.false_of_phC4`).
+
+Used for the case of two roots at angle `1/2` in the classification of the primitive groups with
+`dim_ℂ V > 4` (`SymplecticReflectionGroup.classification_high`). The arguments are our own.
 -/
 
 @[expose] public section

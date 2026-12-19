@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.TensorCategory.SkeletalData
@@ -21,6 +27,9 @@ The axioms are checked entrywise. For the pentagon axiom, the indices of the fiv
 `W ⊗ X ⊗ Y ⊗ Z` are brought into a common normal form (labels, elements of `W_a × X_b × Y_c × Z_d`,
 and a path), in which the five morphisms become block matrices of F-entries; their products are
 the two sides of the pentagon equation.
+
+TensorCategories.jl uses this category to certify that computed skeletal data define a monoidal
+category (`SkeletalData.IsMonoidal`). The proofs are our own.
 
 ## References
 

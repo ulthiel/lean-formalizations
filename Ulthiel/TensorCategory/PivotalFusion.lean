@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.TensorCategory.Pivotal
@@ -7,7 +13,8 @@ public import Ulthiel.TensorCategory.GrothendieckRing
 # Dimensions in pivotal fusion categories
 
 Let `C` be a pivotal fusion category over a field `k`. Then `End(𝟙) = k`, so traces and dimensions
-are elements of `k`.
+are elements of `k`. These dimensions define the dimension `dim(C) = ∑ᵢ dim(Xᵢ) dim(Xᵢ*)` and the
+averaging operator in `Ulthiel.TensorCategory.CenterSemisimple`.
 
 ## Main results
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.ComplexReflectionGroup.Classification.Extensions
@@ -10,6 +16,11 @@ Let `f` be an orthonormal family of `n` vectors and `v` a vector orthogonal to `
 root. Its line system is `A_4`, `D_5`, `E_6`, `E_7`, `E_8`, `E_8` for `n = 3, …, 8`
 ([LT, proof of Theorem 7.21]). This file describes its roots and shows that they are generated
 by `D_n` and `h`.
+
+This is one case of [LT, Theorem 7.21] (`eq_latticeLines_dPlus_of_coords`); the full theorem is
+`dTwo_extension` in `DThetaLattice`, used for the classification of the `3`-systems.
+[LT] identify each extension with an explicit line system; here the extensions are described as
+lattices.
 
 ## Reference
 

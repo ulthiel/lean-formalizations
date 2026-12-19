@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.CohenConjugacyPrimitive
@@ -8,6 +14,9 @@ public import Ulthiel.SymplecticReflectionGroup.Classification.CohenConjugacyPri
 Conjugation by a unitary map `w` carries a system of imprimitivity of `G` to one of `wGw⁻¹`; if
 `w` commutes with `J`, it carries `J`-stable members to `J`-stable members. A complex group is
 imprimitive, with the system `{W, JW}`.
+
+These invariants separate the families of the classification up to conjugacy
+(`SymplecticReflectionGroup.cohen_classification`). The arguments are our own.
 -/
 
 @[expose] public section

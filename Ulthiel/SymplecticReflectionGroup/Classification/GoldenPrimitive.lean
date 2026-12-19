@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.GoldenFrame
@@ -18,6 +24,10 @@ nonzero coordinate, of squared norm `1/2`, extends the frame
 the argument of `SymplecticReflectionGroup.root_cases_of` shows that all roots permute the lines
 `ℍ fᵢ`. Hence a primitive group cannot have a pure root system containing a golden pair
 (`SymplecticReflectionGroup.not_isPure`).
+
+Used for the case of a golden angle `(3 ± √5)/8` without the angle `1/2` in the classification of
+the primitive groups with `dim_ℂ V > 4` (`SymplecticReflectionGroup.classification_high`), which
+leads to the system `T`. The arguments are our own.
 -/
 
 @[expose] public section

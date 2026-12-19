@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Orthogonal
@@ -17,6 +23,11 @@ The proof uses the subspaces `W_k` spanned by the vectors whose component spans 
 dimension at least `k`. They are invariant, since an isometry maps a component into a component.
 Distinct components span orthogonal subspaces, so there is at most one component of dimension at
 least `3`, and at most two of dimension `2`.
+
+It serves the description of the axes of the reflections of order two
+(`SymplecticReflectionGroup.OrderThree.IsQFrame.axisSet_cases`) in the classification of the
+primitive groups of rank two (`SymplecticReflectionGroup.OrderThree.classification_four`). The
+arguments are our own.
 -/
 
 @[expose] public section

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.CohenConjugacyClasses
@@ -9,6 +15,14 @@ public import Ulthiel.SymplecticReflectionGroup.Classification.CohenConjugacyCla
 abelian, a conjugate of `K` consists of complex numbers (`isComplex_monomialGroup`). If `a, b ∈ K`
 do not commute, they generate `ℍ` as an `ℝ`-algebra, and `aba⁻¹b⁻¹ ∈ H` is not `1`, so
 `not_isComplex_monomialGroup_of_mem` applies.
+
+This is part of [Coh80, 2.8]. It separates the complex monomial groups from the proper ones in the
+classification up to conjugacy (`SymplecticReflectionGroup.cohen_classification`). The arguments
+are our own.
+
+## References
+
+* [Coh80] A. M. Cohen, *Finite quaternionic reflection groups*, J. Algebra 64 (1980), 293–324.
 -/
 
 @[expose] public section
@@ -144,7 +158,8 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V] {J : Quate
   {e : ι → V} (he : J.IsFrame e)
 include he
 
-/-- **`G_n(K, H)` is complex if and only if `K` is abelian** (`n ≥ 2`, `[K, K] ≤ H ≤ K`). -/
+/-- **`G_n(K, H)` is complex if and only if `K` is abelian** (`n ≥ 2`, `[K, K] ≤ H ≤ K`)
+[Coh80, 2.8]. -/
 theorem isComplex_monomialGroup_iff [Finite K] (hn : 2 ≤ Fintype.card ι) (hHK : H ≤ K)
     (hKH : ⁅K, K⁆ ≤ H) :
     IsComplex J (linMaps (monomialGroup J e K H : Set (V ≃ₗᵢ[ℂ] V))) ↔

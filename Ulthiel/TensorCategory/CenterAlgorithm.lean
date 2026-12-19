@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.TensorCategory.Induction
@@ -9,7 +15,7 @@ Let `C` be a fusion category over `k` with simple objects `X_i`, `F : Z(C) ⥤ C
 and `I` the induction functor. Every simple object of `Z(C)` is a subobject of some `I(X_i)`
 [MT, Lemma 4.2]. Mäurer and Thiel compute the simple objects of `Z(C)` by decomposing the objects
 `I(X_i)` [MT, Algorithms 1 and 2], and Hom-spaces of `Z(C)` through the objects `I(X_i)`
-[MT, Algorithm 3]. We prove that these algorithms are correct.
+[MT, Algorithm 3]. TensorCategories.jl implements these algorithms; we prove that they are correct.
 
 The algorithms use subroutines that are not part of the formalization: the decomposition of
 `I(X_i)` into simple subobjects, and bases of Hom-spaces. Their results are inputs of our theorems:
@@ -383,7 +389,8 @@ theorem conjHomEquiv_comp {V W : C} (e : W ≅ (J ⊗ V) ⊗ Jᵛ) {Z Z' : Categ
   rw [adjEquiv_symm_comp]
 
 variable (k) in
-/-- [MT, Lemma 4.4]: if `J` is invertible and `W ≅ J ⊗ V ⊗ J*`, then `I(V) ≅ I(W)`. -/
+/-- [MT, Lemma 4.4], with a different proof: if `J` is invertible and `W ≅ J ⊗ V ⊗ J*`, then
+`I(V) ≅ I(W)`. -/
 def inducedIsoOfConj {V W : C} (e : W ≅ (J ⊗ V) ⊗ Jᵛ) :
     Induction.induced k V ≅ Induction.induced k W :=
   Yoneda.ext (Induction.induced k V) (Induction.induced k W)

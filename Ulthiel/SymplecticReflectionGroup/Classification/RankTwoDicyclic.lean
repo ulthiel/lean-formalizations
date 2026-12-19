@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.RankTwoIcosahedral
@@ -19,6 +25,9 @@ Two corrections to Cohen's Table I are formalized: the group `G(D_m, 1, β₁)` 
 `G_m(a, b, ab)` with `ab` odd and `1 < ab < m`, which are missing in Table I ([Wal25, (5.43)];
 [Tay26, Table 5]), are proper symplectic reflection groups with `H` cyclic of order `2m / ab`
 (`dicPairs_proper`, `mem_H_dicPairs`).
+
+Used for the classification of the imprimitive groups of rank two
+(`SymplecticReflectionGroup.cohen_rankTwo`).
 
 ## References
 

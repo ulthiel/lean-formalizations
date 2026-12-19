@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.TensorCategory.SkeletalBraidedCategory
@@ -12,7 +18,8 @@ The R-matrix `R^{ab}_c` of a fusion basis of a braided category is the matrix of
 the reverse braiding, which are the inverses `(R^{ba}_c)⁻¹`, satisfy it as well [B, Eq. (2.58)].
 Changing the basis changes the R-matrices by the gauge transformation. The equivalence of a split
 semisimple category with the category of its skeletal data is braided for the braiding defined by
-the R-matrices.
+the R-matrices. TensorCategories.jl uses this to certify the R-symbols it has computed for a braided
+category (`FusionBasis.functorBraided`). The proofs are our own.
 
 ## References
 

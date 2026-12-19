@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.CohenConjugacyPairs
@@ -10,6 +16,10 @@ order of `x` is determined by `c`: `c = 0` gives order `4`, `c = ±1` order divi
 gives `x = ±1`, `c² = 2` order `8`, and `c² = ±c + 1` order dividing `10`. For `T` the trace `c`
 is an integer (Hurwitz quaternions), for `O` it is an integer or `c² = 2`, and for `I` it is an
 algebraic integer of `ℚ(√5)` with both conjugates in `[-2, 2]`.
+
+These facts serve the invariants of the sporadic groups of rank two (`CohenConjugacySporadic`) in
+the classification up to conjugacy (`SymplecticReflectionGroup.cohen_classification`). The
+arguments are our own.
 -/
 
 @[expose] public section

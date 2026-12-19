@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
@@ -8,7 +14,9 @@ public import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
 A set `S` of linear maps of a vector space `V` acts *irreducibly* if `0` and `V` are the only
 subspaces invariant under every element of `S` [LT, §1.4]. Over an algebraically closed field,
 a linear map of a nonzero finite-dimensional space commuting with an irreducible set is a scalar
-(Schur's lemma, [LT, Theorem 1.25]).
+(Schur's lemma, [LT, Theorem 1.25]). Both are used throughout the Shephard–Todd classification
+(`ComplexReflectionGroup.shephardTodd_classification`) and the Cohen classification
+(`SymplecticReflectionGroup.cohen_compact`).
 
 ## Reference
 
@@ -29,9 +37,9 @@ invariant under every element of `S` [LT, §1.4]. -/
 def IsIrreducible (S : Set (End K V)) : Prop :=
   ∀ E : Submodule K V, (∀ g ∈ S, E.map g ≤ E) → E = ⊥ ∨ E = ⊤
 
-/-- **Schur's lemma** [LT, Theorem 1.25]. A linear map of a nonzero finite-dimensional space
-over an algebraically closed field which commutes with an irreducible set of linear maps is a
-scalar. -/
+/-- **Schur's lemma.** A linear map of a nonzero finite-dimensional space over an algebraically
+closed field which commutes with an irreducible set of linear maps is a scalar. Generalizes the
+second statement of [LT, Theorem 1.25], which is stated for groups over `ℂ`. -/
 theorem exists_eq_smul_of_isIrreducible [IsAlgClosed K] [FiniteDimensional K V] [Nontrivial V]
     {S : Set (End K V)} (hS : IsIrreducible S) {f : End K V} (hf : ∀ g ∈ S, Commute f g) :
     ∃ c : K, ∀ v, f v = c • v := by

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.ComplexReflectionGroup.Basic
@@ -12,7 +18,9 @@ public import Mathlib.RingTheory.RootsOfUnity.Basic
 # Imprimitive unitary reflection groups
 
 Every irreducible imprimitive unitary reflection group `G` is `G(m, p, n)` with respect to a
-suitable orthonormal basis, for some `m > 1` and some divisor `p` of `m` [LT, Theorem 2.14].
+suitable orthonormal basis, for some `m > 1` and some divisor `p` of `m` [LT, Theorem 2.14]. This
+is the imprimitive case of the classification of Shephard and Todd
+(`ComplexReflectionGroup.shephardTodd`).
 
 The proof follows [LT], who follow Cohen. Let `𝒲` be a system of imprimitivity for `G`.
 

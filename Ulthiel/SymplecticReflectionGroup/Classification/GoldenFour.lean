@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.GoldenImpure
@@ -8,6 +14,10 @@ public import Ulthiel.SymplecticReflectionGroup.Classification.GoldenImpure
 Let `R` be the root system of a primitive symplectic reflection group on `V` with
 `dim_ℂ V > 4`, without the squared angle `1/2`, and suppose that `R` contains a real `H₃`. Then
 `dim_ℂ V = 8`.
+
+Used for the case of a golden angle `(3 ± √5)/8` without the angle `1/2` in the classification of
+the primitive groups with `dim_ℂ V > 4` (`SymplecticReflectionGroup.classification_high`), which
+leads to the system `T`. The arguments are our own.
 -/
 
 @[expose] public section

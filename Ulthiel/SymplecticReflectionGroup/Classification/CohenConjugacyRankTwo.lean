@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.CohenConjugacySporadic
@@ -10,6 +16,10 @@ A conjugation between two groups `G(A)` and `G(A')` that does not respect the fr
 groups `G_m(a, b, r)` with `r = m` or `r = 2m` and five sporadic groups. We separate them by the
 order of the group, the largest order of a product of two reflections, the set of these orders, an
 element of order `15` and an element `g` with `g + g⁻¹ = ρ`.
+
+This serves the non-conjugacy of the groups of rank two
+(`SymplecticReflectionGroup.isCohenPM_eq_of_conj`) in the classification up to conjugacy
+(`SymplecticReflectionGroup.cohen_classification`). The arguments are our own.
 -/
 
 @[expose] public section

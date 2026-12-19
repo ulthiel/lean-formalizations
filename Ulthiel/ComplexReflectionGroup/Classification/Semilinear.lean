@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.ComplexReflectionGroup.Classification.ShephardTodd
@@ -12,6 +18,9 @@ same class `c`. For linear `σ` and `E = F` this is conjugacy in `U(E)`; the new
 different spaces, and antilinear `σ`, that is, complex conjugation of the matrices of the group.
 For `G(m, p, n)` and the groups `G₄, …, G₂₂` the models are mapped to models; for the primitive
 groups of rank at least three the invariants which separate the types are preserved.
+
+These results are used for the classification of the finite quaternionic reflection groups
+(`SymplecticReflectionGroup.IsComplexOfClass`). The arguments are our own.
 -/
 
 @[expose] public section

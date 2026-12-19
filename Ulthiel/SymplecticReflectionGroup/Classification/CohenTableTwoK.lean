@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.CohenTableTwoT
@@ -26,6 +32,14 @@ binary icosahedral group.
 By [Coh80, 1.8] `K_{ga} = K_a` for `g ∈ G` and `K_{λa} = λ K_a λ⁻¹`. The root lines of `R` and of
 `T` form one orbit of the group, so `K_a` is binary icosahedral for every root `a`
 (`unitStab_rSet_conj`, `unitStab_tSet_conj`).
+
+The files `CohenTableTwoK*` check the column `K` of Cohen's table. The groups `K_a` are also
+conjugacy invariants, which separate the primitive groups of ranks three and four
+(`CohenConjugacy`). The computations are our own.
+
+## Reference
+
+* [Coh80] A. M. Cohen, *Finite quaternionic reflection groups*, J. Algebra 64 (1980), 293–324.
 -/
 
 @[expose] public section

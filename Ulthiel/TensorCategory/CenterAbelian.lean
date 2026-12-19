@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Mathlib.CategoryTheory.Monoidal.Center
@@ -14,7 +20,9 @@ public import Mathlib.CategoryTheory.Preadditive.LeftExact
 Let `C` be a `k`-linear abelian monoidal category in which every object has a left and a right
 dual and the tensor product is `k`-bilinear on morphisms. We show that the Drinfeld center
 `Center C` is again a `k`-linear abelian monoidal category with `k`-bilinear tensor product, and
-that the forgetful functor `Center C ⥤ C` is `k`-linear, faithful and exact.
+that the forgetful functor `Center C ⥤ C` is `k`-linear, faithful and exact. This is part of the
+statement that the center of a pivotal fusion category is a weak fusion category
+[MT, Theorem 2.1], see `TensorCategory.Induction.isWeakFusion_center`.
 
 Morphisms of central objects are added and scaled in `C`. Kernels, cokernels and biproducts are
 formed in `C`. The kernel `K` of a morphism `f : X ⟶ Y` of central objects carries a
@@ -34,15 +42,16 @@ half-braidings of `X` and `Y`.
 
 ## Comparison with the literature
 
-[BV, Section 1J] states these facts without proof. [EGNO, Exercise 7.13.7] asks to show that the
-center of an indecomposable multitensor category is abelian. We need neither finiteness nor
-`End(𝟙) = k`.
+[BV, Section 1J] states these facts without proof; the proofs are our own.
+[EGNO, Exercise 7.13.7] asks to show that the center of an indecomposable multitensor category is
+abelian. We need neither finiteness nor `End(𝟙) = k`.
 
 ## References
 
 * [BV] A. Bruguières, A. Virelizier, *On the center of fusion categories*, Pacific J. Math. 264
   (2013), 1–30.
 * [EGNO] P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor categories*, AMS, 2015.
+* [MT] F. Mäurer, U. Thiel, *Computing the center of a fusion category*, arXiv:2406.13438.
 -/
 
 @[expose] public noncomputable section
@@ -470,8 +479,8 @@ instance : HasBinaryBiproducts (Center C) where
 
 instance : HasFiniteProducts (Center C) := hasFiniteProducts_of_has_binary_and_terminal
 
-/-- The center of a rigid abelian monoidal category is abelian [BV, Section 1J],
-[EGNO, Exercise 7.13.7]. -/
+/-- The center of a rigid abelian monoidal category is abelian [BV, Section 1J]. Generalizes the
+first part of [EGNO, Exercise 7.13.7], which assumes an indecomposable multitensor category. -/
 instance abelian : Abelian (Center C) where
 
 /-! ### Exactness of the forgetful functor -/

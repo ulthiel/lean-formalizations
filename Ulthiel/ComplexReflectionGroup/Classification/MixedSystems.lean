@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.ComplexReflectionGroup.Classification.TernarySystems
@@ -15,7 +21,8 @@ roots of the reflections of order `3` form `L₃(f)`, the line of `b` belongs to
 (`mem_dLines_of_l3`); if they form `L₄(f)`, there is no such `b` (`false_of_l4`). A nonempty set of
 lines of `D_3^{(3)}(f)` with the closure properties of the lines of the reflections of order `2`
 is all of `D_3^{(3)}(f)` (`dLines_subset_of_closed`). These are the steps of the proof of
-[LT, Theorem 8.26 (ii)].
+[LT, Theorem 8.26 (ii)], the case of primitive groups with reflections of orders `2` and `3`, in
+`eq_reflGroup_of_order_three` (`PrimitiveRankThree`).
 
 ## Comparison with the literature
 

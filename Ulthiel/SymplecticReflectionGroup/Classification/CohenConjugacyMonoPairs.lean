@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.CohenConjugacyRankTwo
@@ -6,10 +12,19 @@ public import Ulthiel.SymplecticReflectionGroup.Classification.CohenConjugacyRan
 # Conjugacy of groups of pairs respecting the frame
 
 If `A' = {(r x r⁻¹, s y s⁻¹) : (x, y) ∈ A}`, then the first projections `K, K'` and the groups
-`H = {h : (h, 1) ∈ A}`, `H'` are conjugate by `r`. For Waldron's groups `G_m(a, b, r)` with
-`m ≥ 3` the parameters `a ≤ b` are determined: `a ℤ` is the set of `i` with `(ω^i, ω^{-i}) ∈ A`,
-`b ℤ` the set of `i` with `(ω^i, ω^i) ∈ A`, and a unit quaternion normalizing `D_m` maps `ω` to
-`ω^{±1}`.
+`H = {h : (h, 1) ∈ A}`, `H'` are conjugate by `r`. For Waldron's groups `G_m(a, b, r)`
+[Wal25, Theorems 5.1, 5.2] with `m ≥ 3` the parameters `a ≤ b` are determined: `a ℤ` is the set of
+`i` with `(ω^i, ω^{-i}) ∈ A`, `b ℤ` the set of `i` with `(ω^i, ω^i) ∈ A`, and a unit quaternion
+normalizing `D_m` maps `ω` to `ω^{±1}`.
+
+This serves the non-conjugacy of the groups of rank two
+(`SymplecticReflectionGroup.IsCohenRankTwoCanon.eq_of_conj`) in the classification up to
+conjugacy (`SymplecticReflectionGroup.cohen_classification`). The arguments are our own.
+
+## References
+
+* [Wal25] S. Waldron, *An elementary classification of the quaternionic reflection groups of rank
+  two*, arXiv:2509.01849, 2025.
 -/
 
 @[expose] public section

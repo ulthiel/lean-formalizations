@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.Imprimitive
@@ -39,6 +45,9 @@ to `G(A')`, then either `g` is monomial with respect to the frame and `A'` arise
 way, or `H ⊆ {±1}` (`SymplecticReflectionGroup.conj_pairGroup_cases`). This corrects Cohen's
 Lemma 2.3, which claims that the groups `K` of conjugate groups are always conjugate; Waldron
 gives a counterexample with `H ⊆ {±1}` [Wal25, Example 4.4].
+
+Used for the classification of the imprimitive groups of rank two
+(`SymplecticReflectionGroup.cohen_rankTwo`).
 
 ## References
 

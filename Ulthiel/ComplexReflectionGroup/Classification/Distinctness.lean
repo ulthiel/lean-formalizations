@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.ComplexReflectionGroup.Classification.J3Existence
@@ -17,6 +23,11 @@ or `2`, and invariants of its root lines `L`, which agree with the lines of the 
 
 The models `N₄(f, c)` and `O₄(f, ε)` are normalized to `c = 1` and `ε = 1` by rescaling one
 vector of the frame.
+
+These results give the uniqueness of the class in `shephardTodd_classification` (`ShephardTodd`)
+for the primitive groups of rank at least `3` (`primType_eq_of_conj`), and
+`map_conj_ne_monomialGroup_of_isPrimGroup` separates them from the groups `G(m, p, n)`. The
+invariants and the arguments are our own.
 -/
 
 @[expose] public section

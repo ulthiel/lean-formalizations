@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.CoordPhases
@@ -14,6 +20,9 @@ root with two nonzero coordinates is a multiple of `(eₗ + u eₘ)/√2` for a 
 `x` and a set `T` of indices, `1 - 2 ∑_{i ∈ T} |xᵢ|²` is the inner product of `x` with the root
 obtained by changing the signs of the coordinates in `T`; so its square is an angle. For four
 coordinates this forces all `|xᵢ|²` to be `1/4` if `x` has no zero coordinate.
+
+Used for the case of two roots at angle `1/2` in the classification of the primitive groups with
+`dim_ℂ V > 4` (`SymplecticReflectionGroup.classification_high`). The arguments are our own.
 -/
 
 @[expose] public section

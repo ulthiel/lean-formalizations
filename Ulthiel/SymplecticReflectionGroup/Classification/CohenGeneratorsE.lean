@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.CohenGenerators
@@ -7,7 +13,8 @@ public import Ulthiel.SymplecticReflectionGroup.Classification.CohenGenerators
 
 For each of Cohen's groups `H` [Coh80, Lemma 3.3] a finite set of reflections which generates `H`
 together with the scalar `exp(2πi/2n)`, and the resulting finite set of generating reflections of
-the model of `E(H)` on `ℂ⁴`.
+the model of `E(H)` on `ℂ⁴`. They describe the models of the groups `E(H)` by matrices
+(`CohenGenerators`). The generating sets are our own.
 
 ## Reference
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.TensorCategory.Fusion
@@ -18,7 +24,9 @@ with representative `X i` the number
 
 If `C` is semisimple and split, this is the multiplicity of `X i` in `X`, that is, the
 multiplicity `[X : X i]` in a composition series used in [EGNO, Section 1.5]. Without splitness
-one would have to divide by `dim_k End(X i)`; we do not consider this case.
+one would have to divide by `dim_k End(X i)`; we do not consider this case. The multiplicities are
+the fusion rules of a multifusion category (`Ulthiel.TensorCategory.GrothendieckRing`) and are used
+to count dimensions of morphism spaces in the files on the center. The proofs are our own.
 
 ## Main results
 

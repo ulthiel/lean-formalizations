@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.TensorCategory.FusionRing
@@ -10,6 +16,8 @@ public import Mathlib.LinearAlgebra.Eigenspace.Minpoly
 Let `A` be a fusion ring with basis `b i`, `i ∈ I`, unit `b e` and structure constants `N i j l`.
 Following [EGNO, Section 3.3], the Frobenius–Perron dimension `FPdim(b i)` is the largest
 nonnegative eigenvalue of the matrix `N_i = (N i j l)_{l,j}` of left multiplication by `b i`.
+Applied to the Grothendieck ring, it gives the Frobenius–Perron dimensions of the objects of a
+fusion category (`Ulthiel.TensorCategory.FPdimCategory`).
 
 We first construct `FPdim` as a character, as in the proof of [EGNO, Proposition 3.3.6]. The
 matrix of right multiplication by `∑ i, b i` has strictly positive entries and, for a fusion ring,
@@ -292,7 +300,7 @@ theorem fpdim_dual (i : I) : fpdim hU (R.dual i) = fpdim hU i := by
         _ = fpdim hU (R.dual i) * fpdim hU (R.dual j) := by rw [fpdim_mul, mul_comm]
   exact congrFun (eq_fpdim hU hd fun i => fpdim_nonneg hU _) i
 
-/-- `FPdim(b i) ≥ 1` [EGNO, Proposition 3.3.4(2)]. -/
+/-- `FPdim(b i) ≥ 1` [EGNO, Proposition 3.3.4(2)], with a different proof. -/
 theorem one_le_fpdim (i : I) : 1 ≤ fpdim hU i := by
   obtain ⟨e, he⟩ := id hU
   have h : 1 ≤ fpdim hU i * fpdim hU (R.dual i) := by

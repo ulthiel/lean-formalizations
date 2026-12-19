@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.ComplexReflectionGroup.Classification.ThreeSystems
@@ -9,6 +15,12 @@ The classification of the indecomposable `3`-systems that contain no `D_3^{(3)}`
 [LT, Theorems 7.28, 7.29, 7.31]. The systems without `D_4^{(2)}` are the systems `A_n`; we
 describe `A_n` by a *simplex family* `b 0, …, b n` with `(b i, b j) = δ_ij - 1/(n+1)`, so that no
 room outside the span of the system is needed.
+
+The file also proves the complete list of the indecomposable finite `3`-systems
+(`threeSystem_classification`), which enters the classification of Shephard and Todd in
+`FirstList`. As in `ThreeSystems`, the systems are built from a maximal subsystem, here
+`D_m^{(2)}` or `A_n`, instead of a chain of extensions from a star as in [LT]; the extension steps
+follow [LT, Theorems 7.21, 7.28, 7.29].
 
 ## Reference
 

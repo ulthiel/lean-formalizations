@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.CohenTableTwoH
@@ -11,6 +17,15 @@ Conjugation by a unitary map `w` commuting with `J` carries the roots of `G` to 
 primitive over `ℂ`, the roots of reflections of order two form one orbit of lines, so `|K_a|` is
 the same for all roots; it separates the groups `Q` (`K = D₃`) and `R` (`K = I`), and `T`
 (`K = I`) from `S₁`, `S₂`, `S₃` (`K = T`).
+
+This serves the non-conjugacy of the groups primitive over `ℂ`
+(`SymplecticReflectionGroup.CohenPrimType.eq_of_conj`) in the classification up to conjugacy
+(`SymplecticReflectionGroup.cohen_classification`). The groups `K_a` are those of [Coh80, 1.7]; the
+argument is our own.
+
+## References
+
+* [Coh80] A. M. Cohen, *Finite quaternionic reflection groups*, J. Algebra 64 (1980), 293–324.
 -/
 
 @[expose] public section

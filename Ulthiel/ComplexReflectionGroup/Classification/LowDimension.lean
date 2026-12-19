@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.ComplexReflectionGroup.Classification.LineSystem
@@ -7,7 +13,12 @@ public import Ulthiel.ComplexReflectionGroup.Classification.LineSystem
 
 We determine the `2`- and `3`-systems of dimension at most three [LT, Theorem 7.18]: a single
 line; two orthogonal lines or a star; three orthogonal lines, a line orthogonal to a star,
-`D_3^{(2)}` or `D_3^{(3)}`.
+`D_3^{(2)}` or `D_3^{(3)}`. The second part concerns the Goethals–Seidel decomposition
+[LT, (7.14)]: the roots of [LT, Lemma 7.19 (i)–(iii)] (`goethalsSeidel_roots`).
+
+[LT] use these results to classify the `3`-systems (proofs of Theorems 7.21, 7.22 and 7.31). The
+classification in `ThreeSystems` and `RealThreeSystems` starts instead from a maximal subsystem
+`D_m^{(k)}` or `A_n` and uses only elementary lemmas of this file.
 
 ## Reference
 

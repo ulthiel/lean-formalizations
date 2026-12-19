@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.CohenConjugacy
@@ -7,7 +13,15 @@ public import Ulthiel.SymplecticReflectionGroup.Classification.CohenConjugacy
 
 `O₁` preserves the quartic form `wQ` in the coordinates of its frame, while the reflection in
 the root `f` of `O₂` does not. Since `O₁ ≤ O₂` in the same frame, a conjugation between them
-would force `O₁ = O₂`.
+would force `O₁ = O₂`. The other groups are separated by reflections of order three, by
+generation by elements of order three, and by their orders (`IsQFrame.cohenFour_not_conj`).
+
+This serves the non-conjugacy of the groups primitive over `ℂ` in the classification up to
+conjugacy (`SymplecticReflectionGroup.cohen_classification`). The arguments are our own.
+
+## Reference
+
+* [Coh80] A. M. Cohen, *Finite quaternionic reflection groups*, J. Algebra 64 (1980), 293–324.
 -/
 
 @[expose] public section

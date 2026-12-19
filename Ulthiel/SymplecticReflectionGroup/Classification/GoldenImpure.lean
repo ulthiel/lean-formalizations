@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.GoldenH3
@@ -9,6 +15,10 @@ Let `R` be a root system without the squared angle `1/2`. If a root `x` has the 
 `(5 ± √5)/10` for `|⟨fᵢ, x⟩|² + |⟨fⱼ, x⟩|²` with respect to two vectors of a `μ₅`-frame, then
 `R` contains a real root system of type `H₃`: orthonormal vectors `e₁, e₂, e₃` such that the
 fifteen lines of `H₃` in the coordinates `e₁, e₂, e₃` are spanned by roots.
+
+Used for the case of a golden angle `(3 ± √5)/8` without the angle `1/2` in the classification of
+the primitive groups with `dim_ℂ V > 4` (`SymplecticReflectionGroup.classification_high`), which
+leads to the system `T`. The arguments are our own.
 -/
 
 @[expose] public section

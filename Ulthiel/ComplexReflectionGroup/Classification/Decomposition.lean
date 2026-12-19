@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.ComplexReflectionGroup.Classification.PrimitiveRankThree
@@ -20,6 +26,15 @@ The proof uses two facts about a unitary reflection `r` with root line `ℓ`: th
 is `ℓᗮ`, and a subspace `W` with `rW ⊆ W` contains `ℓ` or is orthogonal to `ℓ`. Reflections with
 orthogonal roots commute, and a reflection of `G` permutes the root lines and preserves
 adjacency, so it maps each component to itself.
+
+This reduces the classification of Shephard and Todd to irreducible groups
+(`ComplexReflectionGroup.shephardTodd_of_isUnitaryReflectionGroup`). [LT] obtain the subspaces
+`Uᵢ` from Maschke's theorem; here they are the spans of the components of the root lines.
+
+## Reference
+
+* [LT] G. I. Lehrer, D. E. Taylor, *Unitary reflection groups*, Australian Mathematical Society
+  Lecture Series 20, Cambridge University Press, 2009.
 -/
 
 @[expose] public section

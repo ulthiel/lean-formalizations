@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Mathlib.CategoryTheory.Idempotents.Karoubi
@@ -9,6 +15,9 @@ public import Mathlib.CategoryTheory.EssentialImage
 Let `G : Karoubi A ⥤ B` be fully faithful. Every retract of an object `G P` lies in the essential
 image of `G` (`essImage_of_retract`): if `s ≫ r = 𝟙 Z` with `s : Z ⟶ G P`, then `r ≫ s = G e` for an
 idempotent `e` of `P`, and `Z` is isomorphic to `G` of the image of `e` in `Karoubi A`.
+
+This is used in `Ulthiel.TensorCategory.ScalarExtensionCenter` to show that the functor
+`Z(C) ⊠ K ⥤ Z(C ⊠ K)` is an equivalence. The argument is our own.
 -/
 
 @[expose] public noncomputable section

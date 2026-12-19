@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.S3Group
@@ -11,6 +17,13 @@ Every vector of the coordinate system `S₂` of [Coh80, Table II] lies in `S₃`
 element of the binary octahedral group maps `{±i, ±j, ±k}` to itself: the conjugate is a pure
 unit and a Hurwitz quaternion. Hence the reflections in the vectors with coordinates in `S₂`
 generate a symplectic reflection group (`SymplecticReflectionGroup.isSymplecticReflectionGroup_s2Set`).
+
+Used for the converse part of `SymplecticReflectionGroup.classification_high`: the group of the
+system `S₂` exists. The construction is our own.
+
+## Reference
+
+* [Coh80] A. M. Cohen, *Finite quaternionic reflection groups*, J. Algebra 64 (1980), 293–324.
 -/
 
 @[expose] public section

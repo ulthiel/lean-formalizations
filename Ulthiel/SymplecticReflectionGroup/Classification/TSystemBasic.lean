@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.GoldenFour
@@ -22,6 +28,14 @@ binary icosahedral group.
 Conversely, every vector `y` with `Re(yμ ȳν) = δμν / 4` is a unit multiple of a proper or of an
 improper vector (`exists_of_gram`). The proof uses that every rotation of the imaginary
 quaternions is the conjugation by a unit (`exists_conj_ij_of_orth`).
+
+Used for the system `T` in the classification of the primitive groups with `dim_ℂ V > 4`
+(`SymplecticReflectionGroup.classification_high`): to identify the roots and to construct the group.
+The arguments are our own.
+
+## Reference
+
+* [Coh80] A. M. Cohen, *Finite quaternionic reflection groups*, J. Algebra 64 (1980), 293–324.
 -/
 
 @[expose] public section

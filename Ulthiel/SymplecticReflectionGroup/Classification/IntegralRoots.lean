@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.TSystemGroup
@@ -14,6 +20,10 @@ the vectors of `B` therefore generate a symplectic reflection group
 (`SymplecticReflectionGroup.isSymplecticReflectionGroup_of_integral`). This replaces the
 verification that a system of roots is closed under its reflections by the integrality of finitely
 many inner products.
+
+Used for the converse part of `SymplecticReflectionGroup.classification_high`: the groups of the
+systems `Q`, `S₁`, `S₂`, `S₃` and `U` are finite by this criterion, that of `R` by its variant in
+`Ulthiel.SymplecticReflectionGroup.Classification.GaloisRoots`. The arguments are our own.
 -/
 
 @[expose] public section

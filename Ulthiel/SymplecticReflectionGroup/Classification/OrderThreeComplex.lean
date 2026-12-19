@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.OrderFiveLines
@@ -11,6 +17,9 @@ with roots `a, b` and the same eigenvalue `ζ`, `Re ζ = -1/2`. Call the pair *c
 `⟪J a, b⟫ = 0`. We show that the angle `c = |⟪a, b⟫|²` of a complex pair lies in
 `{0, 1/3, 2/3, 1, (3 ± √5)/6}` (`OrderThree.complexPair_mem`). No primitivity and no bound on the
 dimension is needed.
+
+Used for the groups `O₁`, `O₂` in rank two
+(`SymplecticReflectionGroup.OrderThree.roots_eq_o1_or_o2`). The arguments are our own.
 
 Iterated conjugation by `p` (`conjSeq`) keeps the pair complex and moves `e = 3c - 1` by
 `e ↦ e (e - 1)` (`coordSeq`). In a finite group this sequence is eventually periodic. On

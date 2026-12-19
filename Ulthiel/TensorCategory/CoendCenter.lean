@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.TensorCategory.CoendScalarExt
@@ -10,13 +16,21 @@ public import Ulthiel.TensorCategory.ScalarExtensionCenterEquiv
 
 Let `C` be a spherical fusion category over a perfect field `k` with `dim(C) ≠ 0`. With the
 dimension defined by the coend [BV, Section 3D], [MT, (2.3)], `dim(Z(C)) = dim(C)²`
-[BV, Theorem 2.1], [MT, Theorem 2.1], also if `Z(C)` is not split (`coendDim_center`).
+[BV, Theorem 2.1], [MT, Theorem 2.1], also if `Z(C)` is not split (`coendDim_center`). The
+reduction to the split case by scalar extension, below, is our own.
 
 Over an algebraic closure `K` of `k`:
 * the dimension of `Z(C) ⊠ K` is the image of that of `Z(C)` (`ScalarExt.coendDim_scalarExt`);
 * `Z(C) ⊠ K` is split, so its dimension is `∑ᵢ dim(Xᵢ)²` (`Split.coendDim_eq_globalDim`);
-* the equivalence `Z(C) ⊠ K ≃ Z(C ⊠ K)` preserves dimensions (`globalDim_scalarExt_center`);
+* the equivalence `Z(C) ⊠ K ≃ Z(C ⊠ K)` preserves dimensions (`dim_centerScalarExt`,
+  `globalDim_eq_of_equivalence`);
 * `dim(Z(C ⊠ K)) = dim(C)²` (`Center.globalDim_center_scalarExt`).
+
+## References
+
+* [BV] A. Bruguières, A. Virelizier, *On the center of fusion categories*, Pacific J. Math. 264
+  (2013), 1–30.
+* [MT] F. Mäurer, U. Thiel, *Computing the center of a fusion category*, arXiv:2406.13438.
 -/
 
 @[expose] public noncomputable section

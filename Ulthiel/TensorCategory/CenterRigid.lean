@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.TensorCategory.CenterAbelian
@@ -7,7 +13,8 @@ public import Ulthiel.TensorCategory.CenterAbelian
 
 Let `C` be a monoidal category in which every object has a left and a right dual. We show that the
 Drinfeld center `Center C` is rigid, and that the forgetful functor maps the duals of the center to
-the duals of `C`.
+the duals of `C`. The duals in the center are needed for its pivotal structure
+(`Ulthiel.TensorCategory.CenterPivotal`).
 
 Let `(X, γ)` be a central object. The half-braiding of the right dual `X*` at `U` is
 ```
@@ -17,8 +24,11 @@ built from the coevaluation of `X`, the inverse `γ_U⁻¹` and the evaluation o
 This expression does not involve a dual of `U`. Its inverse does: a family
 `σ U : K ⊗ U ⟶ U ⊗ K` which is natural, satisfies the hexagon and is unital is automatically
 invertible at every `U` with a left dual, with an explicit inverse built from `σ` at that dual,
-see `lax_hom_inv`. For the left dual `ᘁX` the formula gives the inverse direction
-`U ⊗ ᘁX ⟶ ᘁX ⊗ U`, see `dualτ`, and the mirror image of the same argument applies.
+see `lax_hom_inv` and [Müger 2003, Lemma 3.2]. For the left dual `ᘁX` the formula gives the
+inverse direction `U ⊗ ᘁX ⟶ ᘁX ⊗ U`, see `dualτ`, and the mirror image of the same argument
+applies. The invertibility criterion `lax_hom_inv` is also used for the half-braidings of induced
+objects (`Ulthiel.TensorCategory.Induction`) and of families given on simple objects
+(`Ulthiel.TensorCategory.HalfBraidingSimple`).
 
 The evaluation and coevaluation of `X` commute with these half-braidings, so they are morphisms in
 the center. The zigzag identities hold since they hold in `C`.
@@ -41,6 +51,8 @@ EGNO's left dual.
 ## References
 
 * [EGNO] P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor categories*, AMS, 2015.
+* [Müger 2003] M. Müger, *From subfactors to categories and topology II: The quantum double of
+  tensor categories and subfactors*, J. Pure Appl. Algebra 180 (2003), 159–219.
 -/
 
 @[expose] public noncomputable section
@@ -67,7 +79,7 @@ def laxInv (U : C) [HasLeftDual U] : U ⊗ K ⟶ K ⊗ U :=
 
 include hnat hmon hunit in
 /-- A natural, monoidal and unital family `σ U : K ⊗ U ⟶ U ⊗ K` is invertible at every `U` with
-a left dual. -/
+a left dual. Generalizes [Müger 2003, Lemma 3.2], which assumes a strict monoidal category. -/
 theorem lax_hom_inv (U : C) [HasLeftDual U] : σ U ≫ laxInv σ U = 𝟙 _ := by
   set V := ᘁU
   have hm : σ (U ⊗ V) = 𝟙 _ ⊗≫ σ U ▷ V ⊗≫ U ◁ σ V ⊗≫ 𝟙 _ := by rw [hmon]; monoidal

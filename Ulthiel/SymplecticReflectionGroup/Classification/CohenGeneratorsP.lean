@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.CohenGeneratorsE
@@ -28,6 +34,9 @@ The coordinate reflections `-σ_{eₖ}` needed by the criterion `closure_eq_pMod
 squares of generators by conjugation (`conj_negRefl`).
 
 No minimality of these generating sets is claimed.
+
+These reflections describe the models of `O₃`, `P₁`, `P₂`, `P₃` by matrices (`CohenGenerators`).
+The generating sets are our own.
 -/
 @[expose] public section
 

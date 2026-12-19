@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
@@ -29,6 +35,10 @@ Finally let `r_a`, `r_b` be the reflections with eigenvalue `ω` and roots `a = 
 `(θ/3) T` for the ten lines `T` (`Witting.word_a`), and `f = (0, 0, 1, 0)` to ten further vectors
 `(θ/3) E_T` (`Witting.word_f`). The unit multiples of the vectors `(θ/3) T`, `(θ/3) J T` form
 `Witting.o1Set`; together with those of `(θ/3) E_T`, `(θ/3) J E_T` they form `Witting.o2Set`.
+
+Used for the groups `O₁` and `O₂` in rank two
+(`SymplecticReflectionGroup.OrderThree.roots_eq_o1_or_o2`,
+`SymplecticReflectionGroup.OrderThree.eq_wGroup`). The model and the arguments are our own.
 -/
 
 @[expose] public section

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.IntegralRoots
@@ -14,6 +20,10 @@ have `|x|² ≤ 4` and `|x'|² ≤ 4`. The roots come in pairs `(b, b')` as well
 of norm one that have a partner `y'` of norm one with `(2 ⟨b, y⟩, 2 ⟨b', y'⟩) ∈ O` for all
 `(b, b') ∈ B` form a finite set that the reflections in the first components of `B` map into itself
 (`SymplecticReflectionGroup.isSymplecticReflectionGroup_of_pair`).
+
+Used for the existence of the group of the system `R`
+(`SymplecticReflectionGroup.isSymplecticReflectionGroup_rSet`) in the converse part of
+`SymplecticReflectionGroup.classification_high`. The arguments are our own.
 -/
 
 @[expose] public section

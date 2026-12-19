@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.Frame
@@ -16,6 +22,9 @@ hermitian form of `V` as a module over the quaternions [Coh80, §1]:
 * unitary maps commuting with `J` preserve it.
 
 The orthogonal projection onto the quaternionic line of a unit vector `a` is `v ↦ ⟨a, v⟩ • a`.
+
+Used throughout the classification, in particular for the reflections of order two and the angles
+`|⟨a, b⟩|²` between roots.
 
 ## Reference
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Mathlib.GroupTheory.Sylow
@@ -18,6 +24,9 @@ A transitive subgroup `T` of the alternating group on `Fin 5` that is generated 
 If the Sylow `5`-subgroup `⟨c⟩` is not normal, there are six of them, `30` divides `|T|`, and
 `T = A₅` because `A₅` is simple. If it is normal, every involution of `T` inverts the `5`-cycle
 `c`; after conjugating `c` to `x ↦ x + 1` these involutions are the maps `x ↦ k - x`.
+
+This serves the case of axes `A₁⁵` (`AxisPGroups`) in the classification of the primitive groups
+of rank two (`SymplecticReflectionGroup.OrderThree.classification_four`). The argument is our own.
 -/
 
 @[expose] public section

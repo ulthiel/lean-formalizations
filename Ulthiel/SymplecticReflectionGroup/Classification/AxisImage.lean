@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.AxisOrders
@@ -16,6 +22,9 @@ maps commuting with `J` to orthogonal maps of `ℝ⁵` with kernel `±1`
 * if a finite group `G` has a reflection of order two, it contains `-1`
   (`IsQFrame.neg_one_mem`), so `g ∈ G` as soon as `ρ(g) ∈ ρ(G)` (`IsQFrame.mem_of_rho_eq`);
 * changing the frame by `g⁻¹` conjugates `ρ` by `ρ(g)` (`IsQFrame.rho_symm`).
+
+These facts serve the classification of the primitive groups of rank two
+(`SymplecticReflectionGroup.OrderThree.classification_four`). The arguments are our own.
 -/
 
 @[expose] public section

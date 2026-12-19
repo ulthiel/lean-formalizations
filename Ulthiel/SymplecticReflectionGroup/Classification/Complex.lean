@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Basic
@@ -23,6 +29,9 @@ subspace `W` with `J W = Wᗮ`, that is, a Lagrangian subspace for `ω_J`
 symplectic reflection group `G`, the restriction to `W` is injective on `G`, and its image is an
 irreducible unitary reflection group (`SymplecticReflectionGroup.restrictGroup_of_lagrangian`).
 So the complex groups come from the Shephard–Todd classification.
+
+Used for the complex groups in the classification (`SymplecticReflectionGroup.classification`). The
+Lagrangian refinement is our own; [Coh80, §1] only asks for `V = W ⊕ J W`.
 
 ## Reference
 

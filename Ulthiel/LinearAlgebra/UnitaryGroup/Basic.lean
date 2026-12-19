@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.LinearAlgebra.FiniteOrder
@@ -12,6 +18,11 @@ public import Mathlib.FieldTheory.IsAlgClosed.Spectrum
 Let `V` be a complex inner product space. A unitary transformation of `V` is an element of
 `V ≃ₗᵢ[ℂ] V`; these form the unitary group `U(V)` of [LT]. We set up the passage to the
 underlying linear maps and record basic facts about the eigenvalues of unitary transformations.
+These facts are standard.
+
+The Shephard–Todd classification (`ComplexReflectionGroup.shephardTodd_classification`) and the
+Cohen classification (`SymplecticReflectionGroup.cohen_compact`) are stated for subgroups of
+`V ≃ₗᵢ[ℂ] V`.
 
 ## Reference
 

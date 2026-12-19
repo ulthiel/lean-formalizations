@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.TensorCategory.Duals
@@ -20,7 +26,7 @@ Since it is unitary, it is the identity.
 ## Comparison with the literature
 
 * Usually, one normalizes the duals and shows that they define a spherical structure. Instead, we construct the
-  twist directly. We do not show that the corresponding dimensions are positive.
+  twist directly; this construction is our own. We do not show that the corresponding dimensions are positive.
 * The unit has to be simple, but the proof that the twist is compatible with the tensor product does not use this.
 
 ## Reference

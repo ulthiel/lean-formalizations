@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.CohenListComplex
@@ -19,7 +25,9 @@ The list `QRType` of the symplectically irreducible symplectic reflection groups
 5. the scalar extensions of the primitive unitary reflection groups;
 6. the thirteen groups primitive over `ℂ`.
 
-Every type has a model on the standard space `ℂ²ⁿ` with the standard quaternionic structure.
+Every type has a model on the standard space `ℂ²ⁿ` with the standard quaternionic structure. The
+classification in this form is `SymplecticReflectionGroup.cohen_compact`, and the models are
+described by `SymplecticReflectionGroup.QRType.model_spec`.
 
 The list is Cohen's [Coh80] with the corrections found by Yamagishi [Yam18], Waldron
 [Wal25, Wal26b], Taylor [Tay26] and in this formalization.

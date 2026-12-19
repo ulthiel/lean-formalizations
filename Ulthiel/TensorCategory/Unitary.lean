@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.TensorCategory.Fusion
@@ -8,7 +14,8 @@ public import Mathlib.Analysis.Complex.Basic
 # Unitary categories
 
 A unitary category over the complex numbers has conjugate-linear maps `dag` from `P ⟶ Q` to `Q ⟶ P`, compatible with
-composition and the tensor product, such that `f† f` is positive, and such that the constraints are unitary.
+composition and the tensor product, such that `f† f` is positive, and such that the constraints are unitary. These
+are the hypotheses of `Ulthiel.TensorCategory.UnitaryRibbon` and `Ulthiel.TensorCategory.UnitaryCenter`.
 
 ## Comparison with the literature
 

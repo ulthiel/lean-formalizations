@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
@@ -11,7 +17,9 @@ A split semisimple tensor category with finitely many simple objects is describe
 equivalence, by linear-algebraic data [TY, Section 2]: the multiplicities of the simple objects in
 tensor products of simple objects, and the matrices of the associativity constraint in bases of the
 spaces `Hom(X_d, X_a ⊗ X_b)`. This file contains the data and the equations on it. How the data are
-obtained from a category is in `Ulthiel.TensorCategory.SkeletalBasis`.
+obtained from a category is in `Ulthiel.TensorCategory.SkeletalBasis`. TensorCategories.jl stores a
+fusion category by such data, and the files on skeletal data give the checks by which it certifies
+the data it computes (`certify`).
 
 We index the matrices as Bonderson [B, Eq. (2.6)]. For labels `a, b, c, d`, a *left path* is a
 triple `(e, α, β)` with `α` a basis vector of `Hom(X_e, X_a ⊗ X_b)` and `β` one of

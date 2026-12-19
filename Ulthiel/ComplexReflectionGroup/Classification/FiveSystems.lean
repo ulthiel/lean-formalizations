@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.ComplexReflectionGroup.Classification.FourSystems
@@ -6,14 +12,17 @@ public import Ulthiel.ComplexReflectionGroup.Classification.FourSystems
 # The indecomposable `5`-systems
 
 The classification of the indecomposable `5`-systems [LT, Theorem 8.17]: `D_m^{(5)}`, `H₃`,
-`J₃^{(5)}` and `H₄` (`fiveSystem_classification`).
+`J₃^{(5)}` and `H₄` (`fiveSystem_classification`). It is a step of the classification of the
+primitive groups of rank at least `3` whose reflections have order `2`, and it identifies the
+models of `H₃`, `J₃^{(5)}` and `H₄` in `J3Existence` and `StarGenerators`.
 
 The basic step determines the inner products of a root with the five roots of a `5`-star
 `D_2^{(5)}` [LT, Lemma 8.9] (`starPair`). If `L` contains `D_3^{(5)}`, a maximal `D_m^{(5)}` is all
 of `L` (`fiveSystem_dFive`). Otherwise all lines are described in a `5`-star frame `e₀, e₁`: the
 lines of an `H₃` through the star are given by a unit vector `u ⟂ e₀, e₁` (`zA`, `zB`), and two such
 directions have inner product `1`, `cos 72°`, `cos 144°`, `κ₀` or `κ̄₀` (`kappa_cases`). This replaces
-the group-theoretic arguments of [LT, Corollary 8.14, Theorem 8.15, Corollary 8.16].
+the group-theoretic arguments of [LT, Corollary 8.14, Theorem 8.15, Corollary 8.16]. [LT] leave
+the proof of Theorem 8.17 as an exercise; apart from Lemma 8.9, the arguments are our own.
 
 ## Reference
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.ComplexPrimitive
@@ -16,6 +22,13 @@ sequence of angles (`angleSeq`).
 For `Re ζ = Re ξ = 0` (reflections of order `4`) the recursion is `e ↦ 2 e²` for `e = c - 1/2`,
 so `c ∈ {0, 1/2, 1}` (`qangle_mem_of_re_eq_zero`). This excludes reflections of order `4` when
 `dim_ℂ V > 4` (`false_of_isQRoot_re_eq_zero`), part of [Coh80, Proposition 4.1].
+
+Used for `SymplecticReflectionGroup.orderOf_isSymplecticReflection_eq_two`; the iterated conjugation
+is also the tool for the orders three and five. The arguments are our own.
+
+## Reference
+
+* [Coh80] A. M. Cohen, *Finite quaternionic reflection groups*, J. Algebra 64 (1980), 293–324.
 -/
 
 @[expose] public section

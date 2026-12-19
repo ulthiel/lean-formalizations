@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.TensorCategory.Duals
@@ -10,6 +16,9 @@ public import Mathlib.CategoryTheory.Monoidal.Linear
 A pivotal structure on a rigid monoidal category is an isomorphism of monoidal functors
 `a_X : X ≅ X**` [EGNO, Definition 4.7.7]. With it, every endomorphism has a left and a right trace
 in `End(𝟙)`, and every object has a left and a right dimension [EGNO, Definitions 4.7.1, 4.7.11].
+Traces and dimensions enter the dimension of a fusion category, the S-matrix and the trace pairing
+(`Ulthiel.TensorCategory.Modular`), and the averaging operator on the center
+(`Ulthiel.TensorCategory.CenterSemisimple`).
 
 ## Conventions
 
@@ -223,13 +232,13 @@ variable (C) in
 /-- The right dimension of an object. -/
 def rightDim (X : C) : 𝟙_ C ⟶ 𝟙_ C := rightTrace (𝟙 X)
 
-/-- The left trace is cyclic. -/
+/-- The left trace is cyclic [EGNO, Proposition 4.7.3(4)]. -/
 theorem leftTrace_comp {X Y : C} (f : X ⟶ Y) (g : Y ⟶ X) :
     leftTrace (f ≫ g) = leftTrace (g ≫ f) := by
   unfold leftTrace
   rw [Category.assoc, qtrace_comp, Category.assoc, ← pivot_naturality, Category.assoc]
 
-/-- The right trace is cyclic. -/
+/-- The right trace is cyclic [EGNO, Proposition 4.7.3(4)]. -/
 theorem rightTrace_comp {X Y : C} (f : X ⟶ Y) (g : Y ⟶ X) :
     rightTrace (f ≫ g) = rightTrace (g ≫ f) := by
   unfold rightTrace

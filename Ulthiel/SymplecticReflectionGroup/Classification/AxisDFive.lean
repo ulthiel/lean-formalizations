@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.AxisKernel
@@ -13,6 +19,10 @@ on `ℝ⁵` as `-1` on the `yᵢ` and as `1` on `z`, that is, as `ρ` of the ref
 line orthogonal to `c`, whose axis is `-z`, so `z` or `-z` is an axis of a reflection of `G`. But
 the line `ℂ z` is orthogonal to `g₁, …, g₄`, so it is the line of `g₀`, which is not a line of
 `D₅` (`IsQFrame.not_dFive`).
+
+This is a step in the description of the axes (`IsQFrame.axisSet_cases'`) in the classification
+of the primitive groups of rank two (`SymplecticReflectionGroup.OrderThree.classification_four`).
+The argument is our own.
 -/
 
 @[expose] public section

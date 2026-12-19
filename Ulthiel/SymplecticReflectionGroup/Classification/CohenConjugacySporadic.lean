@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.CohenConjugacyOrders
@@ -9,6 +15,10 @@ public import Ulthiel.SymplecticReflectionGroup.Classification.CohenConjugacyDic
 The five sporadic groups `G(T, C₂, c_{o₀})`, `G(O, C₂, 1)`, `G(I, 1, α)`, `G(I, C₂, 1)` and
 `G(I, C₂, α)` have `H ⊆ {±1}`. Their orders are `96, 192, 240, 480, 480`, and the product of two
 of their reflections has order dividing `4` or an element order of `T`, `O` or `I`.
+
+These invariants serve the non-conjugacy of the groups of rank two
+(`SymplecticReflectionGroup.isCohenPM_eq_of_conj`) in the classification up to conjugacy
+(`SymplecticReflectionGroup.cohen_classification`). The arguments are our own.
 -/
 
 @[expose] public section

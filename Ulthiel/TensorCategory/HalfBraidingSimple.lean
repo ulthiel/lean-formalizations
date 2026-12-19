@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.TensorCategory.CenterRigid
@@ -21,7 +27,9 @@ For an object `Z`, a family of morphisms `γ i : Z ⊗ X i ⟶ X i ⊗ Z` comes 
 * `γ i₀` is given by the unitors,
 
 provided every object of `C` has a left dual. The half-braiding is then unique
-(`halfBraidingEquiv`). This is [MT, Lemma 3.1], after [Mü, Lemma 3.3].
+(`halfBraidingEquiv`). This is [MT, Lemma 3.1], after [Mü, Lemma 3.3]. It lets the certificate of
+`Ulthiel.TensorCategory.CenterCertificate` take half-braidings as computed: by their values on the
+simple objects.
 
 The proof. The hexagon with `j = i₀` says that `γ` is natural with respect to morphisms
 `X i ⟶ X j` (`naturality_family`). For an object `Y` with a decomposition as above put
@@ -297,9 +305,10 @@ theorem halfBraiding_ext (hgen : ∀ Y : C, Nonempty (FamilyDecomp X Y)) {b b' :
 end Restriction
 
 variable (X) in
-/-- [MT, Lemma 3.1]: if every object decomposes through the family `X` and has a left dual, and
-`X i₀ ≅ 𝟙`, then half-braidings on `Z` correspond to families `γ i : Z ⊗ X i ⟶ X i ⊗ Z` which
-satisfy the hexagon (3.2) of [MT] and are unital, by restriction to the family. -/
+/-- If every object decomposes through the family `X` and has a left dual, and `X i₀ ≅ 𝟙`, then
+half-braidings on `Z` correspond to families `γ i : Z ⊗ X i ⟶ X i ⊗ Z` which satisfy the hexagon
+(3.2) of [MT] and are unital, by restriction to the family. Generalizes [MT, Lemma 3.1], which
+assumes a fusion category and a set of representatives `X i` of the simple objects. -/
 def halfBraidingEquiv (hgen : ∀ Y : C, Nonempty (FamilyDecomp X Y)) {i₀ : ι} (e : X i₀ ≅ 𝟙_ C)
     [∀ U : C, HasLeftDual U] (Z : C) :
     HalfBraiding Z ≃ {γ : ∀ i, Z ⊗ X i ⟶ X i ⊗ Z // HexagonFamily X γ ∧ UnitalFamily X γ e} where

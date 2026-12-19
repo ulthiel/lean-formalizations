@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.OrderThree
@@ -25,6 +31,9 @@ So `R` contains roots `x, y` with `⟪x, y⟫ ≠ 0` and `⟪J x, y⟫ ≠ 0`
 (`SymplecticReflectionGroup.OrderThree.exists_pair_inner_ne`). For `Re ζ = -1/2` and
 `dim_ℂ V > 2`, `SymplecticReflectionGroup.OrderThree.pair_mem_weak` then gives
 `‖⟪x, y⟫‖² = ‖⟪J x, y⟫‖² = 1/3` (`SymplecticReflectionGroup.OrderThree.exists_pair_third_third`).
+
+Used for the exclusion of reflections of order five and, for `dim_ℂ V > 4`, of order three
+(`SymplecticReflectionGroup.orderOf_isSymplecticReflection_eq_two`). The arguments are our own.
 -/
 
 @[expose] public section

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.AxisNormal
@@ -11,6 +17,9 @@ of reflections, and minus the reflection in a unit vector `z` is `ρ` of the ref
 two whose axis is `z`. Replacing the frame `(a, f)` by `(g⁻¹ a, g⁻¹ f)` replaces the axes by their
 images under `ρ(g)`. Hence the axes can be moved into any position related to the normal forms of
 `IsQFrame.axisSet_normal` by an orthogonal map (`IsQFrame.exists_frame_axisSet`).
+
+This is a step in the classification of the primitive groups of rank two
+(`SymplecticReflectionGroup.OrderThree.classification_four`). The arguments are our own.
 -/
 
 @[expose] public section

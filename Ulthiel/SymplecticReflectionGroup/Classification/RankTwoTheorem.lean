@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.RankTwoDicyclic
@@ -14,6 +20,9 @@ and the proper groups found for `K = T, O, I`. Every member is a symplectically 
 symplectic reflection group (`SymplecticReflectionGroup.isCohenRankTwo_proper`), and every
 symplectically irreducible symplectic reflection group with a system of imprimitivity of two
 quaternionic lines is complex or conjugate to a member (`SymplecticReflectionGroup.cohen_rankTwo`).
+
+Used for the classification (`SymplecticReflectionGroup.classification`) and for the list of all
+groups (`SymplecticReflectionGroup.cohen_classification`).
 
 ## References
 

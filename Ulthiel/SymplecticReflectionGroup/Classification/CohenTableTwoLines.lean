@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.CohenTableTwoO3
@@ -9,6 +15,13 @@ public import Ulthiel.SymplecticReflectionGroup.Classification.WittingCohen
 The column "lines" of [Coh80, Table II] counts the lines `xℍ` spanned by the listed vectors `x`.
 A line `xℍ` is determined by the matrix `(xᵢ x̄ⱼ)/|x|²` of the orthogonal projection onto it, and
 in rank two by the normalized axis of `x̄`; so the number of lines is the number of axes.
+
+The files `CohenTableTwoLines*` check this column for all thirteen rows; this file treats the
+rows of rank two. The counts are our own.
+
+## Reference
+
+* [Coh80] A. M. Cohen, *Finite quaternionic reflection groups*, J. Algebra 64 (1980), 293–324.
 -/
 @[expose] public section
 

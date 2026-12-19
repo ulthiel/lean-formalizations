@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.ComplexReflectionGroup.Classification.FiveExistence
@@ -16,6 +22,15 @@ The groups `W(L₃)`, `W(M₃)` [LT, §8.5.5] and `W(L₄)` preserve the finite 
 are finite. They act irreducibly, and they are primitive: in `G(m, p, n)` a reflection of order `3`
 has a coordinate line, while `L₃` has distinct non-orthogonal lines. Determinants separate
 `W(M₃)`, which contains reflections of order `2`, from `W(L₃)` and `W(L₄)`, which do not.
+
+This is the existence of the primitive groups with reflections of order `3` in the classification
+of Shephard and Todd (`spec_l3`, `spec_m3`, `spec_l4`). [LT] give `L₃` and `L₄` by lists of roots;
+the description by codes and the arguments are our own.
+
+## Reference
+
+* [LT] G. I. Lehrer, D. E. Taylor, *Unitary reflection groups*, Australian Mathematical Society
+  Lecture Series 20, Cambridge University Press, 2009.
 -/
 
 @[expose] public section

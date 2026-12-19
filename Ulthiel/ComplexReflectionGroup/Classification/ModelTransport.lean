@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.ComplexReflectionGroup.Classification.Distinctness
@@ -11,7 +17,16 @@ model to the group of the transported model. Two frames with the same Gram matri
 unitary map. Hence the groups of one type of `ComplexReflectionGroup.IsPrimGroup` are conjugate
 to each other, and conjugates of such groups are again of that type.
 
-For `J₃^{(4)}` the two models with `λ` and `λ̄` give the same line system in different frames.
+For `J₃^{(4)}` the two models with `λ` and `λ̄` give the same line system in different frames
+(`j3Model_j3Swap`); [LT, §7.6.2] give this equivalence by a unitary matrix.
+
+These results show that a class of `shephardTodd_classification` (`ShephardTodd`) is a single
+conjugacy class (`exists_conj_of_isPrimGroup`). The arguments are our own.
+
+## Reference
+
+* [LT] G. I. Lehrer, D. E. Taylor, *Unitary reflection groups*, Australian Mathematical Society
+  Lecture Series 20, Cambridge University Press, 2009.
 -/
 
 @[expose] public section
@@ -374,7 +389,8 @@ theorem j3Model_smul (g : Fin 3 → V) {c : ℂ} (hc : c ≠ 0) :
     · exact Or.inr ⟨ζ, hζ, by rw [hp, hd]⟩
 
 omit [FiniteDimensional ℂ V] in
-/-- **The two models of `J₃^{(4)}` coincide**: `J₃^{(4)}(g, μ) = J₃^{(4)}(T_μ g, μ̄)`. -/
+/-- **The two models of `J₃^{(4)}` coincide**: `J₃^{(4)}(g, μ) = J₃^{(4)}(T_μ g, μ̄)`
+[LT, §7.6.2]. -/
 theorem j3Model_j3Swap (g : Fin 3 → V) : j3Model (j3Swap μ g) (-1 - μ) = j3Model g μ := by
   refine le_antisymm (j3Model_j3Swap_subset hL g) ?_
   have hL' : IsLamRoot (-1 - μ) :=

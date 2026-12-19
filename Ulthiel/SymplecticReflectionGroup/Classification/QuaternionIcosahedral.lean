@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.QuaternionAut
@@ -16,6 +22,9 @@ The main tool is a rigidity statement for pairs of unit quaternions
 norms and the same real parts of `x₁`, `x₂` and `x₁ x₂` are conjugate by a single nonzero
 quaternion. Geometrically, the pure parts of the two pairs have the same Gram matrix, so a rotation
 maps one pair to the other, and every rotation of the pure quaternions is a conjugation.
+
+The rigidity statement replaces Cohen's use of the automorphism group of `A₅`; the argument is our
+own.
 -/
 
 @[expose] public section

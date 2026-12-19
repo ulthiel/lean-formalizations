@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.AxisPrimitive
@@ -10,12 +16,15 @@ Let `Y ⊆ ℝ⁵` be a finite set of unit vectors that is closed under `y' ↦ 
 `y, y' ∈ Y`, and suppose that `(y, y')²` is `0`, `1/4`, `1/2`, `(3 ± √5)/8` or `1` for all
 `y, y' ∈ Y`. The lines `ℂ y` in `ℂ⁵` then form a star-closed line system in which every product of
 two reflections has order at most `5` (`isKSystem_axLines_*`), and it is real in the sense of
-`IsRealSet`. If it spans `ℂ⁵` and is indecomposable, the classification of `k`-systems of Lehrer
-and Taylor leaves `A₅`, `D₅` and `B₅` (`axLines_classification`): the models of complex systems
-contain a non-real triangle, and the remaining real models have rank at most `4` or at least `6`.
+`IsRealSet`. If it spans `ℂ⁵` and is indecomposable, the classification of the `k`-systems of
+Lehrer and Taylor [LT, Definition 7.6] leaves `A₅`, `D₅` and `B₅` (`axLines_classification`): the
+models of complex systems contain a non-real triangle, and the remaining real models have rank at
+most `4` or at least `6`.
 
-This is used for the axes of the reflections of order `2` of a quaternionic reflection group of
-quaternionic dimension `2`.
+This serves the description of the axes of the reflections of order `2` in a primitive group of
+rank two (`SymplecticReflectionGroup.OrderThree.IsQFrame.axisSet_cases`), a step of the
+classification of these groups (`SymplecticReflectionGroup.OrderThree.classification_four`). Apart
+from the classification of the `k`-systems, the arguments are our own.
 
 ## Reference
 

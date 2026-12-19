@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.AxisImage
@@ -18,6 +24,10 @@ For `B₅` the reflections in the axes `(eᵢ - eⱼ)/√2` induce all transposi
 `A₁⁵` the reflections induce the identity (order two) or an even involution with one fixed point
 (order four); `T` is transitive since `ρ(G)` is irreducible, so `T` is `A₅` or conjugate to `D₅`
 (`eq_alternatingGroup_or_conj_dihedral5`), and a change of frame makes it `D₅`.
+
+The resulting groups are Cohen's `P₁`, `P₂` and `P₃` (`AxisModels`). This is the case of
+reflections of order two with axes `A₁⁵` or `B₅` in the classification of the primitive groups of
+rank two (`SymplecticReflectionGroup.OrderThree.classification_four`). The arguments are our own.
 -/
 
 @[expose] public section

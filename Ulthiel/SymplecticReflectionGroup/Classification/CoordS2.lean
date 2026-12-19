@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.CoordFour
@@ -10,6 +16,9 @@ and unit `βᵢ`. The real parts `Re (β̄ₗ βₘ)` lie in `{0, ±1}`, and `β
 is `±1`. With the complementary pair rule this leaves three types
 (`SymplecticReflectionGroup.IsCoordSystem.type_cases`): all `βᵢ = ±1`; one `βₘ = ±1` and
 `βₚ = ±βₙ` purely imaginary for the other two indices; or `Re (β̄ₗ βₘ) = 0` for all `l ≠ m`.
+
+Used for the case of two roots at angle `1/2` in the classification of the primitive groups with
+`dim_ℂ V > 4` (`SymplecticReflectionGroup.classification_high`). The arguments are our own.
 -/
 
 @[expose] public section

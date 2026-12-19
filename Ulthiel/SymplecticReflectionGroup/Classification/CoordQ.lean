@@ -1,9 +1,25 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.CoordThree
 
 /-!
 # Coordinate systems in `ℍ³` with phases `±1, ±i`
+
+A coordinate system in `ℍ³` whose phases are `±1, ±i` is, after a change of frame by a common unit,
+the system `Q` (`SymplecticReflectionGroup.IsCoordSystem.eq_qSet`). Golden roots do not occur
+(`SymplecticReflectionGroup.IsCoordSystem.false_of_golden`). Some root `(1/2, 1/2, y)` has
+`Re y = (Im y)ᵢ = 1/4` (`SymplecticReflectionGroup.IsCoordSystem.exists_half_root`), and conjugation
+by a complex unit moves `y` to `y₀ = (1 + i + √6 j)/4` (`SymplecticReflectionGroup.exists_conj_qy`).
+The roots of pattern `(1/4, 1/4, 1/2)` are then determined by `y₀` and the phases.
+
+Used for the case of two roots at angle `1/2` in the classification of the primitive groups with
+`dim_ℂ V > 4` (`SymplecticReflectionGroup.classification_high`). The arguments are our own.
 -/
 
 @[expose] public section

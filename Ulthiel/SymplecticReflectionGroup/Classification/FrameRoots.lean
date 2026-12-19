@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.HalfAnglePrimitive
@@ -15,7 +21,8 @@ The tool is the following observation. Let `f` be an orthonormal family of roots
 with coordinates `xᵢ = ⟨fᵢ, x⟩`. For a finite set `S` of indices, the product of the reflections
 in the `fᵢ`, `i ∈ S`, maps `x` to `x - 2 ∑_{i ∈ S} xᵢ fᵢ`, whose inner product with `x` is the
 real number `1 - 2 ∑_{i ∈ S} |xᵢ|²`. So the square of this number is an angle
-(`SymplecticReflectionGroup.isAngle_partial`).
+(`SymplecticReflectionGroup.isAngle_partial`). This is the quaternionic form of an observation
+used by Lehrer and Taylor for line systems.
 
 Take a maximal `B`-frame of roots `f₀, …, f_{k-1}`, so `k ≥ 3`. Since also `(xₗ ± xⱼ)/√2` are
 coordinates of `x` with respect to roots, a coordinate next to a zero coordinate has squared norm
@@ -33,6 +40,10 @@ coordinate is the middle one, of squared norm `1/2`; it would extend the frame. 
 case three reflections in `f₀`, `(f₀ + f₂)/√2` and `f₁` produce such a root as well
 (`SymplecticReflectionGroup.false_of_mixed`). Hence every root lies in `W` or is orthogonal to
 it, and `W = V` (`SymplecticReflectionGroup.exists_bFrame_of_half`).
+
+Used for the case of two roots at angle `1/2` in the classification of the primitive groups with
+`dim_ℂ V > 4` (`SymplecticReflectionGroup.classification_high`). Apart from the observation above,
+the arguments are our own.
 -/
 
 @[expose] public section

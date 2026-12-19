@@ -1,9 +1,29 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.ComplexReflectionGroup.Classification.RankTwoGroups
 
 /-!
 # Existence and distinctness of the primitive reflection groups of rank two
+
+The groups `G₄, …, G₂₂` of `RankTwoGroups` (`stGroup`) are finite primitive unitary reflection
+groups (`stGroup_spec`), their product with the scalars is the model group of their type
+(`stGroup_sup_scalars`), and they are pairwise non-conjugate in the unitary group
+(`stGroup_not_conj`) and not of the form `G(m, p, 2)` (`stGroup_ne_monomialGroup`). The invariants
+which separate them are collected in `stGroup_invariants`.
+
+With `RankTwoGroups` this completes the case of primitive groups of rank `2` in the classification
+of Shephard and Todd. The groups are those of [LT, Tables 6.1–6.3]; the arguments are our own.
+
+## Reference
+
+* [LT] G. I. Lehrer, D. E. Taylor, *Unitary reflection groups*, Australian Mathematical Society
+  Lecture Series 20, Cambridge University Press, 2009.
 -/
 
 @[expose] public section

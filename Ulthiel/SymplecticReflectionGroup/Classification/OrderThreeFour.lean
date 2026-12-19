@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.OrderThreeComplex
@@ -11,6 +17,10 @@ complex space, with `dim_ℂ V = 4`, and containing a reflection with eigenvalue
 `Re ζ = -1/2`. We show that in a suitable quaternionic frame `a, f` the roots of the reflections
 with eigenvalue `ζ` are the twenty roots of `O₁` or the forty roots of `O₂`
 (`SymplecticReflectionGroup.OrderThree.roots_eq_o1_or_o2`).
+
+Used for the classification in rank two
+(`SymplecticReflectionGroup.OrderThree.classification_four`), for the groups without reflections of
+order two. The arguments are our own.
 -/
 
 @[expose] public section

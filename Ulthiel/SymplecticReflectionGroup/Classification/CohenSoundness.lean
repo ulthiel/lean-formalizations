@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.CohenConjugacyFinal
@@ -7,7 +13,7 @@ public import Ulthiel.SymplecticReflectionGroup.Classification.CohenConjugacyFin
 
 Every group of one of the types of `CohenType` is a symplectically irreducible symplectic
 reflection group. The facts are proved in the files of the single families; this file collects
-them.
+them. It gives part 1 of the classification (`SymplecticReflectionGroup.cohen_compact`).
 -/
 
 @[expose] public section

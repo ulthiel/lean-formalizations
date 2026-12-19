@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.HalfAngle
@@ -11,6 +17,9 @@ of its reflections of order two form a root system in the sense of
 `SymplecticReflectionGroup.IsRootSystem` (`SymplecticReflectionGroup.isRootSystem_roots2`). This
 file shows that if two of these roots have angle `1/2`, then they contain a `B₃`-frame
 (`SymplecticReflectionGroup.hasB3_of_half`).
+
+Used for the case of two roots at angle `1/2` in the classification of the primitive groups with
+`dim_ℂ V > 4` (`SymplecticReflectionGroup.classification_high`). The arguments are our own.
 
 ## Proof
 

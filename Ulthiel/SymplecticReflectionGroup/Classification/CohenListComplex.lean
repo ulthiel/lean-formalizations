@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.CohenListPairs
@@ -8,6 +14,14 @@ public import Ulthiel.SymplecticReflectionGroup.Classification.CohenListPairs
 For a frame `e` the span `W` of `e` is a Lagrangian subspace, and the monomial group
 `G_n(C_m, C_{m/p})` leaves `W` invariant and restricts to the imprimitive unitary reflection
 group `G(m, p, n)` on `W`. So `G_n(C_m, C_{m/p})` is the scalar extension of `G(m, p, n)`.
+
+This is a statement of [Coh80, 2.8], which misprints `G_n(C_{mr}, C_m)` as `G(m, r, n)` instead of
+`G(mr, r, n)`. It places the complex monomial groups in the list (`CohenList`). The arguments are
+our own.
+
+## References
+
+* [Coh80] A. M. Cohen, *Finite quaternionic reflection groups*, J. Algebra 64 (1980), 293–324.
 -/
 
 @[expose] public section
@@ -192,7 +206,7 @@ theorem isCohenOf_extendGroup {W : Submodule ℂ V} (hW : IsLagrangian J W) {c :
   refine ⟨h1, isSymplecticallyIrreducible_extendGroup hW hrefl hirr, W, ⟨h2, hW⟩, ?_⟩
   rw [h3]; exact hH
 
-/-- **`G_n(C_m, C_{m/p})` is the complex group `G(m, p, n)`.** -/
+/-- **`G_n(C_m, C_{m/p})` is the complex group `G(m, p, n)`** ([Coh80, 2.8], corrected). -/
 theorem isCohenOf_monomialGroup_cyclic (he : J.IsFrame e) {m p : ℕ} (hm : 0 < m)
     (hc : (STClass.monomial m p n).Valid) :
     IsCohenOf J (monomialGroup J e (cyclicQ m) (cyclicQ (m / p))) (.complex (.monomial m p n)) := by

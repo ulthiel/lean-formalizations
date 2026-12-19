@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.TensorCategory.KaroubiMonoidal
@@ -10,6 +16,10 @@ If `D` is braided, so is `Karoubi D`: the braiding of `(X, p)` and `(Y, q)` is g
 braiding of `X` and `Y`. A functor `F : A ⥤ B` extends to `karoubiMap F : Karoubi A ⥤ Karoubi B`,
 `(X, p) ↦ (F X, F p)`. It is fully faithful if `F` is, monoidal if `F` is, and braided if `F` is.
 All coherence conditions are reduced to those of `D`, resp. `F`, with `IsGiven`.
+
+These constructions make the scalar extension of a braided category braided
+(`Ulthiel.TensorCategory.ScalarExtensionModular`) and give the braided functor
+`Z(C) ⊠ K ⥤ Z(C ⊠ K)` (`Ulthiel.TensorCategory.ScalarExtensionCenter`). They are our own.
 -/
 
 @[expose] public noncomputable section

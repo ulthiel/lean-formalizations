@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.ComplexReflectionGroup.Classification.Decomposition
@@ -31,7 +37,14 @@ inner product space `V` of dimension `n ≥ 1`. Then one of the following holds
 This is the classification of Shephard and Todd, in the form of Lehrer and Taylor [LT, Chapters 2,
 6, 7 and 8]. The theorem lists the groups by explicit generators; it does not identify the
 groups with the 34 exceptional groups `G₄, …, G₃₇` of Shephard and Todd, and the lists contain
-repetitions and, for `n = 2`, a group of each type for every choice of reflection classes.
+repetitions and, for `n = 2`, a group of each type for every choice of reflection classes. The
+classification up to conjugacy is `ComplexReflectionGroup.shephardTodd_classification`
+(`ShephardTodd`).
+
+## Reference
+
+* [LT] G. I. Lehrer, D. E. Taylor, *Unitary reflection groups*, Australian Mathematical Society
+  Lecture Series 20, Cambridge University Press, 2009.
 -/
 
 @[expose] public section

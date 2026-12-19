@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.ReflectionOrders
@@ -14,7 +20,7 @@ sequences are eventually periodic. The angle `c = x + y` then settles at `c* = (
 `y = √5/5` is excluded by an arithmetic argument in `ℚ(√5)` (`OrderFive.false_of_fixedPair`).
 Going back along the conjugation, every pair at an angle `c ∉ {0, 1}` is complex, `x y = 0`
 (`OrderFive.pair_weak`). This is used in `OrderFiveLines` to exclude reflections of order five
-from primitive groups.
+from primitive groups. The arguments are our own.
 -/
 
 @[expose] public section

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.ComplexReflectionGroup.Classification.RankTwoExistence
@@ -16,7 +22,8 @@ kinds are distinguished by the order and by the orbit of the root line, and the 
 one kind are conjugate under `G_k` up to powers.
 
 In the standard frame of `ℂ²`, `stGroup_eq_closure_rk2Mats` gives the generators as explicit
-unitary matrices `rk2Mats k`.
+unitary matrices `rk2Mats k`. They are the matrix models of `G₄, …, G₂₂` in `MatrixModels`. The
+generators and the criterion are our own.
 -/
 
 @[expose] public section

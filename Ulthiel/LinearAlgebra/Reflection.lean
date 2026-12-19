@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Mathlib.GroupTheory.OrderOfElement
@@ -7,7 +13,8 @@ public import Mathlib.LinearAlgebra.Dimension.FreeAndStrongRankCondition
 # Reflections
 
 A *reflection* of a vector space `V` over a field `K` is a linear map of finite order which fixes
-a hyperplane pointwise [LT, Definition 1.7].
+a hyperplane pointwise [LT, Definition 1.7]. Reflections generate the groups of the Shephard–Todd
+classification (`ComplexReflectionGroup.shephardTodd_classification`).
 
 ## Reference
 

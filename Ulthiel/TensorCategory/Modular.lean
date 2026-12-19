@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.TensorCategory.PivotalFusion
@@ -16,7 +22,9 @@ Let `C` be a braided pivotal category over a field `k`. The S-matrix of a fusion
 `S_ij = Tr(c_{X_j,X_i} c_{X_i,X_j})` for the simple objects `X_i` [EGNO, Definition 8.13.2],
 uses that the simple objects form a basis of the space in which traces live. If `C` is not split,
 an endomorphism of a simple object need not be a scalar, and the classes of the identities of the
-simple objects do not span this space. We therefore work with the space itself.
+simple objects do not span this space. We therefore work with the space itself. This is needed for
+the center of a fusion category, which need not be split, see
+`Ulthiel.TensorCategory.CenterModular`.
 
 The *trace space* `HH₀(C)` is the quotient of `⨁_X End(X)` by the span of all `fg - gf`, for
 `f : X ⟶ Y` and `g : Y ⟶ X`. Every trace in `C` factors through it. The *trace pairing* is

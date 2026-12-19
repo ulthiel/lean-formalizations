@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.CohenConjugacyMonoPairs
@@ -8,7 +14,12 @@ public import Ulthiel.SymplecticReflectionGroup.Classification.CohenConjugacyMon
 The list `IsCohenRankTwo` contains conjugate groups:
 `G_n(1, n, n) ~ G_{2n}(2, n, 4n)` for odd `n`, `G_2(1, 1, 1) ~ G(D₂, ⟨k⟩)`, and
 `G(D_m, ⟨C_m, k⟩) ~ G(D_m, ⟨C_m, ω k⟩)` for even `m`. The list `IsCohenRankTwoCanon` leaves out one
-group of each pair. Two groups of this list are conjugate only if they are equal.
+group of each pair (the conjugacies are proved in `CohenConjugacyRankTwoComplete`). Two groups of
+this list are conjugate only if they are equal.
+
+This serves the non-conjugacy of the groups of rank two
+(`SymplecticReflectionGroup.IsCohenRankTwoCanon.eq_of_conj`) in the classification up to
+conjugacy (`SymplecticReflectionGroup.cohen_classification`). The arguments are our own.
 -/
 
 @[expose] public section

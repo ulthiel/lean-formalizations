@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Mathlib.CategoryTheory.Monoidal.Rigid.Basic
@@ -11,7 +17,8 @@ identity functor such that `θ_{X ⊗ Y} = (θ_X ⊗ θ_Y) ∘ c_{Y,X} ∘ c_{X,
 ribbon structure if `(θ_X)* = θ_{X*}`.
 
 In EGNO a pre-modular category is a ribbon fusion category [EGNO, Definition 8.13.1]. In Lean, these are the two
-assumptions `IsFusion k C` and `RibbonStructure C`.
+assumptions `IsFusion k C` and `RibbonStructure C`. Twists are needed for Vafa's theorem (`Ulthiel.TensorCategory.Vafa`)
+and for the ribbon structure of a unitary braided fusion category (`Ulthiel.TensorCategory.UnitaryRibbon`).
 
 The left dual `X*` in EGNO is Mathlib's right dual, see `Ulthiel.TensorCategory.Duals`.
 

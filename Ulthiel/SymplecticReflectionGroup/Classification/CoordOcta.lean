@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.CoordS2
@@ -17,6 +23,9 @@ octahedral group.
 
 Together with the roots `(1, ±1, ±1, ±1)/2`, which arise by one reflection, this determines the
 system completely (`SymplecticReflectionGroup.IsCoordSystem.eq_s2Set`).
+
+Used for the case of two roots at angle `1/2` in the classification of the primitive groups with
+`dim_ℂ V > 4` (`SymplecticReflectionGroup.classification_high`). The arguments are our own.
 -/
 
 @[expose] public section

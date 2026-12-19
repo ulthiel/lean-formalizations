@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.RankTwo
@@ -20,6 +26,19 @@ For `K = T` and `H = 1`, every such group with `L_α` generating `T` is conjugat
 `G(T, 1, c_{o₀})`, `o₀ = (i + j)/√2` (`SymplecticReflectionGroup.conj_graphPairs_of_cohenT`), and it
 is complex (`SymplecticReflectionGroup.isComplex_of_cohenT_one`): the complex subspace
 `{a e₁ + (i a o₀⁻¹) e₂ : a ∈ ℍ}` is invariant. Cohen lists this group among the proper groups.
+
+The remaining cases give the classification for `K = T`
+(`SymplecticReflectionGroup.classification_cohenT`) and for `K = O`
+(`SymplecticReflectionGroup.classification_cohenO`). For `K = O` with `H = T, O` and for `K = I`
+with `H = I` the quotient `K / H` is abelian
+(`SymplecticReflectionGroup.classification_abelian_OI`). Cohen's groups `G(O, 1, ε)` and
+`G(T, C₂, c_{o₀})` are conjugate (`SymplecticReflectionGroup.conj_sgnPairs_signedGraph`), as
+Yamagishi found [Yam18, pp. 628, 631].
+
+Used for the classification of the imprimitive groups of rank two
+(`SymplecticReflectionGroup.cohen_rankTwo`). The automorphisms of `T`
+(`Ulthiel.SymplecticReflectionGroup.Classification.QuaternionAut`) replace Cohen's use of the
+automorphism groups of `A₄` and `S₄`. The arguments are our own.
 
 ## References
 

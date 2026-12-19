@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.CoordClass
@@ -20,6 +26,10 @@ three cases treated so far into one statement
   (`SymplecticReflectionGroup.roots2_eq_tSet`);
 * otherwise, the squared angles lie in `{0, 1/4, 1}`: the roots are the lines of `S` (that is,
   `S₁`) or of `U` (`SymplecticReflectionGroup.roots_eq_S_or_U`).
+
+Used for `SymplecticReflectionGroup.classification_high` [Coh80, Theorem 4.2]. Cohen reads these
+groups off the classifications of primitive linear groups by Huffman and Wales (proof of
+[Coh80, Proposition 4.1]); the arguments here are our own and work with the roots directly.
 
 ## Reference
 

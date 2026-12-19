@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.TensorCategory.ScalarExtension
@@ -21,6 +27,9 @@ matrix over the rings `End_{C ⊗ K}(X_i)` (`HomOrthogonal.matrixDecomposition`)
 these rings are semisimple. If `C` is split, `End_{C ⊗ K}(X_i) = K`. If `k` is perfect,
 `End_{C ⊗ K}(X_i)` is a quotient of `K ⊗_k End_C(X_i)`, which is semisimple by
 `Ulthiel.isSemisimpleRing_tensorProduct`.
+
+With `Ulthiel.CategoryTheory.RegularAbelian`, this shows that `C ⊠ K` is abelian
+(`Ulthiel.TensorCategory.ScalarExtensionFusion`). The arguments are our own.
 -/
 
 @[expose] public noncomputable section

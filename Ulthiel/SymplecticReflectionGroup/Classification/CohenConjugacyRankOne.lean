@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.CohenConjugacyMonomial
@@ -10,6 +16,9 @@ image `g u = q u` of a unit vector `u`, and `g ↦ q` is an anti-isomorphism of 
 subgroup `K_u(G)` of `ℍˣ`; then `G = quatGroup J u K_u(G)`. The group is complex if and only if
 `K` is abelian, and `quatGroup J u K`, `quatGroup J u' K'` are conjugate by a transformation
 commuting with `J` if and only if `K` and `K'` are conjugate in `ℍˣ`.
+
+This is the case of rank one of the classification up to conjugacy
+(`SymplecticReflectionGroup.cohen_classification`). The arguments are our own.
 -/
 
 @[expose] public section

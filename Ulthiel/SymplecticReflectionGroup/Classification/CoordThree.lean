@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.CoordS2
@@ -16,6 +22,9 @@ sign (`SymplecticReflectionGroup.IsCoordSystem.half_axis`). A reflection turns a
 kind into one of the first kind. Hence after conjugating this one quotient into `ℂ`, all quotients
 of coordinates of roots become complex, and `S` is complex, which is excluded
 (`SymplecticReflectionGroup.IsCoordSystem.not_phC2`).
+
+Used for the case of two roots at angle `1/2` in the classification of the primitive groups with
+`dim_ℂ V > 4` (`SymplecticReflectionGroup.classification_high`). The arguments are our own.
 -/
 
 @[expose] public section

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.FrameCoords
@@ -20,6 +26,9 @@ the hermitian matrix `(w̄ᵢ wⱼ) = (|w|²/2) 1 + (1/2) ŷ` with `ŷ = [[t, h]
 (`SymplecticReflectionGroup.axis_vecMul`). If also `M Mᴴ = 1`, then `ρ(M)` is orthogonal
 (`SymplecticReflectionGroup.dot_rho`), by the Clifford relation `ŷ ŷ' + ŷ' ŷ = 2 ⟨y, y'⟩`. This is
 the classical homomorphism `Sp(2) → SO(5)`.
+
+The axis map is the basis of the classification of the primitive groups of rank two
+(`SymplecticReflectionGroup.OrderThree.classification_four`). The computations are our own.
 -/
 
 @[expose] public section

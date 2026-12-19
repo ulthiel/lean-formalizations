@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.ComplexReflectionGroup.Classification.Decomposition
@@ -22,6 +28,17 @@ exclude the sets `D` which do not generate a group with the full image in `H / S
 the stabilizer of a pole for `t = 3`, and the sign of the permutation of the poles of order `4` for
 `t = 4`. The remaining sets give the `19` groups `G₄, …, G₂₂` of Shephard and Todd
 [LT, Tables 6.1–6.3].
+
+This is the case of primitive groups of rank `2` in the classification of Shephard and Todd
+(`eq_stGroup`); existence and distinctness of the groups are proved in `RankTwoExistence`. [LT]
+obtain the groups as normal subgroups of `C₁₂ ∘ T`, `C₂₄ ∘ O` and `C₆₀ ∘ I` [LT, Theorem 6.1] by
+computing normal closures of reflection classes; the description by reflection classes and
+characters is our own.
+
+## Reference
+
+* [LT] G. I. Lehrer, D. E. Taylor, *Unitary reflection groups*, Australian Mathematical Society
+  Lecture Series 20, Cambridge University Press, 2009.
 -/
 
 @[expose] public section

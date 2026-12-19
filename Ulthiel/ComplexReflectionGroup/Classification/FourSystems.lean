@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.ComplexReflectionGroup.Classification.RealThreeSystems
@@ -5,8 +11,14 @@ public import Ulthiel.ComplexReflectionGroup.Classification.RealThreeSystems
 /-!
 # The indecomposable `4`-systems
 
-The classification of the indecomposable `4`-systems [LT, Theorem 7.42]. The systems `B_n^{(k)}`
-(`k = 2, 4`) consist of the lines of `D_n^{(k)}` and the coordinate lines.
+The classification of the indecomposable `4`-systems [LT, Theorem 7.42]
+(`fourSystem_classification`) is a step of the classification of the primitive groups of rank at
+least `3` whose reflections have order `2`. The systems `B_n^{(k)}` (`k = 2, 4`) consist of the
+lines of `D_n^{(k)}` and the coordinate lines.
+
+The systems are built from a maximal `D_m^{(4)}` or `B_m^{(2)}` and described by orthonormal
+families and pattern lines `⟨∑ ζ i f i⟩`, instead of a chain of extensions from a star as in [LT].
+The extension steps follow [LT, Lemmas 7.32–7.35, Theorems 7.36, 7.39, 7.40].
 
 ## Reference
 

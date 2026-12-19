@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.GoldenPrimitive
@@ -18,6 +24,10 @@ restrict `M`: the values at the fifteen roots, the products and partial sums ove
 triples (by reflecting in `z` and in the frame roots), and the five-value lemma on the three
 pentagons of `H₃` through `e₁, e₂, e₃`. We show that the trace `t = M₁₁ + M₂₂ + M₃₃` is `0`, `3/4`,
 `(5 ± √5)/8` or `1`, and that `z` lies on one of the fifteen lines if `t = 1`.
+
+Used for the case of a golden angle `(3 ± √5)/8` without the angle `1/2` in the classification of
+the primitive groups with `dim_ℂ V > 4` (`SymplecticReflectionGroup.classification_high`), which
+leads to the system `T`. The arguments are our own.
 -/
 
 @[expose] public section

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.FrameRoots
@@ -19,6 +25,9 @@ element of `S` has, up to a unit on the left, coordinates `wᵢ dᵢ` in `ℂ = 
 The last property comes from irreducibility. If the roots had complex coordinates with respect
 to an orthonormal basis `g`, the span of the `gᵢ` over `ℂ` would be a proper subspace stable
 under all reflections in roots (`SymplecticReflectionGroup.false_of_complex`).
+
+Used for the case of two roots at angle `1/2` in the classification of the primitive groups with
+`dim_ℂ V > 4` (`SymplecticReflectionGroup.classification_high`). The arguments are our own.
 -/
 
 @[expose] public section

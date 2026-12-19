@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.ComplexReflectionGroup.Classification.Distinctness
@@ -13,6 +19,13 @@ identifications of star-closures in [LT, Chapter 8].
 
 As a first instance, `D_n^{(2)}` is the star-closure of the lines of its simple roots
 `f₀ - f₁, …, f_{n-2} - f_{n-1}, f_{n-2} + f_{n-1}` (`dLines_two_subset_of_simple`).
+
+The generators obtained in this way give the matrix models of `MatrixModels`.
+
+## Reference
+
+* [LT] G. I. Lehrer, D. E. Taylor, *Unitary reflection groups*, Australian Mathematical Society
+  Lecture Series 20, Cambridge University Press, 2009.
 -/
 
 @[expose] public section

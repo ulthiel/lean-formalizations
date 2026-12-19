@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.CohenTableTwo
@@ -8,6 +14,13 @@ public import Ulthiel.SymplecticReflectionGroup.Classification.CohenTableTwo
 The reflections in Cohen's root lines of `U` [Coh80, Table II] generate the group of the
 coordinate system `U` in a suitable frame. The frame permutes the coordinates and multiplies them
 by units.
+
+This is the row `U` of the comparison with Cohen's table (`CohenTableTwo`). The verification is
+our own.
+
+## Reference
+
+* [Coh80] A. M. Cohen, *Finite quaternionic reflection groups*, J. Algebra 64 (1980), 293–324.
 -/
 
 @[expose] public section

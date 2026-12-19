@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.QuaternionGroups
@@ -11,8 +17,8 @@ The normal subgroups of the binary polyhedral groups are
 * `1, C₂, D₂, T, O` in `O`,
 * `1, C₂, I` in `I`,
 
-where `C₂ = {±1}` and `D₂ = {±1, ±i, ±j, ±k}`. Cohen uses these lists for Theorem 2.6
-[Coh80, p. 301].
+where `C₂ = {±1}` and `D₂ = {±1, ±i, ±j, ±k}`. Cohen uses these lists for Theorem 2.6 and
+refers to Du Val's book for them [Coh80, p. 301].
 
 A normal subgroup `H` is itself a finite subgroup of `ℍˣ`, so it is conjugate to some `C_m`,
 `D_m`, `T`, `O` or `I`. If `H` is conjugate to `C_m` or `D_m` with `m ≥ 3`, then, after
@@ -26,6 +32,11 @@ In `T`, the elements of `D₂` are the elements with real part `0` or `±1`, sin
 `O = T ∪ T η`, and `H ∩ T` is normal in `T`. In `I`, a normal subgroup conjugate to `D₂` or `T`
 would give a conjugate of `I` normalizing `D₂`. But the unit quaternions normalizing `D₂` form a
 finite group containing `O`, hence of order `48`.
+
+Used for the imprimitive groups of rank two with `K = T, O, I`
+(`Ulthiel.SymplecticReflectionGroup.Classification.RankTwoClassification`) and for the list of pairs
+`(K, H)` (`Ulthiel.SymplecticReflectionGroup.Classification.QuaternionList`). The proofs are our
+own.
 
 ## References
 

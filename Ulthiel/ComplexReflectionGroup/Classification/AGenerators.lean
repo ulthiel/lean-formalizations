@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.ComplexReflectionGroup.Classification.TernaryGenerators
@@ -12,6 +18,13 @@ The symmetric group `S_{n+1}` acts on `ℂⁿ` as the reflection group of the li
 orthogonal projection onto `𝟙^⊥` followed by the Householder reflection that maps `𝟙` to a
 multiple of the last basis vector (as in the PR for OSCAR). The simple roots `b_i - b_{i+1}` are
 `e_i - e_{i+1}` for `i < n - 1` and a multiple of `(1, …, 1, 2 - √(n+1))`.
+
+The roots give the matrix models of `MatrixModels`.
+
+## Reference
+
+* [LT] G. I. Lehrer, D. E. Taylor, *Unitary reflection groups*, Australian Mathematical Society
+  Lecture Series 20, Cambridge University Press, 2009.
 -/
 
 @[expose] public section

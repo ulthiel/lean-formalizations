@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.CohenConjugacyComplex
@@ -13,7 +19,9 @@ public import Ulthiel.SymplecticReflectionGroup.Classification.CohenConjugacyFou
 
 The groups of Cohen's classification [Coh80] are defined with respect to a frame (or a Lagrangian
 subspace with a basis). This file shows that the choice does not matter: two groups of the same
-type are conjugate by a unitary transformation commuting with `J`.
+type are conjugate by a unitary transformation commuting with `J`. This is one direction of the
+conjugacy criterion of the classification (`SymplecticReflectionGroup.cohen_classification`). The
+arguments are our own.
 
 ## Reference
 

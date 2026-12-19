@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.Complex
@@ -22,6 +28,8 @@ This is [Coh80, Proposition 1.6 (iii)]. The proof is that of `ComplexReflectionG
 with root planes instead of root lines. The one new point is that a `J`-stable subspace `W` with
 `r W ⊆ W` contains the root plane of `r` or is orthogonal to it: otherwise `W` meets the root plane
 in a nonzero `J`-stable subspace, and a nonzero `J`-stable subspace has dimension at least `2`.
+
+The decomposition reduces the classification to symplectically irreducible groups.
 
 ## References
 

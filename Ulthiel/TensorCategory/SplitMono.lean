@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.TensorCategory.Multiplicity
@@ -17,6 +23,9 @@ a jointly monomorphic family with one member less.
 If moreover the category is `k`-linear with finite-dimensional Hom spaces, then
 `dim Hom(A, B) = dim Hom(B, A)` (`finrank_hom_symm`): both sides are sums over pairs of simple
 summands, and for simple `S`, `T` both `Hom(S, T)` and `Hom(T, S)` are zero unless `S ≅ T`.
+
+Both facts are used in the files on fusion categories and their centers, for instance in
+`Ulthiel.TensorCategory.Induction` and `Ulthiel.TensorCategory.Modular`. The proofs are our own.
 -/
 
 @[expose] public noncomputable section

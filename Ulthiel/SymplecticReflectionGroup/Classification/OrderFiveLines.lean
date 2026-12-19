@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.OrderThreeLines
@@ -10,7 +16,10 @@ complex space, with `dim_ℂ V > 2`. We show that `G` contains no symplectic ref
 (`false_of_isQRoot_pow_five`) and conclude, with `false_of_isQRoot_re_eq_zero`, that for
 `dim_ℂ V > 4` every symplectic reflection in `G` has order `2` or `3`
 (`orderOf_isSymplecticReflection_le_three`). In the proof of [Coh80, Proposition 4.1] (case
-`n ≥ 3`) this is taken from [Huffman 1975, Theorem 1]; here it is proved directly.
+`n ≥ 3`) this is taken from [Huffman 1975, Theorem 1]; the direct proof here is our own.
+
+Used for `SymplecticReflectionGroup.orderOf_isSymplecticReflection_eq_two` and, for `dim_ℂ V = 4`,
+for `SymplecticReflectionGroup.exists_isQRoot_of_dim_four`.
 
 Replacing the reflection by its square if necessary, its eigenvalue `ζ` has
 `Re ζ = (√5 - 1)/4`. By the path argument `OrderThree.exists_pair_inner_ne`, there are roots

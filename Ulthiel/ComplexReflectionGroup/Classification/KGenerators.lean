@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.ComplexReflectionGroup.Classification.EGenerators
@@ -9,6 +15,13 @@ The line system of `D_n^{(3)} + ℤ[ω] h`, `h = θ⁻¹ ∑ fᵢ + w` [LT, Theo
 star-closure of `D_n^{(3)}` and `h`, and `D_n^{(3)}` is the star-closure of the lines of
 `f₀ - f₁, …, f_{n-2} - f_{n-1}, f_{n-2} - ω f_{n-1}`. Hence `W` of this line system is generated
 by `n + 1` reflections (`lineReflectionGroup_dOmegaLattice`).
+
+The roots give the matrix models of `MatrixModels`.
+
+## Reference
+
+* [LT] G. I. Lehrer, D. E. Taylor, *Unitary reflection groups*, Australian Mathematical Society
+  Lecture Series 20, Cambridge University Press, 2009.
 -/
 
 @[expose] public section

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.ThreeSystems
@@ -10,6 +16,10 @@ configuration `a, b, c, d` (`SymplecticReflectionGroup.IsThreeSystem.HasConfig`)
 neighbours of `a`, `2 ⟨c, d⟩ = 0`, and the values `x = 2 ⟨b, c⟩`, `y = 2 ⟨b, d⟩` are
 non-commuting sixth roots of unity with `Re (x̄ y) = 0`. This file shows that the roots of `R` in
 the quaternionic span of `a, b, c, d` form a system of `36` lines, and describes it explicitly.
+
+Used for the case of angles in `{0, 1/4, 1}` in the classification of the primitive groups with
+`dim_ℂ V > 4` (`SymplecticReflectionGroup.classification_high`), which leads to the systems `S₁` and
+`U`. The arguments are our own.
 
 ## Normalization
 

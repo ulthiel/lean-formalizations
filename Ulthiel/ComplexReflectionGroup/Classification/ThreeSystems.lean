@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.ComplexReflectionGroup.Classification.DOmegaLattice
@@ -5,9 +11,15 @@ public import Ulthiel.ComplexReflectionGroup.Classification.DOmegaLattice
 /-!
 # The indecomposable `3`-systems
 
-The classification of the indecomposable `3`-systems [LT, Theorem 7.31]. We build an
-indecomposable `3`-system `L` from a maximal subsystem `D_m^{(k)}` by one simple extension and use
-[LT, Theorems 7.21, 7.22] for that step.
+The classification of the indecomposable `3`-systems [LT, Theorem 7.31] is a step of the
+classification of the primitive groups of rank at least `3` whose reflections have order `2`. We
+build an indecomposable `3`-system `L` from a maximal subsystem `D_m^{(k)}` by one simple
+extension and use [LT, Theorems 7.21, 7.22] for that step. [LT] instead follow a chain of simple
+extensions from a star; starting from a maximal subsystem is our own.
+
+This file treats the systems containing `D_3^{(3)}`: they are `D_m^{(3)}`, `K_5` and `K_6`
+(`threeSystem_complex`). The systems without `D_3^{(3)}` and the complete list
+(`threeSystem_classification`) are in `RealThreeSystems`.
 
 ## Reference
 

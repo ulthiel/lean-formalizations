@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.TensorCategory.CenterRigid
@@ -9,7 +15,9 @@ public import Ulthiel.TensorCategory.PivotalFusion
 Let `C` be a rigid monoidal category with a pivotal structure `a`. We show that `a_X` is a morphism
 in the center for every central object `(X, γ)`. This gives a pivotal structure on the center
 [EGNO, Exercise 7.13.6]. The forgetful functor preserves traces and dimensions, so the center of a
-spherical category is spherical.
+spherical category is spherical. Traces and dimensions in the center enter the dimension and the
+modularity of the center in [MT, Theorem 2.1], see `Ulthiel.TensorCategory.CenterDimension` and
+`Ulthiel.TensorCategory.CenterModular`.
 
 The proof rests on a formula for the half-braiding of `X*` at `U*`: it is the mate of `γ_U`
 with respect to the tensor products of the pairings `(X ⊗ U, U* ⊗ X*)` and
@@ -37,6 +45,7 @@ half-braiding of `X**` in `U`, applied to `a_U`, gives the claim.
 * [BV] A. Bruguières, A. Virelizier, *On the center of fusion categories*, Pacific J. Math. 264
   (2013), 1–30.
 * [EGNO] P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor categories*, AMS, 2015.
+* [MT] F. Mäurer, U. Thiel, *Computing the center of a fusion category*, arXiv:2406.13438.
 -/
 
 @[expose] public noncomputable section
@@ -203,7 +212,7 @@ def centerPivot (Z : CategoryTheory.Center C) :
     Z ≅ HasRightDual.rightDual (HasRightDual.rightDual Z) :=
   CategoryTheory.Center.isoMk (centerPivotHom Z)
 
-/-- The center of a pivotal category is pivotal. -/
+/-- The center of a pivotal category is pivotal [EGNO, Exercise 7.13.6]. -/
 instance pivotalCategory : PivotalCategory (CategoryTheory.Center C) where
   pivot := centerPivot
   pivot_naturality f := by
@@ -243,19 +252,19 @@ theorem rqtrace_f {Z : CategoryTheory.Center C}
   simp [rqtrace]
   rfl
 
-/-- The forgetful functor preserves left traces. -/
+/-- The forgetful functor preserves left traces [BV, Section 1J]. -/
 theorem leftTrace_f {Z : CategoryTheory.Center C} (f : Z ⟶ Z) :
     (leftTrace f).f = leftTrace f.f := by
   simp [leftTrace, qtrace_f]
   rfl
 
-/-- The forgetful functor preserves right traces. -/
+/-- The forgetful functor preserves right traces [BV, Section 1J]. -/
 theorem rightTrace_f {Z : CategoryTheory.Center C} (f : Z ⟶ Z) :
     (rightTrace f).f = rightTrace f.f := by
   simp [rightTrace, rqtrace_f]
   rfl
 
-/-- The forgetful functor preserves dimensions. -/
+/-- The forgetful functor preserves dimensions [BV, Section 1J]. -/
 theorem leftDim_f (Z : CategoryTheory.Center C) :
     (leftDim (CategoryTheory.Center C) Z).f = leftDim C Z.1 := by
   simp [leftDim, leftTrace_f]

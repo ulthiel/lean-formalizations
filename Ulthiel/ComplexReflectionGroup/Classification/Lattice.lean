@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.ComplexReflectionGroup.Classification.LineSystem
@@ -14,7 +20,9 @@ line system. If every positive real element of `O` is at least `1`, as for `ℤ`
 `ℤ[ω]`, then distinct roots have distance at least `1`, and there are only finitely many roots.
 
 This is how we construct the exceptional line systems of [LT, Chapter 7] without enumerating
-their roots; compare the root systems over rings of definition in [LT, §8.8].
+their roots; compare the root systems over rings of definition in [LT, §8.8]. The lattices are
+used in the classification of the `k`-systems and for the existence of the groups `W(L)` of the
+exceptional line systems (`HigherRank`).
 
 ## Reference
 

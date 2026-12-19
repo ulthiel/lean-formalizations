@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.ComplexReflectionGroup.Classification.HigherRank
@@ -8,6 +14,21 @@ public import Ulthiel.ComplexReflectionGroup.Classification.HigherRank
 Tools for the existence of the groups `W(H₃)`, `W(H₄)` and `W(J₃^{(5)})`: reflections conjugated by
 isometries, indecomposability through a core, the angles of `B_N^{(2)}`, and the elementary
 properties of the model `H₃` through a `5`-star.
+
+In dimension `4`, the models of `H₄` are the line systems of the lattice `H₄` over `ℤ[τ]`
+(`h4Lattice_eq_h4Lines`, `exists_h4Lattice_eq`), `W(H₄)` is primitive and its root lines are the
+lines of `H₄` (`spec_h4Lines`). `H₃` is the intersection of `H₄` with a hyperplane
+(`h3Lines_eq_inter`), and `W(H₃)` is primitive with root lines `H₃` (`isPrimitive_h3Lines`,
+`rootLines_h3Lines`). `W(J₃^{(5)})` is treated in `J3Existence`.
+
+This is the existence of the primitive groups `W(L)` for the `5`-systems of the classification of
+Shephard and Todd. [LT, §7.6.3] define these line systems by lists of roots; here they are given
+by lattices and frames, and the arguments are our own.
+
+## Reference
+
+* [LT] G. I. Lehrer, D. E. Taylor, *Unitary reflection groups*, Australian Mathematical Society
+  Lecture Series 20, Cambridge University Press, 2009.
 -/
 
 @[expose] public section

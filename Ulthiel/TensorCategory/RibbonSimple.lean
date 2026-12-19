@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.TensorCategory.Duals
@@ -9,6 +15,8 @@ public import Ulthiel.TensorCategory.Ribbon
 
 In a semisimple category, a ribbon structure is determined by its values on simple objects. If the simple objects
 are scalar, these values are scalars, and we show which conditions they have to satisfy, see `exists_ribbon`.
+This gives the ribbon structure of a unitary braided fusion category (`Ulthiel.TensorCategory.UnitaryRibbon`). The
+arguments are our own.
 -/
 
 @[expose] public noncomputable section

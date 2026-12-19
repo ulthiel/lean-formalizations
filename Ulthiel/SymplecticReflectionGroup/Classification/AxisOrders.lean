@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.AxisTransfer
@@ -9,7 +15,12 @@ Let `r` be a reflection with root `b` and eigenvalue `ζ`, and let `z` be the ax
 `ρ(r)` fixes `z` and rotates `z^⊥` isoclinically by the angle of `ζ`:
 `(ρ(r) y, y) = (z, y)² + Re ζ ((y, y) - (z, y)²)` (`IsQFrame.dot_rho_isQRoot`). This restricts
 the orders of the reflections that can occur together with each system of axes of the reflections
-of order two.
+of order two (`IsQFrame.axes_and_orders`). The file also shows that in dimension four every
+symplectic reflection of a primitive group has order two, three or four
+(`exists_isQRoot_of_dim_four`).
+
+Both serve the classification of the primitive groups of rank two
+(`SymplecticReflectionGroup.OrderThree.classification_four`). The arguments are our own.
 -/
 
 @[expose] public section

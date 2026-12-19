@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.AxisPGroups
@@ -20,6 +26,10 @@ Each case gives an invariant subspace of `ℝ⁵`:
 * if `G` leaves a Lagrangian subspace `W` invariant, or maps it to `W` or `J W`, the span `E_W` of
   the axes of the vectors of `W` is invariant. In a frame `u₁, u₂` of `W` the coordinates of
   `w ∈ W` are complex, so the last two coordinates of its axis vanish and `E_W ≠ ℝ⁵`.
+
+The criterion shows that the groups of the classification of the primitive groups of rank two
+(`SymplecticReflectionGroup.OrderThree.classification_four`) are primitive (`AxisModels`,
+`WittingExistence`). The argument is our own.
 -/
 
 @[expose] public section

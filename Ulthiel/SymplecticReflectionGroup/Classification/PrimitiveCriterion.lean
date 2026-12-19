@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.Classification
@@ -27,6 +33,9 @@ excluded by finitely many roots.
   (`SymplecticReflectionGroup.not_forall_normSq_mem`).
 
 Together these give `SymplecticReflectionGroup.isPrimitive_reflClosure`.
+
+Used for the converse part of `SymplecticReflectionGroup.classification_high`: the groups of the
+seven systems act primitively. The arguments are our own.
 -/
 
 @[expose] public section

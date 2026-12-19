@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.TensorCategory.Induction
@@ -9,7 +15,8 @@ public import Ulthiel.TensorCategory.PartialTrace
 
 Let `C` be a pivotal fusion category with simple objects `X_i`, `F : Z(C) ⥤ C` the forgetful
 functor and `I` the induction functor, with `F(I(V)) = ⨁ᵢ (Xᵢ ⊗ V) ⊗ Xᵢ*`. We prove the explicit
-formulas of [MT, (4.4)–(4.7)] for the two adjunction bijections.
+formulas of [MT, (4.4)–(4.7)] for the two adjunction bijections. With them [MT, Algorithm 3]
+computes morphisms between induced objects and other objects of the center.
 
 * `F ⊣ I`: the morphism `Z ⟶ I(V)` attached to `f : F(Z) ⟶ V` has the components
   `σᵢ(f) = (1 ⊗ coev) ≫ a⁻¹ ≫ (γ(Xᵢ) ⊗ 1) ≫ (1 ⊗ f ⊗ 1)` [MT, (4.6), (4.7)]

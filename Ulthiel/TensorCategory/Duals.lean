@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Mathlib.CategoryTheory.Monoidal.Rigid.Basic
@@ -15,7 +21,8 @@ We follow [EGNO, Definition 2.10.1]: a left dual of `X` is an object `X*` with m
 Here we only introduce names; `leftDual X` is by definition Mathlib's `Xᘁ`. Conversely,
 `rightDual X` is Mathlib's left dual `ᘁX`, with `rightEv : X ⊗ *X ⟶ 𝟙` and
 `rightCoev : 𝟙 ⟶ *X ⊗ X` as in [EGNO, Definition 2.10.2]. Mathlib's `RigidCategory` is a rigid
-monoidal category in the sense of [EGNO, Definition 2.10.11], with chosen duals.
+monoidal category in the sense of [EGNO, Definition 2.10.11], with chosen duals. These names let
+the other files on tensor categories follow the conventions of EGNO.
 
 Compositions in diagrammatic order `f ≫ g` are written `g ∘ f` in EGNO.
 
@@ -23,6 +30,7 @@ In a rigid abelian monoidal category the duals of a simple object are simple, se
 `simple_leftDual` and `simple_rightDual`. More generally, if `Y` is a left dual of `X`, then `X` is
 simple if and only if `Y` is simple, see `simple_iff_of_exactPairing`. The reason is that taking
 mates is a bijection `Hom(A, B) → Hom(B*, A*)` which reverses composition, see `pairingMate`.
+This argument is our own.
 
 ## Reference
 

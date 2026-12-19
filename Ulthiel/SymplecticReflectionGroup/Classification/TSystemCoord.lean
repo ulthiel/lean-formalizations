@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.TSystemBasic
@@ -31,6 +37,14 @@ The proof has three steps.
 3. The reflection formulas of `Ulthiel.SymplecticReflectionGroup.Classification.TSystemBasic` show that `H` is a
    group and that the proper and improper vectors in `S` are those of `H p₀` for a unit `p₀`. The
    group `H` is finite and contains `I'`, so `H = I'`.
+
+Used for the case of a golden angle `(3 ± √5)/8` without the angle `1/2` in the classification of
+the primitive groups with `dim_ℂ V > 4` (`SymplecticReflectionGroup.classification_high`), which
+leads to the system `T`. The arguments are our own.
+
+## Reference
+
+* [Coh80] A. M. Cohen, *Finite quaternionic reflection groups*, J. Algebra 64 (1980), 293–324.
 -/
 
 @[expose] public section

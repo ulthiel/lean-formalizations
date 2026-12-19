@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.ComplexReflectionGroup.Classification.Consequences
@@ -20,6 +26,16 @@ We show:
 * the lines spanned by the roots of a finite unitary reflection group whose reflections have
   order two form a star-closed line system whose reflections generate the group
   [LT, Theorem 7.9].
+
+The file also contains the notions for the classification of line systems by extensions:
+decomposable systems, star-closures and simple extensions [LT, Definitions 7.8, 7.11, 7.12,
+Theorems 7.10, 7.13], the systems `D_n^{(m)}` of the groups `G(m, m, n)` [LT, §7.5], and the
+coordinates of [LT, Lemma 7.16].
+
+By [LT, Theorem 7.9, Corollary 8.6], a primitive unitary reflection group of rank at least `3`
+without reflections of order `3` is the group `W(L)` of the `k`-system `L` of its root lines,
+`k ≤ 5` (`exists_isKSystem_rootLines`, `lineReflectionGroup_rootLines`). The classification of these
+`k`-systems is the main step of the classification of Shephard and Todd in rank at least `3`.
 
 ## Reference
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.Extension
@@ -15,6 +21,14 @@ A *quaternionic frame* is a family `e` such that the vectors `e i` and `J (e i)`
 orthonormal basis of `V` over `ℂ`; it is an orthonormal basis of `V` over the quaternions. Every
 vector is `∑ i, q i • e i` for unique quaternions `q i` (`QuaternionicStructure.frameCoeff`),
 and a complex-linear map commuting with `J` is determined by its values on a frame.
+
+Frames are used throughout the classification: for the monomial groups, for the groups of rank two
+and for the coordinates of roots. A frame identifies `V` with `ℍⁿ` and its standard inner product,
+as in [Coh80, §1]. The material is elementary linear algebra.
+
+## Reference
+
+* [Coh80] A. M. Cohen, *Finite quaternionic reflection groups*, J. Algebra 64 (1980), 293–324.
 -/
 
 @[expose] public section

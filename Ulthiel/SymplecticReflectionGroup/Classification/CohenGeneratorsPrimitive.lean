@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.CohenGenerators
@@ -23,6 +29,9 @@ from `(1, i, j, k)/2` as in the proof of the classification (`IsOctaClosed.x0v_o
 units `u` of norm one with real vector `rv u` obtained form a group (`rvGroup`): reflections turn
 `rv x`, `rv y` and the proper vector `pvec 1` into `rv (x y)`. It contains `i` and `τσ`, hence
 all of `I'`, and the proper and improper vectors of `I'` follow by one reflection each.
+
+These reflections describe the models of the groups primitive over `ℂ` of rank at least three by
+matrices (`CohenGenerators`). The generating sets and the chains of reflections are our own.
 -/
 
 @[expose] public section

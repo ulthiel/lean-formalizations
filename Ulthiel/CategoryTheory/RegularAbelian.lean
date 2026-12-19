@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Mathlib.CategoryTheory.Abelian.Basic
@@ -16,7 +22,9 @@ idempotent `1 - f ≫ g`, its cokernel is the image of `1 - g ≫ f`, and every 
 epimorphism splits.
 
 This applies to the idempotent completion of a linear category whose endomorphism algebras are
-semisimple, since semisimple rings are von Neumann regular.
+semisimple, since semisimple rings are von Neumann regular. It shows that the scalar extension
+`C ⊠ K` of a semisimple category is abelian (`Ulthiel.TensorCategory.ScalarExtensionFusion`).
+The arguments are our own.
 
 ## Main definitions
 

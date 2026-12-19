@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.TensorCategory.CenterRigid
@@ -10,7 +16,9 @@ public import Ulthiel.TensorCategory.SplitMono
 
 Let `C` be a pivotal fusion category over a field `k` with `dim(C) ≠ 0`. We show that the
 Drinfeld center `Center C` is semisimple, has finite-dimensional morphism spaces and a simple unit
-object [BV, Corollary 2.3].
+object [BV, Corollary 2.3]. This is the part of [MT, Theorem 2.1] that needs `dim(C) ≠ 0`.
+TensorCategories.jl uses the averaging operator `average` below to compute morphisms of the center
+(`central_projection`).
 
 Every monomorphism `ι : K ⟶ Z` of central objects has a left inverse in `C`, since `C` is
 semisimple. It is averaged to a morphism of central objects. For a morphism `f : X ⟶ Y` between

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.CohenConjugacyRankTwoCanon
@@ -5,7 +11,10 @@ public import Ulthiel.SymplecticReflectionGroup.Classification.CohenConjugacyRan
 /-!
 # Completeness of the irredundant rank-two list
 
-Every group of the list `IsCohenRankTwo` is conjugate to a group of `IsCohenRankTwoCanon`.
+Every group of the list `IsCohenRankTwo` is conjugate to a group of `IsCohenRankTwoCanon`. So
+the irredundant list suffices for the classification up to conjugacy
+(`SymplecticReflectionGroup.cohen_classification`). The conjugacy of `G_n(1, n, n)` and
+`G_{2n}(2, n, 4n)` for odd `n` is [Tay26, Theorem 7.7]; the other arguments are our own.
 
 ## References
 

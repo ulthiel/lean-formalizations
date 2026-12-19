@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.RankTwoDicyclic
@@ -21,6 +27,9 @@ Taylor's conditions (`exists_taylor_param`).
 For example, the group `G(D_12, 1, ψ_7)` of the row `G(D_m, 1, ψ_r)`, `r ≠ 1`, of
 [Tay26, Table 5] is `G_12(3, 4, 24)`, a symplectic reflection group which is not complex
 (`taylorPairs_twelve`).
+
+So the list of `SymplecticReflectionGroup.cohen_rankTwo` agrees with Taylor's revision of Cohen's
+Table I for `K = D_m` [Tay26, Table 5]. No other file depends on this comparison.
 
 ## References
 

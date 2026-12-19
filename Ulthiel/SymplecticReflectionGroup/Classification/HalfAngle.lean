@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.ThreeSystemsU
@@ -13,6 +19,10 @@ reflections of order two of a primitive symplectic reflection group with `dim_�
 a set (`SymplecticReflectionGroup.isRootSystem_roots2`). This file contains the statements about
 `R` alone that show: if two roots have angle `1/2`, then `R` contains a `B₃`-frame or the group
 is imprimitive. The group-theoretic part is in `Ulthiel.SymplecticReflectionGroup.Classification.HalfAnglePrimitive`.
+
+Used for the case of two roots at angle `1/2` in the classification of the primitive groups with
+`dim_ℂ V > 4` (`SymplecticReflectionGroup.classification_high`); the notion of a root system is
+also used for golden angles. The arguments are our own.
 
 ## Frames
 

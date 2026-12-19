@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.Imprimitive
@@ -20,6 +26,10 @@ frame vectors to quaternionic multiples of frame vectors, and conjugation by suc
 `G(2, 2, 4)`). Then `[K, K] ⊆ {±1}`, so `K` is cyclic or the quaternion group of order `8`. The
 two cases are told apart by being complex or not, and cyclic groups by the order
 `|G_n(K, H)| = |H| |K|^(n-1) n!`.
+
+Used for the non-conjugacy of the groups in the list of all groups
+(`SymplecticReflectionGroup.cohen_classification`). Cohen's argument for the uniqueness uses
+`-1 ∈ H`, which fails when `|H|` is odd; the proof here is our own.
 
 ## Reference
 

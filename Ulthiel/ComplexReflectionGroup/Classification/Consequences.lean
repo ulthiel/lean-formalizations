@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.ComplexReflectionGroup.Basic
@@ -21,6 +27,11 @@ span of `v` and `w`. Its eigenvalues are therefore `1`, `μ` and `μ⁻¹` for s
 distance `1` of `1`; by Blichfeldt's theorem this power is central, hence the identity, which is
 absurd (`UnitaryGroup.orderOf_le_five`). So `pq` has order at most `5`, and `T` is a root of
 `tracePoly y = (y - 2)(y + 2)(y + 1) y (y² + y - 1)`.
+
+These results start the case of primitive groups of rank at least `3` in the classification of
+Shephard and Todd: the bound on products shows that the root lines form a `k`-system with `k ≤ 5`
+(`exists_isKSystem_rootLines`), and the trace argument is used again for reflections of order `3`
+(`TernarySystems`).
 
 ## Comparison with the literature
 

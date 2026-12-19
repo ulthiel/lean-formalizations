@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.CohenTableTwoP
@@ -9,6 +15,13 @@ Cohen's root system `P₂` [Coh80, Table II] consists of the vectors `(1, 0)`, `
 `(1, p)(1 - i)/2` for `p ∈ D₂`, with `H = D₂` and `K = T`. In every quaternionic frame its
 reflections generate `pModel A₅`. The reflections with eigenvalues `i, j, k` in the roots of one
 axis induce the three involutions with this fixed point, and conjugation by `T` preserves `D₂`.
+
+This is the row `P₂` of the comparison with Cohen's table (`CohenTableTwo`). The verification is
+our own.
+
+## Reference
+
+* [Coh80] A. M. Cohen, *Finite quaternionic reflection groups*, J. Algebra 64 (1980), 293–324.
 -/
 @[expose] public section
 

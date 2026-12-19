@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.TensorCategory.ScalarExtensionFusion
@@ -22,6 +28,9 @@ functor `Z(C) ⊠ K ⥤ Z(C ⊠ K)` (`centerScalarExt`). Both steps are
 braided monoidal, so `centerScalarExt` is a braided monoidal functor (`centerScalarExtBraided`). It
 is an equivalence as soon as every object of `Z(C ⊠ K)` is a retract of an object coming from
 `Z(C)` (`centerScalarExt_isEquivalence_of_retract`).
+
+This is the first half of the proof that `Z(C) ⊠ K` and `Z(C ⊠ K)` are equivalent
+(`Ulthiel.TensorCategory.ScalarExtensionCenterEquiv`). The arguments are our own.
 -/
 
 @[expose] public noncomputable section

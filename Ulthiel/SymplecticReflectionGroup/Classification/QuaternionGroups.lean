@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.RankOne
@@ -27,6 +33,10 @@ suffices to show that `T`, `O`, `I` are finite of these orders and not conjugate
 * *`I`.* Conjugation by the generators permutes the twelve vertices of an icosahedron among the
   pure quaternions; only `±1` commute with all of them, so `I` is finite. The generator
   `(ρ + σ i - j)/2` has order `10`, so `5` divides `|I|`.
+
+Used for the classification of the finite subgroups of `ℍˣ`
+(`SymplecticReflectionGroup.cohen_finite_subgroup`), which gives the groups of rank one and the
+parameters `K` of the imprimitive groups. The verification is our own.
 
 ## References
 

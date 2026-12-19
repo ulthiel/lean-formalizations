@@ -1,9 +1,23 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.AxisRoots
 
 /-!
 # The kernel of `ρ` and the action of a reflection on `ℝ⁵`
+
+Let `V` have a quaternionic frame `(a, f)`, `dim_ℂ V = 4`. On the unitary maps commuting with `J`,
+the kernel of `ρ` is `±1` (`IsQFrame.eq_or_eq_neg_of_rho`). Every unit vector of `ℝ⁵` is an axis
+(`exists_axis_eq`), and the reflection of order two in a unit vector `b` acts on `ℝ⁵` by
+`y ↦ 2 (z, y) z - y`, where `z` is the axis of `b` (`IsQFrame.rho_qreflIso`).
+
+These facts serve the classification of the primitive groups of rank two
+(`SymplecticReflectionGroup.OrderThree.classification_four`). The arguments are our own.
 -/
 
 @[expose] public section

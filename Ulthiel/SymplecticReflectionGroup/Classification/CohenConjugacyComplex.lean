@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.Complex
@@ -18,6 +24,14 @@ nonzero, so by Schur's lemma a multiple of it is a linear isometry intertwining 
 of `G`. Hence the restriction to `U` is conjugate to the restriction to `W` or to `J W`; the latter
 is the image of the restriction to `W` under the antilinear isometry `J`, which preserves the
 class (`ComplexReflectionGroup.isOfClass_map_semiConj`).
+
+The class separates the complex groups in the classification up to conjugacy
+(`SymplecticReflectionGroup.cohen_classification`). Cohen describes the complex groups in
+[Coh80, §1]; the arguments here are our own.
+
+## References
+
+* [Coh80] A. M. Cohen, *Finite quaternionic reflection groups*, J. Algebra 64 (1980), 293–324.
 -/
 
 @[expose] public section

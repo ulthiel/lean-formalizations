@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.CohenList
@@ -7,6 +13,13 @@ public import Ulthiel.SymplecticReflectionGroup.Classification.CohenList
 
 For every model of the compact list `QRType` a finite set of generators, given by explicit
 matrices in the standard basis of `ℂ²ⁿ`.
+
+These generators describe the models of the classification by matrices: every group of a type is
+conjugate to the model of its type (`SymplecticReflectionGroup.QRType.exists_conj_model`). This
+file treats the monomial groups, the groups of pairs, the complex groups and `O₁`, `O₂`; the files
+`CohenGeneratorsE`, `CohenGeneratorsP` and `CohenGeneratorsPrimitive` give generating reflections
+of the other models. The generating sets are our own, except for the matrices of the unitary
+reflection groups (`ComplexReflectionGroup.stMats`).
 -/
 
 @[expose] public section

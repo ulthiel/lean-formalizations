@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.ComplexImprimitiveGroups
@@ -10,6 +16,10 @@ invariants: the scalars in `H` are the `2n`-th roots of unity, `|H| = N |Z(H)|` 
 `N = 12, 24, 60` for `t = 3, 4, 5`, and `det(h)^n = 1` for all `h ∈ H` if and only if `χ = 1`.
 A conjugation of `E(H)` onto `E(H')` maps the system `{W, J W}` onto `{W', J W'}`, hence conjugates
 `H` onto `H'`.
+
+This is the part of the classification up to conjugacy
+(`SymplecticReflectionGroup.cohen_classification`) for the groups `E(H)`. The arguments are our
+own.
 
 ## References
 

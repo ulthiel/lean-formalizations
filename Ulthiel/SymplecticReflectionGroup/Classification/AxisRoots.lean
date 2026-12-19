@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.AxisLines
@@ -19,6 +25,9 @@ The group `G` acts on `ℝ⁵` through `ρ` and permutes `Y`. Since it acts irre
 (`IsQFrame.eq_bot_or_eq_top`), `Y` is empty or spans `ℝ⁵`, and `Y` is connected or consists of
 pairwise orthogonal lines (`Components.connected_or_orthogonal`). In the connected case the lines
 `ℂ y` form `A₅`, `D₅` or `B₅` (`axLines_classification`). This is `IsQFrame.axisSet_cases`.
+
+It is a step in the classification of the primitive groups of rank two
+(`SymplecticReflectionGroup.OrderThree.classification_four`). The arguments are our own.
 -/
 
 @[expose] public section

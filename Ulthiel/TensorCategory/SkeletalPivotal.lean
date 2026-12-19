@@ -2,6 +2,7 @@
 Copyright (c) 2026 Ulrich Thiel. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
 -/
 module
 
@@ -34,6 +35,9 @@ every object is a sum of the `X_a` (`pivotalEquiv`). The pivotal structure is `p
 comparison `X_a ≅ X_a**` on `X_a` and is extended to sums; its compatibility with the tensor
 product reduces, on `X_c ⊆ X_a ⊗ X_b`, to the equations. For the category of skeletal data this
 is `SkeletalData.Cat.pivotalEquiv`.
+
+TensorCategories.jl uses these results to certify the P-symbols it has computed
+(`SkeletalData.Cat.pivotalEquiv`, `FusionBasis.functor_isPivotalFunctor`).
 
 The pivotal structure is spherical if and only if `d_a = d_{a'}` for all labels [V, Definition
 2.2.1], that is, `p_a² = [F^{aa'a}_a]_{11} / [F^{a'aa'}_{a'}]_{11}` (`isSpherical_iff`,

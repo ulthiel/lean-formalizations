@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.TensorCategory.Induction
@@ -11,8 +17,8 @@ Let `C` be a pivotal fusion category over `k` with `dim(C) ≠ 0`. If the center
 then `dim(Z(C)) = dim(C)²` [BV, Theorem 2.1], [MT, Theorem 2.1].
 
 Write `d(X)` for the dimension and `d*(X) = d(X*)` for the right dimension, and let `X_i` be the
-simple objects of `C` and `R` those of `Z(C)`. The proof compares multiplicities through the
-adjunction `Hom_{Z(C)}(R, I(X_i)) ≅ Hom_C(F(R), X_i)`:
+simple objects of `C` and `R` those of `Z(C)`. The proof, which is our own, compares
+multiplicities through the adjunction `Hom_{Z(C)}(R, I(X_i)) ≅ Hom_C(F(R), X_i)`:
 ```
 dim Z(C) = ∑_R d(R) d*(R) = ∑_R ∑_i [F(R) : X_i] d(X_i) d*(R)
          = ∑_i d(X_i) ∑_R [I(X_i) : R] d*(R) = ∑_i d(X_i) d*(I(X_i)) = ∑_i d(X_i) dim(C) d*(X_i),

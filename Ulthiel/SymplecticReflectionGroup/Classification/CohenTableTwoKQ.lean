@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.CohenTableTwoKT
@@ -14,6 +20,13 @@ order `12` [Coh80, Table II].
 * Lower bound: `i` and an element `y` of order `3` with `iy ≠ yi` lie in `K`. By the classification
   of finite subgroups of `ℍˣ` the group `K` is then conjugate to `D_m` with `3 ∣ m` and `4m ≤ 12`.
 * All roots: pairs of roots with `|⟨a, b⟩|² = 1/4` connect every root line to the line of `e₀`.
+
+This checks an entry of the column `K` of Cohen's table (`CohenTableTwoK`). The computation is our
+own.
+
+## Reference
+
+* [Coh80] A. M. Cohen, *Finite quaternionic reflection groups*, J. Algebra 64 (1980), 293–324.
 -/
 
 @[expose] public section

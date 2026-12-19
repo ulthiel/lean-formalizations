@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.CohenTableTwoLinesR
@@ -13,6 +19,13 @@ no others, so each of the last two families has `|I|/2 = 60` lines. The real lin
 representatives. The families are disjoint: for a vector `x` with real coordinates and a unit `t`,
 the products `(xᵢ t) (x_j t)‾` are real, whereas for the proper and improper vectors the product
 of the first two coordinates is not.
+
+This checks an entry of the column "lines" of Cohen's table (`CohenTableTwoLines`). The count is
+our own.
+
+## Reference
+
+* [Coh80] A. M. Cohen, *Finite quaternionic reflection groups*, J. Algebra 64 (1980), 293–324.
 -/
 
 @[expose] public section

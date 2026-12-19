@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.CohenTableTwoKW
@@ -21,6 +27,12 @@ of such elements.
   `P(T)` its image under `ρ` is a signed permutation, which forces `λ̄ = ±1, ±i, ±j, ±k`, and only
   `±1, ±j` for `πD₅π⁻¹` (`P₁`: `⟨j⟩`, `P₂`: `D₂`). At the long roots of `P(S₅)` and in the simplex
   model of `O₃` only `λ = ±1` remains (`P₃`, `O₃`: `C₂`).
+
+This checks the column `H` of Cohen's table (`CohenTableTwo`). The computations are our own.
+
+## Reference
+
+* [Coh80] A. M. Cohen, *Finite quaternionic reflection groups*, J. Algebra 64 (1980), 293–324.
 -/
 
 @[expose] public section

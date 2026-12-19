@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.TensorCategory.SkeletalCatBasis
@@ -9,6 +15,9 @@ Two split semisimple linear monoidal categories with simple unit and finitely ma
 are equivalent by a `K`-linear monoidal equivalence if and only if their skeletal data are
 equivalent, that is, agree after a renaming of the labels and a gauge transformation. The same
 holds for braided categories, with the R-matrices.
+
+This justifies describing a fusion category by its skeletal data up to gauge transformations, as
+TensorCategories.jl does. The proofs are our own.
 -/
 
 @[expose] public noncomputable section

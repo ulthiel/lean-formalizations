@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.LinearAlgebra.UnitaryGroup.RankTwo
@@ -19,7 +25,11 @@ where `r₁` has root `e₁`, `r₂` has root `a = √c e₁ + √(1 - c) e₂`,
 `ζ = exp(2πi/t)` on their roots, and `(t, c)` is `(3, 1/3)`, `(3, 2/3)`, `(4, 1/2)`,
 `(5, (5 + √5)/10)` or `(5, (5 - √5)/10)` (`UnitaryGroup.primitive_rankTwo`). These are the
 tetrahedral, octahedral and icosahedral groups. This is the content of [LT, Theorem 5.14] and of
-the first part of [LT, Theorem 6.1].
+the first part of [LT, Theorem 6.1]. The theorem is the starting point for the primitive
+reflection groups of rank two in the Shephard–Todd classification
+(`ComplexReflectionGroup.eq_stGroup`), and in the Cohen classification for the groups of rank one
+(`SymplecticReflectionGroup.rankOne_classification`) and for the groups `E(H)`
+(`SymplecticReflectionGroup.cohenH`).
 
 The proof runs as follows.
 * `G` modulo scalars acts on the projective line, which is the sphere with its rotation group
@@ -35,8 +45,13 @@ The proof runs as follows.
   count of poles applied to `M`, and Lagrange's theorem in the unitary group modulo scalars,
   `M S = G S`.
 
-The approach through traces differs from [LT], who identify the binary polyhedral groups as groups
-of quaternions.
+The count of poles follows the proof of [LT, Theorem 5.12]. The approach through traces is our
+own; [LT] identify the binary polyhedral groups as groups of quaternions.
+
+## Reference
+
+* [LT] G. I. Lehrer, D. E. Taylor, *Unitary reflection groups*, Australian Mathematical Society
+  Lecture Series 20, Cambridge University Press, 2009.
 -/
 
 @[expose] public section

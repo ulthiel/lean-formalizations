@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.TensorCategory.ScalarExtensionRegular
@@ -14,7 +20,8 @@ Let `C` be a `k`-linear semisimple abelian category and `K/k` a field extension.
 extension `C ⊠ K` is the Karoubi envelope of `C ⊗ K` [MT, Section 5.1]. If every morphism of
 `C ⊗ K` is von Neumann regular, which holds if `C` is split or if `k` is perfect
 (`ExtendScalars.IsRegular`), then `C ⊠ K` is abelian (`CategoryTheory.abelianOfRegular`) and
-semisimple.
+semisimple. This lets us pass to a splitting field in the files on the center, see
+`Ulthiel.TensorCategory.ScalarExtensionCenter`. The proofs are our own.
 
 ## Main results
 

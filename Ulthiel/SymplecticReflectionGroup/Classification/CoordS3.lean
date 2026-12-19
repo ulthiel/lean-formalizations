@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.CoordRoots
@@ -11,6 +17,9 @@ puts every `βᵢ` into `Q₈`. Twists move `x` to `(1, 1, 1, β₃ β₁ β₂)
 `(1, 1, 1, δ)/2` and `(1, 1, 1, δ')/2` of `S` have angle `(10 + 6 Re (δ' δ̄))/16`, so `δ' = ±δ`.
 After changing the last frame vector, `δ = ±1` for all roots, and `S` is the set
 `SymplecticReflectionGroup.s3Set` (`SymplecticReflectionGroup.IsCoordSystem.eq_s3Set`).
+
+Used for the case of two roots at angle `1/2` in the classification of the primitive groups with
+`dim_ℂ V > 4` (`SymplecticReflectionGroup.classification_high`). The arguments are our own.
 -/
 
 @[expose] public section

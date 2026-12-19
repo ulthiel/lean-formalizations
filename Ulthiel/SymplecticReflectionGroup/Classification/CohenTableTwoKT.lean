@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.CohenTableTwoK
@@ -20,6 +26,13 @@ tetrahedral group `T`.
   `-2⟨a, b⟩ a`. Closed walks along such pairs, starting at `e₀`, give `i`, `j` and `ω` in `K_{e₀}`.
 * All roots: the same pairs connect every root line to the line of `e₀`, and by [Coh80, 1.8]
   `K` is constant up to conjugacy along an orbit.
+
+This checks four entries of the column `K` of Cohen's table (`CohenTableTwoK`). The computations
+are our own.
+
+## Reference
+
+* [Coh80] A. M. Cohen, *Finite quaternionic reflection groups*, J. Algebra 64 (1980), 293–324.
 -/
 
 @[expose] public section

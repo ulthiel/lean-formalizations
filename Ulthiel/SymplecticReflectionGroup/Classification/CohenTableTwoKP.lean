@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.CohenTableTwoKQ
@@ -19,6 +25,13 @@ on `ℍ = ℝ⁴` (`rho_dmat`).
 * The roots of `P₁`, `P₂` have axes `±e_m`, which the model reaches from `e₀`. The roots of `P₃`
   have axes `(±e_p ± e_q)/√2`; the rotation by `π/4` in the plane of `e₀, e₁` commutes with the
   four signed permutations above, so its lift `u` has `K_{ua} = O`.
+
+This checks three entries of the column `K` of Cohen's table (`CohenTableTwoK`). The computations
+are our own.
+
+## Reference
+
+* [Coh80] A. M. Cohen, *Finite quaternionic reflection groups*, J. Algebra 64 (1980), 293–324.
 -/
 
 @[expose] public section

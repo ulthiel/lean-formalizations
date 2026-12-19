@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.CohenTableTwoP2
@@ -9,6 +15,13 @@ Cohen's root system `P₃` [Coh80, Table II] consists of the vectors
 `((1 ± p)/√2, q)(1 + (1 + p)/√2)`, `(1 + √2, q)` and `(q, 1 + √2)` for `q ∈ D₂` and
 `p = i, j, k`, with `H = C₂` and `K = O`. All its reflections have order two, and their axes are
 long roots `(±eₐ ± e_b)/√2` of `B₅`. In every quaternionic frame they generate `pModel S₅`.
+
+This is the row `P₃` of the comparison with Cohen's table (`CohenTableTwo`). The verification is
+our own.
+
+## Reference
+
+* [Coh80] A. M. Cohen, *Finite quaternionic reflection groups*, J. Algebra 64 (1980), 293–324.
 -/
 @[expose] public section
 

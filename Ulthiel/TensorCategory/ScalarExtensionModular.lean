@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.TensorCategory.Modular
@@ -20,7 +26,9 @@ Let `C` be a braided pivotal weak fusion category over `k` and `K/k` a field ext
 
 By linear algebra, the trace pairing of `C` is nondegenerate if and only if that of `C ⊠ K` is. Hence
 `C` is weak modular if and only if `C ⊠ K` is; if `C ⊠ K` is split, this means that `C ⊠ K` is
-modular (`isWeakModular_iff_isModular_scalarExt`).
+modular (`ScalarExt.isWeakModular_iff_isModular`). This is used in
+`Ulthiel.TensorCategory.CenterModular` for the center of a fusion category that is not split and
+for its scalar extensions. The arguments are our own.
 
 ## Main results
 

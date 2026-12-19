@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.CohenTableTwoKO3
@@ -21,6 +27,13 @@ reflections with eigenvalue `ω` whose roots have coordinates in `o1Set`, `o2Set
 * All roots: the words `W_T` carry `a` to multiples of the roots `(θ/3) T` and `f` to `(θ/3) E_T`,
   and in `O₂` the reflections with roots `(θ/3) T₁`, `(θ/3) T₂`, `(θ/3) E₁` carry `a` to a multiple
   of `J f`.
+
+This checks two entries of the column `K` of Cohen's table (`CohenTableTwoK`). The computations
+are our own.
+
+## Reference
+
+* [Coh80] A. M. Cohen, *Finite quaternionic reflection groups*, J. Algebra 64 (1980), 293–324.
 -/
 
 @[expose] public section

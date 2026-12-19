@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Mathlib.CategoryTheory.Linear.Basic
@@ -21,8 +27,10 @@ and the morphism spaces `Hom_{C ⊗ K}(X, Y) = K ⊗_k Hom_C(X, Y)`, with compos
 tensor product of objects and the associators and unitors `1 ⊗ α`, `1 ⊗ λ`, `1 ⊗ ρ`. If `C` is
 rigid, then so is `C ⊗ K`, with the same duals.
 
-The scalar extension of [MT, Section 5.1] is the idempotent completion of `C ⊗ K`; it is
-constructed elsewhere.
+The scalar extension of [MT, Section 5.1] is the idempotent completion of `C ⊗ K`
+(`Ulthiel.TensorCategory.ScalarExtensionFusion`). It reduces the results on the center of a fusion
+category that is not split to the split case, see `Ulthiel.TensorCategory.CoendCenter` and
+`Ulthiel.TensorCategory.ScalarExtensionModular`. The proofs are our own.
 
 ## Main definitions
 

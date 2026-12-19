@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.CohenConjugacyConverse
@@ -10,7 +16,8 @@ by types. The list here is Cohen's with the corrections found by Yamagishi [Yam1
 [Wal25, Wal26b], Taylor [Tay26] and in this formalization. This file shows that the list is complete
 and irredundant: every such group has a type, two groups are conjugate by a unitary transformation
 commuting with `J` exactly if their types agree (up to conjugation of the quaternion groups `K`, `H`
-in the families of rank one and of monomial groups).
+in the families of rank one and of monomial groups). Cohen addresses non-conjugacy only for the
+imprimitive groups [Coh80, Theorems 2.6 and 2.9], and his list contains conjugate groups.
 
 ## References
 

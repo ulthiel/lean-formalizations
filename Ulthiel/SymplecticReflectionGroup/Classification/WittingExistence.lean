@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.AxisModels
@@ -13,6 +19,11 @@ symplectic reflection group all of whose reflections have order three is one of 
 in a suitable frame (`OrderThree.eq_wGroup`), since by `OrderThree.roots_eq_o1_or_o2` its roots
 are those of `O₁` or `O₂`.
 
+Used for the classification in rank two
+(`SymplecticReflectionGroup.OrderThree.classification_four`). Cohen takes `O₁` and `O₂` from the
+lists of primitive linear groups of degree four (proof of [Coh80, Proposition 4.1]); the arguments
+here are our own.
+
 *Finiteness.* Let `E = ℤ[ω]` and `θ = 1 + 2ω`. The `E`-lattice `L ⊆ E⁴` of vectors that are
 congruent modulo `θ` to a word of the tetracode, spanned modulo `θ E⁴` by `g₁ = (0, 1, -1, -1)` and
 `g₂ = (1, 1, 1, 0)`, has all inner products in `θ E`, since the tetracode is self-orthogonal
@@ -27,6 +38,10 @@ span `ℂ⁴`.
 `1 + ρ(r) + ρ(r)² = 3 P_z` for the orthogonal projection `P_z` onto the axis `z` of its root.
 Hence a `ρ(G)`-invariant subspace containing a vector `y` with `(z, y) ≠ 0` contains `z`. The axes
 of the ten lines of `O₁` span `ℝ⁵` and are pairwise non-orthogonal, so `ρ(G)` is irreducible.
+
+## Reference
+
+* [Coh80] A. M. Cohen, *Finite quaternionic reflection groups*, J. Algebra 64 (1980), 293–324.
 -/
 
 @[expose] public section

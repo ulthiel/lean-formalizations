@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.TensorCategory.KaroubiMonoidal
@@ -16,6 +22,10 @@ The computation of mates uses only the evaluations: an exact pairing `(A, A')` o
 *given by* an exact pairing of `A.X` and `A'.X` in `C` if its evaluation is `A'.X ◁ A.p ≫ ε` and
 the idempotents are mates of each other (`IsPairingOf`). The chosen right duals and tensor
 products of such pairings have this property.
+
+The pivotal structure on `Karoubi C` gives the pivotal structure on the scalar extension
+`C ⊠ K = Karoubi (C ⊗ K)` (`Ulthiel.TensorCategory.ScalarExtensionPivotal`). The constructions and
+proofs are our own.
 
 ## Main results
 

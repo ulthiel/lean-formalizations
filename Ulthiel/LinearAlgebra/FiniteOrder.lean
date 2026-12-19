@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Mathlib.Algebra.DirectSum.LinearMap
@@ -10,8 +16,15 @@ public import Mathlib.LinearAlgebra.Eigenspace.Semisimple
 # Linear maps of finite order
 
 Over an algebraically closed field of characteristic zero, a linear map of finite order on a
-finite-dimensional space is diagonalizable. We record the consequence that such a map with a
-single eigenvalue `c` is multiplication by `c`.
+finite-dimensional space is diagonalizable. We record two consequences: such a map with a single
+eigenvalue `c` is multiplication by `c` (`Module.End.apply_eq_smul_of_isOfFinOrder`), and the trace
+of its `k`-th power is the sum of the `k`-th powers of its eigenvalues, counted with multiplicity,
+which are roots of unity (`Module.End.exists_trace_pow_eq_sum`). Both are standard facts of linear
+algebra.
+
+The first is used for unitary transformations (`UnitaryGroup.eq_one_of_hasEigenvalue`) and in the
+proof of Blichfeldt's theorem (`UnitaryGroup.blichfeldt`), the second for the Galois conjugates of
+traces (`Module.End.norm_conj_trace_le`).
 -/
 
 @[expose] public section

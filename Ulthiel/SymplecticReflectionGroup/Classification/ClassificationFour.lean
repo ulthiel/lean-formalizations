@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.WittingExistence
@@ -10,6 +16,19 @@ complex space. Then in a suitable quaternionic frame `G` is one of the six model
 `O₁`, `O₂` (`OrderThree.wGroup`), `O₃` (`OrderThree.o3Model`), `P₁`, `P₂`, `P₃`
 (`OrderThree.pModel` for `D₅`, `A₅`, `S₅`), and all six are primitive symplectic reflection
 groups (`OrderThree.classification_four`).
+
+This is the case of rank two of [Coh80, Theorem 4.2], and it settles the groups of rank two that
+are primitive over `ℂ` in the classification (`SymplecticReflectionGroup.classification_complete`).
+Cohen reads these groups off a list of the finite primitive linear groups in four variables
+[Coh80, Proposition 4.1]. The proof here uses instead the axis map `ℍ² → ℝ⁵` (`AxisMap`) and the
+classification of line systems of Lehrer and Taylor [LT], with a separate argument for the groups
+without reflections of order two (`O₁`, `O₂`); the arguments are our own.
+
+## References
+
+* [Coh80] A. M. Cohen, *Finite quaternionic reflection groups*, J. Algebra 64 (1980), 293–324.
+* [LT] G. I. Lehrer, D. E. Taylor, *Unitary reflection groups*, Australian Mathematical Society
+  Lecture Series 20, Cambridge University Press, 2009.
 -/
 
 @[expose] public section
@@ -87,9 +106,10 @@ theorem IsQFrame.eq_o3Model {a f : V} (h : IsQFrame J a f) (hV : finrank ℂ V =
   · intro hg
     exact (h.mem_iff_pmat hV hv hGJ hA hg.1).mpr hg.2
 
-/-- **Primitive symplectic reflection groups in dimension four.** Let `G` be a symplectic
-reflection group on `V`, `dim_ℂ V = 4`, acting primitively on `V` as a complex space. Then in a
-suitable quaternionic frame `(a, f)`, `G` is one of `O₁`, `O₂`, `O₃`, `P₃`, `P₂`, `P₁`. -/
+/-- **Primitive symplectic reflection groups in dimension four** ([Coh80, Theorem 4.2], rank two,
+with a different proof). Let `G` be a symplectic reflection group on `V`, `dim_ℂ V = 4`, acting
+primitively on `V` as a complex space. Then in a suitable quaternionic frame `(a, f)`, `G` is one
+of `O₁`, `O₂`, `O₃`, `P₃`, `P₂`, `P₁`. -/
 theorem classification_four {G : Subgroup (V ≃ₗᵢ[ℂ] V)} (hG : IsSymplecticReflectionGroup J G)
     (hprim : Module.End.IsPrimitive (linMaps (G : Set (V ≃ₗᵢ[ℂ] V)))) (hV : finrank ℂ V = 4) :
     ∃ a f : V, ∃ h : IsQFrame J a f,

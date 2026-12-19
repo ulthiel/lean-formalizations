@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.TensorCategory.Duals
@@ -14,7 +20,10 @@ Its Grothendieck ring has the basis `[X i]` and the multiplication
   `[X i] [X j] = [X i ⊗ X j] = ∑ l, [X i ⊗ X j : X l] [X l]`,
 
 see [EGNO, Section 4.5]. The coefficients are the *fusion rules* of `C` [EGNO, Remark 4.5.3]. Since
-`C` is split and semisimple, `[X : X l] = dim_k Hom(X l, X)`.
+`C` is split and semisimple, `[X : X l] = dim_k Hom(X l, X)`. The Grothendieck ring carries the
+Frobenius–Perron dimensions of a fusion category (`Ulthiel.TensorCategory.FPdimCategory`), and
+the dimension of a pivotal fusion category is a character of it
+(`Ulthiel.TensorCategory.PivotalFusion`).
 
 ## Main results
 

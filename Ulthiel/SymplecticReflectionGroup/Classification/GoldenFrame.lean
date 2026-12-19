@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.HalfAnglePrimitive
@@ -10,6 +16,10 @@ Let `R` be a root system as in `Ulthiel.SymplecticReflectionGroup.Classification
 two roots have angle `1/2`. Two roots `a, b` at a golden angle `|⟨a, b⟩|² = (3 + √5)/8` span a
 quaternionic plane that contains the roots of a reflection group of type `H₂`. We describe these
 roots in coordinates and show how another root lies with respect to the plane.
+
+Used for the case of a golden angle `(3 ± √5)/8` without the angle `1/2` in the classification of
+the primitive groups with `dim_ℂ V > 4` (`SymplecticReflectionGroup.classification_high`), which
+leads to the system `T`. The arguments are our own.
 
 ## Fifth roots of unity
 

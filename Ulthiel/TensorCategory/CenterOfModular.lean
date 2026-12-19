@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.TensorCategory.CenterCertificate
@@ -20,6 +26,8 @@ them (`ModularCenter.center_simples`). Half-braidings are `X ⊗ U ⟶ U ⊗ X`,
 `X ↦ (X, c_{-,X}⁻¹)` a braided functor from the reverse category; these are the functors of
 [EGNO, Proposition 8.6.1] after inverting half-braidings. The theorem is the statement of
 [EGNO, Proposition 8.20.12] on simple objects: the functor `C ⊠ Cʳᵉᵛ ⥤ Z(C)` is an equivalence.
+TensorCategories.jl obtains the simple objects of the center of a modular category in this way,
+without decomposing induced objects.
 
 ## Proof
 

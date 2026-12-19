@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.AxisGroup
@@ -18,6 +24,11 @@ The tool is a splitting of `V`. Let `K` be a `2 × 2` matrix over `ℍ` with `K 
 For an invariant line `ℝ y` we take `K = ŷ` and `μ = 1`; then `E₊` and `E₋` are the
 quaternionic lines with axes `y` and `-y`. For an invariant plane with orthonormal basis
 `y₁, y₂` we take `K = ŷ₁ ŷ₂` and `μ = i`; here `J` exchanges `E₊` and `E₋`.
+
+It follows that `ρ(G)` leaves no subspace of `ℝ⁵` invariant except `0` and `ℝ⁵`
+(`IsQFrame.eq_bot_or_eq_top`), which the classification of the primitive groups of rank two
+(`SymplecticReflectionGroup.OrderThree.classification_four`) uses throughout. The arguments are our
+own.
 -/
 
 @[expose] public section

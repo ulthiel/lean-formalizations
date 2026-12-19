@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.AxisPGroups
@@ -18,6 +24,10 @@ the axes starting at one vertex or of those ending at one vertex.
 For a finite primitive group `G` with axes `A₅`, `ρ(G)` consists of the maps `sign(π) P_π`
 (`IsQFrame.mem_iff_pmat`): `ρ(g) = ±P_π` has determinant one, and conversely `sign(π) P_π` is a
 product of the maps `-σ_z = ρ(s_z)` for transpositions.
+
+This settles the axes `A₅`, which give the group `O₃`, in the classification of the primitive
+groups of rank two (`SymplecticReflectionGroup.OrderThree.classification_four`). The arguments are
+our own.
 -/
 
 @[expose] public section

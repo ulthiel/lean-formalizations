@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.TensorCategory.Pivotal
@@ -9,6 +15,14 @@ Let `C` be a rigid monoidal category with a pivotal structure. We define the piv
 `A ⊗ A* ⟶ 𝟙` and coevaluation `𝟙 ⟶ A* ⊗ A`, and the right partial trace `ptr g : X ⟶ Y` of a
 morphism `g : X ⊗ A ⟶ Y ⊗ A`. Partial traces are natural, cyclic, and the trace of a morphism of
 `X ⊗ A` is the trace of its partial trace [EGNO, Section 4.7].
+
+Partial traces enter the averaging operator of `Ulthiel.TensorCategory.CenterSemisimple` and the
+study of the radical of the trace pairing in `Ulthiel.TensorCategory.Modular`. The proofs are our
+own.
+
+## Reference
+
+* [EGNO] P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor categories*, AMS, 2015.
 -/
 
 @[expose] public noncomputable section

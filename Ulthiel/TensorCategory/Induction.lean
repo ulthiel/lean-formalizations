@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.TensorCategory.CenterRigid
@@ -16,7 +22,9 @@ component from the summand `i` to the summand `j` at `W` is `∑ (f ⊗ id_V) �
 through a basis of `Hom(X_i, W ⊗ X_j)` and `g` corresponds to the dual basis of
 `Hom(W ⊗ X_j, X_i)` under `Hom(W ⊗ X_j, X_i) ≅ Hom(X_i* ⊗ W, X_j*)`. Dual bases are given by
 decompositions of `W ⊗ X_j` into simple objects (`Decomp`); the half-braiding does not depend on the
-choice (`Decomp.sum_bilin_eq`).
+choice (`Decomp.sum_bilin_eq`). The induction functor is the tool of the algorithms of
+[MT, Section 4] that compute the simple objects of `Z(C)`, see
+`Ulthiel.TensorCategory.CenterAlgorithm`.
 
 `I` is a functor (`inductionFunctor`). For a central object `(Z, γ)` and `p : Z ⟶ V` we construct
 a morphism `Z ⟶ I(V)` of central objects (`phiHom`). This gives a bijection
@@ -1283,7 +1291,8 @@ theorem res_bijective (hD : Center.globalDim (k := k) (C := C) ≠ 0)
     (res_injective k V Y)
 
 variable (k) in
-/-- Induction is left adjoint to the forgetful functor. -/
+/-- Induction is left adjoint to the forgetful functor [BV, Section 2], [MT, (4.4)], here for
+`dim(C) ≠ 0` and with a different proof. -/
 def adjunctionLeft (hD : Center.globalDim (k := k) (C := C) ≠ 0) :
     inductionFunctor k ⊣ CategoryTheory.Center.forget C :=
   Adjunction.mkOfHomEquiv

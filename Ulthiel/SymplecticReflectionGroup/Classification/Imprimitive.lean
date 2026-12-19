@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.Monomial
@@ -35,6 +41,9 @@ has the following steps:
 [Coh80] refers to the complex case [Coh76] for these steps. We cannot use Schur's lemma over `ℂ`,
 since `G` need not act irreducibly on `V`; the symmetric operator `S` has a real eigenvalue, whose
 eigenspace is `J`-stable.
+
+Used for the imprimitive groups of rank at least three in the classification
+(`SymplecticReflectionGroup.classification`).
 
 ## References
 

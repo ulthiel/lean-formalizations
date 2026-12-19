@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.TensorCategory.SkeletalBraiding
@@ -13,6 +19,7 @@ by R-matrices its R-matrices are these R-matrices.
 With this basis, every result on fusion bases applies to the category of skeletal data. In
 particular, a change of basis or of labels gives a monoidal equivalence between the categories of
 gauge equivalent skeletal data, and every braiding of skeletal data is trivial at the unit label.
+The arguments are our own.
 
 ## References
 

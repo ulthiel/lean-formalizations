@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Basic
@@ -9,7 +15,8 @@ public import Ulthiel.ComplexReflectionGroup.Classification.Consequences
 A symplectic reflection `r` commuting with `J` acts on its root plane `range (1 - r)` with the
 eigenvalues `ζ` and `ζ̄` for some root of unity `ζ ≠ 1`, and the root plane is spanned by an
 eigenvector `a` for `ζ` and by `J a`. If the group `G` acts primitively on `V` as a complex
-space and `dim V > 2`, Blichfeldt's theorem shows that `ζ` has order at most `5`.
+space and `dim V > 2`, Blichfeldt's theorem [LT, Theorem 8.1] shows that `ζ` has order at most
+`5`, as for complex reflections [LT, Theorem 8.3].
 
 A reflection of order `2` is `1 - 2 P_a`, where `P_a v = ⟪a, v⟫ a + ⟪J a, v⟫ J a` is the
 orthogonal projection onto the quaternionic line of the unit vector `a`. For two such reflections
@@ -21,6 +28,10 @@ pair of eigenvalues `μ, μ⁻¹` besides `1`, as for complex reflections. If `G
 `a, J a, b, J b` span `V`, then `p q` has only the eigenvalues `μ, μ⁻¹`; Blichfeldt's theorem,
 applied to the powers of `p q`, leaves the orders `≤ 6`, `8` and `10` for `μ`
 (`qangle_mem_weak`).
+
+Used for the groups that are primitive over `ℂ`: the bounds lead to
+`SymplecticReflectionGroup.orderOf_isSymplecticReflection_eq_two` (compare [Coh80, Proposition 4.1])
+and to the classification in rank two. The quaternionic arguments are our own.
 
 ## References
 
@@ -177,9 +188,10 @@ theorem hasEigenvalue_of_root {r : V ≃ₗᵢ[ℂ] V} {a : V} {ζ : ℂ} (hζn 
     · exact Or.inr (Or.inr (mul_right_cancel₀ hJax h2))
   · exact Or.inr (Or.inl (mul_right_cancel₀ hax h1))
 
-/-- **Orders of symplectic reflections** (compare [Coh80, Proposition 4.1]). Let `G` be a finite
-group of unitary transformations commuting with `J` which acts primitively on `V` as a complex
-space, with `dim_ℂ V > 2`. Then every symplectic reflection in `G` has order at most `5`. -/
+/-- **Orders of symplectic reflections** (compare [Coh80, Proposition 4.1] and [LT, Theorem 8.3]).
+Let `G` be a finite group of unitary transformations commuting with `J` which acts primitively on
+`V` as a complex space, with `dim_ℂ V > 2`. Then every symplectic reflection in `G` has order at
+most `5`. -/
 theorem orderOf_isSymplecticReflection_le_five {G : Subgroup (V ≃ₗᵢ[ℂ] V)} [Finite G]
     (hG : IsPrimitive (linMaps (G : Set (V ≃ₗᵢ[ℂ] V)))) (hV : 2 < finrank ℂ V)
     {r : V ≃ₗᵢ[ℂ] V} (hrG : r ∈ G) (hrJ : ∀ x, J (r x) = r (J x))

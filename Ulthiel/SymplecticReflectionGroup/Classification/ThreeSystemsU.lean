@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.ThreeSystemsPrimitive
@@ -14,8 +20,11 @@ with `2h ∈ R`, and `R` is a system of `165` lines: the `36` lines of `S`, the 
 `128` lines of roots with three nonzero coordinates
 (`SymplecticReflectionGroup.roots_eq_S_or_U`). These are the systems `S` (`n = 4`) and `U`
 (`n = 5`) of [Coh80, Table II]. Cohen obtains them from the classification of the primitive
-complex reflection groups ([Coh80, Proposition 4.1, Theorem 4.2]); the argument here works with
-the roots directly.
+complex reflection groups ([Coh80, Proposition 4.1, Theorem 4.2]); the argument here is our own
+and works with the roots directly.
+
+Used for the case of angles in `{0, 1/4, 1}` in the classification of the primitive groups with
+`dim_ℂ V > 4` (`SymplecticReflectionGroup.classification_high`).
 
 ## Coordinates
 
@@ -49,6 +58,8 @@ reflections in lines of `S` connect the sixteen classes (`SymplecticReflectionGr
 after normalizing `h` all of them, shifted by `h`, lie in `R`. Comparing an arbitrary root with
 three nonzero coordinates with the root of its class shows that its component along `h` is `±h`
 (`SymplecticReflectionGroup.classify`).
+
+## Reference
 
 * [Coh80] A. M. Cohen, *Finite quaternionic reflection groups*, J. Algebra 64 (1980), 293–324.
 -/

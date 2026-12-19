@@ -2,6 +2,7 @@
 Copyright (c) 2026 Ulrich Thiel. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
 -/
 module
 
@@ -18,6 +19,8 @@ vector spaces indexed by the labels, by sending a family of finite sets `V_c` to
 spaces `K^{V_c}`. Hence it is abelian. Its simple objects are the objects `δ_c` with one element at
 the label `c`, every object is a direct sum of them, and their endomorphisms are scalars. So the
 category of monoidal skeletal data is a fusion category if and only if the data are rigid.
+TensorCategories.jl uses this to certify that computed skeletal data define a fusion category
+(`SkeletalData.Cat.isFusion`). The proofs are our own.
 -/
 
 @[expose] public noncomputable section

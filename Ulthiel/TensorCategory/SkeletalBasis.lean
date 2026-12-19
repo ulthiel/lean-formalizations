@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.TensorCategory.SkeletalData
@@ -11,7 +17,9 @@ A *fusion basis* of a linear monoidal category consists of objects `X_i` with `E
 `Hom(X_i, X_j) = 0` for `i ≠ j`, and of morphisms `s_μ : X_c → X_a ⊗ X_b`,
 `p_μ : X_a ⊗ X_b → X_c` with `s_μ ≫ p_ν = δ_{μν}` and `∑ p_μ ≫ s_μ = 𝟙` [TY, Section 2]. The
 F-matrices of the basis are the coefficients of the associativity constraint on the trees built from
-the `s_μ` [B, Eq. (2.6)]. They satisfy the pentagon equation and are invertible.
+the `s_μ` [B, Eq. (2.6)]. They satisfy the pentagon equation and are invertible. With them,
+`Ulthiel.TensorCategory.SkeletalEquivalence` shows that skeletal data computed by
+TensorCategories.jl describe a given category. The proofs are our own.
 
 ## References
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.ComplexReflectionGroup.Classification.DThetaLattice
@@ -9,6 +15,11 @@ Let `f` be an orthonormal family of `n` vectors and `w` a vector orthogonal to `
 `|w|² = (6 - n)/3`, `n ≤ 6`. Over the Eisenstein integers, the lattice of `D_n^{(3)}` (vectors
 `∑ x i f i` with `∑ x i ∈ θ ℤ[ω]`) glued with `h = θ⁻¹ ∑ f i + w` is integral. Its line system is
 `D_3^{(2)}`, `D_4^{(3)}`, `K_5`, `K_6`, `K_6` for `n = 2, …, 6` ([LT, proof of Theorem 7.22]).
+
+This gives [LT, Theorem 7.22] (`dThree_extension`): the indecomposable `3`-systems that are simple
+extensions of `D_n^{(3)}`, `n ≥ 2`. It is used for the classification of the `3`-systems
+containing `D_3^{(3)}` (`ThreeSystems`). [LT] identify each extension with an explicit line
+system; here the extensions are described as lattices.
 
 ## Reference
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.ThreeSystemsComplex
@@ -26,6 +32,10 @@ If the roots of `G` form a quaternionic `3`-system, then by
 configuration of the system of `36` lines, or every root is a quaternion multiple of a vector of
 a complex form or orthogonal to it. The second case is impossible for a primitive group, so the
 roots contain the configuration (`SymplecticReflectionGroup.exists_isSConfig`).
+
+Used for the case of angles in `{0, 1/4, 1}` in the classification of the primitive groups with
+`dim_ℂ V > 4` (`SymplecticReflectionGroup.classification_high`), which leads to the systems `S₁` and
+`U`. The arguments are our own.
 -/
 
 @[expose] public section

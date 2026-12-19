@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.RootGroups
@@ -11,6 +17,13 @@ frame of four vectors spanning `V` generate a symplectic reflection group whose 
 (`SymplecticReflectionGroup.isSymplecticReflectionGroup_tSet`). The finite set behind this is the
 set of vectors `u · rv h`, `u · pvec h`, `u · ivec h` with `u, h ∈ I'`, which is stable under the
 reflections by the explicit formulas of `SymplecticReflectionGroup.refl_rv_rv` and its companions.
+
+Used for the converse part of `SymplecticReflectionGroup.classification_high`: the group of the
+system `T` exists. The construction is our own.
+
+## Reference
+
+* [Coh80] A. M. Cohen, *Finite quaternionic reflection groups*, J. Algebra 64 (1980), 293–324.
 -/
 
 @[expose] public section

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.TensorCategory.ScalarExtensionFusion
@@ -12,6 +18,9 @@ Let `C` be a pivotal fusion category over `k` and `K/k` a field extension. The p
 `C` gives one on `C ⊗ K` (`Ulthiel.TensorCategory.ScalarExtension`) and hence on its Karoubi
 envelope `C ⊠ K` (`Ulthiel.TensorCategory.KaroubiPivotal`). Traces in `C ⊠ K` are computed in `C`:
 the left trace of `a ⊗ f` is `a ⊗ Tr^L(f)`. In particular, if `C` is spherical, then so is `C ⊠ K`.
+This is needed to compare dimensions and modularity of `C` and of `C ⊠ K`, see
+`Ulthiel.TensorCategory.ScalarExtensionModular` and `Ulthiel.TensorCategory.CenterDimension`. The
+arguments are our own.
 
 ## Main results
 

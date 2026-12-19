@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.LinearAlgebra.UnitaryGroup.Primitive
@@ -24,11 +30,18 @@ among `1`, `μ` and `μ⁻¹`. Then `u` has order at most `5` (`UnitaryGroup.ord
 Otherwise a power of `u` has the eigenvalues `1` and `exp(± 2πi/N)` with `N ≥ 6`, all within
 distance `1` of `1`, so it is central, hence the identity.
 Similarly, if the eigenvalues of `u` are exactly `μ` and `μ⁻¹`, then `μ` has order at most `6`,
-or order `8` or `10` (`UnitaryGroup.orderOf_eigenvalue_of_two`).
+or order `8` or `10` (`UnitaryGroup.orderOf_eigenvalue_of_two`). The first consequence is the
+argument in the proofs of [LT, Theorems 8.3 and 8.5]; the second is our own.
 
-The proof follows [LT], who follow Robinson. Every conjugate `t` of `s` satisfies
-`‖t v - λ v‖ ≤ ‖v‖`, since `t - λ` is normal with spectral radius at most `1`. If `s` is not
-central, some conjugate of `s` moves the eigenspace `V_λ`. Among these, choose `t` with
+These results bound the orders of reflections and of products of two reflections in primitive
+groups, in the Shephard–Todd classification
+(`ComplexReflectionGroup.orderOf_isReflection_le_three`) and in the Cohen classification
+(`SymplecticReflectionGroup.orderOf_isSymplecticReflection_le_five`,
+`SymplecticReflectionGroup.qangle_mem`, `SymplecticReflectionGroup.qangle_mem_weak`).
+
+The proof of Blichfeldt's theorem follows [LT], who follow Robinson. Every conjugate `t` of `s`
+satisfies `‖t v - λ v‖ ≤ ‖v‖`, since `t - λ` is normal with spectral radius at most `1`. If `s` is
+not central, some conjugate of `s` moves the eigenspace `V_λ`. Among these, choose `t` with
 `∑ ‖(t - λ) vᵢ‖` minimal, for an orthonormal basis `(vᵢ)` of `V_λ`. The conjugate `t⁻¹ s t`
 also moves `V_λ`, and comparing it with `t` shows `t = λ` on `V_λ`, a contradiction.
 

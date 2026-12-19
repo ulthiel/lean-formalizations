@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.Frame
@@ -20,6 +26,10 @@ frame form a system of imprimitivity; and for `K ≠ 1` and at least three lines
 symplectically irreducible (`SymplecticReflectionGroup.isSymplecticallyIrreducible_monomialGroup`).
 Conversely, a group containing all permutations of the frame and the elements `diag(k⁻¹, …, k, …)`
 and `diag(h, 1, …, 1)` contains `G(K, H)` (`SymplecticReflectionGroup.monomialGroup_le`).
+
+Used for the imprimitive groups of rank at least three
+(`SymplecticReflectionGroup.eq_monomialGroup`) and for the monomial groups in the list of all groups
+(`SymplecticReflectionGroup.cohen_classification`).
 
 ## Reference
 

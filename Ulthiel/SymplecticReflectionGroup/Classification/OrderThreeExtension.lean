@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.OrderFiveLines
@@ -9,6 +15,9 @@ Let `G` be a finite group of unitary maps commuting with the quaternionic struct
 primitively on `V` with `dim_ℂ V > 4`. In [Coh80, Proposition 4.1] reflections of order three
 are excluded in this case by [Huffman 1975, Theorem 2]. Here they are excluded directly from the
 angles between roots.
+
+Used for the classification of the primitive groups with `dim_ℂ V > 4`
+(`SymplecticReflectionGroup.classification_high`). The argument is our own.
 
 Let `ζ` be a primitive third root of unity and `R` the set of roots of the reflections of `G`
 with eigenvalue `ζ`. By `SymplecticReflectionGroup.OrderThree.exists_pair_third_third`, `R`
@@ -33,6 +42,12 @@ in `U`, which contradicts `dim U ≤ 4 < dim V`
 (`SymplecticReflectionGroup.OrderThree.false_of_isQRoot`). Together with the exclusion of the
 orders four and five, every symplectic reflection in `G` has order two
 (`SymplecticReflectionGroup.orderOf_isSymplecticReflection_eq_two`).
+
+## References
+
+* [Coh80] A. M. Cohen, *Finite quaternionic reflection groups*, J. Algebra 64 (1980), 293–324.
+* [Huffman 1975] W. C. Huffman, *Linear groups containing an element with an eigenspace of
+  codimension two*, J. Algebra 34 (1975), 260–287.
 -/
 
 @[expose] public section

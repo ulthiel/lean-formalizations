@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.ComplexReflectionGroup.Basic
@@ -17,6 +23,11 @@ Let `V` be a complex inner product space with orthonormal basis `b = (bᵢ)_{i �
 `(∏ θᵢ)^{m/p} = 1` [LT, Definition 2.6]. It is the semidirect product of the group
 `A(m, p, n)` of diagonal matrices with these entries by the symmetric group `Sym(n)`, in its
 standard monomial representation with respect to `b`.
+
+These are the imprimitive groups of the classification of Shephard and Todd. For `m ≥ 2`, `n ≥ 2`
+and `(m, p, n) ≠ (2, 2, 2)` they are irreducible imprimitive unitary reflection groups
+[LT, Proposition 2.10] (`monomialGroup_spec`), and every irreducible imprimitive unitary
+reflection group is one of them (`ComplexReflectionGroup.exists_eq_monomialGroup`).
 
 ## Reference
 
@@ -391,7 +402,8 @@ theorem closure_isReflection_monomialGroup [DecidableEq ι] (b : OrthonormalBasi
       exact hη1 (smul_left_injective ℂ (b.orthonormal.ne_zero i) (by simpa using h))
   exact monomialGroup_le_of b hswap hdiag
 
-/-- [LT, Proposition 2.10] For `m > 0`, `G(m, p, n)` is a unitary reflection group. -/
+/-- For `m > 0`, `G(m, p, n)` is a unitary reflection group. Generalizes part of
+[LT, Proposition 2.10], which assumes `m > 1`. -/
 theorem isUnitaryReflectionGroup_monomialGroup [DecidableEq ι] (b : OrthonormalBasis ι ℂ V)
     {m p : ℕ} (hm : 0 < m) (hpm : p ∣ m) : IsUnitaryReflectionGroup (monomialGroup b m p) :=
   ⟨finite_monomialGroup b hm p, closure_isReflection_monomialGroup b hm hpm⟩

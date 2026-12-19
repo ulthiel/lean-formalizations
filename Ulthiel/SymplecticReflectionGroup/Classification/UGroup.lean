@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.SGroup
@@ -17,6 +23,13 @@ Only one of the sixteen classes needs to be checked for integrality: the reflect
 lines of `S₁` connect the classes (`SymplecticReflectionGroup.edge_eq`), and the reflections in
 the frame vectors change signs. The class `uD 0 0` is orthogonal to the four types, and twice its
 coordinates are Hurwitz quaternions.
+
+Used for the converse part of `SymplecticReflectionGroup.classification_high`: the group of the
+system `U` exists. The construction is our own.
+
+## Reference
+
+* [Coh80] A. M. Cohen, *Finite quaternionic reflection groups*, J. Algebra 64 (1980), 293–324.
 -/
 
 @[expose] public section

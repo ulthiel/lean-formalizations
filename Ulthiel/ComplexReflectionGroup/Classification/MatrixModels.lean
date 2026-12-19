@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.ComplexReflectionGroup.Classification.ShephardTodd
@@ -12,6 +18,11 @@ For every class `c` of the list of Shephard and Todd and every dimension `n` fit
 set `stMats c n` of unitary `n × n` matrices generates a group of class `c` on `ℂⁿ`
 (`isOfClass_stMats`). The matrices are collected from the generator theorems of the single
 classes.
+
+The matrices are the `:unitary` models of the Julia package ReflectionGroups.jl, and they give the
+complex groups in the list of finite quaternionic reflection groups
+(`SymplecticReflectionGroup.complexModel`). The sources of the generators are given in the files
+of the single classes.
 -/
 
 @[expose] public section

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.TensorCategory.ScalarExtensionModular
@@ -39,7 +45,7 @@ Let `x` be in the radical of the trace pairing of `Z(C)`.
 * [Müger 2003, Theorem 1.2] proves that `Z(C)` is modular for a spherical fusion category `C` with
   `dim(C) ≠ 0` over an algebraically closed field. [BV, Theorem 2.1] prove, for a pivotal fusion
   category over any commutative ring and without a condition on `dim(C)`, that `Z(C)` is modular in
-  the sense of a nondegenerate Hopf pairing on the coend.
+  the sense of a nondegenerate Hopf pairing on the coend. The proof above is our own.
 * We assume `C` spherical, since weak modularity includes trace sphericity, `dim(C) ≠ 0`, so that
   `Z(C)` is semisimple, and `k` perfect. Perfectness is used only in step 4. In characteristic zero
   both assumptions hold automatically (`isWeakModular_center_of_charZero`).
@@ -436,7 +442,8 @@ theorem isNondegenerate_center (hD : globalDim (k := k) (C := C) ≠ 0) :
     fun y => unitTrace_eq_zero_of_radical hD (tracePairing_traceMul_eq_zero hx y)
 
 /-- **Müger's theorem.** The center of a spherical fusion category over a perfect field with
-`dim(C) ≠ 0` is weak modular [Müger 2003, Theorem 1.2], [BV, Theorem 2.1]. -/
+`dim(C) ≠ 0` is weak modular. Generalizes [Müger 2003, Theorem 1.2], which assumes an algebraically
+closed field; see also [BV, Theorem 2.1]. -/
 theorem isWeakModular_center (hC : IsSpherical C) (hD : globalDim (k := k) (C := C) ≠ 0) :
     letI := Induction.isWeakFusion_center k hD
     IsWeakModular k (CategoryTheory.Center C) :=

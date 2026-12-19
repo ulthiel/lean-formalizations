@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.TensorCategory.Pivotal
@@ -9,7 +15,9 @@ A monoidal functor `F` maps the exact pairing `(X, X*)` to an exact pairing `(F 
 Comparing it with the chosen dual of `F X` gives the *duality transformation*
 `ξ̃_X : F(X*) ≅ F(X)*`. A monoidal functor between pivotal categories *preserves the pivotal
 structure* if `ξ̃_{X*} ∘ F(a_X) = (ξ̃_X)* ∘ a_{F X}` for all `X` [NS, Section 1]. We call such a
-functor pivotal.
+functor pivotal. The dimension criterion below shows that the equivalence of a fusion category with
+the category of its skeletal data is pivotal (`Ulthiel.TensorCategory.SkeletalPivotal`), one of the
+checks of TensorCategories.jl.
 
 ## Main results
 

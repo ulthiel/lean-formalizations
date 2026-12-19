@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.SymplecticReflectionGroup.Classification.CoordQ
@@ -12,6 +18,9 @@ The roots of `R` with a zero coordinate are, up to units, the vectors `eᵢ` and
 with `u ∈ Q₈`. The roots of pattern `(1/4, 1/4, 1/2)` are the permutations of `(1/2, u/2, v ry ū)`
 with `u, v ∈ Q₈` and `ry = (√5 + i + j + k)/4`, up to units. Every golden root `w` is the reflection
 of a root with a zero coordinate in a root of pattern `(1/4, 1/4, 1/2)`.
+
+Used for the case of two roots at angle `1/2` in the classification of the primitive groups with
+`dim_ℂ V > 4` (`SymplecticReflectionGroup.classification_high`). The arguments are our own.
 -/
 
 @[expose] public section

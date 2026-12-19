@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Ulrich Thiel. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ulrich Thiel
+Written with Claude Code (claude-opus-5-5).
+-/
 module
 
 public import Ulthiel.ComplexReflectionGroup.Classification.TernaryExistence
@@ -18,6 +24,15 @@ The line system `J竄タ{(5)}` [LT, ﾂｧ7.6.3] is realized by a lattice over `O = 邃
   lines, and they form a `5`-system.
 * By the classification of `5`-systems the lattice lines are a model `J竄タ{(5)}`; transport by
   unitary maps gives every model in dimension `3`.
+
+This is the existence of `W(J竄タ{(5)})` in the classification of Shephard and Todd
+(`spec_j3Lines`). [LT] give `J竄タ{(5)}` by a list of roots; the lattice and the arguments are our
+own.
+
+## Reference
+
+* [LT] G. I. Lehrer, D. E. Taylor, *Unitary reflection groups*, Australian Mathematical Society
+  Lecture Series 20, Cambridge University Press, 2009.
 -/
 
 @[expose] public section
