@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "lean-formalizations"
+abstract: >-
+  Lean library extending Mathlib by formalizations in tensor categories and reflection groups,
+  among them the Shephard–Todd classification of the finite complex reflection groups and Cohen's
+  classification of the finite symplectic reflection groups.
+type: software
+authors:
+  - family-names: Thiel
+    given-names: Ulrich
+    affiliation: "RPTU University Kaiserslautern-Landau"
+version: 0.2.5
+doi: 10.5281/zenodo.25188345
+url: "https://ulthiel.github.io/lean-formalizations/stable/"
+repository-code: "https://github.com/ulthiel/lean-formalizations"
+license: Apache-2.0
+keywords:
+  - Lean
+  - Mathlib
+  - formalization
+  - tensor categories
+  - reflection groups
