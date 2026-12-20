@@ -6,7 +6,7 @@ Written with Claude Code (claude-opus-5-5).
 -/
 module
 
-public import Ulthiel.SymplecticReflectionGroup.Basic
+public import Ulthiel.SymplecticReflectionGroup.Classification.Basic
 public import Ulthiel.ComplexReflectionGroup.Classification.Consequences
 
 /-!

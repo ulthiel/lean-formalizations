@@ -6,7 +6,7 @@ Written with Claude Code (claude-opus-5-5).
 -/
 module
 
-public import Ulthiel.ComplexReflectionGroup.Basic
+public import Ulthiel.ComplexReflectionGroup.Classification.Basic
 public import Ulthiel.LinearAlgebra.UnitaryGroup.Blichfeldt
 
 /-!

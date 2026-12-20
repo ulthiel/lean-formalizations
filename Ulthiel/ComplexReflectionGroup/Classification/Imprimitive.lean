@@ -6,8 +6,8 @@ Written with Claude Code (claude-opus-5-5).
 -/
 module
 
-public import Ulthiel.ComplexReflectionGroup.Basic
-public import Ulthiel.ComplexReflectionGroup.Monomial
+public import Ulthiel.ComplexReflectionGroup.Classification.Basic
+public import Ulthiel.ComplexReflectionGroup.Classification.Monomial
 public import Ulthiel.LinearAlgebra.Irreducible
 public import Ulthiel.LinearAlgebra.UnitaryGroup.Primitive
 public import Mathlib.GroupTheory.Perm.ClosureSwap

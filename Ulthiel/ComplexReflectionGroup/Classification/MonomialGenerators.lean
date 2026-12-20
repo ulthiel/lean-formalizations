@@ -6,7 +6,7 @@ Written with Claude Code (claude-opus-5-5).
 -/
 module
 
-public import Ulthiel.ComplexReflectionGroup.Monomial
+public import Ulthiel.ComplexReflectionGroup.Classification.Monomial
 public import Ulthiel.LinearAlgebra.UnitaryGroup.Matrix
 
 /-!

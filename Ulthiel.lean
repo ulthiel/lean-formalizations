@@ -25,7 +25,7 @@ public import Ulthiel.LinearAlgebra.UnitaryGroup.Connected
 public import Ulthiel.LinearAlgebra.UnitaryGroup.PrimitiveRankTwo
 public import Ulthiel.LinearAlgebra.UnitaryGroup.RankTwo
 public import Ulthiel.LinearAlgebra.UnitaryGroup.Matrix
-public import Ulthiel.ComplexReflectionGroup.Basic
+public import Ulthiel.ComplexReflectionGroup.Classification.Basic
 public import Ulthiel.ComplexReflectionGroup.Classification.FirstList
 public import Ulthiel.ComplexReflectionGroup.Classification.Consequences
 public import Ulthiel.ComplexReflectionGroup.Classification.Decomposition
@@ -45,7 +45,7 @@ public import Ulthiel.ComplexReflectionGroup.Classification.LineGroups
 public import Ulthiel.ComplexReflectionGroup.Classification.LineSystem
 public import Ulthiel.ComplexReflectionGroup.Classification.LowDimension
 public import Ulthiel.ComplexReflectionGroup.Classification.MixedSystems
-public import Ulthiel.ComplexReflectionGroup.Monomial
+public import Ulthiel.ComplexReflectionGroup.Classification.Monomial
 public import Ulthiel.ComplexReflectionGroup.Classification.MonomialGenerators
 public import Ulthiel.ComplexReflectionGroup.Classification.LineGenerators
 public import Ulthiel.ComplexReflectionGroup.Classification.EGenerators
@@ -66,7 +66,7 @@ public import Ulthiel.ComplexReflectionGroup.Classification.ShephardTodd
 public import Ulthiel.ComplexReflectionGroup.Classification.TernaryExistence
 public import Ulthiel.ComplexReflectionGroup.Classification.TernarySystems
 public import Ulthiel.ComplexReflectionGroup.Classification.ThreeSystems
-public import Ulthiel.SymplecticReflectionGroup.Basic
+public import Ulthiel.SymplecticReflectionGroup.Classification.Basic
 public import Ulthiel.SymplecticReflectionGroup.Classification.Complex
 public import Ulthiel.SymplecticReflectionGroup.Classification.Decomposition
 public import Ulthiel.SymplecticReflectionGroup.Classification.Extension
