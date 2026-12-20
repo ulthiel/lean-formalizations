@@ -2,6 +2,7 @@
 /Internal/
 /docs/build/
 /docs/generated/
+/docs/books-pdf/
 /docs/Manifest.toml
 # LaTeX build files and PDFs of the books
 /Books/**/*.aux

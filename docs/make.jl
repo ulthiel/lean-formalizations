@@ -81,3 +81,10 @@ makedocs(
         "References" => "References.md",
     ],
 )
+
+# The PDFs of the books, built by the workflow into docs/books-pdf, go next to the manual.
+books = joinpath(@__DIR__, "books-pdf")
+isdir(books) && cp(books, joinpath(@__DIR__, "build", "books"))
+
+# Versioned manual on the branch gh-pages: dev from master, stable from the latest release tag.
+"local" in ARGS || deploydocs(repo = "github.com/ulthiel/lean-formalizations.git", devbranch = "master")

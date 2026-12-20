@@ -1,13 +1,15 @@
 # Lean formalizations
 
+[![](https://img.shields.io/badge/manual-stable-blue.svg)](https://ulthiel.github.io/lean-formalizations/stable/)
+[![](https://img.shields.io/badge/manual-dev-blue.svg)](https://ulthiel.github.io/lean-formalizations/dev/)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25188345.svg)](https://doi.org/10.5281/zenodo.25188345)
 
 This is the personal [Lean](https://lean-lang.org) library of
 [Ulrich Thiel](https://ulthiel.com/math). It builds on
 [Mathlib](https://github.com/leanprover-community/mathlib4) and extends it by topics of my
-interest. The [manual](https://ulthiel.github.io/lean-formalizations/) is the entry point into the
+interest. The [manual](https://ulthiel.github.io/lean-formalizations/stable/) is the entry point into the
 formalization, with references, comments and corrections to the literature;
-[books](https://ulthiel.github.io/lean-formalizations/Books/) give human-readable accounts of
+[books](https://ulthiel.github.io/lean-formalizations/stable/Books/) give human-readable accounts of
 parts of it.
 
 The whole library depends only on the standard axioms of Lean and Mathlib: propositional

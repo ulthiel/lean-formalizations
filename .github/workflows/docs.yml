@@ -3,6 +3,7 @@ name: Build and manual
 on:
   push:
     branches: [master]
+    tags: ['v*']
   pull_request:
   workflow_dispatch:
 
@@ -35,36 +36,24 @@ jobs:
           name: books
           path: books-pdf
 
+  # The manual, with the books, deployed by Documenter to the branch gh-pages: a push to master
+  # gives the version dev, a release tag the version stable.
   build:
     needs: books
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: leanprover/lean-action@v1
       - uses: julia-actions/setup-julia@v2
         with:
           version: '1'
-      - run: julia --project=docs --startup-file=no -e 'using Pkg; Pkg.instantiate()'
-      - run: julia --project=docs --startup-file=no docs/make.jl
       - uses: actions/download-artifact@v4
         with:
           name: books
-          path: docs/build/books
-      - uses: actions/upload-pages-artifact@v3
-        if: github.ref == 'refs/heads/master'
-        with:
-          path: docs/build
-
-  deploy:
-    if: github.ref == 'refs/heads/master'
-    needs: build
-    runs-on: ubuntu-latest
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
+          path: docs/books-pdf
+      - run: julia --project=docs --startup-file=no -e 'using Pkg; Pkg.instantiate()'
+      - run: julia --project=docs --startup-file=no docs/make.jl
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
