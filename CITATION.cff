@@ -10,7 +10,7 @@ authors:
   - family-names: Thiel
     given-names: Ulrich
     affiliation: "RPTU University Kaiserslautern-Landau"
-version: 0.2.7
+version: 0.2.8
 doi: 10.5281/zenodo.25188345
 url: "https://ulthiel.github.io/lean-formalizations/stable/"
 repository-code: "https://github.com/ulthiel/lean-formalizations"
