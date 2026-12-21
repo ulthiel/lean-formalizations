@@ -61,14 +61,14 @@ theorem dot_axis (w w' : Fin 2 → ℍ) :
   simp [Matrix.cons_val]
   ring
 
-theorem key01 (a b : Fin 2 → ℍ) :
+theorem star_mul_cinner_mul_add_star_mul_star_cinner_mul (a b : Fin 2 → ℍ) :
     star (b 0) * cinner a b * a 1 + star (a 0) * star (cinner a b) * b 1 =
       ((normSq (a 0) + normSq (a 1) : ℝ) : ℍ) * (star (b 0) * b 1) +
         ((normSq (b 0) + normSq (b 1) : ℝ) : ℍ) * (star (a 0) * a 1) := by
   simp only [cinner, Fin.sum_univ_two]
   ext <;> qexpand <;> ring
 
-theorem key00 (a b : Fin 2 → ℍ) :
+theorem re_star_mul_cinner_mul_sub_re_star_mul_cinner_mul (a b : Fin 2 → ℍ) :
     (star (b 0) * cinner a b * a 0).re - (star (b 1) * cinner a b * a 1).re =
       normSq (a 0) * normSq (b 0) - normSq (a 1) * normSq (b 1) := by
   simp only [cinner, Fin.sum_univ_two]
@@ -78,8 +78,8 @@ theorem key00 (a b : Fin 2 → ℍ) :
 theorem axis_refl (a b : Fin 2 → ℍ) (ha : normSq (a 0) + normSq (a 1) = 1) :
     axis (fun i => b i - 2 * cinner a b * a i) =
       fun k => 2 * dot (axis a) (axis b) * axis a k - axis b k := by
-  have k01 := key01 a b
-  have k00 := key00 a b
+  have k01 := star_mul_cinner_mul_add_star_mul_star_cinner_mul a b
+  have k00 := re_star_mul_cinner_mul_sub_re_star_mul_cinner_mul a b
   rw [dot_axis, ha]
   generalize cinner a b = s at k01 k00 ⊢
   rw [ha] at k01

@@ -192,7 +192,8 @@ theorem exists_isH3_of_half (hR : IsRootSystem J R) {a c Q : V} (ha : a ∈ R) (
 
 /-! ### A root at `(5 ± √5)/10` -/
 
-theorem key_b (hv : IsPureUnit v) (q : ℍ) {c s : ℝ} (hcs : c ^ 2 + s ^ 2 = 1) :
+theorem cv_one_add_mul_star_mul_star_eq (hv : IsPureUnit v) (q : ℍ) {c s : ℝ}
+    (hcs : c ^ 2 + s ^ 2 = 1) :
     cv v (1 + c) s * (star ((q - q * cv v c s) * isq) * star (v * star q)) =
       ((2 * s * normSq q : ℝ) : ℍ) * isq := by
   have e1 : star ((q - q * cv v c s) * isq) = isq * (cv v (1 - c) s * star q) := by
@@ -212,7 +213,8 @@ theorem key_b (hv : IsPureUnit v) (q : ℍ) {c s : ℝ} (hcs : c ^ 2 + s ^ 2 = 1
   simp only [mul_assoc, mul_neg, hv.mul_self, neg_neg, mul_one, ← Quaternion.coe_mul]
   congr 1; ring
 
-theorem key_a (hv : IsPureUnit v) {c s : ℝ} (hcs : c ^ 2 + s ^ 2 = 1) (k : ℝ) :
+theorem coe_mul_cv_one_add_mul_half_one_add_cv (hv : IsPureUnit v) {c s : ℝ}
+    (hcs : c ^ 2 + s ^ 2 = 1) (k : ℝ) :
     (k : ℍ) * cv v (1 + c) s * (((1 / 2 : ℝ) : ℍ) * (1 + cv v c (-s))) =
       ((k * (1 + c) : ℝ) : ℍ) := by
   have e : 1 + cv v c (-s) = cv v (1 + c) (-s) := by simp only [cv]; push_cast; noncomm_ring
@@ -272,7 +274,8 @@ theorem exists_isH3_of_eq (hR : IsRootSystem J R) (hv : IsPureUnit v) {g₁ g₂
       mul_zero]
   have haQ : J.qinner (fw J g₁ g₂ 1) (J.qsmul c₁ (fw J g₁ g₂ (cv v cosA (-sinA)))) =
       (gh : ℍ) := by
-    rw [qinner_qsmul_right, qinner_fw_fw_one h11 h22 h12, key_a hv hcs k]
+    rw [qinner_qsmul_right, qinner_fw_fw_one h11 h22 h12,
+      coe_mul_cv_one_add_mul_half_one_add_cv hv hcs k]
     congr 1; simp only [k, cosA, gh]; h3s
   set κ : ℝ := k * r * (2 * sinA * N) * (Real.sqrt 2)⁻¹ with hκ
   have hbQ : J.qinner (J.qsmul c x) (J.qsmul c₁ (fw J g₁ g₂ (cv v cosA (-sinA)))) =
@@ -283,7 +286,7 @@ theorem exists_isH3_of_eq (hR : IsRootSystem J R) (hv : IsPureUnit v) {g₁ g₂
       simp only [c]; rw [star_mul, Quaternion.star_coe]
     rw [hsc, ← mul_assoc (star _) (r : ℍ), ← Quaternion.coe_commutes, mul_assoc (r : ℍ),
       mul_assoc (k : ℍ), ← mul_assoc (cv v (1 + cosA) sinA) (r : ℍ),
-      ← Quaternion.coe_commutes, mul_assoc (r : ℍ), key_b hv q hcs]
+      ← Quaternion.coe_commutes, mul_assoc (r : ℍ), cv_one_add_mul_star_mul_star_eq hv q hcs]
     simp only [isq, ← mul_assoc, ← Quaternion.coe_mul]
     congr 1; ring
   have hk : 0 < k := by simp only [k]; linarith

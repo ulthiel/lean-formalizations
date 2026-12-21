@@ -73,9 +73,9 @@ theorem rightDualTensorIso_inv_apply (X Y : Vec k) (ψ : Module.Dual k Y) (χ : 
   rw [map_smul, smul_eq_mul]
 
 omit [Field k] in
-theorem aux_eval {k V W : Type*} [Field k] [AddCommGroup V] [Module k V] [AddCommGroup W]
-    [Module k W] [FiniteDimensional k V] [FiniteDimensional k W] (χ : Module.Dual k V)
-    (ψ : Module.Dual k W) (ξ : Module.Dual k (Module.Dual k V))
+theorem apply_evalEquiv_symm_mul_apply_evalEquiv_symm {k V W : Type*} [Field k] [AddCommGroup V]
+    [Module k V] [AddCommGroup W] [Module k W] [FiniteDimensional k V] [FiniteDimensional k W]
+    (χ : Module.Dual k V) (ψ : Module.Dual k W) (ξ : Module.Dual k (Module.Dual k V))
     (ζ : Module.Dual k (Module.Dual k W)) :
     χ ((Module.evalEquiv k V).symm ξ) * ψ ((Module.evalEquiv k W).symm ζ) = ξ (ζ ψ • χ) := by
   rw [Module.apply_evalEquiv_symm_apply, Module.apply_evalEquiv_symm_apply, map_smul,
@@ -95,7 +95,7 @@ theorem pivotIso_tensor (X Y : Vec k) :
     change ((rightDualTensorIso X Y).inv.hom.hom (ψ ⊗ₜ χ)).toFun
       ((Module.evalEquiv k X).symm ξ ⊗ₜ (Module.evalEquiv k Y).symm ζ) = ξ.toFun (ζ.toFun ψ • χ)
     refine (rightDualTensorIso_inv_apply X Y ψ χ _ _).trans ?_
-    exact aux_eval χ ψ ξ ζ
+    exact apply_evalEquiv_symm_mul_apply_evalEquiv_symm χ ψ ξ ζ
   rw [key, ← Category.assoc, tensorHom_comp_tensorHom, Iso.hom_inv_id, Iso.hom_inv_id,
     id_tensorHom_id, Category.id_comp]
 
