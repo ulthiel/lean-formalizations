@@ -37,10 +37,14 @@ jobs:
           path: books-pdf
 
   # The manual, with the books, deployed by Documenter to the branch gh-pages: a push to master
-  # gives the version dev, a release tag the version stable.
+  # gives the version dev, a release tag the version stable. The runs for master and for a tag
+  # push to gh-pages one after the other, since a simultaneous push is rejected.
   build:
     needs: books
     runs-on: ubuntu-latest
+    concurrency:
+      group: gh-pages
+      cancel-in-progress: false
     permissions:
       contents: write
     steps:
