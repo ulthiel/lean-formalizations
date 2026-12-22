@@ -26,6 +26,10 @@ orbit as there are scalars `c` with `c v` in the orbit (`ComplexReflectionGroup.
 If the lines of `L` are spanned by vectors with real inner products, these scalars are `±1`
 (`ComplexReflectionGroup.ncard_scalars_orbit_real`). The reflections in two orthogonal lines
 generate a group of order `4` (`ComplexReflectionGroup.card_lineReflectionGroup_pair`).
+
+If `L` is the line system of an integral lattice over a subring `O ⊆ ℂ`, then `W(L)` preserves the
+lattice. Hence, if the lattice contains `v` and a vector `h` with `⟨h, v⟩ = 1`, the scalars `c` with
+`c v` in the orbit of `v` lie in `O` (`ComplexReflectionGroup.mem_of_apply_eq_smul`).
 -/
 
 @[expose] public section
@@ -381,5 +385,29 @@ theorem card_lineReflectionGroup_pair {ℓ m : Submodule ℂ V} (hℓ : finrank 
   refine card_closure_pair (lineReflection_mul_self ℓ) (lineReflection_mul_self m)
     (commute_lineReflection_of_map_eq hm hfix).eq.symm (hrange hℓ) (hrange hm) fun h => hne ?_
   rw [← range_one_sub_lineReflection hℓ, ← range_one_sub_lineReflection hm, h]
+
+/-! ### Lattices -/
+
+/-- `W(L)` of the line system of an integral lattice maps the lattice into itself. -/
+theorem apply_mem_of_mem_lineReflectionGroup_latticeLines {O : Subring ℂ} {Λ : Set V}
+    (hΛ : IsIntegralLattice O Λ) {g : V ≃ₗᵢ[ℂ] V} (hg : g ∈ lineReflectionGroup (latticeLines Λ))
+    {u : V} (hu : u ∈ Λ) : g u ∈ Λ := by
+  have hgen : ∀ ℓ ∈ latticeLines Λ, ∀ u ∈ Λ, lineReflection ℓ u ∈ Λ := by
+    rintro _ ⟨r, ⟨hrΛ, hrr⟩, rfl⟩ u hu
+    rw [lineReflection_apply_of_inner_self_eq_two hrr]
+    exact hΛ.sub_mem hu (hΛ.smul_mem _ (hΛ.inner_mem _ hrΛ _ hu) _ hrΛ)
+  induction hg using Subgroup.closure_induction'' generalizing u with
+  | mem g hg => obtain ⟨ℓ, hℓ, rfl⟩ := hg; exact hgen ℓ hℓ u hu
+  | inv_mem g hg => obtain ⟨ℓ, hℓ, rfl⟩ := hg; rw [lineReflection_inv]; exact hgen ℓ hℓ u hu
+  | one => exact hu
+  | mul g h _ _ hg hh => exact hg (hh hu)
+
+/-- If `⟨h, v⟩ = 1` for lattice vectors `h, v`, then every scalar `c` with `c v` in the orbit of
+`v` under `W(L)` of the lattice lies in the ring of the lattice. -/
+theorem mem_of_apply_eq_smul {O : Subring ℂ} {Λ : Set V} (hΛ : IsIntegralLattice O Λ) {v h : V}
+    (hv : v ∈ Λ) (hh : h ∈ Λ) (hhv : inner ℂ h v = 1) {g : V ≃ₗᵢ[ℂ] V}
+    (hg : g ∈ lineReflectionGroup (latticeLines Λ)) {c : ℂ} (hgv : g v = c • v) : c ∈ O := by
+  have := hΛ.inner_mem _ hh _ (apply_mem_of_mem_lineReflectionGroup_latticeLines hΛ hg hv)
+  rwa [hgv, inner_smul_right, hhv, mul_one] at this
 
 end ComplexReflectionGroup

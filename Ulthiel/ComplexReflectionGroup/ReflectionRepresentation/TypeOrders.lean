@@ -49,6 +49,18 @@ integer combinations of the `eᵢ` with even coefficient sum. Since `2 e₀` lie
 integer has square `2`, `W(F₄)` maps the line of `e₀` to a short line, and it is transitive on
 the short lines (`ComplexReflectionGroup.orbit_f4`). The lines orthogonal to `e₀` form `B₃` on
 `e₁, e₂, e₃`. Hence `|W(F₄)| = 12 · 2 · 48 = 1152` (`ComplexReflectionGroup.card_of_isPrimGroup_f4`).
+
+## The groups of type `J₃⁽⁴⁾`
+
+Let `λ = (-1 + √-7)/2` or its conjugate. The `21` lines of `J₃⁽⁴⁾` are those of `B₃` on `e₀, e₁, e₂`
+and the `12` lines of the patterns, which have the entry `1` once and `±λ/2` twice
+(`ComplexReflectionGroup.ncard_j3Model`). If two vectors `u, v` of norm² `2` span lines of the
+system and `|⟨u, v⟩| = 1`, then `r_v r_u` maps `v` to a multiple of `u`; chains of such pairs show
+that `W(J₃⁽⁴⁾)` is transitive on its lines (`ComplexReflectionGroup.orbit_j3`). The group
+preserves the integral lattice over `ℤ[λ]` spanned by the roots, which contains `λ e₀` and a
+vector `h` with `⟨h, λ e₀⟩ = 1`; so the scalars `c` with `c e₀` in the orbit of `e₀` lie in
+`ℤ[λ]`, have absolute value `1` and hence are `±1`. The lines orthogonal to `e₀` form `B₂`.
+Hence `|W(J₃⁽⁴⁾)| = 21 · 2 · 8 = 336` (`ComplexReflectionGroup.card_of_isPrimGroup_j34`).
 -/
 
 @[expose] public section
@@ -870,7 +882,7 @@ theorem inD4_apply {g : V ≃ₗᵢ[ℂ] V} (hg : g ∈ lineReflectionGroup (f4M
       convert (show InD4 e _ from ⟨c, hc, rfl⟩).sub_smul hpD4 k using 2
       simp only [map_div₀, map_one, map_ofNat]
       push_cast
-      ring
+      ring_nf
   induction hg using Subgroup.closure_induction'' generalizing x with
   | mem g hg => obtain ⟨ℓ, hℓ, rfl⟩ := hg; exact hgen ℓ hℓ x hx
   | inv_mem g hg =>
@@ -1121,5 +1133,400 @@ theorem card_of_isPrimGroup_f4 {G : Subgroup (V ≃ₗᵢ[ℂ] V)} (hG : IsPrimG
   exact card_f4 hg hspan
 
 end F4
+
+/-! ### Type `J₃⁽⁴⁾` -/
+
+section J3
+
+/-- If `u, v` have norm² `2` and `|⟨v, u⟩| = 1`, and the line of `v` lies in the orbit of the
+line of `v₀` under `W(L)`, then so does the line of `u`: `r_v r_u` maps `v` to a multiple of `u`. -/
+theorem exists_map_eq_of_inner {L : Set (Submodule ℂ V)} {v₀ u v : V} (hv₀ : v₀ ≠ 0)
+    (hu : ℂ ∙ u ∈ L) (hv : ℂ ∙ v ∈ L) (huu : inner ℂ u u = (2 : ℂ)) (hvv : inner ℂ v v = (2 : ℂ))
+    (huv : inner ℂ v u * starRingEnd ℂ (inner ℂ v u) = 1)
+    (h : ∃ g ∈ lineReflectionGroup L, (ℂ ∙ v₀).map (linMap g) = ℂ ∙ v) :
+    ∃ g ∈ lineReflectionGroup L, (ℂ ∙ v₀).map (linMap g) = ℂ ∙ u := by
+  obtain ⟨g, hg, hgv⟩ := h
+  rw [map_span_eq] at hgv
+  obtain ⟨c, hc⟩ :=
+    Submodule.mem_span_singleton.mp (hgv ▸ Submodule.mem_span_singleton_self (g v₀))
+  have hc0 : c ≠ 0 := by
+    rintro rfl
+    exact hv₀ (by simpa using hc.symm)
+  refine ⟨lineReflection (ℂ ∙ v) * lineReflection (ℂ ∙ u) * g,
+    mul_mem (mul_mem (Subgroup.subset_closure ⟨_, hv, rfl⟩) (Subgroup.subset_closure ⟨_, hu, rfl⟩))
+      hg, ?_⟩
+  have huv' : starRingEnd ℂ (inner ℂ v u) * inner ℂ v u = 1 := by rw [mul_comm]; exact huv
+  have key : lineReflection (ℂ ∙ v) (lineReflection (ℂ ∙ u) v) =
+      (-starRingEnd ℂ (inner ℂ v u)) • u := by
+    rw [lineReflection_apply_of_inner_self_eq_two huu, lineReflection_apply_of_inner_self_eq_two hvv,
+      inner_sub_right, inner_smul_right, hvv, ← inner_conj_symm u v, huv']
+    module
+  have hneg : -starRingEnd ℂ (inner ℂ v u) ≠ 0 := by
+    intro h0
+    rw [neg_eq_zero.mp h0, mul_zero] at huv
+    exact zero_ne_one huv
+  rw [map_span_eq]
+  show ℂ ∙ (lineReflection (ℂ ∙ v) (lineReflection (ℂ ∙ u) (g v₀))) = _
+  rw [← hc, map_smul, map_smul, key, smul_smul, span_smul_of_ne_zero (mul_ne_zero hc0 hneg)]
+
+/-- The pattern with `1` at `c` and the signs `s, t` at `c + 1, c + 2`. -/
+noncomputable def j3Sign (μ : ℂ) (c : Fin 3) (s t : Bool) : Fin 3 → ℂ := fun l =>
+  if l = c then 1 else if l = c + 1 then (if s then 1 else -1) * (μ / 2)
+    else (if t then 1 else -1) * (μ / 2)
+
+theorem j3Sign_off {μ : ℂ} {c l : Fin 3} (s t : Bool) (hl : l ≠ c) :
+    j3Sign μ c s t l = μ / 2 ∨ j3Sign μ c s t l = -(μ / 2) := by
+  simp only [j3Sign, hl, ↓reduceIte]
+  split_ifs <;> simp
+
+theorem isJ3Pattern_j3Sign (μ : ℂ) (c : Fin 3) (s t : Bool) : IsJ3Pattern μ (j3Sign μ c s t) :=
+  ⟨c, by simp [j3Sign], fun _ hl => j3Sign_off s t hl⟩
+
+variable {μ : ℂ} (hL : IsLamRoot μ) {e : Fin 3 → V} (he : Orthonormal ℂ e)
+include hL
+
+theorem conj_mul_self_of_j3 {z : ℂ} (hz : z = μ / 2 ∨ z = -(μ / 2)) :
+    starRingEnd ℂ z * z = 1 / 2 := by
+  rcases hz with rfl | rfl <;> simp only [map_div₀, map_neg, hL.conj, map_ofNat] <;>
+    linear_combination hL.mul_conj / 4
+
+theorem half_ne_of_j3 : μ / 2 ≠ 1 ∧ μ / 2 ≠ -1 ∧ μ / 2 ≠ -(μ / 2) := by
+  have h1 := conj_mul_self_of_j3 hL (Or.inl rfl)
+  refine ⟨fun h => ?_, fun h => ?_, fun h => hL.ne_zero (by linear_combination h)⟩ <;>
+    rw [h] at h1 <;> norm_num at h1
+
+include he
+
+omit [FiniteDimensional ℂ V] in
+theorem inner_patternVec_j3 {ζ : Fin 3 → ℂ} (hζ : IsJ3Pattern μ ζ) :
+    inner ℂ (patternVec e ζ) (patternVec e ζ) = (2 : ℂ) := by
+  obtain ⟨c, hc, hl⟩ := hζ
+  have hq : ∀ i, starRingEnd ℂ (ζ i) * ζ i = if i = c then 1 else 1 / 2 := by
+    intro i
+    split_ifs with h
+    · rw [h, hc]; simp
+    · exact conj_mul_self_of_j3 hL (hl i h)
+  rw [patternVec, he.inner_sum, Fin.sum_univ_three, hq, hq, hq]
+  fin_cases c <;> simp <;> norm_num
+
+omit [FiniteDimensional ℂ V] in
+theorem inner_smul_e_j3 (i : Fin 3) : inner ℂ (μ • e i) (μ • e i) = (2 : ℂ) := by
+  rw [inner_smul_left, inner_smul_right, inner_self_eq_norm_sq_to_K, he.1 i, hL.conj]
+  push_cast; linear_combination hL.mul_conj
+
+omit [FiniteDimensional ℂ V] hL he in
+theorem coord_mem_j3Model (i : Fin 3) : ℂ ∙ e i ∈ j3Model e μ := Or.inl (Or.inr ⟨i, rfl⟩)
+
+/-- From the line of `eⱼ`, `W(J₃⁽⁴⁾)` reaches the lines of the patterns with `1` outside `j`. -/
+theorem reach_pattern_j3 {ζ : Fin 3 → ℂ} {c j : Fin 3} (hc : ζ c = 1)
+    (hl : ∀ l, l ≠ c → ζ l = μ / 2 ∨ ζ l = -(μ / 2)) (hj : j ≠ c)
+    (h : ∃ g ∈ lineReflectionGroup (j3Model e μ), (ℂ ∙ e 0).map (linMap g) = ℂ ∙ e j) :
+    ∃ g ∈ lineReflectionGroup (j3Model e μ), (ℂ ∙ e 0).map (linMap g) = ℂ ∙ patternVec e ζ := by
+  have h2 : starRingEnd ℂ μ * μ = 2 := by rw [hL.conj]; linear_combination hL.mul_conj
+  have hz := conj_mul_self_of_j3 hL (hl j hj)
+  refine exists_map_eq_of_inner (v := μ • e j) (he.ne_zero 0) (Or.inr ⟨ζ, ⟨c, hc, hl⟩, rfl⟩)
+    (by rw [span_smul_of_ne_zero hL.ne_zero]; exact coord_mem_j3Model j)
+    (inner_patternVec_j3 hL he ⟨c, hc, hl⟩) (inner_smul_e_j3 hL he j) ?_
+    (by rwa [span_smul_of_ne_zero hL.ne_zero])
+  rw [inner_smul_left, inner_f_patternVec he, map_mul, Complex.conj_conj]
+  linear_combination (starRingEnd ℂ μ * μ) * hz + (1 / 2 : ℂ) * h2
+
+/-- From the line of a pattern, `W(J₃⁽⁴⁾)` reaches the lines of `eᵢ` for `i` outside the `1`. -/
+theorem reach_coord_j3 {ζ : Fin 3 → ℂ} {c i : Fin 3} (hc : ζ c = 1)
+    (hl : ∀ l, l ≠ c → ζ l = μ / 2 ∨ ζ l = -(μ / 2)) (hi : i ≠ c)
+    (h : ∃ g ∈ lineReflectionGroup (j3Model e μ), (ℂ ∙ e 0).map (linMap g) = ℂ ∙ patternVec e ζ) :
+    ∃ g ∈ lineReflectionGroup (j3Model e μ), (ℂ ∙ e 0).map (linMap g) = ℂ ∙ e i := by
+  have h2 : starRingEnd ℂ μ * μ = 2 := by rw [hL.conj]; linear_combination hL.mul_conj
+  have hz := conj_mul_self_of_j3 hL (hl i hi)
+  rw [← span_smul_of_ne_zero hL.ne_zero (e i)]
+  refine exists_map_eq_of_inner (v := patternVec e ζ) (he.ne_zero 0)
+    (by rw [span_smul_of_ne_zero hL.ne_zero]; exact coord_mem_j3Model i)
+    (Or.inr ⟨ζ, ⟨c, hc, hl⟩, rfl⟩) (inner_smul_e_j3 hL he i)
+    (inner_patternVec_j3 hL he ⟨c, hc, hl⟩) ?_ h
+  rw [inner_smul_right, ← inner_conj_symm, inner_f_patternVec he, map_mul, Complex.conj_conj]
+  linear_combination (starRingEnd ℂ μ * μ) * hz + (1 / 2 : ℂ) * h2
+
+/-- From the line of a pattern, `W(J₃⁽⁴⁾)` reaches the line of `e_h - ζ e_j`. -/
+theorem reach_d_j3 {h j : Fin 3} (hhj : h ≠ j) {ζ : ℂ} (hζ : ζ ^ 2 = 1)
+    (H : ∀ ξ : Fin 3 → ℂ, IsJ3Pattern μ ξ →
+      ∃ g ∈ lineReflectionGroup (j3Model e μ), (ℂ ∙ e 0).map (linMap g) = ℂ ∙ patternVec e ξ) :
+    ∃ g ∈ lineReflectionGroup (j3Model e μ), (ℂ ∙ e 0).map (linMap g) = ℂ ∙ (e h - ζ • e j) := by
+  set ξ : Fin 3 → ℂ := fun l => if l = h then 1 else -(ζ * (μ / 2))
+  have hξ : IsJ3Pattern μ ξ := ⟨h, by simp [ξ], fun l hl => by
+    rcases eq_one_or_neg_one_of_sq hζ with rfl | rfl <;> simp [ξ, hl]⟩
+  have hb : inner ℂ (patternVec e ξ) (e h - ζ • e j) = 1 + starRingEnd ℂ μ / 2 := by
+    rw [inner_sub_right, inner_smul_right, ← inner_conj_symm (patternVec e ξ) (e h),
+      ← inner_conj_symm (patternVec e ξ) (e j), inner_f_patternVec he, inner_f_patternVec he]
+    have h2 : starRingEnd ℂ 2 = 2 := map_ofNat _ 2
+    rcases eq_one_or_neg_one_of_sq hζ with rfl | rfl <;> simp [ξ, Ne.symm hhj, h2]
+  refine exists_map_eq_of_inner (he.ne_zero 0) (Or.inl (Or.inl ⟨h, j, hhj, ζ, hζ, rfl⟩))
+    (Or.inr ⟨ξ, hξ, rfl⟩) (inner_self_sub_smul_eq_two he hhj (norm_eq_one_of_pow two_pos hζ))
+    (inner_patternVec_j3 hL he hξ) ?_ (H ξ hξ)
+  rw [hb, map_add, map_div₀, Complex.conj_conj, map_one, map_ofNat, hL.conj]
+  linear_combination (-1 / 4 : ℂ) * hL.sq
+
+/-- **`W(J₃⁽⁴⁾)` is transitive on its lines.** -/
+theorem orbit_j3 :
+    {m | ∃ g ∈ lineReflectionGroup (j3Model e μ), (ℂ ∙ e 0).map (linMap g) = m} = j3Model e μ := by
+  apply le_antisymm
+  · rintro _ ⟨g, hg, rfl⟩
+    rw [j3Model_eq_latticeLines hL he] at hg ⊢
+    exact map_mem_of_mem_lineReflectionGroup (finite_j3 hL he)
+      (isStarClosed_latticeLines (isIntegralLattice_j3Lattice hL he)) hg _
+      (by rw [← j3Model_eq_latticeLines hL he]; exact coord_mem_j3Model 0)
+  have h0 : ∃ g ∈ lineReflectionGroup (j3Model e μ), (ℂ ∙ e 0).map (linMap g) = ℂ ∙ e 0 :=
+    ⟨1, one_mem _, by rw [map_span_eq]; rfl⟩
+  have hk : ∀ i k : Fin 3, k ≠ 0 → k ≠ i →
+      ∃ g ∈ lineReflectionGroup (j3Model e μ), (ℂ ∙ e 0).map (linMap g) = ℂ ∙ e i := by
+    intro i k hk0 hki
+    set ζ : Fin 3 → ℂ := fun l => if l = k then 1 else μ / 2
+    have hc : ζ k = 1 := by simp [ζ]
+    have hl : ∀ l, l ≠ k → ζ l = μ / 2 ∨ ζ l = -(μ / 2) := fun l hl => Or.inl (by simp [ζ, hl])
+    exact reach_coord_j3 hL he hc hl (Ne.symm hki) (reach_pattern_j3 hL he hc hl (Ne.symm hk0) h0)
+  have hcoord : ∀ i : Fin 3,
+      ∃ g ∈ lineReflectionGroup (j3Model e μ), (ℂ ∙ e 0).map (linMap g) = ℂ ∙ e i := by
+    intro i
+    fin_cases i
+    · exact h0
+    · exact hk 1 2 (by decide) (by decide)
+    · exact hk 2 1 (by decide) (by decide)
+  have hpat : ∀ ξ : Fin 3 → ℂ, IsJ3Pattern μ ξ →
+      ∃ g ∈ lineReflectionGroup (j3Model e μ), (ℂ ∙ e 0).map (linMap g) = ℂ ∙ patternVec e ξ := by
+    rintro ξ ⟨c, hc, hl⟩
+    have hne : ∀ c : Fin 3, c + 1 ≠ c := by decide
+    exact reach_pattern_j3 hL he hc hl (hne c) (hcoord _)
+  rintro _ (((⟨h, j, hhj, ζ, hζ, rfl⟩ | ⟨i, rfl⟩)) | ⟨ξ, hξ, rfl⟩)
+  · exact reach_d_j3 hL he hhj hζ hpat
+  · exact hcoord i
+  · exact hpat ξ hξ
+
+omit [FiniteDimensional ℂ V] hL in
+theorem exists_coord_eq_of_span_eq {ζ ζ' : Fin 3 → ℂ}
+    (h : ℂ ∙ patternVec e ζ = ℂ ∙ patternVec e ζ') : ∃ t : ℂ, ∀ l, ζ l = t * ζ' l := by
+  obtain ⟨t, ht⟩ :=
+    Submodule.mem_span_singleton.mp (h ▸ Submodule.mem_span_singleton_self (patternVec e ζ))
+  refine ⟨t, fun l => ?_⟩
+  have := congrArg (inner ℂ (e l)) ht
+  rwa [inner_smul_right, inner_f_patternVec he, inner_f_patternVec he, eq_comm] at this
+
+omit [FiniteDimensional ℂ V] in
+theorem j3Sign_injective :
+    Function.Injective fun p : Fin 3 × Bool × Bool => ℂ ∙ patternVec e (j3Sign μ p.1 p.2.1 p.2.2) := by
+  rintro ⟨c, s, t⟩ ⟨c', s', t'⟩ h
+  obtain ⟨T, hT⟩ := exists_coord_eq_of_span_eq he h
+  obtain ⟨-, -, hneg⟩ := half_ne_of_j3 hL
+  have hone : ∀ (c : Fin 3) (s t : Bool), j3Sign μ c s t c = 1 := fun c s t => by simp [j3Sign]
+  have hcc : c = c' := by
+    by_contra hne
+    have ha := hT c
+    have hb := hT c'
+    rw [hone] at ha
+    rw [hone, mul_one] at hb
+    have hx := conj_mul_self_of_j3 hL (j3Sign_off (μ := μ) s' t' hne)
+    have hy := conj_mul_self_of_j3 hL (j3Sign_off (μ := μ) s t (Ne.symm hne))
+    rw [hb] at hy
+    have h1 := congrArg (fun z => starRingEnd ℂ z * z) ha
+    simp only [map_one, mul_one, map_mul] at h1
+    have : (1 : ℂ) = 1 / 4 := by
+      linear_combination h1 + (starRingEnd ℂ T * T) * hx + (1 / 2 : ℂ) * hy
+    norm_num at this
+  subst hcc
+  have hT1 : T = 1 := by have := hT c; rw [hone, hone] at this; linear_combination -this
+  subst hT1
+  have hne1 : ∀ c : Fin 3, c + 1 ≠ c := by decide
+  have hne2 : ∀ c : Fin 3, c + 2 ≠ c := by decide
+  have hne21 : ∀ c : Fin 3, c + 2 ≠ c + 1 := by decide
+  have hs := hT (c + 1)
+  have ht := hT (c + 2)
+  simp only [j3Sign, hne1, hne2, hne21, ↓reduceIte, one_mul] at hs ht
+  cases s <;> cases s' <;> cases t <;> cases t' <;>
+    simp only [Bool.false_eq_true, ↓reduceIte] at hs ht <;>
+    first
+    | rfl
+    | (exfalso; exact hneg (by linear_combination hs))
+    | (exfalso; exact hneg (by linear_combination -hs))
+    | (exfalso; exact hneg (by linear_combination ht))
+    | (exfalso; exact hneg (by linear_combination -ht))
+
+omit [FiniteDimensional ℂ V] he in
+theorem patternLines_j3_eq_range :
+    {ℓ | ∃ ζ, IsJ3Pattern μ ζ ∧ ℓ = ℂ ∙ patternVec e ζ} =
+      Set.range fun p : Fin 3 × Bool × Bool => ℂ ∙ patternVec e (j3Sign μ p.1 p.2.1 p.2.2) := by
+  obtain ⟨-, -, hneg⟩ := half_ne_of_j3 hL
+  apply le_antisymm
+  · rintro _ ⟨ζ, ⟨c, hc, hl⟩, rfl⟩
+    refine ⟨(c, decide (ζ (c + 1) = μ / 2), decide (ζ (c + 2) = μ / 2)), ?_⟩
+    refine congrArg (fun ζ => ℂ ∙ patternVec e ζ) (funext fun l => ?_)
+    dsimp only
+    have hcases : ∀ c l : Fin 3, l = c ∨ l = c + 1 ∨ l = c + 2 := by decide
+    have hne1 : ∀ c : Fin 3, c + 1 ≠ c := by decide
+    have hne2 : ∀ c : Fin 3, c + 2 ≠ c := by decide
+    have hne21 : ∀ c : Fin 3, c + 2 ≠ c + 1 := by decide
+    rcases hcases c l with rfl | rfl | rfl
+    · simp [j3Sign, hc]
+    · simp only [j3Sign, hne1, ↓reduceIte]
+      rcases hl _ (hne1 c) with h | h <;> rw [h] <;> simp [Ne.symm hneg]
+    · simp only [j3Sign, hne2, hne21, ↓reduceIte]
+      rcases hl _ (hne2 c) with h | h <;> rw [h] <;> simp [Ne.symm hneg]
+  · rintro _ ⟨p, rfl⟩
+    exact ⟨_, isJ3Pattern_j3Sign μ p.1 p.2.1 p.2.2, rfl⟩
+
+omit [FiniteDimensional ℂ V] in
+theorem disjoint_bLines_patternLines_j3 :
+    Disjoint (bLines e 2) {ℓ | ∃ ζ, IsJ3Pattern μ ζ ∧ ℓ = ℂ ∙ patternVec e ζ} := by
+  have ho := orthonormal_iff_ite.mp he
+  rw [Set.disjoint_left]
+  rintro ℓ hb ⟨ζ, ⟨c, hc, hl⟩, rfl⟩
+  have hnz : ∀ k, ζ k ≠ 0 := by
+    intro k
+    by_cases hk : k = c
+    · rw [hk, hc]; exact one_ne_zero
+    · rcases hl k hk with h | h <;> rw [h] <;> simp [hL.ne_zero]
+  have hzero : ∀ x : V, ∀ k, ℂ ∙ patternVec e ζ = ℂ ∙ x → inner ℂ (e k) x = 0 → False := by
+    intro x k hx hk
+    obtain ⟨T, hT⟩ :=
+      Submodule.mem_span_singleton.mp (hx ▸ Submodule.mem_span_singleton_self (patternVec e ζ))
+    have := congrArg (inner ℂ (e k)) hT
+    rw [inner_smul_right, hk, mul_zero, inner_f_patternVec he] at this
+    exact hnz k this.symm
+  have hthird : ∀ h j : Fin 3, ∃ k, k ≠ h ∧ k ≠ j := by decide
+  rcases hb with ⟨h, j, -, z, -, hx⟩ | ⟨i, hx⟩
+  · obtain ⟨k, hkh, hkj⟩ := hthird h j
+    exact hzero _ k hx (by simp [inner_sub_right, inner_smul_right, ho, hkh, hkj])
+  · obtain ⟨k, hki, -⟩ := hthird i i
+    exact hzero _ k hx.symm (by simp [ho, hki])
+
+omit [FiniteDimensional ℂ V] in
+/-- **`J₃⁽⁴⁾` has `21` lines.** -/
+theorem ncard_j3Model : (j3Model e μ).ncard = 21 := by
+  have hb : (bLines e 2).ncard = 9 := by rw [ncard_bLines he two_pos (by norm_num)]; rfl
+  rw [j3Model, Set.ncard_union_eq (disjoint_bLines_patternLines_j3 hL he)
+    (Set.finite_of_ncard_ne_zero (by rw [hb]; norm_num))
+    (by rw [patternLines_j3_eq_range hL]; exact Set.finite_range _),
+    hb, patternLines_j3_eq_range hL, Set.ncard_range_of_injective (j3Sign_injective hL he)]
+  simp [Nat.card_eq_fintype_card]
+
+/-- The scalars `c` with `c e₀` in the orbit of `e₀` are `±1`: they lie in `ℤ[λ]` and have
+absolute value `1`. -/
+theorem ncard_scalars_j3 :
+    {c : ℂ | ∃ g ∈ lineReflectionGroup (j3Model e μ), g (e 0) = c • e 0}.ncard = 2 := by
+  have hset : {c : ℂ | ∃ g ∈ lineReflectionGroup (j3Model e μ), g (e 0) = c • e 0} = {1, -1} := by
+    ext c
+    constructor
+    · rintro ⟨g, hg, hgc⟩
+      rw [j3Model_eq_latticeLines hL he] at hg
+      have hv : μ • e 0 ∈ j3Lattice μ e := by
+        have hroot : ((-1 - μ) * (μ ^ 2 / 2)) • e 0 = μ • e 0 := by
+          congr 1; linear_combination (μ / 2) * hL.mul_conj
+        have hx : ∀ k, (Pi.single 0 (-1 - μ) : Fin 3 → ℂ) k ∈ lamRing := fun k => by
+          rw [Pi.single_apply]; split_ifs
+          · exact lamRing.sub_mem (lamRing.neg_mem lamRing.one_mem |> fun h => by simp [h])
+              hL.mem
+          · exact lamRing.zero_mem
+        have hvec : μ • e 0 = ∑ k, (Pi.single 0 (-1 - μ) : Fin 3 → ℂ) k • ((μ ^ 2 / 2) • e k) := by
+          rw [← hroot]; simp [Pi.single_apply, ite_smul, smul_smul]
+        exact ⟨_, ⟨_, hx, ⟨1, lamRing.one_mem, by simp [Finset.sum_pi_single']⟩, hvec⟩, 0,
+          lamRing.zero_mem, by simp⟩
+      have hh : j3Glue μ e ∈ j3Lattice μ e :=
+        ⟨0, ⟨0, fun _ => lamRing.zero_mem, ⟨0, lamRing.zero_mem, by simp⟩, by simp⟩, 1,
+          lamRing.one_mem, by simp [j3Glue]⟩
+      have hhv : inner ℂ (j3Glue μ e) (μ • e 0) = 1 := by
+        rw [inner_smul_right, ← inner_conj_symm, (coord_j3Glue hL he).1, map_div₀, hL.conj,
+          map_ofNat]
+        linear_combination hL.mul_conj / 2
+      have hgv : g (μ • e 0) = c • (μ • e 0) := by rw [map_smul, hgc, smul_comm]
+      have hcO := mem_of_apply_eq_smul (isIntegralLattice_j3Lattice hL he) hv hh hhv hg hgv
+      have hnorm : ‖c‖ = 1 := by
+        have := congrArg norm hgc
+        rw [LinearIsometryEquiv.norm_map, norm_smul, he.1 0, mul_one] at this
+        exact this.symm
+      obtain ⟨a, b, rfl⟩ : ∃ a b : ℤ, c = a + b * lam := hcO
+      have hq := norm_sq_quadraticInt (α := lam) (p := -1) (q := -2)
+        (by rw [lam_sq]; push_cast; ring) (by rw [conj_lam]; push_cast; ring) a b
+      rw [hnorm, one_pow] at hq
+      have hint : a ^ 2 - a * b + 2 * b ^ 2 = 1 := by
+        have : ((a ^ 2 + -1 * a * b - -2 * b ^ 2 : ℤ) : ℝ) = (1 : ℤ) := by rw [← hq]; simp
+        have := Int.cast_injective this
+        linarith
+      have hb0 : b = 0 := by
+        have h1 : b < 1 := by nlinarith [sq_nonneg (2 * a - b)]
+        have h2 : -1 < b := by nlinarith [sq_nonneg (2 * a - b)]
+        omega
+      subst hb0
+      have ha : (a - 1) * (a + 1) = 0 := by linear_combination hint
+      rcases mul_eq_zero.mp ha with h | h
+      · left; rw [show a = 1 by linarith]; simp
+      · right; rw [show a = -1 by linarith]; simp
+    · rintro (rfl | rfl)
+      · exact ⟨1, one_mem _, by simp⟩
+      · refine ⟨lineReflection (ℂ ∙ e 0), Subgroup.subset_closure ⟨_, coord_mem_j3Model 0, rfl⟩, ?_⟩
+        rw [lineReflection_apply_of_mem (Submodule.mem_span_singleton_self _), neg_one_smul]
+  rw [hset, Set.ncard_pair (by norm_num)]
+
+omit [FiniteDimensional ℂ V] in
+/-- The lines of `J₃⁽⁴⁾` orthogonal to `e₀` form `B₂` on `e₁, e₂`. -/
+theorem orthLines_j3 :
+    orthLines (j3Model e μ) (e 0) = bLines (fun i : Fin 2 => e i.succ) 2 := by
+  have ho := orthonormal_iff_ite.mp he
+  apply le_antisymm
+  · rintro ℓ ⟨hℓ, hv⟩
+    rw [j3Model] at hℓ
+    rcases hℓ with ((⟨h, j, hhj, ζ, hζ, rfl⟩ | ⟨i, rfl⟩) | ⟨ξ, ⟨c, hc, hl⟩, rfl⟩)
+    · rw [Submodule.mem_orthogonal_singleton_iff_inner_right, inner_sub_left, inner_smul_left,
+        ho, ho] at hv
+      rcases Fin.eq_zero_or_eq_succ h with rfl | ⟨h', rfl⟩
+      · simp [Ne.symm hhj] at hv
+      rcases Fin.eq_zero_or_eq_succ j with rfl | ⟨j', rfl⟩
+      · simp only [Fin.succ_ne_zero, ↓reduceIte] at hv
+        have hζ0 : ζ ≠ 0 := by rintro rfl; norm_num at hζ
+        simp [hζ0] at hv
+      · exact Or.inl ⟨h', j', fun h => hhj (by rw [h]), ζ, hζ, rfl⟩
+    · rw [Submodule.mem_orthogonal_singleton_iff_inner_right, ho] at hv
+      rcases Fin.eq_zero_or_eq_succ i with rfl | ⟨i', rfl⟩
+      · simp at hv
+      · exact Or.inr ⟨i', rfl⟩
+    · rw [Submodule.mem_orthogonal_singleton_iff_inner_right, ← inner_conj_symm,
+        inner_f_patternVec he, map_eq_zero] at hv
+      exfalso
+      by_cases h0 : (0 : Fin 3) = c
+      · rw [h0, hc] at hv; exact one_ne_zero hv
+      · rcases hl 0 h0 with h | h <;> rw [h] at hv <;> simp [hL.ne_zero] at hv
+  · rintro _ (⟨h, j, hhj, ζ, hζ, rfl⟩ | ⟨i, rfl⟩)
+    · refine ⟨Or.inl (Or.inl ⟨h.succ, j.succ, (Fin.succ_injective 2).ne hhj, ζ, hζ, rfl⟩), ?_⟩
+      rw [Submodule.mem_orthogonal_singleton_iff_inner_right]
+      simp [inner_sub_left, inner_smul_left, ho, Fin.succ_ne_zero]
+    · refine ⟨Or.inl (Or.inr ⟨i.succ, rfl⟩), ?_⟩
+      rw [Submodule.mem_orthogonal_singleton_iff_inner_right]
+      simp [ho, Fin.succ_ne_zero]
+
+/-- **The order of `W(J₃⁽⁴⁾)`** is `336`. -/
+theorem card_j3 (hspan : Submodule.span ℂ (Set.range e) = ⊤) :
+    Nat.card (lineReflectionGroup (j3Model e μ)) = 336 := by
+  have : Nontrivial V := Module.nontrivial_of_finrank_pos (R := ℂ)
+    (by rw [finrank_eq_three hL he hspan]; norm_num)
+  have hsys : IsLineSystem (j3Model e μ) := by
+    rw [j3Model_eq_latticeLines hL he]; exact isLineSystem_latticeLines
+  have : Finite (lineReflectionGroup (j3Model e μ)) := by
+    rw [j3Model_eq_latticeLines hL he]
+    exact finite_lineReflectionGroup (finite_j3 hL he) isLineSystem_latticeLines
+      (isStarClosed_latticeLines (isIntegralLattice_j3Lattice hL he)) (not_isDecomposable_j3 hL he)
+      (sSup_j3 hL he hspan)
+  have hroot : rootLines (lineReflectionGroup (j3Model e μ)) = j3Model e μ := by
+    rw [j3Model_eq_latticeLines hL he]; exact rootLines_j3 hL he hspan
+  rw [card_lineReflectionGroup hsys hroot (e 0), ncard_orbit_eq_mul (he.ne_zero 0), orbit_j3 hL he,
+    ncard_j3Model hL he, ncard_scalars_j3 hL he, orthLines_j3 hL he,
+    card_bGroup (f := fun i : Fin 2 => e i.succ) (he.comp _ (Fin.succ_injective 2))]
+  rfl
+
+omit hL he in
+/-- **The groups of type `J₃⁽⁴⁾`** have order `336`. -/
+theorem card_of_isPrimGroup_j34 {G : Subgroup (V ≃ₗᵢ[ℂ] V)} (hG : IsPrimGroup G .J34) :
+    Nat.card G = 336 := by
+  obtain ⟨g, hg, hspan, μ', hμ, rfl⟩ := hG
+  rcases hμ with rfl | rfl
+  · exact card_j3 isLamRoot_lam hg hspan
+  · exact card_j3 isLamRoot_conj_lam hg hspan
+
+end J3
 
 end ComplexReflectionGroup
