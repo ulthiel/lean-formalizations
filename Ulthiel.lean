@@ -80,6 +80,10 @@ public import Ulthiel.ComplexReflectionGroup.InvariantTheory.Diagonalize
 public import Ulthiel.ComplexReflectionGroup.InvariantTheory.HomogeneousTrace
 public import Ulthiel.ComplexReflectionGroup.InvariantTheory.Molien
 public import Ulthiel.ComplexReflectionGroup.InvariantTheory.Degrees
+public import Ulthiel.ComplexReflectionGroup.InvariantTheory.Jacobian
+public import Ulthiel.ComplexReflectionGroup.InvariantTheory.JacobianDivisibility
+public import Ulthiel.ComplexReflectionGroup.InvariantTheory.JacobianProduct
+public import Ulthiel.ComplexReflectionGroup.InvariantTheory.Steinberg
 public import Ulthiel.SymplecticReflectionGroup.Classification.Basic
 public import Ulthiel.SymplecticReflectionGroup.Classification.Complex
 public import Ulthiel.SymplecticReflectionGroup.Classification.Decomposition
