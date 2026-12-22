@@ -26,10 +26,10 @@ representations `V_X(T, n)`, `End(V_X(T, n))` and `𝔰𝔩(V_X(T, n))` of the b
 part (1) of the lemma.
 
 The hypotheses of [Thi, Lemma 2.5] and condition (2) of [Thi, Theorem 1.2] involve the dagger.
-`StartHypothesesNoDagger` and `ConnectedNoDagger` are versions without it, conditions (1') and (2') of the lemma;
-condition (3) is `FourStrands`, which does not involve the dagger. Part (2) of the lemma is
-`hypotheses_of_equivalence`, and `sUnitary_subset_braidClosure_of_equivalence` and
-`connectedComponentIn_braidClosure_eq_of_equivalence` combine it with [Thi, Theorem 1.2].
+`StartHypothesesNoDagger` is condition (1') of the lemma, a version without it, and `ConnectedNoDagger` is a form of
+condition (2') without projections; condition (3) is `FourStrands`, which does not involve the dagger. `hypotheses_of_equivalence_of_connectedNoDagger`
+is part (2) of the lemma with condition (2') in the form `ConnectedNoDagger`; the lemma in the form of [Thi] is
+`hypotheses_of_equivalence`.
 
 ## Reference
 
@@ -203,12 +203,11 @@ structure StartHypothesesNoDagger (X S : D) : Prop where
       φ (conjBy S h h' Z) = conjBy T h h' (φ Z)) →
     ∀ Z, LinearMap.trace ℂ _ Z = 0 → φ Z = 0
 
-/-- Condition (2') of [Thi, Lemma 2.6] for `S` and `T`, without a dagger: there are morphisms `g : T → S ⊗ X`,
-`p : S ⊗ X → T`, `f : S → X^{⊗ 3}` and `q : X^{⊗ 3} → S` such that `p ∘ (q ⊗ id_X) ∘ σ_3 ∘ (f ⊗ id_X) ∘ g` is
-nonzero. [Thi] states condition (2') as: `T` occurs in `S ⊗ X`, and `π_S σ_3` is nonzero on the summand
-`V(S, 3)` of `V(T, 4)`, where `π_S` is the projection to `V(S, 3)` along the other summands of the decomposition
-of `V(T, 4)` as a representation of the braid group on three strands. If every simple object occurs at most once in
-`S' ⊗ X` for all simple objects `S'`, both conditions are equivalent; this equivalence is not formalized. -/
+/-- A form of condition (2') of [Thi, Lemma 2.6] for `S` and `T` without projections: there are morphisms
+`g : T → S ⊗ X`, `p : S ⊗ X → T`, `f : S → X^{⊗ 3}` and `q : X^{⊗ 3} → S` such that
+`p ∘ (q ⊗ id_X) ∘ σ_3 ∘ (f ⊗ id_X) ∘ g` is nonzero. [Thi] states condition (2') as: `T` occurs in `S ⊗ X`, and
+`π_S σ_3` is nonzero on `V(S, 3)`. In a semisimple category both conditions are equivalent, see
+`connectedNoDagger_iff_branchProj`. -/
 def ConnectedNoDagger (X S T : D) : Prop :=
   ∃ (g : T ⟶ S ⊗ X) (p : S ⊗ X ⟶ T) (f : S ⟶ rp X (𝟙_ D) 3) (q : rp X (𝟙_ D) 3 ⟶ S),
     (g ≫ f ▷ X) ≫ gen X (𝟙_ D) 2 (Fin.last 2) ≫ (q ▷ X) ≫ p ≠ 0
@@ -460,7 +459,7 @@ theorem fourStrands_map {X : D} (h4 : FourStrands X) : FourStrands (F.obj X) whe
     simp only [LinearEquiv.trans_apply, ΘR, ΘT]
     rw [homTransport_braid, hE' _ (isBraid_mapEnd F hh), homTransport_symm_comp_end]
 
-/-- Condition (2') of [Thi, Lemma 2.6] is preserved by `F`. -/
+/-- `ConnectedNoDagger` is preserved by `F`. -/
 theorem connectedNoDagger_map {X S T : D} {S' T' : C} (eS : F.obj S ≅ S') (eT : F.obj T ≅ T')
     (h : ConnectedNoDagger X S T) : ConnectedNoDagger (F.obj X) S' T' := by
   obtain ⟨g, p, f, q, hne⟩ := h
@@ -477,8 +476,8 @@ theorem connectedNoDagger_map {X S T : D} {S' T' : C} (eS : F.obj S ≅ S') (eT 
   rw [← key]
   exact (LinearEquiv.map_ne_zero_iff _).mpr hne
 
-/-- In a unitary category, if `T` occurs at most once in `S ⊗ X`, condition (2') of [Thi, Lemma 2.6] for `S` and `T`
-gives condition (2) of [Thi, Theorem 1.2]. -/
+/-- In a unitary category, if `T` occurs at most once in `S ⊗ X`, `ConnectedNoDagger X S T` gives condition (2) of
+[Thi, Theorem 1.2]. -/
 theorem connected_of_noDagger {X S T : C} [FiniteDimensional ℂ (T ⟶ S ⊗ X)]
     (hN : Module.finrank ℂ (T ⟶ S ⊗ X) ≤ 1) (h : ConnectedNoDagger X S T) : Connected X S T := by
   obtain ⟨g, p, f, q, hne⟩ := h
@@ -513,18 +512,18 @@ theorem selfDual_map {X : D} (hself : Nonempty (X ≅ Xᘁ)) : Nonempty (F.obj X
 
 variable [IsFusion ℂ C]
 
-/-- **[Thi, Lemma 2.6 (2)].** Let `F : D ⥤ C` be a `ℂ`-linear braided monoidal equivalence from a braided rigid
-category `D` to a unitary braided fusion category `C`, and let `X` be a self-dual simple object of `D`.
-Suppose that every simple object of `D` occurs in `X^{⊗ 3}` and at most once in `S ⊗ X` for every simple
-object `S`, and let `𝒮` be a set of simple objects of `D` such that:
+/-- [Thi, Lemma 2.6 (2)] with condition (2') in the form `ConnectedNoDagger`. Let `F : D ⥤ C` be a `ℂ`-linear
+braided monoidal equivalence from a braided rigid category `D` to a unitary braided fusion category `C`, and let `X`
+be a self-dual simple object of `D`. Suppose that every simple object of `D` occurs in `X^{⊗ 3}` and at most once in
+`S ⊗ X` for every simple object `S`, and let `𝒮` be a set of simple objects of `D` such that:
 1. (1') every `S ∈ 𝒮` satisfies `3 ≤ dim V(S, 3)` and `StartHypothesesNoDagger X S`;
-2. (2') for every simple object `T` there is `S ∈ 𝒮` with `ConnectedNoDagger X S T`;
+2. for every simple object `T` there is `S ∈ 𝒮` with `ConnectedNoDagger X S T`;
 3. (3') `FourStrands X`.
 Then `F(X)` and the set `F(𝒮)` of the objects `F(S)`, `S ∈ 𝒮`, satisfy the hypotheses of [Thi, Theorem 1.2]
 (`sUnitary_subset_braidClosure`): `F(X)` is simple and self-dual, every simple object occurs in `F(X)^{⊗ 3}` and at most
 once in `S ⊗ F(X)` for every simple object `S`, the objects of `F(𝒮)` are simple and satisfy condition (1),
-condition (3) holds, and condition (2) holds with `F(𝒮)`. -/
-theorem hypotheses_of_equivalence (X : D) [Simple X] (hself : Nonempty (X ≅ Xᘁ))
+condition (3) holds, and condition (2) holds with `F(𝒮)`. The lemma itself is `hypotheses_of_equivalence`. -/
+theorem hypotheses_of_equivalence_of_connectedNoDagger (X : D) [Simple X] (hself : Nonempty (X ≅ Xᘁ))
     (hN : ∀ S T : D, Simple S → Simple T → Module.finrank ℂ (T ⟶ S ⊗ X) ≤ 1)
     (hocc : ∀ T : D, Simple T → ∃ f : T ⟶ rp X (𝟙_ D) 3, f ≠ 0) (𝒮 : D → Prop)
     (h𝒮simple : ∀ S : D, 𝒮 S → Simple S)
@@ -566,35 +565,6 @@ theorem hypotheses_of_equivalence (X : D) [Simple X] (hself : Nonempty (X ≅ X�
     · have := h𝒮simple S hS
       exact simple_obj F S
     · exact connectedNoDagger_map F (Iso.refl _) (F.objObjPreimageIso T') hc
-
-/-- **[Thi, Lemma 2.6] together with [Thi, Theorem 1.2].** Under the hypotheses of `hypotheses_of_equivalence`, for all
-`n ≥ 4`, the closure `G_{F(X),n}` of the image of the braid group on `n` strands contains all unitary
-endomorphisms of `F(X)^{⊗ n}` which act with determinant one on the spaces `V(T, n) = Hom(T, F(X)^{⊗ n})`.
-Here, `n = n' + 4`. -/
-theorem sUnitary_subset_braidClosure_of_equivalence (X : D) [Simple X] (hself : Nonempty (X ≅ Xᘁ))
-    (hN : ∀ S T : D, Simple S → Simple T → Module.finrank ℂ (T ⟶ S ⊗ X) ≤ 1)
-    (hocc : ∀ T : D, Simple T → ∃ f : T ⟶ rp X (𝟙_ D) 3, f ≠ 0) (𝒮 : D → Prop)
-    (h𝒮simple : ∀ S : D, 𝒮 S → Simple S)
-    (h3 : ∀ S : D, 𝒮 S → 3 ≤ Module.finrank ℂ (S ⟶ rp X (𝟙_ D) 3) ∧ StartHypothesesNoDagger X S)
-    (hconn : ∀ T : D, Simple T → ∃ S : D, 𝒮 S ∧ ConnectedNoDagger X S T) (h4 : FourStrands X) (n : ℕ) :
-    SUnitary (rp (F.obj X) (𝟙_ C) (n + 4)) ⊆ braidClosure (F.obj X) n := by
-  obtain ⟨hX, hselfC, hNC, hoccC, hsimpleC, h3C, h4C, hconnC⟩ :=
-    hypotheses_of_equivalence F X hself hN hocc 𝒮 h𝒮simple h3 hconn h4
-  exact sUnitary_subset_braidClosure (F.obj X) hselfC hNC hoccC _ hsimpleC h3C h4C hconnC n
-
-/-- **[Thi, Lemma 2.6] together with [Thi, Theorem 1.2], identity component.** Under the hypotheses of
-`hypotheses_of_equivalence`, for all `n ≥ 4`, the identity component of `G_{F(X),n}` consists of the unitary
-endomorphisms of `F(X)^{⊗ n}` which act with determinant one on all spaces `V(T, n)`. Here, `n = n' + 4`. -/
-theorem connectedComponentIn_braidClosure_eq_of_equivalence (X : D) [Simple X] (hself : Nonempty (X ≅ Xᘁ))
-    (hN : ∀ S T : D, Simple S → Simple T → Module.finrank ℂ (T ⟶ S ⊗ X) ≤ 1)
-    (hocc : ∀ T : D, Simple T → ∃ f : T ⟶ rp X (𝟙_ D) 3, f ≠ 0) (𝒮 : D → Prop)
-    (h𝒮simple : ∀ S : D, 𝒮 S → Simple S)
-    (h3 : ∀ S : D, 𝒮 S → 3 ≤ Module.finrank ℂ (S ⟶ rp X (𝟙_ D) 3) ∧ StartHypothesesNoDagger X S)
-    (hconn : ∀ T : D, Simple T → ∃ S : D, 𝒮 S ∧ ConnectedNoDagger X S T) (h4 : FourStrands X) (n : ℕ) :
-    connectedComponentIn (braidClosure (F.obj X) n) (𝟙 _) = SUnitary (rp (F.obj X) (𝟙_ C) (n + 4)) := by
-  obtain ⟨hX, hselfC, hNC, hoccC, hsimpleC, h3C, h4C, hconnC⟩ :=
-    hypotheses_of_equivalence F X hself hN hocc 𝒮 h𝒮simple h3 hconn h4
-  exact connectedComponentIn_braidClosure_eq (F.obj X) hselfC hNC hoccC _ hsimpleC h3C h4C hconnC n
 
 end Unitary
 

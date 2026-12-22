@@ -295,5 +295,6 @@ public import Ulthiel.TensorCategory.BraidingUniversality.Closure
 public import Ulthiel.TensorCategory.BraidingUniversality.IdentityComponent
 public import Ulthiel.TensorCategory.BraidingUniversality.Theorem
 public import Ulthiel.TensorCategory.BraidingUniversality.Transport
+public import Ulthiel.TensorCategory.BraidingUniversality.Summand
 public import Ulthiel.TensorCategory.Vec
 public import Ulthiel.TensorCategory.VecPivotal

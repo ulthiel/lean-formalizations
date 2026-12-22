@@ -135,19 +135,25 @@ uses matrix units instead.
 ## Braided equivalences
 
 The conditions of the theorem can be checked in a braided category without a unitary structure. Let
-$F\colon\mathcal D\to\mathcal C$ be a $\mathbb C$-linear braided monoidal equivalence from a rigid braided category
-$\mathcal D$ to $\mathcal C$, and let $X$ be an object of $\mathcal D$. Since the hypotheses of the lemma above and
-condition (2) involve the dagger, they are replaced by the following conditions on a simple object $S$ of
-$\mathcal D$, and on $S$ and a simple object $T$, respectively.
+$F\colon\mathcal D\to\mathcal C$ be a $\mathbb C$-linear braided monoidal equivalence from a braided fusion category
+$\mathcal D$ over $\mathbb C$ to $\mathcal C$, and let $X$ be an object of $\mathcal D$ such that every simple object
+$T$ occurs at most once in $S\otimes X$ for every simple object $S$. Since the hypotheses of the lemma above and
+condition (2) involve the dagger, they are replaced by conditions (1') and (2') below.
+
+Condition (2') uses a decomposition of $V(T,4)$ for a simple object $T$. For every simple object $S'$ such that $T$
+occurs in $S'\otimes X$, fix a nonzero $g_{S'}\colon T\to S'\otimes X$. Then
+$f\mapsto(f\otimes\operatorname{id}_X)\circ g_{S'}$ embeds $V(S',3)$ into $V(T,4)$, and $V(T,4)$ is the direct sum
+of these images, where $S'$ runs over the simple objects up to isomorphism; this is a decomposition as a
+representation of $B_3$. Let $\pi_S\colon V(T,4)\to V(S,3)$ be the projection along the other summands.
 
 - (1') $\dim V(S,3)\ge3$, and the hypotheses of the lemma above hold, where a braid $h$ acts on
   $\operatorname{End}(V(S,3))$ by $Z\mapsto hZh^{-1}$ and $\mathrm{PU}$ is replaced by $\mathrm{PGL}$.
-- (2') There are morphisms $g\colon T\to S\otimes X$, $p\colon S\otimes X\to T$, $f\colon S\to X^{\otimes3}$ and
-  $q\colon X^{\otimes3}\to S$ such that $p\circ(q\otimes\operatorname{id}_X)\circ\sigma_3\circ(f\otimes\operatorname{id}_X)\circ g\ne0$.
+- (2') $T$ occurs in $S\otimes X$, and $\pi_S\sigma_3$ is nonzero on $V(S,3)$.
 
 ```lean-decl
 TensorCategory.BraidingUniversality.StartHypothesesNoDagger
-TensorCategory.BraidingUniversality.ConnectedNoDagger
+TensorCategory.BraidingUniversality.branchMap
+TensorCategory.BraidingUniversality.branchProj
 ```
 
 **Lemma.**
@@ -156,10 +162,10 @@ TensorCategory.BraidingUniversality.ConnectedNoDagger
    isomorphism $V_X(T,n)\to V_{F(X)}(T',n)$ of representations of $B_n$, compatible with the decomposition along
    $V_X(S,n-1)$. The representations $V_X(T,n)$, $\operatorname{End}(V_X(T,n))$ and
    $\mathfrak{sl}(V_X(T,n))$ of $B_n$ are semisimple.
-2. Let $X$ be a self-dual simple object of $\mathcal D$ such that every simple object occurs in $X^{\otimes3}$, and
-   at most once in $S\otimes X$ for every simple object $S$. Let $\mathcal J$ be a set of simple objects such that
-   (1') holds for every $S\in\mathcal J$, (2') holds for every simple object $T$ and some $S\in\mathcal J$, and
-   (3) holds. Then $F(X)$ and $F(\mathcal J)$ satisfy the hypotheses of the theorem.
+2. Let $X$ be self-dual and simple, and suppose that every simple object occurs in $X^{\otimes3}$. Let
+   $\mathcal J$ be a set of simple objects such that (1') holds for every $S\in\mathcal J$, (2') holds for every
+   simple object $T$ and some $S\in\mathcal J$, and (3) holds. Then $F(X)$ and $F(\mathcal J)$ satisfy the
+   hypotheses of the theorem.
 
 ```lean-decl
 TensorCategory.BraidingUniversality.homTransport_gen
@@ -176,15 +182,23 @@ TensorCategory.BraidingUniversality.connectedComponentIn_braidClosure_eq_of_equi
 source: thiel2026braiding
 item: Lemma 2.6
 sort: 2.6
-status: formalized with changes
+status: formalized
 
-The hypotheses of Theorem 1.2 can be checked in a braided category equivalent to a unitary one. Condition
-(2') is reformulated; the equivalence with the formulation of the paper is not formalized.
+The hypotheses of Theorem 1.2 can be checked in a braided category equivalent to a unitary one.
 ```
 
-[thiel2026braiding](@citet) states condition (2') as follows: $T$ occurs in $S\otimes X$, and $\pi_S\sigma_3$ is
-nonzero on the summand $V(S,3)$ of $V(T,4)$, where $\pi_S$ is the projection to $V(S,3)$ along the other summands
-of the decomposition of $V(T,4)$ as a representation of $B_3$. Since every simple object occurs at most once in
-$S\otimes X$, this summand is the image of $f\mapsto(f\otimes\operatorname{id}_X)\circ g$ for a nonzero $g$, and the
-component of a vector in it is detected by composing with $(q\otimes\operatorname{id}_X)$ and $p$. So both forms are
-equivalent; this equivalence is not formalized.
+In the proof of (2), condition (2') is first rewritten without projections: it holds if and only if there are
+morphisms $g\colon T\to S\otimes X$, $p\colon S\otimes X\to T$, $f\colon S\to X^{\otimes3}$ and
+$q\colon X^{\otimes3}\to S$ such that $p\circ(q\otimes\operatorname{id}_X)\circ\sigma_3\circ(f\otimes\operatorname{id}_X)\circ g\ne0$.
+This form is transported along $F$. To prove the equivalence, let $e$ be the endomorphism of $X^{\otimes3}$ which is
+the identity on the simple summands isomorphic to $S$ and zero on the others, for a decomposition of $X^{\otimes3}$
+into simple objects. Composition with $e\otimes\operatorname{id}_X$ is the projection of $V(T,4)$ to the image of
+$V(S,3)$, and $q\circ e=q$ for every $q\colon X^{\otimes3}\to S$. If $\pi_S\sigma_3$ is nonzero on $V(S,3)$, then
+$(q\otimes\operatorname{id}_X)\circ\sigma_3\circ(f\otimes\operatorname{id}_X)\circ g\ne0$ for some $f$ and one of the
+projections $q$ to the summands of $e$; since $T$ is simple and $\mathcal D$ is semisimple, some $p$ gives a nonzero
+composition. The converse follows from $q\circ e=q$.
+
+```lean-decl
+TensorCategory.BraidingUniversality.ConnectedNoDagger
+TensorCategory.BraidingUniversality.connectedNoDagger_iff_branchProj
+```
