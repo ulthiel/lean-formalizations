@@ -92,6 +92,7 @@ public import Ulthiel.ComplexReflectionGroup.ReflectionRepresentation.RankTwoCen
 public import Ulthiel.ComplexReflectionGroup.ReflectionRepresentation.RankTwoIsomorphism
 public import Ulthiel.ComplexReflectionGroup.ReflectionRepresentation.LineGroupOrder
 public import Ulthiel.ComplexReflectionGroup.ReflectionRepresentation.TypeOrders
+public import Ulthiel.ComplexReflectionGroup.ReflectionRepresentation.TypeOrdersE
 public import Ulthiel.SymplecticReflectionGroup.Classification.Basic
 public import Ulthiel.SymplecticReflectionGroup.Classification.Complex
 public import Ulthiel.SymplecticReflectionGroup.Classification.Decomposition
