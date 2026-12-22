@@ -84,6 +84,7 @@ public import Ulthiel.ComplexReflectionGroup.InvariantTheory.Jacobian
 public import Ulthiel.ComplexReflectionGroup.InvariantTheory.JacobianDivisibility
 public import Ulthiel.ComplexReflectionGroup.InvariantTheory.JacobianProduct
 public import Ulthiel.ComplexReflectionGroup.InvariantTheory.Steinberg
+public import Ulthiel.ComplexReflectionGroup.InvariantTheory.UnitarySteinberg
 public import Ulthiel.SymplecticReflectionGroup.Classification.Basic
 public import Ulthiel.SymplecticReflectionGroup.Classification.Complex
 public import Ulthiel.SymplecticReflectionGroup.Classification.Decomposition
