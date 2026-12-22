@@ -86,6 +86,9 @@ public import Ulthiel.ComplexReflectionGroup.InvariantTheory.JacobianProduct
 public import Ulthiel.ComplexReflectionGroup.InvariantTheory.Steinberg
 public import Ulthiel.ComplexReflectionGroup.InvariantTheory.UnitarySteinberg
 public import Ulthiel.ComplexReflectionGroup.InvariantTheory.Center
+public import Ulthiel.ComplexReflectionGroup.InvariantTheory.UnitaryDegrees
+public import Ulthiel.ComplexReflectionGroup.ReflectionRepresentation.RankTwoReflections
+public import Ulthiel.ComplexReflectionGroup.ReflectionRepresentation.RankTwoCenters
 public import Ulthiel.SymplecticReflectionGroup.Classification.Basic
 public import Ulthiel.SymplecticReflectionGroup.Classification.Complex
 public import Ulthiel.SymplecticReflectionGroup.Classification.Decomposition
