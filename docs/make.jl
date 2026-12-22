@@ -80,8 +80,7 @@ makedocs(
                 "Primitive groups" => "CohenPrimitive.md",
             ],
         ],
-        "Literature" => ["Overview" => "Literature.md", literature...],
-        "Books" => "Books.md",
+        "Literature" => ["Overview" => "Literature.md", "Books" => "Books.md", literature...],
         "References" => "References.md",
     ],
 )
