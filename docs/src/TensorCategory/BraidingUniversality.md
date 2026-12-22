@@ -34,17 +34,20 @@ TensorCategory.BraidingUniversality.SUnitary
 
 ## The theorem
 
-The theorem has three conditions on a set $\mathcal J$ of simple objects. They concern the spaces $V(S,3)$
-for $S\in\mathcal J$ and their images in $V(T,4)$: a morphism $g\colon T\to S\otimes X$ defines the linear map
-$\iota_g\colon V(S,3)\to V(T,4)$, $f\mapsto(f\otimes\operatorname{id}_X)\circ g$.
+The theorem has three conditions on a set $\mathcal S$ of simple objects. If a simple object $T$ occurs exactly
+once in $S\otimes X$, then $V(S,3)$ is a subspace of $V(T,4)$: for a nonzero $g\colon T\to S\otimes X$, the map
+$\iota_g\colon V(S,3)\to V(T,4)$, $f\mapsto(f\otimes\operatorname{id}_X)\circ g$, is injective, and its image does
+not depend on $g$.
 
-1. (Start) $\dim V(S,3)\ge3$, and $G_{X,3}$ contains every unitary automorphism of $X^{\otimes3}$ which acts
-   with determinant one on $V(S,3)$ and trivially on $V(T,3)$ for all simple objects $T\not\cong S$.
-2. (Connection) There is a morphism $g\colon T\to S\otimes X$ such that $\sigma_3\,\iota_g(V(S,3))$ is not
-   orthogonal to $\iota_g(V(S,3))$, i.e., $\iota_g(f')^\dagger\circ\sigma_3\circ\iota_g(f)\ne0$ for some
-   $f,f'\in V(S,3)$.
-3. (Separation) The representations $V(T,4)$ of $B_4$ are irreducible, and pairwise non-isomorphic for
-   non-isomorphic $T$.
+1. (Start) If $S\in\mathcal S$, then $\dim V(S,3)\ge3$ and $G_{X,3}$ contains $\mathrm{SU}(V(S,3))$, acting
+   trivially on $V(T,3)$ for all simple objects $T\not\cong S$.
+2. (Connection) For every simple object $T$ there is $S\in\mathcal S$ such that $T$ occurs in $S\otimes X$ and
+   the subspace $\sigma_3V(S,3)$ of $V(T,4)$ is not orthogonal to $V(S,3)$.
+3. (Separation) The representations $V(T,4)$ of $B_4$, for $T$ simple, are irreducible and pairwise
+   non-isomorphic for non-isomorphic $T$.
+
+In Lean, (2) says that $\iota_g(f')^\dagger\circ\sigma_3\circ\iota_g(f)\ne0$ for some $g$ and
+$f,f'\in V(S,3)$.
 
 ```lean-decl
 TensorCategory.BraidingUniversality.StartCondition
@@ -54,8 +57,8 @@ TensorCategory.BraidingUniversality.FourStrands
 
 **Theorem.** Let $X$ be a self-dual simple object of $\mathcal C$. Suppose that every simple object occurs in
 $X^{\otimes3}$, and that every simple object occurs at most once in $S\otimes X$ for every simple object $S$.
-Suppose that there is a set $\mathcal J$ of simple objects such that (1) holds for every $S\in\mathcal J$, (2)
-holds for every simple object $T$ and some $S\in\mathcal J$, and (3) holds. Then, for all $n\ge4$,
+Suppose moreover that there is a set $\mathcal S$ of simple objects such that (1), (2) and (3) hold. Then, for all
+$n\ge4$,
 ```math
 \mathrm{SU}_X(n)\subseteq G_{X,n}\quad\text{and}\quad G_{X,n}^\circ=\mathrm{SU}_X(n),
 ```
@@ -97,8 +100,46 @@ The proof follows [thiel2026braiding](@citet).
    $V(T,n)$ are roots of unity of a common order. Hence $G_{X,n}^\circ\subseteq\mathrm{SU}_X(n)$, and equality holds
    since $\mathrm{SU}_X(n)$ is connected.
 
+```lean-decl
+TensorCategory.BraidingUniversality.forall_br_of_forall_br_two
+UnitaryGroup.derivedAlgebra_eq_top
+TensorCategory.BraidingUniversality.BraidTower.derivedAlgebra_eq_top
+UnitaryGroup.SUFam_subset_of_derivedAlgebra_eq_top
+```
+
+```result
+source: thiel2026braiding
+item: Lemma 2.1
+sort: 2.1
+status: formalized
+
+If the braids on four strands span $\operatorname{End}(X^{\otimes4})$, they span $\operatorname{End}(X^{\otimes n})$
+for all $n\ge4$.
+```
+
+```result
+source: thiel2026braiding
+item: Lemma 2.2
+sort: 2.2
+status: formalized
+
+The commutators of the complexified Lie algebra of $G_{X,n}$ generate $\operatorname{End}(X^{\otimes n})$ for
+$n\ge4$.
+```
+
+```result
+source: thiel2026braiding
+item: Lemma 2.3
+sort: 2.3
+status: formalized
+
+A Lie algebra lemma: a Lie algebra containing $\mathfrak{sl}(W)$ whose commutators generate everything contains
+$\mathfrak{sl}(V_j)$.
+```
+
 [thiel2026braiding](@citet) proves Lemma 2.3 with the representation theory of $\mathfrak{sl}$; the formal proof
-uses matrix units instead.
+uses matrix units instead, and so do the formal proofs of Lemma 2.2 and of the step from $n$ to $n+1$, which work
+with matrices in orthonormal bases given by paths.
 
 ## The start on three strands
 
@@ -106,11 +147,13 @@ The next lemma gives a criterion for condition (1) of the theorem in terms of $B
 and $V=V(S,3)$. The group $B_3$ acts on $\operatorname{End}(V)$ by conjugation, and on its subspace
 $\mathfrak{sl}(V)$ of endomorphisms of trace zero.
 
-**Lemma.** Suppose that the image of $B_3$ in $\mathrm{PU}(V)$ is infinite, that $\mathfrak{sl}(V)$ is an
-irreducible representation of $B_3$, and that there is no nonzero $B_3$-equivariant linear map
-$\mathfrak{sl}(V)\to\operatorname{End}(V(T,3))$ for any simple object $T\not\cong S$. Then $G_{X,3}$ contains every
-unitary automorphism of $X^{\otimes3}$ which acts with determinant one on $V$ and trivially on $V(T,3)$ for all
-simple objects $T\not\cong S$. If moreover $\dim V\ge3$, then $S$ satisfies condition (1).
+**Lemma.** Suppose that the image of $B_3$ in $\mathrm{PU}(V)$ is infinite, that the representation
+$\mathfrak{sl}(V)$ of $B_3$ is irreducible, and that it does not occur in $\operatorname{End}(V(T,3))$ for any
+simple object $T\not\cong S$. Then $G_{X,3}$ contains $\mathrm{SU}(V)$, acting trivially on $V(T,3)$ for all simple
+objects $T\not\cong S$.
+
+In Lean, the last hypothesis says that every $B_3$-equivariant linear map
+$\mathfrak{sl}(V)\to\operatorname{End}(V(T,3))$ is zero; this is equivalent since $\mathfrak{sl}(V)$ is irreducible.
 
 ```lean-decl
 TensorCategory.BraidingUniversality.StartHypotheses
@@ -137,8 +180,9 @@ uses matrix units instead.
 The conditions of the theorem can be checked in a braided category without a unitary structure. Let
 $F\colon\mathcal D\to\mathcal C$ be a $\mathbb C$-linear braided monoidal equivalence from a braided fusion category
 $\mathcal D$ over $\mathbb C$ to $\mathcal C$, and let $X$ be an object of $\mathcal D$ such that every simple object
-$T$ occurs at most once in $S\otimes X$ for every simple object $S$. Since the hypotheses of the lemma above and
-condition (2) involve the dagger, they are replaced by conditions (1') and (2') below.
+$T$ occurs at most once in $S\otimes X$ for every simple object $S$. The spaces $V_X(T,n)=\operatorname{Hom}(T,X^{\otimes n})$
+carry representations of $B_n$ as before. Since conditions (1) and (2) and the hypotheses of the lemma above
+involve the dagger, they are replaced by conditions (1') and (2') below.
 
 Condition (2') uses a decomposition of $V(T,4)$ for a simple object $T$. For every simple object $S'$ such that $T$
 occurs in $S'\otimes X$, fix a nonzero $g_{S'}\colon T\to S'\otimes X$. Then
@@ -146,9 +190,13 @@ $f\mapsto(f\otimes\operatorname{id}_X)\circ g_{S'}$ embeds $V(S',3)$ into $V(T,4
 of these images, where $S'$ runs over the simple objects up to isomorphism; this is a decomposition as a
 representation of $B_3$. Let $\pi_S\colon V(T,4)\to V(S,3)$ be the projection along the other summands.
 
-- (1') $\dim V(S,3)\ge3$, and the hypotheses of the lemma above hold, where a braid $h$ acts on
-  $\operatorname{End}(V(S,3))$ by $Z\mapsto hZh^{-1}$ and $\mathrm{PU}$ is replaced by $\mathrm{PGL}$.
-- (2') $T$ occurs in $S\otimes X$, and $\pi_S\sigma_3$ is nonzero on $V(S,3)$.
+- (1') If $S\in\mathcal S$, then $\dim V_X(S,3)\ge3$, the image of $B_3$ in $\mathrm{PGL}(V_X(S,3))$ is
+  infinite, and $\mathfrak{sl}(V_X(S,3))$ is irreducible and does not occur in $\operatorname{End}(V_X(T,3))$ for
+  $T\not\cong S$.
+- (2') For every simple object $T$ there is $S\in\mathcal S$ such that $T$ occurs in $S\otimes X$ and
+  $\pi_S\sigma_3$ is nonzero on $V_X(S,3)$.
+- (3') The representations $V_X(T,4)$ of $B_4$, for $T$ simple, are irreducible and pairwise non-isomorphic for
+  non-isomorphic $T$.
 
 ```lean-decl
 TensorCategory.BraidingUniversality.StartHypothesesNoDagger
@@ -163,9 +211,8 @@ TensorCategory.BraidingUniversality.branchProj
    $V_X(S,n-1)$. The representations $V_X(T,n)$, $\operatorname{End}(V_X(T,n))$ and
    $\mathfrak{sl}(V_X(T,n))$ of $B_n$ are semisimple.
 2. Let $X$ be self-dual and simple, and suppose that every simple object occurs in $X^{\otimes3}$. Let
-   $\mathcal J$ be a set of simple objects such that (1') holds for every $S\in\mathcal J$, (2') holds for every
-   simple object $T$ and some $S\in\mathcal J$, and (3) holds. Then $F(X)$ and $F(\mathcal J)$ satisfy the
-   hypotheses of the theorem.
+   $\mathcal S$ be a set of simple objects of $\mathcal D$ such that (1'), (2') and (3') hold. Then $F(X)$ and $F(\mathcal S)$
+   satisfy the hypotheses of the theorem.
 
 ```lean-decl
 TensorCategory.BraidingUniversality.homTransport_gen
