@@ -12,11 +12,6 @@ $\mathcal C$ such that
 for all objects $X,Y$. If $\mathcal C$ is rigid, a twist is a *ribbon structure* if
 $(\theta_X)^*=\theta_{X^*}$ for all $X$ [EGNO; Definition 8.10.1](@cite).
 
-```lean-decl
-TensorCategory.TwistStructure
-TensorCategory.RibbonStructure
-```
-
 ```result
 source: EGNO
 item: Definition 8.10.1
@@ -24,9 +19,6 @@ status: formalized
 
 Twists and ribbon structures.
 ```
-
-A *pre-modular category* is a fusion category with a braiding and a ribbon structure
-[EGNO; Definition 8.13.1](@cite). In Lean, these are separate assumptions.
 
 ```result
 source: EGNO
@@ -36,12 +28,29 @@ status: formalized
 Pre-modular categories.
 ```
 
+```lean-decl
+TensorCategory.TwistStructure
+TensorCategory.RibbonStructure
+```
+
+A *pre-modular category* is a fusion category with a braiding and a ribbon structure
+[EGNO; Definition 8.13.1](@cite). In Lean, these are separate assumptions.
+
 ## Vafa's theorem
 
 Let $\mathcal C$ be a multifusion category over a field $k$ with a braiding and a ribbon structure.
 Then $\theta_X$ is a scalar for every simple object $X$.
 
 **Theorem** (Vafa). There is $N\ge1$ such that $\theta_X^N=1$ for all simple objects $X$.
+
+```result
+source: EGNO
+item: Corollary 8.18.2 (i)
+status: formalized with changes
+
+Vafa's theorem: the twists of the simple objects are roots of unity. Formalized over an arbitrary
+field without a bound on the order.
+```
 
 ```lean-decl
 TensorCategory.vafa
@@ -51,15 +60,6 @@ TensorCategory.vafa
 
 ```lean-decl
 TensorCategory.exists_braiding_pow
-```
-
-```result
-source: EGNO
-item: Corollary 8.18.2 (i)
-status: formalized with changes
-
-Vafa's theorem: the twists of the simple objects are roots of unity. Formalized over an arbitrary
-field without a bound on the order.
 ```
 
 The theorem is part of [EGNO; Corollary 8.18.2(i)](@citet). There, the ground field is
@@ -79,16 +79,16 @@ where the determinants are those of the operators on the spaces of morphisms fro
 objects this is the formula of Anderson, Moore, and Vafa
 [EGNO; Theorem 8.18.1](@cite).
 
-```lean-decl
-TensorCategory.anderson_moore_vafa
-```
-
 ```result
 source: EGNO
 item: Theorem 8.18.1
 status: formalized
 
 The formula of Anderson, Moore and Vafa.
+```
+
+```lean-decl
+TensorCategory.anderson_moore_vafa
 ```
 
 We apply it to $\operatorname{Hom}(X,(X\otimes X^*)\otimes X)$. The space is nonzero and the left hand side is

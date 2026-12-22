@@ -9,6 +9,15 @@ $\dim(\mathcal C)\neq0$. Then $\mathcal Z(\mathcal C)$ is weak modular. If
 $\mathcal Z(\mathcal C)$ is split, it is modular, and $\mathcal Z(\mathcal C)\boxtimes K$ is modular
 for every algebraically closed field $K\supseteq k$.
 
+```result
+source: mueger2003subfactors2
+item: Theorem 1.2
+status: formalized
+
+The center of a spherical fusion category with $\dim(\mathcal C)\neq0$ over an algebraically closed
+field is modular.
+```
+
 ```lean-decl
 TensorCategory.Center.isWeakModular_center
 TensorCategory.Center.isModular_center
@@ -25,15 +34,6 @@ TensorCategory.Center.isWeakModular_center_of_charZero
 For algebraically closed $k$ this is due to [mueger2003subfactors2; Theorem 1.2](@citet).
 [bruguieres2013center; Theorem 2.1](@citet) prove it for pivotal fusion categories over any
 commutative ring, without a condition on $\dim(\mathcal C)$, with modularity defined by the coend.
-
-```result
-source: mueger2003subfactors2
-item: Theorem 1.2
-status: formalized
-
-The center of a spherical fusion category with $\dim(\mathcal C)\neq0$ over an algebraically closed
-field is modular.
-```
 
 The proof uses neither splitting nor the S-matrix. Let $x$ be in the radical of the trace pairing.
 
@@ -105,11 +105,6 @@ object is *transparent* if it centralizes every object.
 **Theorem.** If the trace pairing of $\mathcal C$ is nondegenerate, every transparent simple object
 is isomorphic to $\mathbf 1$.
 
-```lean-decl
-TensorCategory.IsTransparent
-TensorCategory.iso_unit_of_isTransparent
-```
-
 ```result
 source: EGNO
 item: Definition 8.20.1
@@ -118,12 +113,20 @@ status: formalized
 Objects that centralize each other; transparent objects centralize every object.
 ```
 
+```lean-decl
+TensorCategory.IsTransparent
+```
+
 ```result
 source: EGNO
 item: Theorem 8.20.7
 status: formalized with changes
 
 A nondegenerate braided fusion category has no transparent simple objects other than $\mathbf 1$.
+```
+
+```lean-decl
+TensorCategory.iso_unit_of_isTransparent
 ```
 
 Let $X$ be simple and transparent, and let $d\in k$ be its left dimension. For every endomorphism
@@ -149,13 +152,6 @@ are simple and pairwise non-isomorphic, and every simple object of $\mathcal Z(\
 isomorphic to one of them. This holds in particular for a modular category with
 $\dim(\mathcal C)\neq0$, and in characteristic zero for every modular category.
 
-```lean-decl
-TensorCategory.ModularCenter.obj
-TensorCategory.ModularCenter.center_simples
-TensorCategory.ModularCenter.center_simples_of_isModular
-TensorCategory.ModularCenter.center_simples_of_charZero
-```
-
 ```result
 source: EGNO
 item: Proposition 8.20.12
@@ -163,6 +159,13 @@ status: formalized with changes
 
 The functor $\mathcal C\boxtimes\mathcal C^{\mathrm{rev}}\to\mathcal Z(\mathcal C)$ of a nondegenerate
 category is bijective on simple objects.
+```
+
+```lean-decl
+TensorCategory.ModularCenter.obj
+TensorCategory.ModularCenter.center_simples
+TensorCategory.ModularCenter.center_simples_of_isModular
+TensorCategory.ModularCenter.center_simples_of_charZero
 ```
 
 We check the conditions of the certificate in [The center](Center.md).

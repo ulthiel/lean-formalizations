@@ -32,24 +32,16 @@ $\dim(\mathcal C)\neq0$.
 2. $\mathcal Z(\mathcal C)$ is semisimple, its morphism spaces are finite-dimensional, and its
    unit object is simple [bruguieres2013center; Corollary 2.3](@cite).
 
-```lean-decl
-TensorCategory.Center.globalDim
-TensorCategory.Center.average
-TensorCategory.Center.average_comm
-TensorCategory.Center.average_id
-TensorCategory.Center.average_comp_left
-TensorCategory.Center.average_eq_self
-TensorCategory.Center.isSemisimple_center
-TensorCategory.Center.finiteDimensional_hom
-TensorCategory.Center.simple_unit_center
-```
-
 ```result
 source: EGNO
 item: Definition 7.21.3
 status: formalized
 
 The dimension $\dim(\mathcal C)=\sum_i\dim(X_i)\dim(X_i^*)$ of a pivotal fusion category.
+```
+
+```lean-decl
+TensorCategory.Center.globalDim
 ```
 
 ```result
@@ -60,6 +52,14 @@ status: formalized with correction
 The averaging operator onto $\operatorname{Hom}_{\mathcal Z(\mathcal C)}(X,Y)$.
 ```
 
+```lean-decl
+TensorCategory.Center.average
+TensorCategory.Center.average_comm
+TensorCategory.Center.average_id
+TensorCategory.Center.average_comp_left
+TensorCategory.Center.average_eq_self
+```
+
 ```result
 source: bruguieres2013center
 item: Corollary 2.3
@@ -67,6 +67,12 @@ status: formalized
 
 The center of a pivotal fusion category with $\dim(\mathcal C)\neq0$ is semisimple, with
 finite-dimensional morphism spaces and simple unit object.
+```
+
+```lean-decl
+TensorCategory.Center.isSemisimple_center
+TensorCategory.Center.finiteDimensional_hom
+TensorCategory.Center.simple_unit_center
 ```
 
 The second statement follows from the first: a monomorphism $\iota$ in
@@ -111,15 +117,6 @@ simple object $X$ and every embedding into $\mathbb C$ of the algebraic numbers 
 of $\dim(X)\dim(X^*)$ is a positive real number. Hence the results of this section hold for every
 pivotal fusion category in characteristic zero.
 
-```lean-decl
-TensorCategory.fusionMatrix
-TensorCategory.fusionMatrix_eigen
-TensorCategory.fusionMatrix_dual
-TensorCategory.squaredNorm_pos
-TensorCategory.globalDim_ne_zero
-TensorCategory.isWeakFusion_center_of_charZero
-```
-
 ```result
 source: EGNO
 item: Theorem 7.21.12
@@ -135,6 +132,15 @@ item: Section 2.5
 status: formalized
 
 $\dim(\mathcal C)\neq0$ in characteristic zero.
+```
+
+```lean-decl
+TensorCategory.fusionMatrix
+TensorCategory.fusionMatrix_eigen
+TensorCategory.fusionMatrix_dual
+TensorCategory.squaredNorm_pos
+TensorCategory.globalDim_ne_zero
+TensorCategory.isWeakFusion_center_of_charZero
 ```
 
 Let $N_X$ be the matrix of multiplicities of $X_l$ in $X\otimes X_j$ and $d$ the vector of the

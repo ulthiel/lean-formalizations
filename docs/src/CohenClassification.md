@@ -29,9 +29,6 @@ so the classification concerns these.
 
 ```lean-decl
 QuaternionicStructure
-SymplecticReflectionGroup.IsSymplecticReflection
-SymplecticReflectionGroup.IsSymplecticReflectionGroup
-SymplecticReflectionGroup.IsSymplecticallyIrreducible
 ```
 
 ```result
@@ -40,6 +37,15 @@ item: Definition 1.5
 status: formalized
 
 Quaternionic reflections and quaternionic reflection groups.
+```
+
+```lean-decl
+SymplecticReflectionGroup.IsSymplecticReflection
+SymplecticReflectionGroup.IsSymplecticReflectionGroup
+```
+
+```lean-decl
+SymplecticReflectionGroup.IsSymplecticallyIrreducible
 ```
 
 ## The classification theorem
@@ -134,15 +140,6 @@ SymplecticReflectionGroup.model_eight_eq_closure
 SymplecticReflectionGroup.model_ten_eq_closure
 ```
 
-```result
-source: cohen1980finite
-item: Theorem 4.2
-status: formalized with changes
-sort: 11
-
-Groups with primitive complexification: thirteen groups, existing, primitive and pairwise non-conjugate; given by own models, compared with Table II.
-```
-
 ## Overview of the proof
 
 ![Structure of the proof](assets/cohen-proof.svg)
@@ -181,20 +178,16 @@ about 8,800 model calls with about 15 million output tokens.
 proof; the proof of [lehrer2009unitary](@cite), Theorem 1.27, carries over to root planes.
 Proposition 1.4 is proved for any set of unitary maps preserving a symplectic form.
 
-```lean-decl
-SymplecticReflectionGroup.exists_of_isAlt
-SymplecticReflectionGroup.decomposition
-SymplecticReflectionGroup.isIrreducible_iff
-SymplecticReflectionGroup.extendGroup
-SymplecticReflectionGroup.rankOne_classification
-```
-
 ```result
 source: cohen1980finite
 item: Proposition 1.4, (ii) ⇔ (iii)
 status: formalized
 
 Finite groups preserving a symplectic form are conjugate into the unitary symplectic group.
+```
+
+```lean-decl
+SymplecticReflectionGroup.exists_of_isAlt
 ```
 
 ```result
@@ -205,6 +198,10 @@ status: formalized
 Decomposition of a symplectic reflection group into symplectically irreducible ones.
 ```
 
+```lean-decl
+SymplecticReflectionGroup.decomposition
+```
+
 ```result
 source: cohen1980finite
 item: Proposition 1.2 (i)
@@ -213,12 +210,25 @@ status: formalized
 A symplectically irreducible proper group acts irreducibly on the complexification.
 ```
 
+```lean-decl
+SymplecticReflectionGroup.isIrreducible_iff
+```
+
+```lean-decl
+SymplecticReflectionGroup.extendGroup
+```
+
 ```result
 source: cohen1980finite
 item: Example 1.1
 status: formalized
 
 Finite subgroups of the quaternions up to conjugacy: C_m, D_m, T, O, I.
+```
+
+```lean-decl
+SymplecticReflectionGroup.rankOne_classification
+SymplecticReflectionGroup.cohen_finite_subgroup
 ```
 
 **Imprimitive groups.** For $n\ge3$, Cohen's proof that $K$ is unique fails when $|H|$ is odd;
@@ -242,6 +252,14 @@ satisfying them; replacing $r$ by $n-r$ exchanges $a$ and $b$. The rows of Table
 $K=T,O,I$ are the groups of the list with these $K$. For example, the group $G(D_{12},1,\psi_7)$
 of the row $G(D_m,1,\psi_r)$, $r\ne1$, is $G_{12}(3,4,24)$.
 
+```result
+source: taylor2025systems
+item: Definition 4.13, Theorem 4.14
+status: formalized with changes
+
+The groups $G(D_m,C_\ell,\psi_r)$ under the conditions of Theorem 4.14 are Waldron's groups $G_m(a,b,n)$ of the list, and conversely.
+```
+
 ```lean-decl
 SymplecticReflectionGroup.taylorPairs
 SymplecticReflectionGroup.mem_taylorPairs_iff
@@ -252,27 +270,17 @@ SymplecticReflectionGroup.taylorPairs_twelve
 ```
 
 ```result
-source: taylor2025systems
-item: Definition 4.13, Theorem 4.14
-status: formalized with changes
-
-The groups $G(D_m,C_\ell,\psi_r)$ under the conditions of Theorem 4.14 are Waldron's groups $G_m(a,b,n)$ of the list, and conversely.
-```
-
-```lean-decl
-SymplecticReflectionGroup.eq_monomialGroup
-SymplecticReflectionGroup.conj_of_monomialGroup_conj
-SymplecticReflectionGroup.eq_cohenGroup
-SymplecticReflectionGroup.conj_pairGroup_cases
-SymplecticReflectionGroup.cohen_rankTwo
-```
-
-```result
 source: cohen1980finite
 item: 2.8
 status: formalized
 
 The groups G_n(K, H) are irreducible imprimitive symplectic reflection groups of order |H| |K|^(n-1) n!.
+```
+
+```lean-decl
+SymplecticReflectionGroup.monomialGroup
+SymplecticReflectionGroup.isSymplecticReflectionGroup_monomialGroup
+SymplecticReflectionGroup.card_monomialGroup
 ```
 
 ```result
@@ -283,12 +291,21 @@ status: formalized
 Imprimitive groups of rank at least three are G_n(K, H), with K and H unique up to conjugacy.
 ```
 
+```lean-decl
+SymplecticReflectionGroup.eq_monomialGroup
+SymplecticReflectionGroup.conj_of_monomialGroup_conj
+```
+
 ```result
 source: cohen1980finite
 item: Theorem 2.2
 status: formalized
 
 Imprimitive groups of rank two are G(K, H, α) with L_α generating K.
+```
+
+```lean-decl
+SymplecticReflectionGroup.eq_cohenGroup
 ```
 
 ```result
@@ -299,12 +316,24 @@ status: formalized
 G(K, H, α) has order 2|K||H| and is an irreducible reflection group if L_α generates K and K ≠ C₁, C₂.
 ```
 
+```lean-decl
+SymplecticReflectionGroup.card_cohenGroup
+SymplecticReflectionGroup.isSymplecticReflectionGroup_cohenGroup
+SymplecticReflectionGroup.isSymplecticallyIrreducible_cohenGroup
+```
+
 ```result
 source: cohen1980finite
 item: Lemma 2.4
 status: formalized with changes
 
 Conjugations (i), (ii); (iii) in the corrected form that K and K' are conjugate or H ⊆ {±1}.
+```
+
+```lean-decl
+SymplecticReflectionGroup.exists_conj_cohenGroup
+SymplecticReflectionGroup.exists_conj_cohenGroup_twist
+SymplecticReflectionGroup.conj_pairGroup_cases
 ```
 
 ```result
@@ -315,12 +344,21 @@ status: formalized with changes
 For abelian K/H, α is the inversion; for cyclic K the group is complex (identification with G(mr, r, 2) not formalized).
 ```
 
+```lean-decl
+SymplecticReflectionGroup.eq_inv_of_comm
+SymplecticReflectionGroup.isComplex_cohenGroup_cyclicQ
+```
+
 ```result
 source: cohen1980finite
 item: Theorem 2.6, Table I
 status: formalized with correction
 
 Rows for K = T only: four groups up to conjugacy, one of them complex.
+```
+
+```lean-decl
+SymplecticReflectionGroup.classification_cohenT
 ```
 
 ```result
@@ -332,6 +370,10 @@ sort: 2
 Rows for K = O: six groups, one complex and one conjugate to G(T, C₂, c_{o₀}).
 ```
 
+```lean-decl
+SymplecticReflectionGroup.classification_cohenO
+```
+
 ```result
 source: cohen1980finite
 item: Theorem 2.6, Table I
@@ -339,6 +381,10 @@ status: formalized with correction
 sort: 3
 
 Rows for K = I: four proper groups and one complex group.
+```
+
+```lean-decl
+SymplecticReflectionGroup.classification_cohenI
 ```
 
 ```result
@@ -351,12 +397,15 @@ Rows for K = D_m: one complex group, and the groups G_n(a, b, ab), ab odd, 1 < a
 ```
 
 ```result
-source: cohen1980finite
-item: Theorem 2.6, Table I
-status: formalized with correction
-sort: 5
+source: waldron2025elementary
+item: Theorems 5.1, 5.2
+status: formalized with changes
 
-Imprimitive irreducible groups of rank two are complex or conjugate to exactly one group of the corrected list.
+The groups with K = D_n are the G_n(a, b, r) and G(D_n, D_n), G(D_n, D_{n/2}); with r the exponent of the generator of H.
+```
+
+```lean-decl
+SymplecticReflectionGroup.classification_cohenD
 ```
 
 ```result
@@ -367,20 +416,21 @@ status: formalized
 The groups for the reflection systems L(a,b) and L(b,a) are conjugate.
 ```
 
-```result
-source: waldron2025elementary
-item: Theorems 5.1, 5.2
-status: formalized with changes
-
-The groups with K = D_n are the G_n(a, b, r) and G(D_n, D_n), G(D_n, D_{n/2}); with r the exponent of the generator of H.
+```lean-decl
+SymplecticReflectionGroup.map_dicPairs
 ```
 
 ```result
-source: waldron2025elementary
-item: Theorem 5.3
-status: formalized with changes
+source: cohen1980finite
+item: Theorem 2.6, Table I
+status: formalized with correction
+sort: 5
 
-G_n(1, n, n) and G_{2n}(2, n, 4n), n odd, are conjugate, not only isomorphic; all other groups G_n(a, b, r) of the list are pairwise non-conjugate (non-isomorphism is not formalized).
+Imprimitive irreducible groups of rank two are complex or conjugate to exactly one group of the corrected list.
+```
+
+```lean-decl
+SymplecticReflectionGroup.cohen_rankTwo
 ```
 
 **Groups $E(H)$.** Cohen's proof of Theorem 3.6 has a gap. It is replaced by a block argument:
@@ -389,21 +439,6 @@ of imprimitivity, and its classes are blocks. The groups $H$ of Lemma 3.3 are de
 coordinates by the determinant condition above, and $E(H)$ is imprimitive exactly for
 $H=G_{12},G_{13},G_{22}$.
 
-```lean-decl
-SymplecticReflectionGroup.cohenH
-SymplecticReflectionGroup.cohenE
-SymplecticReflectionGroup.classification_complexImprimitive
-```
-
-```result
-source: cohen1980finite
-item: Theorem 3.6
-status: formalized
-sort: 6
-
-A primitive proper group with imprimitive complexification has rank 2 and is a group E(H) of Lemma 3.3.
-```
-
 ```result
 source: cohen1980finite
 item: Lemma 3.3
@@ -411,6 +446,12 @@ status: formalized with changes
 sort: 7
 
 Coordinate-free form of G = E(H) and of the list of H: H = {x ∈ HS : det(x)^(m/2) = ε(x)} with Cohen's conditions on m.
+```
+
+```lean-decl
+SymplecticReflectionGroup.cohenH
+SymplecticReflectionGroup.exists_eq_cohenH
+SymplecticReflectionGroup.exists_eq_cohenE
 ```
 
 ```result
@@ -424,18 +465,37 @@ The groups E(H) are primitive symplectic reflection groups, except for H = G₁�
 
 ```result
 source: waldron2026imprimitive
+item: Lemma 2.4
+status: formalized
+
+E(H) is imprimitive exactly for H = G₁₂, G₁₃, G₂₂ among the groups of Lemma 3.3.
+```
+
+```lean-decl
+SymplecticReflectionGroup.cohenE
+SymplecticReflectionGroup.IsCohenSwap.cohenE_cohenH
+SymplecticReflectionGroup.exists_det_sq_ne_one
+```
+
+```result
+source: cohen1980finite
+item: Theorem 3.6
+status: formalized
+sort: 6
+
+A primitive proper group with imprimitive complexification has rank 2 and is a group E(H) of Lemma 3.3.
+```
+
+```result
+source: waldron2026imprimitive
 item: Theorem 2.1
 status: formalized with changes
 
 Classification of the primitive groups with imprimitive complexification, in coordinate-free form.
 ```
 
-```result
-source: waldron2026imprimitive
-item: Lemma 2.4
-status: formalized
-
-E(H) is imprimitive exactly for H = G₁₂, G₁₃, G₂₂ among the groups of Lemma 3.3.
+```lean-decl
+SymplecticReflectionGroup.classification_complexImprimitive
 ```
 
 ```result
@@ -444,6 +504,10 @@ item: Lemma 2.1 (ii)
 status: formalized with changes
 
 Reflections interchanging W and JW have order 2 and are scalar multiples of each other on W (coordinate-free).
+```
+
+```lean-decl
+SymplecticReflectionGroup.exists_apply_eq_smul_apply
 ```
 
 **Groups primitive over $\mathbb C$.** Cohen reads these groups off the classifications of
@@ -457,15 +521,6 @@ line system in $\mathbb R^5$. The Shephard–Todd classification itself is used 
 groups. The groups are given by own models; the reflections in the root lines printed in Table II
 generate these models in explicit frames.
 
-```lean-decl
-SymplecticReflectionGroup.orderOf_isSymplecticReflection_eq_two
-SymplecticReflectionGroup.OrderThree.IsQFrame.axes_and_orders
-SymplecticReflectionGroup.classification_high
-SymplecticReflectionGroup.OrderThree.roots_eq_o1_or_o2
-SymplecticReflectionGroup.reflClosure_cohenR
-SymplecticReflectionGroup.OrderThree.reflClosure_cohenO3
-```
-
 ```result
 source: cohen1980finite
 item: Proposition 4.1
@@ -475,12 +530,38 @@ sort: 10
 Groups with primitive complexification: n ≤ 5, and reflections of order at least 3 only for n = 2; the descriptions (O)–(U) of the groups are not formalized.
 ```
 
+```lean-decl
+SymplecticReflectionGroup.orderOf_isSymplecticReflection_eq_two
+SymplecticReflectionGroup.finrank_le_ten
+SymplecticReflectionGroup.OrderThree.IsQFrame.axes_and_orders
+```
+
+```result
+source: cohen1980finite
+item: Theorem 4.2
+status: formalized with changes
+sort: 11
+
+Groups with primitive complexification: thirteen groups, existing, primitive and pairwise non-conjugate; given by own models, compared with Table II.
+```
+
+```lean-decl
+SymplecticReflectionGroup.classification_primitive
+SymplecticReflectionGroup.classification_high
+SymplecticReflectionGroup.CohenPrimType.eq_of_conj
+```
+
 ```result
 source: cohen1980finite
 item: Corollary 1.8 (ii), (iii)
 status: formalized
 
 The groups K_a are invariant under the group and conjugated by scalars.
+```
+
+```lean-decl
+SymplecticReflectionGroup.unitStab_map
+SymplecticReflectionGroup.unitStab_qsmul
 ```
 
 ```result
@@ -492,6 +573,10 @@ sort: 8
 Root lines of O₁: in a suitable frame the roots of the reflections of order 3 of O₁ are 𝒪₁; the corrected list has 10 lines, and H_a, K_a are conjugate to C₃, D₃ for every root.
 ```
 
+```lean-decl
+SymplecticReflectionGroup.Witting.ccrd_image_o1
+```
+
 ```result
 source: cohen1980finite
 item: Table II (O₂)
@@ -499,6 +584,11 @@ status: formalized
 sort: 9
 
 Root lines of O₂: in the same frame the roots of O₂ are 𝒪₂, which has 20 lines; in rank 2 the roots of reflections of order 3 form 𝒪₁ or 𝒪₂; H_a, K_a are conjugate to C₃, D₃ for every root.
+```
+
+```lean-decl
+SymplecticReflectionGroup.Witting.ccrd_image_o2
+SymplecticReflectionGroup.OrderThree.roots_eq_o1_or_o2
 ```
 
 ```result
@@ -510,6 +600,10 @@ sort: 9.1
 Root lines of Q: in a suitable frame their reflections generate the group of the coordinate system Q, there are 63 lines, H = C₂ and K = D₃.
 ```
 
+```lean-decl
+SymplecticReflectionGroup.reflClosure_cohenQ
+```
+
 ```result
 source: cohen1980finite
 item: Table II (S₂)
@@ -517,6 +611,10 @@ status: formalized with changes
 sort: 9.2
 
 Root lines of S₂: they are the lines of the coordinate system S₂, whose group they generate, there are 72 lines, H = C₂ and K = T.
+```
+
+```lean-decl
+SymplecticReflectionGroup.reflClosure_cohenS2
 ```
 
 ```result
@@ -528,6 +626,10 @@ sort: 9.3
 Root lines of S₃: they are the lines of the coordinate system S₃, whose group they generate, there are 180 lines, H = C₂ and K = T.
 ```
 
+```lean-decl
+SymplecticReflectionGroup.reflClosure_cohenS3
+```
+
 ```result
 source: cohen1980finite
 item: Table II (S₁)
@@ -535,6 +637,10 @@ status: formalized with changes
 sort: 9.4
 
 Root lines of S₁: in a suitable frame their reflections generate the group of the coordinate system S₁, there are 36 lines, H = C₂ and K = T.
+```
+
+```lean-decl
+SymplecticReflectionGroup.reflClosure_cohenS1
 ```
 
 ```result
@@ -546,6 +652,10 @@ sort: 9.5
 Root lines of U: in a suitable frame their reflections generate the group of the coordinate system U, there are 165 lines, H = C₂ and K = T.
 ```
 
+```lean-decl
+SymplecticReflectionGroup.reflClosure_cohenU
+```
+
 ```result
 source: cohen1980finite
 item: Table II (R)
@@ -553,6 +663,10 @@ status: formalized with changes
 sort: 9.6
 
 Root lines of R: in a suitable frame their reflections generate the group of the coordinate system R, there are 315 lines, H = C₂ and K = I.
+```
+
+```lean-decl
+SymplecticReflectionGroup.reflClosure_cohenR
 ```
 
 ```result
@@ -564,6 +678,10 @@ sort: 9.7
 Root lines of T (with n = 4): in a suitable frame their reflections generate the group of the coordinate system T, there are 180 lines, H = C₂ and K = I.
 ```
 
+```lean-decl
+SymplecticReflectionGroup.reflClosure_cohenT
+```
+
 ```result
 source: cohen1980finite
 item: Table II (P₁)
@@ -571,6 +689,10 @@ status: formalized
 sort: 9.71
 
 Root system P₁ with H = ⟨j⟩, K = D₂: in every quaternionic frame its reflections generate P(πD₅π⁻¹), it has 10 lines, and H_a, K_a are conjugate to ⟨j⟩, D₂ for every root.
+```
+
+```lean-decl
+SymplecticReflectionGroup.OrderThree.reflClosure_cohenP1
 ```
 
 ```result
@@ -582,6 +704,10 @@ sort: 9.72
 Root system P₂ with H = D₂, K = T: in every quaternionic frame its reflections generate P(A₅), it has 10 lines, and H_a, K_a are conjugate to D₂, T for every root.
 ```
 
+```lean-decl
+SymplecticReflectionGroup.OrderThree.reflClosure_cohenP2
+```
+
 ```result
 source: cohen1980finite
 item: Table II (P₃)
@@ -591,6 +717,10 @@ sort: 9.73
 Root system P₃ with H = C₂, K = O: in every quaternionic frame its reflections generate P(S₅), it has 40 lines, H_a = C₂, and K_a is conjugate to O for every root.
 ```
 
+```lean-decl
+SymplecticReflectionGroup.OrderThree.reflClosure_cohenP3
+```
+
 ```result
 source: cohen1980finite
 item: Table II (O₃)
@@ -598,6 +728,10 @@ status: formalized with correction
 sort: 9.74
 
 Root system O₃ with H = C₂, K = T and γᵐ in the second family: in every quaternionic frame its reflections generate O₃, it has 30 lines, H_a = C₂, and K_a is conjugate to T for every root.
+```
+
+```lean-decl
+SymplecticReflectionGroup.OrderThree.reflClosure_cohenO3
 ```
 
 **The list.** Cohen claims pairwise non-conjugacy for his Table I ([cohen1980finite](@cite),
@@ -610,8 +744,17 @@ complex groups $G(m,p,n)_{\mathbb H}$ and the groups of rank one are monomial gr
 families of conjugate pairs in rank $2$, such as $G_n(1,n,n)$ and $G_{2n}(2,n,4n)$ for odd $n$
 [taylor2025systems](@cite), Theorem 7.7, one group is kept; this is the reason for the last condition in item 2.
 
+```result
+source: waldron2025elementary
+item: Theorem 5.3
+status: formalized with changes
+
+G_n(1, n, n) and G_{2n}(2, n, 4n), n odd, are conjugate, not only isomorphic; all other groups G_n(a, b, r) of the list are pairwise non-conjugate (non-isomorphism is not formalized).
+```
+
 ```lean-decl
 SymplecticReflectionGroup.cohen_classification
+SymplecticReflectionGroup.conj_dicPairs_odd
 ```
 
 ## Corrections

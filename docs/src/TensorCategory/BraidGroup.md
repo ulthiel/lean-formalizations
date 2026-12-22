@@ -49,19 +49,19 @@ A product $\sigma_{i_1}\cdots\sigma_{i_k}$ acts by $\gamma_{i_1}\circ\cdots\circ
 object $T$, the group $B_n$ therefore acts on $\operatorname{Hom}(T,P_n)$ by postcomposition. If
 $\mathcal C$ is linear over a commutative ring $k$, this is a representation of $B_n$ over $k$.
 
-```lean-decl
-TensorCategory.tensorPow
-TensorCategory.braidGenerator
-TensorCategory.braidAction
-TensorCategory.braidRepresentation
-```
-
 ```result
 source: EGNO
 item: Remark 8.2.5
 status: formalized
 
 The action of the braid group on tensor powers, for non-strict categories with left-bracketed tensor powers.
+```
+
+```lean-decl
+TensorCategory.tensorPow
+TensorCategory.braidGenerator
+TensorCategory.braidAction
+TensorCategory.braidRepresentation
 ```
 
 ## The full twist

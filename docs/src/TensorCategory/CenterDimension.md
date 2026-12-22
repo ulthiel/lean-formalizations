@@ -48,26 +48,18 @@ $X_i$ and finite-dimensional morphism spaces, for instance a weak fusion categor
 3. Let $\mathcal C$ be a spherical fusion category over a perfect field with $\dim(\mathcal C)\neq0$.
    Then $\dim(\mathcal Z(\mathcal C))=\dim(\mathcal C)^2$ [bruguieres2013center; Theorem 2.1](@cite).
 
-```lean-decl
-TensorCategory.dualTensor
-TensorCategory.coendDim
-TensorCategory.coendDim_eq
-TensorCategory.Weak.isColimitCowedge
-TensorCategory.Weak.hasCoend
-TensorCategory.Split.isColimitCowedge
-TensorCategory.Split.coendDim_eq_globalDim
-TensorCategory.ScalarExt.isColimitCowedgeK
-TensorCategory.ScalarExt.coendDim_scalarExt
-TensorCategory.globalDim_eq_of_equivalence
-TensorCategory.coendDim_center
-```
-
 ```result
 source: bruguieres2013center
 item: Sections 3C and 3D
 status: formalized
 
 The coend of a rigid category and the dimension of a pivotal category with a coend.
+```
+
+```lean-decl
+TensorCategory.dualTensor
+TensorCategory.coendDim
+TensorCategory.coendDim_eq
 ```
 
 ```result
@@ -77,6 +69,20 @@ status: formalized
 
 The coend of a fusion category and of a weak fusion category, and the dimension defined by the
 coend.
+```
+
+```lean-decl
+TensorCategory.Weak.isColimitCowedge
+TensorCategory.Weak.hasCoend
+TensorCategory.Split.isColimitCowedge
+TensorCategory.Split.coendDim_eq_globalDim
+```
+
+```lean-decl
+TensorCategory.ScalarExt.isColimitCowedgeK
+TensorCategory.ScalarExt.coendDim_scalarExt
+TensorCategory.globalDim_eq_of_equivalence
+TensorCategory.coendDim_center
 ```
 
 The structure morphism at an object $X$ is $\sum_{i,a}(v_a^*\otimes u_a)$ followed by the projection

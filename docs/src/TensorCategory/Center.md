@@ -14,12 +14,29 @@ a_{Y,Z,X}\circ\gamma_{Y\otimes Z}\circ a_{X,Y,Z}
 ```
 for all $Y$ and $Z$ [maurer2024computing; (1.3)](@cite).
 
+```result
+source: EGNO
+item: Definition 7.13.1
+status: formalized
+
+The Drinfeld center $\mathcal Z(\mathcal C)$. Our half-braidings are the inverses of those of EGNO.
+```
+
 ```lean-decl
 TensorCategory.Center.halfBraiding_hexagon
 ```
 
 The objects of $\mathcal Z(\mathcal C)$ are the pairs $(X,\gamma)$. The braiding of
 $(X,\gamma)$ and $(Y,\delta)$ is $\gamma_Y$.
+
+```result
+source: EGNO
+item: Proposition 8.5.1
+status: formalized
+
+The braiding of $\mathcal Z(\mathcal C)$. Under the identification of the half-braidings it is the
+reverse of ours.
+```
 
 ```lean-decl
 TensorCategory.Center.braiding_hom_f
@@ -32,23 +49,6 @@ TensorCategory.Center.braiding_hom_f
     of ours. Our convention is the one of TensorCategories.jl and of
     [maurer2024computing](@citet).
 
-```result
-source: EGNO
-item: Definition 7.13.1
-status: formalized
-
-The Drinfeld center $\mathcal Z(\mathcal C)$. Our half-braidings are the inverses of those of EGNO.
-```
-
-```result
-source: EGNO
-item: Proposition 8.5.1
-status: formalized
-
-The braiding of $\mathcal Z(\mathcal C)$. Under the identification of the half-braidings it is the
-reverse of ours.
-```
-
 ## Linear and abelian structure
 
 Let $\mathcal C$ be a $k$-linear abelian monoidal category in which every object has a left and
@@ -58,6 +58,23 @@ a right dual and $\otimes$ is $k$-bilinear on morphisms.
 $k$-bilinear tensor product. The forgetful functor $\mathcal Z(\mathcal C)\to\mathcal C$ is
 $k$-linear, faithful and exact [bruguieres2013center; Section 1J](@cite).
 
+```result
+source: bruguieres2013center
+item: Section 1J
+status: formalized
+
+$\mathcal Z(\mathcal C)$ is a $k$-linear abelian monoidal category, the forgetful functor is
+$k$-linear, faithful and exact, and it preserves traces and dimensions.
+```
+
+```result
+source: EGNO
+item: Exercise 7.13.7
+status: formalized
+
+The center of an indecomposable multitensor category is abelian.
+```
+
 ```lean-decl
 TensorCategory.Center.linear
 TensorCategory.Center.monoidalLinear
@@ -66,15 +83,6 @@ TensorCategory.Center.faithful_forget
 TensorCategory.Center.linear_forget
 TensorCategory.Center.preservesFiniteLimits_forget
 TensorCategory.Center.preservesFiniteColimits_forget
-```
-
-```result
-source: bruguieres2013center
-item: Section 1J
-status: formalized
-
-$\mathcal Z(\mathcal C)$ is a $k$-linear abelian monoidal category, the forgetful functor is
-$k$-linear, faithful and exact, and it preserves traces and dimensions.
 ```
 
 Sums and scalar multiples of morphisms are formed in $\mathcal C$. Let
@@ -103,14 +111,6 @@ TensorCategory.Center.biprodObj
     multitensor category is abelian. We need neither finiteness nor
     $\operatorname{End}(\mathbf 1)=k$.
 
-```result
-source: EGNO
-item: Exercise 7.13.7
-status: formalized
-
-The center of an indecomposable multitensor category is abelian.
-```
-
 ## Duals
 
 Let $\mathcal C$ be a monoidal category in which every object has a left and a right dual, and
@@ -130,18 +130,18 @@ are treated in the same way.
 **Theorem.** $\mathcal Z(\mathcal C)$ is rigid, and the forgetful functor maps the duals of
 $\mathcal Z(\mathcal C)$ to those of $\mathcal C$.
 
-```lean-decl
-TensorCategory.Center.dualHalfBraiding
-TensorCategory.Center.leftHalfBraiding
-TensorCategory.Center.rigidCategory
-```
-
 ```result
 source: EGNO
 item: Section 7.13
 status: formalized
 
 $\mathcal Z(\mathcal C)$ is rigid.
+```
+
+```lean-decl
+TensorCategory.Center.dualHalfBraiding
+TensorCategory.Center.leftHalfBraiding
+TensorCategory.Center.rigidCategory
 ```
 
 !!! note "Comparison with the literature"
@@ -163,21 +163,24 @@ $\mathcal Z(\mathcal C)$ [EGNO; Exercise 7.13.6](@cite). The forgetful functor p
 and dimensions [bruguieres2013center; Section 1J](@cite). In particular,
 $\mathcal Z(\mathcal C)$ is spherical if $\mathcal C$ is.
 
-```lean-decl
-TensorCategory.Center.pivot_comm
-TensorCategory.Center.pivotalCategory
-TensorCategory.Center.leftTrace_f
-TensorCategory.Center.rightTrace_f
-TensorCategory.Center.leftDim_f
-TensorCategory.Center.isSpherical
-```
-
 ```result
 source: EGNO
 item: Exercise 7.13.6
 status: formalized
 
 A pivotal structure on $\mathcal C$ gives a pivotal structure on $\mathcal Z(\mathcal C)$.
+```
+
+```lean-decl
+TensorCategory.Center.pivot_comm
+TensorCategory.Center.pivotalCategory
+```
+
+```lean-decl
+TensorCategory.Center.leftTrace_f
+TensorCategory.Center.rightTrace_f
+TensorCategory.Center.leftDim_f
+TensorCategory.Center.isSpherical
 ```
 
 For the proof, apply the formula $\gamma^*_{U^*}=(\gamma_U)^*$ twice: the half-braiding of

@@ -12,6 +12,14 @@ A *left dual* of an object $X$ is an object $X^*$ together with morphisms
 the *evaluation* and the *coevaluation*, such that the triangle identities below
 hold [EGNO; Definition 2.10.1](@cite).
 
+```result
+source: EGNO
+item: Definition 2.10.1
+status: formalized
+
+Left duals.
+```
+
 ```lean-decl
 TensorCategory.leftDual
 TensorCategory.ev
@@ -35,14 +43,6 @@ TensorCategory.coev_ev
 TensorCategory.ev_coev
 ```
 
-```result
-source: EGNO
-item: Definition 2.10.1
-status: formalized
-
-Left duals.
-```
-
 ## Right duals
 
 A *right dual* of $X$ is an object ${}^*X$ together with morphisms
@@ -52,18 +52,26 @@ X\otimes{}^*X\longrightarrow\mathbf 1,\qquad
 ```
 satisfying the analogous identities [EGNO; Definition 2.10.2](@cite).
 
-```lean-decl
-TensorCategory.rightDual
-TensorCategory.rightEv
-TensorCategory.rightCoev
-```
-
 ```result
 source: EGNO
 item: Definition 2.10.2
 status: formalized
 
 Right duals.
+```
+
+```result
+source: EGNO
+item: Definition 2.10.11
+status: formalized
+
+Rigid monoidal categories.
+```
+
+```lean-decl
+TensorCategory.rightDual
+TensorCategory.rightEv
+TensorCategory.rightCoev
 ```
 
 The names refer to the position of the dual in the evaluation: in $X^*\otimes X\to\mathbf 1$ the
@@ -73,14 +81,6 @@ right. The star is placed on the opposite side, the one facing $X$ in the evalua
 A monoidal category is *rigid* if every object has a left and a right dual
 [EGNO; Definition 2.10.11](@cite). In Lean, duals are chosen. This is no restriction,
 since duals are unique up to unique isomorphism.
-
-```result
-source: EGNO
-item: Definition 2.10.11
-status: formalized
-
-Rigid monoidal categories.
-```
 
 !!! warning "Difference to Mathlib"
     Mathlib calls $X^*$ the right dual of $X$, and it calls ${}^*X$ the left dual. The

@@ -24,15 +24,6 @@ simple subobject up to isomorphism.
 In both cases the output is a list of pairwise non-isomorphic simple objects of
 $\mathcal Z(\mathcal C)$ that contains every simple object up to isomorphism.
 
-```lean-decl
-TensorCategory.CenterAlgorithm.algorithm1
-TensorCategory.CenterAlgorithm.algorithm1_correct
-TensorCategory.CenterAlgorithm.IsCenterGenerating
-TensorCategory.CenterAlgorithm.algorithm2
-TensorCategory.CenterAlgorithm.algorithm2_correct
-TensorCategory.CenterAlgorithm.exists_mono_induced_iff
-```
-
 ```result
 source: maurer2024computing
 item: Algorithm 1
@@ -40,6 +31,11 @@ status: formalized
 sort: 4.2.1
 
 Computes the simple objects of $\mathcal Z(\mathcal C)$ from the simple subobjects of the $I(X_i)$.
+```
+
+```lean-decl
+TensorCategory.CenterAlgorithm.algorithm1
+TensorCategory.CenterAlgorithm.algorithm1_correct
 ```
 
 ```result
@@ -50,6 +46,10 @@ status: formalized with changes
 Center-generating lists, with subobjects instead of subquotients.
 ```
 
+```lean-decl
+TensorCategory.CenterAlgorithm.IsCenterGenerating
+```
+
 ```result
 source: maurer2024computing
 item: Algorithm 2
@@ -57,6 +57,12 @@ status: formalized
 sort: 4.4.1
 
 Computes the simple objects of $\mathcal Z(\mathcal C)$ from a center-generating list.
+```
+
+```lean-decl
+TensorCategory.CenterAlgorithm.algorithm2
+TensorCategory.CenterAlgorithm.algorithm2_correct
+TensorCategory.CenterAlgorithm.exists_mono_induced_iff
 ```
 
 The algorithms are modelled as functions on lists, and the theorem is about these functions. They
@@ -71,18 +77,16 @@ An object $J$ of $\mathcal C$ is *invertible* if its evaluation and coevaluation
 [maurer2024computing; Lemma 4.4](@cite). Hence, if every simple object of $\mathcal C$ is isomorphic
 to $J\otimes S_t\otimes J^*$ for some invertible $J$ and some $t$, then $S$ is center-generating.
 
-```lean-decl
-TensorCategory.CenterAlgorithm.IsInvertible
-TensorCategory.CenterAlgorithm.inducedIsoOfConj
-TensorCategory.CenterAlgorithm.isCenterGenerating_of_conj
-```
-
 ```result
 source: EGNO
 item: Definition 2.11.1
 status: formalized
 
 Invertible objects.
+```
+
+```lean-decl
+TensorCategory.CenterAlgorithm.IsInvertible
 ```
 
 ```result
@@ -92,6 +96,11 @@ status: formalized with changes
 
 $I(V)\cong I(J\otimes V\otimes J^*)$ for invertible $J$, with the definition of invertibility of
 EGNO.
+```
+
+```lean-decl
+TensorCategory.CenterAlgorithm.inducedIsoOfConj
+TensorCategory.CenterAlgorithm.isCenterGenerating_of_conj
 ```
 
 By the adjunction $F\dashv I$ and the Yoneda lemma it suffices to give bijections
@@ -106,10 +115,6 @@ $\operatorname{Hom}_{\mathcal Z(\mathcal C)}(I(S_j),Y)$. Then the composites $b\
 $a\in A_j$ and $b\in B_j$ span $\operatorname{Hom}_{\mathcal Z(\mathcal C)}(X,Y)$
 [maurer2024computing; Algorithm 3](@cite).
 
-```lean-decl
-TensorCategory.CenterAlgorithm.algorithm3_correct
-```
-
 ```result
 source: maurer2024computing
 item: Algorithm 3
@@ -117,6 +122,10 @@ status: formalized
 sort: 4.4.2
 
 Computes Hom-spaces of $\mathcal Z(\mathcal C)$ through the objects $I(S_j)$.
+```
+
+```lean-decl
+TensorCategory.CenterAlgorithm.algorithm3_correct
 ```
 
 Write $X$ as a direct sum of simple objects. Each simple summand embeds into some $I(S_j)$, and the
@@ -150,12 +159,6 @@ a^{-1}_{Z,X_i,X_j}\circ(\mathrm{id}_Z\otimes t)=a_{X_i,X_j,Z}\circ(t\otimes\math
 Both sides are linear in $t$, so it suffices to check this for $t$ in a basis of
 $\operatorname{Hom}(X_l,X_i\otimes X_j)$.
 
-```lean-decl
-TensorCategory.halfBraidingEquiv
-TensorCategory.hexagonFamily_of_span
-TensorCategory.familyDecomp_of_simples
-```
-
 ```result
 source: maurer2024computing
 item: Lemma 3.1
@@ -171,6 +174,12 @@ item: Lemma 3.3
 status: formalized with changes
 
 A half-braiding is determined by its values on the simple objects.
+```
+
+```lean-decl
+TensorCategory.halfBraidingEquiv
+TensorCategory.hexagonFamily_of_span
+TensorCategory.familyDecomp_of_simples
 ```
 
 The condition with $X_j\cong\mathbf 1$ says that the $\gamma_i$ are natural with respect to

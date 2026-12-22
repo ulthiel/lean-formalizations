@@ -111,11 +111,36 @@ $(1\otimes s_\mu)s_\nu\colon X_d\to X_a\otimes(X_b\otimes X_c)$, and the F-matri
 TensorCategory.FusionBasis
 TensorCategory.FusionBasis.Fmat
 TensorCategory.FusionBasis.N_eq_finrank
+```
+
+```result
+source: bonderson2007nonabelian
+item: Eq. (2.9)
+status: formalized with correction
+
+The F-matrices of a fusion basis satisfy the pentagon equation.
+```
+
+```lean-decl
 TensorCategory.FusionBasis.data_pentagon
+```
+
+```lean-decl
 TensorCategory.FusionBasis.data_FInvertible
 TensorCategory.FusionBasis.Fmat_eq_gaugeF
 TensorCategory.FusionBasis.gaugeEquivalent_of_iso
 TensorCategory.FusionBasis.data_gauge
+```
+
+```result
+source: bonderson2007nonabelian
+item: p. 15, footnote 2
+status: formalized
+
+The F-matrices can be made trivial whenever one of $a$, $b$, $c$ is the unit by a gauge choice.
+```
+
+```lean-decl
 TensorCategory.FusionBasis.normalize_isNormalized
 TensorCategory.FusionBasis.IsNormalized.data_unitNormalized
 ```
@@ -129,22 +154,6 @@ matrix of $\alpha^{-1}$ in the same bases. For 2, the matrix $u^{ab}_c$ with ent
 $p'_\nu s_\mu$ changes one basis into the other. For 3, $\operatorname{Hom}(X_b,X_1\otimes X_b)$
 is one-dimensional, so $s^{1b}_b$ is a nonzero multiple of the unit constraint; the F-matrices with
 a unit index reduce to the triangle axiom.
-
-```result
-source: bonderson2007nonabelian
-item: Eq. (2.9)
-status: formalized with correction
-
-The F-matrices of a fusion basis satisfy the pentagon equation.
-```
-
-```result
-source: bonderson2007nonabelian
-item: p. 15, footnote 2
-status: formalized
-
-The F-matrices can be made trivial whenever one of $a$, $b$, $c$ is the unit by a gauge choice.
-```
 
 ## Split semisimple categories
 
@@ -212,6 +221,16 @@ its inverse is given by the inclusions $s_\mu$.
 
 **Theorem.** $\Phi$ is a $K$-linear monoidal equivalence.
 
+```result
+source: tambara1998tensor
+item: Section 2
+status: formalized with changes
+
+A split semisimple tensor category gives triangular spaces with tetrahedral transformations
+satisfying the pentagon equation; such data define a monoidal category, and the category is
+monoidally equivalent to the one built from its data.
+```
+
 ```lean-decl
 TensorCategory.skeletalFunctor
 TensorCategory.skeletalFunctor_monoidal
@@ -236,16 +255,6 @@ TensorCategory.FusionBasis.functor
 TensorCategory.FusionBasis.coreMonoidal
 TensorCategory.FusionBasis.fullyFaithful
 TensorCategory.FusionBasis.functor_isEquivalence
-```
-
-```result
-source: tambara1998tensor
-item: Section 2
-status: formalized with changes
-
-A split semisimple tensor category gives triangular spaces with tetrahedral transformations
-satisfying the pentagon equation; such data define a monoidal category, and the category is
-monoidally equivalent to the one built from its data.
 ```
 
 Tambara and Yamagami work with the spaces $\operatorname{Hom}(X_a\otimes X_b,X_c)$ and the linear

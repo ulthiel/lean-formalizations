@@ -123,13 +123,6 @@ it is semisimple.
 2. If $\mathcal C\boxtimes K$ is split, it is a fusion category over $K$. This holds if $K$ is
    algebraically closed.
 
-```lean-decl
-TensorCategory.ExtendScalars.IsRegular
-TensorCategory.ScalarExt.isWeakFusion_of_perfectField
-TensorCategory.ScalarExt.isFusion_of_isSplit
-TensorCategory.ScalarExt.isFusion_of_perfectField_of_isAlgClosed
-```
-
 ```result
 source: maurer2024computing
 item: Section 5.1
@@ -138,6 +131,13 @@ status: formalized with correction
 The scalar extension $\mathcal D\boxtimes K=\operatorname{Kar}(\mathcal D\otimes K)$ of a weak
 fusion category $\mathcal D$, and that non-isomorphic simple objects of a fusion category remain
 non-isomorphic, which is in the section on pivotal structures.
+```
+
+```lean-decl
+TensorCategory.ExtendScalars.IsRegular
+TensorCategory.ScalarExt.isWeakFusion_of_perfectField
+TensorCategory.ScalarExt.isFusion_of_isSplit
+TensorCategory.ScalarExt.isFusion_of_perfectField_of_isAlgClosed
 ```
 
 Every simple object of $\mathcal C\boxtimes K$ is a summand of some $X_i$, so there are finitely
@@ -203,16 +203,6 @@ fusion category over $k$ with $\dim(\mathcal C)\neq0$, then $\Phi$ is an equival
 $\mathcal Z(\mathcal C)\boxtimes K\simeq\mathcal Z(\mathcal C\boxtimes K)$ as braided monoidal
 categories.
 
-```lean-decl
-TensorCategory.KaroubiMonoidal.centerKaroubiExtFullyFaithful
-TensorCategory.ExtendScalars.centerExtendFullyFaithful
-TensorCategory.centerScalarExt
-TensorCategory.centerScalarExtFullyFaithful
-TensorCategory.centerScalarExtBraided
-TensorCategory.centerScalarExt_isEquivalence
-TensorCategory.centerScalarExt_isEquivalence_of_charZero
-```
-
 ```result
 source: maurer2024computing
 item: Algorithm 4
@@ -222,6 +212,16 @@ sort: 5.2.1
 The category in which Algorithm 4 computes: $\mathcal Z(\mathcal C)\boxtimes K$ is equivalent to
 $\mathcal Z(\mathcal C\boxtimes K)$, and $\mathcal C\boxtimes K$ is pivotal with
 $\dim(\mathcal C\boxtimes K)=\dim(\mathcal C)$. The paper does not discuss this.
+```
+
+```lean-decl
+TensorCategory.KaroubiMonoidal.centerKaroubiExtFullyFaithful
+TensorCategory.ExtendScalars.centerExtendFullyFaithful
+TensorCategory.centerScalarExt
+TensorCategory.centerScalarExtFullyFaithful
+TensorCategory.centerScalarExtBraided
+TensorCategory.centerScalarExt_isEquivalence
+TensorCategory.centerScalarExt_isEquivalence_of_charZero
 ```
 
 In characteristic zero the assumption $\dim(\mathcal C)\neq0$ always holds, see

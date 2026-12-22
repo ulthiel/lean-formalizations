@@ -30,19 +30,6 @@ That this agrees with the definition above is the following theorem.
    \operatorname{FPdim}(b_j)\,b_j$ [EGNO; Proposition 3.3.11](@cite).
 6. If $\operatorname{FPdim}(b_i)=1$, then $b_ib_{i^*}=1$ [EGNO; Corollary 3.3.10](@cite).
 
-```lean-decl
-TensorCategory.MultifusionRing.fpdim
-TensorCategory.MultifusionRing.fpdimHom
-TensorCategory.MultifusionRing.eq_fpdimHom
-TensorCategory.MultifusionRing.exists_pos_eigenvector_leftMat
-TensorCategory.MultifusionRing.norm_le_fpdim
-TensorCategory.MultifusionRing.one_le_fpdim
-TensorCategory.MultifusionRing.isIntegral_fpdim
-TensorCategory.MultifusionRing.fpdim_dual
-TensorCategory.MultifusionRing.sum_N_fpdim
-TensorCategory.MultifusionRing.N_self_dual_of_fpdim_eq_one
-```
-
 ```result
 source: EGNO
 item: Definition 3.3.3
@@ -51,12 +38,10 @@ status: formalized with changes
 The Frobenius–Perron dimension, for fusion rings.
 ```
 
-```result
-source: EGNO
-item: Proposition 3.3.4
-status: formalized with changes
-
-$\operatorname{FPdim}(b_i)\ge1$ is an algebraic integer, for fusion rings.
+```lean-decl
+TensorCategory.MultifusionRing.fpdim
+TensorCategory.MultifusionRing.exists_pos_eigenvector_leftMat
+TensorCategory.MultifusionRing.norm_le_fpdim
 ```
 
 ```result
@@ -68,12 +53,46 @@ $\operatorname{FPdim}$ is the unique ring homomorphism to $\mathbb R$ that is no
 basis, for fusion rings.
 ```
 
+```lean-decl
+TensorCategory.MultifusionRing.fpdimHom
+TensorCategory.MultifusionRing.eq_fpdimHom
+```
+
+```result
+source: EGNO
+item: Proposition 3.3.4
+status: formalized with changes
+
+$\operatorname{FPdim}(b_i)\ge1$ is an algebraic integer, for fusion rings.
+```
+
+```lean-decl
+TensorCategory.MultifusionRing.one_le_fpdim
+TensorCategory.MultifusionRing.isIntegral_fpdim
+```
+
 ```result
 source: EGNO
 item: Proposition 3.3.9
 status: formalized with changes
 
 $\operatorname{FPdim}(b_{i^*})=\operatorname{FPdim}(b_i)$, for fusion rings.
+```
+
+```lean-decl
+TensorCategory.MultifusionRing.fpdim_dual
+```
+
+```result
+source: EGNO
+item: Proposition 3.3.11
+status: formalized with changes
+
+The regular element is an eigenvector of left multiplication, for fusion rings.
+```
+
+```lean-decl
+TensorCategory.MultifusionRing.sum_N_fpdim
 ```
 
 ```result
@@ -84,12 +103,8 @@ status: formalized with changes
 If $\operatorname{FPdim}(b_i)=1$, then $b_ib_{i^*}=1$, for fusion rings.
 ```
 
-```result
-source: EGNO
-item: Proposition 3.3.11
-status: formalized with changes
-
-The regular element is an eigenvector of left multiplication, for fusion rings.
+```lean-decl
+TensorCategory.MultifusionRing.N_self_dual_of_fpdim_eq_one
 ```
 
 !!! note "Differences to EGNO"
@@ -107,18 +122,18 @@ positive eigenvalue $r$ with an eigenvector $v$ with strictly positive entries. 
 eigenvector of $M$ for $r$ is a multiple of $v$, and every nonzero eigenvector of $M$ with
 nonnegative entries has eigenvalue $r$.
 
-```lean-decl
-Matrix.exists_pos_eigenvector_of_isSymm
-Matrix.eq_smul_of_mulVec_eq
-Matrix.eigenvalue_eq_of_nonneg
-```
-
 ```result
 source: EGNO
 item: Theorem 3.2.1
 status: formalized with changes
 
 The Frobenius–Perron theorem, for real symmetric matrices with strictly positive entries.
+```
+
+```lean-decl
+Matrix.exists_pos_eigenvector_of_isSymm
+Matrix.eq_smul_of_mulVec_eq
+Matrix.eigenvalue_eq_of_nonneg
 ```
 
 For a fusion ring, the matrix of right multiplication by $\sum_i b_i$ is symmetric. So this case
@@ -141,23 +156,26 @@ $\operatorname{FPdim}(X)=\sum_i[X:X_i]\operatorname{FPdim}(X_i)$. For simple $X$
 $\operatorname{FPdim}(X)\ge1$ is an algebraic integer, and
 $\operatorname{FPdim}(X^*)=\operatorname{FPdim}(X)$.
 
-```lean-decl
-TensorCategory.fpdim
-TensorCategory.fpdimCat
-TensorCategory.fpdim_tensor
-TensorCategory.fpdim_unit
-TensorCategory.fpdim_eq_sum
-TensorCategory.one_le_fpdim
-TensorCategory.isIntegral_fpdim
-TensorCategory.fpdim_dual
-```
-
 ```result
 source: EGNO
 item: Definition 3.3.12
 status: formalized
 
 The Frobenius–Perron dimension of a fusion category.
+```
+
+```lean-decl
+TensorCategory.fpdimCat
+```
+
+```lean-decl
+TensorCategory.fpdim
+TensorCategory.fpdim_tensor
+TensorCategory.fpdim_unit
+TensorCategory.fpdim_eq_sum
+TensorCategory.one_le_fpdim
+TensorCategory.isIntegral_fpdim
+TensorCategory.fpdim_dual
 ```
 
 !!! note "Difference to EGNO"

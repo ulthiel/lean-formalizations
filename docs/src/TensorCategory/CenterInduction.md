@@ -15,19 +15,16 @@ $\operatorname{Hom}(W\otimes X_j,X_i)\cong\operatorname{Hom}(X_i^*\otimes W,X_j^
 depend on the bases, and the bases may come from any decomposition of $W\otimes X_j$ into simple
 objects.
 
-```lean-decl
-TensorCategory.Decomp.sum_bilin_eq
-TensorCategory.Induction.halfBraiding
-TensorCategory.Induction.induced
-TensorCategory.Induction.induced_halfBraiding_component
-```
-
 ```result
 source: EGNO
 item: Proposition 9.2.2
 status: formalized
 
 $F(I(V))=\bigoplus_j(X_j\otimes V)\otimes X_j^*$.
+```
+
+```lean-decl
+TensorCategory.Induction.induced
 ```
 
 ```result
@@ -38,6 +35,12 @@ status: formalized
 The half-braiding of $I(V)$.
 ```
 
+```lean-decl
+TensorCategory.Induction.halfBraiding
+TensorCategory.Induction.induced_halfBraiding_component
+TensorCategory.Decomp.sum_bilin_eq
+```
+
 **Theorem.** $I$ is a functor, and it is right adjoint to $F$ [EGNO; Section 9.2](@cite). For an
 object $(Z,\gamma)$ of $\mathcal Z(\mathcal C)$, the bijection
 $\operatorname{Hom}_{\mathcal C}(Z,V)\to\operatorname{Hom}_{\mathcal Z(\mathcal C)}(Z,I(V))$ sends $p$
@@ -46,19 +49,19 @@ $Z\to X_j\otimes X_j^*\otimes Z\to X_j\otimes Z\otimes X_j^*\to X_j\otimes V\oti
 from the coevaluation, $\gamma_{X_j^*}^{-1}$ and $p$. Its inverse takes the component at the summand
 of $\mathbf 1$.
 
-```lean-decl
-TensorCategory.Induction.inductionFunctor
-TensorCategory.Induction.adjEquiv
-TensorCategory.Induction.adjunction
-TensorCategory.Induction.adjunction_homEquiv_symm_apply
-```
-
 ```result
 source: EGNO
 item: Section 9.2
 status: formalized
 
 The induction functor $I$ is right adjoint to the forgetful functor $F$.
+```
+
+```lean-decl
+TensorCategory.Induction.inductionFunctor
+TensorCategory.Induction.adjEquiv
+TensorCategory.Induction.adjunction
+TensorCategory.Induction.adjunction_homEquiv_symm_apply
 ```
 
 The main point is that a morphism $Z\to I(V)$ in $\mathcal Z(\mathcal C)$ is determined by its
@@ -72,16 +75,16 @@ TensorCategory.Induction.eq_zero_of_unit_component
 **Theorem.** Every simple object of $\mathcal Z(\mathcal C)$ is a subobject of $I(X_i)$ for some
 $i$ [maurer2024computing; Lemma 4.2](@cite).
 
-```lean-decl
-TensorCategory.Induction.exists_mono_induced
-```
-
 ```result
 source: maurer2024computing
 item: Lemma 4.2
 status: formalized
 
 Every simple object of $\mathcal Z(\mathcal C)$ is a subobject of some $I(X_i)$.
+```
+
+```lean-decl
+TensorCategory.Induction.exists_mono_induced
 ```
 
 For a simple object $Z$, the object $F(Z)$ has a simple quotient $X_i$, and the adjunction turns
@@ -91,11 +94,6 @@ $F(Z)\to X_i$ into a nonzero morphism $Z\to I(X_i)$, which is a monomorphism sin
 to isomorphism: every simple object is a summand of some $I(X_i)$. Hence, if $\mathcal C$ is a
 pivotal fusion category with $\dim(\mathcal C)\neq0$, then $\mathcal Z(\mathcal C)$ is a weak
 fusion category [maurer2024computing; Theorem 2.1](@cite), [bruguieres2013center; Corollary 2.3](@cite).
-
-```lean-decl
-TensorCategory.Induction.hasFinitelyManySimples_center
-TensorCategory.Induction.isWeakFusion_center
-```
 
 ```result
 source: maurer2024computing
@@ -108,17 +106,15 @@ $\mathcal Z(\mathcal C)$ splits, and weak modular in general. The other parts ar
 the pivotal structure, the dimension of the center and modular categories.
 ```
 
+```lean-decl
+TensorCategory.Induction.hasFinitelyManySimples_center
+TensorCategory.Induction.isWeakFusion_center
+```
+
 **Theorem.** Let $\mathcal C$ be a pivotal fusion category with $\dim(\mathcal C)\neq0$. Then
 $I$ is also left adjoint to $F$ [bruguieres2013center; Theorem 2.1](@cite). The bijection
 $\operatorname{Hom}_{\mathcal Z(\mathcal C)}(I(V),Y)\to\operatorname{Hom}_{\mathcal C}(V,F(Y))$
 restricts a morphism to the summand of $\mathbf 1$.
-
-```lean-decl
-TensorCategory.Induction.res
-TensorCategory.Induction.res_bijective
-TensorCategory.Induction.adjunctionLeft
-TensorCategory.Induction.adjunctionLeft_homEquiv_apply
-```
 
 ```result
 source: bruguieres2013center
@@ -130,6 +126,13 @@ $\mathcal Z(\mathcal C)$ is modular, for pivotal fusion categories over a commut
 Formalized over a field with $\dim(\mathcal C)\neq0$, with modularity in the sense of the trace
 pairing, for spherical $\mathcal C$ over a perfect field; see also the sections on the dimension of
 the center and on modular categories.
+```
+
+```lean-decl
+TensorCategory.Induction.res
+TensorCategory.Induction.res_bijective
+TensorCategory.Induction.adjunctionLeft
+TensorCategory.Induction.adjunctionLeft_homEquiv_apply
 ```
 
 A morphism $I(V)\to Y$ in $\mathcal Z(\mathcal C)$ is determined by its restriction to the summand
@@ -201,19 +204,19 @@ be built from $f$, $\gamma_{X_i}^{-1}$, the associator and the pivotal evaluatio
    $I\dashv F$ is $f\mapsto\sum_i\dim(X_i^*)\,\varphi_i(f)\circ p_i$
    [maurer2024computing; (4.4), (4.5)](@cite).
 
-```lean-decl
-TensorCategory.Induction.sigmaMT
-TensorCategory.Induction.adjunction_homEquiv_f
-TensorCategory.Induction.phiMT
-TensorCategory.Induction.adjunctionLeft_homEquiv_symm_f
-```
-
 ```result
 source: maurer2024computing
 item: (4.4)–(4.7)
 status: formalized
 
 The bijections of the adjunctions $F\dashv I$ and $I\dashv F$.
+```
+
+```lean-decl
+TensorCategory.Induction.sigmaMT
+TensorCategory.Induction.adjunction_homEquiv_f
+TensorCategory.Induction.phiMT
+TensorCategory.Induction.adjunctionLeft_homEquiv_symm_f
 ```
 
 Part 1 unfolds the construction of the bijection. For part 2, the morphism

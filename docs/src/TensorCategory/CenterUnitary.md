@@ -23,6 +23,15 @@ TensorCategory.UnitaryCenter
 **Lemma.** If $f\colon(X,\gamma)\to(Y,\delta)$ is a morphism of $\mathcal Z(\mathcal C)$ and
 $\gamma$ and $\delta$ are unitary, then $f^\dagger$ is a morphism $(Y,\delta)\to(X,\gamma)$.
 
+```result
+source: mueger2003subfactors2
+item: Lemma 6.2
+status: formalized with changes
+
+The unitary center of a tensor $*$-category is a $*$-category. The restriction of the dagger is
+formalized in general, the positivity of the dagger for fusion categories.
+```
+
 ```lean-decl
 TensorCategory.dag_comm
 TensorCategory.UnitaryCenter.dag
@@ -37,6 +46,16 @@ nor finiteness.
 monoidal equivalence. More precisely, every object $(X,\gamma)$ of $\mathcal Z(\mathcal C)$ is
 isomorphic to $(X,\gamma')$ for a unitary half-braiding $\gamma'$.
 
+```result
+source: mueger2003subfactors2
+item: Theorem 6.4
+status: formalized with changes
+
+The unitary center of a tensor $*$-category with simple unit, finitely many simple objects,
+conjugates, direct sums and subobjects is monoidally equivalent to the center. The equivalence is
+formalized, and it is braided. The consequence that the unitary center is modular is not.
+```
+
 ```lean-decl
 TensorCategory.exists_iso_isUnitaryHalfBraiding
 TensorCategory.isEquivalence_unitaryCenter_ι
@@ -50,25 +69,6 @@ dagger of the lemma it is a unitary braided category.
 TensorCategory.dagger_unitaryCenter
 TensorCategory.unitaryMonoidal_unitaryCenter
 TensorCategory.unitaryBraided_unitaryCenter
-```
-
-```result
-source: mueger2003subfactors2
-item: Lemma 6.2
-status: formalized with changes
-
-The unitary center of a tensor $*$-category is a $*$-category. The restriction of the dagger is
-formalized in general, the positivity of the dagger for fusion categories.
-```
-
-```result
-source: mueger2003subfactors2
-item: Theorem 6.4
-status: formalized with changes
-
-The unitary center of a tensor $*$-category with simple unit, finitely many simple objects,
-conjugates, direct sums and subobjects is monoidally equivalent to the center. The equivalence is
-formalized, and it is braided. The consequence that the unitary center is modular is not.
 ```
 
 Müger states a monoidal equivalence; since the inclusion is braided, the equivalence is braided as

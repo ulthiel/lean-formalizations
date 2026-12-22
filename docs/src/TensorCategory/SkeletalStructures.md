@@ -99,13 +99,64 @@ the sum over $\mu\in\{1,\dots,N_{bc'}^{a'}\}$ and $\kappa\in\{1,\dots,N_{c'a}^{b
 TensorCategory.kappa
 TensorCategory.FusionBasis.phiL
 TensorCategory.FusionBasis.phiR
+TensorCategory.FusionBasis.pSymbol
+```
+
+```result
+source: fuchs2023tetrahedral
+item: Lemma 3.7 (ii)
+status: formalized with changes
+
+The double dual on $\operatorname{Hom}(X_c,X_a\otimes X_b)$ is an involution, up to a factor
+given by entries of F-matrices.
+```
+
+```lean-decl
 TensorCategory.FusionBasis.Fsum
 TensorCategory.FusionBasis.Fsum_sq
-TensorCategory.FusionBasis.pSymbol
+```
+
+```result
+source: vercleyen2024low
+item: Definition 2.2.1, Eq. (2.17)
+sort: 2.2.1.17
+status: formalized
+
+The pivotal coefficients of a pivotal fusion category satisfy the pivotal equations.
+```
+
+```lean-decl
 TensorCategory.FusionBasis.pSymbol_eq_vercleyen
+```
+
+```result
+source: vercleyen2024low
+item: Definition 2.2.1, Eqs. (2.15), (2.16)
+sort: 2.2.1.15
+status: formalized
+
+$p_1=1$ and $p_{a^*}=p_a^{-1}$.
+```
+
+```lean-decl
 TensorCategory.FusionBasis.pSymbol_unit
 TensorCategory.FusionBasis.pSymbol_dualL
+```
+
+```result
+source: vercleyen2024low
+item: Definition 2.2.1, Eq. (2.18)
+sort: 2.2.1.18
+status: formalized
+
+The quantum dimension $d_a=p_a/[F^{aa^*a}_a]_{11}$ is the dimension of $X_a$.
+```
+
+```lean-decl
 TensorCategory.FusionBasis.leftDim_eq
+```
+
+```lean-decl
 TensorCategory.FusionBasis.pivotalEquiv
 TensorCategory.SkeletalData.Cat.pivotalEquiv
 ```
@@ -130,42 +181,6 @@ $\operatorname{Hom}(X_a,X_b)=0$ for $a\ne b$. Compatibility with the tensor prod
 vertices $X_c\to X_a\otimes X_b$, where it is the pivotal equation. A pivotal structure is
 determined by its components on the $X_a$.
 
-```result
-source: vercleyen2024low
-item: Definition 2.2.1, Eq. (2.17)
-sort: 2.2.1.17
-status: formalized
-
-The pivotal coefficients of a pivotal fusion category satisfy the pivotal equations.
-```
-
-```result
-source: vercleyen2024low
-item: Definition 2.2.1, Eqs. (2.15), (2.16)
-sort: 2.2.1.15
-status: formalized
-
-$p_1=1$ and $p_{a^*}=p_a^{-1}$.
-```
-
-```result
-source: vercleyen2024low
-item: Definition 2.2.1, Eq. (2.18)
-sort: 2.2.1.18
-status: formalized
-
-The quantum dimension $d_a=p_a/[F^{aa^*a}_a]_{11}$ is the dimension of $X_a$.
-```
-
-```result
-source: fuchs2023tetrahedral
-item: Lemma 3.7 (ii)
-status: formalized with changes
-
-The double dual on $\operatorname{Hom}(X_c,X_a\otimes X_b)$ is an involution, up to a factor
-given by entries of F-matrices.
-```
-
 Vercleyen works over $\mathbb C$, requires $p_a\in U(1)$, and takes $p_1=1$ and $p_{a'}=p_a^{-1}$
 as axioms; here they follow from the pivotal equations. He states the pivotal equations for the
 diagonal entries $\alpha=\beta$. Part 2 shows that the off-diagonal entries of $M^{ab}_c$ vanish as
@@ -183,20 +198,6 @@ $B$ as above.
    For the changed basis, the P-symbols of the same pivotal structure are
    $p_a\,u^{aa'}_1/u^{a'a}_1$.
 
-```lean-decl
-TensorCategory.FusionBasis.isSpherical_iff
-TensorCategory.FusionBasis.isSpherical_iff_sq
-TensorCategory.SkeletalData.Cat.isSpherical_iff
-TensorCategory.FusionBasis.pSymbol_rebase
-```
-
-For 1, $X_a^*\cong X_{a'}$, and the dimension is additive over decompositions, so it suffices to
-compare $\dim X_a=p_a/\varphi_a$ with $\dim X_{a'}=p_{a'}/\varphi_{a'}$. By part 2 of the previous
-theorem and $\varphi_{a'}=\varphi'_a$, this is $p_a^2=\varphi_a/\varphi'_a$. For 2, $p_a/\varphi_a$
-is the dimension of $X_a$ and does not depend on the basis, and the gauge transformation multiplies
-$\varphi_a$ by $u^{aa'}_1/u^{a'a}_1$: the factors $u^{1a}_a$ and $u^{a1}_a$ agree, as in the proof
-of the classification.
-
 ```result
 source: vercleyen2024low
 item: Definition 2.2.1, sphericality
@@ -204,6 +205,12 @@ sort: 2.2.1.19
 status: formalized
 
 A pivotal structure is spherical if and only if $d_a=d_{a^*}$ for all labels.
+```
+
+```lean-decl
+TensorCategory.FusionBasis.isSpherical_iff
+TensorCategory.FusionBasis.isSpherical_iff_sq
+TensorCategory.SkeletalData.Cat.isSpherical_iff
 ```
 
 ```result
@@ -214,6 +221,17 @@ status: formalized
 
 A gauge transformation multiplies $p_a$ by $[G^{aa^*}_1]_{11}/[G^{a^*a}_1]_{11}$.
 ```
+
+```lean-decl
+TensorCategory.FusionBasis.pSymbol_rebase
+```
+
+For 1, $X_a^*\cong X_{a'}$, and the dimension is additive over decompositions, so it suffices to
+compare $\dim X_a=p_a/\varphi_a$ with $\dim X_{a'}=p_{a'}/\varphi_{a'}$. By part 2 of the previous
+theorem and $\varphi_{a'}=\varphi'_a$, this is $p_a^2=\varphi_a/\varphi'_a$. For 2, $p_a/\varphi_a$
+is the dimension of $X_a$ and does not depend on the basis, and the gauge transformation multiplies
+$\varphi_a$ by $u^{aa'}_1/u^{a'a}_1$: the factors $u^{1a}_a$ and $u^{a1}_a$ agree, as in the proof
+of the classification.
 
 Vercleyen obtains Eq. (2.19) from the requirement that quantum dimensions are invariant under gauge
 transformations; part 2 proves it.
@@ -277,9 +295,20 @@ correction. These are the equations that the R-symbols of a fusion basis satisfy
 2. If $B'$ is a fusion basis on objects $Y_i\cong X_i$, then the F- and R-symbols of $B$ and $B'$
    differ by the same gauge transformation.
 
+```result
+source: bonderson2007nonabelian
+item: Eqs. (2.57), (2.58)
+status: formalized with correction
+
+The F- and R-symbols of a braided fusion category satisfy the hexagon equations.
+```
+
 ```lean-decl
 TensorCategory.FusionBasis.Rmat
 TensorCategory.FusionBasis.Rmat_isBraiding
+```
+
+```lean-decl
 TensorCategory.FusionBasis.Rmat_eq_gaugeR
 TensorCategory.FusionBasis.braidedGaugeEquivalent_of_iso
 TensorCategory.skeletalR
@@ -291,14 +320,6 @@ $(s_\alpha\otimes1)s_\beta\colon X_d\to(X_c\otimes X_a)\otimes X_b$ and expanded
 of $X_a\otimes(X_b\otimes X_c)$. The inverse of $R^{ba}_c$ is the matrix of $\beta^{-1}_{X_b,X_a}$,
 and the reverse R-symbols satisfy the hexagon equation because they are the R-symbols of the
 reverse braiding $\beta'_{X,Y}=\beta_{Y,X}^{-1}$.
-
-```result
-source: bonderson2007nonabelian
-item: Eqs. (2.57), (2.58)
-status: formalized with correction
-
-The F- and R-symbols of a braided fusion category satisfy the hexagon equations.
-```
 
 Conversely, let skeletal data as in the theorem on the category of skeletal data carry R-symbols
 defining a braiding. The braiding $V\otimes W\to W\otimes V$ of their category maps the index
@@ -342,8 +363,22 @@ the second data and the R-symbols $R^{\sigma(a)\sigma(b)}_{\sigma(c)}$ into $R'$
 TensorCategory.SkeletalData.relabelR
 TensorCategory.SkeletalData.BraidedEquivalent
 TensorCategory.SkeletalData.Cat.catBasis_Rmat
+```
+
+```result
+source: bonderson2007nonabelian
+item: Eq. (2.59)
+status: formalized
+
+Braiding with the vacuum is trivial: $R^{1b}_b=R^{a1}_a=1$.
+```
+
+```lean-decl
 TensorCategory.SkeletalData.Cat.R_unit
 TensorCategory.skeletalR_unit
+```
+
+```lean-decl
 TensorCategory.SkeletalData.Cat.exists_braided_equivalence
 TensorCategory.FusionBasis.image_Rmat
 TensorCategory.nonempty_braided_equivalence_iff
@@ -355,11 +390,3 @@ $\beta_{\mathbf 1,X}$ composed with the left unit constraint is the right unit c
 gives 1. Parts 2 and 3 are proved as in the previous section: a change of basis changes the
 R-symbols by the gauge transformation, and a braided functor does not change them. The inverse of
 a braided equivalence is braided.
-
-```result
-source: bonderson2007nonabelian
-item: Eq. (2.59)
-status: formalized
-
-Braiding with the vacuum is trivial: $R^{1b}_b=R^{a1}_a=1$.
-```

@@ -64,11 +64,6 @@ $n\ge4$,
 ```
 where $G_{X,n}^\circ$ is the identity component of $G_{X,n}$.
 
-```lean-decl
-TensorCategory.BraidingUniversality.sUnitary_subset_braidClosure
-TensorCategory.BraidingUniversality.connectedComponentIn_braidClosure_eq
-```
-
 ```result
 source: thiel2026braiding
 item: Theorem 1.2
@@ -77,6 +72,11 @@ status: formalized
 
 The closures of the braid group images contain the special unitary groups of the spaces $V(T,n)$
 independently, for $n\ge4$, and they are their identity components.
+```
+
+```lean-decl
+TensorCategory.BraidingUniversality.sUnitary_subset_braidClosure
+TensorCategory.BraidingUniversality.connectedComponentIn_braidClosure_eq
 ```
 
 The proof follows [thiel2026braiding](@citet).
@@ -100,13 +100,6 @@ The proof follows [thiel2026braiding](@citet).
    $V(T,n)$ are roots of unity of a common order. Hence $G_{X,n}^\circ\subseteq\mathrm{SU}_X(n)$, and equality holds
    since $\mathrm{SU}_X(n)$ is connected.
 
-```lean-decl
-TensorCategory.BraidingUniversality.forall_br_of_forall_br_two
-UnitaryGroup.derivedAlgebra_eq_top
-TensorCategory.BraidingUniversality.BraidTower.derivedAlgebra_eq_top
-UnitaryGroup.SUFam_subset_of_derivedAlgebra_eq_top
-```
-
 ```result
 source: thiel2026braiding
 item: Lemma 2.1
@@ -115,6 +108,10 @@ status: formalized
 
 If the braids on four strands span $\operatorname{End}(X^{\otimes4})$, they span $\operatorname{End}(X^{\otimes n})$
 for all $n\ge4$.
+```
+
+```lean-decl
+TensorCategory.BraidingUniversality.forall_br_of_forall_br_two
 ```
 
 ```result
@@ -127,6 +124,11 @@ The commutators of the complexified Lie algebra of $G_{X,n}$ generate $\operator
 $n\ge4$.
 ```
 
+```lean-decl
+UnitaryGroup.derivedAlgebra_eq_top
+TensorCategory.BraidingUniversality.BraidTower.derivedAlgebra_eq_top
+```
+
 ```result
 source: thiel2026braiding
 item: Lemma 2.3
@@ -135,6 +137,10 @@ status: formalized
 
 A Lie algebra lemma: a Lie algebra containing $\mathfrak{sl}(W)$ whose commutators generate everything contains
 $\mathfrak{sl}(V_j)$.
+```
+
+```lean-decl
+UnitaryGroup.SUFam_subset_of_derivedAlgebra_eq_top
 ```
 
 [thiel2026braiding](@citet) proves Lemma 2.3 with the representation theory of $\mathfrak{sl}$; the formal proof
@@ -155,12 +161,6 @@ objects $T\not\cong S$.
 In Lean, the last hypothesis says that every $B_3$-equivariant linear map
 $\mathfrak{sl}(V)\to\operatorname{End}(V(T,3))$ is zero; this is equivalent since $\mathfrak{sl}(V)$ is irreducible.
 
-```lean-decl
-TensorCategory.BraidingUniversality.StartHypotheses
-TensorCategory.BraidingUniversality.mem_braidClosureThree_of_startHypotheses
-TensorCategory.BraidingUniversality.startCondition_of_startHypotheses
-```
-
 ```result
 source: thiel2026braiding
 item: Lemma 2.5
@@ -168,6 +168,12 @@ sort: 2.5
 status: formalized
 
 A criterion for condition (1) of Theorem 1.2 in terms of the braid group on three strands.
+```
+
+```lean-decl
+TensorCategory.BraidingUniversality.StartHypotheses
+TensorCategory.BraidingUniversality.mem_braidClosureThree_of_startHypotheses
+TensorCategory.BraidingUniversality.startCondition_of_startHypotheses
 ```
 
 The hypotheses give $\mathfrak{sl}(V)\subseteq\mathfrak l_3$ for the complexified Lie algebra $\mathfrak l_3$ of
@@ -214,6 +220,15 @@ TensorCategory.BraidingUniversality.branchProj
    $\mathcal S$ be a set of simple objects of $\mathcal D$ such that (1'), (2') and (3') hold. Then $F(X)$ and $F(\mathcal S)$
    satisfy the hypotheses of the theorem.
 
+```result
+source: thiel2026braiding
+item: Lemma 2.6
+sort: 2.6
+status: formalized
+
+The hypotheses of Theorem 1.2 can be checked in a braided category equivalent to a unitary one.
+```
+
 ```lean-decl
 TensorCategory.BraidingUniversality.homTransport_gen
 TensorCategory.BraidingUniversality.homTransport_branch
@@ -223,15 +238,6 @@ TensorCategory.BraidingUniversality.exists_conj_invariant_compl_sl
 TensorCategory.BraidingUniversality.hypotheses_of_equivalence
 TensorCategory.BraidingUniversality.sUnitary_subset_braidClosure_of_equivalence
 TensorCategory.BraidingUniversality.connectedComponentIn_braidClosure_eq_of_equivalence
-```
-
-```result
-source: thiel2026braiding
-item: Lemma 2.6
-sort: 2.6
-status: formalized
-
-The hypotheses of Theorem 1.2 can be checked in a braided category equivalent to a unitary one.
 ```
 
 In the proof of (2), condition (2') is first rewritten without projections: it holds if and only if there are
