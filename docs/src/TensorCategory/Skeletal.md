@@ -1,18 +1,17 @@
 # Skeletal data
 
 Let $K$ be a field and let $\mathcal C$ be a $K$-linear abelian monoidal category with bilinear
-tensor product. A split semisimple such category with finitely many simple objects is described by
-linear algebra [tambara1998tensor; Section 2](@cite): by the multiplicities of the simple objects
-in tensor products of simple objects, and by the matrices of the associativity constraint in bases
-of the morphism spaces between them. This page defines these data, extracts them from a category,
-shows that they satisfy the pentagon equation and are unique up to a change of bases, builds a
-monoidal category from such data, and shows that the category is monoidally equivalent to the
-category built from its data. Two such categories are then monoidally equivalent if and only if
-their data agree up to a renaming of the labels and a change of bases.
-[Rigidity, pivotal structures and braidings](SkeletalStructures.md) shows that a category is rigid
-if and only if its data satisfy a condition on the F-matrices, so that the category built from such
-data is then a fusion category, and describes pivotal structures by P-symbols and braidings by
-R-symbols. [Checking skeletal data](SkeletalCheck.md) turns this into finite checks. Twists and
+tensor product. If $\mathcal C$ is split semisimple (see [Fusion categories](Fusion.md)) with
+simple unit and finitely many simple objects, it is described by linear algebra
+[tambara1998tensor; Section 2](@cite): by the multiplicities of the simple objects in tensor
+products of simple objects, and by the matrices of the associativity constraint in bases of the
+morphism spaces between them. The Julia package TensorCategories.jl stores fusion categories by
+such data. This page defines the data, shows that the data of a category satisfy the pentagon
+equation and are unique up to a change of bases, and shows that a category is monoidally
+equivalent to the category built from its data. Two such categories are therefore monoidally
+equivalent if and only if their data agree up to a renaming of the labels and a change of bases.
+[Rigidity, pivotal structures and braidings](SkeletalStructures.md) describes these structures by
+the data, and [Checking skeletal data](SkeletalCheck.md) turns this into finite checks. Twists and
 modular data are not treated.
 
 ## The data
@@ -53,11 +52,8 @@ $F^{\sigma(a)\sigma(b)\sigma(c)}_{\sigma(d)}$. Skeletal data $D$ on $I$ and $D'$
 ```lean-decl
 TensorCategory.SkeletalData
 TensorCategory.SkeletalData.Pentagon
-TensorCategory.SkeletalData.FInvertible
 TensorCategory.SkeletalData.UnitNormalized
-TensorCategory.SkeletalData.gauge
 TensorCategory.SkeletalData.GaugeEquivalent
-TensorCategory.SkeletalData.relabel
 TensorCategory.SkeletalData.Equivalent
 ```
 
@@ -129,14 +125,11 @@ The F-matrices can be made trivial whenever one of $a$, $b$, $c$ is the unit by 
 ```lean-decl
 TensorCategory.FusionBasis
 TensorCategory.FusionBasis.Fmat
-TensorCategory.FusionBasis.N_eq_finrank
 TensorCategory.FusionBasis.data_pentagon
 TensorCategory.FusionBasis.data_FInvertible
-TensorCategory.FusionBasis.Fmat_eq_gaugeF
 TensorCategory.FusionBasis.gaugeEquivalent_of_iso
 TensorCategory.FusionBasis.data_gauge
 TensorCategory.FusionBasis.normalize_isNormalized
-TensorCategory.FusionBasis.IsNormalized.data_unitNormalized
 ```
 
 The pentagon equation is the pentagon axiom of $\mathcal C$ applied to the morphism
@@ -164,7 +157,7 @@ TensorCategory.skeletalData_spec
 ```
 
 The morphisms $s_\mu$ and $p_\mu$ are the inclusions and projections of a decomposition of
-$X_a\otimes X_b$ into simple objects. Rigidity is not needed.
+$X_a\otimes X_b$ into simple objects.
 
 ## The category of skeletal data
 
@@ -189,8 +182,6 @@ unit constraints are the identifications of the indices given by $N_{1b}^c=N_{b1
 ```lean-decl
 TensorCategory.SkeletalData.IsMonoidal
 TensorCategory.SkeletalData.Cat
-TensorCategory.SkeletalData.Cat.tensorObj
-TensorCategory.SkeletalData.Cat.assocMat
 TensorCategory.SkeletalData.Cat.instMonoidalCategory
 TensorCategory.SkeletalData.Cat.instMonoidalLinear
 ```
@@ -217,6 +208,8 @@ its inverse is given by the inclusions $s_\mu$.
 source: tambara1998tensor
 item: Section 2
 status: formalized with changes
+lean: TensorCategory.skeletalData_spec
+lean: TensorCategory.SkeletalData.Cat.instMonoidalCategory
 lean: TensorCategory.skeletalFunctor
 lean: TensorCategory.skeletalFunctor_monoidal
 lean: TensorCategory.skeletalFunctor_linear
@@ -231,10 +224,8 @@ monoidally equivalent to the one built from its data.
 **Theorem.** $\Phi$ is a $K$-linear monoidal equivalence.
 
 ```lean-decl
-TensorCategory.skeletalFunctor
 TensorCategory.skeletalFunctor_monoidal
 TensorCategory.skeletalFunctor_linear
-TensorCategory.skeletalFunctor_isEquivalence
 TensorCategory.skeletalEquivalence
 ```
 
@@ -242,26 +233,26 @@ $\Phi$ is fully faithful because $\operatorname{End}(X_c)=K$ and $\operatorname{
 for $c\neq d$, and essentially surjective because every object is a finite direct sum of the
 $X_c$. A morphism out of $(X_a\otimes X_b)\otimes X_c$ is determined by its composites with the
 left trees $X_d\to(X_a\otimes X_b)\otimes X_c$. On these, both sides of the coherence of the tensor
-structure with the associativity constraints reduce to the coefficients of the associativity
-constraint in the right trees, which are the entries of the F-matrices. The coherence with the unit constraints is the normalization at the
-unit. More generally, the functor and its monoidal structure exist for every fusion basis
-normalized at the unit. The functor is fully faithful, and it is an equivalence if every simple
-object of $\mathcal C$ is isomorphic to some $X_i$: a decomposition of an object into simple
-objects becomes one into the $X_i$.
+structure with the associativity constraints reduce to the entries of the F-matrices, and the
+coherence with the unit constraints is the normalization at the unit.
+
+More generally, the functor and its monoidal structure exist for every fusion basis normalized at
+the unit. The functor is fully faithful, and it is an equivalence if every simple object of
+$\mathcal C$ is isomorphic to some $X_i$.
 
 ```lean-decl
 TensorCategory.FusionBasis.functor
 TensorCategory.FusionBasis.coreMonoidal
-TensorCategory.FusionBasis.fullyFaithful
 TensorCategory.FusionBasis.functor_isEquivalence
 ```
 
-Tambara and Yamagami work with the spaces $\operatorname{Hom}(X_a\otimes X_b,X_c)$ and the linear
-maps between them induced by the associativity constraint, without choosing bases, and they also
-record the unit constraints. Here the unit constraints are fixed by the normalization at the unit.
-The objects of their category are families of finite-dimensional vector spaces
-[tambara1998tensor; pp. 696–697](@cite); here they are families of finite sets, that is, of vector
-spaces with a basis.
+!!! note "Comparison with Tambara and Yamagami"
+    Tambara and Yamagami work with the spaces $\operatorname{Hom}(X_a\otimes X_b,X_c)$ and the
+    linear maps between them induced by the associativity constraint, without choosing bases, and
+    they also record the unit constraints. Here the unit constraints are fixed by the normalization
+    at the unit. The objects of their category are families of finite-dimensional vector spaces
+    [tambara1998tensor; pp. 696–697](@cite); here they are families of finite sets, that is, of
+    vector spaces with a basis.
 
 ## Classification
 
@@ -274,27 +265,21 @@ spaces with a basis.
    equivalent.
 
 ```lean-decl
-TensorCategory.SkeletalData.Cat.catBasis
-TensorCategory.SkeletalData.Cat.catBasis_data
 TensorCategory.SkeletalData.Cat.exists_monoidal_equivalence
-TensorCategory.FusionBasis.image
-TensorCategory.FusionBasis.image_Fmat
 TensorCategory.nonempty_monoidal_equivalence_iff
 ```
 
 For 1, let $\delta_c$ be the object of the category of $D$ with one index at $c$ and none
-elsewhere. The indices of $\delta_a\otimes\delta_b$ at $c$ are the $\mu=1,\dots,N_{ab}^c$, and
-picking them gives a fusion basis on the $\delta_c$ whose skeletal data are $D$; it is normalized
-at the unit. Relabel this basis and change it by the gauge transformation $u$ that turns the
-relabeled data into $D'$. The new basis is again normalized at the unit, after rescaling
-$\varepsilon$: since $D$ and $D'$ are both normalized at the unit, the entries $F^{11b}_b$ and
-$F^{a11}_a$ show that $u^{1b}_b$ and $u^{a1}_a$ are all equal to the scalar $u^{11}_1$. The functor
-of the previous section for this basis is a monoidal equivalence from the category of $D'$ to that
-of $D$; it is essentially surjective because every object is a direct sum of the $\delta_c$.
+elsewhere. The indices of $\delta_a\otimes\delta_b$ at $c$ give a fusion basis on the $\delta_c$,
+normalized at the unit, whose skeletal data are $D$. Relabeling it and changing it by the gauge
+transformation that turns the relabeled data into $D'$ gives a fusion basis with data $D'$, again
+normalized at the unit: a gauge transformation between data normalized at the unit is the same
+scalar on all the spaces $\operatorname{Hom}(X_b,X_1\otimes X_b)$ and
+$\operatorname{Hom}(X_a,X_a\otimes X_1)$. Its functor is a monoidal equivalence from the category
+of $D'$ to that of $D$.
 
-For 2, a fully faithful $K$-linear monoidal functor $G$ maps a fusion basis on objects $X_i$ to a
-fusion basis on the $G(X_i)$ with the same F-matrices. If $G\colon\mathcal C\to\mathcal C'$ is
-an equivalence, it induces a bijection between the classes of simple objects, and the images of
-the representatives of $\mathcal C$ are isomorphic to the representatives of $\mathcal C'$. The
-skeletal data are therefore equivalent by part 2 of the theorem on fusion bases. The converse is 1
-combined with the equivalence $\Phi$.
+For 2, a fully faithful $K$-linear monoidal functor maps a fusion basis to a fusion basis with the
+same F-matrices. An equivalence $\mathcal C\to\mathcal C'$ maps the representatives of the simple
+objects of $\mathcal C$ to objects isomorphic to the representatives of $\mathcal C'$, so the
+skeletal data are equivalent by part 2 of the theorem on fusion bases. The converse is 1 combined
+with the equivalence $\Phi$.

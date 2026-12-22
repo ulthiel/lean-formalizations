@@ -1,5 +1,9 @@
 # Ribbon categories
 
+A ribbon structure on a braided rigid category is a twist compatible with duality. Braided fusion
+categories with a ribbon structure are the pre-modular categories, and Vafa's theorem says that
+the twists of their simple objects are roots of unity.
+
 Let $\mathcal C$ be a braided monoidal category with braiding $c$.
 
 ```result
@@ -43,7 +47,7 @@ A *pre-modular category* is a fusion category with a braiding and a ribbon struc
 ## Vafa's theorem
 
 Let $\mathcal C$ be a multifusion category over a field $k$ with a braiding and a ribbon structure.
-Then $\theta_X$ is a scalar for every simple object $X$.
+Since $\mathcal C$ is split, $\theta_X$ is a scalar for every simple object $X$.
 
 ```result
 source: EGNO
@@ -67,6 +71,12 @@ TensorCategory.vafa
 TensorCategory.exists_braiding_pow
 ```
 
+!!! note "Difference to EGNO"
+    The theorem is part of [EGNO; Corollary 8.18.2(i)](@citet). There, the ground field is
+    algebraically closed of characteristic zero, and the order is bounded in terms of the
+    dimension of $\mathcal C$. We do not bound the order, but $k$ is an arbitrary field and the
+    unit object need not be simple.
+
 ```result
 source: EGNO
 item: Theorem 8.18.1
@@ -76,15 +86,10 @@ lean: TensorCategory.anderson_moore_vafa
 The formula of Anderson, Moore and Vafa.
 ```
 
-The theorem is part of [EGNO; Corollary 8.18.2(i)](@citet). There, the ground field is
-algebraically closed of characteristic zero, and the order is bounded in terms of the dimension of
-$\mathcal C$. We do not bound the order, but $k$ is an arbitrary field and the unit object need not
-be simple.
-
 The proof uses the following formula. For objects $R,A,B,D$ on which the twist is a
-scalar, let $N=\dim_k\operatorname{Hom}(R,(A\otimes B)\otimes D)$. Then
+scalar, let $m=\dim_k\operatorname{Hom}(R,(A\otimes B)\otimes D)$. Then
 ```math
-(\theta_R\theta_A\theta_B\theta_D)^N=
+(\theta_R\theta_A\theta_B\theta_D)^m=
 \det(\theta_{A\otimes D}\otimes\operatorname{id}_B)\,
 \det(\operatorname{id}_A\otimes\theta_{B\otimes D})\,
 \det(\theta_{A\otimes B}\otimes\operatorname{id}_D),
@@ -98,7 +103,7 @@ TensorCategory.anderson_moore_vafa
 ```
 
 We apply it to $\operatorname{Hom}(X,(X\otimes X^*)\otimes X)$. The space is nonzero and the left hand side is
-$\theta_X^{4N}$. Every determinant on the right hand side is a product of $N$ twists
+$\theta_X^{4m}$. Every determinant on the right hand side is a product of $m$ twists
 of simple objects. Suppose that some twist is not a root of unity. Then there is a group morphism
 $\varphi\colon k^\times\to\mathbb Q$ which is nonzero on it. For a simple object $X$ for which
-$M=|\varphi(\theta_X)|$ is maximal, we get $4NM\le3NM$. This is a contradiction.
+$M=|\varphi(\theta_X)|$ is maximal, we get $4mM\le3mM$. This is a contradiction.

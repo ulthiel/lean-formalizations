@@ -1,7 +1,7 @@
 # Computing the simple objects
 
-Let $\mathcal C$ be a fusion category. Every simple object of $\mathcal Z(\mathcal C)$ is a
-subobject of some $I(X_i)$, see [The induction functor](CenterInduction.md), so the simple objects of
+Let $\mathcal C$ be a fusion category with simple objects $X_1,\dots,X_n$ up to isomorphism.
+Every simple object of $\mathcal Z(\mathcal C)$ is a subobject of some $I(X_i)$, see [The induction functor](CenterInduction.md), so the simple objects of
 $\mathcal Z(\mathcal C)$ can be found among the simple subobjects of the objects $I(X_i)$.
 [maurer2024computing; Section 4](@citet) turn this into algorithms. We prove that they are correct.
 Their subroutines, the decomposition of $I(X_i)$ into simple subobjects and bases of Hom-spaces,
@@ -57,17 +57,13 @@ In both cases the output is a list of pairwise non-isomorphic simple objects of
 $\mathcal Z(\mathcal C)$ that contains every simple object up to isomorphism.
 
 ```lean-decl
-TensorCategory.CenterAlgorithm.algorithm1
-TensorCategory.CenterAlgorithm.algorithm1_correct
 TensorCategory.CenterAlgorithm.IsCenterGenerating
-TensorCategory.CenterAlgorithm.algorithm2
+TensorCategory.CenterAlgorithm.algorithm1_correct
 TensorCategory.CenterAlgorithm.algorithm2_correct
-TensorCategory.CenterAlgorithm.exists_mono_induced_iff
 ```
 
-The algorithms are modelled as functions on lists, and the theorem is about these functions. They
-need neither a pivotal structure nor $\dim(\mathcal C)\neq0$. The decomposition of $I(X_i)$,
-however, is computed from its endomorphism algebra, which needs $\mathcal Z(\mathcal C)$ to be
+The algorithms are modelled as functions on lists. Their input, the decomposition of $I(X_i)$, is
+computed from the endomorphism algebra of $I(X_i)$, which needs $\mathcal Z(\mathcal C)$ to be
 semisimple, for instance $\mathcal C$ pivotal with $\dim(\mathcal C)\neq0$.
 
 An object $J$ of $\mathcal C$ is *invertible* if its evaluation and coevaluation are isomorphisms
@@ -119,7 +115,8 @@ lean: TensorCategory.CenterAlgorithm.algorithm3_correct
 Computes Hom-spaces of $\mathcal Z(\mathcal C)$ through the objects $I(S_j)$.
 ```
 
-**Theorem.** Let $\mathcal Z(\mathcal C)$ be semisimple and $S$ center-generating, and for each $j$
+**Theorem.** Let $\mathcal C$ be pivotal with $\dim(\mathcal C)\neq0$ and $S$ center-generating,
+and for each $j$
 let $A_j$ and $B_j$ span $\operatorname{Hom}_{\mathcal Z(\mathcal C)}(X,I(S_j))$ and
 $\operatorname{Hom}_{\mathcal Z(\mathcal C)}(I(S_j),Y)$. Then the composites $b\circ a$ with
 $a\in A_j$ and $b\in B_j$ span $\operatorname{Hom}_{\mathcal Z(\mathcal C)}(X,Y)$
@@ -129,9 +126,10 @@ $a\in A_j$ and $b\in B_j$ span $\operatorname{Hom}_{\mathcal Z(\mathcal C)}(X,Y)
 TensorCategory.CenterAlgorithm.algorithm3_correct
 ```
 
-Write $X$ as a direct sum of simple objects. Each simple summand embeds into some $I(S_j)$, and the
-embedding has a left inverse, so the component of a morphism $X\to Y$ at the summand factors through
-$I(S_j)$.
+Since $\mathcal Z(\mathcal C)$ is semisimple, see
+[Semisimplicity of the center](CenterSemisimple.md), $X$ is a direct sum of simple objects. Each
+simple summand embeds into some $I(S_j)$, and the embedding has a left inverse, so the component
+of a morphism $X\to Y$ at the summand factors through $I(S_j)$.
 
 !!! note "Comparison with the literature"
     [maurer2024computing; Definition 4.3](@citet) ask for subquotients instead of subobjects. If
@@ -186,7 +184,6 @@ $\operatorname{Hom}(X_l,X_i\otimes X_j)$.
 ```lean-decl
 TensorCategory.halfBraidingEquiv
 TensorCategory.hexagonFamily_of_span
-TensorCategory.familyDecomp_of_simples
 ```
 
 The condition with $X_j\cong\mathbf 1$ says that the $\gamma_i$ are natural with respect to
@@ -201,7 +198,7 @@ every object with a dual, see [Duals](Center.md#Duals), so $\gamma$ is a half-br
 
 !!! note "Comparison with the literature"
     [mueger2003subfactors2; Lemma 3.3](@citet) has no unit condition and relates the families
-    above to natural families satisfying the hexagon, invertible or not. His proof uses that the
+    above to natural families satisfying the hexagon, invertible or not. The proof there uses that the
     endomorphisms of a simple object are scalars, over an algebraically closed field, to obtain the
     naturality on the simple objects. We obtain it from the unit condition.
     [maurer2024computing; Remark 3.2](@citet) say that the algebraically closed base field plays
@@ -233,20 +230,6 @@ $\mathcal Z(\mathcal C)$.
 TensorCategory.Induction.certificate
 ```
 
-In particular $\mathcal Z(\mathcal C)$ is split if and only if $d_a=1$ for all $a$. In that case
-condition 1 holds automatically and 3 reads $\sum_a\sum_i[F(Z_a):X_i]^2=\sum_i[F(I(X_i)):X_i]$.
-
-```lean-decl
-TensorCategory.Induction.certificate_split
-```
-
-The right side of 3 depends only on $\mathcal C$:
-$[F(I(X_i)):X_i]=\sum_j[(X_j\otimes X_i)\otimes X_j^*:X_i]$.
-
-```lean-decl
-TensorCategory.Induction.mult_obj
-```
-
 By 1 and the semisimplicity of $\mathcal Z(\mathcal C)$ each $Z_a$ is simple, and by 2 the $Z_a$
 are pairwise non-isomorphic. By the adjunction $F\dashv I$,
 $\dim\operatorname{Hom}_{\mathcal Z(\mathcal C)}(Z_a,I(X_i))=[F(Z_a):X_i]$ and
@@ -261,14 +244,23 @@ $X$ has a simple summand that is not isomorphic to any $Z_a$. Every simple objec
 $\mathcal Z(\mathcal C)$ is a summand of some $I(X_i)$, so 3 excludes a simple object that is not
 isomorphic to any $Z_a$.
 
-```lean-decl
-TensorCategory.simple_of_isIso_of_ne_zero
-TensorCategory.sum_sq_div_finrank_le
-TensorCategory.Induction.finrank_hom_induced
-```
-
 Condition 1 cannot be weakened to a condition on $d_a$ alone: for a simple $Z$, the object
 $Z\oplus Z$ satisfies 2 and contributes to 3 exactly as $Z$ does.
+
+Under the conditions of the theorem, $\mathcal Z(\mathcal C)$ is split if and only if $d_a=1$
+for all $a$. In that case
+condition 1 holds automatically and 3 reads $\sum_a\sum_i[F(Z_a):X_i]^2=\sum_i[F(I(X_i)):X_i]$.
+
+```lean-decl
+TensorCategory.Induction.certificate_split
+```
+
+The right side of 3 depends only on $\mathcal C$:
+$[F(I(X_i)):X_i]=\sum_j[(X_j\otimes X_i)\otimes X_j^*:X_i]$.
+
+```lean-decl
+TensorCategory.Induction.mult_obj
+```
 
 The theorem takes the $Z_a$ as objects of $\mathcal Z(\mathcal C)$. A computer program produces
 objects $Z_a$ of $\mathcal C$ together with the values $\gamma_{a,i}\colon Z_a\otimes X_i\to
@@ -281,8 +273,9 @@ morphisms $f\colon Z_a\to Z_a$ with
 $(\mathrm{id}_{X_i}\otimes f)\circ\gamma_{a,i}=\gamma_{a,i}\circ(f\otimes\mathrm{id}_{X_i})$ for all
 $i$, and $d_a=\dim_kE_a$. Suppose that
 
-1. the $\gamma_{a,i}$ satisfy the equations of the previous section for $t$ in a basis of each
-   $\operatorname{Hom}(X_l,X_i\otimes X_j)$, and $\gamma_{a,i_0}$ is given by the unitors;
+1. the $\gamma_{a,i}$ satisfy the equations of the theorem on half-braidings above for $t$ in a
+   basis of each $\operatorname{Hom}(X_l,X_i\otimes X_j)$, and $\gamma_{a,i_0}$ is given by the
+   unitors;
 2. $E_a$ is a division algebra: $d_a\neq0$, and every nonzero element of $E_a$ is an isomorphism;
 3. for $a\neq b$, the only morphism $f\colon Z_a\to Z_b$ with
    $(\mathrm{id}_{X_i}\otimes f)\circ\gamma_{a,i}=\gamma_{b,i}\circ(f\otimes\mathrm{id}_{X_i})$ for
@@ -296,11 +289,10 @@ split center, 2 is replaced by $d_a=1$ and 4 by $\sum_a\sum_i[Z_a:X_i]^2=\sum_i[
 ```lean-decl
 TensorCategory.Induction.certificate_of_families
 TensorCategory.Induction.certificate_of_families_split
-TensorCategory.centerHomEquiv
 ```
 
-By the previous section the $\gamma_{a,i}$ extend uniquely to half-braidings. A morphism of
-$\mathcal C$ between two central objects is a morphism in $\mathcal Z(\mathcal C)$ if it commutes
+By the theorem on half-braidings above, the $\gamma_{a,i}$ extend uniquely to half-braidings. A
+morphism of $\mathcal C$ between two central objects is a morphism in $\mathcal Z(\mathcal C)$ if it commutes
 with the half-braidings at the simple objects, since both sides are natural, and its inverse in
 $\mathcal C$ is then a morphism in $\mathcal Z(\mathcal C)$ as well. So 2 and 3 are conditions 1
 and 2 of the previous theorem.

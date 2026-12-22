@@ -1,5 +1,10 @@
 # Fusion categories
 
+Fusion categories are usually defined over an algebraically closed field. Over an arbitrary field
+one has to decide whether the endomorphism ring of a simple object must be the ground field. We
+keep both variants: fusion categories require it for every simple object, weak fusion categories
+only for the unit object.
+
 Let $k$ be a field and let $\mathcal C$ be a $k$-linear abelian category.
 
 ```result
@@ -31,7 +36,7 @@ An object $X$ is *scalar* if the canonical map
 k\longrightarrow\operatorname{End}(X),\qquad a\longmapsto a\cdot\operatorname{id}_X,
 ```
 is bijective. The category is *split* if all simple objects are scalar
-[maurer2024computing; Section 2.1](@cite).
+[EGNO; Section 4.16](@cite), [maurer2024computing; Section 2.1](@cite).
 
 ```lean-decl
 TensorCategory.IsScalar
@@ -158,8 +163,8 @@ source: maurer2024computing
 item: Section 2.1
 status: formalized
 
-The definition of a weak fusion category requires that $\mathbf 1$ is simple. Section 5.3 uses
-$\operatorname{End}(\mathbf 1)=k$ for weak fusion categories in (5.3), and Section 5.1 needs it: for
+The definition of a weak fusion category only requires that $\mathbf 1$ is simple. But (5.3) uses
+$\operatorname{End}(\mathbf 1)=k$ for weak fusion categories, and Section 5.1 needs it: for
 $\mathcal C=\operatorname{Vec}_{\mathbb Q(i)}$ over $\mathbb Q$ the unit is simple with
 $\operatorname{End}(\mathbf 1)=\mathbb Q(i)$, and $\mathcal C\boxtimes\mathbb Q(i)$ has a unit with
 two simple summands, since $\mathbb Q(i)\otimes_{\mathbb Q}\mathbb Q(i)\cong\mathbb Q(i)^2$. The

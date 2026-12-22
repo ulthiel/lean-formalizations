@@ -20,9 +20,10 @@ The half-braiding of $I(V)$.
 
 # The induction functor
 
-Let $\mathcal C$ be a fusion category over a field $k$. The forgetful functor
-$F\colon\mathcal Z(\mathcal C)\to\mathcal C$ has a right adjoint $I$, the induction functor
-[EGNO; Section 9.2](@cite), with
+The simple objects of the center are found inside the objects induced from $\mathcal C$. Let
+$\mathcal C$ be a fusion category over a field $k$ with simple objects $X_1,\dots,X_n$ up to
+isomorphism. The forgetful functor $F\colon\mathcal Z(\mathcal C)\to\mathcal C$ has a right
+adjoint $I$, the induction functor [EGNO; Section 9.2](@cite), with
 ```math
 F(I(V))=\bigoplus_j(X_j\otimes V)\otimes X_j^*
 ```
@@ -36,10 +37,8 @@ depend on the bases, and the bases may come from any decomposition of $W\otimes 
 objects.
 
 ```lean-decl
-TensorCategory.Decomp.sum_bilin_eq
-TensorCategory.Induction.halfBraiding
 TensorCategory.Induction.induced
-TensorCategory.Induction.induced_halfBraiding_component
+TensorCategory.Induction.halfBraiding
 ```
 
 ```result
@@ -64,18 +63,12 @@ of $\mathbf 1$.
 
 ```lean-decl
 TensorCategory.Induction.inductionFunctor
-TensorCategory.Induction.adjEquiv
 TensorCategory.Induction.adjunction
-TensorCategory.Induction.adjunction_homEquiv_symm_apply
 ```
 
 The main point is that a morphism $Z\to I(V)$ in $\mathcal Z(\mathcal C)$ is determined by its
 component at $\mathbf 1$. This follows from the half-braiding at $X_j$: its component from the summand
 $j$ to the summand $\mathbf 1$ is, up to isomorphisms, the evaluation of $X_j$.
-
-```lean-decl
-TensorCategory.Induction.eq_zero_of_unit_component
-```
 
 ```result
 source: maurer2024computing
@@ -137,19 +130,15 @@ $\operatorname{Hom}_{\mathcal Z(\mathcal C)}(I(V),Y)\to\operatorname{Hom}_{\math
 restricts a morphism to the summand of $\mathbf 1$.
 
 ```lean-decl
-TensorCategory.Induction.res
 TensorCategory.Induction.res_bijective
 TensorCategory.Induction.adjunctionLeft
-TensorCategory.Induction.adjunctionLeft_homEquiv_apply
 ```
 
 A morphism $I(V)\to Y$ in $\mathcal Z(\mathcal C)$ is determined by its restriction to the summand
-of $\mathbf 1$. This follows from the half-braiding at the left dual ${}^*X_j$. Since
-$\operatorname{Hom}(\mathbf 1,{}^*X_j\otimes X_l)$ is one-dimensional for $l=j$ and zero otherwise,
-its component from the summand of $\mathbf 1$ to the summand $j$ is a single term
-$(f\otimes\operatorname{id}_V)\otimes g$, with $f$ the coevaluation of ${}^*X_j$, and its
-components to the other summands vanish. Hence the restriction is injective. Both
-sides have the same dimension, since $\mathcal C$ and $\mathcal Z(\mathcal C)$ are semisimple and
+of $\mathbf 1$. This follows from the half-braiding at the left dual ${}^*X_j$: its component from
+the summand of $\mathbf 1$ to the summand $j$ is built from the coevaluation of ${}^*X_j$, and its
+components to the other summands vanish. Hence the restriction is injective. Both sides have the
+same dimension, since $\mathcal C$ and $\mathcal Z(\mathcal C)$ are semisimple and
 $\dim\operatorname{Hom}(A,B)=\dim\operatorname{Hom}(B,A)$ in a semisimple category:
 ```math
 \dim\operatorname{Hom}_{\mathcal Z(\mathcal C)}(I(V),Y)
@@ -158,21 +147,16 @@ $\dim\operatorname{Hom}(A,B)=\dim\operatorname{Hom}(B,A)$ in a semisimple catego
 =\dim\operatorname{Hom}_{\mathcal C}(V,F(Y)).
 ```
 
-```lean-decl
-TensorCategory.Induction.eq_zero_of_unit_component_left
-TensorCategory.finrank_hom_symm
-```
+!!! note "Difference to Bruguières–Virelizier"
+    [bruguieres2013center; Theorem 2.1](@citet) show that $I$ is left adjoint to $F$ for every
+    pivotal fusion category over a commutative ring, without a condition on
+    $\dim(\mathcal C)$. Our proof uses the semisimplicity of $\mathcal Z(\mathcal C)$ and
+    therefore needs $\dim(\mathcal C)\neq0$.
 
 !!! note "Comparison with the literature"
     [EGNO; Section 9.2](@citet) define $I$ as a right adjoint and do not write down its
-    half-braiding. [maurer2024computing; Section 4.1](@citet) use $I$ as a two-sided adjoint and give
-    the other adjunction. The half-braidings of EGNO are inverse to ours.
-    [bruguieres2013center; Theorem 2.1](@citet) show that $I$ is left adjoint to $F$ for every
-    pivotal fusion category, and [maurer2024computing; (4.4)](@citet) give the bijection
-    $\operatorname{Hom}_{\mathcal C}(V,F(Y))\to\operatorname{Hom}_{\mathcal Z(\mathcal C)}(I(V),Y)$
-    explicitly, with weights $\dim_R(X_i)$. Our proof of the adjunction does not use this formula;
-    the formula is proved in the next subsection. Our proof needs the semisimplicity of
-    $\mathcal Z(\mathcal C)$, hence the assumption $\dim(\mathcal C)\neq0$.
+    half-braiding; their half-braidings are inverse to ours. [maurer2024computing; Section 4.1](@citet)
+    use $I$ as a two-sided adjoint and give both bijections explicitly, see the next section.
 
 ```correction
 source: maurer2024computing
@@ -189,7 +173,7 @@ induction functor.
 ## Explicit formulas for the adjunctions
 
 Let $\iota_i$ and $p_i$ be the inclusion and projection of the summand $(X_i\otimes V)\otimes X_i^*$
-of $F(I(V))$, let $X_1=\mathbf 1$, so that $p_1$ is the projection onto the summand of $\mathbf 1$,
+of $F(I(V))$. Let $X_1=\mathbf 1$, so that $p_1$ is the projection onto the summand of $\mathbf 1$,
 identified with $V$, and let $(Z,\gamma)$ be an object of $\mathcal Z(\mathcal C)$. For $f\colon Z\to V$ let
 ```math
 \sigma_i(f)\colon Z\to Z\otimes(X_i\otimes X_i^*)\to(Z\otimes X_i)\otimes X_i^*
@@ -225,20 +209,15 @@ The bijections of the adjunctions $F\dashv I$ and $I\dashv F$.
    [maurer2024computing; (4.4), (4.5)](@cite).
 
 ```lean-decl
-TensorCategory.Induction.sigmaMT
 TensorCategory.Induction.adjunction_homEquiv_f
-TensorCategory.Induction.phiMT
 TensorCategory.Induction.adjunctionLeft_homEquiv_symm_f
 ```
 
-Part 1 unfolds the construction of the bijection. For part 2, the morphism
+Part 1 follows from the description of the bijection above, since half-braidings are compatible
+with the coevaluation of $X_i$. For part 2, the morphism
 $\sum_i\dim(X_i^*)\,\varphi_i(f)\circ p_i$ is $\dim(\mathcal C)\,E(f\circ p_1)$, with $E$ the
-average of the section on semisimplicity, so it is a morphism in $\mathcal Z(\mathcal C)$. The
-$i$-th summand of $E(f\circ p_1)$ vanishes on the summands $j\neq i$ and is
+average of [Semisimplicity of the center](CenterSemisimple.md), so it is a morphism in
+$\mathcal Z(\mathcal C)$. The $i$-th summand of $E(f\circ p_1)$ vanishes on the summands
+$j\neq i$ and is
 $\dim(\mathcal C)^{-1}\dim(X_i^*)\,\varphi_i(f)$ on the summand $i$. Restricted to the summand of
 $\mathbf 1$ the morphism is $f$, so it is the image of $f$.
-
-```lean-decl
-TensorCategory.Induction.globalDim_smul_average
-TensorCategory.Induction.ι_loop_self
-```

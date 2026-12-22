@@ -1,5 +1,9 @@
 # Pivotal and spherical categories
 
+Traces of endomorphisms, and hence dimensions of objects, need an identification of every object
+with its double dual. A pivotal structure provides it, and a spherical structure is one for which
+every object has the same dimension as its dual.
+
 Let $\mathcal C$ be a rigid monoidal category. As in [Duals](Duals.md), $X^*$ denotes the left
 dual of $X$, with $\operatorname{ev}_X\colon X^*\otimes X\to\mathbf 1$ and
 $\operatorname{coev}_X\colon\mathbf 1\to X\otimes X^*$.
@@ -52,14 +56,15 @@ Left and right dimensions.
 
 ## Traces and dimensions
 
-Let $a$ be a pivotal structure and $f\colon X\to X$ an endomorphism. The *left trace* of $f$ is
+For a morphism $b\colon X\to X^{**}$ let
 ```math
-\operatorname{Tr}^L(f)\colon\mathbf 1\xrightarrow{\operatorname{coev}_X}X\otimes X^*
-\xrightarrow{a_Xf\otimes\operatorname{id}}X^{**}\otimes X^*
+\operatorname{Tr}(b)\colon\mathbf 1\xrightarrow{\operatorname{coev}_X}X\otimes X^*
+\xrightarrow{b\otimes\operatorname{id}}X^{**}\otimes X^*
 \xrightarrow{\operatorname{ev}_{X^*}}\mathbf 1,
 ```
-which is $\operatorname{Tr}^L(a_Xf)$ in the notation of [EGNO; Definition 4.7.1](@cite). The
-*right trace* of $f$ is
+the left trace of $b$ in [EGNO; Definition 4.7.1](@cite). Let $a$ be a pivotal structure and
+$f\colon X\to X$ an endomorphism. The *left trace* of $f$ is
+$\operatorname{Tr}^L(f)=\operatorname{Tr}(a_Xf)$. The *right trace* of $f$ is
 ```math
 \operatorname{Tr}^R(f)\colon\mathbf 1\xrightarrow{\operatorname{coev}_{X^*}}X^*\otimes X^{**}
 \xrightarrow{\operatorname{id}\otimes fa_X^{-1}}X^*\otimes X
@@ -128,7 +133,6 @@ TensorCategory.rightTrace_comp
 TensorCategory.leftTrace_tensor
 TensorCategory.pivot_dual
 TensorCategory.rightTrace_eq_leftTrace_dual
-TensorCategory.rightDim_eq_leftDim_dual
 ```
 
 ```correction
@@ -137,8 +141,10 @@ item: Proposition 4.7.3 (3)
 status: formalized
 
 EGNO state the multiplicativity of traces in every rigid monoidal category. It needs
-$\operatorname{End}(\mathbf 1)=k$. In a multifusion category with
-$\operatorname{End}(\mathbf 1)=k^n$, the trace of $g$ remains inside the loop of $f$. For instance,
+$\operatorname{End}(\mathbf 1)=k$. In $\operatorname{Tr}^L(f\otimes g)$ the loop of $g$ lies inside
+the loop of $f$, and the element $\operatorname{Tr}^L(g)$ of $\operatorname{End}(\mathbf 1)$ can be taken
+out of it if it is a multiple of the identity. In a multifusion category with
+$\operatorname{End}(\mathbf 1)=k^n$, the statement fails. For instance,
 if $X\in\mathcal C_{ij}$ and $Y\in\mathcal C_{jk}$ with $i\ne j$, then
 $\operatorname{Tr}^L(\operatorname{id}_X)\operatorname{Tr}^L(\operatorname{id}_Y)=0$, while
 $\operatorname{Tr}^L(\operatorname{id}_{X\otimes Y})$ need not vanish. If
@@ -177,24 +183,26 @@ pivotal structure*, or is *pivotal*, if
 
 $$\tilde\xi_{X^*}\circ F(a_X)=(\tilde\xi_X)^*\circ a_{F(X)}\qquad\text{for all }X.$$
 
-Every monoidal functor preserves traces up to the duality transformation: for
-$b\colon X\to X^{**}$,
+**Proposition.** Every monoidal functor $F$ preserves traces up to the duality transformation:
+for $b\colon X\to X^{**}$,
 
 $$F(\operatorname{Tr}(b))=\operatorname{Tr}\big((\tilde\xi_X^{-1})^*\circ\tilde\xi_{X^*}\circ F(b)\big),$$
 
 where $F(\operatorname{Tr}(b))$ is read in $\operatorname{End}(\mathbf 1)$ through the unit
 isomorphism of $F$ [ng2007higher; Lemma 6.1](@cite). Hence pivotal functors preserve left traces.
 
-Conversely, let $F$ be additive and let $\mathcal C$ be semisimple. If for every simple object $S$
-the object $F(S)$ has scalar endomorphisms and nonzero dimension, and $F(\dim S)=\dim F(S)$, then
-$F$ is pivotal. The composite $(\tilde\xi_X^{-1})^*\circ\tilde\xi_{X^*}\circ F(a_X)$ is natural in
-$X$, so it suffices to compare it with $a_{F(X)}$ on simple objects. There it is
-$c\,a_{F(S)}$ for a scalar $c$, and by the trace formula $c\dim F(S)=F(\dim S)=\dim F(S)$, so
+**Proposition.** Let $\mathcal C$ and $\mathcal D$ be pivotal, and let $\mathcal D$ be linear over
+a field. Let $F$ be additive and $\mathcal C$ semisimple. If for every simple object $S$ the object
+$F(S)$ has scalar endomorphisms and nonzero left dimension, and $F$ maps the left dimension of $S$
+to that of $F(S)$, then $F$ is pivotal.
+
+The composite $(\tilde\xi_X^{-1})^*\circ\tilde\xi_{X^*}\circ F(a_X)$ is natural in $X$, so it
+suffices to compare it with $a_{F(X)}$ on simple objects. There it is $c\,a_{F(S)}$ for a scalar
+$c$, and by the trace formula $c\dim F(S)=F(\dim S)=\dim F(S)$ for the left dimensions, so
 $c=1$. This is the argument of [ng2007higher; Corollary 6.2](@cite), where it is applied to the
 canonical pivotal structures of pseudo-unitary categories.
 
 ```lean-decl
-TensorCategory.mapExactPairing
 TensorCategory.dualityIso
 TensorCategory.IsPivotalFunctor
 TensorCategory.map_qtrace
@@ -252,18 +260,14 @@ Dimensions are algebraic integers, for pivotal fusion categories.
 TensorCategory.leftDim_ne_zero
 TensorCategory.pivot_unit
 TensorCategory.dim
-TensorCategory.dim_tensor
-TensorCategory.dim_unit
 TensorCategory.dimHom
-TensorCategory.dimHom_toElem
 TensorCategory.isIntegral_dim
 ```
 
-!!! note "Differences to EGNO"
-    EGNO assume that $k$ is algebraically closed in Section 4.8. We only assume that
-    $\mathcal C$ is split. By [EGNO; Remark 2.4.9](@cite), $a_{\mathbf 1}$ is always the
-    canonical isomorphism; we prove this only for fusion categories, from the fact that
-    $\dim(\mathbf 1)$ is a nonzero idempotent of $k$.
+!!! note "Difference to EGNO"
+    By [EGNO; Remark 2.4.9](@cite), $a_{\mathbf 1}$ is always the canonical isomorphism. We
+    prove this only for fusion categories, from the fact that $\dim(\mathbf 1)$ is a nonzero
+    idempotent of $k$.
 
 ## Spherical structures
 
@@ -318,7 +322,6 @@ finite-dimensional vector spaces over $k$ [EGNO; Example 4.7.10](@cite). It is s
 $\dim(X)=\dim_kX\cdot1_k$.
 
 ```lean-decl
-TensorCategory.Vec.rightAdjointMate_eq
 TensorCategory.Vec.pivotIso
 TensorCategory.Vec.dim_eq
 TensorCategory.Vec.isSpherical

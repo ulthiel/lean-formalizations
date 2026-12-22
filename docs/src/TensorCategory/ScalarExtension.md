@@ -1,5 +1,11 @@
 # Scalar extension
 
+The center of a fusion category over $k$ need not be split, and [maurer2024computing; Section 5](@citet)
+compute it by extending scalars to a field $K$ over which it splits. This page constructs the
+scalar extension $\mathcal C\boxtimes K$, shows that it is again a (weak) fusion category, and
+proves $\mathcal Z(\mathcal C)\boxtimes K\simeq\mathcal Z(\mathcal C\boxtimes K)$ for pivotal
+fusion categories with $\dim(\mathcal C)\neq0$.
+
 Let $k\subseteq K$ be fields and let $\mathcal C$ be a $k$-linear category.
 
 ## The category $\mathcal C\otimes K$
@@ -19,7 +25,6 @@ $1\otimes a$.
 TensorCategory.ExtendScalars
 TensorCategory.ExtendScalars.incl
 TensorCategory.ExtendScalars.exactPairing
-TensorCategory.ExtendScalars.doubleDualTensorHom_eq_pure
 ```
 
 ## The Karoubi envelope of a monoidal category
@@ -32,25 +37,21 @@ Karoubi envelope; the right dual of $(X,p)$ is $(X^*,p^*)$.
 TensorCategory.KaroubiMonoidal.exactPairing
 ```
 
-Mates in the Karoubi envelope are computed in $\mathcal D$: the mate of a morphism
-$f\colon(X,p)\to(Y,q)$ is $f^*$. The monoidal structure
-$(X,p)^{**}\otimes(Y,q)^{**}\to((X,p)\otimes(Y,q))^{**}$ of the double dual functor is that of
-$\mathcal D$ followed by $(p\otimes q)^{**}$. Hence a pivotal structure $a$ on $\mathcal D$ gives
-the pivotal structure $a_{(X,p)}=a_X\circ p$ on the Karoubi envelope, and the left trace of an
-endomorphism of $(X,p)$ is its left trace in $\mathcal D$. In particular, the left dimension of
-$(X,p)$ is the left trace of $p$.
+Duals and mates in the Karoubi envelope are computed in $\mathcal D$. Hence a pivotal structure
+$a$ on $\mathcal D$ gives the pivotal structure $a_{(X,p)}=a_X\circ p$ on the Karoubi envelope,
+and the left trace of an endomorphism of $(X,p)$ is its left trace in $\mathcal D$. In particular,
+the left dimension of $(X,p)$ is the left trace of $p$.
 
 ```lean-decl
-TensorCategory.KaroubiMonoidal.pairingMate_f
-TensorCategory.KaroubiMonoidal.rightAdjointMate_f
-TensorCategory.KaroubiMonoidal.doubleDualTensorHom_f
 TensorCategory.KaroubiMonoidal.pivotIso
 TensorCategory.KaroubiMonoidal.leftTrace_f
 ```
 
 ## Abelian categories from regular morphisms
 
-A morphism $f\colon X\to Y$ is *regular* if $fgf=f$ for some $g\colon Y\to X$.
+Scalar extension can create idempotents that do not split, so $\mathcal C\otimes K$ need not be
+abelian. Its Karoubi envelope is abelian by the following criterion. A morphism
+$f\colon X\to Y$ is *regular* if $f\circ g\circ f=f$ for some $g\colon Y\to X$.
 
 **Theorem.** An idempotent complete preadditive category with finite biproducts in which every
 morphism is regular is abelian. Every monomorphism and every epimorphism in it splits.
@@ -58,13 +59,11 @@ morphism is regular is abelian. Every monomorphism and every epimorphism in it s
 ```lean-decl
 CategoryTheory.abelianOfRegular
 CategoryTheory.regular_of_regular_endo
-CategoryTheory.Karoubi.exists_comp_comp_eq
-CategoryTheory.IsSemisimpleRing.exists_mul_mul_eq
 ```
 
-The kernel of $f$ is the image of the idempotent $1-fg$ and its cokernel is the image of $1-gf$.
-If all endomorphisms are regular, so are all morphisms, by looking at
-$X\oplus Y$. Elements of semisimple rings are regular.
+The kernel of $f$ is the image of the idempotent $1-g\circ f$ and its cokernel is the image of
+$1-f\circ g$. If all endomorphisms are regular, so are all morphisms, by looking at $X\oplus Y$.
+Elements of semisimple rings are regular.
 
 ## The scalar extension $\mathcal C\boxtimes K$
 
@@ -83,9 +82,7 @@ many simple objects and finite-dimensional morphism spaces.
 
 ```lean-decl
 TensorCategory.ScalarExt
-TensorCategory.ExtendScalars.exists_comp_comp_eq
 TensorCategory.ScalarExt.exists_iso_ofExt
-TensorCategory.ScalarExt.isMultifusion
 TensorCategory.ScalarExt.isFusion
 ```
 
@@ -105,7 +102,6 @@ argument above goes through as soon as these rings are semisimple.
 extension. Then $K\otimes_kA$ is semisimple.
 
 ```lean-decl
-Ulthiel.isSimpleRing_tensorProduct_of_isCentral
 Ulthiel.isSemisimpleRing_tensorProduct
 ```
 
@@ -113,9 +109,7 @@ By the Wedderburn–Artin theorem it suffices to treat a division algebra $D$. I
 finite extension of $k$, separable since $k$ is perfect. So $L\otimes_kK$ is reduced and Artinian,
 hence a finite product of fields $F_j$, and $K\otimes_kD\cong D\otimes_L(L\otimes_kK)$ is the
 product of the rings $D\otimes_LF_j$. Since $D$ is central over $L$, each $D\otimes_LF_j$ is a
-simple ring: a nonzero element of an ideal with the fewest terms in a basis of $F_j$ over $L$ can
-be scaled to have central coefficients, and is then a unit. Being finite-dimensional over $F_j$,
-it is semisimple.
+simple ring, finite-dimensional over $F_j$, hence semisimple.
 
 ```result
 source: maurer2024computing
@@ -125,6 +119,7 @@ lean: TensorCategory.ExtendScalars.IsRegular
 lean: TensorCategory.ScalarExt.isWeakFusion_of_perfectField
 lean: TensorCategory.ScalarExt.isFusion_of_isSplit
 lean: TensorCategory.ScalarExt.isFusion_of_perfectField_of_isAlgClosed
+lean: TensorCategory.ScalarExt.simpleClassMap_bijective
 
 The scalar extension $\mathcal D\boxtimes K=\operatorname{Kar}(\mathcal D\otimes K)$ of a weak
 fusion category $\mathcal D$, and that non-isomorphic simple objects of a fusion category remain
@@ -138,7 +133,6 @@ non-isomorphic, which is in the section on pivotal structures.
    algebraically closed.
 
 ```lean-decl
-TensorCategory.ExtendScalars.IsRegular
 TensorCategory.ScalarExt.isWeakFusion_of_perfectField
 TensorCategory.ScalarExt.isFusion_of_isSplit
 TensorCategory.ScalarExt.isFusion_of_perfectField_of_isAlgClosed
@@ -151,7 +145,7 @@ $\mathcal C$ in the sense of [maurer2024computing; Section 5.1](@citet).
 
 ## Pivotal structures on $\mathcal C\boxtimes K$
 
-Let $\mathcal C$ be a pivotal fusion category over $k$. By the two previous sections,
+Let $\mathcal C$ be a pivotal fusion category over $k$. By the first two sections,
 $\mathcal C\boxtimes K$ is pivotal, with the pivotal structure $1\otimes a$ on the objects of
 $\mathcal C$.
 
@@ -169,13 +163,10 @@ $\mathcal C$.
    category over $K$.
 
 ```lean-decl
-TensorCategory.ExtendScalars.leftTrace_tmul
-TensorCategory.ScalarExt.dim_ofExt
 TensorCategory.ScalarExt.simpleClassMap_bijective
 TensorCategory.ScalarExt.globalDim_eq
 TensorCategory.ScalarExt.isSpherical
 TensorCategory.ScalarExt.isWeakFusion_center
-TensorCategory.ScalarExt.isWeakFusion_scalarExtCenter
 ```
 
 For the third statement, the dimension of an object $(X,p)$ is the left trace of $p$ in
@@ -214,6 +205,7 @@ lean: TensorCategory.centerScalarExtFullyFaithful
 lean: TensorCategory.centerScalarExtBraided
 lean: TensorCategory.centerScalarExt_isEquivalence
 lean: TensorCategory.centerScalarExt_isEquivalence_of_charZero
+lean: TensorCategory.ScalarExt.globalDim_eq
 
 The category in which Algorithm 4 computes: $\mathcal Z(\mathcal C)\boxtimes K$ is equivalent to
 $\mathcal Z(\mathcal C\boxtimes K)$, and $\mathcal C\boxtimes K$ is pivotal with
@@ -226,28 +218,23 @@ $\mathcal Z(\mathcal C)\boxtimes K\simeq\mathcal Z(\mathcal C\boxtimes K)$ as br
 categories.
 
 ```lean-decl
-TensorCategory.KaroubiMonoidal.centerKaroubiExtFullyFaithful
-TensorCategory.ExtendScalars.centerExtendFullyFaithful
 TensorCategory.centerScalarExt
-TensorCategory.centerScalarExtFullyFaithful
-TensorCategory.centerScalarExtBraided
 TensorCategory.centerScalarExt_isEquivalence
 TensorCategory.centerScalarExt_isEquivalence_of_charZero
 ```
 
 In characteristic zero the assumption $\dim(\mathcal C)\neq0$ always holds, see
-[The center](Center.md).
+[Semisimplicity of the center](CenterSemisimple.md#The-dimension-in-characteristic-zero).
 
 A morphism $\sum_ib_i\otimes f_i$ of $\mathcal C\otimes K$, with $(b_i)$ a basis of $K$ over $k$,
 commutes with the half-braidings if and only if every $f_i$ does; this gives full faithfulness.
 For the equivalence, let $Z$ be an object of $\mathcal Z(\mathcal C\boxtimes K)$. Since
 $\mathcal Z(\mathcal C\boxtimes K)$ is semisimple, $Z$ is a summand of the induced object
 $I(F(Z))$, and $F(Z)$ is a summand of an object $Y$ of $\mathcal C$, so $Z$ is a summand of
-$I(Y)$. The two adjunctions between $F$ and $I$ over $K$ give morphisms between $I(Y)$ and the image
-$A$ of the induced object $I(Y)$ of $\mathcal Z(\mathcal C)$, built from the unit and the counit of
-$F\dashv I$ over $k$, which exhibit $I(Y)$ as a summand of $A$. To check this one compares the
-components of the induced objects over $K$ and over $k$; they agree because the maps defining the
-adjunction are compatible with scalar extension.
+$I(Y)$. The two adjunctions between $F$ and $I$ over $K$, together with the unit and the counit
+of $F\dashv I$ over $k$, exhibit $I(Y)$ as a summand of the image under $\Phi$ of the induced
+object $I(Y)$ of $\mathcal Z(\mathcal C)$; the maps defining the adjunctions are compatible with
+scalar extension.
 
 !!! note "The assumption $\dim(\mathcal C)\neq0$"
     Full faithfulness and the braided monoidal structure of $\Phi$ hold without assumptions on

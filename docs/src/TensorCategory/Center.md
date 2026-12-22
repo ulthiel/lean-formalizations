@@ -9,8 +9,11 @@ The Drinfeld center $\mathcal Z(\mathcal C)$. Our half-braidings are the inverse
 
 # The center
 
-Let $\mathcal C$ be a monoidal category. We use the Drinfeld center
-$\mathcal Z(\mathcal C)$ in Mathlib. This page states its conventions.
+Let $\mathcal C$ be a monoidal category. We use the Drinfeld center $\mathcal Z(\mathcal C)$ of
+Mathlib. This page fixes its conventions and shows that the linear, abelian, rigid and pivotal
+structures of $\mathcal C$ pass to $\mathcal Z(\mathcal C)$. The following pages treat
+semisimplicity, the induction functor, the computation of the simple objects and the dimension of
+$\mathcal Z(\mathcal C)$.
 
 A *half-braiding* of an object $X$ is a family of isomorphisms
 ```math
@@ -37,8 +40,10 @@ The braiding of $\mathcal Z(\mathcal C)$. Under the identification of the half-b
 reverse of ours.
 ```
 
-The objects of $\mathcal Z(\mathcal C)$ are the pairs $(X,\gamma)$. The braiding of
-$(X,\gamma)$ and $(Y,\delta)$ is $\gamma_Y$.
+The objects of $\mathcal Z(\mathcal C)$ are the pairs $(X,\gamma)$ of an object and a
+half-braiding of it. A morphism $(X,\gamma)\to(Y,\delta)$ is a morphism $f\colon X\to Y$ with
+$\delta_U\circ(f\otimes\operatorname{id}_U)=(\operatorname{id}_U\otimes f)\circ\gamma_U$ for all
+$U$. The braiding of $(X,\gamma)$ and $(Y,\delta)$ is $\gamma_Y$.
 
 ```lean-decl
 TensorCategory.Center.braiding_hom_f
@@ -75,7 +80,7 @@ $k$-linear, faithful and exact.
 ```result
 source: EGNO
 item: Exercise 7.13.7
-status: formalized
+status: formalized with changes
 lean: TensorCategory.Center.linear
 lean: TensorCategory.Center.monoidalLinear
 lean: TensorCategory.Center.abelian
@@ -84,7 +89,8 @@ lean: TensorCategory.Center.linear_forget
 lean: TensorCategory.Center.preservesFiniteLimits_forget
 lean: TensorCategory.Center.preservesFiniteColimits_forget
 
-The center of an indecomposable multitensor category is abelian.
+The center of an indecomposable multitensor category is a tensor category. Formalized: it is
+abelian.
 ```
 
 **Theorem.** $\mathcal Z(\mathcal C)$ is a $k$-linear abelian monoidal category with
@@ -92,40 +98,24 @@ $k$-bilinear tensor product. The forgetful functor $\mathcal Z(\mathcal C)\to\ma
 $k$-linear, faithful and exact [bruguieres2013center; Section 1J](@cite).
 
 ```lean-decl
-TensorCategory.Center.linear
-TensorCategory.Center.monoidalLinear
 TensorCategory.Center.abelian
-TensorCategory.Center.faithful_forget
-TensorCategory.Center.linear_forget
+TensorCategory.Center.monoidalLinear
 TensorCategory.Center.preservesFiniteLimits_forget
 TensorCategory.Center.preservesFiniteColimits_forget
 ```
 
-Sums and scalar multiples of morphisms are formed in $\mathcal C$. Let
-$f\colon(X,\gamma)\to(Y,\delta)$ be a morphism in $\mathcal Z(\mathcal C)$ and
-$\iota\colon K\to X$ a kernel of $f$ in $\mathcal C$. The functors $-\otimes U$ and $U\otimes-$
-have left and right adjoints, given by tensoring with duals, and are therefore exact
-[EGNO; Proposition 4.2.1](@cite). So $\iota\otimes\operatorname{id}_U$ is a kernel of
-$f\otimes\operatorname{id}_U$, and $\operatorname{id}_U\otimes\iota$ is a kernel of
-$\operatorname{id}_U\otimes f$. Since $f$ is a morphism in $\mathcal Z(\mathcal C)$, $\gamma_U$ and $\delta_U$ identify these
-two morphisms. This gives an isomorphism $K\otimes U\cong U\otimes K$ compatible with
-$\gamma_U$. These isomorphisms form a half-braiding of $K$, and $(K,\iota)$ is a kernel of $f$
-in $\mathcal Z(\mathcal C)$. Cokernels are dual. The half-braiding of $X\oplus Y$ is the direct
-sum of $\gamma$ and $\delta$.
-
-```lean-decl
-TensorCategory.Center.kernelObj
-TensorCategory.Center.kernelIsLimit
-TensorCategory.Center.cokernelObj
-TensorCategory.Center.cokernelIsColimit
-TensorCategory.Center.biprodObj
-```
+Sums and scalar multiples of morphisms are formed in $\mathcal C$. For kernels, let
+$f\colon(X,\gamma)\to(Y,\delta)$ be a morphism in $\mathcal Z(\mathcal C)$ with kernel
+$\iota\colon K\to X$ in $\mathcal C$. Tensoring with an object is exact, since it has adjoints on
+both sides given by the duals [EGNO; Proposition 4.2.1](@cite). Hence $\gamma_U$ and $\delta_U$
+induce an isomorphism $K\otimes U\cong U\otimes K$; these isomorphisms form a half-braiding of
+$K$, and $(K,\iota)$ is a kernel of $f$ in $\mathcal Z(\mathcal C)$. Cokernels are dual.
 
 !!! note "Comparison with the literature"
     [bruguieres2013center; Section 1J](@citet) state the theorem without proof.
     [EGNO; Exercise 7.13.7](@citet) asks to show that the center of an indecomposable
-    multitensor category is abelian. We need neither finiteness nor
-    $\operatorname{End}(\mathbf 1)=k$.
+    multitensor category is a tensor category, that is, abelian with
+    $\operatorname{End}(\mathbf 1)=k$; the theorem gives the first part.
 
 ## Duals
 
@@ -169,10 +159,6 @@ TensorCategory.Center.rigidCategory
     above needs no dual of $U$. It agrees with the one of EGNO: $\gamma^*_{U^*}$ is the dual of
     $\gamma_U$.
 
-```lean-decl
-TensorCategory.Center.dualσ_rightDual
-```
-
 ## Pivotal structure
 
 ```result
@@ -215,11 +201,8 @@ and dimensions [bruguieres2013center; Section 1J](@cite). In particular,
 $\mathcal Z(\mathcal C)$ is spherical if $\mathcal C$ is.
 
 ```lean-decl
-TensorCategory.Center.pivot_comm
 TensorCategory.Center.pivotalCategory
 TensorCategory.Center.leftTrace_f
-TensorCategory.Center.rightTrace_f
-TensorCategory.Center.leftDim_f
 TensorCategory.Center.isSpherical
 ```
 
@@ -231,12 +214,14 @@ $X^{**}$ at $U^{**}$. Naturality of this half-braiding with respect to $a_U$ giv
 ```correction
 source: maurer2024computing
 item: Theorem 2.1
-status: not formalized
+status: formalized
 
 The paper states that $\mathcal Z(\mathcal C)$ is pre-modular, which includes that its pivotal
 structure is spherical. For the pivotal structure inherited from $\mathcal C$ this holds if
-$\mathcal C$ is spherical, by the theorem on the pivotal structure of $\mathcal Z(\mathcal C)$, but not otherwise: $I(X)$ and its dual have the
-dimensions $\dim(X)\dim(\mathcal C)$ and $\dim(X^*)\dim(\mathcal C)$. The paper does not use that
-$\mathcal Z(\mathcal C)$ is pre-modular. Relatedly, Section 2.7 assumes $\mathcal C$ spherical and
-Assumption 4.1 only pivotal; the results of Section 4 hold under Assumption 4.1.
+$\mathcal C$ is spherical, by the theorem on the pivotal structure of $\mathcal Z(\mathcal C)$,
+but not otherwise: for the induction functor $I$ and an object $X$ of $\mathcal C$, the object
+$I(X)$ has dimension $\dim(X)\dim(\mathcal C)$ and its dual has dimension
+$\dim(X^*)\dim(\mathcal C)$. The paper does not use that $\mathcal Z(\mathcal C)$ is
+pre-modular. Section 2.7 of the paper assumes $\mathcal C$ spherical, Assumption 4.1 only
+pivotal; the results of Section 4 hold under Assumption 4.1.
 ```

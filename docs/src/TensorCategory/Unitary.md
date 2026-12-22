@@ -1,8 +1,12 @@
 # Unitary categories
 
+Unitary categories are complex linear categories with a positive involution on morphisms, the
+dagger, compatible with the monoidal structure. A unitary braided fusion category has a twist,
+which we construct directly.
+
 ## Definition
 
-A *dagger structure* on a $\mathbb C$-linear category consists of conjugate-linear maps
+A *dagger structure* on an abelian $\mathbb C$-linear category consists of conjugate-linear maps
 ```math
 \operatorname{Hom}(P,Q)\longrightarrow\operatorname{Hom}(Q,P),\qquad f\longmapsto f^\dagger,
 ```
@@ -18,15 +22,15 @@ TensorCategory.UnitaryMonoidal
 TensorCategory.UnitaryBraided
 ```
 
-Usually one requires that the endomorphism algebras are $C^*$-algebras and that $f^\dagger f$ is a positive
-element, which is nonzero if $f\ne0$, for all morphisms $f$. For a fusion category this is equivalent to the
-condition above. Indeed, suppose that the latter holds. Then $f^\dagger g=\langle f,g\rangle\operatorname{id}_T$ defines a positive definite
-Hermitian form on $\operatorname{Hom}(T,P)$ for every simple object $T$ and every object $P$. A morphism
-$f\colon P\to Q$ induces linear maps $f_*\colon\operatorname{Hom}(T,P)\to\operatorname{Hom}(T,Q)$, and the adjoint of
-$f_*$ is $(f^\dagger)_*$. By semisimplicity, $\operatorname{End}(P)$ is the product of the algebras
-$\operatorname{End}(\operatorname{Hom}(T,P))$, where $T$ runs over the simple objects up to isomorphism, and $\dagger$ corresponds to the adjoint. So, $\operatorname{End}(P)$
-is a $C^*$-algebra. The element $f^\dagger f$ corresponds to the operators $(f_*)^*f_*$, so it is positive, and it is
-zero only if all $f_*$ are zero, i.e., if $f=0$. This equivalence is not formalized.
+!!! note "Difference to the usual definition"
+    Usually one requires that the endomorphism algebras are $C^*$-algebras and that $f^\dagger f$
+    is a positive element, which is nonzero if $f\ne0$, for all morphisms $f$. For a fusion
+    category this is equivalent to the condition above, but the equivalence is not formalized.
+    Given the condition above, $f^\dagger g=\langle f,g\rangle\operatorname{id}_T$ defines a scalar
+    product on $\operatorname{Hom}(T,P)$ for every simple object $T$. By semisimplicity,
+    $\operatorname{End}(P)$ is the product of the algebras $\operatorname{End}(\operatorname{Hom}(T,P))$,
+    with $T$ running over the simple objects up to isomorphism, and $\dagger$ corresponds to the
+    adjoint.
 
 ## The ribbon structure
 
@@ -51,9 +55,7 @@ simple objects $S,X,Y$, we show that the quotient of these two operators is posi
 identity.
 
 ```lean-decl
-TensorCategory.kink
 TensorCategory.twistScalar
-TensorCategory.double_braiding_twistScalar
 ```
 
 We do not show that the dimensions for this ribbon structure are positive.

@@ -16,7 +16,8 @@ monoidal structure is unitary, see [Unitary categories](Unitary.md). The duals n
 compatible with the dagger. A morphism $f\colon(X,\gamma)\to(Y,\delta)$ of $\mathcal Z(\mathcal C)$
 is a morphism $X\to Y$ of $\mathcal C$, but $f^\dagger$ need not be a morphism
 $(Y,\delta)\to(X,\gamma)$. So the dagger of $\mathcal C$ does not pass to $\mathcal Z(\mathcal C)$.
-It does pass to a subcategory.
+It passes to a full subcategory, which is equivalent to $\mathcal Z(\mathcal C)$; so
+$\mathcal Z(\mathcal C)$ is equivalent to a unitary braided category.
 
 A half-braiding $\gamma$ of $X$ is *unitary* if $\gamma_U^\dagger=\gamma_U^{-1}$ for every object
 $U$. The *unitary center* $\mathcal Z^*(\mathcal C)$ is the full subcategory of
@@ -79,6 +80,24 @@ TensorCategory.isEquivalence_unitaryCenter_ι
 TensorCategory.unitaryCenterEquivalence
 ```
 
+The proof averages, as in [Semisimplicity of the center](CenterSemisimple.md). Let $(X,\gamma)$
+be an object of $\mathcal Z(\mathcal C)$. Then $\bar\gamma_U=(\gamma_U^{-1})^\dagger$ is also a
+half-braiding of $X$, and $\gamma$ is unitary if and only if $\gamma=\bar\gamma$.
+
+1. Averaging $\operatorname{id}_X$ from $\gamma$ to $\bar\gamma$ gives a morphism
+   $H\colon(X,\gamma)\to(X,\bar\gamma)$ of $\mathcal Z(\mathcal C)$. The average is a weighted
+   sum over the simple objects $A$ of $\mathcal C$ of partial traces of
+   $\gamma_A^\dagger\circ\gamma_A$, taken with $\operatorname{coev}_A$ and its dagger. The weight of
+   $A$ is the positive real number $\operatorname{ev}_A\circ\operatorname{ev}_A^\dagger$ in place of
+   a dimension; it compensates the factor by which Frobenius reciprocity changes the inner
+   products. The term of $A$ does not change when the dual of $A$ is rescaled, so the duals need
+   not be normalized.
+2. $H$ is positive definite: every term is positive semidefinite, and the term of $\mathbf 1$ is
+   positive definite.
+3. A positive definite $H$ is $g^\dagger g$ for an automorphism $g$ of $X$. The half-braiding
+   $\gamma'$ obtained by transporting $\gamma$ along $g$ is unitary, and
+   $g\colon(X,\gamma)\to(X,\gamma')$ is an isomorphism in $\mathcal Z(\mathcal C)$.
+
 Hence $\mathcal Z^*(\mathcal C)$ is abelian with finite-dimensional morphism spaces, and with the
 dagger of the lemma it is a unitary braided category.
 
@@ -88,42 +107,8 @@ TensorCategory.unitaryMonoidal_unitaryCenter
 TensorCategory.unitaryBraided_unitaryCenter
 ```
 
-Müger states a monoidal equivalence; since the inclusion is braided, the equivalence is braided as
-well. He derives the theorem from his description of $\mathcal Z(\mathcal C)$ by idempotents in a
-larger category, replacing the idempotent of an object by a similar orthogonal projection. The
-formal proof uses an averaging argument instead.
-
-Let $X_1,\dots,X_n$ be the simple objects of $\mathcal C$ up to isomorphism, with $X_1=\mathbf 1$.
-For a simple object $A$, the endomorphism $\operatorname{ev}_A\circ\operatorname{ev}_A^\dagger$ of
-$\mathbf 1$ is a positive real number $w_A$.
-
-1. If $\gamma$ is a half-braiding of $X$, so is $\bar\gamma_U=(\gamma_U^{-1})^\dagger$. A morphism
-   $H\colon(X,\gamma)\to(X,\bar\gamma)$ is an endomorphism $H$ of $X$ with
-   $\gamma_U^\dagger\circ(\operatorname{id}_U\otimes H)\circ\gamma_U=H\otimes\operatorname{id}_U$
-   for all $U$.
-2. Let $L_A=(\gamma_A\otimes\operatorname{id}_{A^*})\circ(\operatorname{id}_X\otimes
-   \operatorname{coev}_A)\colon X\to A\otimes X\otimes A^*$, and
-   ```math
-   H=\sum_iw_{X_i}\,L_{X_i}^\dagger L_{X_i}.
-   ```
-   This is the average of $\operatorname{id}_X$ from $\gamma$ to $\bar\gamma$ as in
-   [Semisimplicity of the center](CenterSemisimple.md), with partial traces taken with
-   $\operatorname{coev}_A$ and $\operatorname{coev}_A^\dagger$ and with the weights $w_A$ in place
-   of dimensions. The weights compensate the factor by which Frobenius reciprocity changes the inner
-   products, so $H$ is a morphism $(X,\gamma)\to(X,\bar\gamma)$. Rescaling the dual of $A$ does not
-   change the term of $A$, so no normalization of the duals is needed.
-3. $H$ is positive definite: $H^\dagger=H$, and $s^\dagger Hs$ is a positive multiple of the
-   identity for every nonzero $s$ from a simple object to $X$. Indeed, every term is positive, and
-   $L_{\mathbf 1}$ has a left inverse.
-4. A positive definite $H$ is $g^\dagger g$ for an automorphism $g$ of $X$, built from orthonormal
-   bases of the spaces $\operatorname{Hom}(X_i,X)$. Then
-   $\gamma'_U=(\operatorname{id}_U\otimes g)\circ\gamma_U\circ(g^{-1}\otimes\operatorname{id}_U)$
-   is unitary by 1 and $H=g^\dagger g$, and $g\colon(X,\gamma)\to(X,\gamma')$ is an isomorphism in
-   $\mathcal Z(\mathcal C)$.
-
-```lean-decl
-TensorCategory.UnitaryAverage.average_conj
-TensorCategory.UnitaryAverage.isPosDef_average
-TensorCategory.exists_iso_comp_dag_eq
-TensorCategory.isUnitary_transportHalfBraiding
-```
+!!! note "Comparison with the literature"
+    [mueger2003subfactors2; Theorem 6.4](@citet) states a monoidal equivalence; since the inclusion
+    is braided, the equivalence is braided as well. Müger derives the theorem from a description
+    of $\mathcal Z(\mathcal C)$ by idempotents in a larger category, replacing the idempotent of an
+    object by a similar orthogonal projection. Our proof averages instead.

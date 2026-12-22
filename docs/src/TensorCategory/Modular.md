@@ -28,8 +28,6 @@ $\delta_{ij}$ on $[\operatorname{id}_{X_j}]$.
 
 ```lean-decl
 TensorCategory.TraceSpace
-TensorCategory.TraceSpace.lift
-TensorCategory.TraceSpace.span_cls_simple
 TensorCategory.TraceSpace.finiteDimensional
 TensorCategory.TraceSpace.span_cls_id
 TensorCategory.TraceSpace.linearIndependent_cls_id
@@ -49,7 +47,6 @@ fusion, the Gram matrix of $s$ in the basis $[\operatorname{id}_{X_i}]$ is the S
 
 ```lean-decl
 TensorCategory.tracePairing
-TensorCategory.tracePairing_cls
 TensorCategory.tracePairing_symm
 TensorCategory.IsNondegenerate
 ```
@@ -64,7 +61,7 @@ $\mathbf 1\to\mathbf 1^{**}$, and trace sphericity means $\operatorname{Tr}(f)=\
 for all $f$.
 
 A braided pivotal fusion category is *modular* if it is spherical and its S-matrix is invertible
-[EGNO; Definition 8.14.1](@cite), [maurer2024computing; Section 2.4](@cite). A braided pivotal weak
+[EGNO; Definition 8.13.4](@cite), [maurer2024computing; Section 2.4](@cite). A braided pivotal weak
 fusion category is *weak modular* if it is trace spherical and its trace pairing is nondegenerate.
 
 ```result
@@ -89,7 +86,7 @@ The S-matrix of a braided pivotal fusion category.
 
 ```result
 source: EGNO
-item: Definition 8.14.1
+item: Definition 8.13.4
 status: formalized
 lean: TensorCategory.IsModular
 
@@ -112,7 +109,6 @@ the S-matrix is invertible. Hence a fusion category is weak modular if and only 
 
 ```lean-decl
 TensorCategory.IsTraceSpherical
-TensorCategory.pivot_unit_of_isScalar
 TensorCategory.isTraceSpherical_iff_isSpherical
 TensorCategory.sMatrix
 TensorCategory.IsModular
@@ -120,6 +116,35 @@ TensorCategory.IsWeakModular
 TensorCategory.isNondegenerate_iff_det_sMatrix_ne_zero
 TensorCategory.isWeakModular_iff_isModular
 ```
+
+```correction
+source: maurer2024computing
+item: Section 2.4
+status: formalized
+
+The paper defines a modular category as a pre-modular weak fusion category with invertible S-matrix
+$S$. For a weak fusion category with simple objects $X_1,\dots,X_n$, this $n\times n$ matrix is the
+Gram matrix of the trace pairing on the span of the classes $[\operatorname{id}_{X_i}]$, which is a
+proper subspace of $\operatorname{HH}_0(\mathcal C)$ if the center of some $\operatorname{End}(X_i)$
+is larger than $k$. For the center of the Ising category over $\mathbb Q(\sqrt2)$ in Theorem 1.1 of
+the paper, $S$ is a 5×5
+matrix, while the center has nine simple objects over $\mathbb Q(\xi_{16})$ and hence a
+nine-dimensional trace space. We do not know whether the invertibility of $S$ is equivalent to weak
+modularity. The statement after (2.5) that a modular category in the sense of the paper is modular
+in the sense of [bruguieres2013center; Section 3E](@citet) is covered by [bruguieres2013center;
+Remark 3.4](@cite) only for split categories.
+
+We use the full trace pairing. Weak modularity is modularity after scalar extension to a splitting
+field, by the theorem in the section on scalar extension, and for a fusion category it is modularity.
+```
+
+!!! note "Comparison with the literature"
+    For us a modular category is split, as fusion categories are.
+    [bruguieres2013center; Section 3E](@citet) define modularity over any commutative ring by the
+    nondegeneracy of a Hopf pairing on the coend, following Lyubashenko. For fusion categories this
+    is equivalent to the invertibility of the S-matrix [bruguieres2013center; Remark 3.4](@cite).
+    The coend is formalized, see [The dimension of the center](CenterDimension.md), but not its
+    Hopf algebra structure or this pairing.
 
 ## Scalar extension
 
@@ -133,11 +158,6 @@ modular if and only if $\mathcal C\boxtimes K$ is modular.
 
 ```lean-decl
 TensorCategory.ScalarExt.iota
-TensorCategory.ScalarExt.span_iota
-TensorCategory.ScalarExt.iota_injective
-TensorCategory.ScalarExt.tracePairing_iota
-TensorCategory.ScalarExt.isNondegenerate_iff
-TensorCategory.ScalarExt.isTraceSpherical_iff
 TensorCategory.ScalarExt.isWeakModular_iff
 TensorCategory.ScalarExt.isWeakModular_iff_isModular
 TensorCategory.ScalarExt.isWeakModular_iff_isModular_of_isAlgClosed

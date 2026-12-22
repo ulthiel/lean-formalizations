@@ -1,6 +1,10 @@
 # Rigidity, pivotal structures and braidings
 
-We use the notation of [Skeletal data](Skeletal.md).
+[Skeletal data](Skeletal.md) describe a split semisimple category with simple unit and finitely many
+simple objects up to monoidal equivalence. This page describes rigidity, pivotal structures and
+braidings of such a category in terms of its skeletal data: rigidity by a condition on the
+F-matrices, pivotal structures by P-symbols and braidings by R-symbols. Notation, and the theorems
+referred to by name, are those of [Skeletal data](Skeletal.md).
 
 ## Rigidity
 
@@ -20,13 +24,8 @@ $d_a=|[F^{a\bar aa}_a]_{11}|^{-1}$ of [bonderson2007nonabelian; p. 13, Eq. (2.11
 
 ```lean-decl
 TensorCategory.SkeletalData.IsRigid
-TensorCategory.FusionBasis.IsNormalized.zigzag_eq
-TensorCategory.FusionBasis.IsNormalized.isRigid
 TensorCategory.nonempty_rigidCategory_iff
-TensorCategory.exactPairingOfSum
-TensorCategory.SkeletalData.Cat.rigidCategory
 TensorCategory.SkeletalData.Cat.abelian
-TensorCategory.SkeletalData.Cat.simple_simple
 TensorCategory.SkeletalData.Cat.nonempty_rigidCategory_iff
 TensorCategory.SkeletalData.Cat.isFusion
 ```
@@ -35,25 +34,18 @@ For a fusion basis normalized at the unit, the composite
 $\rho_{X_a}(1\otimes p^{a'a}_1)\,\alpha\,(s^{aa'}_1\otimes1)\lambda_{X_a}^{-1}$, with the
 identification $X_1\cong\mathbf 1$, is the entry of $F^{aa'a}_a$ at the unit labels times the
 identity. If this entry is nonzero, dividing $s^{aa'}_1$ by it gives a coevaluation and an
-evaluation that satisfy one zigzag identity. The other zigzag composite is a scalar, and the two
-scalars agree because both give the same morphism after composing with the evaluation. For
-rigid data this gives exact pairings of $X_a$ and $X_{a'}$. Conversely, an exact pairing of $X_a$ and
-$X_{a'}\cong X_a^*$ makes
-$\operatorname{Hom}(\mathbf 1,X_a\otimes X_{a'})$ and
-$\operatorname{Hom}(X_{a'}\otimes X_a,\mathbf 1)$ one-dimensional,
-spanned by the coevaluation and the evaluation. The entry of the F-matrix is then a product of two
-nonzero scalars. The pairing of $X_{a'}$ and $X_a$ comes from $X_a\cong X_a^{**}$, which holds
-because $\operatorname{Hom}(X_a\otimes X_a^*,\mathbf 1)\neq0$. This proves 1, and the same
-argument applies to the category of skeletal data once it is known to be abelian with the
-simple objects $\delta_c$.
+evaluation that satisfy one zigzag identity; the other zigzag composite is a scalar, which agrees
+with the first after composing with the evaluation. Conversely, an exact pairing of $X_a$ and
+$X_{a'}\cong X_a^*$ makes $\operatorname{Hom}(\mathbf 1,X_a\otimes X_{a'})$ and
+$\operatorname{Hom}(X_{a'}\otimes X_a,\mathbf 1)$ one-dimensional, spanned by the coevaluation and
+the evaluation, and the entry of the F-matrix is a product of two nonzero scalars. The pairing of
+$X_{a'}$ and $X_a$ comes from $X_a\cong X_a^{**}$, which holds because
+$\operatorname{Hom}(X_a\otimes X_a^*,\mathbf 1)\neq0$. This proves 1.
 
 For 2, sending $V$ to the family of vector spaces $K^{V_c}$ is an equivalence with the category of
-$I$-indexed families of finite-dimensional vector spaces, so the category of skeletal data is
-abelian. The object $\delta_c$ is simple: a nonzero monomorphism $f\colon Y\to\delta_c$ composed
-with some inclusion $\delta_c\to Y$ of an index of $Y$ is a nonzero scalar, so $f$ is a split
-epimorphism. Every object is the direct sum of copies of the $\delta_c$, one for each index, so
-every simple object is isomorphic to some $\delta_c$. The duals of the objects of rigid data are
-built from the pairings on the $\delta_c$ given by the F-matrices, and from direct sums of them.
+$I$-indexed families of finite-dimensional vector spaces. So the category of skeletal data is
+abelian and split semisimple, and its simple objects are the $\delta_c$ of the classification
+theorem, up to isomorphism. The argument for 1 then applies to it.
 
 ## Pivotal structures
 
@@ -138,15 +130,10 @@ The quantum dimension $d_a=p_a/[F^{aa^*a}_a]_{11}$ is the dimension of $X_a$.
    rigid skeletal data.
 
 ```lean-decl
-TensorCategory.kappa
-TensorCategory.FusionBasis.phiL
-TensorCategory.FusionBasis.phiR
+TensorCategory.FusionBasis.pSymbol
 TensorCategory.FusionBasis.Fsum
 TensorCategory.FusionBasis.Fsum_sq
-TensorCategory.FusionBasis.pSymbol
 TensorCategory.FusionBasis.pSymbol_eq_vercleyen
-TensorCategory.FusionBasis.pSymbol_unit
-TensorCategory.FusionBasis.pSymbol_dualL
 TensorCategory.FusionBasis.leftDim_eq
 TensorCategory.FusionBasis.pivotalEquiv
 TensorCategory.SkeletalData.Cat.pivotalEquiv
@@ -155,29 +142,29 @@ TensorCategory.SkeletalData.Cat.pivotalEquiv
 The double dual maps $\operatorname{Hom}(X_c,X_a\otimes X_b)$ to itself, after the identifications
 by the $\kappa$. Bending the legs of a vertex $s^{ab}_c$ with the cups and caps of the basis
 rotates it; three rotations bring it back, and the coefficients of the three rotations are the
-F-entries in $M^{ab}_c$. The double dual therefore has the matrix
-$\frac{\varphi_a\varphi_b\varphi'_c}{\varphi_c\varphi'_a\varphi'_b}M^{ab}_c$. Its square is the
-identity: closing $p\,s$ for $s\colon X_c\to X_a\otimes X_b$ and $p\colon X_a\otimes X_b\to X_c$
-on the left and on the right gives scalars, which can be computed by closing one tensor factor at a
-time, and the closures are cyclic up to the double dual. This is the argument of
-[fuchs2023tetrahedral; Lemma 3.7](@cite); it proves 1 and needs no pivotal structure. For 2,
-naturality of $a$ and $a_{X\otimes Y}=a_X\otimes a_Y$ show that the double dual acts on
-$\operatorname{Hom}(X_c,X_a\otimes X_b)$ as the scalar $\lambda=p_ap_b/p_c$. Its matrix is
-therefore $\lambda$ times the identity, and 1 gives $M^{ab}_c=\lambda^{-1}$ times the identity,
-which are the pivotal equations. Those at
-$(1,1,1)$ and at $(a,a',1)$ have $M=1$ and give $p_1=1$ and $p_ap_{a'}=1$. The dimension is the
-trace of $p_a\kappa_a$, computed with the pairing above. For 3, a family $(p_a)$ defines $p_a\kappa_a$
-on $X_a$; this extends to all objects through their decompositions, naturally because
-$\operatorname{Hom}(X_a,X_b)=0$ for $a\ne b$. Compatibility with the tensor product reduces to
-vertices $X_c\to X_a\otimes X_b$, where it is the pivotal equation. A pivotal structure is
-determined by its components on the $X_a$.
+F-entries in $M^{ab}_c$. The double dual therefore has the matrix $rM^{ab}_c$ with
+$r=\frac{\varphi_a\varphi_b\varphi'_c}{\varphi_c\varphi'_a\varphi'_b}$, and its square is $r$
+times the identity: closing $p\,s$ for $s\colon X_c\to X_a\otimes X_b$ and
+$p\colon X_a\otimes X_b\to X_c$ on the left and on the right gives scalars, which can be computed
+by closing one tensor factor at a time, and the closures are cyclic up to the double dual. This is
+the argument of [fuchs2023tetrahedral; Lemma 3.7](@cite); it proves 1 and needs no pivotal
+structure. For 2, naturality of $a$ and $a_{X\otimes Y}=a_X\otimes a_Y$ show that the double dual
+acts on $\operatorname{Hom}(X_c,X_a\otimes X_b)$ as the scalar $\lambda=p_ap_b/p_c$. So
+$rM^{ab}_c$ is $\lambda$ times the identity, and 1 gives that $M^{ab}_c$ is $\lambda^{-1}$ times the
+identity, which are the pivotal equations. Those at $(1,1,1)$ and at $(a,a',1)$ have $M=1$ and give
+$p_1=1$ and $p_ap_{a'}=1$. The dimension is the trace of $p_a\kappa_a$, computed with the pairing
+above. For 3, a family $(p_a)$ defines $p_a\kappa_a$ on $X_a$, which extends to all objects through
+their decompositions; compatibility with the tensor product reduces to vertices
+$X_c\to X_a\otimes X_b$, where it is the pivotal equation. A pivotal structure is determined by its
+components on the $X_a$.
 
-Vercleyen works over $\mathbb C$, requires $p_a\in U(1)$, and takes $p_1=1$ and $p_{a'}=p_a^{-1}$
-as axioms; here they follow from the pivotal equations. He states the pivotal equations for the
-diagonal entries $\alpha=\beta$. Part 2 shows that the off-diagonal entries of $M^{ab}_c$ vanish as
-well, and part 3 uses the equations for all entries; without multiplicities there is no
-difference. Fuchs and Grøsfjeld prove the analogue of 1 for their matrix (3.40), which is built
-from entries of F-matrices and of their inverses; Lean checks it for $M^{ab}_c$.
+!!! note "Comparison with Vercleyen and with Fuchs and Grøsfjeld"
+    Vercleyen takes $p_1=1$ and $p_{a'}=p_a^{-1}$ as axioms; here they follow from the pivotal
+    equations. Vercleyen states the pivotal equations only for the diagonal entries $\alpha=\beta$. Part 2
+    shows that the off-diagonal entries of $M^{ab}_c$ vanish as well, and part 3 uses the equations
+    for all entries; without multiplicities there is no difference. Fuchs and Grøsfjeld prove the
+    analogue of 1 for their matrix (3.40), which is built from entries of F-matrices and of their
+    inverses; here it is proved for $M^{ab}_c$, which is built from entries of F-matrices only.
 
 ```result
 source: vercleyen2024low
@@ -254,10 +241,7 @@ R-symbols by $R^{ab}_c\mapsto(u^{ab}_c)^{\mathsf T}R^{ab}_c\,((u^{ba}_c)^{-1})^{
 ```lean-decl
 TensorCategory.SkeletalData.RSymbols
 TensorCategory.SkeletalData.Hexagon
-TensorCategory.SkeletalData.reverseR
 TensorCategory.SkeletalData.IsBraiding
-TensorCategory.gaugeR
-TensorCategory.SkeletalData.BraidedGaugeEquivalent
 ```
 
 ```correction
@@ -300,10 +284,7 @@ The F- and R-symbols of a braided fusion category satisfy the hexagon equations.
 ```lean-decl
 TensorCategory.FusionBasis.Rmat
 TensorCategory.FusionBasis.Rmat_isBraiding
-TensorCategory.FusionBasis.Rmat_eq_gaugeR
 TensorCategory.FusionBasis.braidedGaugeEquivalent_of_iso
-TensorCategory.skeletalR
-TensorCategory.skeletalR_isBraiding
 ```
 
 The hexagon equation is the hexagon axiom of $\mathcal C$ applied to the left tree
@@ -319,14 +300,12 @@ $(v,w,\mu)$ to $\sum_\nu R^{ab}_c[\mu,\nu]\,(w,v,\nu)$, for $v\in V_a$ and $w\in
 **Theorem.**
 
 1. This is a braiding of the category of skeletal data.
-2. If $\mathcal C$ is braided, the monoidal equivalence $\Phi$ of the previous section is braided
-   for the braiding defined by the R-symbols of $\mathcal C$.
+2. If $\mathcal C$ is braided, the monoidal equivalence $\Phi$ of [Skeletal data](Skeletal.md) is
+   braided for the braiding defined by the R-symbols of $\mathcal C$.
 
 ```lean-decl
-TensorCategory.SkeletalData.Cat.brHom
 TensorCategory.SkeletalData.Cat.braided
 TensorCategory.skeletalFunctor_braided
-TensorCategory.FusionBasis.μ_braiding
 ```
 
 As for the pentagon axiom, the indices of the six bracketings in the hexagon axiom are brought into
@@ -361,20 +340,16 @@ Braiding with the vacuum is trivial: $R^{1b}_b=R^{a1}_a=1$.
    skeletal data and R-symbols are equivalent.
 
 ```lean-decl
-TensorCategory.SkeletalData.relabelR
 TensorCategory.SkeletalData.BraidedEquivalent
-TensorCategory.SkeletalData.Cat.catBasis_Rmat
 TensorCategory.SkeletalData.Cat.R_unit
-TensorCategory.skeletalR_unit
 TensorCategory.SkeletalData.Cat.exists_braided_equivalence
-TensorCategory.FusionBasis.image_Rmat
 TensorCategory.nonempty_braided_equivalence_iff
 ```
 
 The R-symbols of the fusion basis on the objects $\delta_c$ are $R$. For a fusion basis
 normalized at the unit, $s^{1b}_b$ and $s^{b1}_b$ are the unit constraints, and
 $\beta_{\mathbf 1,X}$ composed with the left unit constraint is the right unit constraint; this
-gives 1. Parts 2 and 3 are proved as in the previous section: a change of basis changes the
+gives 1. Parts 2 and 3 are proved as the classification theorem: a change of basis changes the
 R-symbols by the gauge transformation, and a braided functor does not change them. The inverse of
 a braided equivalence is braided.
 

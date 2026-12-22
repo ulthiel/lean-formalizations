@@ -1,6 +1,10 @@
 # Duals
 
-Let $\mathcal C$ be a monoidal category.
+Duals underlie rigid, pivotal and fusion categories. This page fixes the names of left and right
+duals, which differ from Mathlib's, and shows that the duals of a simple object are simple.
+
+Let $\mathcal C$ be a monoidal category with associator $a$ and unit constraints $l$, $r$, see
+[Conventions](Conventions.md).
 
 ```result
 source: EGNO
@@ -111,10 +115,3 @@ $f\colon X\to Y$ has a mate $f^*\colon Y^*\to X^*$, and $(g\circ f)^*=f^*\circ g
 $f\mapsto f^*$ is bijective. Its inverse is given by mates with respect to right duals, since $X$
 is a right dual of $X^*$. Hence, a subobject $Z\hookrightarrow X^*$ is the mate of an epimorphism
 $X\to{}^*Z$, and a subobject $Z\hookrightarrow X$ has as mate an epimorphism $X^*\to Z^*$.
-
-```lean-decl
-TensorCategory.pairingMate
-TensorCategory.pairingMate_comp
-TensorCategory.pairingMate_injective
-TensorCategory.pairingMate_surjective
-```

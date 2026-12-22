@@ -1,5 +1,8 @@
 # The Grothendieck ring
 
+The Grothendieck ring of a multifusion category records how tensor products of simple objects
+decompose. Its combinatorial structure is that of a multifusion ring.
+
 ```result
 source: EGNO
 item: Definitions 3.1.1, 3.1.3 and 3.1.7
@@ -30,9 +33,9 @@ $\tau(b_i)=0$ otherwise. Then $A$ is a *multifusion ring* if
 see [EGNO; Definitions 3.1.1, 3.1.3 and 3.1.7](@cite). It is a *fusion ring* if in addition
 $1$ is a basis element.
 
-The ring is determined by the numbers $N_{ij}^l$ and $u_i$, so in Lean a multifusion ring is
-given by these numbers and the involution. The condition on the involution then says
-$N_{j^*i^*}^{l^*}=N_{ij}^l$. The ring itself is constructed on $\mathbb Z^I$.
+The ring is determined by the numbers $N_{ij}^l$ and $u_i$. So in Lean a multifusion ring is given
+by these numbers and the involution, and the ring is constructed on $\mathbb Z^I$. The condition
+on the involution then reads $N_{j^*i^*}^{l^*}=N_{ij}^l$.
 
 ```lean-decl
 TensorCategory.MultifusionRing
@@ -82,7 +85,6 @@ this as the definition of $[X:X_i]$.
 In particular, $\dim_k\operatorname{Hom}(X,Y)=\dim_k\operatorname{Hom}(Y,X)$.
 
 ```lean-decl
-TensorCategory.SimpleClass
 TensorCategory.mult
 TensorCategory.finrank_hom_eq_sum
 TensorCategory.finrank_hom_comm
@@ -119,8 +121,21 @@ TensorCategory.grothendieckRing
 TensorCategory.isUnital_grothendieckRing
 TensorCategory.toElem
 TensorCategory.toElem_tensor
-TensorCategory.toElem_unit
 ```
+
+The numbers $N_{ij}^l$ are the *fusion rules* of $\mathcal C$ [EGNO; Remark 4.5.3](@cite).
+The proof rests on the $k$-linear isomorphisms
+```math
+\operatorname{Hom}(Y^*\otimes X,Z)\cong\operatorname{Hom}(X,Y\otimes Z),\qquad
+\operatorname{Hom}(X\otimes Y,Z)\cong\operatorname{Hom}(X,Z\otimes Y^*),
+```
+see [EGNO; Proposition 2.10.8](@cite), and on the symmetry of $\dim_k\operatorname{Hom}$. That a
+simple object occurs at most once in $\mathbf 1$ follows from the commutativity of
+$\operatorname{End}(\mathbf 1)$.
+
+!!! note "Difference to EGNO"
+    EGNO define the Grothendieck ring for every multiring category, through composition series.
+    We only consider multifusion categories.
 
 ```result
 source: EGNO
@@ -131,26 +146,13 @@ lean: TensorCategory.nonempty_iso_dual_dual
 $X^{**}\cong X$ for simple $X$, for multifusion categories.
 ```
 
-!!! note "Difference to EGNO"
-    EGNO assume that $k$ is algebraically closed. We only assume that $\mathcal C$ is split.
-    The characteristic of $k$ is arbitrary. EGNO define the Grothendieck ring for every
-    multiring category, through composition series. We only consider multifusion categories.
+**Proposition.** Let $\mathcal C$ be a multifusion category. Then $X^{**}\cong X$ for every
+simple object $X$ [EGNO; Proposition 4.8.1](@cite).
 
-The numbers $N_{ij}^l$ are the *fusion rules* of $\mathcal C$ [EGNO; Remark 4.5.3](@cite).
-The proof rests on the $k$-linear isomorphisms
-```math
-\operatorname{Hom}(Y^*\otimes X,Z)\cong\operatorname{Hom}(X,Y\otimes Z),\qquad
-\operatorname{Hom}(X\otimes Y,Z)\cong\operatorname{Hom}(X,Z\otimes Y^*),
-```
-see [EGNO; Proposition 2.10.8](@cite), and on the symmetry of $\dim_k\operatorname{Hom}$. From
-them one also obtains $X^{**}\cong X$ for simple $X$ [EGNO; Proposition 4.8.1](@cite). The
-fact that a simple object occurs at most once in $\mathbf 1$ follows from the commutativity of
-$\operatorname{End}(\mathbf 1)$.
+By the same isomorphisms, $\dim_k\operatorname{Hom}(X,X^{**})=\dim_k\operatorname{End}(X^*)=1$.
+Since $X^{**}$ is simple, see [Duals](Duals.md), a nonzero morphism $X\to X^{**}$ is an isomorphism.
 
 ```lean-decl
-TensorCategory.tensorLeftHomLinearEquiv
-TensorCategory.tensorRightHomLinearEquiv
 TensorCategory.nonempty_iso_dual_dual
-TensorCategory.finrank_hom_unit_le_one
 ```
 
