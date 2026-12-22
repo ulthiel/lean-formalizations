@@ -1,0 +1,190 @@
+# Braiding universality
+
+Let $\mathcal C$ be a unitary braided fusion category over $\mathbb C$, see
+[Unitary categories](Unitary.md), and let $X$ be an object of $\mathcal C$. The braid group $B_n$ acts on
+$X^{\otimes n}$ by unitary automorphisms, see [Braid group actions](BraidGroup.md). For a simple object $T$
+let $V(T,n)=\operatorname{Hom}(T,X^{\otimes n})$. This is a Hermitian space with the form given by
+$f^\dagger g=\langle f,g\rangle\operatorname{id}_T$, and $B_n$ acts on it by unitary transformations. Since
+$\operatorname{End}(X^{\otimes n})=\prod_T\operatorname{End}(V(T,n))$, where $T$ runs over the simple objects up to
+isomorphism, the closure $G_{X,n}$ of the image of $B_n$ is contained in $\prod_T\mathrm U(V(T,n))$. The question
+is how large it is. [thiel2026braiding; Theorem 1.2](@cite) gives a criterion, in terms of $B_3$ and $B_4$, for
+$G_{X,n}$ to contain $\prod_T\mathrm{SU}(V(T,n))$ for all $n\ge4$.
+
+## Braids and their closures
+
+Here $X^{\otimes n}=(\cdots((\mathbf 1\otimes X)\otimes X)\cdots)\otimes X$ is bracketed to the left and starts
+with the unit object; it differs from the tensor power $P_n$ of [Braid group actions](BraidGroup.md) by the
+factor $\mathbf 1$. The generator $\sigma_i$ acts by the braiding $c_{X,X}$ of the factors $i$ and $i+1$, conjugated
+by associators. A *braid* on $n$ strands is a composition of generators and their inverses, and $G_{X,n}$ is the
+closure of the set of braids in $\operatorname{End}(X^{\otimes n})$, a finite-dimensional complex vector space.
+Let $\mathrm{SU}_X(n)$ be the set of unitary automorphisms of $X^{\otimes n}$ which act with determinant one on
+$V(T,n)$ for every simple object $T$. Under the isomorphism above, $\mathrm{SU}_X(n)=\prod_T\mathrm{SU}(V(T,n))$.
+
+In Lean, `rp X P n` is $P\otimes X^{\otimes n}$, `gen X P n i` is $\sigma_{i+1}$ on $n+2$ strands, and
+`braidClosure X n` is $G_{X,n+4}$.
+
+```lean-decl
+TensorCategory.BraidingUniversality.rp
+TensorCategory.BraidingUniversality.gen
+TensorCategory.BraidingUniversality.IsBraid
+TensorCategory.BraidingUniversality.braidClosure
+TensorCategory.BraidingUniversality.braidClosureThree
+TensorCategory.BraidingUniversality.SUnitary
+```
+
+## The theorem
+
+The theorem has three conditions on a set $\mathcal J$ of simple objects. They concern the spaces $V(S,3)$
+for $S\in\mathcal J$ and their images in $V(T,4)$: a morphism $g\colon T\to S\otimes X$ defines the linear map
+$\iota_g\colon V(S,3)\to V(T,4)$, $f\mapsto(f\otimes\operatorname{id}_X)\circ g$.
+
+1. (Start) $\dim V(S,3)\ge3$, and $G_{X,3}$ contains every unitary automorphism of $X^{\otimes3}$ which acts
+   with determinant one on $V(S,3)$ and trivially on $V(T,3)$ for all simple objects $T\not\cong S$.
+2. (Connection) There is a morphism $g\colon T\to S\otimes X$ such that $\sigma_3\,\iota_g(V(S,3))$ is not
+   orthogonal to $\iota_g(V(S,3))$, i.e., $\iota_g(f')^\dagger\circ\sigma_3\circ\iota_g(f)\ne0$ for some
+   $f,f'\in V(S,3)$.
+3. (Separation) The representations $V(T,4)$ of $B_4$ are irreducible, and pairwise non-isomorphic for
+   non-isomorphic $T$.
+
+```lean-decl
+TensorCategory.BraidingUniversality.StartCondition
+TensorCategory.BraidingUniversality.Connected
+TensorCategory.BraidingUniversality.FourStrands
+```
+
+**Theorem.** Let $X$ be a self-dual simple object of $\mathcal C$. Suppose that every simple object occurs in
+$X^{\otimes3}$, and that every simple object occurs at most once in $S\otimes X$ for every simple object $S$.
+Suppose that there is a set $\mathcal J$ of simple objects such that (1) holds for every $S\in\mathcal J$, (2)
+holds for every simple object $T$ and some $S\in\mathcal J$, and (3) holds. Then, for all $n\ge4$,
+```math
+\mathrm{SU}_X(n)\subseteq G_{X,n}\quad\text{and}\quad G_{X,n}^\circ=\mathrm{SU}_X(n),
+```
+where $G_{X,n}^\circ$ is the identity component of $G_{X,n}$.
+
+```lean-decl
+TensorCategory.BraidingUniversality.sUnitary_subset_braidClosure
+TensorCategory.BraidingUniversality.connectedComponentIn_braidClosure_eq
+```
+
+```result
+source: thiel2026braiding
+item: Theorem 1.2
+sort: 1.2
+status: formalized
+
+The closures of the braid group images contain the special unitary groups of the spaces $V(T,n)$
+independently, for $n\ge4$, and they are their identity components.
+```
+
+The proof follows [thiel2026braiding](@citet).
+
+1. Choose representatives of the simple objects. Since every simple object occurs at most once in
+   $S\otimes X$, orthonormal bases of the spaces $V(T,n)$ are given by paths in the fusion graph of $X$, and in
+   these bases $\sigma_1,\dots,\sigma_{n-2}$ act by the block diagonal matrices of the action on $n-1$ strands.
+   So $G_{X,n}$ becomes a closed group of families of unitary matrices.
+2. By (3), the braids span $\operatorname{End}(X^{\otimes4})$. Since $X$ is self-dual and every simple object
+   occurs in $X^{\otimes3}$, a rigidity argument shows that they span $\operatorname{End}(X^{\otimes n})$ for all
+   $n\ge4$ [thiel2026braiding; Lemma 2.1](@cite).
+3. For $n=4$, condition (1) gives the matrices of trace zero on $V(S,3)$, embedded block diagonally, in the
+   complexified Lie algebra $\mathfrak l$ of $G_{X,4}$, and (2) says that the generators have nonzero diagonal
+   blocks there. With step 2, the associative algebra generated by the commutators of elements of $\mathfrak l$
+   is all of $\operatorname{End}(X^{\otimes4})$ [thiel2026braiding; Lemma 2.2](@cite). It follows that
+   $\mathfrak l$ contains all matrices of trace zero [thiel2026braiding; Lemma 2.3](@cite), hence
+   $\mathrm{SU}_X(4)\subseteq G_{X,4}$.
+4. The step from $n$ to $n+1$ is the same argument, where $\mathrm{SU}_X(n)$ embedded block diagonally takes the
+   place of (1).
+5. By Vafa's theorem, $c_{X,X}$ has finite order, so the determinants of all elements of $G_{X,n}$ on all
+   $V(T,n)$ are roots of unity of a common order. Hence $G_{X,n}^\circ\subseteq\mathrm{SU}_X(n)$, and equality holds
+   since $\mathrm{SU}_X(n)$ is connected.
+
+[thiel2026braiding](@citet) proves Lemma 2.3 with the representation theory of $\mathfrak{sl}$; the formal proof
+uses matrix units instead.
+
+## The start on three strands
+
+The next lemma gives a criterion for condition (1) of the theorem in terms of $B_3$. Let $S$ be a simple object
+and $V=V(S,3)$. The group $B_3$ acts on $\operatorname{End}(V)$ by conjugation, and on its subspace
+$\mathfrak{sl}(V)$ of endomorphisms of trace zero.
+
+**Lemma.** Suppose that the image of $B_3$ in $\mathrm{PU}(V)$ is infinite, that $\mathfrak{sl}(V)$ is an
+irreducible representation of $B_3$, and that there is no nonzero $B_3$-equivariant linear map
+$\mathfrak{sl}(V)\to\operatorname{End}(V(T,3))$ for any simple object $T\not\cong S$. Then $G_{X,3}$ contains every
+unitary automorphism of $X^{\otimes3}$ which acts with determinant one on $V$ and trivially on $V(T,3)$ for all
+simple objects $T\not\cong S$. If moreover $\dim V\ge3$, then $S$ satisfies condition (1).
+
+```lean-decl
+TensorCategory.BraidingUniversality.StartHypotheses
+TensorCategory.BraidingUniversality.mem_braidClosureThree_of_startHypotheses
+TensorCategory.BraidingUniversality.startCondition_of_startHypotheses
+```
+
+```result
+source: thiel2026braiding
+item: Lemma 2.5
+sort: 2.5
+status: formalized
+
+A criterion for condition (1) of Theorem 1.2 in terms of the braid group on three strands.
+```
+
+The hypotheses give $\mathfrak{sl}(V)\subseteq\mathfrak l_3$ for the complexified Lie algebra $\mathfrak l_3$ of
+$G_{X,3}$, and the lemma follows by exponentiating. [thiel2026braiding](@citet) proves the inclusion with the
+decomposition of $\operatorname{End}(X^{\otimes3})$ into irreducible representations of $B_3$; the formal proof
+uses matrix units instead.
+
+## Braided equivalences
+
+The conditions of the theorem can be checked in a braided category without a unitary structure. Let
+$F\colon\mathcal D\to\mathcal C$ be a $\mathbb C$-linear braided monoidal equivalence from a rigid braided category
+$\mathcal D$ to $\mathcal C$, and let $X$ be an object of $\mathcal D$. Since the hypotheses of the lemma above and
+condition (2) involve the dagger, they are replaced by the following conditions on a simple object $S$ of
+$\mathcal D$, and on $S$ and a simple object $T$, respectively.
+
+- (1') $\dim V(S,3)\ge3$, and the hypotheses of the lemma above hold, where a braid $h$ acts on
+  $\operatorname{End}(V(S,3))$ by $Z\mapsto hZh^{-1}$ and $\mathrm{PU}$ is replaced by $\mathrm{PGL}$.
+- (2') There are morphisms $g\colon T\to S\otimes X$, $p\colon S\otimes X\to T$, $f\colon S\to X^{\otimes3}$ and
+  $q\colon X^{\otimes3}\to S$ such that $p\circ(q\otimes\operatorname{id}_X)\circ\sigma_3\circ(f\otimes\operatorname{id}_X)\circ g\ne0$.
+
+```lean-decl
+TensorCategory.BraidingUniversality.StartHypothesesNoDagger
+TensorCategory.BraidingUniversality.ConnectedNoDagger
+```
+
+**Lemma.**
+1. For an isomorphism $e\colon F(T)\to T'$, the map $f\mapsto J_n\circ F(f)\circ e^{-1}$, where
+   $J_n\colon F(X^{\otimes n})\to F(X)^{\otimes n}$ is the isomorphism given by the monoidal structure of $F$, is an
+   isomorphism $V_X(T,n)\to V_{F(X)}(T',n)$ of representations of $B_n$, compatible with the decomposition along
+   $V_X(S,n-1)$. The representations $V_X(T,n)$, $\operatorname{End}(V_X(T,n))$ and
+   $\mathfrak{sl}(V_X(T,n))$ of $B_n$ are semisimple.
+2. Let $X$ be a self-dual simple object of $\mathcal D$ such that every simple object occurs in $X^{\otimes3}$, and
+   at most once in $S\otimes X$ for every simple object $S$. Let $\mathcal J$ be a set of simple objects such that
+   (1') holds for every $S\in\mathcal J$, (2') holds for every simple object $T$ and some $S\in\mathcal J$, and
+   (3) holds. Then $F(X)$ and $F(\mathcal J)$ satisfy the hypotheses of the theorem.
+
+```lean-decl
+TensorCategory.BraidingUniversality.homTransport_gen
+TensorCategory.BraidingUniversality.homTransport_branch
+TensorCategory.BraidingUniversality.exists_braid_invariant_compl
+TensorCategory.BraidingUniversality.exists_conj_invariant_compl
+TensorCategory.BraidingUniversality.exists_conj_invariant_compl_sl
+TensorCategory.BraidingUniversality.hypotheses_of_equivalence
+TensorCategory.BraidingUniversality.sUnitary_subset_braidClosure_of_equivalence
+TensorCategory.BraidingUniversality.connectedComponentIn_braidClosure_eq_of_equivalence
+```
+
+```result
+source: thiel2026braiding
+item: Lemma 2.6
+sort: 2.6
+status: formalized with changes
+
+The hypotheses of Theorem 1.2 can be checked in a braided category equivalent to a unitary one. Condition
+(2') is reformulated; the equivalence with the formulation of the paper is not formalized.
+```
+
+[thiel2026braiding](@citet) states condition (2') as follows: $T$ occurs in $S\otimes X$, and $\pi_S\sigma_3$ is
+nonzero on the summand $V(S,3)$ of $V(T,4)$, where $\pi_S$ is the projection to $V(S,3)$ along the other summands
+of the decomposition of $V(T,4)$ as a representation of $B_3$. Since every simple object occurs at most once in
+$S\otimes X$, this summand is the image of $f\mapsto(f\otimes\operatorname{id}_X)\circ g$ for a nonzero $g$, and the
+component of a vector in it is detected by composing with $(q\otimes\operatorname{id}_X)$ and $p$. So both forms are
+equivalent; this equivalence is not formalized.

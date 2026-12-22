@@ -66,6 +66,7 @@ makedocs(
                 "Modularity of centers" => "TensorCategory/ModularCenter.md",
             ],
             "Scalar extension" => "TensorCategory/ScalarExtension.md",
+            "Braiding universality" => "TensorCategory/BraidingUniversality.md",
             "Skeletal data" => [
                 "Skeletal data" => "TensorCategory/Skeletal.md",
                 "Rigidity, pivotal structures and braidings" => "TensorCategory/SkeletalStructures.md",
