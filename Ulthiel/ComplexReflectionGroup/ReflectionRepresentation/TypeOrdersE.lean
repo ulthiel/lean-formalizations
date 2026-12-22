@@ -11,6 +11,10 @@ public import Ulthiel.ComplexReflectionGroup.ReflectionRepresentation.TypeOrders
 /-!
 # The orders of the groups of type `E`
 
+The line systems `E₆`, `E₇`, `E₈` are those of [LT, §7.6.1]. Lehrer and Taylor compute the orders
+of their groups by reduction modulo `2` [LT, Theorem 8.54]; our computation via the order formula
+is our own.
+
 ## The groups of type `E₆`
 
 Let `f₀, …, f₄` be orthonormal and `w ⊥ fᵢ` with `(w, w) = 3/4`. The lines of `E₆` are the `20`
@@ -104,7 +108,7 @@ theorem latticeLines_e6 : latticeLines (dPlusLattice f w) =
     · exact dPlusCoset_mem hf hfw (isStarClosed_latticeLines hΛ) (fun ℓ hℓ => hseeds (Or.inl hℓ))
         (hseeds (Or.inr rfl)) S hS
 
-/-- **`E₆` has `36` lines.** -/
+/-- **`E₆` has `36` lines** [LT, Table D.2]. -/
 theorem ncard_e6 : (latticeLines (dPlusLattice f w)).ncard = 36 := by
   have hwf : ∀ i, inner ℂ w (f i) = 0 := fun i => by rw [← inner_conj_symm, hfw, map_zero]
   rw [latticeLines_e6 hf hfw hw]
@@ -398,7 +402,7 @@ theorem orthLines_e6 :
         inner_e6Simplex_dPlusVector hf hfw hw, inner_e6Simplex_dPlusVector hf hfw hw]
       simp
 
-/-- **The order of `W(E₆)`** is `51840`. -/
+/-- **The order of `W(E₆)`** is `51840` [LT, Theorem 8.54 (iii)]. -/
 theorem card_e6 (hspan : Submodule.span ℂ (Set.range f ∪ {w}) = ⊤) :
     Nat.card (lineReflectionGroup (latticeLines (dPlusLattice f w))) = 51840 := by
   have hM := isFrameModel_dPlusLattice hf hfw (by rw [hw]; push_cast; norm_num) (by norm_num)
@@ -415,7 +419,7 @@ theorem card_e6 (hspan : Submodule.span ℂ (Set.range f ∪ {w}) = ⊤) :
   rfl
 
 omit hf hfw hw in
-/-- **The groups of type `E₆`** have order `51840`. -/
+/-- **The groups of type `E₆`** have order `51840` [LT, Theorem 8.54 (iii)]. -/
 theorem card_of_isPrimGroup_e6 {G : Subgroup (V ≃ₗᵢ[ℂ] V)} (hG : IsPrimGroup G .E6) :
     Nat.card G = 51840 := by
   obtain ⟨f, hf, w, hfw, hw, hspan, rfl⟩ := hG
@@ -480,7 +484,7 @@ theorem latticeLines_e7 : latticeLines (dPlusLattice f w) =
       simp only [smul_smul]
       norm_num
 
-/-- **`E₇` has `63` lines.** -/
+/-- **`E₇` has `63` lines** [LT, Table D.2]. -/
 theorem ncard_e7 : (latticeLines (dPlusLattice f w)).ncard = 63 := by
   have hwf : ∀ i, inner ℂ w (f i) = 0 := fun i => by rw [← inner_conj_symm, hfw, map_zero]
   rw [latticeLines_e7 hf hfw hw]
@@ -646,7 +650,8 @@ theorem orthLines_e7 : orthLines (latticeLines (dPlusLattice f w)) w = dLines f 
       hfw, hfw]
     simp
 
-/-- **The order of `W(E₇)`** is `2903040`. -/
+/-- **The order of `W(E₇)`** is `2903040` [LT, Theorem 8.54 (ii)]. The theorem and its proof
+print `2 902 040`, a misprint for `2¹⁰ · 3⁴ · 5 · 7 = 2903040`, the value in [LT, Table D.2]. -/
 theorem card_e7 (hspan : Submodule.span ℂ (Set.range f ∪ {w}) = ⊤) :
     Nat.card (lineReflectionGroup (latticeLines (dPlusLattice f w))) = 2903040 := by
   have hM := isFrameModel_dPlusLattice hf hfw (by rw [hw]; push_cast; norm_num) (by norm_num)
@@ -661,7 +666,9 @@ theorem card_e7 (hspan : Submodule.span ℂ (Set.range f ∪ {w}) = ⊤) :
   rfl
 
 omit hf hfw hw in
-/-- **The groups of type `E₇`** have order `2903040`. -/
+/-- **The groups of type `E₇`** have order `2903040` [LT, Theorem 8.54 (ii)]. The theorem and its
+proof print `2 902 040`, a misprint for `2¹⁰ · 3⁴ · 5 · 7 = 2903040`, the value in
+[LT, Table D.2]. -/
 theorem card_of_isPrimGroup_e7 {G : Subgroup (V ≃ₗᵢ[ℂ] V)} (hG : IsPrimGroup G .E7) :
     Nat.card G = 2903040 := by
   obtain ⟨f, hf, w, hfw, hw, hspan, rfl⟩ := hG
@@ -787,7 +794,7 @@ theorem succ_succ_mem_map_e8Emb (T : Finset (Fin 6)) (i : Fin 6) :
     i.succ.succ ∈ T.map e8Emb ↔ i ∈ T :=
   Finset.mem_map' e8Emb
 
-/-- **`E₈` has `120` lines.** -/
+/-- **`E₈` has `120` lines** [LT, Table D.2]. -/
 theorem ncard_e8 : (latticeLines (dPlusLattice f 0)).ncard = 120 := by
   classical
   have ho := orthonormal_iff_ite.mp hf
@@ -1142,7 +1149,7 @@ theorem card_e7_e8 : Nat.card (lineReflectionGroup (latticeLines
   rw [← card_restrictLines (dPlusLines_le F W), restrictLines_dPlus]
   exact card_e7 hF' hFW' hW' hspan
 
-/-- **The order of `W(E₈)`** is `696729600`. -/
+/-- **The order of `W(E₈)`** is `696729600` [LT, Theorem 8.54 (i)]. -/
 theorem card_e8 (hspan : Submodule.span ℂ (Set.range f) = ⊤) :
     Nat.card (lineReflectionGroup (latticeLines (dPlusLattice f 0))) = 696729600 := by
   have hspan' : Submodule.span ℂ (Set.range f ∪ {0}) = ⊤ := by
@@ -1158,7 +1165,7 @@ theorem card_e8 (hspan : Submodule.span ℂ (Set.range f) = ⊤) :
     card_e7_e8 hf]
 
 omit hf in
-/-- **The groups of type `E₈`** have order `696729600`. -/
+/-- **The groups of type `E₈`** have order `696729600` [LT, Theorem 8.54 (i)]. -/
 theorem card_of_isPrimGroup_e8 {G : Subgroup (V ≃ₗᵢ[ℂ] V)} (hG : IsPrimGroup G .E8) :
     Nat.card G = 696729600 := by
   obtain ⟨f, hf, hspan, rfl⟩ := hG

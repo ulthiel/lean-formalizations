@@ -11,7 +11,11 @@ public import Ulthiel.ComplexReflectionGroup.ReflectionRepresentation.LineGroupO
 /-!
 # The orders of the primitive reflection groups
 
-We compute the orders of the groups of the primitive types of the Shephard–Todd classification.
+We compute the orders of the groups of the primitive types of the Shephard–Todd classification,
+as listed in [LT, Table D.2], for the line systems of [LT, §7.6]. Lehrer and Taylor obtain these
+orders by other methods, mostly by reduction modulo primes [LT, §8.10]. We use the order formula
+`|W(L)| = |W(L) v| · |W(L_v)|` of `ComplexReflectionGroup.card_lineReflectionGroup`; the
+computations of the lines, orbits, scalars and orthogonal lines are our own.
 
 ## The groups of type `A`
 
@@ -108,7 +112,7 @@ theorem IsSimplex.injective [Nontrivial ι] (hb : IsSimplex b) : Function.Inject
   rw [h, sub_self, inner_zero_left] at this
   norm_num at this
 
-/-- **The order of `W(A_n)`** is `(n + 1)!`. -/
+/-- **The order of `W(A_n)`** is `(n + 1)!` [LT, Table D.2]. -/
 theorem card_aGroup [Nontrivial ι] (hb : IsSimplex b) :
     Nat.card (lineReflectionGroup (dLines b 1)) = (Fintype.card ι).factorial := by
   set W := lineReflectionGroup (dLines b 1)
@@ -366,7 +370,7 @@ theorem le_card_bGroup : ∀ {n : ℕ} {f : Fin n → V}, Orthonormal ℂ f →
           Nat.mul_le_mul hcard (ih.trans (Subgroup.card_le_of_le hle1))
       _ ≤ Nat.card W := le_card_lineReflectionGroup (isLineSystem_bLines hf) (f 0)
 
-/-- **The order of `W(B_n)`** is `2ⁿ n!`. -/
+/-- **The order of `W(B_n)`** is `2ⁿ n!`, the order of `G(2, 1, n)` [LT, §2.2]. -/
 theorem card_bGroup (hf : Orthonormal ℂ f) :
     Nat.card (lineReflectionGroup (bLines f 2)) = n.factorial * 2 ^ n :=
   le_antisymm (card_bGroup_le hf).2 (le_card_bGroup hf)
@@ -553,7 +557,7 @@ theorem le_card_dGroup : ∀ {m : ℕ} {f : Fin (m + 1) → V}, Orthonormal ℂ 
       _ ≤ Nat.card W :=
           le_card_lineReflectionGroup (fun ℓ hℓ => isLineSystem_bLines hf ℓ (Or.inl hℓ)) (f 0)
 
-/-- **The order of `W(D_{m+1})`** is `2ᵐ (m + 1)!`. -/
+/-- **The order of `W(D_{m+1})`** is `2ᵐ (m + 1)!`, the order of `G(2, 2, m + 1)` [LT, §2.2]. -/
 theorem card_dGroup {m : ℕ} {f : Fin (m + 1) → V} (hf : Orthonormal ℂ f) :
     Nat.card (lineReflectionGroup (dLines f 2)) = (m + 1).factorial * 2 ^ m :=
   le_antisymm (card_dGroup_le hf).2 (le_card_dGroup hf)
@@ -694,7 +698,7 @@ theorem span_starRoot_ne_span_zB (k s : ℕ) : ℂ ∙ (e0 - zeta5 ^ k • e1) �
   exact heightB_pos.ne' (by exact_mod_cast h1.symm)
 
 omit [FiniteDimensional ℂ V] in
-/-- **`H₃` has `15` lines.** -/
+/-- **`H₃` has `15` lines** [LT, §7.6.3]. -/
 theorem ncard_h3Lines : (h3Lines e0 e1 u).ncard = 15 := by
   classical
   have hrA : Set.range (fun s => ℂ ∙ zA e0 e1 u s) =
@@ -956,7 +960,7 @@ theorem inner_zA_zB_zero : inner ℂ (zA e0 e1 u 0) (zB e0 e1 u 0) = 0 := by
   rw [show (heightA : ℂ) * heightB = 2 * (rootA * rootB) by exact_mod_cast key]
   ring
 
-/-- **The order of `W(H₃)`** is `120`. -/
+/-- **The order of `W(H₃)`** is `120` [LT, Theorem 8.36]. -/
 theorem card_h3 (h3 : finrank ℂ V = 3) (hspan : Submodule.span ℂ (Set.range ![e0, e1, u]) = ⊤) :
     Nat.card (lineReflectionGroup (h3Lines e0 e1 u)) = 120 := by
   have : Nontrivial V := Module.nontrivial_of_finrank_pos (R := ℂ) (by omega)
@@ -972,7 +976,7 @@ theorem card_h3 (h3 : finrank ℂ V = 3) (hspan : Submodule.span ℂ (Set.range 
       (finrank_span_singleton (zB_ne_zero hst hu 0)) horth]
 
 omit hst hu in
-/-- **The groups of type `H₃`** have order `120`. -/
+/-- **The groups of type `H₃`** have order `120` [LT, Theorem 8.36]. -/
 theorem card_of_isPrimGroup_h3 {G : Subgroup (V ≃ₗᵢ[ℂ] V)} (hG : IsPrimGroup G .H3) :
     Nat.card G = 120 := by
   obtain ⟨h3, e0, e1, u, hst, hu, rfl⟩ := hG
@@ -1186,7 +1190,7 @@ theorem f4Sign_pm (b : Fin 3 → Bool) (k : Fin 4) : f4Sign b k = 1 ∨ f4Sign b
   · simp only [f4Sign, Fin.cons_succ]; split_ifs <;> simp
 
 omit [FiniteDimensional ℂ V] in
-/-- **`F₄` has `12` short lines.** -/
+/-- **`F₄` has `12` short lines** [LT, §7.6.2]. -/
 theorem ncard_f4Short : (f4Short e).ncard = 12 := by
   classical
   have ho := orthonormal_iff_ite.mp he
@@ -1307,7 +1311,7 @@ theorem orthLines_f4 :
       rw [Submodule.mem_orthogonal_singleton_iff_inner_right]
       simp [ho, Fin.succ_ne_zero]
 
-/-- **The order of `W(F₄)`** is `1152`. -/
+/-- **The order of `W(F₄)`** is `1152` [LT, Corollary 8.47 (iii)]. -/
 theorem card_f4 (hspan : Submodule.span ℂ (Set.range e) = ⊤) :
     Nat.card (lineReflectionGroup (f4Model e)) = 1152 := by
   have : Nontrivial V := Module.nontrivial_of_finrank_pos (R := ℂ)
@@ -1320,7 +1324,7 @@ theorem card_f4 (hspan : Submodule.span ℂ (Set.range e) = ⊤) :
   rfl
 
 omit he in
-/-- **The groups of type `F₄`** have order `1152`. -/
+/-- **The groups of type `F₄`** have order `1152` [LT, Corollary 8.47 (iii)]. -/
 theorem card_of_isPrimGroup_f4 {G : Subgroup (V ≃ₗᵢ[ℂ] V)} (hG : IsPrimGroup G .F4) :
     Nat.card G = 1152 := by
   obtain ⟨g, hg, hspan, rfl⟩ := hG
@@ -1591,7 +1595,7 @@ theorem disjoint_bLines_patternLines_j3 :
     exact hzero _ k hx.symm (by simp [ho, hki])
 
 omit [FiniteDimensional ℂ V] in
-/-- **`J₃⁽⁴⁾` has `21` lines.** -/
+/-- **`J₃⁽⁴⁾` has `21` lines** [LT, §7.6.2]. -/
 theorem ncard_j3Model : (j3Model e μ).ncard = 21 := by
   have hb : (bLines e 2).ncard = 9 := by rw [ncard_bLines he two_pos (by norm_num)]; rfl
   rw [j3Model, Set.ncard_union_eq (disjoint_bLines_patternLines_j3 hL he)
@@ -1693,7 +1697,7 @@ theorem orthLines_j3 :
       rw [Submodule.mem_orthogonal_singleton_iff_inner_right]
       simp [ho, Fin.succ_ne_zero]
 
-/-- **The order of `W(J₃⁽⁴⁾)`** is `336`. -/
+/-- **The order of `W(J₃⁽⁴⁾)`** is `336` [LT, Theorem 8.39]. -/
 theorem card_j3 (hspan : Submodule.span ℂ (Set.range e) = ⊤) :
     Nat.card (lineReflectionGroup (j3Model e μ)) = 336 := by
   have : Nontrivial V := Module.nontrivial_of_finrank_pos (R := ℂ)
@@ -1713,7 +1717,7 @@ theorem card_j3 (hspan : Submodule.span ℂ (Set.range e) = ⊤) :
   rfl
 
 omit hL he in
-/-- **The groups of type `J₃⁽⁴⁾`** have order `336`. -/
+/-- **The groups of type `J₃⁽⁴⁾`** have order `336` [LT, Theorem 8.39]. -/
 theorem card_of_isPrimGroup_j34 {G : Subgroup (V ≃ₗᵢ[ℂ] V)} (hG : IsPrimGroup G .J34) :
     Nat.card G = 336 := by
   obtain ⟨g, hg, hspan, μ', hμ, rfl⟩ := hG

@@ -11,6 +11,10 @@ public import Ulthiel.ComplexReflectionGroup.ReflectionRepresentation.TypeOrders
 /-!
 # The order of the groups of type `N₄`
 
+The line system `N₄` is that of [LT, §7.6.2]. Lehrer and Taylor compute the order of its group
+from the action on special frames [LT, Corollary 8.47 (ii)]; our computation via the order formula
+is our own.
+
 Let `e₀, …, e₃` be orthonormal. The lines of `N₄` are the `24` lines of the vectors `eₐ - ζ e_b`
 with `ζ⁴ = 1` and the `16` lines of the vectors `∑ τᵢ eᵢ` with `τᵢ⁴ = 1` and `∏ τᵢ = 1`
 (`ComplexReflectionGroup.ncard_n4`); the models with `∏ τᵢ = c` for another fourth root of
@@ -297,7 +301,7 @@ theorem exists_n4Pattern {τ : Fin 4 → ℂ} (hτ : ∀ i, τ i ^ 4 = 1) (hp : 
   exact Finset.sum_congr rfl fun i _ => by congr 1; linear_combination (-τ i) * h0
 
 omit [FiniteDimensional ℂ V] in
-/-- **`N₄` has `40` lines.** -/
+/-- **`N₄` has `40` lines** [LT, Table D.2]. -/
 theorem ncard_n4 : (n4Model e 1).ncard = 40 := by
   have ho := orthonormal_iff_ite.mp he
   have hP : patternLines e (· = 1) = Set.range fun k => ℂ ∙ patternVec e (n4Pattern k) := by
@@ -554,7 +558,7 @@ theorem orthLines_n4 : orthLines (n4Model e 1) (n4Vec e) = bLines (n4Frame e) 2 
         exact hPat _ (fun j => by fin_cases j <;> norm_num) (by simp [Fin.prod_univ_four])
           (by simp [Fin.sum_univ_four])
 
-/-- **The order of `W(N₄)`** is `7680`. -/
+/-- **The order of `W(N₄)`** is `7680` [LT, Corollary 8.47 (ii)]. -/
 theorem card_n4 (hspan : Submodule.span ℂ (Set.range e) = ⊤) :
     Nat.card (lineReflectionGroup (n4Model e 1)) = 7680 := by
   have : Nontrivial V := Module.nontrivial_of_finrank_pos (R := ℂ)
@@ -568,7 +572,7 @@ theorem card_n4 (hspan : Submodule.span ℂ (Set.range e) = ⊤) :
   rfl
 
 omit he in
-/-- **The groups of type `N₄`** have order `7680`. -/
+/-- **The groups of type `N₄`** have order `7680` [LT, Corollary 8.47 (ii)]. -/
 theorem card_of_isPrimGroup_n4 {G : Subgroup (V ≃ₗᵢ[ℂ] V)} (hG : IsPrimGroup G .N4) :
     Nat.card G = 7680 := by
   obtain ⟨g, hg, hspan, c, hc, rfl⟩ := hG

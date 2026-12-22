@@ -96,6 +96,7 @@ public import Ulthiel.ComplexReflectionGroup.ReflectionRepresentation.TypeOrders
 public import Ulthiel.ComplexReflectionGroup.ReflectionRepresentation.TypeOrdersK
 public import Ulthiel.ComplexReflectionGroup.ReflectionRepresentation.TypeOrdersN
 public import Ulthiel.ComplexReflectionGroup.ReflectionRepresentation.TypeOrdersO
+public import Ulthiel.ComplexReflectionGroup.ReflectionRepresentation.TypeOrdersJ
 public import Ulthiel.SymplecticReflectionGroup.Classification.Basic
 public import Ulthiel.SymplecticReflectionGroup.Classification.Complex
 public import Ulthiel.SymplecticReflectionGroup.Classification.Decomposition

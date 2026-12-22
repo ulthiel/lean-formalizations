@@ -11,6 +11,10 @@ public import Ulthiel.ComplexReflectionGroup.ReflectionRepresentation.TypeOrders
 /-!
 # The orders of the groups of type `K`
 
+The line systems `K₅` and `K₆` are those of [LT, §7.6.1]. Lehrer and Taylor compute the orders of
+their groups by reduction modulo primes [LT, Theorems 8.52 and 8.53]; our computation via the
+order formula is our own.
+
 The lattices of type `K` are modules over the Eisenstein integers `ℤ[ω]`, `ω = e^{2πi/3}`; we
 write `θ = 1 + 2ω`, so that `θ² = -3`. The roots are the vectors `fₐ - η f_b` with `η³ = 1` and
 the vectors `c_ζ = θ⁻¹ ∑ ζᵢ fᵢ + w` with `ζᵢ³ = 1` and `∏ ζᵢ = 1`. If `ζ` and `ζ'` differ in two
@@ -432,7 +436,7 @@ theorem latticeLines_k5 : latticeLines (dOmegaLattice f w) =
     · exact dOmegaCoset_mem hf hfw (isStarClosed_latticeLines hΛ) (fun ℓ hℓ => hseeds (Or.inl hℓ))
         (hseeds (Or.inr rfl)) _ (fun i => omega_pow_cube _) ((prod_omega_pow k).mpr hk)
 
-/-- **`K₅` has `45` lines.** -/
+/-- **`K₅` has `45` lines** [LT, Table D.2]. -/
 theorem ncard_k5 : (latticeLines (dOmegaLattice f w)).ncard = 45 := by
   classical
   have hwf : ∀ i, inner ℂ w (f i) = 0 := fun i => by rw [← inner_conj_symm, hfw, map_zero]
@@ -727,7 +731,7 @@ theorem orthLines_k5 : orthLines (latticeLines (dOmegaLattice f w)) (dOmegaCoset
     · rw [Submodule.mem_orthogonal_singleton_iff_inner_right, inner_sub_left, inner_smul_left,
         inner_k5Frame_h hf hfw hw, inner_k5Frame_h hf hfw hw, mul_zero, sub_zero]
 
-/-- **The order of `W(K₅)`** is `51840`. -/
+/-- **The order of `W(K₅)`** is `51840` [LT, Theorem 8.53]. -/
 theorem card_k5 (hspan : Submodule.span ℂ (Set.range f ∪ {w}) = ⊤) :
     Nat.card (lineReflectionGroup (latticeLines (dOmegaLattice f w))) = 51840 := by
   have hM := isFrameModel_dOmegaLattice hf hfw (by rw [hw]; push_cast; norm_num) (by norm_num)
@@ -744,7 +748,7 @@ theorem card_k5 (hspan : Submodule.span ℂ (Set.range f ∪ {w}) = ⊤) :
   rfl
 
 omit hf hfw hw in
-/-- **The groups of type `K₅`** have order `51840`. -/
+/-- **The groups of type `K₅`** have order `51840` [LT, Theorem 8.53]. -/
 theorem card_of_isPrimGroup_k5 {G : Subgroup (V ≃ₗᵢ[ℂ] V)} (hG : IsPrimGroup G .K5) :
     Nat.card G = 51840 := by
   obtain ⟨f, hf, w, hfw, hw, hspan, rfl⟩ := hG
@@ -881,7 +885,7 @@ theorem latticeLines_k6 : latticeLines (dOmegaLattice f 0) =
         (fun ℓ hℓ => hseeds (Or.inl hℓ)) (hseeds (Or.inr rfl)) _ (fun i => omega_pow_cube _)
         ((prod_omega_pow k).mpr hk.2)
 
-/-- **`K₆` has `126` lines.** -/
+/-- **`K₆` has `126` lines** [LT, Table D.2]. -/
 theorem ncard_k6 : (latticeLines (dOmegaLattice f 0)).ncard = 126 := by
   classical
   have ho := orthonormal_iff_ite.mp hf
@@ -1214,7 +1218,7 @@ theorem orthLines_k6 : orthLines (latticeLines (dOmegaLattice f 0)) (f 4 - f 5) 
         rw [← heq, hv, ← inner_conj_symm, kCoset, inner_v_dOmegaCoset_k6 hf, hk4, hk5]
         simp
 
-/-- **The order of `W(K₆)`** is `39191040`. -/
+/-- **The order of `W(K₆)`** is `39191040` [LT, Theorem 8.52]. -/
 theorem card_k6 (hspan : Submodule.span ℂ (Set.range f) = ⊤) :
     Nat.card (lineReflectionGroup (latticeLines (dOmegaLattice f 0))) = 39191040 := by
   have ho := orthonormal_iff_ite.mp hf
@@ -1242,7 +1246,7 @@ theorem card_k6 (hspan : Submodule.span ℂ (Set.range f) = ⊤) :
     card_k5_of_family (F := fun i : Fin 4 => f i.castSucc.castSucc) (hf.comp _ hinj) hFW hW]
 
 omit hf in
-/-- **The groups of type `K₆`** have order `39191040`. -/
+/-- **The groups of type `K₆`** have order `39191040` [LT, Theorem 8.52]. -/
 theorem card_of_isPrimGroup_k6 {G : Subgroup (V ≃ₗᵢ[ℂ] V)} (hG : IsPrimGroup G .K6) :
     Nat.card G = 39191040 := by
   obtain ⟨f, hf, hspan, rfl⟩ := hG

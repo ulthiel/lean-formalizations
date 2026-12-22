@@ -12,6 +12,10 @@ public import Ulthiel.ComplexReflectionGroup.ReflectionRepresentation.MonomialSt
 /-!
 # The order of the groups of type `O₄`
 
+The line system `O₄` is that of [LT, §7.6.2]. Lehrer and Taylor compute the order of its group
+from the action on special frames [LT, Corollary 8.47 (i)]; our computation via the order formula
+is our own.
+
 Let `e₀, …, e₃` be orthonormal. The lines of `O₄` are the `24` lines of the vectors `eₐ - ζ e_b`
 with `ζ⁴ = 1`, the `4` coordinate lines and the `32` lines of the vectors `∑ τᵢ eᵢ` with `τᵢ⁴ = 1`
 and `(∏ τᵢ)² = 1` (`ComplexReflectionGroup.ncard_o4`); the model with `(∏ τᵢ)² = -1` arises from
@@ -87,7 +91,8 @@ theorem lineReflectionGroup_bLines_four {ι : Type*} [Fintype ι] [DecidableEq �
     (isUnitaryReflectionGroup_monomialGroup b (by norm_num) (by norm_num))
     fun r hr hrr => orderOf_eq_two_of_mem_monomialGroup_four_two b hr hrr
 
-/-- **The order of `W(B_n^{(4)})`** on an orthonormal family is `n! · 4ⁿ / 2`. -/
+/-- **The order of `W(B_n^{(4)})`** on an orthonormal family is `n! · 4ⁿ / 2`, the order of
+`G(4, 2, n)` [LT, §2.2]. -/
 theorem card_bLines_four {n : ℕ} [NeZero n] {f : Fin n → V} (hf : Orthonormal ℂ f) :
     Nat.card (lineReflectionGroup (bLines f 4)) = n.factorial * (4 ^ n / 2) := by
   set K := span ℂ (Set.range f)
@@ -295,7 +300,7 @@ theorem exists_o4Pattern {τ : Fin 4 → ℂ} (hτ : ∀ i, τ i ^ 4 = 1) (hp : 
   exact Finset.sum_congr rfl fun i _ => by congr 1; linear_combination (-τ i) * h0
 
 omit [FiniteDimensional ℂ V] in
-/-- **`O₄` has `60` lines.** -/
+/-- **`O₄` has `60` lines** [LT, Table D.2]. -/
 theorem ncard_o4 : (o4Model e 1).ncard = 60 := by
   classical
   have ho := orthonormal_iff_ite.mp he
@@ -508,7 +513,7 @@ theorem orthLines_o4 : orthLines (o4Model e 1) ((1 + Complex.I) • e 0) =
       rw [hv]
       simp [ho, Fin.succ_ne_zero]
 
-/-- **The order of `W(O₄)`** is `46080`. -/
+/-- **The order of `W(O₄)`** is `46080` [LT, Corollary 8.47 (i)]. -/
 theorem card_o4 (hspan : Submodule.span ℂ (Set.range e) = ⊤) :
     Nat.card (lineReflectionGroup (o4Model e 1)) = 46080 := by
   have hL := o4Model_eq_latticeLines he
@@ -525,7 +530,7 @@ theorem card_o4 (hspan : Submodule.span ℂ (Set.range e) = ⊤) :
   rfl
 
 omit he in
-/-- **The groups of type `O₄`** have order `46080`. -/
+/-- **The groups of type `O₄`** have order `46080` [LT, Corollary 8.47 (i)]. -/
 theorem card_of_isPrimGroup_o4 {G : Subgroup (V ≃ₗᵢ[ℂ] V)} (hG : IsPrimGroup G .O4) :
     Nat.card G = 46080 := by
   obtain ⟨g, hg, hspan, ε, hε, rfl⟩ := hG
