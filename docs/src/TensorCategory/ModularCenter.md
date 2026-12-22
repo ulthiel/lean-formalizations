@@ -18,6 +18,27 @@ The center of a spherical fusion category with $\dim(\mathcal C)\neq0$ over an a
 field is modular.
 ```
 
+```result
+source: bruguieres2013center
+item: Theorem 2.1
+sort: 2.1.3
+status: formalized with changes
+
+$\mathcal Z(\mathcal C)$ is modular. Formalized for spherical $\mathcal C$ over a perfect field instead
+of pivotal $\mathcal C$ over a commutative ring: $\mathcal Z(\mathcal C)$ is weak modular, and
+modular if it is split.
+```
+
+```result
+source: maurer2024computing
+item: Theorem 2.1
+sort: 2.1.4
+status: formalized with correction
+
+If $\mathcal Z(\mathcal C)$ splits, it is modular. Corrected: this needs $\mathcal C$ spherical;
+formalized over a perfect field, together with weak modularity in general.
+```
+
 ```lean-decl
 TensorCategory.Center.isWeakModular_center
 TensorCategory.Center.isModular_center

@@ -352,6 +352,7 @@ SymplecticReflectionGroup.isComplex_cohenGroup_cyclicQ
 ```result
 source: cohen1980finite
 item: Theorem 2.6, Table I
+sort: 2.6.1
 status: formalized with correction
 
 Rows for K = T only: four groups up to conjugacy, one of them complex.
@@ -364,8 +365,8 @@ SymplecticReflectionGroup.classification_cohenT
 ```result
 source: cohen1980finite
 item: Theorem 2.6, Table I
+sort: 2.6.2
 status: formalized with correction
-sort: 2
 
 Rows for K = O: six groups, one complex and one conjugate to G(T, C₂, c_{o₀}).
 ```
@@ -377,8 +378,8 @@ SymplecticReflectionGroup.classification_cohenO
 ```result
 source: cohen1980finite
 item: Theorem 2.6, Table I
+sort: 2.6.3
 status: formalized with correction
-sort: 3
 
 Rows for K = I: four proper groups and one complex group.
 ```
@@ -390,8 +391,8 @@ SymplecticReflectionGroup.classification_cohenI
 ```result
 source: cohen1980finite
 item: Theorem 2.6, Table I
+sort: 2.6.4
 status: formalized with correction
-sort: 4
 
 Rows for K = D_m: one complex group, and the groups G_n(a, b, ab), ab odd, 1 < ab < n, are missing.
 ```
@@ -423,8 +424,8 @@ SymplecticReflectionGroup.map_dicPairs
 ```result
 source: cohen1980finite
 item: Theorem 2.6, Table I
+sort: 2.6.5
 status: formalized with correction
-sort: 5
 
 Imprimitive irreducible groups of rank two are complex or conjugate to exactly one group of the corrected list.
 ```
@@ -443,7 +444,6 @@ $H=G_{12},G_{13},G_{22}$.
 source: cohen1980finite
 item: Lemma 3.3
 status: formalized with changes
-sort: 7
 
 Coordinate-free form of G = E(H) and of the list of H: H = {x ∈ HS : det(x)^(m/2) = ε(x)} with Cohen's conditions on m.
 ```
@@ -458,7 +458,6 @@ SymplecticReflectionGroup.exists_eq_cohenE
 source: cohen1980finite
 item: Lemma 3.2
 status: formalized with correction
-sort: 5
 
 The groups E(H) are primitive symplectic reflection groups, except for H = G₁₂, G₁₃, G₂₂.
 ```
@@ -481,7 +480,6 @@ SymplecticReflectionGroup.exists_det_sq_ne_one
 source: cohen1980finite
 item: Theorem 3.6
 status: formalized
-sort: 6
 
 A primitive proper group with imprimitive complexification has rank 2 and is a group E(H) of Lemma 3.3.
 ```
@@ -503,7 +501,8 @@ source: waldron2026imprimitive
 item: Lemma 2.1 (ii)
 status: formalized with changes
 
-Reflections interchanging W and JW have order 2 and are scalar multiples of each other on W (coordinate-free).
+Reflections interchanging W and JW have order 2 and are scalar multiples of each other on W. The
+second statement is formalized, without coordinates.
 ```
 
 ```lean-decl
@@ -525,7 +524,6 @@ generate these models in explicit frames.
 source: cohen1980finite
 item: Proposition 4.1
 status: formalized with changes
-sort: 10
 
 Groups with primitive complexification: n ≤ 5, and reflections of order at least 3 only for n = 2; the descriptions (O)–(U) of the groups are not formalized.
 ```
@@ -540,7 +538,6 @@ SymplecticReflectionGroup.OrderThree.IsQFrame.axes_and_orders
 source: cohen1980finite
 item: Theorem 4.2
 status: formalized with changes
-sort: 11
 
 Groups with primitive complexification: thirteen groups, existing, primitive and pairwise non-conjugate; given by own models, compared with Table II.
 ```
@@ -568,7 +565,7 @@ SymplecticReflectionGroup.unitStab_qsmul
 source: cohen1980finite
 item: Table II (O₁)
 status: formalized with correction
-sort: 8
+sort: 4.2.1
 
 Root lines of O₁: in a suitable frame the roots of the reflections of order 3 of O₁ are 𝒪₁; the corrected list has 10 lines, and H_a, K_a are conjugate to C₃, D₃ for every root.
 ```
@@ -581,7 +578,7 @@ SymplecticReflectionGroup.Witting.ccrd_image_o1
 source: cohen1980finite
 item: Table II (O₂)
 status: formalized
-sort: 9
+sort: 4.2.2
 
 Root lines of O₂: in the same frame the roots of O₂ are 𝒪₂, which has 20 lines; in rank 2 the roots of reflections of order 3 form 𝒪₁ or 𝒪₂; H_a, K_a are conjugate to C₃, D₃ for every root.
 ```
@@ -595,7 +592,7 @@ SymplecticReflectionGroup.OrderThree.roots_eq_o1_or_o2
 source: cohen1980finite
 item: Table II (Q)
 status: formalized with changes
-sort: 9.1
+sort: 4.2.3
 
 Root lines of Q: in a suitable frame their reflections generate the group of the coordinate system Q, there are 63 lines, H = C₂ and K = D₃.
 ```
@@ -608,7 +605,7 @@ SymplecticReflectionGroup.reflClosure_cohenQ
 source: cohen1980finite
 item: Table II (S₂)
 status: formalized with changes
-sort: 9.2
+sort: 4.2.4
 
 Root lines of S₂: they are the lines of the coordinate system S₂, whose group they generate, there are 72 lines, H = C₂ and K = T.
 ```
@@ -621,7 +618,7 @@ SymplecticReflectionGroup.reflClosure_cohenS2
 source: cohen1980finite
 item: Table II (S₃)
 status: formalized with changes
-sort: 9.3
+sort: 4.2.5
 
 Root lines of S₃: they are the lines of the coordinate system S₃, whose group they generate, there are 180 lines, H = C₂ and K = T.
 ```
@@ -634,7 +631,7 @@ SymplecticReflectionGroup.reflClosure_cohenS3
 source: cohen1980finite
 item: Table II (S₁)
 status: formalized with changes
-sort: 9.4
+sort: 4.2.6
 
 Root lines of S₁: in a suitable frame their reflections generate the group of the coordinate system S₁, there are 36 lines, H = C₂ and K = T.
 ```
@@ -647,7 +644,7 @@ SymplecticReflectionGroup.reflClosure_cohenS1
 source: cohen1980finite
 item: Table II (U)
 status: formalized with changes
-sort: 9.5
+sort: 4.2.7
 
 Root lines of U: in a suitable frame their reflections generate the group of the coordinate system U, there are 165 lines, H = C₂ and K = T.
 ```
@@ -660,7 +657,7 @@ SymplecticReflectionGroup.reflClosure_cohenU
 source: cohen1980finite
 item: Table II (R)
 status: formalized with changes
-sort: 9.6
+sort: 4.2.8
 
 Root lines of R: in a suitable frame their reflections generate the group of the coordinate system R, there are 315 lines, H = C₂ and K = I.
 ```
@@ -672,8 +669,8 @@ SymplecticReflectionGroup.reflClosure_cohenR
 ```result
 source: cohen1980finite
 item: Table II (T)
-status: formalized with changes
-sort: 9.7
+status: formalized with correction
+sort: 4.2.9
 
 Root lines of T (with n = 4): in a suitable frame their reflections generate the group of the coordinate system T, there are 180 lines, H = C₂ and K = I.
 ```
@@ -686,7 +683,7 @@ SymplecticReflectionGroup.reflClosure_cohenT
 source: cohen1980finite
 item: Table II (P₁)
 status: formalized
-sort: 9.71
+sort: 4.2.10
 
 Root system P₁ with H = ⟨j⟩, K = D₂: in every quaternionic frame its reflections generate P(πD₅π⁻¹), it has 10 lines, and H_a, K_a are conjugate to ⟨j⟩, D₂ for every root.
 ```
@@ -699,7 +696,7 @@ SymplecticReflectionGroup.OrderThree.reflClosure_cohenP1
 source: cohen1980finite
 item: Table II (P₂)
 status: formalized
-sort: 9.72
+sort: 4.2.11
 
 Root system P₂ with H = D₂, K = T: in every quaternionic frame its reflections generate P(A₅), it has 10 lines, and H_a, K_a are conjugate to D₂, T for every root.
 ```
@@ -712,7 +709,7 @@ SymplecticReflectionGroup.OrderThree.reflClosure_cohenP2
 source: cohen1980finite
 item: Table II (P₃)
 status: formalized
-sort: 9.73
+sort: 4.2.12
 
 Root system P₃ with H = C₂, K = O: in every quaternionic frame its reflections generate P(S₅), it has 40 lines, H_a = C₂, and K_a is conjugate to O for every root.
 ```
@@ -725,7 +722,7 @@ SymplecticReflectionGroup.OrderThree.reflClosure_cohenP3
 source: cohen1980finite
 item: Table II (O₃)
 status: formalized with correction
-sort: 9.74
+sort: 4.2.13
 
 Root system O₃ with H = C₂, K = T and γᵐ in the second family: in every quaternionic frame its reflections generate O₃, it has 30 lines, H_a = C₂, and K_a is conjugate to T for every root.
 ```

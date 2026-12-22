@@ -60,14 +60,6 @@ status: formalized
 Right duals.
 ```
 
-```result
-source: EGNO
-item: Definition 2.10.11
-status: formalized
-
-Rigid monoidal categories.
-```
-
 ```lean-decl
 TensorCategory.rightDual
 TensorCategory.rightEv
@@ -81,6 +73,18 @@ right. The star is placed on the opposite side, the one facing $X$ in the evalua
 A monoidal category is *rigid* if every object has a left and a right dual
 [EGNO; Definition 2.10.11](@cite). In Lean, duals are chosen. This is no restriction,
 since duals are unique up to unique isomorphism.
+
+```result
+source: EGNO
+item: Definition 2.10.11
+status: formalized
+
+Rigid monoidal categories.
+```
+
+```lean-decl
+CategoryTheory.RigidCategory
+```
 
 !!! warning "Difference to Mathlib"
     Mathlib calls $X^*$ the right dual of $X$, and it calls ${}^*X$ the left dual. The

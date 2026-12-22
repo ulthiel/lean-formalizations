@@ -14,6 +14,14 @@ $\mathcal Z(\mathcal C)$ on the objects with unitary half-braiding
 tensor product, so it is a braided monoidal category, and the inclusion into
 $\mathcal Z(\mathcal C)$ is a braided monoidal functor.
 
+```result
+source: mueger2003subfactors2
+item: Definition 6.1
+status: formalized
+
+The unitary quantum double: the center with unitary half-braidings.
+```
+
 ```lean-decl
 TensorCategory.IsUnitaryHalfBraiding
 TensorCategory.unitaryCenter
@@ -35,6 +43,7 @@ formalized in general, the positivity of the dagger for fusion categories.
 ```lean-decl
 TensorCategory.dag_comm
 TensorCategory.UnitaryCenter.dag
+TensorCategory.dagger_unitaryCenter
 ```
 
 Apply the dagger to
@@ -66,7 +75,6 @@ Hence $\mathcal Z^*(\mathcal C)$ is abelian with finite-dimensional morphism spa
 dagger of the lemma it is a unitary braided category.
 
 ```lean-decl
-TensorCategory.dagger_unitaryCenter
 TensorCategory.unitaryMonoidal_unitaryCenter
 TensorCategory.unitaryBraided_unitaryCenter
 ```

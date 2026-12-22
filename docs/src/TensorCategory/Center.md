@@ -64,7 +64,7 @@ item: Section 1J
 status: formalized
 
 $\mathcal Z(\mathcal C)$ is a $k$-linear abelian monoidal category, the forgetful functor is
-$k$-linear, faithful and exact, and it preserves traces and dimensions.
+$k$-linear, faithful and exact.
 ```
 
 ```result
@@ -176,10 +176,31 @@ TensorCategory.Center.pivot_comm
 TensorCategory.Center.pivotalCategory
 ```
 
+```result
+source: bruguieres2013center
+item: Section 1J
+status: formalized
+
+The forgetful functor $\mathcal Z(\mathcal C)\to\mathcal C$ preserves traces and dimensions.
+```
+
 ```lean-decl
 TensorCategory.Center.leftTrace_f
 TensorCategory.Center.rightTrace_f
 TensorCategory.Center.leftDim_f
+```
+
+```result
+source: maurer2024computing
+item: Theorem 2.1
+sort: 2.1.2
+status: formalized with correction
+
+$\mathcal Z(\mathcal C)$ is pre-modular. Corrected: its pivotal structure is spherical if $\mathcal C$
+is.
+```
+
+```lean-decl
 TensorCategory.Center.isSpherical
 ```
 

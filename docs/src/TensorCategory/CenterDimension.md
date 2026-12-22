@@ -82,6 +82,29 @@ TensorCategory.Split.coendDim_eq_globalDim
 TensorCategory.ScalarExt.isColimitCowedgeK
 TensorCategory.ScalarExt.coendDim_scalarExt
 TensorCategory.globalDim_eq_of_equivalence
+```
+
+```result
+source: bruguieres2013center
+item: Theorem 2.1
+sort: 2.1.2
+status: formalized with changes
+
+$\dim(\mathcal Z(\mathcal C))=\dim(\mathcal C)^2$. Formalized for spherical $\mathcal C$ over a perfect
+field instead of pivotal $\mathcal C$ over a commutative ring.
+```
+
+```result
+source: maurer2024computing
+item: Theorem 2.1
+sort: 2.1.3
+status: formalized with changes
+
+$\dim(\mathcal Z(\mathcal C))=\dim(\mathcal C)^2$. Formalized for spherical $\mathcal C$ over a perfect
+field.
+```
+
+```lean-decl
 TensorCategory.coendDim_center
 ```
 

@@ -625,13 +625,6 @@ ComplexReflectionGroup.eq_of_finrank_eq_three
 
 ```result
 source: lehrer2009unitary
-item: Lemma 7.15
-status: formalized
-
-The Goethals–Seidel decomposition (7.14) and the action of $r_b$, $r_c$ on it.
-```
-```result
-source: lehrer2009unitary
 item: Lemma 7.19
 status: formalized with changes
 

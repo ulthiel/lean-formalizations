@@ -98,12 +98,10 @@ fusion category [maurer2024computing; Theorem 2.1](@cite), [bruguieres2013center
 ```result
 source: maurer2024computing
 item: Theorem 2.1
-status: formalized with correction
+sort: 2.1.1
+status: formalized
 
-$\mathcal Z(\mathcal C)$ is a braided pivotal weak fusion category, spherical if $\mathcal C$ is, of
-dimension $\dim(\mathcal C)^2$; it is modular if $\mathcal C$ is spherical and
-$\mathcal Z(\mathcal C)$ splits, and weak modular in general. The other parts are in the sections on
-the pivotal structure, the dimension of the center and modular categories.
+$\mathcal Z(\mathcal C)$ is a weak fusion category.
 ```
 
 ```lean-decl
@@ -119,13 +117,11 @@ restricts a morphism to the summand of $\mathbf 1$.
 ```result
 source: bruguieres2013center
 item: Theorem 2.1
+sort: 2.1.1
 status: formalized with changes
 
-$I$ is left adjoint to $F$, $\dim(\mathcal Z(\mathcal C))=\dim(\mathcal C)^2$, and
-$\mathcal Z(\mathcal C)$ is modular, for pivotal fusion categories over a commutative ring.
-Formalized over a field with $\dim(\mathcal C)\neq0$, with modularity in the sense of the trace
-pairing, for spherical $\mathcal C$ over a perfect field; see also the sections on the dimension of
-the center and on modular categories.
+The forgetful functor $\mathcal Z(\mathcal C)\to\mathcal C$ has a left adjoint. Formalized over a
+field instead of a commutative ring, for pivotal $\mathcal C$ with $\dim(\mathcal C)\neq0$.
 ```
 
 ```lean-decl

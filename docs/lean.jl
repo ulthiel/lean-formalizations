@@ -5,8 +5,10 @@
 #     ```
 #
 # with one name in each line. Every block is replaced by links to the source
-# and the Lean text of the declarations. The build fails if a declaration does
-# not exist or depends on axioms other than the standard ones.
+# and the Lean text of the declarations. A declaration of this repository links to
+# the commit of the build, one of a dependency such as Mathlib to the revision in
+# `lake-manifest.json`. The build fails if a declaration does not exist or
+# depends on axioms other than the standard ones.
 
 const ROOT = dirname(@__DIR__)
 const REPO = "https://github.com/ulthiel/lean-formalizations"
@@ -18,6 +20,17 @@ struct Declaration
     file::String
     lines::UnitRange{Int}
     text::String
+    repo::String      # the repository and revision of a dependency, empty for this repository
+end
+
+# The directories of the dependencies in `lake-manifest.json`, with their repositories at the
+# pinned revisions.
+function packages()
+    json = read(joinpath(ROOT, "lake-manifest.json"), String)
+    field(p, key) = match(Regex("\"$key\":\\s*\"([^\"]*)\""), p)[1]
+    return [(joinpath(ROOT, ".lake", "packages", field(p, "name")),
+             replace(field(p, "url"), r"\.git$" => "") * "/blob/" * field(p, "rev"))
+            for p in (m.match for m in eachmatch(r"\{[^{}]*\}", json))]
 end
 
 function block_names(text)
@@ -67,6 +80,7 @@ function load_declarations(names)
         output = String(take!(out))
         ok || error("Lean failed:\n" * output)
         decls = Dict{String,Declaration}()
+        deps = packages()
         for line in split(output, '\n')
             startswith(line, "@@ ") || continue
             _, name, mod, a, b, axioms... = split(line)
@@ -74,8 +88,10 @@ function load_declarations(names)
             isempty(bad) || error("$name depends on the axioms $bad")
             file = replace(mod, "." => "/") * ".lean"
             range = parse(Int, a):parse(Int, b)
-            text = join(readlines(joinpath(ROOT, file))[range], "\n")
-            decls[name] = Declaration(name, file, range, statement(text))
+            i = findfirst(d -> isfile(joinpath(d[1], file)), deps)
+            dir, repo = isfile(joinpath(ROOT, file)) || i === nothing ? (ROOT, "") : deps[i]
+            text = join(readlines(joinpath(dir, file))[range], "\n")
+            decls[name] = Declaration(name, file, range, statement(text), repo)
         end
         missing_names = setdiff(names, keys(decls))
         isempty(missing_names) || error("missing declarations: $missing_names")
@@ -84,7 +100,7 @@ function load_declarations(names)
 end
 
 source_link(d::Declaration, ref) =
-    "[`$(d.name)`]($REPO/blob/$ref/$(d.file)#L$(first(d.lines))-L$(last(d.lines)))"
+    "[`$(d.name)`]($(isempty(d.repo) ? "$REPO/blob/$ref" : d.repo)/$(d.file)#L$(first(d.lines))-L$(last(d.lines)))"
 
 function render(names, decls, ref)
     ds = [decls[n] for n in names]
