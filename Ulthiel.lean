@@ -76,6 +76,10 @@ public import Ulthiel.ComplexReflectionGroup.InvariantTheory.Substitution
 public import Ulthiel.ComplexReflectionGroup.InvariantTheory.Chevalley
 public import Ulthiel.ComplexReflectionGroup.InvariantTheory.BasicInvariants
 public import Ulthiel.ComplexReflectionGroup.InvariantTheory.Separation
+public import Ulthiel.ComplexReflectionGroup.InvariantTheory.Diagonalize
+public import Ulthiel.ComplexReflectionGroup.InvariantTheory.HomogeneousTrace
+public import Ulthiel.ComplexReflectionGroup.InvariantTheory.Molien
+public import Ulthiel.ComplexReflectionGroup.InvariantTheory.Degrees
 public import Ulthiel.SymplecticReflectionGroup.Classification.Basic
 public import Ulthiel.SymplecticReflectionGroup.Classification.Complex
 public import Ulthiel.SymplecticReflectionGroup.Classification.Decomposition
