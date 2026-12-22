@@ -70,12 +70,15 @@ makedocs(
             "Skeletal data" => [
                 "Skeletal data" => "TensorCategory/Skeletal.md",
                 "Rigidity, pivotal structures and braidings" => "TensorCategory/SkeletalStructures.md",
-                "Checking skeletal data" => "TensorCategory/SkeletalCheck.md",
             ],
         ],
         "Reflection groups" => [
             "The Shephard–Todd classification" => "ShephardTodd.md",
-            "The Cohen classification" => "CohenClassification.md",
+            "The Cohen classification" => [
+                "The Cohen classification" => "CohenClassification.md",
+                "Imprimitive groups" => "CohenImprimitive.md",
+                "Primitive groups" => "CohenPrimitive.md",
+            ],
         ],
         "Literature" => ["Overview" => "Literature.md", literature...],
         "Books" => "Books.md",

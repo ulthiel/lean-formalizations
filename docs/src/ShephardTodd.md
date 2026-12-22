@@ -753,22 +753,3 @@ $V$. The conclusion holds: the orthogonal projections onto the
 subspaces $gV_\lambda$ commute pairwise, their joint eigenspaces are permuted by $G$, and if
 $V_\lambda\neq0,V$ there are at least two nonzero ones. This gives a system of imprimitivity.
 ```
-
-## Size and duration
-
-The formalization consists of about 42,000 lines of Lean, including documentation, in the
-directory `Ulthiel/ComplexReflectionGroup`.
-
-| Part | Lines |
-|:-----|------:|
-| Basics, decomposition, Blichfeldt's theorem | 1,700 |
-| Imprimitive groups $G(m,p,n)$ | 1,500 |
-| Primitive groups of rank $2$ | 5,100 |
-| Reflections of order $3$ | 3,300 |
-| Line systems: general theory | 3,300 |
-| $3$-, $4$- and $5$-systems | 8,300 |
-| Lattices and existence in rank $\ge3$ | 9,700 |
-| Non-conjugacy and assembly | 4,800 |
-| Matrix models | 4,300 |
-
-It was written with Claude Code (claude-opus-5-5). The AI worked on it for about 27 hours.
