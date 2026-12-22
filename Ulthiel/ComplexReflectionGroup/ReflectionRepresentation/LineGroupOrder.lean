@@ -24,7 +24,8 @@ theorem (`ComplexReflectionGroup.stabV_eq_reflFix`),
 The orbit of `v` consists of the orbit of the line `ℂ v`, each line carrying as many vectors of the
 orbit as there are scalars `c` with `c v` in the orbit (`ComplexReflectionGroup.ncard_orbit_eq_mul`).
 If the lines of `L` are spanned by vectors with real inner products, these scalars are `±1`
-(`ComplexReflectionGroup.ncard_scalars_orbit_real`).
+(`ComplexReflectionGroup.ncard_scalars_orbit_real`). The reflections in two orthogonal lines
+generate a group of order `4` (`ComplexReflectionGroup.card_lineReflectionGroup_pair`).
 -/
 
 @[expose] public section
@@ -258,5 +259,86 @@ theorem ncard_scalars_orbit_real {L : Set (Submodule ℂ V)} {S : Set V}
         rw [lineReflection_apply_of_mem (Submodule.mem_span_singleton_self v)]
         simp
   rw [heq, Set.ncard_pair (by norm_num)]
+
+/-! ### Two orthogonal lines -/
+
+/-- Two distinct commuting involutions generate a group of order `4`. -/
+theorem card_closure_pair {G : Type*} [Group G] {a b : G} (ha : a * a = 1) (hb : b * b = 1)
+    (hab : b * a = a * b) (ha1 : a ≠ 1) (hb1 : b ≠ 1) (hne : a ≠ b) :
+    Nat.card (Subgroup.closure ({a, b} : Set G)) = 4 := by
+  classical
+  have ha' : ∀ x, a * (a * x) = x := fun x => by rw [← mul_assoc, ha, one_mul]
+  have hb' : ∀ x, b * (b * x) = x := fun x => by rw [← mul_assoc, hb, one_mul]
+  have hab' : ∀ x, b * (a * x) = a * (b * x) := fun x => by rw [← mul_assoc, hab, mul_assoc]
+  set T : Finset G := {1, a, b, a * b}
+  have hT : (Subgroup.closure ({a, b} : Set G) : Set G) = T := by
+    apply le_antisymm
+    · intro x hx
+      induction hx using Subgroup.closure_induction'' with
+      | mem x hx => rcases hx with rfl | rfl <;> simp [T]
+      | inv_mem x hx =>
+        rcases hx with rfl | rfl
+        · rw [inv_eq_of_mul_eq_one_right ha]; simp [T]
+        · rw [inv_eq_of_mul_eq_one_right hb]; simp [T]
+      | one => simp [T]
+      | mul x y _ _ hx hy =>
+        simp only [T, Finset.coe_insert, Finset.coe_singleton, Set.mem_insert_iff,
+          Set.mem_singleton_iff] at hx hy ⊢
+        rcases hx with rfl | rfl | rfl | rfl <;> rcases hy with rfl | rfl | rfl | rfl <;>
+          simp [mul_assoc, ha, hb, hab, ha', hab']
+    · intro x hx
+      simp only [T, Finset.coe_insert, Finset.coe_singleton, Set.mem_insert_iff,
+        Set.mem_singleton_iff] at hx
+      have hma : a ∈ Subgroup.closure ({a, b} : Set G) := Subgroup.subset_closure (by simp)
+      have hmb : b ∈ Subgroup.closure ({a, b} : Set G) := Subgroup.subset_closure (by simp)
+      rcases hx with rfl | rfl | rfl | rfl
+      · exact one_mem _
+      · exact hma
+      · exact hmb
+      · exact mul_mem hma hmb
+  have hab1 : a * b ≠ 1 := fun h => hne (by have := ha' b; rwa [h, mul_one] at this)
+  rw [← SetLike.coe_sort_coe, hT, Nat.card_coe_set_eq, Set.ncard_coe_finset]
+  simp only [T]
+  rw [Finset.card_insert_of_notMem, Finset.card_insert_of_notMem, Finset.card_pair]
+  · intro h; apply ha1; simpa using h
+  · simp only [Finset.mem_insert, Finset.mem_singleton, not_or]
+    refine ⟨hne, fun h => hb1 ?_⟩
+    have := ha' b
+    rw [← h, ha] at this
+    exact this.symm
+  · simp only [Finset.mem_insert, Finset.mem_singleton, not_or]
+    exact ⟨ha1.symm, hb1.symm, hab1.symm⟩
+
+/-- **The reflections in two orthogonal lines** generate a group of order `4`. -/
+theorem card_lineReflectionGroup_pair {ℓ m : Submodule ℂ V} (hℓ : finrank ℂ ℓ = 1)
+    (hm : finrank ℂ m = 1) (hmℓ : m ≤ ℓᗮ) :
+    Nat.card (lineReflectionGroup ({ℓ, m} : Set (Submodule ℂ V))) = 4 := by
+  have hne : ℓ ≠ m := by
+    rintro rfl
+    have : ℓ ≤ ℓ ⊓ ℓᗮ := le_inf le_rfl hmℓ
+    rw [Submodule.inf_orthogonal_eq_bot, le_bot_iff] at this
+    rw [this, finrank_bot] at hℓ
+    exact zero_ne_one hℓ
+  have hfix : m.map (linMap (lineReflection ℓ)) = m := by
+    ext x
+    constructor
+    · rintro ⟨y, hy, rfl⟩
+      change ℓᗮ.reflection y ∈ m
+      rwa [Submodule.reflection_mem_subspace_eq_self (hmℓ hy)]
+    · intro hx
+      refine ⟨x, hx, ?_⟩
+      change ℓᗮ.reflection x = x
+      exact Submodule.reflection_mem_subspace_eq_self (hmℓ hx)
+  have hrange : ∀ {n : Submodule ℂ V}, finrank ℂ n = 1 → lineReflection n ≠ 1 := by
+    intro n hn h
+    have := range_one_sub_lineReflection hn
+    rw [h, show (1 : End ℂ V) - linMap (1 : V ≃ₗᵢ[ℂ] V) = 0 from sub_eq_zero.mpr rfl,
+      LinearMap.range_zero] at this
+    rw [← this, finrank_bot] at hn
+    exact zero_ne_one hn
+  rw [lineReflectionGroup, Set.image_pair]
+  refine card_closure_pair (lineReflection_mul_self ℓ) (lineReflection_mul_self m)
+    (commute_lineReflection_of_map_eq hm hfix).eq.symm (hrange hℓ) (hrange hm) fun h => hne ?_
+  rw [← range_one_sub_lineReflection hℓ, ← range_one_sub_lineReflection hm, h]
 
 end ComplexReflectionGroup
