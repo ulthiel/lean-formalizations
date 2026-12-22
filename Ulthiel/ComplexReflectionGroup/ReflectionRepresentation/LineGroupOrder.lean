@@ -126,6 +126,47 @@ theorem card_lineReflectionGroup {L : Set (Submodule ℂ V)} (hsys : IsLineSyste
   rw [card_eq_ncard_orbit_mul (isUnitaryReflectionGroup_lineReflectionGroup hsys) v,
     reflFix_lineReflectionGroup hsys hroot]
 
+/-- A lower bound for the order of `W(L)`, valid without knowing the root lines of `W(L)`. -/
+theorem le_card_lineReflectionGroup {L : Set (Submodule ℂ V)} (hsys : IsLineSystem L)
+    [Finite (lineReflectionGroup L)] (v : V) :
+    {w | ∃ g ∈ lineReflectionGroup L, g v = w}.ncard *
+        Nat.card (lineReflectionGroup (orthLines L v)) ≤ Nat.card (lineReflectionGroup L) := by
+  rw [card_eq_ncard_orbit_mul (isUnitaryReflectionGroup_lineReflectionGroup hsys) v]
+  refine Nat.mul_le_mul_left _ ?_
+  have hle : lineReflectionGroup (orthLines L v) ≤ reflFix (lineReflectionGroup L) v := by
+    refine (Subgroup.closure_le _).mpr ?_
+    rintro _ ⟨ℓ, ⟨hℓ, hv⟩, rfl⟩
+    have hr := isReflection_lineReflection (hsys ℓ hℓ)
+    refine Subgroup.subset_closure ⟨Subgroup.subset_closure ⟨ℓ, hℓ, rfl⟩, hr, ?_⟩
+    rw [apply_eq_self_iff_mem_orthogonal hr, range_one_sub_lineReflection (hsys ℓ hℓ)]
+    exact hv
+  have hsub : reflFix (lineReflectionGroup L) v ≤ lineReflectionGroup L :=
+    (Subgroup.closure_le _).mpr fun g (hg : g ∈ lineReflectionGroup L ∧ _) => hg.1
+  have : Finite (reflFix (lineReflectionGroup L) v) :=
+    Finite.of_injective (Subgroup.inclusion hsub) (Subgroup.inclusion_injective _)
+  exact Subgroup.card_le_of_le hle
+
+/-- If the lines of `L` lie in `K`, then `W(L)` fixes `Kᗮ` pointwise. -/
+theorem apply_eq_self_of_mem_lineReflectionGroup {L : Set (Submodule ℂ V)} {K : Submodule ℂ V}
+    (hL : ∀ ℓ ∈ L, ℓ ≤ K) {g : V ≃ₗᵢ[ℂ] V} (hg : g ∈ lineReflectionGroup L) {x : V}
+    (hx : x ∈ Kᗮ) : g x = x := by
+  have hgen : ∀ ℓ ∈ L, lineReflection ℓ x = x := fun ℓ hℓ =>
+    Submodule.reflection_mem_subspace_eq_self (Submodule.orthogonal_le (hL ℓ hℓ) hx)
+  induction hg using Subgroup.closure_induction'' with
+  | mem g hg => obtain ⟨ℓ, hℓ, rfl⟩ := hg; exact hgen ℓ hℓ
+  | inv_mem g hg => obtain ⟨ℓ, hℓ, rfl⟩ := hg; rw [lineReflection_inv]; exact hgen ℓ hℓ
+  | one => rfl
+  | mul g h _ _ hg hh => rw [LinearIsometryEquiv.coe_mul, Function.comp_apply, hh, hg]
+
+omit [FiniteDimensional ℂ V] in
+/-- Two isometries that agree on `K` and fix `Kᗮ` pointwise are equal. -/
+theorem eq_of_eqOn_of_fix {K : Submodule ℂ V} [K.HasOrthogonalProjection] {g h : V ≃ₗᵢ[ℂ] V}
+    (hK : ∀ x ∈ K, g x = h x) (hg : ∀ x ∈ Kᗮ, g x = x) (hh : ∀ x ∈ Kᗮ, h x = x) : g = h := by
+  ext x
+  have hdec : x = K.starProjection x + (x - K.starProjection x) := by abel
+  rw [hdec, map_add, map_add, hK _ (K.starProjection_apply_mem x),
+    hg _ (K.sub_starProjection_mem_orthogonal x), hh _ (K.sub_starProjection_mem_orthogonal x)]
+
 /-! ### The orbit of a vector -/
 
 omit [FiniteDimensional ℂ V] in
