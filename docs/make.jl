@@ -73,7 +73,10 @@ makedocs(
             ],
         ],
         "Reflection groups" => [
-            "The Shephard–Todd classification" => "ShephardTodd.md",
+            "Complex reflection groups" => [
+                "The Shephard–Todd classification" => "ShephardTodd.md",
+                "Reflection representations" => "ReflectionRepresentations.md",
+            ],
             "The Cohen classification" => "CohenClassification.md",
         ],
         "Books" => "Books.md",
