@@ -116,6 +116,7 @@ end
 #     source: lehrer2009unitary
 #     item: Theorem 8.3
 #     status: formalized
+#     lean: ComplexReflectionGroup.orderOf_isReflection
 #
 #     Every reflection in a primitive group of rank at least 2 has order 2, 3, 4 or 5.
 #     ```
@@ -126,11 +127,9 @@ end
 # key `sort` (for instance `4.3.1`) orders the entries of a source; by default they are ordered
 # by the first number in `item`.
 #
-# A block is placed at the theorem on the topic page. A result block is directly followed by the
-# ```lean-decl block of the declarations that formalize the result; only blank lines and further
-# result blocks, which share the same declarations, may come between. The build fails otherwise.
-# On the topic page, a result block is removed, and an anchor is put at the start of the statement
-# that its declarations belong to, see `anchor_start`. A correction block is replaced by a note.
+# A result block also has one line `lean: <name>` for each Lean declaration that formalizes the
+# result; there must be at least one. The block is placed at the start of the statement on the
+# topic page. There it is replaced by an invisible anchor, and a correction block by a note.
 #
 # Every source with a formalized result or a correction gets a page `Literature/<source>.md`. It
 # lists the results, one entry for each result block, with the item, the description, the status,
@@ -141,7 +140,6 @@ end
 # sources.
 
 const ENTRY = r"^```(result|correction)\n(.*?)^```$"ms
-const ENTRY_OR_DECL = r"^```(result|correction|lean-decl)\n(.*?)^```$"ms
 const RESULT_STATUS = ["formalized", "formalized with correction", "formalized with changes"]
 const CORRECTION_STATUS = ["formalized", "not formalized"]
 
@@ -155,24 +153,28 @@ struct Entry
     page::String      # path relative to the source directory
     title::String     # title of the page
     section::String   # heading of the enclosing section
-    names::Vector{String}  # for a result, the declarations of the following lean-decl block
+    names::Vector{String}  # for a result, the declarations in its lean lines
     id::String        # for a result, the anchor on the topic page
     at::Int           # for a result, the position of the anchor in the text of the topic page
 end
 
-function parse_entry(kind, text, page, title, section, names, id, at)
+function parse_entry(kind, text, page, title, section, id, at)
     head, body = occursin("\n\n", text) ? split(text, "\n\n"; limit=2) : (text, "")
     fields = Dict{String,String}()
+    names = String[]
     for line in split(head, '\n'; keepempty=false)
         m = match(r"^(\w+):\s*(.*)$", line)
         m === nothing && error("$page: malformed line in a $kind block: $line")
-        fields[m[1]] = strip(m[2])
+        m[1] == "lean" ? push!(names, strip(m[2])) : (fields[m[1]] = strip(m[2]))
     end
     for key in ("source", "item", "status")
         haskey(fields, key) || error("$page: $kind block without $key")
     end
     allowed = kind == "result" ? RESULT_STATUS : CORRECTION_STATUS
     fields["status"] in allowed || error("$page: unknown status \"$(fields["status"])\"")
+    kind == "result" && isempty(names) &&
+        error("$page: the result block of $(fields["source"]), $(fields["item"]) has no lean line")
+    kind == "correction" && !isempty(names) && error("$page: a correction block has a lean line")
     numbers = haskey(fields, "sort") ? fields["sort"] :
               something(match(r"\d+(?:\.\d+)*", fields["item"]), (match = "0",)).match
     sort = parse.(Int, split(numbers, '.'))
@@ -182,70 +184,26 @@ end
 
 field(text, key) = (m = match(Regex("^$key:\\s*(.*)\$", "m"), text); m === nothing ? "?" : strip(m[1]))
 
-# The position of the anchor of a result block that starts at the line `k`: the start of the
-# statement that its lean-decl block belongs to. This is the last paragraph in bold face, such as
-# "**Theorem.**", or else the previous heading, after the previous lean-decl block; if there is
-# neither, the first line after that block. Blank lines and the blocks listed in `skip` (by their
-# last line) directly before the line `k` are passed over, and so are correction blocks.
-function anchor_start(lines, starts, k, skip, decl_ends)
-    heading(l) = occursin(r"^#+\s", l)
-    k -= 1
-    while k >= 1 && (isempty(strip(lines[k])) || haskey(skip, k))
-        k = haskey(skip, k) ? skip[k] - 1 : k - 1
-    end
-    k < 1 && return 1
-    fence = false
-    while k > 1 && !((heading(lines[k]) || startswith(lines[k], "**")) && !fence)
-        startswith(lines[k], "```") && (fence = !fence)
-        prev = k - 1
-        prev in decl_ends && break
-        if haskey(skip, prev)
-            k = skip[prev]
-        else
-            k = prev
-        end
-    end
-    while isempty(strip(lines[k]))
-        k += 1
-    end
-    return starts[k]
-end
-
 # The entries of a page, in order, with the title of the page, the enclosing section and, for a
-# result, the names of the following lean-decl block and an anchor unique on the page.
+# result, an anchor unique on the page.
 function page_entries(text, page)
-    blocks = collect(eachmatch(ENTRY_OR_DECL, text))
-    lines = split(text, '\n')
-    starts = cumsum([1; ncodeunits.(lines[1:end-1]) .+ 1])
-    line(offset) = searchsortedlast(starts, offset)
-    skip = Dict(line(b.offset + ncodeunits(b.match) - 1) => line(b.offset) for b in blocks)
-    decl_ends = Set(line(b.offset + ncodeunits(b.match) - 1) for b in blocks if b[1] == "lean-decl")
-    gap(i) = text[blocks[i-1].offset+ncodeunits(blocks[i-1].match):prevind(text, blocks[i].offset)]
     entries = Entry[]
     ids = Set{String}()
     title = section = ""
     pos = 1
-    for (i, m) in enumerate(blocks)
+    for m in eachmatch(ENTRY, text)
         for line in split(text[pos:prevind(text, m.offset)], '\n')
             h = match(r"^(#+)\s+(.*?)\s*$", line)
             h === nothing && continue
             length(h[1]) == 1 ? (title = section = h[2]) : (section = h[2])
         end
         pos = m.offset + ncodeunits(m.match)
-        m[1] == "lean-decl" && continue
-        names = String[]
+        # A result block placed directly before a heading belongs to the section of that heading.
+        rest = replace(text[pos:end], r"\A(?:\s*```(?:result|correction)\n.*?^```$)*\s*"ms => "")
+        h = match(r"\A(#+)\s+(.*?)\s*$"m, rest)
+        t, s = h === nothing || m[1] != "result" ? (title, section) : length(h[1]) == 1 ? (h[2], h[2]) : (title, h[2])
         id = ""
-        at = 0
         if m[1] == "result"
-            at = anchor_start(lines, starts, line(m.offset), skip, decl_ends)
-            j = i + 1
-            while j <= length(blocks) && blocks[j][1] == "result" && isempty(strip(gap(j)))
-                j += 1
-            end
-            j <= length(blocks) && blocks[j][1] == "lean-decl" && isempty(strip(gap(j))) ||
-                error("$page: the result block of $(field(m[2], "source")), " *
-                      "$(field(m[2], "item")) is not followed by a lean-decl block")
-            names = block_names(blocks[j].match)
             base = lowercase(field(m[2], "source") * "-" *
                              replace(field(m[2], "item"), r"[^A-Za-z0-9.]+" => "-"))
             id = base = strip(base, '-')
@@ -255,7 +213,7 @@ function page_entries(text, page)
             end
             push!(ids, id)
         end
-        push!(entries, parse_entry(m[1], m[2], page, title, section, names, id, at))
+        push!(entries, parse_entry(m[1], m[2], page, t, s, id, m.offset))
     end
     return entries
 end
@@ -361,8 +319,7 @@ function expand_literature(dst, bib, decls, ref)
         for (e, m) in zip(es, eachmatch(ENTRY, text))
             stop = m.offset + ncodeunits(m.match) - 1
             if e.kind == "result"
-                push!(edits, (m.offset, stop, ""))
-                push!(edits, (e.at, e.at - 1, "```@raw html\n<a id=\"$(e.id)\"></a>\n```\n\n"))
+                push!(edits, (m.offset, stop, "```@raw html\n<a id=\"$(e.id)\"></a>\n```"))
             else
                 push!(edits, (m.offset, stop, render_correction(e, bib)))
             end
@@ -443,7 +400,9 @@ function expand_pages(src, dst, bib)
     rm(dst; force=true, recursive=true)
     cp(src, dst)
     pages = [joinpath(r, f) for (r, _, fs) in walkdir(dst) for f in fs if endswith(f, ".md")]
-    names = unique(String.(reduce(vcat, (block_names(read(p, String)) for p in pages); init=String[])))
+    lean_lines(text) = [strip(m[1]) for b in eachmatch(ENTRY, text) for m in eachmatch(r"^lean:\s*(.*)$"m, b.match)]
+    names = unique(String.(reduce(vcat, (vcat(block_names(t), lean_lines(t))
+                                         for t in (read(p, String) for p in pages)); init=String[])))
     decls = load_declarations(names)
     ref = readchomp(Cmd(`git rev-parse HEAD`; dir=ROOT))
     literature = expand_literature(dst, bib, decls, ref)

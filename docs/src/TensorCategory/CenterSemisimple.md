@@ -22,6 +22,40 @@ E(f)=\frac1{\dim(\mathcal C)}\sum_i\dim(X_i^*)\,
 where $\operatorname{ptr}_{X_i}$ is the partial trace over $X_i$. The weight $\dim(X_i^*)$ is the
 right dimension of $X_i$.
 
+```result
+source: EGNO
+item: Definition 7.21.3
+status: formalized
+lean: TensorCategory.Center.globalDim
+
+The dimension $\dim(\mathcal C)=\sum_i\dim(X_i)\dim(X_i^*)$ of a pivotal fusion category.
+```
+
+```result
+source: maurer2024computing
+item: Lemma 4.5
+status: formalized with correction
+lean: TensorCategory.Center.average
+lean: TensorCategory.Center.average_comm
+lean: TensorCategory.Center.average_id
+lean: TensorCategory.Center.average_comp_left
+lean: TensorCategory.Center.average_eq_self
+
+The averaging operator onto $\operatorname{Hom}_{\mathcal Z(\mathcal C)}(X,Y)$.
+```
+
+```result
+source: bruguieres2013center
+item: Corollary 2.3
+status: formalized
+lean: TensorCategory.Center.isSemisimple_center
+lean: TensorCategory.Center.finiteDimensional_hom
+lean: TensorCategory.Center.simple_unit_center
+
+The center of a pivotal fusion category with $\dim(\mathcal C)\neq0$ is semisimple, with
+finite-dimensional morphism spaces and simple unit object.
+```
+
 **Theorem.** Let $\mathcal C$ be a pivotal fusion category over a field $k$ with
 $\dim(\mathcal C)\neq0$.
 
@@ -32,44 +66,13 @@ $\dim(\mathcal C)\neq0$.
 2. $\mathcal Z(\mathcal C)$ is semisimple, its morphism spaces are finite-dimensional, and its
    unit object is simple [bruguieres2013center; Corollary 2.3](@cite).
 
-```result
-source: EGNO
-item: Definition 7.21.3
-status: formalized
-
-The dimension $\dim(\mathcal C)=\sum_i\dim(X_i)\dim(X_i^*)$ of a pivotal fusion category.
-```
-
 ```lean-decl
 TensorCategory.Center.globalDim
-```
-
-```result
-source: maurer2024computing
-item: Lemma 4.5
-status: formalized with correction
-
-The averaging operator onto $\operatorname{Hom}_{\mathcal Z(\mathcal C)}(X,Y)$.
-```
-
-```lean-decl
 TensorCategory.Center.average
 TensorCategory.Center.average_comm
 TensorCategory.Center.average_id
 TensorCategory.Center.average_comp_left
 TensorCategory.Center.average_eq_self
-```
-
-```result
-source: bruguieres2013center
-item: Corollary 2.3
-status: formalized
-
-The center of a pivotal fusion category with $\dim(\mathcal C)\neq0$ is semisimple, with
-finite-dimensional morphism spaces and simple unit object.
-```
-
-```lean-decl
 TensorCategory.Center.isSemisimple_center
 TensorCategory.Center.finiteDimensional_hom
 TensorCategory.Center.simple_unit_center
@@ -111,16 +114,16 @@ $\dim(\mathcal C)=3$. The right dimensions are the weights $\dim_R(X_i)$ of (4.4
 
 ## The dimension in characteristic zero
 
-**Theorem.** Let $\mathcal C$ be a pivotal fusion category over a field $k$ of characteristic
-zero. Then $\dim(\mathcal C)\neq0$ [EGNO; Theorem 7.21.12](@cite). More precisely, for every
-simple object $X$ and every embedding into $\mathbb C$ of the algebraic numbers in $k$, the image
-of $\dim(X)\dim(X^*)$ is a positive real number. Hence the results of this section hold for every
-pivotal fusion category in characteristic zero.
-
 ```result
 source: EGNO
 item: Theorem 7.21.12
 status: formalized with changes
+lean: TensorCategory.fusionMatrix
+lean: TensorCategory.fusionMatrix_eigen
+lean: TensorCategory.fusionMatrix_dual
+lean: TensorCategory.squaredNorm_pos
+lean: TensorCategory.globalDim_ne_zero
+lean: TensorCategory.isWeakFusion_center_of_charZero
 
 $\dim(\mathcal C)\neq0$ for a fusion category in characteristic zero. Formalized for pivotal fusion
 categories over any field of characteristic zero.
@@ -130,9 +133,21 @@ categories over any field of characteristic zero.
 source: maurer2024computing
 item: Section 2.5
 status: formalized
+lean: TensorCategory.fusionMatrix
+lean: TensorCategory.fusionMatrix_eigen
+lean: TensorCategory.fusionMatrix_dual
+lean: TensorCategory.squaredNorm_pos
+lean: TensorCategory.globalDim_ne_zero
+lean: TensorCategory.isWeakFusion_center_of_charZero
 
 $\dim(\mathcal C)\neq0$ in characteristic zero.
 ```
+
+**Theorem.** Let $\mathcal C$ be a pivotal fusion category over a field $k$ of characteristic
+zero. Then $\dim(\mathcal C)\neq0$ [EGNO; Theorem 7.21.12](@cite). More precisely, for every
+simple object $X$ and every embedding into $\mathbb C$ of the algebraic numbers in $k$, the image
+of $\dim(X)\dim(X^*)$ is a positive real number. Hence the results of this section hold for every
+pivotal fusion category in characteristic zero.
 
 ```lean-decl
 TensorCategory.fusionMatrix

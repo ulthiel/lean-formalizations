@@ -1,5 +1,17 @@
 # The Grothendieck ring
 
+```result
+source: EGNO
+item: Definitions 3.1.1, 3.1.3 and 3.1.7
+status: formalized
+sort: 3.1.1
+lean: TensorCategory.MultifusionRing
+lean: TensorCategory.MultifusionRing.Elem
+lean: TensorCategory.MultifusionRing.IsUnital
+
+Multifusion and fusion rings.
+```
+
 ## Multifusion rings
 
 Let $A$ be a ring which is free of finite rank as a $\mathbb Z$-module, with a basis
@@ -22,46 +34,36 @@ The ring is determined by the numbers $N_{ij}^l$ and $u_i$, so in Lean a multifu
 given by these numbers and the involution. The condition on the involution then says
 $N_{j^*i^*}^{l^*}=N_{ij}^l$. The ring itself is constructed on $\mathbb Z^I$.
 
-```result
-source: EGNO
-item: Definitions 3.1.1, 3.1.3 and 3.1.7
-status: formalized
-sort: 3.1.1
-
-Multifusion and fusion rings.
-```
-
 ```lean-decl
 TensorCategory.MultifusionRing
 TensorCategory.MultifusionRing.Elem
 TensorCategory.MultifusionRing.IsUnital
 ```
 
-**Proposition.** In a multifusion ring, every $u_i$ is $0$ or $1$
-[EGNO; Proposition 3.1.4](@cite), and $N_{ij}^{k^*}$ is invariant under cyclic permutations of
-$i,j,k$ [EGNO; Proposition 3.1.6](@cite).
-
 ```result
 source: EGNO
 item: Proposition 3.1.4
 status: formalized
+lean: TensorCategory.MultifusionRing.unit_eq
 
 In a multifusion ring every $u_i$ is $0$ or $1$.
-```
-
-```lean-decl
-TensorCategory.MultifusionRing.unit_eq
 ```
 
 ```result
 source: EGNO
 item: Proposition 3.1.6
 status: formalized
+lean: TensorCategory.MultifusionRing.N_cyclic
 
 $N_{ij}^{k^*}$ is invariant under cyclic permutations.
 ```
 
+**Proposition.** In a multifusion ring, every $u_i$ is $0$ or $1$
+[EGNO; Proposition 3.1.4](@cite), and $N_{ij}^{k^*}$ is invariant under cyclic permutations of
+$i,j,k$ [EGNO; Proposition 3.1.6](@cite).
+
 ```lean-decl
+TensorCategory.MultifusionRing.unit_eq
 TensorCategory.MultifusionRing.N_cyclic
 ```
 
@@ -88,6 +90,19 @@ TensorCategory.finrank_hom_comm
 
 ## The Grothendieck ring of a multifusion category
 
+```result
+source: EGNO
+item: Proposition 4.9.1
+status: formalized with changes
+lean: TensorCategory.grothendieckRing
+lean: TensorCategory.isUnital_grothendieckRing
+lean: TensorCategory.toElem
+lean: TensorCategory.toElem_tensor
+lean: TensorCategory.toElem_unit
+
+The Grothendieck ring of a (multi)fusion category is a (multi)fusion ring.
+```
+
 **Theorem.** Let $\mathcal C$ be a multifusion category over a field $k$, with simple objects
 $(X_i)_{i\in I}$ up to isomorphism. Then the numbers
 ```math
@@ -99,20 +114,21 @@ If $\mathcal C$ is a fusion category, it is a fusion ring. The class
 $[X]=\sum_i[X:X_i]\,b_i$ of an object satisfies $[X\otimes Y]=[X][Y]$ and
 $[\mathbf 1]=1$.
 
-```result
-source: EGNO
-item: Proposition 4.9.1
-status: formalized with changes
-
-The Grothendieck ring of a (multi)fusion category is a (multi)fusion ring.
-```
-
 ```lean-decl
 TensorCategory.grothendieckRing
 TensorCategory.isUnital_grothendieckRing
 TensorCategory.toElem
 TensorCategory.toElem_tensor
 TensorCategory.toElem_unit
+```
+
+```result
+source: EGNO
+item: Proposition 4.8.1
+status: formalized with changes
+lean: TensorCategory.nonempty_iso_dual_dual
+
+$X^{**}\cong X$ for simple $X$, for multifusion categories.
 ```
 
 !!! note "Difference to EGNO"
@@ -134,17 +150,7 @@ $\operatorname{End}(\mathbf 1)$.
 ```lean-decl
 TensorCategory.tensorLeftHomLinearEquiv
 TensorCategory.tensorRightHomLinearEquiv
+TensorCategory.nonempty_iso_dual_dual
 TensorCategory.finrank_hom_unit_le_one
 ```
 
-```result
-source: EGNO
-item: Proposition 4.8.1
-status: formalized with changes
-
-$X^{**}\cong X$ for simple $X$, for multifusion categories.
-```
-
-```lean-decl
-TensorCategory.nonempty_iso_dual_dual
-```

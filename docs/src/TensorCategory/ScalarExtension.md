@@ -117,21 +117,25 @@ simple ring: a nonzero element of an ideal with the fewest terms in a basis of $
 be scaled to have central coefficients, and is then a unit. Being finite-dimensional over $F_j$,
 it is semisimple.
 
-**Theorem.** Let $k$ be perfect and let $\mathcal C$ be a weak fusion category over $k$.
-
-1. $\mathcal C\boxtimes K$ is a weak fusion category over $K$.
-2. If $\mathcal C\boxtimes K$ is split, it is a fusion category over $K$. This holds if $K$ is
-   algebraically closed.
-
 ```result
 source: maurer2024computing
 item: Section 5.1
 status: formalized with correction
+lean: TensorCategory.ExtendScalars.IsRegular
+lean: TensorCategory.ScalarExt.isWeakFusion_of_perfectField
+lean: TensorCategory.ScalarExt.isFusion_of_isSplit
+lean: TensorCategory.ScalarExt.isFusion_of_perfectField_of_isAlgClosed
 
 The scalar extension $\mathcal D\boxtimes K=\operatorname{Kar}(\mathcal D\otimes K)$ of a weak
 fusion category $\mathcal D$, and that non-isomorphic simple objects of a fusion category remain
 non-isomorphic, which is in the section on pivotal structures.
 ```
+
+**Theorem.** Let $k$ be perfect and let $\mathcal C$ be a weak fusion category over $k$.
+
+1. $\mathcal C\boxtimes K$ is a weak fusion category over $K$.
+2. If $\mathcal C\boxtimes K$ is split, it is a fusion category over $K$. This holds if $K$ is
+   algebraically closed.
 
 ```lean-decl
 TensorCategory.ExtendScalars.IsRegular
@@ -198,21 +202,28 @@ $\Phi\colon\mathcal Z(\mathcal C)\boxtimes K\to\mathcal Z(\mathcal C\boxtimes K)
 envelope of a braided category is braided, and so is $\mathcal C\otimes K$ for braided
 $\mathcal C$; in particular $\mathcal Z(\mathcal C)\boxtimes K$ is braided.
 
-**Theorem.** $\Phi$ is a fully faithful braided monoidal functor. If $\mathcal C$ is a pivotal
-fusion category over $k$ with $\dim(\mathcal C)\neq0$, then $\Phi$ is an equivalence, so
-$\mathcal Z(\mathcal C)\boxtimes K\simeq\mathcal Z(\mathcal C\boxtimes K)$ as braided monoidal
-categories.
-
 ```result
 source: maurer2024computing
 item: Algorithm 4
 status: formalized with changes
 sort: 5.2.1
+lean: TensorCategory.KaroubiMonoidal.centerKaroubiExtFullyFaithful
+lean: TensorCategory.ExtendScalars.centerExtendFullyFaithful
+lean: TensorCategory.centerScalarExt
+lean: TensorCategory.centerScalarExtFullyFaithful
+lean: TensorCategory.centerScalarExtBraided
+lean: TensorCategory.centerScalarExt_isEquivalence
+lean: TensorCategory.centerScalarExt_isEquivalence_of_charZero
 
 The category in which Algorithm 4 computes: $\mathcal Z(\mathcal C)\boxtimes K$ is equivalent to
 $\mathcal Z(\mathcal C\boxtimes K)$, and $\mathcal C\boxtimes K$ is pivotal with
 $\dim(\mathcal C\boxtimes K)=\dim(\mathcal C)$. The paper does not discuss this.
 ```
+
+**Theorem.** $\Phi$ is a fully faithful braided monoidal functor. If $\mathcal C$ is a pivotal
+fusion category over $k$ with $\dim(\mathcal C)\neq0$, then $\Phi$ is an equivalence, so
+$\mathcal Z(\mathcal C)\boxtimes K\simeq\mathcal Z(\mathcal C\boxtimes K)$ as braided monoidal
+categories.
 
 ```lean-decl
 TensorCategory.KaroubiMonoidal.centerKaroubiExtFullyFaithful

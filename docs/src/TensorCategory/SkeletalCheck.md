@@ -28,9 +28,16 @@ same F-matrices. So the equivalence preserves traces, in particular the dimensio
 objects, which are nonzero. The dimension criterion for pivotal functors applies.
 
 ```lean-decl
+TensorCategory.SkeletalData.IsMonoidal
+TensorCategory.SkeletalData.IsRigid
+TensorCategory.SkeletalData.Cat.isFusion
+TensorCategory.SkeletalData.Cat.pivotalEquiv
+TensorCategory.SkeletalData.Cat.braided
+TensorCategory.FusionBasis.functor_isEquivalence
 TensorCategory.FusionBasis.monoidal
 TensorCategory.FusionBasis.functorBraided
 TensorCategory.FusionBasis.isRigid_of_isNormalized
+TensorCategory.FusionBasis.leftDim_eq
 TensorCategory.FusionBasis.leftTrace_functor_map
 TensorCategory.FusionBasis.functor_isPivotalFunctor
 ```

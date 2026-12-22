@@ -12,6 +12,38 @@ $\mathcal Z(\mathcal C)$ is a subobject of some $I(S_i)$ [maurer2024computing; D
 A simple object $Z$ of $\mathcal Z(\mathcal C)$ is a subobject of $I(V)$ if and only if
 $\operatorname{Hom}_{\mathcal C}(F(Z),V)\neq0$, by the adjunction $F\dashv I$.
 
+```result
+source: maurer2024computing
+item: Algorithm 1
+status: formalized
+sort: 4.2.1
+lean: TensorCategory.CenterAlgorithm.algorithm1
+lean: TensorCategory.CenterAlgorithm.algorithm1_correct
+
+Computes the simple objects of $\mathcal Z(\mathcal C)$ from the simple subobjects of the $I(X_i)$.
+```
+
+```result
+source: maurer2024computing
+item: Definition 4.3
+status: formalized with changes
+lean: TensorCategory.CenterAlgorithm.IsCenterGenerating
+
+Center-generating lists, with subobjects instead of subquotients.
+```
+
+```result
+source: maurer2024computing
+item: Algorithm 2
+status: formalized
+sort: 4.4.1
+lean: TensorCategory.CenterAlgorithm.algorithm2
+lean: TensorCategory.CenterAlgorithm.algorithm2_correct
+lean: TensorCategory.CenterAlgorithm.exists_mono_induced_iff
+
+Computes the simple objects of $\mathcal Z(\mathcal C)$ from a center-generating list.
+```
+
 **Theorem.** Suppose that for each $i$ we are given a list of pairwise non-isomorphic simple
 subobjects of $I(X_i)$, respectively $I(S_i)$ for a center-generating list $S$, that contains every
 simple subobject up to isomorphism.
@@ -24,42 +56,10 @@ simple subobject up to isomorphism.
 In both cases the output is a list of pairwise non-isomorphic simple objects of
 $\mathcal Z(\mathcal C)$ that contains every simple object up to isomorphism.
 
-```result
-source: maurer2024computing
-item: Algorithm 1
-status: formalized
-sort: 4.2.1
-
-Computes the simple objects of $\mathcal Z(\mathcal C)$ from the simple subobjects of the $I(X_i)$.
-```
-
 ```lean-decl
 TensorCategory.CenterAlgorithm.algorithm1
 TensorCategory.CenterAlgorithm.algorithm1_correct
-```
-
-```result
-source: maurer2024computing
-item: Definition 4.3
-status: formalized with changes
-
-Center-generating lists, with subobjects instead of subquotients.
-```
-
-```lean-decl
 TensorCategory.CenterAlgorithm.IsCenterGenerating
-```
-
-```result
-source: maurer2024computing
-item: Algorithm 2
-status: formalized
-sort: 4.4.1
-
-Computes the simple objects of $\mathcal Z(\mathcal C)$ from a center-generating list.
-```
-
-```lean-decl
 TensorCategory.CenterAlgorithm.algorithm2
 TensorCategory.CenterAlgorithm.algorithm2_correct
 TensorCategory.CenterAlgorithm.exists_mono_induced_iff
@@ -73,32 +73,32 @@ semisimple, for instance $\mathcal C$ pivotal with $\dim(\mathcal C)\neq0$.
 An object $J$ of $\mathcal C$ is *invertible* if its evaluation and coevaluation are isomorphisms
 [EGNO; Definition 2.11.1](@cite).
 
-**Theorem.** If $J$ is invertible and $W\cong J\otimes V\otimes J^*$, then $I(V)\cong I(W)$
-[maurer2024computing; Lemma 4.4](@cite). Hence, if every simple object of $\mathcal C$ is isomorphic
-to $J\otimes S_t\otimes J^*$ for some invertible $J$ and some $t$, then $S$ is center-generating.
-
 ```result
 source: EGNO
 item: Definition 2.11.1
 status: formalized
+lean: TensorCategory.CenterAlgorithm.IsInvertible
 
 Invertible objects.
-```
-
-```lean-decl
-TensorCategory.CenterAlgorithm.IsInvertible
 ```
 
 ```result
 source: maurer2024computing
 item: Lemma 4.4
 status: formalized with changes
+lean: TensorCategory.CenterAlgorithm.inducedIsoOfConj
+lean: TensorCategory.CenterAlgorithm.isCenterGenerating_of_conj
 
 $I(V)\cong I(J\otimes V\otimes J^*)$ for invertible $J$, with the definition of invertibility of
 EGNO.
 ```
 
+**Theorem.** If $J$ is invertible and $W\cong J\otimes V\otimes J^*$, then $I(V)\cong I(W)$
+[maurer2024computing; Lemma 4.4](@cite). Hence, if every simple object of $\mathcal C$ is isomorphic
+to $J\otimes S_t\otimes J^*$ for some invertible $J$ and some $t$, then $S$ is center-generating.
+
 ```lean-decl
+TensorCategory.CenterAlgorithm.IsInvertible
 TensorCategory.CenterAlgorithm.inducedIsoOfConj
 TensorCategory.CenterAlgorithm.isCenterGenerating_of_conj
 ```
@@ -109,20 +109,21 @@ natural in $Z$. They come from the isomorphism $F(Z)\cong J\otimes F(Z)\otimes J
 the coevaluation of $J$ and the half-braiding at $J$, and from $J\otimes-\otimes J^*$ being
 bijective on morphisms.
 
-**Theorem.** Let $\mathcal Z(\mathcal C)$ be semisimple and $S$ center-generating, and for each $j$
-let $A_j$ and $B_j$ span $\operatorname{Hom}_{\mathcal Z(\mathcal C)}(X,I(S_j))$ and
-$\operatorname{Hom}_{\mathcal Z(\mathcal C)}(I(S_j),Y)$. Then the composites $b\circ a$ with
-$a\in A_j$ and $b\in B_j$ span $\operatorname{Hom}_{\mathcal Z(\mathcal C)}(X,Y)$
-[maurer2024computing; Algorithm 3](@cite).
-
 ```result
 source: maurer2024computing
 item: Algorithm 3
 status: formalized
 sort: 4.4.2
+lean: TensorCategory.CenterAlgorithm.algorithm3_correct
 
 Computes Hom-spaces of $\mathcal Z(\mathcal C)$ through the objects $I(S_j)$.
 ```
+
+**Theorem.** Let $\mathcal Z(\mathcal C)$ be semisimple and $S$ center-generating, and for each $j$
+let $A_j$ and $B_j$ span $\operatorname{Hom}_{\mathcal Z(\mathcal C)}(X,I(S_j))$ and
+$\operatorname{Hom}_{\mathcal Z(\mathcal C)}(I(S_j),Y)$. Then the composites $b\circ a$ with
+$a\in A_j$ and $b\in B_j$ span $\operatorname{Hom}_{\mathcal Z(\mathcal C)}(X,Y)$
+[maurer2024computing; Algorithm 3](@cite).
 
 ```lean-decl
 TensorCategory.CenterAlgorithm.algorithm3_correct
@@ -146,6 +147,29 @@ In a semisimple category a half-braiding is determined by its values on the simp
 reduces the description of an object of $\mathcal Z(\mathcal C)$ to finitely many morphisms in
 $\mathcal C$.
 
+```result
+source: maurer2024computing
+item: Lemma 3.1
+status: formalized
+lean: TensorCategory.halfBraidingEquiv
+lean: TensorCategory.hexagonFamily_of_span
+lean: TensorCategory.familyDecomp_of_simples
+
+A half-braiding is determined by its values on the simple objects, and values satisfying the
+equations (3.3) define a half-braiding.
+```
+
+```result
+source: mueger2003subfactors2
+item: Lemma 3.3
+status: formalized with changes
+lean: TensorCategory.halfBraidingEquiv
+lean: TensorCategory.hexagonFamily_of_span
+lean: TensorCategory.familyDecomp_of_simples
+
+A half-braiding is determined by its values on the simple objects.
+```
+
 **Theorem.** Let $\mathcal C$ be a semisimple rigid monoidal category over $k$, let $X_i$, $i\in\Gamma$,
 be objects of $\mathcal C$ such that every simple object is isomorphic to some $X_i$, and let
 $X_0\cong\mathbf 1$. Let $Z$ be an object of $\mathcal C$. Restriction to the $X_i$ is a bijection
@@ -158,23 +182,6 @@ a^{-1}_{Z,X_i,X_j}\circ(\mathrm{id}_Z\otimes t)=a_{X_i,X_j,Z}\circ(t\otimes\math
 ```
 Both sides are linear in $t$, so it suffices to check this for $t$ in a basis of
 $\operatorname{Hom}(X_l,X_i\otimes X_j)$.
-
-```result
-source: maurer2024computing
-item: Lemma 3.1
-status: formalized
-
-A half-braiding is determined by its values on the simple objects, and values satisfying the
-equations (3.3) define a half-braiding.
-```
-
-```result
-source: mueger2003subfactors2
-item: Lemma 3.3
-status: formalized with changes
-
-A half-braiding is determined by its values on the simple objects.
-```
 
 ```lean-decl
 TensorCategory.halfBraidingEquiv

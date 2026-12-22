@@ -5,6 +5,61 @@ Shephard and Todd classified the finite unitary reflection groups in 1954
 follows the proof of Lehrer and Taylor [lehrer2009unitary](@cite), which avoids Blichfeldt's lists
 of finite linear groups, and proves existence and non-conjugacy of all listed groups.
 
+```result
+source: lehrer2009unitary
+item: Definition 1.7
+status: formalized
+lean: Module.End.IsReflection
+
+Reflections.
+```
+
+```result
+source: lehrer2009unitary
+item: Corollary 1.16
+status: formalized
+lean: ComplexReflectionGroup.exists_root
+
+The formula for a unitary reflection in terms of a root.
+```
+
+```result
+source: lehrer2009unitary
+item: Definition 1.10
+status: formalized
+lean: ComplexReflectionGroup.IsUnitaryReflectionGroup
+
+Unitary reflection groups.
+```
+
+```result
+source: lehrer2009unitary
+item: Theorem 1.25
+status: formalized
+lean: Module.End.IsIrreducible
+lean: Module.End.exists_eq_smul_of_isIrreducible
+
+Schur's lemma.
+```
+
+```result
+source: lehrer2009unitary
+item: Definition 2.1
+status: formalized
+lean: Module.End.IsPrimitive
+
+Systems of imprimitivity, imprimitive and primitive actions.
+```
+
+```result
+source: lehrer2009unitary
+item: Theorem 1.27
+status: formalized
+lean: ComplexReflectionGroup.decomposition
+
+The decomposition of a unitary reflection group into irreducible reflection groups.
+```
+
 ## Unitary reflection groups
 
 Let $V$ be a complex vector space of finite dimension $n$ with a positive definite hermitian form,
@@ -17,76 +72,11 @@ subspaces which $G$ permutes, a *system of imprimitivity*, and *primitive* other
 reflection group is the product of irreducible reflection groups on mutually orthogonal subspaces
 [lehrer2009unitary; Theorem 1.27](@cite), so the classification concerns the irreducible groups.
 
-```result
-source: lehrer2009unitary
-item: Definition 1.7
-status: formalized
-
-Reflections.
-```
-
 ```lean-decl
 Module.End.IsReflection
-```
-
-```result
-source: lehrer2009unitary
-item: Corollary 1.16
-status: formalized
-
-The formula for a unitary reflection in terms of a root.
-```
-
-```lean-decl
-ComplexReflectionGroup.exists_root
-```
-
-```result
-source: lehrer2009unitary
-item: Definition 1.10
-status: formalized
-
-Unitary reflection groups.
-```
-
-```lean-decl
 ComplexReflectionGroup.IsUnitaryReflectionGroup
-```
-
-```result
-source: lehrer2009unitary
-item: Theorem 1.25
-status: formalized
-
-Schur's lemma.
-```
-
-```lean-decl
 Module.End.IsIrreducible
-Module.End.exists_eq_smul_of_isIrreducible
-```
-
-```result
-source: lehrer2009unitary
-item: Definition 2.1
-status: formalized
-
-Systems of imprimitivity, imprimitive and primitive actions.
-```
-
-```lean-decl
 Module.End.IsPrimitive
-```
-
-```result
-source: lehrer2009unitary
-item: Theorem 1.27
-status: formalized
-
-The decomposition of a unitary reflection group into irreducible reflection groups.
-```
-
-```lean-decl
 ComplexReflectionGroup.decomposition
 ```
 
@@ -124,6 +114,17 @@ The excluded parameters give no further groups: $G(2,2,2)$ is reducible, $G(4,4,
 $G(2,1,2)$, and $W(A_2)$ and $W(A_3)$ are $G(3,3,2)$ and $G(2,2,3)$. A class *fits* the dimension
 $n$ if its groups have rank $n$.
 
+```result
+source: lehrer2009unitary
+item: Theorem 8.29
+status: formalized
+lean: ComplexReflectionGroup.shephardTodd_classification
+lean: ComplexReflectionGroup.STClass
+lean: ComplexReflectionGroup.IsOfClass
+
+The classification of the finite irreducible unitary reflection groups up to conjugacy.
+```
+
 **Theorem** (Shephard–Todd). Let $n\ge1$.
 
 1. Every finite irreducible unitary reflection group on $V$ belongs to exactly one class of the
@@ -135,14 +136,6 @@ $n$ if its groups have rank $n$.
 So the classes fitting $n$ correspond bijectively to the conjugacy classes of finite irreducible
 unitary reflection groups on $V$. This is [lehrer2009unitary; Theorem 8.29](@cite), which groups
 the classes by rank, together with the separation of the individual groups up to conjugacy.
-
-```result
-source: lehrer2009unitary
-item: Theorem 8.29
-status: formalized
-
-The classification of the finite irreducible unitary reflection groups up to conjugacy.
-```
 
 ```lean-decl
 ComplexReflectionGroup.shephardTodd_classification
@@ -192,80 +185,104 @@ It was written with Claude Code (claude-opus-5-5). The AI worked on it for about
 
 ## Departures from Lehrer and Taylor
 
-**Imprimitive groups.** Proposition 2.10 fails for $n=1$, and the proof of Theorem 2.14 needs an
-additional argument; see the corrections below.
-
 ```result
 source: lehrer2009unitary
 item: Definition 2.6
 status: formalized
+lean: ComplexReflectionGroup.monomialGroup
 
 The groups $G(m,p,n)$.
-```
-
-```lean-decl
-ComplexReflectionGroup.monomialGroup
 ```
 
 ```result
 source: lehrer2009unitary
 item: Lemma 2.8
 status: formalized
+lean: ComplexReflectionGroup.isReflection_iff_of_mem_monomialGroup
 
 The reflections of $G(m,p,n)$.
-```
-
-```lean-decl
-ComplexReflectionGroup.isReflection_iff_of_mem_monomialGroup
 ```
 
 ```result
 source: lehrer2009unitary
 item: Proposition 2.10
 status: formalized with correction
+lean: ComplexReflectionGroup.monomialGroup_spec
 
 $G(m,p,n)$ is an irreducible imprimitive unitary reflection group.
-```
-
-```lean-decl
-ComplexReflectionGroup.monomialGroup_spec
 ```
 
 ```result
 source: lehrer2009unitary
 item: Lemma 2.7
 status: formalized
+lean: ComplexReflectionGroup.apply_basis_of_map_ne
 
 A reflection either maps every line of a system of imprimitivity onto itself, or it interchanges two
 lines and fixes all other lines pointwise.
-```
-
-```lean-decl
-ComplexReflectionGroup.apply_basis_of_map_ne
 ```
 
 ```result
 source: lehrer2009unitary
 item: Lemma 2.12
 status: formalized
+lean: ComplexReflectionGroup.finrank_eq_one
 
 The subspaces of a system of imprimitivity of an irreducible reflection group are lines.
-```
-
-```lean-decl
-ComplexReflectionGroup.finrank_eq_one
 ```
 
 ```result
 source: lehrer2009unitary
 item: Theorem 2.14
 status: formalized
+lean: ComplexReflectionGroup.exists_eq_monomialGroup
 
 Every irreducible imprimitive unitary reflection group is $G(m,p,n)$ for some orthonormal basis.
 ```
 
+**Imprimitive groups.** Proposition 2.10 fails for $n=1$, and the proof of Theorem 2.14 needs an
+additional argument; see the corrections below.
+
 ```lean-decl
+ComplexReflectionGroup.monomialGroup_spec
 ComplexReflectionGroup.exists_eq_monomialGroup
+```
+
+```result
+source: lehrer2009unitary
+item: Theorem 8.1
+status: formalized
+lean: UnitaryGroup.blichfeldt
+
+Blichfeldt's theorem.
+```
+
+```result
+source: lehrer2009unitary
+item: Theorem 8.3
+status: formalized
+lean: ComplexReflectionGroup.orderOf_isReflection
+
+Every reflection in a primitive group of rank at least $2$ has order $2$, $3$, $4$ or $5$.
+```
+
+```result
+source: lehrer2009unitary
+item: Theorem 8.4 (ii)
+status: formalized
+lean: ComplexReflectionGroup.orderOf_isReflection_le_three
+
+Every reflection in a primitive group of rank at least $3$ has order $2$ or $3$.
+```
+
+```result
+source: lehrer2009unitary
+item: Corollary 8.6
+status: formalized
+lean: ComplexReflectionGroup.exists_isKSystem_rootLines
+
+The root lines of a primitive reflection group of rank at least $3$ without reflections of order $3$
+form a $k$-system with $k\le5$.
 ```
 
 **Blichfeldt's theorem.** The proof of Theorem 8.1 has a gap, closed below. Lehrer and Taylor
@@ -273,53 +290,32 @@ derive Corollary 8.6 from their Theorem 8.5 on reflection subgroups of rank $2$,
 the classification in rank $2$; here the order of a product of two reflections is bounded
 directly with Blichfeldt's theorem.
 
-```result
-source: lehrer2009unitary
-item: Theorem 8.1
-status: formalized
-
-Blichfeldt's theorem.
-```
-
 ```lean-decl
 UnitaryGroup.blichfeldt
-```
-
-```result
-source: lehrer2009unitary
-item: Theorem 8.3
-status: formalized
-
-Every reflection in a primitive group of rank at least $2$ has order $2$, $3$, $4$ or $5$.
-```
-
-```lean-decl
-ComplexReflectionGroup.orderOf_isReflection
-```
-
-```result
-source: lehrer2009unitary
-item: Theorem 8.4 (ii)
-status: formalized
-
-Every reflection in a primitive group of rank at least $3$ has order $2$ or $3$.
-```
-
-```lean-decl
 ComplexReflectionGroup.orderOf_isReflection_le_three
+ComplexReflectionGroup.exists_isKSystem_rootLines
 ```
 
 ```result
 source: lehrer2009unitary
-item: Corollary 8.6
-status: formalized
+item: Theorem 6.1
+status: formalized with changes
+lean: UnitaryGroup.primitive_rankTwo
 
-The root lines of a primitive reflection group of rank at least $3$ without reflections of order $3$
-form a $k$-system with $k\le5$.
+The primitive groups of rank $2$ are normal subgroups of $C_{12}\circ T$, $C_{24}\circ O$ or
+$C_{60}\circ I$.
 ```
 
-```lean-decl
-ComplexReflectionGroup.exists_isKSystem_rootLines
+```result
+source: lehrer2009unitary
+item: Tables 6.1–6.3
+status: formalized with changes
+lean: ComplexReflectionGroup.stGroup
+lean: ComplexReflectionGroup.eq_stGroup
+lean: ComplexReflectionGroup.stGroup_spec
+lean: ComplexReflectionGroup.stGroup_not_conj
+
+The $19$ primitive reflection groups of rank $2$.
 ```
 
 **Primitive groups of rank two.** Lehrer and Taylor classify the finite subgroups of
@@ -334,182 +330,180 @@ The groups $G_4,\dots,G_{22}$ are separated by invariants of $G$: the order modu
 pairs (order of a reflection, order of the stabilizer of its root line) that occur, and for $t=3$
 the number of orbits of root lines of reflections of order $3$.
 
-```result
-source: lehrer2009unitary
-item: Theorem 6.1
-status: formalized with changes
-
-The primitive groups of rank $2$ are normal subgroups of $C_{12}\circ T$, $C_{24}\circ O$ or
-$C_{60}\circ I$.
-```
-
 ```lean-decl
 UnitaryGroup.primitive_rankTwo
-```
-
-```result
-source: lehrer2009unitary
-item: Tables 6.1–6.3
-status: formalized with changes
-
-The $19$ primitive reflection groups of rank $2$.
-```
-
-```lean-decl
 ComplexReflectionGroup.stGroup
 ComplexReflectionGroup.eq_stGroup
 ComplexReflectionGroup.stGroup_spec
 ComplexReflectionGroup.stGroup_not_conj
 ```
 
-**Line systems.** Theorem 7.9 is formalized for groups all of whose reflections have order $2$, and
-Theorem 7.13 for finite $M$; these are the cases needed.
-
 ```result
 source: lehrer2009unitary
 item: Definition 7.1
 status: formalized
+lean: ComplexReflectionGroup.IsLineSystem
 
 Line systems.
-```
-
-```lean-decl
-ComplexReflectionGroup.IsLineSystem
 ```
 
 ```result
 source: lehrer2009unitary
 item: Definition 7.4
 status: formalized
+lean: ComplexReflectionGroup.IsStarClosed
 
 Star-closed line systems.
-```
-
-```lean-decl
-ComplexReflectionGroup.IsStarClosed
 ```
 
 ```result
 source: lehrer2009unitary
 item: Definition 7.6
 status: formalized
+lean: ComplexReflectionGroup.IsKSystem
 
 $k$-systems.
-```
-
-```lean-decl
-ComplexReflectionGroup.IsKSystem
 ```
 
 ```result
 source: lehrer2009unitary
 item: Lemma 7.7
 status: formalized
+lean: ComplexReflectionGroup.orderOf_lineReflection_mul
 
 The order of $r_ar_b$ in terms of $|(a,b)|^2$.
-```
-
-```lean-decl
-ComplexReflectionGroup.orderOf_lineReflection_mul
 ```
 
 ```result
 source: lehrer2009unitary
 item: Theorem 7.9
 status: formalized with changes
+lean: ComplexReflectionGroup.isKSystem_rootLines_iff
 
 The root lines of a reflection group form a star-closed $k$-system. Formalized for groups all of
 whose reflections have order $2$.
-```
-
-```lean-decl
-ComplexReflectionGroup.isKSystem_rootLines_iff
 ```
 
 ```result
 source: lehrer2009unitary
 item: Definition 7.8
 status: formalized
+lean: ComplexReflectionGroup.IsDecomposable
 
 Decomposable line systems.
-```
-
-```lean-decl
-ComplexReflectionGroup.IsDecomposable
 ```
 
 ```result
 source: lehrer2009unitary
 item: Lemma 7.5
 status: formalized
+lean: ComplexReflectionGroup.map_lineReflection_third
 
 Two lines at $60^\circ$ lie in a star.
-```
-
-```lean-decl
-ComplexReflectionGroup.map_lineReflection_third
 ```
 
 ```result
 source: lehrer2009unitary
 item: Theorem 7.10
 status: formalized
+lean: ComplexReflectionGroup.not_isDecomposable_iff_isTransitive
 
 A $3$-system is indecomposable if and only if $W(L)$ acts transitively on it.
-```
-
-```lean-decl
-ComplexReflectionGroup.not_isDecomposable_iff_isTransitive
 ```
 
 ```result
 source: lehrer2009unitary
 item: Definition 7.11
 status: formalized
+lean: ComplexReflectionGroup.starClosure
 
 Star-closures.
-```
-
-```lean-decl
-ComplexReflectionGroup.starClosure
 ```
 
 ```result
 source: lehrer2009unitary
 item: Definition 7.12
 status: formalized
+lean: ComplexReflectionGroup.IsSimpleExtension
+lean: ComplexReflectionGroup.IsEquivalent
 
 Simple extensions and equivalent line systems.
-```
-
-```lean-decl
-ComplexReflectionGroup.IsSimpleExtension
-ComplexReflectionGroup.IsEquivalent
 ```
 
 ```result
 source: lehrer2009unitary
 item: Theorem 7.13
 status: formalized with changes
+lean: ComplexReflectionGroup.reflTransGen_isSimpleExtension
 
 Chains of simple extensions between indecomposable star-closed line systems. Formalized for finite
 $M$.
-```
-
-```lean-decl
-ComplexReflectionGroup.reflTransGen_isSimpleExtension
 ```
 
 ```result
 source: lehrer2009unitary
 item: Section 7.5
 status: formalized
+lean: ComplexReflectionGroup.rootLines_monomialGroup
 
 The line systems $D_n^{(m)}$ are the root lines of $G(m,m,n)$.
 ```
 
+**Line systems.** Theorem 7.9 is formalized for groups all of whose reflections have order $2$, and
+Theorem 7.13 for finite $M$; these are the cases needed.
+
 ```lean-decl
-ComplexReflectionGroup.rootLines_monomialGroup
+ComplexReflectionGroup.IsKSystem
+ComplexReflectionGroup.isKSystem_rootLines_iff
+ComplexReflectionGroup.reflTransGen_isSimpleExtension
+```
+
+```result
+source: lehrer2009unitary
+item: Section 7.6.1
+status: formalized with changes
+lean: ComplexReflectionGroup.isStarClosed_latticeLines
+lean: ComplexReflectionGroup.IsFrameModel.isPrimitive
+lean: ComplexReflectionGroup.IsFrameModel.rootLines_eq
+
+The line systems $E_6$, $E_7$, $E_8$, $K_5$ and $K_6$, defined by lattices, are star-closed;
+$E_6$, $E_7$ and $E_8$ are $3$-systems.
+```
+
+```result
+source: lehrer2009unitary
+item: Section 7.6.2
+status: formalized with changes
+lean: ComplexReflectionGroup.j3Lines_spec
+lean: ComplexReflectionGroup.o4Lines_spec
+lean: ComplexReflectionGroup.f4Lines_spec
+lean: ComplexReflectionGroup.n4Lines_spec
+
+The line systems $J_3^{(4)}$ and $O_4$, defined by lattices, and $F_4$ and $N_4$, defined as
+star-closures inside $O_4$, are star-closed; $J_3^{(4)}$ and $O_4$ are $4$-systems.
+```
+
+```result
+source: lehrer2009unitary
+item: Section 7.6.3
+status: formalized with changes
+lean: ComplexReflectionGroup.h3Lines_spec
+lean: ComplexReflectionGroup.h4Lines_spec
+lean: ComplexReflectionGroup.spec_j3Lines
+
+The line systems $H_3$, $H_4$ and $J_3^{(5)}$, defined by lattices, are star-closed $5$-systems.
+```
+
+```result
+source: lehrer2009unitary
+item: Section 8.5
+status: formalized with changes
+lean: ComplexReflectionGroup.spec_l3
+lean: ComplexReflectionGroup.spec_m3
+lean: ComplexReflectionGroup.spec_l4
+
+The line systems $L_3$ and $L_4$ are ternary systems, and $W(L_3)$, $W(M_3)$, $W(L_4)$ are finite
+primitive reflection groups.
 ```
 
 **Exceptional line systems.** Lehrer and Taylor define these systems by lists of vectors and check
@@ -517,15 +511,6 @@ their properties by computation. Here they are the lines of the roots of integra
 makes them star-closed and finite; $F_4$ and $N_4$ are star-closures inside $O_4$, and $J_3^{(5)}$,
 $L_3$, $L_4$ also come from lattices, the one for $J_3^{(5)}$ not in their book. The agreement with
 their lists and the numbers of lines are not formalized.
-
-```result
-source: lehrer2009unitary
-item: Section 7.6.1
-status: formalized with changes
-
-The line systems $E_6$, $E_7$, $E_8$, $K_5$ and $K_6$, defined by lattices, are star-closed;
-$E_6$, $E_7$ and $E_8$ are $3$-systems.
-```
 
 ```lean-decl
 ComplexReflectionGroup.isStarClosed_latticeLines
@@ -535,47 +520,94 @@ ComplexReflectionGroup.IsFrameModel.rootLines_eq
 
 ```result
 source: lehrer2009unitary
-item: Section 7.6.2
+item: Theorem 7.31
 status: formalized with changes
+lean: ComplexReflectionGroup.threeSystem_classification
 
-The line systems $J_3^{(4)}$ and $O_4$, defined by lattices, and $F_4$ and $N_4$, defined as
-star-closures inside $O_4$, are star-closed; $J_3^{(4)}$ and $O_4$ are $4$-systems.
-```
-
-```lean-decl
-ComplexReflectionGroup.j3Lines_spec
-ComplexReflectionGroup.o4Lines_spec
-ComplexReflectionGroup.f4Lines_spec
-ComplexReflectionGroup.n4Lines_spec
+The indecomposable $3$-systems, described by simplex families, orthonormal families and lattices.
 ```
 
 ```result
 source: lehrer2009unitary
-item: Section 7.6.3
-status: formalized with changes
+item: Lemma 7.16
+status: formalized
+lean: ComplexReflectionGroup.exists_orthonormal_of_star
 
-The line systems $H_3$, $H_4$ and $J_3^{(5)}$, defined by lattices, are star-closed $5$-systems.
-```
-
-```lean-decl
-ComplexReflectionGroup.h3Lines_spec
-ComplexReflectionGroup.h4Lines_spec
-ComplexReflectionGroup.spec_j3Lines
+Coordinates for a star and a line at $60^\circ$ to its lines.
 ```
 
 ```result
 source: lehrer2009unitary
-item: Section 8.5
-status: formalized with changes
+item: Theorem 7.18
+status: formalized
+lean: ComplexReflectionGroup.eq_singleton_of_finrank_eq_one
+lean: ComplexReflectionGroup.eq_of_finrank_eq_two
+lean: ComplexReflectionGroup.eq_of_finrank_eq_three
 
-The line systems $L_3$ and $L_4$ are ternary systems, and $W(L_3)$, $W(M_3)$, $W(L_4)$ are finite
-primitive reflection groups.
+The $2$- and $3$-systems of dimension at most $3$.
 ```
 
-```lean-decl
-ComplexReflectionGroup.spec_l3
-ComplexReflectionGroup.spec_m3
-ComplexReflectionGroup.spec_l4
+```result
+source: lehrer2009unitary
+item: Lemma 7.19
+status: formalized with changes
+lean: ComplexReflectionGroup.goethalsSeidel_roots
+
+The inner products of roots in $\Gamma_a$ and the roots in (i)–(iii).
+```
+
+```result
+source: lehrer2009unitary
+item: Lemma 7.20
+status: formalized
+lean: ComplexReflectionGroup.dLines_extension_of_inner_eq_zero
+
+The simple extensions of $D_n^{(k)}$ by a root with a vanishing coordinate.
+```
+
+```result
+source: lehrer2009unitary
+item: Theorem 7.21
+status: formalized with changes
+lean: ComplexReflectionGroup.dTwo_extension
+
+The indecomposable simple extensions of $D_n^{(2)}$ in $3$-systems, described by lattices.
+```
+
+```result
+source: lehrer2009unitary
+item: Theorem 7.22
+status: formalized with changes
+lean: ComplexReflectionGroup.dThree_extension
+
+The indecomposable simple extensions of $D_n^{(3)}$ in $3$-systems, described by lattices.
+```
+
+```result
+source: lehrer2009unitary
+item: Theorem 7.42
+status: formalized with changes
+lean: ComplexReflectionGroup.fourSystem_classification
+
+The indecomposable $4$-systems, described by orthonormal families and pattern lines.
+```
+
+```result
+source: lehrer2009unitary
+item: Lemma 8.9
+status: formalized with changes
+lean: ComplexReflectionGroup.starPair
+
+The inner products of a root with the lines of a $5$-star.
+```
+
+```result
+source: lehrer2009unitary
+item: Theorem 8.17
+status: formalized with changes
+lean: ComplexReflectionGroup.fiveSystem_classification
+
+The indecomposable $5$-systems, described in a $5$-star frame.
 ```
 
 **Classification of the $k$-systems.** Lehrer and Taylor follow chains of simple extensions from a
@@ -585,126 +617,64 @@ extensions by lattices, orthonormal families, pattern lines and $5$-star frames,
 finite. For the $5$-systems, which they leave as an exercise (Theorem 8.17), the possible inner
 products of two directions replace their use of $-I$ and of the centre of $W(J_3^{(5)})$.
 
-```result
-source: lehrer2009unitary
-item: Theorem 7.31
-status: formalized with changes
-
-The indecomposable $3$-systems, described by simplex families, orthonormal families and lattices.
-```
-
 ```lean-decl
 ComplexReflectionGroup.threeSystem_classification
-```
-
-```result
-source: lehrer2009unitary
-item: Lemma 7.16
-status: formalized
-
-Coordinates for a star and a line at $60^\circ$ to its lines.
-```
-
-```lean-decl
-ComplexReflectionGroup.exists_orthonormal_of_star
-```
-
-```result
-source: lehrer2009unitary
-item: Theorem 7.18
-status: formalized
-
-The $2$- and $3$-systems of dimension at most $3$.
-```
-
-```lean-decl
-ComplexReflectionGroup.eq_singleton_of_finrank_eq_one
-ComplexReflectionGroup.eq_of_finrank_eq_two
-ComplexReflectionGroup.eq_of_finrank_eq_three
-```
-
-```result
-source: lehrer2009unitary
-item: Lemma 7.19
-status: formalized with changes
-
-The inner products of roots in $\Gamma_a$ and the roots in (i)–(iii).
-```
-
-```lean-decl
-ComplexReflectionGroup.goethalsSeidel_roots
-```
-
-```result
-source: lehrer2009unitary
-item: Lemma 7.20
-status: formalized
-
-The simple extensions of $D_n^{(k)}$ by a root with a vanishing coordinate.
-```
-
-```lean-decl
-ComplexReflectionGroup.dLines_extension_of_inner_eq_zero
-```
-
-```result
-source: lehrer2009unitary
-item: Theorem 7.21
-status: formalized with changes
-
-The indecomposable simple extensions of $D_n^{(2)}$ in $3$-systems, described by lattices.
-```
-
-```lean-decl
-ComplexReflectionGroup.dTwo_extension
-```
-
-```result
-source: lehrer2009unitary
-item: Theorem 7.22
-status: formalized with changes
-
-The indecomposable simple extensions of $D_n^{(3)}$ in $3$-systems, described by lattices.
-```
-
-```lean-decl
-ComplexReflectionGroup.dThree_extension
-```
-
-```result
-source: lehrer2009unitary
-item: Theorem 7.42
-status: formalized with changes
-
-The indecomposable $4$-systems, described by orthonormal families and pattern lines.
-```
-
-```lean-decl
 ComplexReflectionGroup.fourSystem_classification
-```
-
-```result
-source: lehrer2009unitary
-item: Lemma 8.9
-status: formalized with changes
-
-The inner products of a root with the lines of a $5$-star.
-```
-
-```lean-decl
-ComplexReflectionGroup.starPair
-```
-
-```result
-source: lehrer2009unitary
-item: Theorem 8.17
-status: formalized with changes
-
-The indecomposable $5$-systems, described in a $5$-star frame.
-```
-
-```lean-decl
 ComplexReflectionGroup.fiveSystem_classification
+```
+
+```result
+source: lehrer2009unitary
+item: Lemma 8.19 (i)
+status: formalized with changes
+lean: ComplexReflectionGroup.norm_inner_sq_of_order_three
+
+The inner products of the roots of two reflections of order $3$.
+```
+
+```result
+source: lehrer2009unitary
+item: Lemma 8.22
+status: formalized
+lean: ComplexReflectionGroup.orth_L2
+
+A root outside $L_2$ is orthogonal to a line of $L_2$.
+```
+
+```result
+source: lehrer2009unitary
+item: Lemma 8.23
+status: formalized with changes
+lean: ComplexReflectionGroup.exists_l3Lines
+
+The ternary systems extending $L_2$, described by orthonormal frames.
+```
+
+```result
+source: lehrer2009unitary
+item: Lemma 8.24
+status: formalized with changes
+lean: ComplexReflectionGroup.exists_l4Lines
+
+The ternary systems extending $L_3$.
+```
+
+```result
+source: lehrer2009unitary
+item: Lemma 8.25
+status: formalized with changes
+lean: ComplexReflectionGroup.mem_l4Lines
+
+There is no proper extension of $L_4$.
+```
+
+```result
+source: lehrer2009unitary
+item: Theorem 8.26
+status: formalized with changes
+lean: ComplexReflectionGroup.eq_reflGroup_of_order_three
+
+The primitive groups of rank at least $3$ with reflections of order $3$.
 ```
 
 **Reflections of order three.** Lehrer and Taylor prove Lemma 8.19 with Theorem 8.4 (i), which uses
@@ -715,78 +685,16 @@ frames instead of up to equivalence.
 
 ```lean-decl
 ComplexReflectionGroup.ternarySystem_classification
-```
-
-```result
-source: lehrer2009unitary
-item: Lemma 8.19 (i)
-status: formalized with changes
-
-The inner products of the roots of two reflections of order $3$.
-```
-
-```lean-decl
-ComplexReflectionGroup.norm_inner_sq_of_order_three
-```
-
-```result
-source: lehrer2009unitary
-item: Lemma 8.22
-status: formalized
-
-A root outside $L_2$ is orthogonal to a line of $L_2$.
-```
-
-```lean-decl
-ComplexReflectionGroup.orth_L2
-```
-
-```result
-source: lehrer2009unitary
-item: Lemma 8.23
-status: formalized with changes
-
-The ternary systems extending $L_2$, described by orthonormal frames.
-```
-
-```lean-decl
-ComplexReflectionGroup.exists_l3Lines
-```
-
-```result
-source: lehrer2009unitary
-item: Lemma 8.24
-status: formalized with changes
-
-The ternary systems extending $L_3$.
-```
-
-```lean-decl
-ComplexReflectionGroup.exists_l4Lines
-```
-
-```result
-source: lehrer2009unitary
-item: Lemma 8.25
-status: formalized with changes
-
-There is no proper extension of $L_4$.
-```
-
-```lean-decl
-ComplexReflectionGroup.mem_l4Lines
-```
-
-```result
-source: lehrer2009unitary
-item: Theorem 8.26
-status: formalized with changes
-
-The primitive groups of rank at least $3$ with reflections of order $3$.
-```
-
-```lean-decl
 ComplexReflectionGroup.eq_reflGroup_of_order_three
+```
+
+```result
+source: lehrer2009unitary
+item: Section 7.6.2 (p. 109)
+status: formalized
+lean: ComplexReflectionGroup.j3Model_j3Swap
+
+The line system $J_3^{(4)}$ and its conjugate are equivalent.
 ```
 
 **Conjugacy.** Theorem 8.29 states that the classes are distinct up to conjugacy. Here groups of
@@ -799,18 +707,6 @@ of frame replaces the unitary matrix of Lehrer and Taylor.
 ComplexReflectionGroup.primType_eq_of_conj
 ComplexReflectionGroup.monomialGroup_eq_of_conj
 ComplexReflectionGroup.exists_conj_of_isPrimGroup
-```
-
-```result
-source: lehrer2009unitary
-item: Section 7.6.2 (p. 109)
-status: formalized
-
-The line system $J_3^{(4)}$ and its conjugate are equivalent.
-```
-
-```lean-decl
-ComplexReflectionGroup.j3Model_j3Swap
 ```
 
 ## Corrections

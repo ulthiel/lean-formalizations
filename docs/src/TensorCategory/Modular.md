@@ -67,56 +67,55 @@ A braided pivotal fusion category is *modular* if it is spherical and its S-matr
 [EGNO; Definition 8.14.1](@cite), [maurer2024computing; Section 2.4](@cite). A braided pivotal weak
 fusion category is *weak modular* if it is trace spherical and its trace pairing is nondegenerate.
 
-**Theorem.** For a braided pivotal fusion category the trace pairing is nondegenerate if and only if
-the S-matrix is invertible. Hence a fusion category is weak modular if and only if it is modular.
-
 ```result
 source: bruguieres2013center
 item: Section 1E
 status: formalized
+lean: TensorCategory.IsTraceSpherical
+lean: TensorCategory.pivot_unit_of_isScalar
+lean: TensorCategory.isTraceSpherical_iff_isSpherical
 
 Trace spherical pivotal structures.
-```
-
-```lean-decl
-TensorCategory.IsTraceSpherical
-TensorCategory.pivot_unit_of_isScalar
-TensorCategory.isTraceSpherical_iff_isSpherical
 ```
 
 ```result
 source: EGNO
 item: Definition 8.13.2
 status: formalized
+lean: TensorCategory.sMatrix
 
 The S-matrix of a braided pivotal fusion category.
-```
-
-```lean-decl
-TensorCategory.sMatrix
 ```
 
 ```result
 source: EGNO
 item: Definition 8.14.1
 status: formalized
+lean: TensorCategory.IsModular
 
 Modular categories.
-```
-
-```lean-decl
-TensorCategory.IsModular
 ```
 
 ```result
 source: maurer2024computing
 item: Section 2.4
 status: formalized with correction
+lean: TensorCategory.IsWeakModular
+lean: TensorCategory.isNondegenerate_iff_det_sMatrix_ne_zero
+lean: TensorCategory.isWeakModular_iff_isModular
 
 Modular categories; for weak fusion categories we use weak modularity.
 ```
 
+**Theorem.** For a braided pivotal fusion category the trace pairing is nondegenerate if and only if
+the S-matrix is invertible. Hence a fusion category is weak modular if and only if it is modular.
+
 ```lean-decl
+TensorCategory.IsTraceSpherical
+TensorCategory.pivot_unit_of_isScalar
+TensorCategory.isTraceSpherical_iff_isSpherical
+TensorCategory.sMatrix
+TensorCategory.IsModular
 TensorCategory.IsWeakModular
 TensorCategory.isNondegenerate_iff_det_sMatrix_ne_zero
 TensorCategory.isWeakModular_iff_isModular

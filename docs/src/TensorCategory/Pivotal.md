@@ -4,6 +4,16 @@ Let $\mathcal C$ be a rigid monoidal category. As in [Duals](Duals.md), $X^*$ de
 dual of $X$, with $\operatorname{ev}_X\colon X^*\otimes X\to\mathbf 1$ and
 $\operatorname{coev}_X\colon\mathbf 1\to X\otimes X^*$.
 
+```result
+source: EGNO
+item: Definition 4.7.7
+status: formalized
+lean: TensorCategory.doubleDualTensorHom
+lean: TensorCategory.PivotalCategory
+
+Pivotal structures.
+```
+
 ## Pivotal structures
 
 The functor $X\mapsto X^{**}$ is monoidal. Its structure morphism
@@ -14,17 +24,30 @@ A *pivotal structure* on $\mathcal C$ is an isomorphism of monoidal functors
 $a_X\colon X\xrightarrow{\sim}X^{**}$, that is, a natural isomorphism with
 $a_{X\otimes Y}=a_X\otimes a_Y$ [EGNO; Definition 4.7.7](@cite).
 
-```result
-source: EGNO
-item: Definition 4.7.7
-status: formalized
-
-Pivotal structures.
-```
-
 ```lean-decl
 TensorCategory.doubleDualTensorHom
 TensorCategory.PivotalCategory
+```
+
+```result
+source: EGNO
+item: Definition 4.7.1
+status: formalized
+lean: TensorCategory.qtrace
+lean: TensorCategory.leftTrace
+lean: TensorCategory.rightTrace
+
+Left and right traces.
+```
+
+```result
+source: EGNO
+item: Definition 4.7.11
+status: formalized
+lean: TensorCategory.leftDim
+lean: TensorCategory.rightDim
+
+Left and right dimensions.
 ```
 
 ## Traces and dimensions
@@ -46,31 +69,45 @@ These are the traces `left_trace` and `right_trace` of TensorCategories.jl. The 
 *right dimensions* of $X$ are $\operatorname{Tr}^L(\operatorname{id}_X)$ and
 $\operatorname{Tr}^R(\operatorname{id}_X)$ [EGNO; Definition 4.7.11](@cite).
 
-```result
-source: EGNO
-item: Definition 4.7.1
-status: formalized
-
-Left and right traces.
-```
-
 ```lean-decl
 TensorCategory.qtrace
 TensorCategory.leftTrace
 TensorCategory.rightTrace
+TensorCategory.leftDim
+TensorCategory.rightDim
 ```
 
 ```result
 source: EGNO
-item: Definition 4.7.11
-status: formalized
+item: Proposition 4.7.3 (1), (4)
+status: formalized with changes
+sort: 4.7.3
+lean: TensorCategory.leftTrace_comp
+lean: TensorCategory.rightTrace_comp
+lean: TensorCategory.rightTrace_eq_leftTrace_dual
+lean: TensorCategory.rightDim_eq_leftDim_dual
 
-Left and right dimensions.
+Cyclicity of traces, and $\operatorname{Tr}^R(f)=\operatorname{Tr}^L(f^*)$, for traces with respect
+to a pivotal structure.
 ```
 
-```lean-decl
-TensorCategory.leftDim
-TensorCategory.rightDim
+```result
+source: EGNO
+item: Proposition 4.7.3 (3)
+status: formalized with correction
+sort: 4.7.3
+lean: TensorCategory.leftTrace_tensor
+
+Multiplicativity of traces.
+```
+
+```result
+source: EGNO
+item: Exercise 4.7.9
+status: formalized
+lean: TensorCategory.pivot_dual
+
+$a_{X^*}=(a_X^*)^{-1}$ if $a_{\mathbf 1}$ is canonical.
 ```
 
 **Proposition.** Let $f\colon X\to Y$ and $g\colon Y\to X$.
@@ -85,46 +122,13 @@ TensorCategory.rightDim
    $\operatorname{Tr}^R(f)=\operatorname{Tr}^L(f^*)$ [EGNO; Proposition 4.7.3(1)](@cite).
    In particular, the right dimension of $X$ is the left dimension of $X^*$.
 
-```result
-source: EGNO
-item: Proposition 4.7.3 (1), (4)
-status: formalized with changes
-sort: 4.7.3
-
-Cyclicity of traces, and $\operatorname{Tr}^R(f)=\operatorname{Tr}^L(f^*)$, for traces with respect
-to a pivotal structure.
-```
-
 ```lean-decl
 TensorCategory.leftTrace_comp
 TensorCategory.rightTrace_comp
+TensorCategory.leftTrace_tensor
+TensorCategory.pivot_dual
 TensorCategory.rightTrace_eq_leftTrace_dual
 TensorCategory.rightDim_eq_leftDim_dual
-```
-
-```result
-source: EGNO
-item: Proposition 4.7.3 (3)
-status: formalized with correction
-sort: 4.7.3
-
-Multiplicativity of traces.
-```
-
-```lean-decl
-TensorCategory.leftTrace_tensor
-```
-
-```result
-source: EGNO
-item: Exercise 4.7.9
-status: formalized
-
-$a_{X^*}=(a_X^*)^{-1}$ if $a_{\mathbf 1}$ is canonical.
-```
-
-```lean-decl
-TensorCategory.pivot_dual
 ```
 
 ```correction
@@ -139,6 +143,27 @@ if $X\in\mathcal C_{ij}$ and $Y\in\mathcal C_{jk}$ with $i\ne j$, then
 $\operatorname{Tr}^L(\operatorname{id}_X)\operatorname{Tr}^L(\operatorname{id}_Y)=0$, while
 $\operatorname{Tr}^L(\operatorname{id}_{X\otimes Y})$ need not vanish. If
 $\operatorname{End}(\mathbf 1)=k$, the statement holds; this is part 2 of the proposition on traces.
+```
+
+```result
+source: ng2007higher
+item: Section 1
+status: formalized
+lean: TensorCategory.mapExactPairing
+lean: TensorCategory.dualityIso
+lean: TensorCategory.IsPivotalFunctor
+
+The duality transformation of a monoidal functor, and monoidal functors preserving the pivotal structure.
+```
+
+```result
+source: ng2007higher
+item: Lemma 6.1
+status: formalized
+lean: TensorCategory.map_qtrace
+lean: TensorCategory.IsPivotalFunctorAt.map_leftTrace
+
+Monoidal functors preserve traces up to the duality transformation.
 ```
 
 ## Pivotal functors
@@ -168,34 +193,12 @@ $c\,a_{F(S)}$ for a scalar $c$, and by the trace formula $c\dim F(S)=F(\dim S)=\
 $c=1$. This is the argument of [ng2007higher; Corollary 6.2](@cite), where it is applied to the
 canonical pivotal structures of pseudo-unitary categories.
 
-```result
-source: ng2007higher
-item: Section 1
-status: formalized
-
-The duality transformation of a monoidal functor, and monoidal functors preserving the pivotal structure.
-```
-
 ```lean-decl
 TensorCategory.mapExactPairing
 TensorCategory.dualityIso
 TensorCategory.IsPivotalFunctor
-```
-
-```result
-source: ng2007higher
-item: Lemma 6.1
-status: formalized
-
-Monoidal functors preserve traces up to the duality transformation.
-```
-
-```lean-decl
 TensorCategory.map_qtrace
 TensorCategory.IsPivotalFunctorAt.map_leftTrace
-```
-
-```lean-decl
 TensorCategory.isPivotalFunctorAt_of_leftDim
 TensorCategory.isPivotalFunctorAt_of_decomp
 ```
@@ -204,6 +207,37 @@ TensorCategory.isPivotalFunctorAt_of_decomp
 
 Let $\mathcal C$ be a pivotal fusion category over a field $k$. Then
 $\operatorname{End}(\mathbf 1)=k$, and $\dim(X)\in k$ denotes the left dimension of $X$.
+
+```result
+source: EGNO
+item: Proposition 4.8.4
+status: formalized with changes
+lean: TensorCategory.leftDim_ne_zero
+
+$\dim(X)\neq0$ for simple $X$, for pivotal fusion categories.
+```
+
+```result
+source: EGNO
+item: Proposition 4.7.12
+status: formalized with changes
+lean: TensorCategory.dim
+lean: TensorCategory.dim_tensor
+lean: TensorCategory.dim_unit
+lean: TensorCategory.dimHom
+lean: TensorCategory.dimHom_toElem
+
+The dimension is a character of the Grothendieck ring, for pivotal fusion categories.
+```
+
+```result
+source: EGNO
+item: Corollary 4.7.13
+status: formalized with changes
+lean: TensorCategory.isIntegral_dim
+
+Dimensions are algebraic integers, for pivotal fusion categories.
+```
 
 **Theorem.**
 
@@ -214,47 +248,14 @@ $\operatorname{End}(\mathbf 1)=k$, and $\dim(X)\in k$ denotes the left dimension
    [EGNO; Proposition 4.7.12](@cite). Hence $\dim(X)$ is an algebraic integer, that is,
    integral over $\mathbb Z$ [EGNO; Corollary 4.7.13](@cite).
 
-```result
-source: EGNO
-item: Proposition 4.8.4
-status: formalized with changes
-
-$\dim(X)\neq0$ for simple $X$, for pivotal fusion categories.
-```
-
 ```lean-decl
 TensorCategory.leftDim_ne_zero
-```
-
-```lean-decl
 TensorCategory.pivot_unit
-```
-
-```result
-source: EGNO
-item: Proposition 4.7.12
-status: formalized with changes
-
-The dimension is a character of the Grothendieck ring, for pivotal fusion categories.
-```
-
-```lean-decl
 TensorCategory.dim
 TensorCategory.dim_tensor
 TensorCategory.dim_unit
 TensorCategory.dimHom
 TensorCategory.dimHom_toElem
-```
-
-```result
-source: EGNO
-item: Corollary 4.7.13
-status: formalized with changes
-
-Dimensions are algebraic integers, for pivotal fusion categories.
-```
-
-```lean-decl
 TensorCategory.isIntegral_dim
 ```
 
@@ -269,31 +270,30 @@ TensorCategory.isIntegral_dim
 Let $\mathcal C$ be a pivotal fusion category over a field $k$. The pivotal structure is
 *spherical* if $\dim(X)=\dim(X^*)$ for all objects $X$ [EGNO; Definition 4.7.14](@cite).
 
-**Theorem.** In a spherical fusion category,
-$\operatorname{Tr}^L(f)=\operatorname{Tr}^R(f)$ for every endomorphism $f$
-[EGNO; Theorem 4.7.15](@cite).
-
 ```result
 source: EGNO
 item: Definition 4.7.14
 status: formalized
+lean: TensorCategory.IsSpherical
 
 Spherical structures.
-```
-
-```lean-decl
-TensorCategory.IsSpherical
 ```
 
 ```result
 source: EGNO
 item: Theorem 4.7.15
 status: formalized with changes
+lean: TensorCategory.leftTrace_eq_rightTrace
 
 In a spherical category left and right traces agree, for fusion categories.
 ```
 
+**Theorem.** In a spherical fusion category,
+$\operatorname{Tr}^L(f)=\operatorname{Tr}^R(f)$ for every endomorphism $f$
+[EGNO; Theorem 4.7.15](@cite).
+
 ```lean-decl
+TensorCategory.IsSpherical
 TensorCategory.leftTrace_eq_rightTrace
 ```
 
@@ -301,26 +301,26 @@ TensorCategory.leftTrace_eq_rightTrace
     EGNO prove Theorem 4.7.15 for all tensor categories, using the socle filtration; we only
     treat fusion categories.
 
+```result
+source: EGNO
+item: Example 4.7.10
+status: formalized
+lean: TensorCategory.Vec.rightAdjointMate_eq
+lean: TensorCategory.Vec.pivotIso
+
+The canonical pivotal structure on finite-dimensional vector spaces.
+```
+
 ## Example: vector spaces
 
 The canonical isomorphisms $X\to X^{**}$ form a pivotal structure on the category of
 finite-dimensional vector spaces over $k$ [EGNO; Example 4.7.10](@cite). It is spherical, and
 $\dim(X)=\dim_kX\cdot1_k$.
 
-```result
-source: EGNO
-item: Example 4.7.10
-status: formalized
-
-The canonical pivotal structure on finite-dimensional vector spaces.
-```
-
 ```lean-decl
 TensorCategory.Vec.rightAdjointMate_eq
 TensorCategory.Vec.pivotIso
-```
-
-```lean-decl
 TensorCategory.Vec.dim_eq
 TensorCategory.Vec.isSpherical
 ```
+

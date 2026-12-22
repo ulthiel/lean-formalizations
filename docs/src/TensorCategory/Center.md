@@ -1,3 +1,12 @@
+```result
+source: EGNO
+item: Definition 7.13.1
+status: formalized
+lean: TensorCategory.Center.halfBraiding_hexagon
+
+The Drinfeld center $\mathcal Z(\mathcal C)$. Our half-braidings are the inverses of those of EGNO.
+```
+
 # The center
 
 Let $\mathcal C$ be a monoidal category. We use the Drinfeld center
@@ -14,29 +23,22 @@ a_{Y,Z,X}\circ\gamma_{Y\otimes Z}\circ a_{X,Y,Z}
 ```
 for all $Y$ and $Z$ [maurer2024computing; (1.3)](@cite).
 
-```result
-source: EGNO
-item: Definition 7.13.1
-status: formalized
-
-The Drinfeld center $\mathcal Z(\mathcal C)$. Our half-braidings are the inverses of those of EGNO.
-```
-
 ```lean-decl
 TensorCategory.Center.halfBraiding_hexagon
 ```
-
-The objects of $\mathcal Z(\mathcal C)$ are the pairs $(X,\gamma)$. The braiding of
-$(X,\gamma)$ and $(Y,\delta)$ is $\gamma_Y$.
 
 ```result
 source: EGNO
 item: Proposition 8.5.1
 status: formalized
+lean: TensorCategory.Center.braiding_hom_f
 
 The braiding of $\mathcal Z(\mathcal C)$. Under the identification of the half-braidings it is the
 reverse of ours.
 ```
+
+The objects of $\mathcal Z(\mathcal C)$ are the pairs $(X,\gamma)$. The braiding of
+$(X,\gamma)$ and $(Y,\delta)$ is $\gamma_Y$.
 
 ```lean-decl
 TensorCategory.Center.braiding_hom_f
@@ -54,14 +56,17 @@ TensorCategory.Center.braiding_hom_f
 Let $\mathcal C$ be a $k$-linear abelian monoidal category in which every object has a left and
 a right dual and $\otimes$ is $k$-bilinear on morphisms.
 
-**Theorem.** $\mathcal Z(\mathcal C)$ is a $k$-linear abelian monoidal category with
-$k$-bilinear tensor product. The forgetful functor $\mathcal Z(\mathcal C)\to\mathcal C$ is
-$k$-linear, faithful and exact [bruguieres2013center; Section 1J](@cite).
-
 ```result
 source: bruguieres2013center
 item: Section 1J
 status: formalized
+lean: TensorCategory.Center.linear
+lean: TensorCategory.Center.monoidalLinear
+lean: TensorCategory.Center.abelian
+lean: TensorCategory.Center.faithful_forget
+lean: TensorCategory.Center.linear_forget
+lean: TensorCategory.Center.preservesFiniteLimits_forget
+lean: TensorCategory.Center.preservesFiniteColimits_forget
 
 $\mathcal Z(\mathcal C)$ is a $k$-linear abelian monoidal category, the forgetful functor is
 $k$-linear, faithful and exact.
@@ -71,9 +76,20 @@ $k$-linear, faithful and exact.
 source: EGNO
 item: Exercise 7.13.7
 status: formalized
+lean: TensorCategory.Center.linear
+lean: TensorCategory.Center.monoidalLinear
+lean: TensorCategory.Center.abelian
+lean: TensorCategory.Center.faithful_forget
+lean: TensorCategory.Center.linear_forget
+lean: TensorCategory.Center.preservesFiniteLimits_forget
+lean: TensorCategory.Center.preservesFiniteColimits_forget
 
 The center of an indecomposable multitensor category is abelian.
 ```
+
+**Theorem.** $\mathcal Z(\mathcal C)$ is a $k$-linear abelian monoidal category with
+$k$-bilinear tensor product. The forgetful functor $\mathcal Z(\mathcal C)\to\mathcal C$ is
+$k$-linear, faithful and exact [bruguieres2013center; Section 1J](@cite).
 
 ```lean-decl
 TensorCategory.Center.linear
@@ -127,16 +143,19 @@ half-braiding of $X^*$. The evaluation and coevaluation of $X$ are morphisms in
 $\mathcal Z(\mathcal C)$, so $(X^*,\gamma^*)$ is a dual of $(X,\gamma)$. Duals on the other side
 are treated in the same way.
 
-**Theorem.** $\mathcal Z(\mathcal C)$ is rigid, and the forgetful functor maps the duals of
-$\mathcal Z(\mathcal C)$ to those of $\mathcal C$.
-
 ```result
 source: EGNO
 item: Section 7.13
 status: formalized
+lean: TensorCategory.Center.dualHalfBraiding
+lean: TensorCategory.Center.leftHalfBraiding
+lean: TensorCategory.Center.rigidCategory
 
 $\mathcal Z(\mathcal C)$ is rigid.
 ```
+
+**Theorem.** $\mathcal Z(\mathcal C)$ is rigid, and the forgetful functor maps the duals of
+$\mathcal Z(\mathcal C)$ to those of $\mathcal C$.
 
 ```lean-decl
 TensorCategory.Center.dualHalfBraiding
@@ -156,38 +175,25 @@ TensorCategory.Center.dualσ_rightDual
 
 ## Pivotal structure
 
-**Theorem.** Let $a$ be a pivotal structure on $\mathcal C$. For every object $(X,\gamma)$ of
-$\mathcal Z(\mathcal C)$, the isomorphism $a_X\colon X\to X^{**}$ is a morphism in
-$\mathcal Z(\mathcal C)$. The resulting isomorphisms form a pivotal structure on
-$\mathcal Z(\mathcal C)$ [EGNO; Exercise 7.13.6](@cite). The forgetful functor preserves traces
-and dimensions [bruguieres2013center; Section 1J](@cite). In particular,
-$\mathcal Z(\mathcal C)$ is spherical if $\mathcal C$ is.
-
 ```result
 source: EGNO
 item: Exercise 7.13.6
 status: formalized
+lean: TensorCategory.Center.pivot_comm
+lean: TensorCategory.Center.pivotalCategory
 
 A pivotal structure on $\mathcal C$ gives a pivotal structure on $\mathcal Z(\mathcal C)$.
-```
-
-```lean-decl
-TensorCategory.Center.pivot_comm
-TensorCategory.Center.pivotalCategory
 ```
 
 ```result
 source: bruguieres2013center
 item: Section 1J
 status: formalized
+lean: TensorCategory.Center.leftTrace_f
+lean: TensorCategory.Center.rightTrace_f
+lean: TensorCategory.Center.leftDim_f
 
 The forgetful functor $\mathcal Z(\mathcal C)\to\mathcal C$ preserves traces and dimensions.
-```
-
-```lean-decl
-TensorCategory.Center.leftTrace_f
-TensorCategory.Center.rightTrace_f
-TensorCategory.Center.leftDim_f
 ```
 
 ```result
@@ -195,12 +201,25 @@ source: maurer2024computing
 item: Theorem 2.1
 sort: 2.1.2
 status: formalized with correction
+lean: TensorCategory.Center.isSpherical
 
 $\mathcal Z(\mathcal C)$ is pre-modular. Corrected: its pivotal structure is spherical if $\mathcal C$
 is.
 ```
 
+**Theorem.** Let $a$ be a pivotal structure on $\mathcal C$. For every object $(X,\gamma)$ of
+$\mathcal Z(\mathcal C)$, the isomorphism $a_X\colon X\to X^{**}$ is a morphism in
+$\mathcal Z(\mathcal C)$. The resulting isomorphisms form a pivotal structure on
+$\mathcal Z(\mathcal C)$ [EGNO; Exercise 7.13.6](@cite). The forgetful functor preserves traces
+and dimensions [bruguieres2013center; Section 1J](@cite). In particular,
+$\mathcal Z(\mathcal C)$ is spherical if $\mathcal C$ is.
+
 ```lean-decl
+TensorCategory.Center.pivot_comm
+TensorCategory.Center.pivotalCategory
+TensorCategory.Center.leftTrace_f
+TensorCategory.Center.rightTrace_f
+TensorCategory.Center.leftDim_f
 TensorCategory.Center.isSpherical
 ```
 

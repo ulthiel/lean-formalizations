@@ -96,6 +96,25 @@ $(1\otimes s_\mu)s_\nu\colon X_d\to X_a\otimes(X_b\otimes X_c)$, and the F-matri
 =\sum_{f,\mu,\nu}F^{abc}_d[(e,\alpha,\beta),(f,\mu,\nu)]\,(1\otimes s_\mu)s_\nu.
 ```
 
+```result
+source: bonderson2007nonabelian
+item: Eq. (2.9)
+status: formalized with correction
+lean: TensorCategory.FusionBasis.data_pentagon
+
+The F-matrices of a fusion basis satisfy the pentagon equation.
+```
+
+```result
+source: bonderson2007nonabelian
+item: p. 15, footnote 2
+status: formalized
+lean: TensorCategory.FusionBasis.normalize_isNormalized
+lean: TensorCategory.FusionBasis.IsNormalized.data_unitNormalized
+
+The F-matrices can be made trivial whenever one of $a$, $b$, $c$ is the unit by a gauge choice.
+```
+
 **Theorem.** Let $B$ be a fusion basis.
 
 1. The F-matrices of $B$ satisfy the pentagon equation and are invertible.
@@ -111,36 +130,11 @@ $(1\otimes s_\mu)s_\nu\colon X_d\to X_a\otimes(X_b\otimes X_c)$, and the F-matri
 TensorCategory.FusionBasis
 TensorCategory.FusionBasis.Fmat
 TensorCategory.FusionBasis.N_eq_finrank
-```
-
-```result
-source: bonderson2007nonabelian
-item: Eq. (2.9)
-status: formalized with correction
-
-The F-matrices of a fusion basis satisfy the pentagon equation.
-```
-
-```lean-decl
 TensorCategory.FusionBasis.data_pentagon
-```
-
-```lean-decl
 TensorCategory.FusionBasis.data_FInvertible
 TensorCategory.FusionBasis.Fmat_eq_gaugeF
 TensorCategory.FusionBasis.gaugeEquivalent_of_iso
 TensorCategory.FusionBasis.data_gauge
-```
-
-```result
-source: bonderson2007nonabelian
-item: p. 15, footnote 2
-status: formalized
-
-The F-matrices can be made trivial whenever one of $a$, $b$, $c$ is the unit by a gauge choice.
-```
-
-```lean-decl
 TensorCategory.FusionBasis.normalize_isNormalized
 TensorCategory.FusionBasis.IsNormalized.data_unitNormalized
 ```
@@ -219,17 +213,22 @@ $\Phi(V)\otimes\Phi(W)\to\Phi(V\otimes W)$ maps the summand $X_a\otimes X_b$ ind
 $(v,w)\in V_a\times W_b$ to the summands $X_c$ indexed by $(v,w,\mu)$ by the projections $p_\mu$;
 its inverse is given by the inclusions $s_\mu$.
 
-**Theorem.** $\Phi$ is a $K$-linear monoidal equivalence.
-
 ```result
 source: tambara1998tensor
 item: Section 2
 status: formalized with changes
+lean: TensorCategory.skeletalFunctor
+lean: TensorCategory.skeletalFunctor_monoidal
+lean: TensorCategory.skeletalFunctor_linear
+lean: TensorCategory.skeletalFunctor_isEquivalence
+lean: TensorCategory.skeletalEquivalence
 
 A split semisimple tensor category gives triangular spaces with tetrahedral transformations
 satisfying the pentagon equation; such data define a monoidal category, and the category is
 monoidally equivalent to the one built from its data.
 ```
+
+**Theorem.** $\Phi$ is a $K$-linear monoidal equivalence.
 
 ```lean-decl
 TensorCategory.skeletalFunctor

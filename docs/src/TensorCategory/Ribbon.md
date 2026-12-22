@@ -2,6 +2,26 @@
 
 Let $\mathcal C$ be a braided monoidal category with braiding $c$.
 
+```result
+source: EGNO
+item: Definition 8.10.1
+status: formalized
+lean: TensorCategory.TwistStructure
+lean: TensorCategory.RibbonStructure
+
+Twists and ribbon structures.
+```
+
+```result
+source: EGNO
+item: Definition 8.13.1
+status: formalized
+lean: TensorCategory.TwistStructure
+lean: TensorCategory.RibbonStructure
+
+Pre-modular categories.
+```
+
 ## Twists
 
 A *twist* on $\mathcal C$ is an automorphism $\theta$ of the identity functor of
@@ -11,22 +31,6 @@ $\mathcal C$ such that
 ```
 for all objects $X,Y$. If $\mathcal C$ is rigid, a twist is a *ribbon structure* if
 $(\theta_X)^*=\theta_{X^*}$ for all $X$ [EGNO; Definition 8.10.1](@cite).
-
-```result
-source: EGNO
-item: Definition 8.10.1
-status: formalized
-
-Twists and ribbon structures.
-```
-
-```result
-source: EGNO
-item: Definition 8.13.1
-status: formalized
-
-Pre-modular categories.
-```
 
 ```lean-decl
 TensorCategory.TwistStructure
@@ -41,16 +45,17 @@ A *pre-modular category* is a fusion category with a braiding and a ribbon struc
 Let $\mathcal C$ be a multifusion category over a field $k$ with a braiding and a ribbon structure.
 Then $\theta_X$ is a scalar for every simple object $X$.
 
-**Theorem** (Vafa). There is $N\ge1$ such that $\theta_X^N=1$ for all simple objects $X$.
-
 ```result
 source: EGNO
 item: Corollary 8.18.2 (i)
 status: formalized with changes
+lean: TensorCategory.vafa
 
 Vafa's theorem: the twists of the simple objects are roots of unity. Formalized over an arbitrary
 field without a bound on the order.
 ```
+
+**Theorem** (Vafa). There is $N\ge1$ such that $\theta_X^N=1$ for all simple objects $X$.
 
 ```lean-decl
 TensorCategory.vafa
@@ -60,6 +65,15 @@ TensorCategory.vafa
 
 ```lean-decl
 TensorCategory.exists_braiding_pow
+```
+
+```result
+source: EGNO
+item: Theorem 8.18.1
+status: formalized
+lean: TensorCategory.anderson_moore_vafa
+
+The formula of Anderson, Moore and Vafa.
 ```
 
 The theorem is part of [EGNO; Corollary 8.18.2(i)](@citet). There, the ground field is
@@ -78,14 +92,6 @@ scalar, let $N=\dim_k\operatorname{Hom}(R,(A\otimes B)\otimes D)$. Then
 where the determinants are those of the operators on the spaces of morphisms from $R$. For simple
 objects this is the formula of Anderson, Moore, and Vafa
 [EGNO; Theorem 8.18.1](@cite).
-
-```result
-source: EGNO
-item: Theorem 8.18.1
-status: formalized
-
-The formula of Anderson, Moore and Vafa.
-```
 
 ```lean-decl
 TensorCategory.anderson_moore_vafa

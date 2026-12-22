@@ -35,6 +35,52 @@ $f\colon X\to Y$, universal with this property. If $\mathcal D$ is pivotal and h
 dimension is $\dim(\mathcal D)=\dim(C)$ [bruguieres2013center; Section 3D](@cite),
 [maurer2024computing; (2.3)](@cite).
 
+```result
+source: bruguieres2013center
+item: Sections 3C and 3D
+status: formalized
+lean: TensorCategory.dualTensor
+lean: TensorCategory.coendDim
+lean: TensorCategory.coendDim_eq
+
+The coend of a rigid category and the dimension of a pivotal category with a coend.
+```
+
+```result
+source: maurer2024computing
+item: Sections 2.2 and 2.3
+status: formalized
+lean: TensorCategory.Weak.isColimitCowedge
+lean: TensorCategory.Weak.hasCoend
+lean: TensorCategory.Split.isColimitCowedge
+lean: TensorCategory.Split.coendDim_eq_globalDim
+
+The coend of a fusion category and of a weak fusion category, and the dimension defined by the
+coend.
+```
+
+```result
+source: bruguieres2013center
+item: Theorem 2.1
+sort: 2.1.2
+status: formalized with changes
+lean: TensorCategory.coendDim_center
+
+$\dim(\mathcal Z(\mathcal C))=\dim(\mathcal C)^2$. Formalized for spherical $\mathcal C$ over a perfect
+field instead of pivotal $\mathcal C$ over a commutative ring.
+```
+
+```result
+source: maurer2024computing
+item: Theorem 2.1
+sort: 2.1.3
+status: formalized with changes
+lean: TensorCategory.coendDim_center
+
+$\dim(\mathcal Z(\mathcal C))=\dim(\mathcal C)^2$. Formalized for spherical $\mathcal C$ over a perfect
+field.
+```
+
 **Theorem.** Let $\mathcal D$ be a semisimple rigid category with finitely many simple objects
 $X_i$ and finite-dimensional morphism spaces, for instance a weak fusion category.
 1. $\bigoplus_iX_i^*\otimes_{\operatorname{End}(X_i)}X_i$ is a coend of $\mathcal D$. Here
@@ -48,63 +94,17 @@ $X_i$ and finite-dimensional morphism spaces, for instance a weak fusion categor
 3. Let $\mathcal C$ be a spherical fusion category over a perfect field with $\dim(\mathcal C)\neq0$.
    Then $\dim(\mathcal Z(\mathcal C))=\dim(\mathcal C)^2$ [bruguieres2013center; Theorem 2.1](@cite).
 
-```result
-source: bruguieres2013center
-item: Sections 3C and 3D
-status: formalized
-
-The coend of a rigid category and the dimension of a pivotal category with a coend.
-```
-
 ```lean-decl
 TensorCategory.dualTensor
 TensorCategory.coendDim
 TensorCategory.coendDim_eq
-```
-
-```result
-source: maurer2024computing
-item: Sections 2.2 and 2.3
-status: formalized
-
-The coend of a fusion category and of a weak fusion category, and the dimension defined by the
-coend.
-```
-
-```lean-decl
 TensorCategory.Weak.isColimitCowedge
 TensorCategory.Weak.hasCoend
 TensorCategory.Split.isColimitCowedge
 TensorCategory.Split.coendDim_eq_globalDim
-```
-
-```lean-decl
 TensorCategory.ScalarExt.isColimitCowedgeK
 TensorCategory.ScalarExt.coendDim_scalarExt
 TensorCategory.globalDim_eq_of_equivalence
-```
-
-```result
-source: bruguieres2013center
-item: Theorem 2.1
-sort: 2.1.2
-status: formalized with changes
-
-$\dim(\mathcal Z(\mathcal C))=\dim(\mathcal C)^2$. Formalized for spherical $\mathcal C$ over a perfect
-field instead of pivotal $\mathcal C$ over a commutative ring.
-```
-
-```result
-source: maurer2024computing
-item: Theorem 2.1
-sort: 2.1.3
-status: formalized with changes
-
-$\dim(\mathcal Z(\mathcal C))=\dim(\mathcal C)^2$. Formalized for spherical $\mathcal C$ over a perfect
-field.
-```
-
-```lean-decl
 TensorCategory.coendDim_center
 ```
 

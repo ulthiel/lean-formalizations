@@ -2,18 +2,19 @@
 
 Let $k$ be a field and let $\mathcal C$ be a $k$-linear abelian category.
 
-## Semisimple and split categories
-
-The category $\mathcal C$ is *semisimple* if every object is a finite direct sum of
-simple objects [EGNO; Definition 1.5.1](@cite).
-
 ```result
 source: EGNO
 item: Definition 1.5.1
 status: formalized
+lean: TensorCategory.IsSemisimple
 
 Semisimple categories.
 ```
+
+## Semisimple and split categories
+
+The category $\mathcal C$ is *semisimple* if every object is a finite direct sum of
+simple objects [EGNO; Definition 1.5.1](@cite).
 
 ```lean-decl
 TensorCategory.IsSemisimple
@@ -43,6 +44,26 @@ TensorCategory.IsSplit
 TensorCategory.IsScalar.simple
 ```
 
+```result
+source: EGNO
+item: Section 4.16
+status: formalized
+lean: TensorCategory.IsWeakMultifusion
+lean: TensorCategory.IsWeakFusion
+
+Fusion categories over an arbitrary field; these are our weak fusion categories.
+```
+
+```result
+source: maurer2024computing
+item: Section 2.1
+status: formalized with correction
+lean: TensorCategory.IsMultifusion
+lean: TensorCategory.IsFusion
+
+Split categories and (weak) fusion categories.
+```
+
 ## Definitions
 
 Now, suppose that $\mathcal C$ is in addition a rigid monoidal category and that the
@@ -61,42 +82,24 @@ weak refers to splitness: the
 Grothendieck ring of a weak fusion category is a weak fusion ring, see
 [EGNO; Section 3.8](@citet).
 
-```result
-source: EGNO
-item: Section 4.16
-status: formalized
-
-Fusion categories over an arbitrary field; these are our weak fusion categories.
-```
-
 ```lean-decl
 TensorCategory.IsWeakMultifusion
 TensorCategory.IsWeakFusion
-```
-
-```result
-source: maurer2024computing
-item: Section 2.1
-status: formalized with correction
-
-Split categories and (weak) fusion categories.
-```
-
-```lean-decl
 TensorCategory.IsMultifusion
 TensorCategory.IsFusion
 ```
-
-**Example.** The category of finite-dimensional vector spaces over $k$ is a fusion
-category [EGNO; Example 4.1.2](@cite).
 
 ```result
 source: EGNO
 item: Example 4.1.2
 status: formalized
+lean: TensorCategory.Vec.isFusion
 
 Finite-dimensional vector spaces form a fusion category.
 ```
+
+**Example.** The category of finite-dimensional vector spaces over $k$ is a fusion
+category [EGNO; Example 4.1.2](@cite).
 
 ```lean-decl
 TensorCategory.Vec.isFusion
@@ -109,16 +112,17 @@ multitensor category, and a fusion category as a multifusion category with
 $\operatorname{End}(\mathbf 1)\cong k$. They assume that $k$ is algebraically closed. In
 this case the definitions agree with ours by the following two theorems.
 
-**Theorem.** If $k$ is algebraically closed, then $\mathcal C$ is weak fusion if and
-only if it is fusion.
-
 ```result
 source: EGNO
 item: Definition 4.1.1
 status: formalized
+lean: TensorCategory.isWeakFusion_iff_isFusion
 
 Multifusion and fusion categories; over an algebraically closed field they agree with ours.
 ```
+
+**Theorem.** If $k$ is algebraically closed, then $\mathcal C$ is weak fusion if and
+only if it is fusion.
 
 ```lean-decl
 TensorCategory.isWeakFusion_iff_isFusion

@@ -4,15 +4,13 @@ We use the notions of [Modular categories](Modular.md).
 
 ## The center of a spherical fusion category
 
-**Theorem.** Let $\mathcal C$ be a spherical fusion category over a perfect field $k$ with
-$\dim(\mathcal C)\neq0$. Then $\mathcal Z(\mathcal C)$ is weak modular. If
-$\mathcal Z(\mathcal C)$ is split, it is modular, and $\mathcal Z(\mathcal C)\boxtimes K$ is modular
-for every algebraically closed field $K\supseteq k$.
-
 ```result
 source: mueger2003subfactors2
 item: Theorem 1.2
 status: formalized
+lean: TensorCategory.Center.isWeakModular_center
+lean: TensorCategory.Center.isModular_center
+lean: TensorCategory.Center.isModular_scalarExt_center
 
 The center of a spherical fusion category with $\dim(\mathcal C)\neq0$ over an algebraically closed
 field is modular.
@@ -23,6 +21,9 @@ source: bruguieres2013center
 item: Theorem 2.1
 sort: 2.1.3
 status: formalized with changes
+lean: TensorCategory.Center.isWeakModular_center
+lean: TensorCategory.Center.isModular_center
+lean: TensorCategory.Center.isModular_scalarExt_center
 
 $\mathcal Z(\mathcal C)$ is modular. Formalized for spherical $\mathcal C$ over a perfect field instead
 of pivotal $\mathcal C$ over a commutative ring: $\mathcal Z(\mathcal C)$ is weak modular, and
@@ -34,10 +35,18 @@ source: maurer2024computing
 item: Theorem 2.1
 sort: 2.1.4
 status: formalized with correction
+lean: TensorCategory.Center.isWeakModular_center
+lean: TensorCategory.Center.isModular_center
+lean: TensorCategory.Center.isModular_scalarExt_center
 
 If $\mathcal Z(\mathcal C)$ splits, it is modular. Corrected: this needs $\mathcal C$ spherical;
 formalized over a perfect field, together with weak modularity in general.
 ```
+
+**Theorem.** Let $\mathcal C$ be a spherical fusion category over a perfect field $k$ with
+$\dim(\mathcal C)\neq0$. Then $\mathcal Z(\mathcal C)$ is weak modular. If
+$\mathcal Z(\mathcal C)$ is split, it is modular, and $\mathcal Z(\mathcal C)\boxtimes K$ is modular
+for every algebraically closed field $K\supseteq k$.
 
 ```lean-decl
 TensorCategory.Center.isWeakModular_center
@@ -123,30 +132,29 @@ Let $\mathcal C$ be a braided pivotal fusion category. Two objects $X$ and $Y$ *
 other if $c_{Y,X}\circ c_{X,Y}=\operatorname{id}_{X\otimes Y}$ [EGNO; Definition 8.20.1](@cite). An
 object is *transparent* if it centralizes every object.
 
-**Theorem.** If the trace pairing of $\mathcal C$ is nondegenerate, every transparent simple object
-is isomorphic to $\mathbf 1$.
-
 ```result
 source: EGNO
 item: Definition 8.20.1
 status: formalized
+lean: TensorCategory.IsTransparent
 
 Objects that centralize each other; transparent objects centralize every object.
-```
-
-```lean-decl
-TensorCategory.IsTransparent
 ```
 
 ```result
 source: EGNO
 item: Theorem 8.20.7
 status: formalized with changes
+lean: TensorCategory.iso_unit_of_isTransparent
 
 A nondegenerate braided fusion category has no transparent simple objects other than $\mathbf 1$.
 ```
 
+**Theorem.** If the trace pairing of $\mathcal C$ is nondegenerate, every transparent simple object
+is isomorphic to $\mathbf 1$.
+
 ```lean-decl
+TensorCategory.IsTransparent
 TensorCategory.iso_unit_of_isTransparent
 ```
 
@@ -164,6 +172,19 @@ $\mathcal C\to\mathcal Z(\mathcal C)$, and $X\mapsto(X,c_{-,X}^{-1})$ is a braid
 $\mathcal C^{\mathrm{rev}}\to\mathcal Z(\mathcal C)$. After inverting half-braidings these are the
 two functors of [EGNO; Proposition 8.6.1](@cite).
 
+```result
+source: EGNO
+item: Proposition 8.20.12
+status: formalized with changes
+lean: TensorCategory.ModularCenter.obj
+lean: TensorCategory.ModularCenter.center_simples
+lean: TensorCategory.ModularCenter.center_simples_of_isModular
+lean: TensorCategory.ModularCenter.center_simples_of_charZero
+
+The functor $\mathcal C\boxtimes\mathcal C^{\mathrm{rev}}\to\mathcal Z(\mathcal C)$ of a nondegenerate
+category is bijective on simple objects.
+```
+
 **Theorem.** Let $\mathcal C$ be a braided pivotal fusion category with simple objects $X_i$,
 nondegenerate trace pairing and $\dim(\mathcal C)\neq0$. Then the central objects
 ```math
@@ -172,15 +193,6 @@ nondegenerate trace pairing and $\dim(\mathcal C)\neq0$. Then the central object
 are simple and pairwise non-isomorphic, and every simple object of $\mathcal Z(\mathcal C)$ is
 isomorphic to one of them. This holds in particular for a modular category with
 $\dim(\mathcal C)\neq0$, and in characteristic zero for every modular category.
-
-```result
-source: EGNO
-item: Proposition 8.20.12
-status: formalized with changes
-
-The functor $\mathcal C\boxtimes\mathcal C^{\mathrm{rev}}\to\mathcal Z(\mathcal C)$ of a nondegenerate
-category is bijective on simple objects.
-```
 
 ```lean-decl
 TensorCategory.ModularCenter.obj
