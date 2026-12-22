@@ -222,11 +222,13 @@ TensorCategory.BraidingUniversality.branchProj
 
 ```result
 source: thiel2026braiding
-item: Lemma 2.6
-sort: 2.6
+item: Lemma 2.6 (1)
+sort: 2.6.1
 status: formalized
 
-The hypotheses of Theorem 1.2 can be checked in a braided category equivalent to a unitary one.
+A braided equivalence induces isomorphisms of the representations $V_X(T,n)$ of $B_n$, compatible
+with the branching, and these representations, their endomorphism spaces and their
+$\mathfrak{sl}$ are semisimple.
 ```
 
 ```lean-decl
@@ -235,7 +237,23 @@ TensorCategory.BraidingUniversality.homTransport_branch
 TensorCategory.BraidingUniversality.exists_braid_invariant_compl
 TensorCategory.BraidingUniversality.exists_conj_invariant_compl
 TensorCategory.BraidingUniversality.exists_conj_invariant_compl_sl
+```
+
+```result
+source: thiel2026braiding
+item: Lemma 2.6 (2)
+sort: 2.6.2
+status: formalized
+
+Conditions (1'), (2') and (3') in a braided category equivalent to a unitary one imply the
+hypotheses of Theorem 1.2.
+```
+
+```lean-decl
 TensorCategory.BraidingUniversality.hypotheses_of_equivalence
+```
+
+```lean-decl
 TensorCategory.BraidingUniversality.sUnitary_subset_braidClosure_of_equivalence
 TensorCategory.BraidingUniversality.connectedComponentIn_braidClosure_eq_of_equivalence
 ```
