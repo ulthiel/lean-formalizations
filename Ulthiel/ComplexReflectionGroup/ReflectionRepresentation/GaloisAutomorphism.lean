@@ -34,6 +34,10 @@ representation with character `σ ∘ χ`, so it is equivalent to `ρ`, that is,
 for an automorphism `φ` of `G` (`ComplexReflectionGroup.exists_mulEquiv_trace_eq`). The
 argument is our own.
 
+The same uniqueness result shows that the characters of the irreducible reflection
+representations of `G` form a single orbit under `Aut(G)`
+(`ComplexReflectionGroup.isIrreducibleReflectionCharacter_iff`).
+
 ## References
 
 * [MM10] I. Marin, J. Michel, *Automorphisms of complex reflection groups*, Represent. Theory 14
@@ -319,5 +323,67 @@ noncomputable def galoisAutQuotientEquiv [Finite G] [FiniteDimensional ℂ V] [N
   QuotientGroup.quotientKerEquivOfSurjective _ (galoisAutHom_surjective hρ hirr)
 
 end Galois
+
+section Characters
+
+variable {G : Type*} [Group G] {V : Type*} [AddCommGroup V] [Module ℂ V]
+
+theorem isReflectionRepresentation_comp {ρ : Representation ℂ G V}
+    (hρ : IsReflectionRepresentation ρ) (φ : G ≃* G) :
+    IsReflectionRepresentation (ρ.comp φ.toMonoidHom) where
+  injective := hρ.injective.comp φ.injective
+  closure_eq_top := by
+    have : {g | IsReflection ((ρ.comp φ.toMonoidHom) g)} =
+        (φ.symm : G →* G) '' {g | IsReflection (ρ g)} := by
+      ext g
+      constructor
+      · intro h; exact ⟨φ g, h, by simp⟩
+      · rintro ⟨x, hx, rfl⟩; simpa using hx
+    rw [this, ← MonoidHom.map_closure, hρ.closure_eq_top,
+      Subgroup.map_top_of_surjective _ φ.symm.surjective]
+
+theorem isIrreducible_comp {ρ : Representation ℂ G V} (hirr : IsIrreducible (Set.range ρ))
+    (φ : G ≃* G) : IsIrreducible (Set.range (ρ.comp φ.toMonoidHom)) := by
+  rwa [MonoidHom.coe_comp, (show Function.Surjective φ.toMonoidHom from φ.surjective).range_comp]
+
+variable (G) in
+/-- A function `G → ℂ` is an *irreducible reflection character* if it is the character of an
+irreducible reflection representation of `G` on a nonzero space. -/
+def IsIrreducibleReflectionCharacter (χ : G → ℂ) : Prop :=
+  ∃ (n : ℕ) (ρ : Representation ℂ G (Fin n → ℂ)), 0 < n ∧ IsReflectionRepresentation ρ ∧
+    IsIrreducible (Set.range ρ) ∧ ∀ g, χ g = LinearMap.trace ℂ _ (ρ g)
+
+theorem isIrreducibleReflectionCharacter_trace [FiniteDimensional ℂ V] [Nontrivial V]
+    {ρ : Representation ℂ G V} (hρ : IsReflectionRepresentation ρ)
+    (hirr : IsIrreducible (Set.range ρ)) :
+    IsIrreducibleReflectionCharacter G fun g => LinearMap.trace ℂ V (ρ g) := by
+  let e : V ≃ₗ[ℂ] (Fin (finrank ℂ V) → ℂ) := (Module.finBasis ℂ V).equivFun
+  refine ⟨_, twistRep e ρ, Module.finrank_pos, isReflectionRepresentation_twistRep hρ,
+    isIrreducible_twistRep hirr, fun g => ?_⟩
+  have : twistRep e ρ g = e.conj (ρ g) := by ext; simp [LinearEquiv.conj_apply]
+  rw [this, LinearMap.trace_conj']
+
+/-- **The irreducible reflection characters of a finite group form one orbit under `Aut(G)`.**
+-/
+theorem isIrreducibleReflectionCharacter_iff [Finite G] {χ₀ χ : G → ℂ}
+    (h₀ : IsIrreducibleReflectionCharacter G χ₀) :
+    IsIrreducibleReflectionCharacter G χ ↔ ∃ φ : G ≃* G, ∀ g, χ g = χ₀ (φ g) := by
+  obtain ⟨n, ρ₀, hn, hρ₀, hirr₀, hχ₀⟩ := h₀
+  have : Nonempty (Fin n) := ⟨⟨0, hn⟩⟩
+  constructor
+  · rintro ⟨m, ρ, hm, hρ, hirr, hχ⟩
+    have : Nonempty (Fin m) := ⟨⟨0, hm⟩⟩
+    obtain ⟨f, φ, hf⟩ := exists_linearEquiv_mulEquiv_of_isReflectionRepresentation hρ hρ₀ hirr hirr₀
+    refine ⟨φ, fun g => ?_⟩
+    have h : ρ₀ (φ g) = f.conj (ρ g) := LinearMap.ext fun x => by
+      have := hf g (f.symm x)
+      simp only [LinearEquiv.apply_symm_apply] at this
+      simp [LinearEquiv.conj_apply, ← this]
+    rw [hχ, hχ₀, h, LinearMap.trace_conj']
+  · rintro ⟨φ, hφ⟩
+    exact ⟨n, ρ₀.comp φ.toMonoidHom, hn, isReflectionRepresentation_comp hρ₀ φ,
+      isIrreducible_comp hirr₀ φ, fun g => by rw [hφ, hχ₀]; rfl⟩
+
+end Characters
 
 end ComplexReflectionGroup

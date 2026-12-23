@@ -141,12 +141,17 @@ the same dimension. Averaging an inner product over $G$ makes both representatio
 [thiel2023complex; Lemma 2.2](@cite). Their images are then irreducible unitary reflection
 groups isomorphic to $G$, so they have the same type and are conjugate.
 
+In terms of characters: the characters of the irreducible reflection representations of $G$
+form a single orbit under $\mathrm{Aut}(G)$, acting by $\chi\mapsto\chi\circ\varphi$.
+
 ```lean-decl
 ComplexReflectionGroup.IsReflectionRepresentation
 ComplexReflectionGroup.AreEquivalent
 ComplexReflectionGroup.exists_linearEquiv_inner_eq
 ComplexReflectionGroup.exists_linearEquiv_mulEquiv_of_isReflectionRepresentation
 ComplexReflectionGroup.areEquivalent_of_isReflectionRepresentation
+ComplexReflectionGroup.IsIrreducibleReflectionCharacter
+ComplexReflectionGroup.isIrreducibleReflectionCharacter_iff
 ```
 
 ```result
