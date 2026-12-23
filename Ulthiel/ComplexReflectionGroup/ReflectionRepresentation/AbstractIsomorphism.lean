@@ -15,10 +15,11 @@ public import Ulthiel.ComplexReflectionGroup.Classification.ShephardTodd
 Two irreducible finite unitary reflection groups of the same type are conjugate, hence
 isomorphic. We prove a part of the converse: if two irreducible finite unitary reflection groups,
 possibly in different spaces, are isomorphic as abstract groups and one of them is cyclic or
-imprimitive, then they have the same type (`ComplexReflectionGroup.stClass_eq_of_mulEquiv`). In
-particular, two such groups in the same space are isomorphic if and only if they are conjugate
-(`ComplexReflectionGroup.nonempty_mulEquiv_iff_conj`). The full statement, for all types, is
-[Thi14, Theorem 15.54].
+imprimitive, then they have the same type
+(`ComplexReflectionGroup.stClass_eq_of_mulEquiv_of_isCyclicOrMonomial`). In particular, two such
+groups in the same space are isomorphic if and only if they are conjugate
+(`ComplexReflectionGroup.nonempty_mulEquiv_iff_conj_of_isCyclicOrMonomial`). The full statement,
+for all types, is [Thi14, Theorem 15.54] (`ComplexReflectionGroup.stClass_eq_of_mulEquiv`).
 
 The proof compares abelian normal subgroups.
 
@@ -155,7 +156,8 @@ theorem params_eq_of_mulEquiv (b : OrthonormalBasis ι ℂ V) (b' : OrthonormalB
   have hnn : Fintype.card ι = Fintype.card κ := (Nat.factorial_inj (by omega)).mp hfact
   refine ⟨rfl, ?_, hnn⟩
   rw [hnn] at hA
-  have hdvd : ∀ {q}, q ∣ m → q ∣ m ^ Fintype.card κ := fun hq => hq.trans (dvd_pow_self m (by omega))
+  have hdvd : ∀ {q}, q ∣ m → q ∣ m ^ Fintype.card κ := fun hq =>
+    hq.trans (dvd_pow_self m (by omega))
   rw [← Nat.div_div_self (hdvd hpm) (pow_pos (by omega) _).ne', hA,
     Nat.div_div_self (hdvd hpm') (pow_pos (by omega) _).ne']
 
@@ -282,8 +284,9 @@ types). Let `G` and `H` be irreducible finite unitary reflection groups of class
 of the Shephard–Todd list, in possibly different spaces. If `G` and `H` are isomorphic as
 abstract groups and one of `c`, `c'` is the class of a cyclic group or of a group `G(m, p, n)`,
 then `c = c'`. This is the part of [Thi14, Theorem 15.54] for these classes. -/
-theorem stClass_eq_of_mulEquiv {G : Subgroup (V ≃ₗᵢ[ℂ] V)} {H : Subgroup (W ≃ₗᵢ[ℂ] W)}
-    {c c' : STClass} (hc : c.Valid) (hc' : c'.Valid) (hG : IsOfClass G c) (hH : IsOfClass H c')
+theorem stClass_eq_of_mulEquiv_of_isCyclicOrMonomial {G : Subgroup (V ≃ₗᵢ[ℂ] V)}
+    {H : Subgroup (W ≃ₗᵢ[ℂ] W)} {c c' : STClass} (hc : c.Valid) (hc' : c'.Valid)
+    (hG : IsOfClass G c) (hH : IsOfClass H c')
     (e : G ≃* H) (himp : c.IsCyclicOrMonomial ∨ c'.IsCyclicOrMonomial) : c = c' := by
   rcases himp with h | h
   · exact stClass_eq_of_mulEquiv_aux hc hc' hG hH e h
@@ -292,8 +295,9 @@ theorem stClass_eq_of_mulEquiv {G : Subgroup (V ≃ₗᵢ[ℂ] V)} {H : Subgroup
 /-- **Isomorphism and conjugacy.** Let `G` be a group of a cyclic or imprimitive class of the
 Shephard–Todd list and `H` an irreducible finite unitary reflection group in the same space. Then
 `G` and `H` are isomorphic as abstract groups if and only if they are conjugate. -/
-theorem nonempty_mulEquiv_iff_conj {G H : Subgroup (V ≃ₗᵢ[ℂ] V)} {c : STClass} (hc : c.Valid)
-    (hG : IsOfClass G c) (himp : c.IsCyclicOrMonomial) (hH : IsUnitaryReflectionGroup H)
+theorem nonempty_mulEquiv_iff_conj_of_isCyclicOrMonomial {G H : Subgroup (V ≃ₗᵢ[ℂ] V)}
+    {c : STClass} (hc : c.Valid) (hG : IsOfClass G c) (himp : c.IsCyclicOrMonomial)
+    (hH : IsUnitaryReflectionGroup H)
     (hHirr : IsIrreducible (UnitaryGroup.linMaps (H : Set (V ≃ₗᵢ[ℂ] V)))) :
     Nonempty (G ≃* H) ↔ ∃ u : V ≃ₗᵢ[ℂ] V, G.map (MulAut.conj u).toMonoidHom = H := by
   constructor
@@ -307,7 +311,7 @@ theorem nonempty_mulEquiv_iff_conj {G H : Subgroup (V ≃ₗᵢ[ℂ] V)} {c : ST
       | prim t => exact (himp : False).elim
     obtain ⟨c', ⟨hc', hHc'⟩, -⟩ := existsUnique_stClass hH hHirr hV
     exact (conj_iff_stClass_eq hc hc' hG hHc').mpr
-      (stClass_eq_of_mulEquiv hc hc' hG hHc' e (Or.inl himp))
+      (stClass_eq_of_mulEquiv_of_isCyclicOrMonomial hc hc' hG hHc' e (Or.inl himp))
   · rintro ⟨u, rfl⟩
     exact ⟨G.equivMapOfInjective _ (MulAut.conj u).injective⟩
 
