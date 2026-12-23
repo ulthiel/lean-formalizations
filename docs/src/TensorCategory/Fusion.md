@@ -1,6 +1,20 @@
 # Fusion categories
 
+Fusion categories are usually defined over an algebraically closed field. Over an arbitrary field
+one has to decide whether the endomorphism ring of a simple object must be the ground field. We
+keep both variants: fusion categories require it for every simple object, weak fusion categories
+only for the unit object.
+
 Let $k$ be a field and let $\mathcal C$ be a $k$-linear abelian category.
+
+```result
+source: EGNO
+item: Definition 1.5.1
+status: formalized
+lean: TensorCategory.IsSemisimple
+
+Semisimple categories.
+```
 
 ## Semisimple and split categories
 
@@ -9,14 +23,6 @@ simple objects [EGNO; Definition 1.5.1](@cite).
 
 ```lean-decl
 TensorCategory.IsSemisimple
-```
-
-```result
-source: EGNO
-item: Definition 1.5.1
-status: formalized
-
-Semisimple categories.
 ```
 
 We will also need that there are only finitely many simple objects up to isomorphism.
@@ -30,7 +36,7 @@ An object $X$ is *scalar* if the canonical map
 k\longrightarrow\operatorname{End}(X),\qquad a\longmapsto a\cdot\operatorname{id}_X,
 ```
 is bijective. The category is *split* if all simple objects are scalar
-[maurer2024computing; Section 2.1](@cite).
+[EGNO; Section 4.16](@cite), [maurer2024computing; Section 2.1](@cite).
 
 ```lean-decl
 TensorCategory.IsScalar
@@ -41,6 +47,26 @@ TensorCategory.IsSplit
 
 ```lean-decl
 TensorCategory.IsScalar.simple
+```
+
+```result
+source: EGNO
+item: Section 4.16
+status: formalized
+lean: TensorCategory.IsWeakMultifusion
+lean: TensorCategory.IsWeakFusion
+
+Fusion categories over an arbitrary field; these are our weak fusion categories.
+```
+
+```result
+source: maurer2024computing
+item: Section 2.1
+status: formalized with correction
+lean: TensorCategory.IsMultifusion
+lean: TensorCategory.IsFusion
+
+Split categories and (weak) fusion categories.
 ```
 
 ## Definitions
@@ -69,19 +95,12 @@ TensorCategory.IsFusion
 ```
 
 ```result
-source: maurer2024computing
-item: Section 2.1
-status: formalized with correction
-
-Split categories and (weak) fusion categories.
-```
-
-```result
 source: EGNO
-item: Section 4.16
+item: Example 4.1.2
 status: formalized
+lean: TensorCategory.Vec.isFusion
 
-Fusion categories over an arbitrary field; these are our weak fusion categories.
+Finite-dimensional vector spaces form a fusion category.
 ```
 
 **Example.** The category of finite-dimensional vector spaces over $k$ is a fusion
@@ -91,20 +110,21 @@ category [EGNO; Example 4.1.2](@cite).
 TensorCategory.Vec.isFusion
 ```
 
-```result
-source: EGNO
-item: Example 4.1.2
-status: formalized
-
-Finite-dimensional vector spaces form a fusion category.
-```
-
 ## Comparison with the literature
 
 [EGNO; Definition 4.1.1](@citet) define a multifusion category as a finite semisimple
 multitensor category, and a fusion category as a multifusion category with
 $\operatorname{End}(\mathbf 1)\cong k$. They assume that $k$ is algebraically closed. In
 this case the definitions agree with ours by the following two theorems.
+
+```result
+source: EGNO
+item: Definition 4.1.1
+status: formalized
+lean: TensorCategory.isWeakFusion_iff_isFusion
+
+Multifusion and fusion categories; over an algebraically closed field they agree with ours.
+```
 
 **Theorem.** If $k$ is algebraically closed, then $\mathcal C$ is weak fusion if and
 only if it is fusion.
@@ -118,14 +138,6 @@ $\mathbf 1$ is scalar.
 
 ```lean-decl
 TensorCategory.isFusion_iff
-```
-
-```result
-source: EGNO
-item: Definition 4.1.1
-status: formalized
-
-Multifusion and fusion categories; over an algebraically closed field they agree with ours.
 ```
 
 Over an arbitrary field, there are the following differences.
@@ -151,8 +163,8 @@ source: maurer2024computing
 item: Section 2.1
 status: formalized
 
-The definition of a weak fusion category requires that $\mathbf 1$ is simple. Section 5.3 uses
-$\operatorname{End}(\mathbf 1)=k$ for weak fusion categories in (5.3), and Section 5.1 needs it: for
+The definition of a weak fusion category only requires that $\mathbf 1$ is simple. But (5.3) uses
+$\operatorname{End}(\mathbf 1)=k$ for weak fusion categories, and Section 5.1 needs it: for
 $\mathcal C=\operatorname{Vec}_{\mathbb Q(i)}$ over $\mathbb Q$ the unit is simple with
 $\operatorname{End}(\mathbf 1)=\mathbb Q(i)$, and $\mathcal C\boxtimes\mathbb Q(i)$ has a unit with
 two simple summands, since $\mathbb Q(i)\otimes_{\mathbb Q}\mathbb Q(i)\cong\mathbb Q(i)^2$. The

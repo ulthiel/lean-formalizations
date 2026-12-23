@@ -24,6 +24,8 @@ ComplexReflectionGroup.nonempty_mulEquiv_iff_conj
 source: thiel2014restricted
 item: Theorem 15.54
 status: formalized with changes
+lean: ComplexReflectionGroup.stClass_eq_of_mulEquiv
+lean: ComplexReflectionGroup.nonempty_mulEquiv_iff_conj
 
 Isomorphic irreducible reflection groups are of the same type. Formalized for unitary groups
 over $\mathbb C$; the source states it over fields of characteristic zero.
@@ -82,6 +84,7 @@ ComplexReflectionGroup.monomial_params_eq_of_mulEquiv
 source: thiel2014restricted
 item: Lemma 15.28
 status: formalized with changes
+lean: ComplexReflectionGroup.monomial_params_eq_of_mulEquiv
 
 The groups $G(m,p,n)$ with parameters of the Shephard–Todd list are pairwise non-isomorphic as
 abstract groups. The source deduces this from [geck2006reflection; §1.13](@cite), where it is
@@ -158,6 +161,8 @@ ComplexReflectionGroup.isIrreducibleReflectionCharacter_iff
 source: thiel2023complex
 item: Corollary 2.56
 status: formalized
+lean: ComplexReflectionGroup.exists_linearEquiv_mulEquiv_of_isReflectionRepresentation
+lean: ComplexReflectionGroup.areEquivalent_of_isReflectionRepresentation
 
 Two irreducible reflection representations of a finite group are equivalent.
 ```
@@ -192,6 +197,8 @@ ComplexReflectionGroup.galoisAutQuotientEquiv
 source: marin2010automorphisms
 item: Theorem 1.3
 status: formalized with changes
+lean: ComplexReflectionGroup.exists_mulEquiv_charValue
+lean: ComplexReflectionGroup.galoisAutQuotientEquiv
 
 Every element of the Galois group of the character field is induced by an automorphism of
 the group, and the Galois automorphisms modulo the character-preserving ones form a group

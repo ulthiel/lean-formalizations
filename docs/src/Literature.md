@@ -1,8 +1,8 @@
 # Literature
 
 For each source of which results are formalized or corrected here, a page lists these results
-with their status and the corrections to the source. Each entry links to the section of this
-manual that states the result, sketches the proof and lists the Lean declarations. A result is
+with their status and their Lean declarations, and the corrections to the source. Each result
+links to the place in this manual that states it. A result is
 
 * *formalized* if Lean checks the statement of the source, possibly in greater generality;
 * *formalized with correction* if the statement of the source is not correct as stated and Lean

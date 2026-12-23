@@ -66,10 +66,10 @@ makedocs(
                 "Modularity of centers" => "TensorCategory/ModularCenter.md",
             ],
             "Scalar extension" => "TensorCategory/ScalarExtension.md",
+            "Braiding universality" => "TensorCategory/BraidingUniversality.md",
             "Skeletal data" => [
                 "Skeletal data" => "TensorCategory/Skeletal.md",
                 "Rigidity, pivotal structures and braidings" => "TensorCategory/SkeletalStructures.md",
-                "Checking skeletal data" => "TensorCategory/SkeletalCheck.md",
             ],
         ],
         "Reflection groups" => [
@@ -77,10 +77,14 @@ makedocs(
                 "The Shephard–Todd classification" => "ShephardTodd.md",
                 "Reflection representations" => "ReflectionRepresentations.md",
             ],
-            "The Cohen classification" => "CohenClassification.md",
+            "The Cohen classification" => [
+                "The Cohen classification" => "CohenClassification.md",
+                "Imprimitive groups" => "CohenImprimitive.md",
+                "Primitive groups" => "CohenPrimitive.md",
+            ],
         ],
-        "Books" => "Books.md",
         "Literature" => ["Overview" => "Literature.md", literature...],
+        "Books" => "Books.md",
         "References" => "References.md",
     ],
 )
@@ -90,4 +94,16 @@ books = joinpath(@__DIR__, "books-pdf")
 isdir(books) && cp(books, joinpath(@__DIR__, "build", "books"))
 
 # Versioned manual on the branch gh-pages: dev from master, stable from the latest release tag.
-"local" in ARGS || deploydocs(repo = "github.com/ulthiel/lean-formalizations.git", devbranch = "master")
+# The runs for master and for a release tag start together, and the push of the later one is
+# rejected; deploydocs clones gh-pages anew on each attempt, so a second attempt succeeds.
+if !("local" in ARGS)
+    for attempt in 1:3
+        try
+            deploydocs(repo = "github.com/ulthiel/lean-formalizations.git", devbranch = "master")
+            break
+        catch
+            attempt == 3 && rethrow()
+            sleep(30)
+        end
+    end
+end

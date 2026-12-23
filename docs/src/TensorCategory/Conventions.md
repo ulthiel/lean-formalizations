@@ -4,6 +4,11 @@ Our standard reference for tensor categories is [EGNO](@citet). The conventions 
 those of [TensorCategories.jl](https://github.com/TensorCategories/TensorCategories.jl).
 Differences between the two, and to Mathlib, are mentioned at each definition.
 
+EGNO mostly work over an algebraically closed field. We work over an arbitrary field $k$ and
+replace this assumption by the assumption that the category is split, see
+[Fusion categories](Fusion.md#Semisimple-and-split-categories); further assumptions on $k$, such as characteristic zero or
+perfectness, are stated where they are needed.
+
 ## Composition
 
 In Lean, the composition of $f\colon X\to Y$ and $g\colon Y\to Z$ is written

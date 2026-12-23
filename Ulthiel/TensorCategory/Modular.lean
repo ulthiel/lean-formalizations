@@ -44,7 +44,7 @@ the S-matrix is invertible (`isNondegenerate_iff_det_sMatrix_ne_zero`).
 * `TensorCategory.tracePairing`: the trace pairing.
 * `TensorCategory.IsTraceSpherical`: left and right traces agree [BV, Section 1E].
 * `TensorCategory.IsModular`: a braided spherical fusion category with invertible S-matrix
-  [EGNO, Definition 8.14.1], [MT, Section 2.4].
+  [EGNO, Definition 8.13.4], [MT, Section 2.4].
 * `TensorCategory.IsWeakModular`: a braided spherical weak fusion category with nondegenerate trace
   pairing.
 
@@ -60,7 +60,7 @@ the S-matrix is invertible (`isNondegenerate_iff_det_sMatrix_ne_zero`).
 
 ## Comparison with the literature
 
-* [EGNO, Definition 8.14.1] and [MT, Section 2.4] define a modular category as a pre-modular
+* [EGNO, Definition 8.13.4] and [MT, Section 2.4] define a modular category as a pre-modular
   category with invertible S-matrix; EGNO assume that `k` is algebraically closed of characteristic
   zero. For us a modular category is split, as fusion categories are.
 * For a weak fusion category, [MT, Section 2.4] uses the same n×n matrix `S`. It is the restriction
@@ -835,7 +835,7 @@ def sMatrix [IsFusion k C] : Matrix (SimpleClass C) (SimpleClass C) k :=
   fun i j => toScalar k (pairHom (𝟙 i.rep) (𝟙 j.rep))
 
 /-- A braided pivotal fusion category is modular if it is spherical and its S-matrix is invertible
-[EGNO, Definition 8.14.1], [MT, Section 2.4]. -/
+[EGNO, Definition 8.13.4], [MT, Section 2.4]. -/
 def IsModular [IsFusion k C] : Prop := IsSpherical C ∧ (sMatrix k C).det ≠ 0
 
 /-- A braided pivotal weak fusion category is weak modular if it is trace spherical and its trace

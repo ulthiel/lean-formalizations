@@ -1,5 +1,9 @@
 # Braid group actions
 
+A braiding lets the braid group $B_n$ act on the $n$-th tensor power of every object. In a category
+that is not strict, the action depends on how the tensor powers are bracketed. We fix the
+conventions of TensorCategories.jl and compute the action of the full twist.
+
 Let $\mathcal C$ be a braided monoidal category with braiding $c$, and let $X$ be an object of
 $\mathcal C$.
 
@@ -37,6 +41,18 @@ The associator is $a_{X,Y,Z}\colon(X\otimes Y)\otimes Z\to X\otimes(Y\otimes Z)$
 [Conventions](Conventions.md). These are the conventions of TensorCategories.jl. In Lean, $\gamma_i$
 on $P_n$ is `braidGenerator X n (i - 1)`.
 
+```result
+source: EGNO
+item: Remark 8.2.5
+status: formalized
+lean: TensorCategory.tensorPow
+lean: TensorCategory.braidGenerator
+lean: TensorCategory.braidAction
+lean: TensorCategory.braidRepresentation
+
+The action of the braid group on tensor powers, for non-strict categories with left-bracketed tensor powers.
+```
+
 **Theorem.** The crossings satisfy the relations of $B_n$. Hence there is a group morphism
 $B_n\to\operatorname{Aut}(P_n)$ with $\sigma_i\mapsto\gamma_i$.
 
@@ -54,14 +70,6 @@ TensorCategory.tensorPow
 TensorCategory.braidGenerator
 TensorCategory.braidAction
 TensorCategory.braidRepresentation
-```
-
-```result
-source: EGNO
-item: Remark 8.2.5
-status: formalized
-
-The action of the braid group on tensor powers, for non-strict categories with left-bracketed tensor powers.
 ```
 
 ## The full twist
@@ -87,8 +95,8 @@ $c_{X,P_{n-1}}\circ c_{P_{n-1},X}$, and the defining identity
 $\theta_{P_{n-1}\otimes X}=(\theta_{P_{n-1}}\otimes\theta_X)\circ c_{X,P_{n-1}}\circ c_{P_{n-1},X}$ of a
 twist [EGNO; Definition 8.10.1](@cite) completes the induction.
 
-**Corollary.** Suppose that $\theta_T=t\,\mathrm{id}_T$ and $\theta_X=x\,\mathrm{id}_X$ with a unit
-$x\in k$. Then $\Delta_n^2$ acts on $\operatorname{Hom}(T,P_n)$ by the scalar $t\,x^{-n}$.
+**Corollary.** Let $\mathcal C$ be linear over a commutative ring $k$. Suppose that
+$\theta_T=t\,\mathrm{id}_T$ and $\theta_X=x\,\mathrm{id}_X$ with a unit $x\in k$. Then $\Delta_n^2$ acts on $\operatorname{Hom}(T,P_n)$ by the scalar $t\,x^{-n}$.
 
 This applies to simple objects $T$ and $X$ if $\mathcal C$ is split.
 

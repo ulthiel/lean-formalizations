@@ -1,6 +1,21 @@
 # Duals
 
-Let $\mathcal C$ be a monoidal category.
+Duals underlie rigid, pivotal and fusion categories. This page fixes the names of left and right
+duals, which differ from Mathlib's, and shows that the duals of a simple object are simple.
+
+Let $\mathcal C$ be a monoidal category with associator $a$ and unit constraints $l$, $r$, see
+[Conventions](Conventions.md).
+
+```result
+source: EGNO
+item: Definition 2.10.1
+status: formalized
+lean: TensorCategory.leftDual
+lean: TensorCategory.ev
+lean: TensorCategory.coev
+
+Left duals.
+```
 
 ## Left duals
 
@@ -37,10 +52,13 @@ TensorCategory.ev_coev
 
 ```result
 source: EGNO
-item: Definition 2.10.1
+item: Definition 2.10.2
 status: formalized
+lean: TensorCategory.rightDual
+lean: TensorCategory.rightEv
+lean: TensorCategory.rightCoev
 
-Left duals.
+Right duals.
 ```
 
 ## Right duals
@@ -58,29 +76,22 @@ TensorCategory.rightEv
 TensorCategory.rightCoev
 ```
 
-```result
-source: EGNO
-item: Definition 2.10.2
-status: formalized
-
-Right duals.
-```
-
 The names refer to the position of the dual in the evaluation: in $X^*\otimes X\to\mathbf 1$ the
 left dual stands to the left of $X$, in $X\otimes{}^*X\to\mathbf 1$ the right dual stands to the
 right. The star is placed on the opposite side, the one facing $X$ in the evaluation.
-
-A monoidal category is *rigid* if every object has a left and a right dual
-[EGNO; Definition 2.10.11](@cite). In Lean, duals are chosen. This is no restriction,
-since duals are unique up to unique isomorphism.
 
 ```result
 source: EGNO
 item: Definition 2.10.11
 status: formalized
+lean: CategoryTheory.RigidCategory
 
 Rigid monoidal categories.
 ```
+
+A monoidal category is *rigid* if every object has a left and a right dual
+[EGNO; Definition 2.10.11](@cite). In Lean, duals are chosen. This is no restriction,
+since duals are unique up to unique isomorphism.
 
 !!! warning "Difference to Mathlib"
     Mathlib calls $X^*$ the right dual of $X$, and it calls ${}^*X$ the left dual. The
@@ -104,10 +115,3 @@ $f\colon X\to Y$ has a mate $f^*\colon Y^*\to X^*$, and $(g\circ f)^*=f^*\circ g
 $f\mapsto f^*$ is bijective. Its inverse is given by mates with respect to right duals, since $X$
 is a right dual of $X^*$. Hence, a subobject $Z\hookrightarrow X^*$ is the mate of an epimorphism
 $X\to{}^*Z$, and a subobject $Z\hookrightarrow X$ has as mate an epimorphism $X^*\to Z^*$.
-
-```lean-decl
-TensorCategory.pairingMate
-TensorCategory.pairingMate_comp
-TensorCategory.pairingMate_injective
-TensorCategory.pairingMate_surjective
-```

@@ -1,5 +1,9 @@
 # Frobenius–Perron dimension
 
+The Frobenius–Perron dimension assigns to every object of a fusion category a positive real
+number, multiplicative under the tensor product. It is defined for fusion rings and passed to
+fusion categories through the Grothendieck ring.
+
 ## Fusion rings
 
 Let $A$ be a fusion ring with basis $(b_i)_{i\in I}$, unit $b_e$ and structure constants
@@ -10,9 +14,68 @@ of $N_i$, and $\operatorname{FPdim}$ is extended to $A$ by additivity
 [EGNO; Definition 3.3.3](@cite).
 
 In Lean, $\operatorname{FPdim}$ is defined as the unique ring homomorphism $A\to\mathbb R$
-which is nonnegative on the basis. Its existence comes from the Perron vector of the matrix of
-right multiplication by $\sum_i b_i$, as in the proof of [EGNO; Proposition 3.3.6](@cite).
-That this agrees with the definition above is the following theorem.
+which is nonnegative on the basis. It exists by the Perron vector of the matrix of right
+multiplication by $\sum_i b_i$, as in the proof of [EGNO; Proposition 3.3.6](@cite). Part 2 of the
+following theorem shows that this agrees with the definition above.
+
+```result
+source: EGNO
+item: Definition 3.3.3
+status: formalized with changes
+lean: TensorCategory.MultifusionRing.fpdim
+lean: TensorCategory.MultifusionRing.exists_pos_eigenvector_leftMat
+lean: TensorCategory.MultifusionRing.norm_le_fpdim
+
+The Frobenius–Perron dimension, for fusion rings.
+```
+
+```result
+source: EGNO
+item: Proposition 3.3.6
+status: formalized with changes
+lean: TensorCategory.MultifusionRing.fpdimHom
+lean: TensorCategory.MultifusionRing.eq_fpdimHom
+
+$\operatorname{FPdim}$ is the unique ring homomorphism to $\mathbb R$ that is nonnegative on the
+basis, for fusion rings.
+```
+
+```result
+source: EGNO
+item: Proposition 3.3.4
+status: formalized with changes
+lean: TensorCategory.MultifusionRing.one_le_fpdim
+lean: TensorCategory.MultifusionRing.isIntegral_fpdim
+
+$\operatorname{FPdim}(b_i)\ge1$ is an algebraic integer, for fusion rings.
+```
+
+```result
+source: EGNO
+item: Proposition 3.3.9
+status: formalized with changes
+lean: TensorCategory.MultifusionRing.fpdim_dual
+
+$\operatorname{FPdim}(b_{i^*})=\operatorname{FPdim}(b_i)$, for fusion rings.
+```
+
+```result
+source: EGNO
+item: Proposition 3.3.11
+status: formalized with changes
+lean: TensorCategory.MultifusionRing.sum_N_fpdim
+
+The regular element is an eigenvector of left multiplication, for fusion rings.
+```
+
+```result
+source: EGNO
+item: Corollary 3.3.10
+status: formalized with changes
+lean: TensorCategory.MultifusionRing.N_self_dual_of_fpdim_eq_one
+
+If $\operatorname{FPdim}(b_i)=1$, then $b_ib_{i^*}=1$, for fusion rings.
+```
 
 **Theorem.** Let $A$ be a fusion ring.
 
@@ -43,55 +106,6 @@ TensorCategory.MultifusionRing.sum_N_fpdim
 TensorCategory.MultifusionRing.N_self_dual_of_fpdim_eq_one
 ```
 
-```result
-source: EGNO
-item: Definition 3.3.3
-status: formalized with changes
-
-The Frobenius–Perron dimension, for fusion rings.
-```
-
-```result
-source: EGNO
-item: Proposition 3.3.4
-status: formalized with changes
-
-$\operatorname{FPdim}(b_i)\ge1$ is an algebraic integer, for fusion rings.
-```
-
-```result
-source: EGNO
-item: Proposition 3.3.6
-status: formalized with changes
-
-$\operatorname{FPdim}$ is the unique ring homomorphism to $\mathbb R$ that is nonnegative on the
-basis, for fusion rings.
-```
-
-```result
-source: EGNO
-item: Proposition 3.3.9
-status: formalized with changes
-
-$\operatorname{FPdim}(b_{i^*})=\operatorname{FPdim}(b_i)$, for fusion rings.
-```
-
-```result
-source: EGNO
-item: Corollary 3.3.10
-status: formalized with changes
-
-If $\operatorname{FPdim}(b_i)=1$, then $b_ib_{i^*}=1$, for fusion rings.
-```
-
-```result
-source: EGNO
-item: Proposition 3.3.11
-status: formalized with changes
-
-The regular element is an eigenvector of left multiplication, for fusion rings.
-```
-
 !!! note "Differences to EGNO"
     EGNO define $\operatorname{FPdim}$ for transitive unital $\mathbb Z_+$-rings. We only
     consider fusion rings. EGNO prove $\operatorname{FPdim}(b_i)\ge1$ with the norm of the
@@ -101,6 +115,17 @@ The regular element is an eigenvector of left multiplication, for fusion rings.
 
 The existence of the Perron vector rests on the following special case of the
 Frobenius–Perron theorem [EGNO; Theorem 3.2.1](@cite).
+
+```result
+source: EGNO
+item: Theorem 3.2.1
+status: formalized with changes
+lean: Matrix.exists_pos_eigenvector_of_isSymm
+lean: Matrix.eq_smul_of_mulVec_eq
+lean: Matrix.eigenvalue_eq_of_nonneg
+
+The Frobenius–Perron theorem, for real symmetric matrices with strictly positive entries.
+```
 
 **Theorem.** Let $M$ be a real symmetric matrix with strictly positive entries. Then $M$ has a
 positive eigenvalue $r$ with an eigenvector $v$ with strictly positive entries. Every real
@@ -113,17 +138,9 @@ Matrix.eq_smul_of_mulVec_eq
 Matrix.eigenvalue_eq_of_nonneg
 ```
 
-```result
-source: EGNO
-item: Theorem 3.2.1
-status: formalized with changes
-
-The Frobenius–Perron theorem, for real symmetric matrices with strictly positive entries.
-```
-
-For a fusion ring, the matrix of right multiplication by $\sum_i b_i$ is symmetric. So this case
+For a fusion ring, the matrix of right multiplication by $\sum_i b_i$ is symmetric, so this case
 suffices. EGNO prove existence with the Brouwer fixed point theorem. For symmetric $M$, a maximum
-$x$ of $\langle Mx,x\rangle$ on the unit sphere is an eigenvector. Since $M$ has nonnegative
+$x$ of $\langle Mx,x\rangle$ on the unit sphere is an eigenvector, and since $M$ has nonnegative
 entries, the vector $|x|$ of absolute values is again a maximum.
 
 ## Fusion categories
@@ -133,6 +150,15 @@ object $X$ is $\operatorname{FPdim}([X])$, where $[X]$ is the class of $X$ in th
 ring [EGNO; Section 4.5](@cite). The Frobenius–Perron dimension of $\mathcal C$ is
 $\operatorname{FPdim}(\mathcal C)=\sum_i\operatorname{FPdim}(X_i)^2$, the sum over the simple
 objects up to isomorphism [EGNO; Definition 3.3.12](@cite).
+
+```result
+source: EGNO
+item: Definition 3.3.12
+status: formalized
+lean: TensorCategory.fpdimCat
+
+The Frobenius–Perron dimension of a fusion category.
+```
 
 **Theorem.** Let $\mathcal C$ be a fusion category over a field $k$. Then
 $\operatorname{FPdim}(X\otimes Y)=\operatorname{FPdim}(X)\operatorname{FPdim}(Y)$,
@@ -145,21 +171,8 @@ $\operatorname{FPdim}(X^*)=\operatorname{FPdim}(X)$.
 TensorCategory.fpdim
 TensorCategory.fpdimCat
 TensorCategory.fpdim_tensor
-TensorCategory.fpdim_unit
 TensorCategory.fpdim_eq_sum
 TensorCategory.one_le_fpdim
 TensorCategory.isIntegral_fpdim
 TensorCategory.fpdim_dual
 ```
-
-```result
-source: EGNO
-item: Definition 3.3.12
-status: formalized
-
-The Frobenius–Perron dimension of a fusion category.
-```
-
-!!! note "Difference to EGNO"
-    EGNO assume that $k$ is algebraically closed. As for the Grothendieck ring, we only assume
-    that $\mathcal C$ is split.

@@ -5,8 +5,10 @@
 #     ```
 #
 # with one name in each line. Every block is replaced by links to the source
-# and the Lean text of the declarations. The build fails if a declaration does
-# not exist or depends on axioms other than the standard ones.
+# and the Lean text of the declarations. A declaration of this repository links to
+# the commit of the build, one of a dependency such as Mathlib to the revision in
+# `lake-manifest.json`. The build fails if a declaration does not exist or
+# depends on axioms other than the standard ones.
 
 const ROOT = dirname(@__DIR__)
 const REPO = "https://github.com/ulthiel/lean-formalizations"
@@ -18,6 +20,17 @@ struct Declaration
     file::String
     lines::UnitRange{Int}
     text::String
+    repo::String      # the repository and revision of a dependency, empty for this repository
+end
+
+# The directories of the dependencies in `lake-manifest.json`, with their repositories at the
+# pinned revisions.
+function packages()
+    json = read(joinpath(ROOT, "lake-manifest.json"), String)
+    field(p, key) = match(Regex("\"$key\":\\s*\"([^\"]*)\""), p)[1]
+    return [(joinpath(ROOT, ".lake", "packages", field(p, "name")),
+             replace(field(p, "url"), r"\.git$" => "") * "/blob/" * field(p, "rev"))
+            for p in (m.match for m in eachmatch(r"\{[^{}]*\}", json))]
 end
 
 function block_names(text)
@@ -67,6 +80,7 @@ function load_declarations(names)
         output = String(take!(out))
         ok || error("Lean failed:\n" * output)
         decls = Dict{String,Declaration}()
+        deps = packages()
         for line in split(output, '\n')
             startswith(line, "@@ ") || continue
             _, name, mod, a, b, axioms... = split(line)
@@ -74,8 +88,10 @@ function load_declarations(names)
             isempty(bad) || error("$name depends on the axioms $bad")
             file = replace(mod, "." => "/") * ".lean"
             range = parse(Int, a):parse(Int, b)
-            text = join(readlines(joinpath(ROOT, file))[range], "\n")
-            decls[name] = Declaration(name, file, range, statement(text))
+            i = findfirst(d -> isfile(joinpath(d[1], file)), deps)
+            dir, repo = isfile(joinpath(ROOT, file)) || i === nothing ? (ROOT, "") : deps[i]
+            text = join(readlines(joinpath(dir, file))[range], "\n")
+            decls[name] = Declaration(name, file, range, statement(text), repo)
         end
         missing_names = setdiff(names, keys(decls))
         isempty(missing_names) || error("missing declarations: $missing_names")
@@ -83,10 +99,12 @@ function load_declarations(names)
     end
 end
 
+source_link(d::Declaration, ref) =
+    "[`$(d.name)`]($(isempty(d.repo) ? "$REPO/blob/$ref" : d.repo)/$(d.file)#L$(first(d.lines))-L$(last(d.lines)))"
+
 function render(names, decls, ref)
     ds = [decls[n] for n in names]
-    links = join(("[`$(d.name)`]($REPO/blob/$ref/$(d.file)#L$(first(d.lines))-L$(last(d.lines)))"
-                  for d in ds), ", ")
+    links = join((source_link(d, ref) for d in ds), ", ")
     code = join((d.text for d in ds), "\n\n")
     indented = join(("    " * l for l in split("```lean\n$code\n```", '\n')), "\n")
     return "Lean: $links\n\n!!! details \"Lean source\"\n$indented\n"
@@ -98,6 +116,7 @@ end
 #     source: lehrer2009unitary
 #     item: Theorem 8.3
 #     status: formalized
+#     lean: ComplexReflectionGroup.orderOf_isReflection
 #
 #     Every reflection in a primitive group of rank at least 2 has order 2, 3, 4 or 5.
 #     ```
@@ -108,9 +127,14 @@ end
 # key `sort` (for instance `4.3.1`) orders the entries of a source; by default they are ordered
 # by the first number in `item`.
 #
-# A block is placed at the theorem on the topic page. A result block is not shown there; a
-# correction block is shown as a note. Every source with a formalized result or a correction gets
-# a page `Literature/<source>.md`, which lists both and links back to the topic pages. A
+# A result block also has one line `lean: <name>` for each Lean declaration that formalizes the
+# result; there must be at least one. The block is placed at the start of the statement on the
+# topic page. There it is replaced by an invisible anchor, and a correction block by a note.
+#
+# Every source with a formalized result or a correction gets a page `Literature/<source>.md`. It
+# lists the results, one entry for each result block, with the item, the description, the status,
+# the Lean declarations (linked to their source at the commit of the build) and a link to the
+# anchor on the topic page; then the corrections, linked to the section of the topic page. A
 # hand-written page `src/Literature/<source>.md` with a title and an introduction is extended by
 # these lists. The placeholder block ```literature-overview``` is replaced by a table of all
 # sources.
@@ -129,31 +153,42 @@ struct Entry
     page::String      # path relative to the source directory
     title::String     # title of the page
     section::String   # heading of the enclosing section
+    names::Vector{String}  # for a result, the declarations in its lean lines
+    id::String        # for a result, the anchor on the topic page
+    at::Int           # for a result, the position of the anchor in the text of the topic page
 end
 
-function parse_entry(kind, text, page, title, section)
+function parse_entry(kind, text, page, title, section, id, at)
     head, body = occursin("\n\n", text) ? split(text, "\n\n"; limit=2) : (text, "")
     fields = Dict{String,String}()
+    names = String[]
     for line in split(head, '\n'; keepempty=false)
         m = match(r"^(\w+):\s*(.*)$", line)
         m === nothing && error("$page: malformed line in a $kind block: $line")
-        fields[m[1]] = strip(m[2])
+        m[1] == "lean" ? push!(names, strip(m[2])) : (fields[m[1]] = strip(m[2]))
     end
     for key in ("source", "item", "status")
         haskey(fields, key) || error("$page: $kind block without $key")
     end
     allowed = kind == "result" ? RESULT_STATUS : CORRECTION_STATUS
     fields["status"] in allowed || error("$page: unknown status \"$(fields["status"])\"")
+    kind == "result" && isempty(names) &&
+        error("$page: the result block of $(fields["source"]), $(fields["item"]) has no lean line")
+    kind == "correction" && !isempty(names) && error("$page: a correction block has a lean line")
     numbers = haskey(fields, "sort") ? fields["sort"] :
               something(match(r"\d+(?:\.\d+)*", fields["item"]), (match = "0",)).match
     sort = parse.(Int, split(numbers, '.'))
     return Entry(kind, fields["source"], fields["item"], fields["status"], sort, strip(body),
-                 page, title, section)
+                 page, title, section, names, id, at)
 end
 
-# The entries of a page, in order, with the title of the page and the enclosing section.
+field(text, key) = (m = match(Regex("^$key:\\s*(.*)\$", "m"), text); m === nothing ? "?" : strip(m[1]))
+
+# The entries of a page, in order, with the title of the page, the enclosing section and, for a
+# result, an anchor unique on the page.
 function page_entries(text, page)
     entries = Entry[]
+    ids = Set{String}()
     title = section = ""
     pos = 1
     for m in eachmatch(ENTRY, text)
@@ -163,7 +198,22 @@ function page_entries(text, page)
             length(h[1]) == 1 ? (title = section = h[2]) : (section = h[2])
         end
         pos = m.offset + ncodeunits(m.match)
-        push!(entries, parse_entry(m[1], m[2], page, title, section))
+        # A result block placed directly before a heading belongs to the section of that heading.
+        rest = replace(text[pos:end], r"\A(?:\s*```(?:result|correction)\n.*?^```$)*\s*"ms => "")
+        h = match(r"\A(#+)\s+(.*?)\s*$"m, rest)
+        t, s = h === nothing || m[1] != "result" ? (title, section) : length(h[1]) == 1 ? (h[2], h[2]) : (title, h[2])
+        id = ""
+        if m[1] == "result"
+            base = lowercase(field(m[2], "source") * "-" *
+                             replace(field(m[2], "item"), r"[^A-Za-z0-9.]+" => "-"))
+            id = base = strip(base, '-')
+            k = 1
+            while id in ids
+                id = "$base-$(k += 1)"
+            end
+            push!(ids, id)
+        end
+        push!(entries, parse_entry(m[1], m[2], page, t, s, id, m.offset))
     end
     return entries
 end
@@ -202,9 +252,10 @@ function render_correction(e::Entry, bib)
            indent(e.body * note) * "\n"
 end
 
-function literature_page(key, entries, bib, intro)
+function literature_page(key, entries, bib, intro, decls, ref)
     page = "Literature/$key.md"
-    link(e) = "[$(e.title)$(e.section == e.title ? "" : ": " * e.section)]($(retarget(anchor(e), "", page)))"
+    heading(e) = e.title * (e.section == e.title ? "" : ": " * e.section)
+    link(e) = "[$(heading(e))]($(retarget(anchor(e), "", page)))"
     order = e -> (e.sort, e.item)
     results = sort(filter(e -> e.kind == "result", entries); by=order)
     corrections = sort(filter(e -> e.kind == "correction", entries); by=order)
@@ -219,8 +270,12 @@ function literature_page(key, entries, bib, intro)
     if !isempty(results)
         print(io, "\n## Results\n\n")
         for e in results
-            body = join(split(e.body, '\n'), "\n  ")
-            print(io, "* **$(e.item)** ($(e.status)). ", relink(body, e.page, page), " (", link(e), ")\n")
+            body = join(split(relink(e.body, e.page, page), '\n'), "\n  ")
+            lean = join((source_link(decls[n], ref) for n in e.names), ", ")
+            print(io, "* **$(e.item)**. ", body, "\n",
+                  "  * Status: $(e.status)\n",
+                  "  * Lean: ", lean, "\n",
+                  "  * Manual: [$(heading(e))]($(retarget(e.page * "#" * e.id, "", page)))\n")
         end
     end
     if !isempty(corrections)
@@ -249,7 +304,7 @@ end
 
 # Collect the result and correction blocks of the pages in `dst`, render them, and write the pages
 # of the sources. Returns the pairs of labels and paths of the pages of the sources.
-function expand_literature(dst, bib)
+function expand_literature(dst, bib, decls, ref)
     lit = joinpath(dst, "Literature")
     pages = [relpath(joinpath(r, f), dst) for (r, _, fs) in walkdir(dst) for f in fs
              if endswith(f, ".md") && !startswith(relpath(joinpath(r, f), dst), "Literature/")]
@@ -259,12 +314,21 @@ function expand_literature(dst, bib)
         text = read(file, String)
         es = page_entries(text, p)
         append!(entries, es)
-        rendered = Iterators.Stateful(es)
+        # Replace the blocks and insert the anchors, from the end of the text.
+        edits = Tuple{Int,Int,String}[]
+        for (e, m) in zip(es, eachmatch(ENTRY, text))
+            stop = m.offset + ncodeunits(m.match) - 1
+            if e.kind == "result"
+                push!(edits, (m.offset, stop, "```@raw html\n<a id=\"$(e.id)\"></a>\n```"))
+            else
+                push!(edits, (m.offset, stop, render_correction(e, bib)))
+            end
+        end
+        for (a, b, s) in sort(edits; by=x -> (x[1], x[2]), rev=true)
+            text = text[1:a-1] * s * text[b+1:end]
+        end
         chmod(file, 0o644)
-        write(file, replace(text, ENTRY => function (_)
-            e = popfirst!(rendered)
-            e.kind == "result" ? "" : render_correction(e, bib)
-        end))
+        write(file, text)
     end
     for e in entries
         haskey(bib.entries, e.source) || error("$(e.page): unknown source $(e.source)")
@@ -283,7 +347,7 @@ function expand_literature(dst, bib)
         file = joinpath(lit, "$key.md")
         intro = isfile(file) ? read(file, String) : nothing
         isfile(file) && chmod(file, 0o644)
-        write(file, literature_page(key, bysource[key], bib, intro))
+        write(file, literature_page(key, bysource[key], bib, intro, decls, ref))
     end
     for p in pages
         file = joinpath(dst, p)
@@ -335,11 +399,14 @@ end
 function expand_pages(src, dst, bib)
     rm(dst; force=true, recursive=true)
     cp(src, dst)
-    literature = expand_literature(dst, bib)
     pages = [joinpath(r, f) for (r, _, fs) in walkdir(dst) for f in fs if endswith(f, ".md")]
-    names = unique(String.(reduce(vcat, (block_names(read(p, String)) for p in pages); init=String[])))
+    lean_lines(text) = [strip(m[1]) for b in eachmatch(ENTRY, text) for m in eachmatch(r"^lean:\s*(.*)$"m, b.match)]
+    names = unique(String.(reduce(vcat, (vcat(block_names(t), lean_lines(t))
+                                         for t in (read(p, String) for p in pages)); init=String[])))
     decls = load_declarations(names)
     ref = readchomp(Cmd(`git rev-parse HEAD`; dir=ROOT))
+    literature = expand_literature(dst, bib, decls, ref)
+    pages = [joinpath(r, f) for (r, _, fs) in walkdir(dst) for f in fs if endswith(f, ".md")]
     for p in pages
         text = read(p, String)
         chmod(p, 0o644)
