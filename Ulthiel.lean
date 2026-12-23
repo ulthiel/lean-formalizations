@@ -101,6 +101,7 @@ public import Ulthiel.ComplexReflectionGroup.ReflectionRepresentation.TypeOrders
 public import Ulthiel.ComplexReflectionGroup.ReflectionRepresentation.TypeOrdersL
 public import Ulthiel.ComplexReflectionGroup.ReflectionRepresentation.PrimitiveIsomorphism
 public import Ulthiel.ComplexReflectionGroup.ReflectionRepresentation.Uniqueness
+public import Ulthiel.ComplexReflectionGroup.ReflectionRepresentation.GaloisAutomorphism
 public import Ulthiel.SymplecticReflectionGroup.Classification.Basic
 public import Ulthiel.SymplecticReflectionGroup.Classification.Complex
 public import Ulthiel.SymplecticReflectionGroup.Classification.Decomposition
