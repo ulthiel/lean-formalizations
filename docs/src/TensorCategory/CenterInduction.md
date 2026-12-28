@@ -1,23 +1,3 @@
-```result
-source: EGNO
-item: Proposition 9.2.2
-status: formalized
-lean: TensorCategory.Induction.induced
-
-$F(I(V))=\bigoplus_j(X_j\otimes V)\otimes X_j^*$.
-```
-
-```result
-source: maurer2024computing
-item: (4.3)
-status: formalized
-lean: TensorCategory.Induction.halfBraiding
-lean: TensorCategory.Induction.induced_halfBraiding_component
-lean: TensorCategory.Decomp.sum_bilin_eq
-
-The half-braiding of $I(V)$.
-```
-
 # The induction functor
 
 The simple objects of the center are found inside the objects induced from $\mathcal C$. Let
@@ -41,18 +21,6 @@ TensorCategory.Induction.induced
 TensorCategory.Induction.halfBraiding
 ```
 
-```result
-source: EGNO
-item: Section 9.2
-status: formalized
-lean: TensorCategory.Induction.inductionFunctor
-lean: TensorCategory.Induction.adjEquiv
-lean: TensorCategory.Induction.adjunction
-lean: TensorCategory.Induction.adjunction_homEquiv_symm_apply
-
-The induction functor $I$ is right adjoint to the forgetful functor $F$.
-```
-
 **Theorem.** $I$ is a functor, and it is right adjoint to $F$ [EGNO; Section 9.2](@cite). For an
 object $(Z,\gamma)$ of $\mathcal Z(\mathcal C)$, the bijection
 $\operatorname{Hom}_{\mathcal C}(Z,V)\to\operatorname{Hom}_{\mathcal Z(\mathcal C)}(Z,I(V))$ sends $p$
@@ -70,15 +38,6 @@ The main point is that a morphism $Z\to I(V)$ in $\mathcal Z(\mathcal C)$ is det
 component at $\mathbf 1$. This follows from the half-braiding at $X_j$: its component from the summand
 $j$ to the summand $\mathbf 1$ is, up to isomorphisms, the evaluation of $X_j$.
 
-```result
-source: maurer2024computing
-item: Lemma 4.2
-status: formalized
-lean: TensorCategory.Induction.exists_mono_induced
-
-Every simple object of $\mathcal Z(\mathcal C)$ is a subobject of some $I(X_i)$.
-```
-
 **Theorem.** Every simple object of $\mathcal Z(\mathcal C)$ is a subobject of $I(X_i)$ for some
 $i$ [maurer2024computing; Lemma 4.2](@cite).
 
@@ -88,17 +47,6 @@ TensorCategory.Induction.exists_mono_induced
 
 For a simple object $Z$, the object $F(Z)$ has a simple quotient $X_i$, and the adjunction turns
 $F(Z)\to X_i$ into a nonzero morphism $Z\to I(X_i)$, which is a monomorphism since $Z$ is simple.
-
-```result
-source: maurer2024computing
-item: Theorem 2.1
-sort: 2.1.1
-status: formalized
-lean: TensorCategory.Induction.hasFinitelyManySimples_center
-lean: TensorCategory.Induction.isWeakFusion_center
-
-$\mathcal Z(\mathcal C)$ is a weak fusion category.
-```
 
 **Theorem.** If $\mathcal Z(\mathcal C)$ is semisimple, it has only finitely many simple objects up
 to isomorphism: every simple object is a summand of some $I(X_i)$. Hence, if $\mathcal C$ is a
@@ -110,22 +58,8 @@ TensorCategory.Induction.hasFinitelyManySimples_center
 TensorCategory.Induction.isWeakFusion_center
 ```
 
-```result
-source: bruguieres2013center
-item: Theorem 2.1
-sort: 2.1.1
-status: formalized with changes
-lean: TensorCategory.Induction.res
-lean: TensorCategory.Induction.res_bijective
-lean: TensorCategory.Induction.adjunctionLeft
-lean: TensorCategory.Induction.adjunctionLeft_homEquiv_apply
-
-The forgetful functor $\mathcal Z(\mathcal C)\to\mathcal C$ has a left adjoint. Formalized over a
-field instead of a commutative ring, for pivotal $\mathcal C$ with $\dim(\mathcal C)\neq0$.
-```
-
 **Theorem.** Let $\mathcal C$ be a pivotal fusion category with $\dim(\mathcal C)\neq0$. Then
-$I$ is also left adjoint to $F$ [bruguieres2013center; Theorem 2.1](@cite). The bijection
+$I$ is also left adjoint to $F$ [bruguieres2013center; Section 2](@cite). The bijection
 $\operatorname{Hom}_{\mathcal Z(\mathcal C)}(I(V),Y)\to\operatorname{Hom}_{\mathcal C}(V,F(Y))$
 restricts a morphism to the summand of $\mathbf 1$.
 
@@ -147,29 +81,6 @@ $\dim\operatorname{Hom}(A,B)=\dim\operatorname{Hom}(B,A)$ in a semisimple catego
 =\dim\operatorname{Hom}_{\mathcal C}(V,F(Y)).
 ```
 
-!!! note "Difference to Bruguières–Virelizier"
-    [bruguieres2013center; Theorem 2.1](@citet) show that $I$ is left adjoint to $F$ for every
-    pivotal fusion category over a commutative ring, without a condition on
-    $\dim(\mathcal C)$. Our proof uses the semisimplicity of $\mathcal Z(\mathcal C)$ and
-    therefore needs $\dim(\mathcal C)\neq0$.
-
-!!! note "Comparison with the literature"
-    [EGNO; Section 9.2](@citet) define $I$ as a right adjoint and do not write down its
-    half-braiding; their half-braidings are inverse to ours. [maurer2024computing; Section 4.1](@citet)
-    use $I$ as a two-sided adjoint and give both bijections explicitly, see the next section.
-
-```correction
-source: maurer2024computing
-item: Inverses after (4.4) and (4.6)
-status: formalized
-
-The paper gives the inverses of the bijections (4.4) and (4.6) as $g\mapsto p_1\circ g$ and
-$g\mapsto\iota_1\circ g$. The projection $p_1$ and the inclusion $\iota_1$ are interchanged: the
-inverse of (4.4) restricts a morphism $I(V)\to Y$ to the summand of $\mathbf 1$, and the inverse of
-(4.6) takes the component of a morphism $Z\to I(V)$ at this summand, as in the theorems on the
-induction functor.
-```
-
 ## Explicit formulas for the adjunctions
 
 Let $\iota_i$ and $p_i$ be the inclusion and projection of the summand $(X_i\otimes V)\otimes X_i^*$
@@ -186,18 +97,6 @@ pivotal, for $f\colon V\to Z$ let
 \to(Z\otimes X_i)\otimes X_i^*\to Z\otimes(X_i\otimes X_i^*)\to Z
 ```
 be built from $f$, $\gamma_{X_i}^{-1}$, the associator and the pivotal evaluation of $X_i$.
-
-```result
-source: maurer2024computing
-item: (4.4)–(4.7)
-status: formalized
-lean: TensorCategory.Induction.sigmaMT
-lean: TensorCategory.Induction.adjunction_homEquiv_f
-lean: TensorCategory.Induction.phiMT
-lean: TensorCategory.Induction.adjunctionLeft_homEquiv_symm_f
-
-The bijections of the adjunctions $F\dashv I$ and $I\dashv F$.
-```
 
 **Theorem.** Let $\mathcal C$ be a fusion category.
 

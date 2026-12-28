@@ -6,17 +6,6 @@ duals, which differ from Mathlib's, and shows that the duals of a simple object 
 Let $\mathcal C$ be a monoidal category with associator $a$ and unit constraints $l$, $r$, see
 [Conventions](Conventions.md).
 
-```result
-source: EGNO
-item: Definition 2.10.1
-status: formalized
-lean: TensorCategory.leftDual
-lean: TensorCategory.ev
-lean: TensorCategory.coev
-
-Left duals.
-```
-
 ## Left duals
 
 A *left dual* of an object $X$ is an object $X^*$ together with morphisms
@@ -50,17 +39,6 @@ TensorCategory.coev_ev
 TensorCategory.ev_coev
 ```
 
-```result
-source: EGNO
-item: Definition 2.10.2
-status: formalized
-lean: TensorCategory.rightDual
-lean: TensorCategory.rightEv
-lean: TensorCategory.rightCoev
-
-Right duals.
-```
-
 ## Right duals
 
 A *right dual* of $X$ is an object ${}^*X$ together with morphisms
@@ -79,15 +57,6 @@ TensorCategory.rightCoev
 The names refer to the position of the dual in the evaluation: in $X^*\otimes X\to\mathbf 1$ the
 left dual stands to the left of $X$, in $X\otimes{}^*X\to\mathbf 1$ the right dual stands to the
 right. The star is placed on the opposite side, the one facing $X$ in the evaluation.
-
-```result
-source: EGNO
-item: Definition 2.10.11
-status: formalized
-lean: CategoryTheory.RigidCategory
-
-Rigid monoidal categories.
-```
 
 A monoidal category is *rigid* if every object has a left and a right dual
 [EGNO; Definition 2.10.11](@cite). In Lean, duals are chosen. This is no restriction,

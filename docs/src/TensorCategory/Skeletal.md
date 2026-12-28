@@ -32,7 +32,10 @@ The data satisfy the *pentagon equation* if
 F^{ahd}_e[(g,\sigma,\gamma),(k,\rho,\kappa)]\,F^{bcd}_k[(h,\psi,\rho),(l,\nu,\mu)]
 ```
 
-for all labels and indices for which both sides are defined. They are *normalized at the unit* if
+for all labels and indices for which both sides are defined
+[bonderson2007nonabelian; Eq. (2.9)](@cite), corrected (see the
+[correction](../Literature/bonderson2007nonabelian.md#correction-eq.-2.9)). They are *normalized at
+the unit* if
 $N_{1b}^c=N_{b1}^c=\delta_{bc}$ and $F^{abc}_d$ is the identity matrix whenever $a$, $b$ or $c$ is
 the unit label [bonderson2007nonabelian; pp. 13, 15](@cite). A *gauge transformation* is a family of
 invertible matrices $u^{ab}_c\in\mathrm{GL}_{N_{ab}^c}(K)$; it acts on the F-matrices by
@@ -57,32 +60,14 @@ TensorCategory.SkeletalData.GaugeEquivalent
 TensorCategory.SkeletalData.Equivalent
 ```
 
-```correction
-source: bonderson2007nonabelian
-item: Eq. (2.9)
-status: formalized
-
-The pentagon equation (2.9) is stated as
-$\sum_\delta F^{fcd}_e[(g,\beta,\gamma),(l,\delta,\nu)]F^{abl}_e[(f,\alpha,\delta),(k,\lambda,\mu)]
-=\sum_{h,\sigma,\psi,\rho}F^{abc}_g[(f,\alpha,\beta),(h,\sigma,\psi)]F^{ahd}_e[(g,\sigma,\gamma),(k,\lambda,\rho)]
-F^{bcd}_k[(h,\psi,\rho),(l,\mu,\nu)]$. With the indexing of Eq. (2.6), $\delta$ is then both a
-vertex $c\otimes d\to l$ and a vertex $f\otimes l\to e$, and similarly $\lambda$, $\mu$, $\nu$,
-$\sigma$, $\psi$ and $\rho$ get two different types. The correct equation is
-$\sum_\delta F^{fcd}_e[(g,\beta,\gamma),(l,\nu,\delta)]F^{abl}_e[(f,\alpha,\delta),(k,\lambda,\mu)]
-=\sum_{h,\sigma,\psi,\rho}F^{abc}_g[(f,\alpha,\beta),(h,\psi,\sigma)]F^{ahd}_e[(g,\sigma,\gamma),(k,\rho,\mu)]
-F^{bcd}_k[(h,\psi,\rho),(l,\nu,\lambda)]$, with $\nu\colon c\otimes d\to l$,
-$\delta\colon f\otimes l\to e$, $\lambda\colon b\otimes l\to k$, $\mu\colon a\otimes k\to e$,
-$\psi\colon b\otimes c\to h$, $\sigma\colon a\otimes h\to g$ and $\rho\colon h\otimes d\to k$.
-It is the equation that the F-matrices of a fusion basis satisfy.
-```
-
 ## Fusion bases
 
 A *fusion basis* consists of objects $X_i$, $i\in I$, with $\operatorname{End}(X_i)=K$ and
 $\operatorname{Hom}(X_i,X_j)=0$ for $i\ne j$, and of morphisms
 $s^{ab}_{c,\mu}\colon X_c\to X_a\otimes X_b$ and $p^{ab}_{c,\mu}\colon X_a\otimes X_b\to X_c$ for
 $\mu=1,\dots,N_{ab}^c$ with $p_\nu s_\mu=\delta_{\mu\nu}$ and
-$\sum_{c,\mu}s^{ab}_{c,\mu}p^{ab}_{c,\mu}=1_{X_a\otimes X_b}$ [tambara1998tensor; Section 2](@cite).
+$\sum_{c,\mu}s^{ab}_{c,\mu}p^{ab}_{c,\mu}=1_{X_a\otimes X_b}$ [tambara1998tensor; Section 2](@cite),
+modified (see the [comment](../Literature/tambara1998tensor.md#comment-section-2)).
 Then $N_{ab}^c=\dim\operatorname{Hom}(X_c,X_a\otimes X_b)$. The left paths give the morphisms
 $(s_\alpha\otimes1)s_\beta\colon X_d\to(X_a\otimes X_b)\otimes X_c$ and the right paths the morphisms
 $(1\otimes s_\mu)s_\nu\colon X_d\to X_a\otimes(X_b\otimes X_c)$, and the F-matrix is defined by
@@ -90,25 +75,6 @@ $(1\otimes s_\mu)s_\nu\colon X_d\to X_a\otimes(X_b\otimes X_c)$, and the F-matri
 ```math
 \alpha_{X_a,X_b,X_c}(s_\alpha\otimes1)s_\beta
 =\sum_{f,\mu,\nu}F^{abc}_d[(e,\alpha,\beta),(f,\mu,\nu)]\,(1\otimes s_\mu)s_\nu.
-```
-
-```result
-source: bonderson2007nonabelian
-item: Eq. (2.9)
-status: formalized with correction
-lean: TensorCategory.FusionBasis.data_pentagon
-
-The F-matrices of a fusion basis satisfy the pentagon equation.
-```
-
-```result
-source: bonderson2007nonabelian
-item: p. 15, footnote 2
-status: formalized
-lean: TensorCategory.FusionBasis.normalize_isNormalized
-lean: TensorCategory.FusionBasis.IsNormalized.data_unitNormalized
-
-The F-matrices can be made trivial whenever one of $a$, $b$, $c$ is the unit by a gauge choice.
 ```
 
 **Theorem.** Let $B$ be a fusion basis.
@@ -144,7 +110,8 @@ a unit index reduce to the triangle axiom.
 
 ## Split semisimple categories
 
-**Theorem.** Let $\mathcal C$ be split semisimple with simple unit and finitely many isomorphism
+**Theorem** ([tambara1998tensor; Section 2](@cite)). Let $\mathcal C$ be split semisimple with
+simple unit and finitely many isomorphism
 classes of simple objects. Representatives $X_i$ of these classes, with $X_1\cong\mathbf 1$, carry a
 fusion basis normalized at the unit. Its skeletal data satisfy the pentagon equation, have
 invertible F-matrices and are normalized at the unit, and up to gauge transformations they do not
@@ -204,24 +171,7 @@ $\Phi(V)\otimes\Phi(W)\to\Phi(V\otimes W)$ maps the summand $X_a\otimes X_b$ ind
 $(v,w)\in V_a\times W_b$ to the summands $X_c$ indexed by $(v,w,\mu)$ by the projections $p_\mu$;
 its inverse is given by the inclusions $s_\mu$.
 
-```result
-source: tambara1998tensor
-item: Section 2
-status: formalized with changes
-lean: TensorCategory.skeletalData_spec
-lean: TensorCategory.SkeletalData.Cat.instMonoidalCategory
-lean: TensorCategory.skeletalFunctor
-lean: TensorCategory.skeletalFunctor_monoidal
-lean: TensorCategory.skeletalFunctor_linear
-lean: TensorCategory.skeletalFunctor_isEquivalence
-lean: TensorCategory.skeletalEquivalence
-
-A split semisimple tensor category gives triangular spaces with tetrahedral transformations
-satisfying the pentagon equation; such data define a monoidal category, and the category is
-monoidally equivalent to the one built from its data.
-```
-
-**Theorem.** $\Phi$ is a $K$-linear monoidal equivalence.
+**Theorem** ([tambara1998tensor; Section 2](@cite)). $\Phi$ is a $K$-linear monoidal equivalence.
 
 ```lean-decl
 TensorCategory.skeletalFunctor_monoidal
@@ -245,14 +195,6 @@ TensorCategory.FusionBasis.functor
 TensorCategory.FusionBasis.coreMonoidal
 TensorCategory.FusionBasis.functor_isEquivalence
 ```
-
-!!! note "Comparison with Tambara and Yamagami"
-    Tambara and Yamagami work with the spaces $\operatorname{Hom}(X_a\otimes X_b,X_c)$ and the
-    linear maps between them induced by the associativity constraint, without choosing bases, and
-    they also record the unit constraints. Here the unit constraints are fixed by the normalization
-    at the unit. The objects of their category are families of finite-dimensional vector spaces
-    [tambara1998tensor; pp. 696–697](@cite); here they are families of finite sets, that is, of
-    vector spaces with a basis.
 
 ## Classification
 

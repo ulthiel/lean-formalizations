@@ -1,0 +1,70 @@
+# Non-Abelian anyons and interferometry
+
+[bonderson2007nonabelian](@citet) describes anyon models by F-symbols and R-symbols, that is, by
+the skeletal data of a braided fusion category. The formalization follows its indexing, see
+[Skeletal data](../TensorCategory/Skeletal.md) and
+[Rigidity, pivotal structures and braidings](../TensorCategory/SkeletalStructures.md).
+
+## Results
+
+* **Eq. (2.6)** (formalized): The F-symbols $[F^{abc}_d]_{(e,\alpha,\beta)(f,\mu,\nu)}$ are the coefficients of the change of basis between the two decompositions of the splitting space $V^{abc}_d$.
+  [Manual](../TensorCategory/Skeletal.md#Fusion-bases), [`TensorCategory.FusionBasis.Fmat`](@lean), [`TensorCategory.SkeletalData.F`](@lean)
+* **Eq. (2.9)** (formalized with correction): The F-matrices of a fusion basis satisfy the pentagon equation.
+  [Manual](../TensorCategory/Skeletal.md#Fusion-bases), [`TensorCategory.FusionBasis.data_pentagon`](@lean)
+* **p. 13, Eq. (2.11)** (formalized): Every charge $a$ has a conjugate charge $\bar a$ with $N_{a\bar a}^1=1$, and the quantum dimension is $d_a=|[F^{a\bar aa}_a]_{1,1}|^{-1}$.
+  [Manual](../TensorCategory/SkeletalStructures.md#Rigidity), [`TensorCategory.SkeletalData.IsRigid`](@lean)
+* **pp. 13, 15** (formalized): Fusion with the vacuum is trivial: $N_{a1}^c=N_{1a}^c=\delta_{ac}$, and $F^{abc}_d$ is trivial when one of $a$, $b$, $c$ is the vacuum.
+  [Manual](../TensorCategory/Skeletal.md#The-data), [`TensorCategory.SkeletalData.UnitNormalized`](@lean), [`TensorCategory.FusionBasis.IsNormalized`](@lean)
+* **p. 15, footnote 2** (formalized): The F-matrices can be made trivial whenever one of $a$, $b$, $c$ is the unit by a gauge choice.
+  [Manual](../TensorCategory/Skeletal.md#Fusion-bases), [`TensorCategory.FusionBasis.normalize_isNormalized`](@lean), [`TensorCategory.FusionBasis.IsNormalized.data_unitNormalized`](@lean)
+* **Eq. (2.54)** (formalized): The R-symbols $[R^{ab}_c]_{\mu\nu}$ are the matrix entries of the braiding $V^{ab}_c\to V^{ba}_c$ in the chosen bases.
+  [Manual](../TensorCategory/SkeletalStructures.md#Braidings), [`TensorCategory.SkeletalData.RSymbols`](@lean), [`TensorCategory.FusionBasis.Rmat`](@lean)
+* **Eqs. (2.57), (2.58)** (formalized with correction): The F- and R-symbols of a braided fusion category satisfy the hexagon equations.
+  [Manual](../TensorCategory/SkeletalStructures.md#Braidings), [`TensorCategory.FusionBasis.Rmat`](@lean), [`TensorCategory.FusionBasis.Rmat_isBraiding`](@lean)
+* **Eq. (2.59)** (formalized): Braiding with the vacuum is trivial: $R^{1b}_b=R^{a1}_a=1$.
+  [Manual](../TensorCategory/SkeletalStructures.md#Braidings), [`TensorCategory.SkeletalData.Cat.R_unit`](@lean), [`TensorCategory.skeletalR_unit`](@lean)
+
+```correction
+item: Eq. (2.9)
+status: formalized
+
+The pentagon equation (2.9) is stated as
+$\sum_\delta F^{fcd}_e[(g,\beta,\gamma),(l,\delta,\nu)]F^{abl}_e[(f,\alpha,\delta),(k,\lambda,\mu)]
+=\sum_{h,\sigma,\psi,\rho}F^{abc}_g[(f,\alpha,\beta),(h,\sigma,\psi)]F^{ahd}_e[(g,\sigma,\gamma),(k,\lambda,\rho)]
+F^{bcd}_k[(h,\psi,\rho),(l,\mu,\nu)]$. With the indexing of Eq. (2.6), $\delta$ is then both a
+vertex $c\otimes d\to l$ and a vertex $f\otimes l\to e$, and similarly $\lambda$, $\mu$, $\nu$,
+$\sigma$, $\psi$ and $\rho$ get two different types. The correct equation is
+$\sum_\delta F^{fcd}_e[(g,\beta,\gamma),(l,\nu,\delta)]F^{abl}_e[(f,\alpha,\delta),(k,\lambda,\mu)]
+=\sum_{h,\sigma,\psi,\rho}F^{abc}_g[(f,\alpha,\beta),(h,\psi,\sigma)]F^{ahd}_e[(g,\sigma,\gamma),(k,\rho,\mu)]
+F^{bcd}_k[(h,\psi,\rho),(l,\nu,\lambda)]$, with $\nu\colon c\otimes d\to l$,
+$\delta\colon f\otimes l\to e$, $\lambda\colon b\otimes l\to k$, $\mu\colon a\otimes k\to e$,
+$\psi\colon b\otimes c\to h$, $\sigma\colon a\otimes h\to g$ and $\rho\colon h\otimes d\to k$.
+It is the pentagon equation of [Skeletal data](../TensorCategory/Skeletal.md), which the
+F-matrices of a fusion basis satisfy.
+
+Lean: [`TensorCategory.SkeletalData.Pentagon`](@lean), [`TensorCategory.FusionBasis.data_pentagon`](@lean).
+```
+
+```correction
+item: Eqs. (2.57), (2.58)
+status: formalized
+
+The hexagon equation (2.57) is stated as
+$\sum_{\lambda,\gamma}[R^{ca}_e]_{\alpha\lambda}F^{acb}_d[(e,\lambda,\beta),(g,\mu,\gamma)][R^{cb}_g]_{\gamma\nu}
+=\sum_{f,\sigma,\delta,\psi}F^{cab}_d[(e,\alpha,\beta),(f,\sigma,\delta)][R^{cf}_d]_{\sigma\psi}
+F^{abc}_d[(f,\delta,\psi),(g,\mu,\nu)]$. With the indexing of Eq. (2.6), $\gamma$ is then both a
+vertex $a\otimes g\to d$ and a vertex $c\otimes b\to g$, $\sigma$ both $a\otimes b\to f$ and
+$c\otimes f\to d$, $\delta$ both $c\otimes f\to d$ and $a\otimes b\to f$, and $\mu$ is
+$c\otimes b\to g$ on the left and $b\otimes c\to g$ on the right. The correct equation is
+$\sum_{\lambda,\mu}[R^{ca}_e]_{\alpha\lambda}F^{acb}_d[(e,\lambda,\beta),(g,\mu,\gamma)][R^{cb}_g]_{\mu\nu}
+=\sum_{f,\sigma,\delta,\psi}F^{cab}_d[(e,\alpha,\beta),(f,\sigma,\delta)][R^{cf}_d]_{\delta\psi}
+F^{abc}_d[(f,\sigma,\psi),(g,\nu,\gamma)]$, with $\lambda\colon a\otimes c\to e$,
+$\mu\colon c\otimes b\to g$, $\nu\colon b\otimes c\to g$, $\gamma\colon a\otimes g\to d$,
+$\sigma\colon a\otimes b\to f$, $\delta\colon c\otimes f\to d$ and $\psi\colon f\otimes c\to d$.
+Eq. (2.58) has the same indices with $R$ replaced by the inverse matrices and needs the same
+correction. These are the hexagon equations of
+[Rigidity, pivotal structures and braidings](../TensorCategory/SkeletalStructures.md#Braidings),
+which the R-symbols of a fusion basis satisfy.
+
+Lean: [`TensorCategory.SkeletalData.IsBraiding`](@lean), [`TensorCategory.FusionBasis.Rmat_isBraiding`](@lean), [`TensorCategory.SkeletalData.Cat.braided`](@lean).
+```

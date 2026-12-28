@@ -3,18 +3,6 @@
 The Grothendieck ring of a multifusion category records how tensor products of simple objects
 decompose. Its combinatorial structure is that of a multifusion ring.
 
-```result
-source: EGNO
-item: Definitions 3.1.1, 3.1.3 and 3.1.7
-status: formalized
-sort: 3.1.1
-lean: TensorCategory.MultifusionRing
-lean: TensorCategory.MultifusionRing.Elem
-lean: TensorCategory.MultifusionRing.IsUnital
-
-Multifusion and fusion rings.
-```
-
 ## Multifusion rings
 
 Let $A$ be a ring which is free of finite rank as a $\mathbb Z$-module, with a basis
@@ -41,24 +29,6 @@ on the involution then reads $N_{j^*i^*}^{l^*}=N_{ij}^l$.
 TensorCategory.MultifusionRing
 TensorCategory.MultifusionRing.Elem
 TensorCategory.MultifusionRing.IsUnital
-```
-
-```result
-source: EGNO
-item: Proposition 3.1.4
-status: formalized
-lean: TensorCategory.MultifusionRing.unit_eq
-
-In a multifusion ring every $u_i$ is $0$ or $1$.
-```
-
-```result
-source: EGNO
-item: Proposition 3.1.6
-status: formalized
-lean: TensorCategory.MultifusionRing.N_cyclic
-
-$N_{ij}^{k^*}$ is invariant under cyclic permutations.
 ```
 
 **Proposition.** In a multifusion ring, every $u_i$ is $0$ or $1$
@@ -92,19 +62,6 @@ TensorCategory.finrank_hom_comm
 
 ## The Grothendieck ring of a multifusion category
 
-```result
-source: EGNO
-item: Proposition 4.9.1
-status: formalized with changes
-lean: TensorCategory.grothendieckRing
-lean: TensorCategory.isUnital_grothendieckRing
-lean: TensorCategory.toElem
-lean: TensorCategory.toElem_tensor
-lean: TensorCategory.toElem_unit
-
-The Grothendieck ring of a (multi)fusion category is a (multi)fusion ring.
-```
-
 **Theorem.** Let $\mathcal C$ be a multifusion category over a field $k$, with simple objects
 $(X_i)_{i\in I}$ up to isomorphism. Then the numbers
 ```math
@@ -132,19 +89,6 @@ The proof rests on the $k$-linear isomorphisms
 see [EGNO; Proposition 2.10.8](@cite), and on the symmetry of $\dim_k\operatorname{Hom}$. That a
 simple object occurs at most once in $\mathbf 1$ follows from the commutativity of
 $\operatorname{End}(\mathbf 1)$.
-
-!!! note "Difference to EGNO"
-    EGNO define the Grothendieck ring for every multiring category, through composition series.
-    We only consider multifusion categories.
-
-```result
-source: EGNO
-item: Proposition 4.8.1
-status: formalized with changes
-lean: TensorCategory.nonempty_iso_dual_dual
-
-$X^{**}\cong X$ for simple $X$, for multifusion categories.
-```
 
 **Proposition.** Let $\mathcal C$ be a multifusion category. Then $X^{**}\cong X$ for every
 simple object $X$ [EGNO; Proposition 4.8.1](@cite).

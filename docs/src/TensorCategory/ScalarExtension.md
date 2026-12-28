@@ -111,21 +111,6 @@ hence a finite product of fields $F_j$, and $K\otimes_kD\cong D\otimes_L(L\otime
 product of the rings $D\otimes_LF_j$. Since $D$ is central over $L$, each $D\otimes_LF_j$ is a
 simple ring, finite-dimensional over $F_j$, hence semisimple.
 
-```result
-source: maurer2024computing
-item: Section 5.1
-status: formalized with correction
-lean: TensorCategory.ExtendScalars.IsRegular
-lean: TensorCategory.ScalarExt.isWeakFusion_of_perfectField
-lean: TensorCategory.ScalarExt.isFusion_of_isSplit
-lean: TensorCategory.ScalarExt.isFusion_of_perfectField_of_isAlgClosed
-lean: TensorCategory.ScalarExt.simpleClassMap_bijective
-
-The scalar extension $\mathcal D\boxtimes K=\operatorname{Kar}(\mathcal D\otimes K)$ of a weak
-fusion category $\mathcal D$, and that non-isomorphic simple objects of a fusion category remain
-non-isomorphic, which is in the section on pivotal structures.
-```
-
 **Theorem.** Let $k$ be perfect and let $\mathcal C$ be a weak fusion category over $k$.
 
 1. $\mathcal C\boxtimes K$ is a weak fusion category over $K$.
@@ -193,25 +178,6 @@ $\Phi\colon\mathcal Z(\mathcal C)\boxtimes K\to\mathcal Z(\mathcal C\boxtimes K)
 envelope of a braided category is braided, and so is $\mathcal C\otimes K$ for braided
 $\mathcal C$; in particular $\mathcal Z(\mathcal C)\boxtimes K$ is braided.
 
-```result
-source: maurer2024computing
-item: Algorithm 4
-status: formalized with changes
-sort: 5.2.1
-lean: TensorCategory.KaroubiMonoidal.centerKaroubiExtFullyFaithful
-lean: TensorCategory.ExtendScalars.centerExtendFullyFaithful
-lean: TensorCategory.centerScalarExt
-lean: TensorCategory.centerScalarExtFullyFaithful
-lean: TensorCategory.centerScalarExtBraided
-lean: TensorCategory.centerScalarExt_isEquivalence
-lean: TensorCategory.centerScalarExt_isEquivalence_of_charZero
-lean: TensorCategory.ScalarExt.globalDim_eq
-
-The category in which Algorithm 4 computes: $\mathcal Z(\mathcal C)\boxtimes K$ is equivalent to
-$\mathcal Z(\mathcal C\boxtimes K)$, and $\mathcal C\boxtimes K$ is pivotal with
-$\dim(\mathcal C\boxtimes K)=\dim(\mathcal C)$. The paper does not discuss this.
-```
-
 **Theorem.** $\Phi$ is a fully faithful braided monoidal functor. If $\mathcal C$ is a pivotal
 fusion category over $k$ with $\dim(\mathcal C)\neq0$, then $\Phi$ is an equivalence, so
 $\mathcal Z(\mathcal C)\boxtimes K\simeq\mathcal Z(\mathcal C\boxtimes K)$ as braided monoidal
@@ -243,23 +209,3 @@ scalar extension.
     If $\dim(\mathcal C)=0$, which can only happen in positive characteristic, then
     $\mathcal Z(\mathcal C)$ need not be semisimple; an example is $\operatorname{Vec}_{\mathbb Z/p}$
     in characteristic $p$. We do not know whether $\Phi$ is an equivalence in this case.
-
-```correction
-source: maurer2024computing
-item: Section 5.1
-status: formalized
-
-The paper states that $\operatorname{Kar}(\mathcal C\otimes K)$ is semisimple for every semisimple
-$\mathcal C$, and that it is weak fusion if $\mathcal C$ is. The first statement needs that the
-endomorphism algebras of $\mathcal C$ remain semisimple under base change, which holds if $k$ is
-perfect but not in general: for $k=\mathbb F_p(t)$, $L=k(t^{1/p})$ and
-$\mathcal C=\operatorname{Vec}_L$, the algebra $\operatorname{End}(\mathbf 1)\otimes_kL=L\otimes_kL$
-has nonzero nilpotent elements. The second statement needs in addition
-$\operatorname{End}(\mathbf 1)=k$, see the correction to Section 2.1 in [Fusion
-categories](Fusion.md#Comparison-with-the-literature). Both statements hold for perfect $k$, and for
-arbitrary $k$ if $\mathcal C$ is split; both cases are formalized.
-```
-
-!!! note "Comparison with the literature"
-    The condition that the endomorphism algebras remain semisimple is related to the separability
-    condition of [sanford2025fusion; Definition 2.9](@citet).

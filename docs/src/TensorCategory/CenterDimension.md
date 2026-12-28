@@ -39,58 +39,13 @@ $f\colon X\to Y$, universal with this property. If $\mathcal D$ is pivotal and h
 dimension is $\dim(\mathcal D)=\dim(C)$ [bruguieres2013center; Section 3D](@cite),
 [maurer2024computing; (2.3)](@cite).
 
-```result
-source: bruguieres2013center
-item: Sections 3C and 3D
-status: formalized
-lean: TensorCategory.dualTensor
-lean: TensorCategory.coendDim
-lean: TensorCategory.coendDim_eq
-
-The coend of a rigid category and the dimension of a pivotal category with a coend.
-```
-
-```result
-source: maurer2024computing
-item: Sections 2.2 and 2.3
-status: formalized
-lean: TensorCategory.Weak.isColimitCowedge
-lean: TensorCategory.Weak.hasCoend
-lean: TensorCategory.Split.isColimitCowedge
-lean: TensorCategory.Split.coendDim_eq_globalDim
-
-The coend of a fusion category and of a weak fusion category, and the dimension defined by the
-coend.
-```
-
-```result
-source: bruguieres2013center
-item: Theorem 2.1
-sort: 2.1.2
-status: formalized with changes
-lean: TensorCategory.coendDim_center
-
-$\dim(\mathcal Z(\mathcal C))=\dim(\mathcal C)^2$. Formalized for spherical $\mathcal C$ over a perfect
-field instead of pivotal $\mathcal C$ over a commutative ring.
-```
-
-```result
-source: maurer2024computing
-item: Theorem 2.1
-sort: 2.1.3
-status: formalized with changes
-lean: TensorCategory.coendDim_center
-
-$\dim(\mathcal Z(\mathcal C))=\dim(\mathcal C)^2$. Formalized for spherical $\mathcal C$ over a perfect
-field.
-```
-
 **Theorem.** Let $\mathcal D$ be a semisimple rigid category with finitely many simple objects
 $X_i$ and finite-dimensional morphism spaces, for instance a weak fusion category.
 1. $\bigoplus_iX_i^*\otimes_{\operatorname{End}(X_i)}X_i$ is a coend of $\mathcal D$. Here
    $X_i^*\otimes_{\operatorname{End}(X_i)}X_i$ is the cokernel of the relations $b^*\otimes1-1\otimes b$ on
    $X_i^*\otimes X_i$, for $b$ in a basis of $\operatorname{End}(X_i)$. If $\mathcal D$ is split, the
-   coend is $\bigoplus_iX_i^*\otimes X_i$ [maurer2024computing; (2.2)](@cite), and the dimension is
+   coend is $\bigoplus_iX_i^*\otimes X_i$ [maurer2024computing; (2.2)](@cite), modified (see the
+   [comment](../Literature/maurer2024computing.md#comment-2.2)), and the dimension is
    $\sum_i\dim(X_i)\dim(X_i^*)$ [maurer2024computing; (2.4)](@cite).
 2. For a field extension $K/k$ with $\mathcal D\boxtimes K$ abelian, for instance $k$ perfect, the
    image of the coend of $\mathcal D$ is a coend of $\mathcal D\boxtimes K$. Hence the dimension of
@@ -118,16 +73,3 @@ $\sum_i\dim(X_i)^2$ over its simple objects. The equivalence
 $\mathcal Z(\mathcal C)\boxtimes K\simeq\mathcal Z(\mathcal C\boxtimes K)$ preserves dimensions of
 objects, so this is $\dim(\mathcal Z(\mathcal C\boxtimes K))=\dim(\mathcal C)^2$ by the theorem
 above.
-
-!!! note "Difference to Bruguières–Virelizier"
-    [bruguieres2013center; Theorem 2.1](@citet) prove part 3 for pivotal fusion categories over any
-    commutative ring, without a condition on $\dim(\mathcal C)$. Part 3 assumes in addition that
-    $\mathcal C$ is spherical, $k$ perfect and $\dim(\mathcal C)\neq0$. Sphericity is used because
-    the proof needs $\mathcal Z(\mathcal C)\boxtimes K$ to be spherical; [maurer2024computing](@citet)
-    define the dimension through the coend for spherical categories.
-
-!!! note "Comparison with the literature"
-    [bruguieres2013center; Section 3C](@citet) use the functor $(X,Y)\mapsto{}^\vee X\otimes Y$ with
-    EGNO's right dual, and [maurer2024computing; (2.2)](@citet) write the coend of a fusion category
-    as $\bigoplus_iX_i\otimes X_i^*$. We use Mathlib's right dual $X^*$, which is EGNO's left dual.
-    The coends are isomorphic via the pivotal structure, and the dimension is the same.

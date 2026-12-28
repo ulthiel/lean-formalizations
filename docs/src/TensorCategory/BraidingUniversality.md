@@ -51,18 +51,6 @@ TensorCategory.BraidingUniversality.Connected
 TensorCategory.BraidingUniversality.FourStrands
 ```
 
-```result
-source: thiel2026braiding
-item: Theorem 1.2
-sort: 1.2
-status: formalized
-lean: TensorCategory.BraidingUniversality.sUnitary_subset_braidClosure
-lean: TensorCategory.BraidingUniversality.connectedComponentIn_braidClosure_eq
-
-The closures of the braid group images contain the special unitary groups of the spaces $V(T,n)$
-independently, for $n\ge4$, and they are their identity components.
-```
-
 **Theorem.** Let $X$ be a self-dual simple object of $\mathcal C$. Suppose that every simple object occurs in
 $X^{\otimes3}$, and that every simple object occurs at most once in $S\otimes X$ for every simple object $S$.
 Suppose moreover that there is a set $\mathcal S$ of simple objects such that (1), (2) and (3) hold. Then, for all
@@ -75,40 +63,6 @@ where $G_{X,n}^\circ$ is the identity component of $G_{X,n}$.
 ```lean-decl
 TensorCategory.BraidingUniversality.sUnitary_subset_braidClosure
 TensorCategory.BraidingUniversality.connectedComponentIn_braidClosure_eq
-```
-
-```result
-source: thiel2026braiding
-item: Lemma 2.1
-sort: 2.1
-status: formalized
-lean: TensorCategory.BraidingUniversality.forall_br_of_forall_br_two
-
-If the braids on four strands span $\operatorname{End}(X^{\otimes4})$, they span $\operatorname{End}(X^{\otimes n})$
-for all $n\ge4$.
-```
-
-```result
-source: thiel2026braiding
-item: Lemma 2.2
-sort: 2.2
-status: formalized
-lean: UnitaryGroup.derivedAlgebra_eq_top
-lean: TensorCategory.BraidingUniversality.BraidTower.derivedAlgebra_eq_top
-
-The commutators of the complexified Lie algebra of $G_{X,n}$ generate $\operatorname{End}(X^{\otimes n})$ for
-$n\ge4$.
-```
-
-```result
-source: thiel2026braiding
-item: Lemma 2.3
-sort: 2.3
-status: formalized
-lean: UnitaryGroup.SUFam_subset_of_derivedAlgebra_eq_top
-
-A Lie algebra lemma: a Lie algebra containing $\mathfrak{sl}(W)$ whose commutators generate everything contains
-$\mathfrak{sl}(V_j)$.
 ```
 
 The proof follows [thiel2026braiding](@citet).
@@ -139,27 +93,12 @@ TensorCategory.BraidingUniversality.BraidTower.derivedAlgebra_eq_top
 UnitaryGroup.SUFam_subset_of_derivedAlgebra_eq_top
 ```
 
-[thiel2026braiding](@citet) proves Lemma 2.3 with the representation theory of $\mathfrak{sl}$. The formal proofs
-of Lemmas 2.2 and 2.3 and of the step from $n$ to $n+1$ use matrix units instead, in orthonormal bases of the
-spaces $V(T,n)$ given by paths in the fusion graph of $X$.
 
 ## The start on three strands
 
 The next lemma gives a criterion for condition (1) of the theorem in terms of $B_3$. Let $S$ be a simple object
 and $V=V(S,3)$. The group $B_3$ acts on $\operatorname{End}(V)$ by conjugation, and on its subspace
 $\mathfrak{sl}(V)$ of endomorphisms of trace zero.
-
-```result
-source: thiel2026braiding
-item: Lemma 2.5
-sort: 2.5
-status: formalized
-lean: TensorCategory.BraidingUniversality.StartHypotheses
-lean: TensorCategory.BraidingUniversality.mem_braidClosureThree_of_startHypotheses
-lean: TensorCategory.BraidingUniversality.startCondition_of_startHypotheses
-
-A criterion for condition (1) of Theorem 1.2 in terms of the braid group on three strands.
-```
 
 **Lemma.** Suppose that the image of $B_3$ in $\mathrm{PU}(V)$ is infinite, that the representation
 $\mathfrak{sl}(V)$ of $B_3$ is irreducible, and that it does not occur in $\operatorname{End}(V(T,3))$ for any
@@ -176,9 +115,7 @@ TensorCategory.BraidingUniversality.startCondition_of_startHypotheses
 ```
 
 The hypotheses give $\mathfrak{sl}(V)\subseteq\mathfrak l_3$ for the complexified Lie algebra $\mathfrak l_3$ of
-$G_{X,3}$, and the lemma follows by exponentiating. [thiel2026braiding](@citet) proves the inclusion with the
-decomposition of $\operatorname{End}(X^{\otimes3})$ into irreducible representations of $B_3$; the formal proof
-uses matrix units instead.
+$G_{X,3}$, and the lemma follows by exponentiating.
 
 ## Braided equivalences
 
@@ -207,33 +144,6 @@ representation of $B_3$. Let $\pi_S\colon V(T,4)\to V(S,3)$ be the projection al
 TensorCategory.BraidingUniversality.StartHypothesesNoDagger
 TensorCategory.BraidingUniversality.branchMap
 TensorCategory.BraidingUniversality.branchProj
-```
-
-```result
-source: thiel2026braiding
-item: Lemma 2.6 (1)
-sort: 2.6.1
-status: formalized
-lean: TensorCategory.BraidingUniversality.homTransport_gen
-lean: TensorCategory.BraidingUniversality.homTransport_branch
-lean: TensorCategory.BraidingUniversality.exists_braid_invariant_compl
-lean: TensorCategory.BraidingUniversality.exists_conj_invariant_compl
-lean: TensorCategory.BraidingUniversality.exists_conj_invariant_compl_sl
-
-A braided equivalence induces isomorphisms of the representations $V_X(T,n)$ of $B_n$, compatible
-with the branching, and these representations, their endomorphism spaces and their
-$\mathfrak{sl}$ are semisimple.
-```
-
-```result
-source: thiel2026braiding
-item: Lemma 2.6 (2)
-sort: 2.6.2
-status: formalized
-lean: TensorCategory.BraidingUniversality.hypotheses_of_equivalence
-
-Conditions (1'), (2') and (3') in a braided category equivalent to a unitary one imply the
-hypotheses of Theorem 1.2.
 ```
 
 **Lemma.**

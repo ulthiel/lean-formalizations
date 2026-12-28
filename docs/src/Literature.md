@@ -1,20 +1,21 @@
 # Literature
 
-For each source of which results are formalized or corrected here, a page lists these results
-with their status and their Lean declarations, and the corrections to the source. Each result
-links to the place in this manual that states it. A result is
+For each source from which results are formalized, a page lists these results with their status
+and their Lean declarations, the corrections to the source, and comments on it, for instance on
+definitions or conventions that differ from ours or on a different proof. A result is
 
-* *formalized* if Lean checks the statement of the source, possibly in greater generality;
+* *formalized* if the Lean statement is equivalent to the statement of the source, up to the
+  conventions of this manual;
+* *formalized more generally* if the Lean statement implies the statement of the source, but not
+  conversely, for instance because it has weaker hypotheses;
+* *partially formalized* if Lean checks only some of the claims or cases of the statement, for
+  instance under an additional hypothesis;
 * *formalized with correction* if the statement of the source is not correct as stated and Lean
-  checks a corrected statement; the correction is on the page of the source;
-* *formalized with changes* if Lean checks a variant that does not imply the statement of the
-  source, for instance under stronger hypotheses or for only some of its statements; the linked
-  section explains the difference.
+  checks a corrected statement.
 
-Results that are not formalized are not listed.
-
-A correction states what the source says, the correct statement, and the reason, a proof or a
-counterexample.
+For every status other than *formalized*, a few words at the status say what the difference is. A
+correction states what the source says, the correct statement, and the reason, a proof or a
+counterexample. Results that are not formalized are not listed.
 
 ```literature-overview
 ```

@@ -8,46 +8,11 @@ $\mathcal C^{\mathrm{rev}}$. We use the notions of [Modular categories](Modular.
 
 ## The center of a spherical fusion category
 
-```result
-source: mueger2003subfactors2
-item: Theorem 1.2
-status: formalized
-lean: TensorCategory.Center.isWeakModular_center
-lean: TensorCategory.Center.isModular_center
-lean: TensorCategory.Center.isModular_scalarExt_center
-
-The center of a spherical fusion category with $\dim(\mathcal C)\neq0$ over an algebraically closed
-field is modular.
-```
-
-```result
-source: bruguieres2013center
-item: Theorem 2.1
-sort: 2.1.3
-status: formalized with changes
-lean: TensorCategory.Center.isWeakModular_center
-lean: TensorCategory.Center.isModular_center
-lean: TensorCategory.Center.isModular_scalarExt_center
-
-$\mathcal Z(\mathcal C)$ is modular. Formalized for spherical $\mathcal C$ over a perfect field instead
-of pivotal $\mathcal C$ over a commutative ring: $\mathcal Z(\mathcal C)$ is weak modular, and
-modular if it is split.
-```
-
-```result
-source: maurer2024computing
-item: Theorem 2.1
-sort: 2.1.4
-status: formalized with correction
-lean: TensorCategory.Center.isWeakModular_center
-lean: TensorCategory.Center.isModular_center
-lean: TensorCategory.Center.isModular_scalarExt_center
-
-If $\mathcal Z(\mathcal C)$ splits, it is modular. Corrected: this needs $\mathcal C$ spherical;
-formalized over a perfect field, together with weak modularity in general.
-```
-
-**Theorem.** Let $\mathcal C$ be a spherical fusion category over a perfect field $k$ with
+**Theorem** ([mueger2003subfactors2; Theorem 1.2](@cite), [bruguieres2013center; Theorem 2.1](@cite),
+modified; see the comments on
+[Müger](../Literature/mueger2003subfactors2.md#comment-theorem-1.2) and on
+[Bruguières–Virelizier](../Literature/bruguieres2013center.md#comment-theorem-2.1)). Let
+$\mathcal C$ be a spherical fusion category over a perfect field $k$ with
 $\dim(\mathcal C)\neq0$. Then $\mathcal Z(\mathcal C)$ is weak modular. If
 $\mathcal Z(\mathcal C)$ is split, it is modular, and $\mathcal Z(\mathcal C)\boxtimes K$ is modular
 for every algebraically closed field $K\supseteq k$.
@@ -65,12 +30,6 @@ So the center of every spherical fusion category is weak modular.
 ```lean-decl
 TensorCategory.Center.isWeakModular_center_of_charZero
 ```
-
-!!! note "Comparison with the literature"
-    For algebraically closed $k$ the theorem is due to [mueger2003subfactors2; Theorem 1.2](@citet).
-    [bruguieres2013center; Theorem 2.1](@citet) prove it for pivotal fusion categories over any
-    commutative ring, without a condition on $\dim(\mathcal C)$, with modularity defined by the
-    coend, see [Modular categories](Modular.md). The proof below is our own.
 
 The proof uses neither splitting nor the S-matrix. Let $x$ be in the radical of the trace pairing.
 
@@ -100,24 +59,6 @@ Let $\mathcal C$ be a braided pivotal fusion category. Two objects $X$ and $Y$ *
 other if $c_{Y,X}\circ c_{X,Y}=\operatorname{id}_{X\otimes Y}$ [EGNO; Definition 8.20.1](@cite). An
 object is *transparent* if it centralizes every object.
 
-```result
-source: EGNO
-item: Definition 8.20.1
-status: formalized
-lean: TensorCategory.IsTransparent
-
-Objects that centralize each other; transparent objects centralize every object.
-```
-
-```result
-source: EGNO
-item: Theorem 8.20.7
-status: formalized with changes
-lean: TensorCategory.iso_unit_of_isTransparent
-
-A nondegenerate braided fusion category has no transparent simple objects other than $\mathbf 1$.
-```
-
 **Theorem.** If the trace pairing of $\mathcal C$ is nondegenerate, every transparent simple object
 is isomorphic to $\mathbf 1$.
 
@@ -137,21 +78,9 @@ linearly independent, so $X\cong\mathbf 1$.
 The braiding defines two kinds of central objects. With our convention for half-braidings, see
 [The center](Center.md), $X\mapsto(X,c_{X,-})$ is a braided functor
 $\mathcal C\to\mathcal Z(\mathcal C)$, and $X\mapsto(X,c_{-,X}^{-1})$ is a braided functor
-$\mathcal C^{\mathrm{rev}}\to\mathcal Z(\mathcal C)$. After inverting half-braidings these are the
-two functors of [EGNO; Proposition 8.6.1](@cite).
-
-```result
-source: EGNO
-item: Proposition 8.20.12
-status: formalized with changes
-lean: TensorCategory.ModularCenter.obj
-lean: TensorCategory.ModularCenter.center_simples
-lean: TensorCategory.ModularCenter.center_simples_of_isModular
-lean: TensorCategory.ModularCenter.center_simples_of_charZero
-
-The functor $\mathcal C\boxtimes\mathcal C^{\mathrm{rev}}\to\mathcal Z(\mathcal C)$ of a nondegenerate
-category is bijective on simple objects.
-```
+$\mathcal C^{\mathrm{rev}}\to\mathcal Z(\mathcal C)$. They are the two functors of
+[EGNO; Proposition 8.6.1](@cite), modified by the inverse half-braidings (see the
+[comment](../Literature/EGNO.md#comment-definition-7.13.1)).
 
 **Theorem.** Let $\mathcal C$ be a braided pivotal fusion category with simple objects $X_i$,
 nondegenerate trace pairing and $\dim(\mathcal C)\neq0$. Then the central objects
@@ -187,15 +116,3 @@ $d_a=1$.
    evaluation and coevaluation.
 3. $\sum_l[F(I(X_l)):X_l]=\sum_{j,l}\dim\operatorname{Hom}(X_l\otimes X_j,X_j\otimes X_l)
    =\sum_{i,j,m}[X_i\otimes X_j:X_m]^2$, using the braiding $X_l\otimes X_j\cong X_j\otimes X_l$.
-
-!!! note "Comparison with the literature"
-    [EGNO; Proposition 8.20.12](@citet) is stated over an algebraically closed field, with
-    nondegeneracy defined by the matrix $\tilde S$ [EGNO; Definition 8.19.2](@cite), and says
-    that the functor $\mathcal C\boxtimes\mathcal C^{\mathrm{rev}}\to\mathcal Z(\mathcal C)$ is an
-    equivalence. We prove only the statement on simple objects, and we assume
-    $\dim(\mathcal C)\neq0$, which the certificate needs. EGNO deduce the proposition from
-    [EGNO; Theorem 8.20.7](@cite), that $\mathcal C$ is nondegenerate if and only if it has no
-    transparent simple objects other than $\mathbf 1$, and from
-    $\operatorname{FPdim}(\mathcal Z(\mathcal C))=\operatorname{FPdim}(\mathcal C)^2$. Of
-    Theorem 8.20.7 we prove only the direction that is needed. The count of Frobenius–Perron
-    dimensions is replaced by the count of multiplicities in 3.

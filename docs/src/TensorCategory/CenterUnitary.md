@@ -1,14 +1,3 @@
-```result
-source: mueger2003subfactors2
-item: Definition 6.1
-status: formalized
-lean: TensorCategory.IsUnitaryHalfBraiding
-lean: TensorCategory.unitaryCenter
-lean: TensorCategory.UnitaryCenter
-
-The unitary quantum double: the center with unitary half-braidings.
-```
-
 # The unitary center
 
 Let $\mathcal C$ be a fusion category over $\mathbb C$ with a dagger structure for which the
@@ -32,20 +21,9 @@ TensorCategory.unitaryCenter
 TensorCategory.UnitaryCenter
 ```
 
-```result
-source: mueger2003subfactors2
-item: Lemma 6.2
-status: formalized with changes
-lean: TensorCategory.dag_comm
-lean: TensorCategory.UnitaryCenter.dag
-lean: TensorCategory.dagger_unitaryCenter
-
-The unitary center of a tensor $*$-category is a $*$-category. The restriction of the dagger is
-formalized in general, the positivity of the dagger for fusion categories.
-```
-
 **Lemma.** If $f\colon(X,\gamma)\to(Y,\delta)$ is a morphism of $\mathcal Z(\mathcal C)$ and
-$\gamma$ and $\delta$ are unitary, then $f^\dagger$ is a morphism $(Y,\delta)\to(X,\gamma)$.
+$\gamma$ and $\delta$ are unitary, then $f^\dagger$ is a morphism $(Y,\delta)\to(X,\gamma)$
+[mueger2003subfactors2; Lemma 6.2](@cite).
 
 ```lean-decl
 TensorCategory.dag_comm
@@ -57,22 +35,11 @@ $(\operatorname{id}_U\otimes f)\circ\gamma_U=\delta_U\circ(f\otimes\operatorname
 $\gamma_U^\dagger=\gamma_U^{-1}$ and $\delta_U^\dagger=\delta_U^{-1}$. This needs neither rigidity
 nor finiteness.
 
-```result
-source: mueger2003subfactors2
-item: Theorem 6.4
-status: formalized with changes
-lean: TensorCategory.exists_iso_isUnitaryHalfBraiding
-lean: TensorCategory.isEquivalence_unitaryCenter_ι
-lean: TensorCategory.unitaryCenterEquivalence
-
-The unitary center of a tensor $*$-category with simple unit, finitely many simple objects,
-conjugates, direct sums and subobjects is monoidally equivalent to the center. The equivalence is
-formalized, and it is braided. The consequence that the unitary center is modular is not.
-```
-
 **Theorem.** The inclusion $\mathcal Z^*(\mathcal C)\to\mathcal Z(\mathcal C)$ is a braided
 monoidal equivalence. More precisely, every object $(X,\gamma)$ of $\mathcal Z(\mathcal C)$ is
-isomorphic to $(X,\gamma')$ for a unitary half-braiding $\gamma'$.
+isomorphic to $(X,\gamma')$ for a unitary half-braiding $\gamma'$
+[mueger2003subfactors2; Theorem 6.4](@cite), modified (see the
+[comment](../Literature/mueger2003subfactors2.md#comment-theorem-6.4)).
 
 ```lean-decl
 TensorCategory.exists_iso_isUnitaryHalfBraiding
@@ -106,9 +73,3 @@ TensorCategory.dagger_unitaryCenter
 TensorCategory.unitaryMonoidal_unitaryCenter
 TensorCategory.unitaryBraided_unitaryCenter
 ```
-
-!!! note "Comparison with the literature"
-    [mueger2003subfactors2; Theorem 6.4](@citet) states a monoidal equivalence; since the inclusion
-    is braided, the equivalence is braided as well. Müger derives the theorem from a description
-    of $\mathcal Z(\mathcal C)$ by idempotents in a larger category, replacing the idempotent of an
-    object by a similar orthogonal projection. Our proof averages instead.

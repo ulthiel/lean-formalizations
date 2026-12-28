@@ -41,25 +41,12 @@ The associator is $a_{X,Y,Z}\colon(X\otimes Y)\otimes Z\to X\otimes(Y\otimes Z)$
 [Conventions](Conventions.md). These are the conventions of TensorCategories.jl. In Lean, $\gamma_i$
 on $P_n$ is `braidGenerator X n (i - 1)`.
 
-```result
-source: EGNO
-item: Remark 8.2.5
-status: formalized
-lean: TensorCategory.tensorPow
-lean: TensorCategory.braidGenerator
-lean: TensorCategory.braidAction
-lean: TensorCategory.braidRepresentation
-
-The action of the braid group on tensor powers, for non-strict categories with left-bracketed tensor powers.
-```
-
 **Theorem.** The crossings satisfy the relations of $B_n$. Hence there is a group morphism
-$B_n\to\operatorname{Aut}(P_n)$ with $\sigma_i\mapsto\gamma_i$.
+$B_n\to\operatorname{Aut}(P_n)$ with $\sigma_i\mapsto\gamma_i$ [EGNO; Remark 8.2.5](@cite).
 
 The relation $\gamma_i\gamma_{i+1}\gamma_i=\gamma_{i+1}\gamma_i\gamma_{i+1}$ follows from the
 Yang–Baxter equation [EGNO; (8.6)](@cite) on $(X\otimes X)\otimes X$, tensored with
 $P_{i-1}$ and with identities. The other relation follows from the naturality of the associator.
-For a strict category this is the action of [EGNO; Remark 8.2.5](@cite).
 
 A product $\sigma_{i_1}\cdots\sigma_{i_k}$ acts by $\gamma_{i_1}\circ\cdots\circ\gamma_{i_k}$. For an
 object $T$, the group $B_n$ therefore acts on $\operatorname{Hom}(T,P_n)$ by postcomposition. If

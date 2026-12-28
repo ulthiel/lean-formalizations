@@ -8,41 +8,10 @@ Their subroutines, the decomposition of $I(X_i)$ into simple subobjects and base
 are not formalized; their results are inputs.
 
 A list $S_1,\dots,S_l$ of objects of $\mathcal C$ is *center-generating* if every simple object of
-$\mathcal Z(\mathcal C)$ is a subobject of some $I(S_i)$ [maurer2024computing; Definition 4.3](@cite).
+$\mathcal Z(\mathcal C)$ is a subobject of some $I(S_i)$ [maurer2024computing; Definition 4.3](@cite),
+modified (see the [comment](../Literature/maurer2024computing.md#comment-definition-4.3)).
 A simple object $Z$ of $\mathcal Z(\mathcal C)$ is a subobject of $I(V)$ if and only if
 $\operatorname{Hom}_{\mathcal C}(F(Z),V)\neq0$, by the adjunction $F\dashv I$.
-
-```result
-source: maurer2024computing
-item: Algorithm 1
-status: formalized
-sort: 4.2.1
-lean: TensorCategory.CenterAlgorithm.algorithm1
-lean: TensorCategory.CenterAlgorithm.algorithm1_correct
-
-Computes the simple objects of $\mathcal Z(\mathcal C)$ from the simple subobjects of the $I(X_i)$.
-```
-
-```result
-source: maurer2024computing
-item: Definition 4.3
-status: formalized with changes
-lean: TensorCategory.CenterAlgorithm.IsCenterGenerating
-
-Center-generating lists, with subobjects instead of subquotients.
-```
-
-```result
-source: maurer2024computing
-item: Algorithm 2
-status: formalized
-sort: 4.4.1
-lean: TensorCategory.CenterAlgorithm.algorithm2
-lean: TensorCategory.CenterAlgorithm.algorithm2_correct
-lean: TensorCategory.CenterAlgorithm.exists_mono_induced_iff
-
-Computes the simple objects of $\mathcal Z(\mathcal C)$ from a center-generating list.
-```
 
 **Theorem.** Suppose that for each $i$ we are given a list of pairwise non-isomorphic simple
 subobjects of $I(X_i)$, respectively $I(S_i)$ for a center-generating list $S$, that contains every
@@ -69,26 +38,6 @@ semisimple, for instance $\mathcal C$ pivotal with $\dim(\mathcal C)\neq0$.
 An object $J$ of $\mathcal C$ is *invertible* if its evaluation and coevaluation are isomorphisms
 [EGNO; Definition 2.11.1](@cite).
 
-```result
-source: EGNO
-item: Definition 2.11.1
-status: formalized
-lean: TensorCategory.CenterAlgorithm.IsInvertible
-
-Invertible objects.
-```
-
-```result
-source: maurer2024computing
-item: Lemma 4.4
-status: formalized with changes
-lean: TensorCategory.CenterAlgorithm.inducedIsoOfConj
-lean: TensorCategory.CenterAlgorithm.isCenterGenerating_of_conj
-
-$I(V)\cong I(J\otimes V\otimes J^*)$ for invertible $J$, with the definition of invertibility of
-EGNO.
-```
-
 **Theorem.** If $J$ is invertible and $W\cong J\otimes V\otimes J^*$, then $I(V)\cong I(W)$
 [maurer2024computing; Lemma 4.4](@cite). Hence, if every simple object of $\mathcal C$ is isomorphic
 to $J\otimes S_t\otimes J^*$ for some invertible $J$ and some $t$, then $S$ is center-generating.
@@ -104,16 +53,6 @@ $\operatorname{Hom}_{\mathcal C}(F(Z),V)\cong\operatorname{Hom}_{\mathcal C}(F(Z
 natural in $Z$. They come from the isomorphism $F(Z)\cong J\otimes F(Z)\otimes J^*$ given by
 the coevaluation of $J$ and the half-braiding at $J$, and from $J\otimes-\otimes J^*$ being
 bijective on morphisms.
-
-```result
-source: maurer2024computing
-item: Algorithm 3
-status: formalized
-sort: 4.4.2
-lean: TensorCategory.CenterAlgorithm.algorithm3_correct
-
-Computes Hom-spaces of $\mathcal Z(\mathcal C)$ through the objects $I(S_j)$.
-```
 
 **Theorem.** Let $\mathcal C$ be pivotal with $\dim(\mathcal C)\neq0$ and $S$ center-generating,
 and for each $j$
@@ -131,42 +70,11 @@ Since $\mathcal Z(\mathcal C)$ is semisimple, see
 simple summand embeds into some $I(S_j)$, and the embedding has a left inverse, so the component
 of a morphism $X\to Y$ at the summand factors through $I(S_j)$.
 
-!!! note "Comparison with the literature"
-    [maurer2024computing; Definition 4.3](@citet) ask for subquotients instead of subobjects. If
-    $\mathcal Z(\mathcal C)$ is semisimple, a simple subquotient is a subobject; this is not
-    formalized. They call $J$ invertible if $J\otimes J^*\cong\mathbf 1$; we have not formalized
-    that this agrees with [EGNO; Definition 2.11.1](@citet) in a fusion category. Their proof of
-    Lemma 4.4 compares the half-braidings of $I(V)$ and $I(J\otimes V\otimes J^*)$ summand by
-    summand.
-
 ## Half-braidings from their values on simple objects
 
 In a semisimple category a half-braiding is determined by its values on the simple objects. This
 reduces the description of an object of $\mathcal Z(\mathcal C)$ to finitely many morphisms in
 $\mathcal C$.
-
-```result
-source: maurer2024computing
-item: Lemma 3.1
-status: formalized
-lean: TensorCategory.halfBraidingEquiv
-lean: TensorCategory.hexagonFamily_of_span
-lean: TensorCategory.familyDecomp_of_simples
-
-A half-braiding is determined by its values on the simple objects, and values satisfying the
-equations (3.3) define a half-braiding.
-```
-
-```result
-source: mueger2003subfactors2
-item: Lemma 3.3
-status: formalized with changes
-lean: TensorCategory.halfBraidingEquiv
-lean: TensorCategory.hexagonFamily_of_span
-lean: TensorCategory.familyDecomp_of_simples
-
-A half-braiding is determined by its values on the simple objects.
-```
 
 **Theorem.** Let $\mathcal C$ be a semisimple rigid monoidal category over $k$, let $X_i$, $i\in\Gamma$,
 be objects of $\mathcal C$ such that every simple object is isomorphic to some $X_i$, and let
@@ -179,7 +87,9 @@ $t\colon X_l\to X_i\otimes X_j$
 a^{-1}_{Z,X_i,X_j}\circ(\mathrm{id}_Z\otimes t)=a_{X_i,X_j,Z}\circ(t\otimes\mathrm{id}_Z)\circ\gamma_l.
 ```
 Both sides are linear in $t$, so it suffices to check this for $t$ in a basis of
-$\operatorname{Hom}(X_l,X_i\otimes X_j)$.
+$\operatorname{Hom}(X_l,X_i\otimes X_j)$ [maurer2024computing; Lemma 3.1](@cite),
+[mueger2003subfactors2; Lemma 3.3](@cite), modified (see the
+[comment](../Literature/mueger2003subfactors2.md#comment-lemma-3.3)).
 
 ```lean-decl
 TensorCategory.halfBraidingEquiv
@@ -195,15 +105,6 @@ $f\colon X_i\to Y$, and a morphism out of $Z\otimes Y$ is determined by its comp
 $\mathrm{id}_Z\otimes f$. This gives that $\gamma$ is natural, unital and satisfies the hexagon, the
 last after decomposing $X_i\otimes X_j$. A natural, monoidal and unital family is invertible at
 every object with a dual, see [Duals](Center.md#Duals), so $\gamma$ is a half-braiding.
-
-!!! note "Comparison with the literature"
-    [mueger2003subfactors2; Lemma 3.3](@citet) has no unit condition and relates the families
-    above to natural families satisfying the hexagon, invertible or not. The proof there uses that the
-    endomorphisms of a simple object are scalars, over an algebraically closed field, to obtain the
-    naturality on the simple objects. We obtain it from the unit condition.
-    [maurer2024computing; Remark 3.2](@citet) say that the algebraically closed base field plays
-    no role in Müger's proof; it is used there for this naturality. Lemma 3.1 of
-    [maurer2024computing](@cite) holds over every field, since it contains the unit condition.
 
 ## A certificate for the simple objects
 
