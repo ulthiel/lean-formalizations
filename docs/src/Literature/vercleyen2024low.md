@@ -7,17 +7,17 @@ through pivotal coefficients, called P-symbols here. The formalized results are 
 ## Results
 
 * **Definition 2.2.1** (partially formalized: with nonzero $p_a$ in place of phases, and (2.17) for all matrix entries): A pivotal fusion system is a fusion system with pivotal coefficients $p_a$ satisfying (2.15)–(2.17); these correspond to the pivotal structures.
-  [Manual](../TensorCategory/Skeletal.md#Checking-skeletal-data), [`TensorCategory.SkeletalData.Cat.pivotalEquiv`](@lean)
+  [Manual](../TensorCategory/SkeletalStructures.md#The-pivotal-equations), [`TensorCategory.SkeletalData.Cat.pivotalEquiv`](@lean)
 * **Definition 2.2.1, Eqs. (2.15), (2.16)** (formalized): $p_1=1$ and $p_{a^*}=p_a^{-1}$.
-  [Manual](../TensorCategory/SkeletalStructures.md#Pivotal-structures), [`TensorCategory.FusionBasis.pSymbol_unit`](@lean), [`TensorCategory.FusionBasis.pSymbol_dualL`](@lean), [`TensorCategory.FusionBasis.IsPSolution.unit`](@lean), [`TensorCategory.FusionBasis.IsPSolution.dual`](@lean)
+  [Manual](../TensorCategory/SkeletalStructures.md#The-pivotal-equations), [`TensorCategory.FusionBasis.pSymbol_unit`](@lean), [`TensorCategory.FusionBasis.pSymbol_dualL`](@lean), [`TensorCategory.FusionBasis.IsPSolution.unit`](@lean), [`TensorCategory.FusionBasis.IsPSolution.dual`](@lean)
 * **Definition 2.2.1, Eq. (2.17)** (formalized more generally: including the off-diagonal entries): The pivotal coefficients of a pivotal fusion category satisfy the pivotal equations.
-  [Manual](../TensorCategory/SkeletalStructures.md#Pivotal-structures), [`TensorCategory.FusionBasis.pSymbol_eq_vercleyen`](@lean)
+  [Manual](../TensorCategory/SkeletalStructures.md#The-pivotal-equations), [`TensorCategory.FusionBasis.pSymbol_eq_vercleyen`](@lean)
 * **Definition 2.2.1, Eq. (2.18)** (formalized): The quantum dimension $d_a=p_a/[F^{aa^*a}_a]_{11}$ is the dimension of $X_a$.
-  [Manual](../TensorCategory/SkeletalStructures.md#Pivotal-structures), [`TensorCategory.FusionBasis.leftDim_eq`](@lean)
+  [Manual](../TensorCategory/SkeletalStructures.md#The-pivotal-equations), [`TensorCategory.FusionBasis.leftDim_eq`](@lean)
 * **Definition 2.2.1, sphericality** (formalized): A pivotal structure is spherical if and only if $d_a=d_{a^*}$ for all labels.
-  [Manual](../TensorCategory/SkeletalStructures.md#Pivotal-structures), [`TensorCategory.FusionBasis.isSpherical_iff`](@lean), [`TensorCategory.FusionBasis.isSpherical_iff_sq`](@lean), [`TensorCategory.SkeletalData.Cat.isSpherical_iff`](@lean)
+  [Manual](../TensorCategory/SkeletalStructures.md#Spherical-structures-and-change-of-basis), [`TensorCategory.FusionBasis.isSpherical_iff`](@lean), [`TensorCategory.FusionBasis.isSpherical_iff_sq`](@lean), [`TensorCategory.SkeletalData.Cat.isSpherical_iff`](@lean)
 * **Eq. (2.19)** (formalized): A gauge transformation multiplies $p_a$ by $[G^{aa^*}_1]_{11}/[G^{a^*a}_1]_{11}$.
-  [Manual](../TensorCategory/SkeletalStructures.md#Pivotal-structures), [`TensorCategory.FusionBasis.pSymbol_rebase`](@lean)
+  [Manual](../TensorCategory/SkeletalStructures.md#Spherical-structures-and-change-of-basis), [`TensorCategory.FusionBasis.pSymbol_rebase`](@lean)
 
 ```comment
 item: Definition 2.2.1

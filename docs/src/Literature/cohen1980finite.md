@@ -3,100 +3,101 @@
 [cohen1980finite](@citet) classifies the finite quaternionic reflection groups. The corrected
 classification is formalized, with existence and non-conjugacy of all groups; it is stated on
 [The Cohen classification](../CohenClassification.md), and its proof is on
-[Imprimitive groups](../CohenImprimitive.md) and [Primitive groups](../CohenPrimitive.md).
+[Imprimitive symplectic reflection groups](../CohenImprimitive.md) and
+[Primitive symplectic reflection groups](../CohenPrimitive.md).
 
 ## Results
 
 * **§1** (formalized): A quaternionic group is complex if $V=W\oplus Wj$ for an invariant complex subspace $W$, and proper otherwise.
-  [`SymplecticReflectionGroup.IsComplex`](@lean)
+  [Manual](../CohenClassification.md#Setting), [`SymplecticReflectionGroup.IsComplex`](@lean)
 * **Example 1.1** (formalized): The finite subgroups of the unit quaternions up to conjugacy: $C_m$, $D_m$, $T$, $O$, $I$.
-  [Manual](../CohenClassification.md#Reductions,-rank-one-and-non-conjugacy), [`SymplecticReflectionGroup.rankOne_classification`](@lean), [`SymplecticReflectionGroup.cohen_finite_subgroup`](@lean)
+  [Manual](../CohenClassification.md#Groups-of-rank-one), [`SymplecticReflectionGroup.rankOne_classification`](@lean), [`SymplecticReflectionGroup.cohen_finite_subgroup`](@lean)
 * **Example 1.1, Theorems 2.6, 2.9, 3.6 and 4.2** (formalized with correction): The finite quaternionic reflection groups up to conjugacy.
-  [Manual](../CohenClassification.md#The-classification-theorem), [`SymplecticReflectionGroup.cohen_compact`](@lean), [`SymplecticReflectionGroup.cohen_classification`](@lean)
+  [Manual](../CohenClassification.md#Classification-up-to-conjugacy), [`SymplecticReflectionGroup.cohen_compact`](@lean), [`SymplecticReflectionGroup.cohen_classification`](@lean)
 * **Proposition 1.2 (i)** (formalized more generally: an iff, for any set of linear maps commuting with J): A symplectically irreducible proper group acts irreducibly on the complexification.
-  [Manual](../CohenClassification.md), [`SymplecticReflectionGroup.isIrreducible_iff`](@lean)
+  [Manual](../CohenClassification.md#Irreducibility-over-the-complex-numbers), [`SymplecticReflectionGroup.isIrreducible_iff`](@lean)
 * **Proposition 1.2 (ii), (iii)** (formalized more generally: (ii) for every irreducible unitary group, (iii) for every system of imprimitivity whose members are not $J$-stable): The members of a system of imprimitivity of the complexification are pairwise orthogonal, and $(Jx\mid y)=0$ for $x$, $y$ in the same member.
-  [`SymplecticReflectionGroup.isOrtho_of_isIrreducible`](@lean), [`SymplecticReflectionGroup.inner_map_eq_zero_of_mem`](@lean)
+  [Manual](../CohenPrimitive.md#Systems-of-imprimitivity-over-the-complex-numbers), [`SymplecticReflectionGroup.isOrtho_of_isIrreducible`](@lean), [`SymplecticReflectionGroup.inner_map_eq_zero_of_mem`](@lean)
 * **Proposition 1.4, (iii) ⇒ (ii)** (formalized more generally: for any set of unitary maps preserving a nondegenerate alternating form): Finite groups preserving a symplectic form are conjugate into the unitary symplectic group.
-  [Manual](../CohenClassification.md#Reductions,-rank-one-and-non-conjugacy), [`QuaternionicStructure.exists_of_isAlt`](@lean), [`SymplecticReflectionGroup.exists_of_isAlt`](@lean)
+  [Manual](../CohenClassification.md#Quaternionic-structures-from-symplectic-forms), [`QuaternionicStructure.exists_of_isAlt`](@lean), [`SymplecticReflectionGroup.exists_of_isAlt`](@lean)
 * **Definition 1.5** (formalized): Quaternionic reflections and quaternionic reflection groups.
-  [Manual](../CohenClassification.md#Symplectic-reflection-groups), [`SymplecticReflectionGroup.IsSymplecticReflection`](@lean), [`SymplecticReflectionGroup.IsSymplecticReflectionGroup`](@lean)
+  [Manual](../CohenClassification.md#Setting), [`SymplecticReflectionGroup.IsSymplecticReflection`](@lean), [`SymplecticReflectionGroup.IsSymplecticReflectionGroup`](@lean)
 * **Proposition 1.6 (iii)** (formalized): Decomposition of a symplectic reflection group into symplectically irreducible ones.
-  [Manual](../CohenClassification.md#Reductions,-rank-one-and-non-conjugacy), [`SymplecticReflectionGroup.decomposition`](@lean)
+  [Manual](../CohenClassification.md#Decomposition-into-symplectically-irreducible-groups), [`SymplecticReflectionGroup.decomposition`](@lean)
 * **1.7** (formalized): The groups $H_a$ and $K_a$ attached to a root $a$.
-  [`SymplecticReflectionGroup.reflStab`](@lean), [`SymplecticReflectionGroup.unitStab`](@lean)
+  [Manual](../CohenPrimitive.md#The-root-data-of-Table-II), [`SymplecticReflectionGroup.reflStab`](@lean), [`SymplecticReflectionGroup.unitStab`](@lean)
 * **Corollary 1.8 (i)** (partially formalized: only the finiteness of $K_a$): $K_a$ is a finite subgroup of $\operatorname{U}_1(\mathbb H)$ containing $H_a$ as a normal subgroup.
-  [`SymplecticReflectionGroup.finite_unitStab`](@lean)
+  [Manual](../CohenPrimitive.md#The-root-data-of-Table-II), [`SymplecticReflectionGroup.finite_unitStab`](@lean)
 * **Corollary 1.8 (ii), (iii)** (formalized): The groups $H_a$ and $K_a$ are invariant under the group and conjugated by scalars.
-  [Manual](../CohenPrimitive.md), [`SymplecticReflectionGroup.reflStab_map`](@lean), [`SymplecticReflectionGroup.reflStab_qsmul`](@lean), [`SymplecticReflectionGroup.unitStab_map`](@lean), [`SymplecticReflectionGroup.unitStab_qsmul`](@lean)
+  [Manual](../CohenPrimitive.md#The-root-data-of-Table-II), [`SymplecticReflectionGroup.reflStab_map`](@lean), [`SymplecticReflectionGroup.reflStab_qsmul`](@lean), [`SymplecticReflectionGroup.unitStab_map`](@lean), [`SymplecticReflectionGroup.unitStab_qsmul`](@lean)
 * **2.1** (formalized): $G(K,H,\alpha)$ has order $2|K||H|$ and is an irreducible reflection group if $L_\alpha$ generates $K$ and $K\ne C_1,C_2$.
-  [Manual](../CohenImprimitive.md), [`SymplecticReflectionGroup.card_cohenGroup`](@lean), [`SymplecticReflectionGroup.isSymplecticReflectionGroup_cohenGroup`](@lean), [`SymplecticReflectionGroup.isSymplecticallyIrreducible_cohenGroup`](@lean)
+  [Manual](../CohenImprimitive.md#The-groups-G(K,H,α)), [`SymplecticReflectionGroup.card_cohenGroup`](@lean), [`SymplecticReflectionGroup.isSymplecticReflectionGroup_cohenGroup`](@lean), [`SymplecticReflectionGroup.isSymplecticallyIrreducible_cohenGroup`](@lean)
 * **Theorem 2.2** (formalized): The imprimitive groups of rank two are the groups $G(K,H,\alpha)$ with $L_\alpha$ generating $K$.
-  [Manual](../CohenImprimitive.md#Classification), [`SymplecticReflectionGroup.eq_cohenGroup`](@lean)
+  [Manual](../CohenImprimitive.md#Imprimitive-groups-of-rank-two), [`SymplecticReflectionGroup.eq_cohenGroup`](@lean)
 * **Lemma 2.3** (formalized with correction): If $K$ and $K'$ are not conjugate, then $G(K,H,\alpha)$ and $G(K',H',\beta)$ are not conjugate.
-  [Manual](../CohenImprimitive.md#Classification), [`SymplecticReflectionGroup.conj_cohenGroup_cases`](@lean)
+  [Manual](../CohenImprimitive.md#Conjugacy-of-groups-of-rank-two), [`SymplecticReflectionGroup.conj_cohenGroup_cases`](@lean)
 * **Lemma 2.4** (partially formalized: (iii) only for $H\not\subseteq\{\pm1\}$): Conjugacy criteria for the groups $G(K,H,\alpha)$.
-  [Manual](../CohenImprimitive.md#Classification), [`SymplecticReflectionGroup.exists_conj_cohenGroup`](@lean), [`SymplecticReflectionGroup.exists_conj_cohenGroup_twist`](@lean), [`SymplecticReflectionGroup.conj_pairGroup_cases`](@lean)
+  [Manual](../CohenImprimitive.md#Conjugacy-of-groups-of-rank-two), [`SymplecticReflectionGroup.exists_conj_cohenGroup`](@lean), [`SymplecticReflectionGroup.exists_conj_cohenGroup_twist`](@lean), [`SymplecticReflectionGroup.conj_pairGroup_cases`](@lean)
 * **Remark 2.5** (partially formalized: without the identification with $G(mr,r,2)$): For abelian $K/H$, $\alpha$ is the inversion; for cyclic $K$ the group is complex, namely $G(mr,r,2)$.
-  [Manual](../CohenImprimitive.md), [`SymplecticReflectionGroup.eq_inv_of_comm`](@lean), [`SymplecticReflectionGroup.isComplex_cohenGroup_cyclicQ`](@lean)
+  [Manual](../CohenImprimitive.md#The-groups-G(K,H,α)), [`SymplecticReflectionGroup.eq_inv_of_comm`](@lean), [`SymplecticReflectionGroup.isComplex_cohenGroup_cyclicQ`](@lean)
 * **Theorem 2.6, Table I** (formalized with correction): The rows for $K=T$: four groups up to conjugacy, one of them complex.
-  [Manual](../CohenImprimitive.md), [`SymplecticReflectionGroup.classification_cohenT`](@lean)
+  [Manual](../CohenImprimitive.md#The-imprimitive-groups-of-rank-two), [`SymplecticReflectionGroup.classification_cohenT`](@lean)
 * **Theorem 2.6, Table I** (formalized with correction): The rows for $K=O$: six groups, one complex and one conjugate to $G(T,C_2,c_{o_0})$.
-  [Manual](../CohenImprimitive.md), [`SymplecticReflectionGroup.classification_cohenO`](@lean)
+  [Manual](../CohenImprimitive.md#The-imprimitive-groups-of-rank-two), [`SymplecticReflectionGroup.classification_cohenO`](@lean)
 * **Theorem 2.6, Table I** (formalized with correction): The rows for $K=I$: four proper groups and one complex group.
-  [Manual](../CohenImprimitive.md), [`SymplecticReflectionGroup.classification_cohenI`](@lean)
+  [Manual](../CohenImprimitive.md#The-imprimitive-groups-of-rank-two), [`SymplecticReflectionGroup.classification_cohenI`](@lean)
 * **Theorem 2.6, Table I** (formalized with correction): The rows for $K=D_m$: one group is complex, and the groups $G_m(a,b,ab)$ with $ab$ odd and $1<ab<m$ are missing.
-  [Manual](../CohenImprimitive.md), [`SymplecticReflectionGroup.classification_cohenD`](@lean)
+  [Manual](../CohenImprimitive.md#Groups-of-rank-two-with-dicyclic-K), [`SymplecticReflectionGroup.classification_cohenD`](@lean)
 * **Theorem 2.6, Table I** (formalized with correction): Imprimitive irreducible groups of rank two are complex or conjugate to exactly one group of the corrected list.
-  [Manual](../CohenImprimitive.md#Classification), [`SymplecticReflectionGroup.cohen_rankTwo`](@lean)
+  [Manual](../CohenImprimitive.md#The-imprimitive-groups-of-rank-two), [`SymplecticReflectionGroup.cohen_rankTwo`](@lean)
 * **2.8** (formalized): The groups $G_n(K,H)$ are irreducible imprimitive symplectic reflection groups of order $|H|\,|K|^{n-1}n!$.
-  [Manual](../CohenImprimitive.md), [`SymplecticReflectionGroup.monomialGroup`](@lean), [`SymplecticReflectionGroup.isSymplecticReflectionGroup_monomialGroup`](@lean), [`SymplecticReflectionGroup.card_monomialGroup`](@lean)
+  [Manual](../CohenImprimitive.md#The-monomial-groups), [`SymplecticReflectionGroup.monomialGroup`](@lean), [`SymplecticReflectionGroup.isSymplecticReflectionGroup_monomialGroup`](@lean), [`SymplecticReflectionGroup.card_monomialGroup`](@lean)
 * **Theorem 2.9** (formalized): The imprimitive groups of rank at least three are the groups $G_n(K,H)$, with $K$ and $H$ unique up to conjugacy.
-  [Manual](../CohenImprimitive.md#Classification), [`SymplecticReflectionGroup.eq_monomialGroup`](@lean), [`SymplecticReflectionGroup.conj_of_monomialGroup_conj`](@lean)
+  [Manual](../CohenImprimitive.md#Imprimitive-groups-of-rank-at-least-three), [`SymplecticReflectionGroup.eq_monomialGroup`](@lean), [`SymplecticReflectionGroup.conj_of_monomialGroup_conj`](@lean)
 * **3.1** (formalized): For $H\le\operatorname{GL}_2(\mathbb C)$ containing $\det(h)I_2$ for all $h\in H$, the group $E(H)$ generated by the block matrices $\operatorname{diag}(h,(h^t)^{-1})$ and the element $s$.
-  [Manual](../CohenPrimitive.md#Groups-E(H)), [`SymplecticReflectionGroup.cohenE`](@lean), [`SymplecticReflectionGroup.IsCohenSwap`](@lean)
+  [Manual](../CohenClassification.md#The-groups-of-the-list)), [`SymplecticReflectionGroup.cohenE`](@lean), [`SymplecticReflectionGroup.IsCohenSwap`](@lean)
 * **Lemma 3.2** (formalized with correction): The groups $E(H)$ are primitive symplectic reflection groups.
-  [Manual](../CohenPrimitive.md#Groups-E(H)), [`SymplecticReflectionGroup.cohenE`](@lean), [`SymplecticReflectionGroup.IsCohenSwap.cohenE_cohenH`](@lean), [`SymplecticReflectionGroup.exists_det_sq_ne_one`](@lean)
+  [Manual](../CohenPrimitive.md#The-groups-E(H))), [`SymplecticReflectionGroup.cohenE`](@lean), [`SymplecticReflectionGroup.IsCohenSwap.cohenE_cohenH`](@lean), [`SymplecticReflectionGroup.exists_det_sq_ne_one`](@lean)
 * **Lemma 3.3** (formalized): The groups $E(H)$ and the list of the groups $H$, in coordinate-free form.
-  [Manual](../CohenPrimitive.md#Groups-E(H)), [`SymplecticReflectionGroup.cohenH`](@lean), [`SymplecticReflectionGroup.exists_eq_cohenH`](@lean), [`SymplecticReflectionGroup.exists_eq_cohenE`](@lean)
+  [Manual](../CohenPrimitive.md#Primitive-groups-that-are-imprimitive-over-the-complex-numbers)), [`SymplecticReflectionGroup.cohenH`](@lean), [`SymplecticReflectionGroup.exists_eq_cohenH`](@lean), [`SymplecticReflectionGroup.exists_eq_cohenE`](@lean)
 * **Lemma 3.4 (i)** (partially formalized: only $\dim V_h\le2$): The members of a system of imprimitivity of the complexification of a proper primitive group have dimension at most $2$.
-  [`SymplecticReflectionGroup.finrank_le_two`](@lean)
+  [Manual](../CohenPrimitive.md#Systems-of-imprimitivity-over-the-complex-numbers), [`SymplecticReflectionGroup.finrank_le_two`](@lean)
 * **Lemma 3.4 (iii)** (partially formalized: for members of dimension $2$): A reflection that moves a member interchanges two members and fixes the others.
-  [`SymplecticReflectionGroup.apply_eq_of_map_ne`](@lean)
+  [Manual](../CohenPrimitive.md#Systems-of-imprimitivity-over-the-complex-numbers), [`SymplecticReflectionGroup.apply_eq_of_map_ne`](@lean)
 * **Theorem 3.6** (formalized more generally: an iff, without three groups H for which E(H) is imprimitive): A primitive proper group with imprimitive complexification has rank $2$ and is a group $E(H)$ of Lemma 3.3.
-  [Manual](../CohenPrimitive.md#Groups-E(H)), [`SymplecticReflectionGroup.classification_complexImprimitive`](@lean)
+  [Manual](../CohenPrimitive.md#Primitive-groups-that-are-imprimitive-over-the-complex-numbers)), [`SymplecticReflectionGroup.classification_complexImprimitive`](@lean)
 * **Proposition 4.1** (partially formalized: not the descriptions (O)–(U) of the groups): A group whose complexification is primitive has $n\le5$, and reflections of order at least $3$ occur only for $n\le3$.
-  [Manual](../CohenPrimitive.md#Groups-primitive-over-%5C%5Cmathbb-C), [`SymplecticReflectionGroup.orderOf_isSymplecticReflection_eq_two`](@lean), [`SymplecticReflectionGroup.finrank_le_ten`](@lean), [`SymplecticReflectionGroup.OrderThree.IsQFrame.axes_and_orders`](@lean)
+  [Manual](../CohenPrimitive.md#Orders-of-symplectic-reflections), [`SymplecticReflectionGroup.orderOf_isSymplecticReflection_eq_two`](@lean), [`SymplecticReflectionGroup.finrank_le_ten`](@lean), [`SymplecticReflectionGroup.OrderThree.IsQFrame.axes_and_orders`](@lean)
 * **Theorem 4.2** (formalized with correction: the rows $O_1$, $O_3$ and $T$ of Table II; the properties of Table III only in part): For each root system $\Sigma$ of Table II, $W(\Sigma)$ is a primitive quaternionic reflection group with the properties of Table III, and every quaternionic reflection group with primitive complexification is conjugate to one of them.
-  [Manual](../CohenPrimitive.md#Groups-primitive-over-%5C%5Cmathbb-C), [`SymplecticReflectionGroup.classification_primitive`](@lean), [`SymplecticReflectionGroup.classification_high`](@lean), [`SymplecticReflectionGroup.CohenPrimType.eq_of_conj`](@lean)
+  [Manual](../CohenPrimitive.md#The-thirteen-groups-primitive-over-the-complex-numbers), [`SymplecticReflectionGroup.classification_primitive`](@lean), [`SymplecticReflectionGroup.classification_high`](@lean), [`SymplecticReflectionGroup.CohenPrimType.eq_of_conj`](@lean)
 * **Table II (O₁)** (formalized with correction): The root lines of $O_1$: $10$ lines, with $H_a$, $K_a$ conjugate to $C_3$, $D_3$ for every root.
-  [Manual](../CohenPrimitive.md), [`SymplecticReflectionGroup.Witting.ccrd_image_o1`](@lean)
+  [Manual](../CohenPrimitive.md#The-root-data-of-Table-II), [`SymplecticReflectionGroup.Witting.ccrd_image_o1`](@lean)
 * **Table II (O₂)** (partially formalized: the root lines are those of a model): The root lines of $O_2$: $20$ lines, with $H_a$, $K_a$ conjugate to $C_3$, $D_3$ for every root.
-  [Manual](../CohenPrimitive.md), [`SymplecticReflectionGroup.Witting.ccrd_image_o2`](@lean), [`SymplecticReflectionGroup.OrderThree.roots_eq_o1_or_o2`](@lean)
+  [Manual](../CohenPrimitive.md#The-root-data-of-Table-II), [`SymplecticReflectionGroup.Witting.ccrd_image_o2`](@lean), [`SymplecticReflectionGroup.OrderThree.roots_eq_o1_or_o2`](@lean)
 * **Table II (Q)** (formalized): The root lines of $Q$: they generate the group of the coordinate system $Q$, $63$ lines, $H=C_2$, $K=D_3$.
-  [Manual](../CohenPrimitive.md), [`SymplecticReflectionGroup.reflClosure_cohenQ`](@lean)
+  [Manual](../CohenPrimitive.md#The-root-data-of-Table-II), [`SymplecticReflectionGroup.reflClosure_cohenQ`](@lean)
 * **Table II (S₂)** (formalized): The root lines of $S_2$: the lines of the coordinate system $S_2$, $72$ lines, $H=C_2$, $K=T$.
-  [Manual](../CohenPrimitive.md), [`SymplecticReflectionGroup.reflClosure_cohenS2`](@lean)
+  [Manual](../CohenPrimitive.md#The-root-data-of-Table-II), [`SymplecticReflectionGroup.reflClosure_cohenS2`](@lean)
 * **Table II (S₃)** (formalized): The root lines of $S_3$: the lines of the coordinate system $S_3$, $180$ lines, $H=C_2$, $K=T$.
-  [Manual](../CohenPrimitive.md), [`SymplecticReflectionGroup.reflClosure_cohenS3`](@lean)
+  [Manual](../CohenPrimitive.md#The-root-data-of-Table-II), [`SymplecticReflectionGroup.reflClosure_cohenS3`](@lean)
 * **Table II (S₁)** (formalized): The root lines of $S_1$: they generate the group of the coordinate system $S_1$, $36$ lines, $H=C_2$, $K=T$.
-  [Manual](../CohenPrimitive.md), [`SymplecticReflectionGroup.reflClosure_cohenS1`](@lean)
+  [Manual](../CohenPrimitive.md#The-root-data-of-Table-II), [`SymplecticReflectionGroup.reflClosure_cohenS1`](@lean)
 * **Table II (U)** (formalized): The root lines of $U$: they generate the group of the coordinate system $U$, $165$ lines, $H=C_2$, $K=T$.
-  [Manual](../CohenPrimitive.md), [`SymplecticReflectionGroup.reflClosure_cohenU`](@lean)
+  [Manual](../CohenPrimitive.md#The-root-data-of-Table-II), [`SymplecticReflectionGroup.reflClosure_cohenU`](@lean)
 * **Table II (R)** (formalized): The root lines of $R$: they generate the group of the coordinate system $R$, $315$ lines, $H=C_2$, $K=I$.
-  [Manual](../CohenPrimitive.md), [`SymplecticReflectionGroup.reflClosure_cohenR`](@lean)
+  [Manual](../CohenPrimitive.md#The-root-data-of-Table-II), [`SymplecticReflectionGroup.reflClosure_cohenR`](@lean)
 * **Table II (T)** (formalized with correction): The root lines of $T$ ($n=4$): they generate the group of the coordinate system $T$, $180$ lines, $H=C_2$, $K=I$.
-  [Manual](../CohenPrimitive.md), [`SymplecticReflectionGroup.reflClosure_cohenT`](@lean)
+  [Manual](../CohenPrimitive.md#The-root-data-of-Table-II), [`SymplecticReflectionGroup.reflClosure_cohenT`](@lean)
 * **Table II (P₁)** (formalized): The root system $P_1$: its reflections generate $P(\pi D_5\pi^{-1})$, $10$ lines, with $H_a$, $K_a$ conjugate to $\langle j\rangle$, $D_2$ for every root.
-  [Manual](../CohenPrimitive.md), [`SymplecticReflectionGroup.OrderThree.reflClosure_cohenP1`](@lean)
+  [Manual](../CohenPrimitive.md#The-root-data-of-Table-II), [`SymplecticReflectionGroup.OrderThree.reflClosure_cohenP1`](@lean)
 * **Table II (P₂)** (formalized): The root system $P_2$: its reflections generate $P(A_5)$, $10$ lines, with $H_a$, $K_a$ conjugate to $D_2$, $T$ for every root.
-  [Manual](../CohenPrimitive.md), [`SymplecticReflectionGroup.OrderThree.reflClosure_cohenP2`](@lean)
+  [Manual](../CohenPrimitive.md#The-root-data-of-Table-II), [`SymplecticReflectionGroup.OrderThree.reflClosure_cohenP2`](@lean)
 * **Table II (P₃)** (formalized): The root system $P_3$: its reflections generate $P(S_5)$, $40$ lines, with $H_a=C_2$ and $K_a$ conjugate to $O$ for every root.
-  [Manual](../CohenPrimitive.md), [`SymplecticReflectionGroup.OrderThree.reflClosure_cohenP3`](@lean)
+  [Manual](../CohenPrimitive.md#The-root-data-of-Table-II), [`SymplecticReflectionGroup.OrderThree.reflClosure_cohenP3`](@lean)
 * **Table II (O₃)** (formalized with correction): The root system $O_3$: $30$ lines, with $H_a=C_2$ and $K_a$ conjugate to $T$ for every root.
-  [Manual](../CohenPrimitive.md), [`SymplecticReflectionGroup.OrderThree.reflClosure_cohenO3`](@lean)
+  [Manual](../CohenPrimitive.md#The-root-data-of-Table-II), [`SymplecticReflectionGroup.OrderThree.reflClosure_cohenO3`](@lean)
 * **Table III (O₃)** (partially formalized: only the order): $W(O_3)$ has order $1440$.
-  [`SymplecticReflectionGroup.OrderThree.card_o3Model`](@lean)
+  [Manual](../CohenPrimitive.md#The-thirteen-groups-primitive-over-the-complex-numbers), [`SymplecticReflectionGroup.OrderThree.card_o3Model`](@lean)
 
 ```comment
 
@@ -397,7 +398,7 @@ $O_1$, $O_3$ and $T$, generate these models in explicit frames. Of the data of T
 order of $W(O_3)$ is formalized. The proof does not use the classifications of primitive complex
 linear groups by Huffman, Wales and Blichfeldt on which Cohen relies; it follows the proof of the
 Shephard–Todd classification in [lehrer2009unitary](@cite), see
-[Primitive groups](../CohenPrimitive.md).
+[Primitive symplectic reflection groups](../CohenPrimitive.md#The-thirteen-groups-primitive-over-the-complex-numbers).
 ```
 
 ```correction

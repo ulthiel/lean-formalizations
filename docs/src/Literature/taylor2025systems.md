@@ -3,16 +3,18 @@
 [taylor2025systems](@citet) determines the rank two quaternionic reflection groups with more than
 one system of imprimitivity and revises the imprimitive part of Cohen's list in Cohen's notation
 $G(K,H,\varphi)$. The formalization classifies the groups with $K=D_m$ in Waldron's
-parametrization instead (see [Imprimitive groups](../CohenImprimitive.md)) and relates the two.
+parametrization instead, see
+[Imprimitive symplectic reflection groups](../CohenImprimitive.md#Groups-of-rank-two-with-dicyclic-K),
+and relates the two.
 
 ## Results
 
 * **Definition 4.13, Theorem 4.14** (formalized): The groups $G(D_m,C_\ell,\psi_r)$ under the conditions of Theorem 4.14 are Waldron's groups $G_m(a,b,n)$ of the list, and conversely.
-  [Manual](../CohenImprimitive.md), [`SymplecticReflectionGroup.taylorPairs`](@lean), [`SymplecticReflectionGroup.mem_taylorPairs_iff`](@lean), [`SymplecticReflectionGroup.taylor_params`](@lean), [`SymplecticReflectionGroup.exists_taylor_param`](@lean), [`SymplecticReflectionGroup.mem_taylorPairs_sub_iff`](@lean), [`SymplecticReflectionGroup.taylorPairs_twelve`](@lean)
+  [Manual](../CohenImprimitive.md#Groups-of-rank-two-with-dicyclic-K), [`SymplecticReflectionGroup.taylorPairs`](@lean), [`SymplecticReflectionGroup.mem_taylorPairs_iff`](@lean), [`SymplecticReflectionGroup.taylor_params`](@lean), [`SymplecticReflectionGroup.exists_taylor_param`](@lean), [`SymplecticReflectionGroup.mem_taylorPairs_sub_iff`](@lean), [`SymplecticReflectionGroup.taylorPairs_twelve`](@lean)
 * **Theorem 7.7** (formalized): For odd $m$, the groups $G(D_m,C_2,\psi_1)$ and $G(D_{2m},1,\psi_{2m-1})$ are conjugate in $\operatorname{U}_2(\mathbb H)$.
-  [`SymplecticReflectionGroup.conj_dicPairs_odd`](@lean)
+  [Manual](../CohenClassification.md#Non-conjugacy), [`SymplecticReflectionGroup.conj_dicPairs_odd`](@lean)
 * **Theorem 7.9** (partially formalized: only that the three groups are imprimitive): The primitive complex reflection groups $C_4\boxdot O$, $C_4\boxdot_2O$ and $C_4\boxdot I$ are, as quaternionic groups, conjugate to $G(O,C_2,1)$, $G(O,1,\beta)$ and $G(I,C_2,1)$.
-  [`SymplecticReflectionGroup.exists_det_sq_ne_one`](@lean)
+  [Manual](../CohenPrimitive.md#The-groups-E(H)), [`SymplecticReflectionGroup.exists_det_sq_ne_one`](@lean)
 
 ```comment
 item: Theorem 4.14
@@ -24,7 +26,7 @@ $\kappa=n/\gcd(n,r+1)$ and $\nu=n/\gcd(n,r-1)$, the formalization proves that th
 $G_m(\kappa,\nu,n)$, indexed as on [The Cohen classification](../CohenClassification.md) by the
 exponent of the generator of $H$, and that every group $G_m(a,b,n)$ of the list arises in this way;
 replacing $r$ by $n-r$ exchanges $a$ and $b$. Together with the classification of the groups with
-$K=D_m$ on [Imprimitive groups](../CohenImprimitive.md), this gives the classification of
+$K=D_m$ on [Imprimitive symplectic reflection groups](../CohenImprimitive.md#Groups-of-rank-two-with-dicyclic-K), this gives the classification of
 Theorem 4.14 in Waldron's parameters.
 
 Lean: [`SymplecticReflectionGroup.taylor_params`](@lean), [`SymplecticReflectionGroup.exists_taylor_param`](@lean), [`SymplecticReflectionGroup.mem_taylorPairs_iff`](@lean), [`SymplecticReflectionGroup.mem_taylorPairs_sub_iff`](@lean).
