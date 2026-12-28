@@ -9,18 +9,35 @@ unitary category by unitary half-braidings. The formalized results are on
 
 ## Results
 
-* **Theorem 1.2** (formalized more generally: over a perfect field): The center of a spherical fusion category with $\dim(\mathcal C)\neq0$ over an algebraically closed field is modular.
-  [Manual](../TensorCategory/ModularCenter.md#The-center-of-a-spherical-fusion-category), [`TensorCategory.Center.isWeakModular_center`](@lean), [`TensorCategory.Center.isModular_center`](@lean), [`TensorCategory.Center.isModular_scalarExt_center`](@lean)
-* **Lemma 3.2** (partially formalized: the invertibility, also for non-strict categories): For a family $e_X(Y)$ satisfying (i) and (ii), (iii) implies $e_X(\mathbf 1)=\mathrm{id}_X$, and if $e_X(\mathbf 1)=\mathrm{id}_X$ and $Y$ has a right dual, then $e_X(Y)$ is invertible.
-  [Manual](../TensorCategory/Center.md#Duals-in-the-center), [`TensorCategory.Center.lax_hom_inv`](@lean), [`TensorCategory.Center.lax_inv_hom`](@lean)
-* **Lemma 3.3** (partially formalized: for half-braidings, with a unit condition): A half-braiding is determined by its values on the simple objects.
-  [Manual](../TensorCategory/CenterSimples.md#Half-braidings-from-their-values-on-simple-objects), [`TensorCategory.halfBraidingEquiv`](@lean), [`TensorCategory.hexagonFamily_of_span`](@lean), [`TensorCategory.familyDecomp_of_simples`](@lean)
-* **Definition 6.1** (formalized): The unitary quantum double: the center with unitary half-braidings.
-  [Manual](../TensorCategory/CenterUnitary.md#Unitary-half-braidings), [`TensorCategory.IsUnitaryHalfBraiding`](@lean), [`TensorCategory.unitaryCenter`](@lean), [`TensorCategory.UnitaryCenter`](@lean)
-* **Lemma 6.2** (partially formalized: the positivity of the dagger only for fusion categories): The unitary center of a tensor $*$-category is a $*$-category.
-  [Manual](../TensorCategory/CenterUnitary.md#The-dagger-of-the-unitary-center), [`TensorCategory.dag_comm`](@lean), [`TensorCategory.UnitaryCenter.dag`](@lean), [`TensorCategory.dagger_unitaryCenter`](@lean)
-* **Theorem 6.4** (partially formalized: the equivalence, not the modularity): The unitary center of a tensor $*$-category with simple unit, finitely many simple objects, conjugates, direct sums and subobjects is monoidally equivalent to the center. The equivalence is formalized, and it is braided. The consequence that the unitary center is modular is not.
-  [Manual](../TensorCategory/CenterUnitary.md#The-unitary-center-is-equivalent-to-the-center), [`TensorCategory.exists_iso_isUnitaryHalfBraiding`](@lean), [`TensorCategory.isEquivalence_unitaryCenter_ι`](@lean), [`TensorCategory.unitaryCenterEquivalence`](@lean)
+**Theorem 1.2.** The center of a spherical fusion category with $\dim(\mathcal C)\neq0$ over an algebraically closed field is modular.\
+Status: Formalized more generally (over a perfect field)\
+Manual: [Modularity of centers › The center of a spherical fusion category](../TensorCategory/ModularCenter.md#The-center-of-a-spherical-fusion-category)\
+Lean: [`TensorCategory.Center.isWeakModular_center`](@lean), [`TensorCategory.Center.isModular_center`](@lean), [`TensorCategory.Center.isModular_scalarExt_center`](@lean)
+
+**Lemma 3.2.** For a family $e_X(Y)$ satisfying (i) and (ii), (iii) implies $e_X(\mathbf 1)=\mathrm{id}_X$, and if $e_X(\mathbf 1)=\mathrm{id}_X$ and $Y$ has a right dual, then $e_X(Y)$ is invertible.\
+Status: Partially formalized (the invertibility, also for non-strict categories)\
+Manual: [The Drinfeld center › Duals in the center](../TensorCategory/Center.md#Duals-in-the-center)\
+Lean: [`TensorCategory.Center.lax_hom_inv`](@lean), [`TensorCategory.Center.lax_inv_hom`](@lean)
+
+**Lemma 3.3.** A half-braiding is determined by its values on the simple objects.\
+Status: Partially formalized (for half-braidings, with a unit condition)\
+Manual: [Computing the simple objects of the center › Half-braidings from their values on simple objects](../TensorCategory/CenterSimples.md#Half-braidings-from-their-values-on-simple-objects)\
+Lean: [`TensorCategory.halfBraidingEquiv`](@lean), [`TensorCategory.hexagonFamily_of_span`](@lean), [`TensorCategory.familyDecomp_of_simples`](@lean)
+
+**Definition 6.1.** The unitary quantum double: the center with unitary half-braidings.\
+Status: Formalized\
+Manual: [The unitary center › Unitary half-braidings](../TensorCategory/CenterUnitary.md#Unitary-half-braidings)\
+Lean: [`TensorCategory.IsUnitaryHalfBraiding`](@lean), [`TensorCategory.unitaryCenter`](@lean), [`TensorCategory.UnitaryCenter`](@lean)
+
+**Lemma 6.2.** The unitary center of a tensor $*$-category is a $*$-category.\
+Status: Partially formalized (the positivity of the dagger only for fusion categories)\
+Manual: [The unitary center › The dagger of the unitary center](../TensorCategory/CenterUnitary.md#The-dagger-of-the-unitary-center)\
+Lean: [`TensorCategory.dag_comm`](@lean), [`TensorCategory.UnitaryCenter.dag`](@lean), [`TensorCategory.dagger_unitaryCenter`](@lean)
+
+**Theorem 6.4.** The unitary center of a tensor $*$-category with simple unit, finitely many simple objects, conjugates, direct sums and subobjects is monoidally equivalent to the center. The equivalence is formalized, and it is braided. The consequence that the unitary center is modular is not.\
+Status: Partially formalized (the equivalence, not the modularity)\
+Manual: [The unitary center › The unitary center is equivalent to the center](../TensorCategory/CenterUnitary.md#The-unitary-center-is-equivalent-to-the-center)\
+Lean: [`TensorCategory.exists_iso_isUnitaryHalfBraiding`](@lean), [`TensorCategory.isEquivalence_unitaryCenter_ι`](@lean), [`TensorCategory.unitaryCenterEquivalence`](@lean)
 
 ```comment
 item: Theorem 1.2

@@ -42,7 +42,7 @@ $c$ is the unit label.
 The indexing is that of [bonderson2007nonabelian; Eq. (2.6)](@cite), the normalization that of
 [bonderson2007nonabelian; pp. 13, 15](@cite). The pentagon equation corrects
 [bonderson2007nonabelian; Eq. (2.9)](@cite); see the
-[correction](../Literature/bonderson2007nonabelian.md#correction-eq.-2.9).
+[correction](../Literature/bonderson2007nonabelian.md#correction-equation-2.9).
 
 ```lean-decl
 TensorCategory.SkeletalData

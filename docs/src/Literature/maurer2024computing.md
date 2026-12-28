@@ -8,52 +8,120 @@ algorithms by the
 
 ## Results
 
-* **(1.3)** (formalized): A half-braiding $\gamma_X$ satisfies $a_{Y,Z,X}\circ\gamma_X(Y\otimes Z)\circ a_{X,Y,Z}=(\mathrm{id}_Y\otimes\gamma_X(Z))\circ a_{Y,X,Z}\circ(\gamma_X(Y)\otimes\mathrm{id}_Z)$.
-  [Manual](../TensorCategory/Center.md#Half-braidings-and-the-center), [`TensorCategory.Center.halfBraiding_hexagon`](@lean)
-* **Section 2.1** (formalized with correction): Split categories and (weak) fusion categories.
-  [Manual](../TensorCategory/Fusion.md#Fusion-and-weak-fusion-categories), [`TensorCategory.IsMultifusion`](@lean), [`TensorCategory.IsFusion`](@lean)
-* **Theorem 2.1** (formalized): $\mathcal Z(\mathcal C)$ is a weak fusion category.
-  [Manual](../TensorCategory/CenterInduction.md#The-center-is-a-weak-fusion-category), [`TensorCategory.Induction.hasFinitelyManySimples_center`](@lean), [`TensorCategory.Induction.isWeakFusion_center`](@lean)
-* **Theorem 2.1** (formalized with correction): $\mathcal Z(\mathcal C)$ is pre-modular.
-  [Manual](../TensorCategory/Center.md#The-pivotal-structure-of-the-center), [`TensorCategory.Center.isSpherical`](@lean)
-* **Theorem 2.1** (partially formalized: for spherical $\mathcal C$ over a perfect field): $\dim(\mathcal Z(\mathcal C))=\dim(\mathcal C)^2$.
-  [Manual](../TensorCategory/CenterDimension.md#The-dimension-of-the-center-via-the-coend), [`TensorCategory.coendDim_center`](@lean)
-* **Theorem 2.1** (formalized with correction): If $\mathcal Z(\mathcal C)$ splits, it is modular.
-  [Manual](../TensorCategory/ModularCenter.md#The-center-of-a-spherical-fusion-category), [`TensorCategory.Center.isWeakModular_center`](@lean), [`TensorCategory.Center.isModular_center`](@lean), [`TensorCategory.Center.isModular_scalarExt_center`](@lean)
-* **Sections 2.2 and 2.3** (formalized more generally: for semisimple rigid categories with finitely many simple objects; with an explicit coend): The coend of a fusion category and of a weak fusion category, and the dimension defined by the coend.
-  [Manual](../TensorCategory/CenterDimension.md#The-coend-of-a-rigid-category), [`TensorCategory.Weak.isColimitCowedge`](@lean), [`TensorCategory.Weak.hasCoend`](@lean), [`TensorCategory.Split.isColimitCowedge`](@lean), [`TensorCategory.Split.coendDim_eq_globalDim`](@lean), [`TensorCategory.coendDim`](@lean), [`TensorCategory.Center.globalDim`](@lean)
-* **Section 2.4** (formalized with correction): Modular categories.
-  [Manual](../TensorCategory/Modular.md#Modular-and-weak-modular-categories), [`TensorCategory.IsWeakModular`](@lean), [`TensorCategory.isNondegenerate_iff_det_sMatrix_ne_zero`](@lean), [`TensorCategory.isWeakModular_iff_isModular`](@lean)
-* **Section 2.5** (formalized): $\dim(\mathcal C)\neq0$ in characteristic zero.
-  [Manual](../TensorCategory/CenterSemisimple.md#The-dimension-in-characteristic-zero), [`TensorCategory.fusionMatrix`](@lean), [`TensorCategory.fusionMatrix_eigen`](@lean), [`TensorCategory.fusionMatrix_dual`](@lean), [`TensorCategory.squaredNorm_pos`](@lean), [`TensorCategory.globalDim_ne_zero`](@lean), [`TensorCategory.isWeakFusion_center_of_charZero`](@lean)
-* **Lemma 3.1** (formalized more generally: for any family through which every object decomposes): A half-braiding is determined by its values on the simple objects, and values satisfying the equations (3.3) define a half-braiding.
-  [Manual](../TensorCategory/CenterSimples.md#Half-braidings-from-their-values-on-simple-objects), [`TensorCategory.halfBraidingEquiv`](@lean), [`TensorCategory.hexagonFamily_of_span`](@lean), [`TensorCategory.familyDecomp_of_simples`](@lean)
-* **(4.2)** (formalized): The underlying object of the induced object is $FI(V)=\bigoplus_i(X_i\otimes V)\otimes X_i^*$.
-  [Manual](../TensorCategory/CenterInduction.md#The-induced-objects), [`TensorCategory.Induction.induced`](@lean)
-* **Lemma 4.2** (formalized more generally: without pivotal structure or condition on the dimension): Every simple object of $\mathcal Z(\mathcal C)$ is a subobject of some $I(X_i)$.
-  [Manual](../TensorCategory/CenterInduction.md#Simple-objects-of-the-center-lie-in-induced-objects), [`TensorCategory.Induction.exists_mono_induced`](@lean)
-* **Algorithm 1** (formalized more generally: without pivotal structure or condition on the dimension): Computes the simple objects of $\mathcal Z(\mathcal C)$ from the simple subobjects of the $I(X_i)$.
-  [Manual](../TensorCategory/CenterSimples.md#Algorithms-for-the-simple-objects), [`TensorCategory.CenterAlgorithm.algorithm1`](@lean), [`TensorCategory.CenterAlgorithm.algorithm1_correct`](@lean)
-* **(4.3)** (formalized): The half-braiding of $I(V)$.
-  [Manual](../TensorCategory/CenterInduction.md#The-induced-objects), [`TensorCategory.Induction.halfBraiding`](@lean), [`TensorCategory.Induction.induced_halfBraiding_component`](@lean), [`TensorCategory.Decomp.sum_bilin_eq`](@lean)
-* **Definition 4.3** (formalized): Center-generating lists, with subobjects instead of subquotients.
-  [Manual](../TensorCategory/CenterSimples.md#Algorithms-for-the-simple-objects), [`TensorCategory.CenterAlgorithm.IsCenterGenerating`](@lean)
-* **Lemma 4.4** (formalized more generally: without pivotal structure or condition on the dimension): $I(V)\cong I(J\otimes V\otimes J^*)$ for invertible $J$, with the definition of invertibility of EGNO.
-  [Manual](../TensorCategory/CenterSimples.md#Center-generating-lists-from-invertible-objects), [`TensorCategory.CenterAlgorithm.inducedIsoOfConj`](@lean), [`TensorCategory.CenterAlgorithm.isCenterGenerating_of_conj`](@lean)
-* **(4.4)–(4.7)** (formalized more generally: without pivotal structure or condition on the dimension): The bijections of the adjunctions $F\dashv I$ and $I\dashv F$.
-  [Manual](../TensorCategory/CenterInduction.md#Explicit-formulas-for-the-adjunctions), [`TensorCategory.Induction.sigmaMT`](@lean), [`TensorCategory.Induction.adjunction_homEquiv_f`](@lean), [`TensorCategory.Induction.phiMT`](@lean), [`TensorCategory.Induction.adjunctionLeft_homEquiv_symm_f`](@lean)
-* **Inverses after (4.4) and (4.6)** (formalized with correction): The inverses of the bijections (4.4) and (4.6), described through the summand $\mathbf 1\otimes V\otimes\mathbf 1^*$ of $I(V)$.
-  [Manual](../TensorCategory/CenterInduction.md#Induction-is-right-adjoint-to-the-forgetful-functor), [`TensorCategory.Induction.adjunctionLeft_homEquiv_apply`](@lean), [`TensorCategory.Induction.adjunction_homEquiv_symm_apply`](@lean)
-* **Algorithm 2** (formalized more generally: without pivotal structure or condition on the dimension): Computes the simple objects of $\mathcal Z(\mathcal C)$ from a center-generating list.
-  [Manual](../TensorCategory/CenterSimples.md#Algorithms-for-the-simple-objects), [`TensorCategory.CenterAlgorithm.algorithm2`](@lean), [`TensorCategory.CenterAlgorithm.algorithm2_correct`](@lean), [`TensorCategory.CenterAlgorithm.exists_mono_induced_iff`](@lean)
-* **Algorithm 3** (formalized): Computes Hom-spaces of $\mathcal Z(\mathcal C)$ through the objects $I(S_j)$.
-  [Manual](../TensorCategory/CenterSimples.md#Morphism-spaces-of-the-center), [`TensorCategory.CenterAlgorithm.algorithm3_correct`](@lean)
-* **Lemma 4.5** (formalized with correction): The averaging operator onto $\operatorname{Hom}_{\mathcal Z(\mathcal C)}(X,Y)$.
-  [Manual](../TensorCategory/CenterSemisimple.md#The-averaging-operator), [`TensorCategory.Center.average`](@lean), [`TensorCategory.Center.average_comm`](@lean), [`TensorCategory.Center.average_id`](@lean), [`TensorCategory.Center.average_comp_left`](@lean), [`TensorCategory.Center.average_eq_self`](@lean)
-* **Section 5.1** (formalized with correction): The scalar extension $\mathcal D\boxtimes K=\operatorname{Kar}(\mathcal D\otimes K)$ of a weak fusion category $\mathcal D$, and that non-isomorphic simple objects of a fusion category remain non-isomorphic, which is in the section on pivotal structures.
-  [Manual](../TensorCategory/ScalarExtension.md#Non-split-categories-over-a-perfect-field), [`TensorCategory.ExtendScalars.IsRegular`](@lean), [`TensorCategory.ScalarExt.isWeakFusion_of_perfectField`](@lean), [`TensorCategory.ScalarExt.isFusion_of_isSplit`](@lean), [`TensorCategory.ScalarExt.isFusion_of_perfectField_of_isAlgClosed`](@lean), [`TensorCategory.ScalarExt.simpleClassMap_bijective`](@lean)
-* **Algorithm 4** (partially formalized: the facts about $\mathcal Z(\mathcal C)\boxtimes K$ the algorithm relies on): The category in which Algorithm 4 computes: $\mathcal Z(\mathcal C)\boxtimes K$ is equivalent to $\mathcal Z(\mathcal C\boxtimes K)$, and $\mathcal C\boxtimes K$ is pivotal with $\dim(\mathcal C\boxtimes K)=\dim(\mathcal C)$. The paper does not discuss this.
-  [Manual](../TensorCategory/ScalarExtension.md#The-center-of-the-scalar-extension), [`TensorCategory.KaroubiMonoidal.centerKaroubiExtFullyFaithful`](@lean), [`TensorCategory.ExtendScalars.centerExtendFullyFaithful`](@lean), [`TensorCategory.centerScalarExt`](@lean), [`TensorCategory.centerScalarExtFullyFaithful`](@lean), [`TensorCategory.centerScalarExtBraided`](@lean), [`TensorCategory.centerScalarExt_isEquivalence`](@lean), [`TensorCategory.centerScalarExt_isEquivalence_of_charZero`](@lean), [`TensorCategory.ScalarExt.globalDim_eq`](@lean)
+**Equation (1.3).** A half-braiding $\gamma_X$ satisfies $a_{Y,Z,X}\circ\gamma_X(Y\otimes Z)\circ a_{X,Y,Z}=(\mathrm{id}_Y\otimes\gamma_X(Z))\circ a_{Y,X,Z}\circ(\gamma_X(Y)\otimes\mathrm{id}_Z)$.\
+Status: Formalized\
+Manual: [The Drinfeld center › Half-braidings and the center](../TensorCategory/Center.md#Half-braidings-and-the-center)\
+Lean: [`TensorCategory.Center.halfBraiding_hexagon`](@lean)
+
+**Section 2.1.** Split categories and (weak) fusion categories.\
+Status: Formalized with correction (see the [correction](#correction-section-2.1))\
+Manual: [Fusion categories › Fusion and weak fusion categories](../TensorCategory/Fusion.md#Fusion-and-weak-fusion-categories)\
+Lean: [`TensorCategory.IsMultifusion`](@lean), [`TensorCategory.IsFusion`](@lean)
+
+**Sections 2.2 and 2.3.** The coend of a fusion category and of a weak fusion category, and the dimension defined by the coend.\
+Status: Formalized more generally (for semisimple rigid categories with finitely many simple objects; with an explicit coend)\
+Manual: [The dimension of the center › The coend of a rigid category](../TensorCategory/CenterDimension.md#The-coend-of-a-rigid-category)\
+Lean: [`TensorCategory.Weak.isColimitCowedge`](@lean), [`TensorCategory.Weak.hasCoend`](@lean), [`TensorCategory.Split.isColimitCowedge`](@lean), [`TensorCategory.Split.coendDim_eq_globalDim`](@lean), [`TensorCategory.coendDim`](@lean), [`TensorCategory.Center.globalDim`](@lean)
+
+**Section 2.4.** Modular categories.\
+Status: Formalized with correction (see the [correction](#correction-section-2.4))\
+Manual: [Modular categories › Modular and weak modular categories](../TensorCategory/Modular.md#Modular-and-weak-modular-categories)\
+Lean: [`TensorCategory.IsWeakModular`](@lean), [`TensorCategory.isNondegenerate_iff_det_sMatrix_ne_zero`](@lean), [`TensorCategory.isWeakModular_iff_isModular`](@lean)
+
+**Section 2.5.** $\dim(\mathcal C)\neq0$ in characteristic zero.\
+Status: Formalized\
+Manual: [Semisimplicity of the center › The dimension in characteristic zero](../TensorCategory/CenterSemisimple.md#The-dimension-in-characteristic-zero)\
+Lean: [`TensorCategory.fusionMatrix`](@lean), [`TensorCategory.fusionMatrix_eigen`](@lean), [`TensorCategory.fusionMatrix_dual`](@lean), [`TensorCategory.squaredNorm_pos`](@lean), [`TensorCategory.globalDim_ne_zero`](@lean), [`TensorCategory.isWeakFusion_center_of_charZero`](@lean)
+
+**Theorem 2.1.** $\mathcal Z(\mathcal C)$ is a weak fusion category.\
+Status: Formalized\
+Manual: [The induction functor › The center is a weak fusion category](../TensorCategory/CenterInduction.md#The-center-is-a-weak-fusion-category)\
+Lean: [`TensorCategory.Induction.hasFinitelyManySimples_center`](@lean), [`TensorCategory.Induction.isWeakFusion_center`](@lean)
+
+**Theorem 2.1.** $\mathcal Z(\mathcal C)$ is pre-modular.\
+Status: Formalized with correction (see the [correction](#correction-theorem-2.1))\
+Manual: [The Drinfeld center › The pivotal structure of the center](../TensorCategory/Center.md#The-pivotal-structure-of-the-center)\
+Lean: [`TensorCategory.Center.isSpherical`](@lean)
+
+**Theorem 2.1.** $\dim(\mathcal Z(\mathcal C))=\dim(\mathcal C)^2$.\
+Status: Partially formalized (for spherical $\mathcal C$ over a perfect field)\
+Manual: [The dimension of the center › The dimension of the center via the coend](../TensorCategory/CenterDimension.md#The-dimension-of-the-center-via-the-coend)\
+Lean: [`TensorCategory.coendDim_center`](@lean)
+
+**Theorem 2.1.** If $\mathcal Z(\mathcal C)$ splits, it is modular.\
+Status: Formalized with correction (see the [correction](#correction-theorem-2.1))\
+Manual: [Modularity of centers › The center of a spherical fusion category](../TensorCategory/ModularCenter.md#The-center-of-a-spherical-fusion-category)\
+Lean: [`TensorCategory.Center.isWeakModular_center`](@lean), [`TensorCategory.Center.isModular_center`](@lean), [`TensorCategory.Center.isModular_scalarExt_center`](@lean)
+
+**Lemma 3.1.** A half-braiding is determined by its values on the simple objects, and values satisfying the equations (3.3) define a half-braiding.\
+Status: Formalized more generally (for any family through which every object decomposes)\
+Manual: [Computing the simple objects of the center › Half-braidings from their values on simple objects](../TensorCategory/CenterSimples.md#Half-braidings-from-their-values-on-simple-objects)\
+Lean: [`TensorCategory.halfBraidingEquiv`](@lean), [`TensorCategory.hexagonFamily_of_span`](@lean), [`TensorCategory.familyDecomp_of_simples`](@lean)
+
+**Equation (4.2).** The underlying object of the induced object is $FI(V)=\bigoplus_i(X_i\otimes V)\otimes X_i^*$.\
+Status: Formalized\
+Manual: [The induction functor › The induced objects](../TensorCategory/CenterInduction.md#The-induced-objects)\
+Lean: [`TensorCategory.Induction.induced`](@lean)
+
+**Equation (4.3).** The half-braiding of $I(V)$.\
+Status: Formalized\
+Manual: [The induction functor › The induced objects](../TensorCategory/CenterInduction.md#The-induced-objects)\
+Lean: [`TensorCategory.Induction.halfBraiding`](@lean), [`TensorCategory.Induction.induced_halfBraiding_component`](@lean), [`TensorCategory.Decomp.sum_bilin_eq`](@lean)
+
+**Equations (4.4)–(4.7).** The bijections of the adjunctions $F\dashv I$ and $I\dashv F$.\
+Status: Formalized more generally (without pivotal structure or condition on the dimension)\
+Manual: [The induction functor › Explicit formulas for the adjunctions](../TensorCategory/CenterInduction.md#Explicit-formulas-for-the-adjunctions)\
+Lean: [`TensorCategory.Induction.sigmaMT`](@lean), [`TensorCategory.Induction.adjunction_homEquiv_f`](@lean), [`TensorCategory.Induction.phiMT`](@lean), [`TensorCategory.Induction.adjunctionLeft_homEquiv_symm_f`](@lean)
+
+**Inverses after Equations (4.4) and (4.6).** The inverses of the bijections (4.4) and (4.6), described through the summand $\mathbf 1\otimes V\otimes\mathbf 1^*$ of $I(V)$.\
+Status: Formalized with correction (see the [correction](#correction-inverses-after-equations-4.4-and-4.6))\
+Manual: [The induction functor › Induction is right adjoint to the forgetful functor](../TensorCategory/CenterInduction.md#Induction-is-right-adjoint-to-the-forgetful-functor)\
+Lean: [`TensorCategory.Induction.adjunctionLeft_homEquiv_apply`](@lean), [`TensorCategory.Induction.adjunction_homEquiv_symm_apply`](@lean)
+
+**Lemma 4.2.** Every simple object of $\mathcal Z(\mathcal C)$ is a subobject of some $I(X_i)$.\
+Status: Formalized more generally (without pivotal structure or condition on the dimension)\
+Manual: [The induction functor › Simple objects of the center lie in induced objects](../TensorCategory/CenterInduction.md#Simple-objects-of-the-center-lie-in-induced-objects)\
+Lean: [`TensorCategory.Induction.exists_mono_induced`](@lean)
+
+**Algorithm 1.** Computes the simple objects of $\mathcal Z(\mathcal C)$ from the simple subobjects of the $I(X_i)$.\
+Status: Formalized more generally (without pivotal structure or condition on the dimension)\
+Manual: [Computing the simple objects of the center › Algorithms for the simple objects](../TensorCategory/CenterSimples.md#Algorithms-for-the-simple-objects)\
+Lean: [`TensorCategory.CenterAlgorithm.algorithm1`](@lean), [`TensorCategory.CenterAlgorithm.algorithm1_correct`](@lean)
+
+**Definition 4.3.** Center-generating lists, with subobjects instead of subquotients.\
+Status: Formalized\
+Manual: [Computing the simple objects of the center › Algorithms for the simple objects](../TensorCategory/CenterSimples.md#Algorithms-for-the-simple-objects)\
+Lean: [`TensorCategory.CenterAlgorithm.IsCenterGenerating`](@lean)
+
+**Lemma 4.4.** $I(V)\cong I(J\otimes V\otimes J^*)$ for invertible $J$, with the definition of invertibility of EGNO.\
+Status: Formalized more generally (without pivotal structure or condition on the dimension)\
+Manual: [Computing the simple objects of the center › Center-generating lists from invertible objects](../TensorCategory/CenterSimples.md#Center-generating-lists-from-invertible-objects)\
+Lean: [`TensorCategory.CenterAlgorithm.inducedIsoOfConj`](@lean), [`TensorCategory.CenterAlgorithm.isCenterGenerating_of_conj`](@lean)
+
+**Algorithm 2.** Computes the simple objects of $\mathcal Z(\mathcal C)$ from a center-generating list.\
+Status: Formalized more generally (without pivotal structure or condition on the dimension)\
+Manual: [Computing the simple objects of the center › Algorithms for the simple objects](../TensorCategory/CenterSimples.md#Algorithms-for-the-simple-objects)\
+Lean: [`TensorCategory.CenterAlgorithm.algorithm2`](@lean), [`TensorCategory.CenterAlgorithm.algorithm2_correct`](@lean), [`TensorCategory.CenterAlgorithm.exists_mono_induced_iff`](@lean)
+
+**Algorithm 3.** Computes Hom-spaces of $\mathcal Z(\mathcal C)$ through the objects $I(S_j)$.\
+Status: Formalized\
+Manual: [Computing the simple objects of the center › Morphism spaces of the center](../TensorCategory/CenterSimples.md#Morphism-spaces-of-the-center)\
+Lean: [`TensorCategory.CenterAlgorithm.algorithm3_correct`](@lean)
+
+**Lemma 4.5.** The averaging operator onto $\operatorname{Hom}_{\mathcal Z(\mathcal C)}(X,Y)$.\
+Status: Formalized with correction (see the [correction](#correction-lemma-4.5))\
+Manual: [Semisimplicity of the center › The averaging operator](../TensorCategory/CenterSemisimple.md#The-averaging-operator)\
+Lean: [`TensorCategory.Center.average`](@lean), [`TensorCategory.Center.average_comm`](@lean), [`TensorCategory.Center.average_id`](@lean), [`TensorCategory.Center.average_comp_left`](@lean), [`TensorCategory.Center.average_eq_self`](@lean)
+
+**Section 5.1.** The scalar extension $\mathcal D\boxtimes K=\operatorname{Kar}(\mathcal D\otimes K)$ of a weak fusion category $\mathcal D$, and that non-isomorphic simple objects of a fusion category remain non-isomorphic, which is in the section on pivotal structures.\
+Status: Formalized with correction (see the [correction](#correction-section-5.1))\
+Manual: [Scalar extension › Non-split categories over a perfect field](../TensorCategory/ScalarExtension.md#Non-split-categories-over-a-perfect-field)\
+Lean: [`TensorCategory.ExtendScalars.IsRegular`](@lean), [`TensorCategory.ScalarExt.isWeakFusion_of_perfectField`](@lean), [`TensorCategory.ScalarExt.isFusion_of_isSplit`](@lean), [`TensorCategory.ScalarExt.isFusion_of_perfectField_of_isAlgClosed`](@lean), [`TensorCategory.ScalarExt.simpleClassMap_bijective`](@lean)
+
+**Algorithm 4.** The category in which Algorithm 4 computes: $\mathcal Z(\mathcal C)\boxtimes K$ is equivalent to $\mathcal Z(\mathcal C\boxtimes K)$, and $\mathcal C\boxtimes K$ is pivotal with $\dim(\mathcal C\boxtimes K)=\dim(\mathcal C)$. The paper does not discuss this.\
+Status: Partially formalized (the facts about $\mathcal Z(\mathcal C)\boxtimes K$ the algorithm relies on)\
+Manual: [Scalar extension › The center of the scalar extension](../TensorCategory/ScalarExtension.md#The-center-of-the-scalar-extension)\
+Lean: [`TensorCategory.KaroubiMonoidal.centerKaroubiExtFullyFaithful`](@lean), [`TensorCategory.ExtendScalars.centerExtendFullyFaithful`](@lean), [`TensorCategory.centerScalarExt`](@lean), [`TensorCategory.centerScalarExtFullyFaithful`](@lean), [`TensorCategory.centerScalarExtBraided`](@lean), [`TensorCategory.centerScalarExt_isEquivalence`](@lean), [`TensorCategory.centerScalarExt_isEquivalence_of_charZero`](@lean), [`TensorCategory.ScalarExt.globalDim_eq`](@lean)
 
 ```correction
 item: Section 2.1
@@ -70,40 +138,6 @@ definition should require $\operatorname{End}(\mathbf 1)=k$, as [EGNO; Section 4
 the representations of a finite group over $\mathbb Q$. The example is not formalized.
 
 Lean: [`TensorCategory.IsWeakFusion`](@lean).
-```
-
-```comment
-item: (2.2)
-
-The paper defines the canonical coend of a rigid category as the coend of the functor
-$(X,Y)\mapsto X\otimes Y^*$ and writes the coend of a fusion category as
-$\bigoplus_iX_i\otimes X_i^*$. The formalization uses the functor $(X,Y)\mapsto X^*\otimes Y$, as
-[bruguieres2013center; Section 3C](@citet) do, where $X^*$ is Mathlib's right dual, that is,
-EGNO's left dual; the coend of a fusion category is then $\bigoplus_iX_i^*\otimes X_i$, see
-[The dimension of the center](../TensorCategory/CenterDimension.md). For a pivotal category the
-two coends are isomorphic via the pivotal structure, and the dimension is the same.
-
-Lean: [`TensorCategory.dualTensor`](@lean), [`TensorCategory.Split.isColimitCowedge`](@lean).
-```
-
-```comment
-item: Section 2.4
-
-The paper defines a modular category as a pre-modular weak fusion category with invertible
-S-matrix $S$. For a weak fusion category with simple objects $X_1,\dots,X_n$, this $n\times n$
-matrix is the Gram matrix of the trace pairing on the span of the classes
-$[\operatorname{id}_{X_i}]$, which is a proper subspace of $\operatorname{HH}_0(\mathcal C)$ if the
-center of some $\operatorname{End}(X_i)$ is larger than $k$. For the center of the Ising category
-over $\mathbb Q(\sqrt2)$ in Theorem 1.1 of the paper, $S$ is a 5×5 matrix, while the center has
-nine simple objects over $\mathbb Q(\xi_{16})$ and hence a nine-dimensional trace space. We do not
-know whether the invertibility of $S$ is equivalent to weak modularity.
-
-The formalization uses the full trace pairing: a weak fusion category is weak modular if its trace
-pairing is nondegenerate, see [Modular categories](../TensorCategory/Modular.md). Weak modularity
-is modularity after scalar extension to a splitting field, and for a fusion category it is
-modularity.
-
-Lean: [`TensorCategory.IsWeakModular`](@lean), [`TensorCategory.isNondegenerate_iff_det_sMatrix_ne_zero`](@lean), [`TensorCategory.isWeakModular_iff_isModular`](@lean), [`TensorCategory.ScalarExt.isWeakModular_iff_isModular`](@lean).
 ```
 
 ```correction
@@ -145,30 +179,8 @@ Lemma 2.2 of [mueger2003subfactors2](@cite). That paper has no Lemma 2.2; the st
 Lean: [`TensorCategory.Center.lax_hom_inv`](@lean).
 ```
 
-```comment
-item: Definition 4.3
-
-The paper calls simple objects $S_1,\dots,S_l$ center-generating if every simple object of
-$\mathcal Z(\mathcal C)$ is a subquotient of some $I(S_i)$. The formalization allows arbitrary
-objects $S_i$ and asks for subobjects, see
-[Computing the simple objects of the center](../TensorCategory/CenterSimples.md). The two definitions agree if
-$\mathcal Z(\mathcal C)$ is semisimple; this is not formalized.
-
-Lean: [`TensorCategory.CenterAlgorithm.IsCenterGenerating`](@lean).
-```
-
-```comment
-item: Lemma 4.4
-
-The paper calls an object $J$ invertible if $J\otimes J^*\cong\mathbf 1$. The formalization uses
-[EGNO; Definition 2.11.1](@cite): evaluation and coevaluation of $J$ are isomorphisms. That the
-two notions agree in a fusion category is not formalized.
-
-Lean: [`TensorCategory.CenterAlgorithm.inducedIsoOfConj`](@lean).
-```
-
 ```correction
-item: Inverses after (4.4) and (4.6)
+item: Inverses after Equations (4.4) and (4.6)
 status: formalized
 
 The paper gives the inverses of the bijections (4.4) and (4.6) as $g\mapsto p_1\circ g$ and
@@ -216,4 +228,60 @@ perfect $k$, and for arbitrary $k$ if $\mathcal C$ is split; both cases are form
 [Scalar extension](../TensorCategory/ScalarExtension.md).
 
 Lean: [`TensorCategory.ExtendScalars.IsRegular`](@lean), [`TensorCategory.ScalarExt.isWeakFusion_of_perfectField`](@lean), [`TensorCategory.ScalarExt.isFusion_of_isSplit`](@lean).
+```
+
+```comment
+item: Equation (2.2)
+
+The paper defines the canonical coend of a rigid category as the coend of the functor
+$(X,Y)\mapsto X\otimes Y^*$ and writes the coend of a fusion category as
+$\bigoplus_iX_i\otimes X_i^*$. The formalization uses the functor $(X,Y)\mapsto X^*\otimes Y$, as
+[bruguieres2013center; Section 3C](@citet) do, where $X^*$ is Mathlib's right dual, that is,
+EGNO's left dual; the coend of a fusion category is then $\bigoplus_iX_i^*\otimes X_i$, see
+[The dimension of the center](../TensorCategory/CenterDimension.md). For a pivotal category the
+two coends are isomorphic via the pivotal structure, and the dimension is the same.
+
+Lean: [`TensorCategory.dualTensor`](@lean), [`TensorCategory.Split.isColimitCowedge`](@lean).
+```
+
+```comment
+item: Section 2.4
+
+The paper defines a modular category as a pre-modular weak fusion category with invertible
+S-matrix $S$. For a weak fusion category with simple objects $X_1,\dots,X_n$, this $n\times n$
+matrix is the Gram matrix of the trace pairing on the span of the classes
+$[\operatorname{id}_{X_i}]$, which is a proper subspace of $\operatorname{HH}_0(\mathcal C)$ if the
+center of some $\operatorname{End}(X_i)$ is larger than $k$. For the center of the Ising category
+over $\mathbb Q(\sqrt2)$ in Theorem 1.1 of the paper, $S$ is a 5×5 matrix, while the center has
+nine simple objects over $\mathbb Q(\xi_{16})$ and hence a nine-dimensional trace space. We do not
+know whether the invertibility of $S$ is equivalent to weak modularity.
+
+The formalization uses the full trace pairing: a weak fusion category is weak modular if its trace
+pairing is nondegenerate, see [Modular categories](../TensorCategory/Modular.md). Weak modularity
+is modularity after scalar extension to a splitting field, and for a fusion category it is
+modularity.
+
+Lean: [`TensorCategory.IsWeakModular`](@lean), [`TensorCategory.isNondegenerate_iff_det_sMatrix_ne_zero`](@lean), [`TensorCategory.isWeakModular_iff_isModular`](@lean), [`TensorCategory.ScalarExt.isWeakModular_iff_isModular`](@lean).
+```
+
+```comment
+item: Definition 4.3
+
+The paper calls simple objects $S_1,\dots,S_l$ center-generating if every simple object of
+$\mathcal Z(\mathcal C)$ is a subquotient of some $I(S_i)$. The formalization allows arbitrary
+objects $S_i$ and asks for subobjects, see
+[Computing the simple objects of the center](../TensorCategory/CenterSimples.md). The two definitions agree if
+$\mathcal Z(\mathcal C)$ is semisimple; this is not formalized.
+
+Lean: [`TensorCategory.CenterAlgorithm.IsCenterGenerating`](@lean).
+```
+
+```comment
+item: Lemma 4.4
+
+The paper calls an object $J$ invertible if $J\otimes J^*\cong\mathbf 1$. The formalization uses
+[EGNO; Definition 2.11.1](@cite): evaluation and coevaluation of $J$ are isomorphisms. That the
+two notions agree in a fusion category is not formalized.
+
+Lean: [`TensorCategory.CenterAlgorithm.inducedIsoOfConj`](@lean).
 ```

@@ -48,7 +48,7 @@ the summand of $\mathbf 1$.
 
 The adjunction is [EGNO; Section 9.2](@cite). The description of the inverse corrects
 [maurer2024computing](@cite), where projection and inclusion are interchanged; see the
-[correction](../Literature/maurer2024computing.md#correction-inverses-after-4.4-and-4.6).
+[correction](../Literature/maurer2024computing.md#correction-inverses-after-equations-4.4-and-4.6).
 
 ```lean-decl
 TensorCategory.Induction.inductionFunctor

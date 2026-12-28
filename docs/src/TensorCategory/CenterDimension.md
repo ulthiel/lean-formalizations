@@ -73,7 +73,7 @@ objects $X_i$ and finite-dimensional morphism spaces, for instance a weak fusion
    dimension of $\mathcal D\boxtimes K$ is the image of that of $\mathcal D$.
 
 For split $\mathcal D$, part 1 is [maurer2024computing; (2.2) and (2.4)](@cite) with the coend
-of $(X,Y)\mapsto X^*\otimes Y$; see the [comment](../Literature/maurer2024computing.md#comment-2.2).
+of $(X,Y)\mapsto X^*\otimes Y$; see the [comment](../Literature/maurer2024computing.md#comment-equation-2.2).
 
 ```lean-decl
 TensorCategory.coendDim

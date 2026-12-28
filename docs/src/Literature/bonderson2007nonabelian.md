@@ -7,25 +7,48 @@ the skeletal data of a braided fusion category. The formalization follows its in
 
 ## Results
 
-* **Eq. (2.6)** (formalized): The F-symbols $[F^{abc}_d]_{(e,\alpha,\beta)(f,\mu,\nu)}$ are the coefficients of the change of basis between the two decompositions of the splitting space $V^{abc}_d$.
-  [Manual](../TensorCategory/Skeletal.md#Fusion-bases), [`TensorCategory.FusionBasis.Fmat`](@lean), [`TensorCategory.SkeletalData.F`](@lean)
-* **Eq. (2.9)** (formalized with correction): The F-matrices of a fusion basis satisfy the pentagon equation.
-  [Manual](../TensorCategory/Skeletal.md#The-F-matrices-of-a-fusion-basis), [`TensorCategory.FusionBasis.data_pentagon`](@lean)
-* **p. 13, Eq. (2.11)** (formalized): Every charge $a$ has a conjugate charge $\bar a$ with $N_{a\bar a}^1=1$, and the quantum dimension is $d_a=|[F^{a\bar aa}_a]_{1,1}|^{-1}$.
-  [Manual](../TensorCategory/SkeletalStructures.md#Rigid-skeletal-data), [`TensorCategory.SkeletalData.IsRigid`](@lean)
-* **pp. 13, 15** (formalized): Fusion with the vacuum is trivial: $N_{a1}^c=N_{1a}^c=\delta_{ac}$, and $F^{abc}_d$ is trivial when one of $a$, $b$, $c$ is the vacuum.
-  [Manual](../TensorCategory/Skeletal.md#Skeletal-data-and-the-pentagon-equation), [`TensorCategory.SkeletalData.UnitNormalized`](@lean), [`TensorCategory.FusionBasis.IsNormalized`](@lean)
-* **p. 15, footnote 2** (formalized): The F-matrices can be made trivial whenever one of $a$, $b$, $c$ is the unit by a gauge choice.
-  [Manual](../TensorCategory/Skeletal.md#The-F-matrices-of-a-fusion-basis), [`TensorCategory.FusionBasis.normalize_isNormalized`](@lean), [`TensorCategory.FusionBasis.IsNormalized.data_unitNormalized`](@lean)
-* **Eq. (2.54)** (formalized): The R-symbols $[R^{ab}_c]_{\mu\nu}$ are the matrix entries of the braiding $V^{ab}_c\to V^{ba}_c$ in the chosen bases.
-  [Manual](../TensorCategory/SkeletalStructures.md#R-symbols-and-the-hexagon-equation), [`TensorCategory.SkeletalData.RSymbols`](@lean), [`TensorCategory.FusionBasis.Rmat`](@lean)
-* **Eqs. (2.57), (2.58)** (formalized with correction): The F- and R-symbols of a braided fusion category satisfy the hexagon equations.
-  [Manual](../TensorCategory/SkeletalStructures.md#The-R-symbols-of-a-fusion-basis), [`TensorCategory.FusionBasis.Rmat`](@lean), [`TensorCategory.FusionBasis.Rmat_isBraiding`](@lean)
-* **Eq. (2.59)** (formalized): Braiding with the vacuum is trivial: $R^{1b}_b=R^{a1}_a=1$.
-  [Manual](../TensorCategory/SkeletalStructures.md#Classification-of-braided-categories-by-skeletal-data), [`TensorCategory.SkeletalData.Cat.R_unit`](@lean), [`TensorCategory.skeletalR_unit`](@lean)
+**Equation (2.6).** The F-symbols $[F^{abc}_d]_{(e,\alpha,\beta)(f,\mu,\nu)}$ are the coefficients of the change of basis between the two decompositions of the splitting space $V^{abc}_d$.\
+Status: Formalized\
+Manual: [Skeletal data › Fusion bases](../TensorCategory/Skeletal.md#Fusion-bases)\
+Lean: [`TensorCategory.FusionBasis.Fmat`](@lean), [`TensorCategory.SkeletalData.F`](@lean)
+
+**Equation (2.9).** The F-matrices of a fusion basis satisfy the pentagon equation.\
+Status: Formalized with correction (see the [correction](#correction-equation-2.9))\
+Manual: [Skeletal data › The F-matrices of a fusion basis](../TensorCategory/Skeletal.md#The-F-matrices-of-a-fusion-basis)\
+Lean: [`TensorCategory.FusionBasis.data_pentagon`](@lean)
+
+**Page 13, Equation (2.11).** Every charge $a$ has a conjugate charge $\bar a$ with $N_{a\bar a}^1=1$, and the quantum dimension is $d_a=|[F^{a\bar aa}_a]_{1,1}|^{-1}$.\
+Status: Formalized\
+Manual: [Rigidity, pivotal structures and braidings › Rigid skeletal data](../TensorCategory/SkeletalStructures.md#Rigid-skeletal-data)\
+Lean: [`TensorCategory.SkeletalData.IsRigid`](@lean)
+
+**Pages 13 and 15.** Fusion with the vacuum is trivial: $N_{a1}^c=N_{1a}^c=\delta_{ac}$, and $F^{abc}_d$ is trivial when one of $a$, $b$, $c$ is the vacuum.\
+Status: Formalized\
+Manual: [Skeletal data › Skeletal data and the pentagon equation](../TensorCategory/Skeletal.md#Skeletal-data-and-the-pentagon-equation)\
+Lean: [`TensorCategory.SkeletalData.UnitNormalized`](@lean), [`TensorCategory.FusionBasis.IsNormalized`](@lean)
+
+**Page 15, footnote 2.** The F-matrices can be made trivial whenever one of $a$, $b$, $c$ is the unit by a gauge choice.\
+Status: Formalized\
+Manual: [Skeletal data › The F-matrices of a fusion basis](../TensorCategory/Skeletal.md#The-F-matrices-of-a-fusion-basis)\
+Lean: [`TensorCategory.FusionBasis.normalize_isNormalized`](@lean), [`TensorCategory.FusionBasis.IsNormalized.data_unitNormalized`](@lean)
+
+**Equation (2.54).** The R-symbols $[R^{ab}_c]_{\mu\nu}$ are the matrix entries of the braiding $V^{ab}_c\to V^{ba}_c$ in the chosen bases.\
+Status: Formalized\
+Manual: [Rigidity, pivotal structures and braidings › R-symbols and the hexagon equation](../TensorCategory/SkeletalStructures.md#R-symbols-and-the-hexagon-equation)\
+Lean: [`TensorCategory.SkeletalData.RSymbols`](@lean), [`TensorCategory.FusionBasis.Rmat`](@lean)
+
+**Equations (2.57) and (2.58).** The F- and R-symbols of a braided fusion category satisfy the hexagon equations.\
+Status: Formalized with correction (see the [correction](#correction-equations-2.57-and-2.58))\
+Manual: [Rigidity, pivotal structures and braidings › The R-symbols of a fusion basis](../TensorCategory/SkeletalStructures.md#The-R-symbols-of-a-fusion-basis)\
+Lean: [`TensorCategory.FusionBasis.Rmat`](@lean), [`TensorCategory.FusionBasis.Rmat_isBraiding`](@lean)
+
+**Equation (2.59).** Braiding with the vacuum is trivial: $R^{1b}_b=R^{a1}_a=1$.\
+Status: Formalized\
+Manual: [Rigidity, pivotal structures and braidings › Classification of braided categories by skeletal data](../TensorCategory/SkeletalStructures.md#Classification-of-braided-categories-by-skeletal-data)\
+Lean: [`TensorCategory.SkeletalData.Cat.R_unit`](@lean), [`TensorCategory.skeletalR_unit`](@lean)
 
 ```correction
-item: Eq. (2.9)
+item: Equation (2.9)
 status: formalized
 
 The pentagon equation (2.9) is stated as
@@ -46,7 +69,7 @@ Lean: [`TensorCategory.SkeletalData.Pentagon`](@lean), [`TensorCategory.FusionBa
 ```
 
 ```correction
-item: Eqs. (2.57), (2.58)
+item: Equations (2.57) and (2.58)
 status: formalized
 
 The hexagon equation (2.57) is stated as

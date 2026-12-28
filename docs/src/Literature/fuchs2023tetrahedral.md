@@ -6,10 +6,15 @@ not be pivotal. The formalized result is on
 
 ## Results
 
-* **Lemma 3.7 (ii)** (partially formalized: the same identity for the F-symbol matrix of the pivotal equations): The double dual on $\operatorname{Hom}(X_c,X_a\otimes X_b)$ is an involution, up to a factor given by entries of F-matrices.
-  [Manual](../TensorCategory/SkeletalStructures.md#The-pivotal-equations), [`TensorCategory.FusionBasis.Fsum`](@lean), [`TensorCategory.FusionBasis.Fsum_sq`](@lean)
-* **Lemma 3.7 (iii)** (partially formalized: in skeletal form, with the scalar expressed by F-symbols): The quadruple dual multiplies each basis morphism by the product $\delta_i\delta_j\delta_k$ of relative dimensions.
-  [Manual](../TensorCategory/SkeletalStructures.md#The-pivotal-equations), [`TensorCategory.FusionBasis.Dmat_sq`](@lean)
+**Lemma 3.7 (ii).** The double dual on $\operatorname{Hom}(X_c,X_a\otimes X_b)$ is an involution, up to a factor given by entries of F-matrices.\
+Status: Partially formalized (the same identity for the F-symbol matrix of the pivotal equations)\
+Manual: [Rigidity, pivotal structures and braidings › The pivotal equations](../TensorCategory/SkeletalStructures.md#The-pivotal-equations)\
+Lean: [`TensorCategory.FusionBasis.Fsum`](@lean), [`TensorCategory.FusionBasis.Fsum_sq`](@lean)
+
+**Lemma 3.7 (iii).** The quadruple dual multiplies each basis morphism by the product $\delta_i\delta_j\delta_k$ of relative dimensions.\
+Status: Partially formalized (in skeletal form, with the scalar expressed by F-symbols)\
+Manual: [Rigidity, pivotal structures and braidings › The pivotal equations](../TensorCategory/SkeletalStructures.md#The-pivotal-equations)\
+Lean: [`TensorCategory.FusionBasis.Dmat_sq`](@lean)
 
 ```comment
 item: Lemma 3.7 (iii)

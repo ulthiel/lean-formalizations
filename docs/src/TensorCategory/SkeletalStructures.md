@@ -195,7 +195,7 @@ $R^{ab}_c\mapsto(u^{ab}_c)^{\mathsf T}R^{ab}_c\,((u^{ba}_c)^{-1})^{\mathsf T}$.
 
 The R-symbols are those of [bonderson2007nonabelian; Eq. (2.54)](@cite). The hexagon equations
 correct [bonderson2007nonabelian; Eqs. (2.57), (2.58)](@cite); see the
-[correction](../Literature/bonderson2007nonabelian.md#correction-eqs.-2.57-2.58).
+[correction](../Literature/bonderson2007nonabelian.md#correction-equations-2.57-and-2.58).
 
 ```lean-decl
 TensorCategory.SkeletalData.RSymbols

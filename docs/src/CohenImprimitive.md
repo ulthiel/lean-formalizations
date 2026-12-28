@@ -18,7 +18,7 @@ particular the groups $G_n(K,H)$, $G(A)$ and $G(K,H,\alpha)$ of
 are defined on the page [Finite primitive unitary groups](PrimitiveUnitaryGroups.md#Setting). A
 symplectic reflection group is *imprimitive* here if it has a system of imprimitivity whose
 members are $J$-stable. For $G(K,H,\alpha)$ let
-$L_\alpha=\{x\in K:\alpha(xH)=x^{-1}H\}$ [cohen1980finite; 2.1](@cite); the elements of
+$L_\alpha=\{x\in K:\alpha(xH)=x^{-1}H\}$ [cohen1980finite; Notation 2.1](@cite); the elements of
 $G(K,H,\alpha)$ that interchange $e_1$ and $e_2$ and are symplectic reflections are the maps
 $e_1\mapsto xe_2$, $e_2\mapsto x^{-1}e_1$ with $x^{-1}\in L_\alpha$.
 
@@ -27,7 +27,7 @@ $e_1\mapsto xe_2$, $e_2\mapsto x^{-1}e_1$ with $x^{-1}\in L_\alpha$.
 **Proposition.** Let $[K,K]\le H\le K$ be finite groups of unit quaternions and $n\ge1$. Then
 $G_n(K,H)$ is a symplectic reflection group of order $n!\,|H|\,|K|^{n-1}$.
 
-This is [cohen1980finite; 2.8](@cite); see the [correction](Literature/cohen1980finite.md#correction-2.8)
+This is [cohen1980finite; Notation 2.8](@cite); see the [correction](Literature/cohen1980finite.md#correction-notation-2.8)
 of a misprint there.
 
 ```lean-decl
@@ -70,7 +70,7 @@ $\alpha$ an automorphism of $K/H$ with $\alpha^2=1$.
 3. If $K/H$ is abelian and $L_\alpha$ generates $K$, then $\alpha$ is the inversion. If $K$ is
    cyclic, then $G(K,H,\alpha)$ is complex.
 
-Parts 1 and 2 are [cohen1980finite; 2.1](@cite), part 3 is part of
+Parts 1 and 2 are [cohen1980finite; Notation 2.1](@cite), part 3 is part of
 [cohen1980finite; Remark 2.5](@cite).
 
 ```lean-decl

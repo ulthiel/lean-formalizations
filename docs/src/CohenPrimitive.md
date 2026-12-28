@@ -238,7 +238,7 @@ attached to a root. These data check the table and separate the groups.
 **Definition.** For a root $a$ of a group $G$, let $K_a$ be the group of unit quaternions
 $\lambda$ with $\lambda a=ga$ for some $g\in G$, and $H_a$ the group of those $\lambda$ for which
 such a $g$ can be chosen to fix the quaternionic orthogonal complement of $a$ pointwise
-[cohen1980finite; 1.7](@cite). Cohen works with right modules; see the
+[cohen1980finite; Notation 1.7](@cite). Cohen works with right modules; see the
 [comment](Literature/cohen1980finite.md#comment-general).
 
 **Proposition.** Let $G$ be a finite group of unitary maps commuting with $J$ and $a\ne0$. Then

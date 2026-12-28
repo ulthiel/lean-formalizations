@@ -6,124 +6,300 @@ instead that the category is split, see [Conventions](../TensorCategory/Conventi
 
 ## Results
 
-* **Definition 1.5.1** (formalized): Semisimple categories.
-  [Manual](../TensorCategory/Fusion.md#Semisimple-and-split-categories), [`TensorCategory.IsSemisimple`](@lean)
-* **Remark 2.4.9** (partially formalized: for pivotal structures, when $\operatorname{End}(\mathbf 1)=k$): If the unit isomorphisms of two monoidal functors are identities, the component at $\mathbf 1$ of a morphism of monoidal functors between them is the identity.
-  [Manual](../TensorCategory/Pivotal.md#Dimensions-in-pivotal-fusion-categories), [`TensorCategory.pivot_unit`](@lean), [`TensorCategory.pivot_unit_of_isScalar`](@lean)
-* **Definition 2.10.1** (formalized): Left duals.
-  [Manual](../TensorCategory/Duals.md#Left-duals), [`TensorCategory.leftDual`](@lean), [`TensorCategory.ev`](@lean), [`TensorCategory.coev`](@lean)
-* **Definition 2.10.2** (formalized): Right duals.
-  [Manual](../TensorCategory/Duals.md#Right-duals), [`TensorCategory.rightDual`](@lean), [`TensorCategory.rightEv`](@lean), [`TensorCategory.rightCoev`](@lean)
-* **Definition 2.10.11** (formalized): Rigid monoidal categories.
-  [Manual](../TensorCategory/Duals.md#Right-duals), [`CategoryTheory.RigidCategory`](@lean)
-* **Definition 2.11.1** (formalized): Invertible objects.
-  [Manual](../TensorCategory/CenterSimples.md#Center-generating-lists-from-invertible-objects), [`TensorCategory.CenterAlgorithm.IsInvertible`](@lean)
-* **Definitions 3.1.1, 3.1.3 and 3.1.7** (formalized): Multifusion and fusion rings.
-  [Manual](../TensorCategory/GrothendieckRing.md#Multifusion-rings), [`TensorCategory.MultifusionRing`](@lean), [`TensorCategory.MultifusionRing.Elem`](@lean), [`TensorCategory.MultifusionRing.IsUnital`](@lean)
-* **Proposition 3.1.4** (partially formalized: for multifusion rings): In a multifusion ring every $u_i$ is $0$ or $1$.
-  [Manual](../TensorCategory/GrothendieckRing.md#The-unit-and-the-cyclic-symmetry), [`TensorCategory.MultifusionRing.unit_eq`](@lean)
-* **Proposition 3.1.6** (partially formalized: for multifusion rings): $N_{ij}^{k^*}$ is invariant under cyclic permutations.
-  [Manual](../TensorCategory/GrothendieckRing.md#The-unit-and-the-cyclic-symmetry), [`TensorCategory.MultifusionRing.N_cyclic`](@lean)
-* **Theorem 3.2.1** (partially formalized: a variant for symmetric matrices): The Frobenius–Perron theorem.
-  [Manual](../TensorCategory/FPdim.md#The-Frobenius–Perron-theorem-for-symmetric-matrices), [`Matrix.exists_pos_eigenvector_of_isSymm`](@lean), [`Matrix.eq_smul_of_mulVec_eq`](@lean), [`Matrix.eigenvalue_eq_of_nonneg`](@lean)
-* **Definition 3.3.3** (partially formalized: for fusion rings): The Frobenius–Perron dimension.
-  [Manual](../TensorCategory/FPdim.md#The-Frobenius–Perron-dimension-of-a-fusion-ring), [`TensorCategory.MultifusionRing.fpdim`](@lean), [`TensorCategory.MultifusionRing.exists_pos_eigenvector_leftMat`](@lean), [`TensorCategory.MultifusionRing.norm_le_fpdim`](@lean)
-* **Proposition 3.3.4** (partially formalized: for fusion rings and fusion categories): $\operatorname{FPdim}(b_i)\ge1$ is an algebraic integer.
-  [Manual](../TensorCategory/FPdim.md#Bounds-and-integrality), [`TensorCategory.MultifusionRing.one_le_fpdim`](@lean), [`TensorCategory.MultifusionRing.isIntegral_fpdim`](@lean)
-* **Proposition 3.3.6** (partially formalized: (1) and (3), for fusion rings): $\operatorname{FPdim}$ is the unique ring homomorphism to $\mathbb R$ that is nonnegative on the basis.
-  [Manual](../TensorCategory/FPdim.md#The-Frobenius–Perron-dimension-of-a-fusion-ring), [`TensorCategory.MultifusionRing.fpdimHom`](@lean), [`TensorCategory.MultifusionRing.eq_fpdimHom`](@lean)
-* **Proposition 3.3.9** (partially formalized: for fusion rings and fusion categories): $\operatorname{FPdim}(b_{i^*})=\operatorname{FPdim}(b_i)$.
-  [Manual](../TensorCategory/FPdim.md#Bounds-and-integrality), [`TensorCategory.MultifusionRing.fpdim_dual`](@lean)
-* **Corollary 3.3.10** (partially formalized: only that the dual is a right inverse): If $\operatorname{FPdim}(b_i)=1$, then $b_ib_{i^*}=1$, for fusion rings.
-  [Manual](../TensorCategory/FPdim.md#The-regular-element), [`TensorCategory.MultifusionRing.N_self_dual_of_fpdim_eq_one`](@lean)
-* **Proposition 3.3.11** (partially formalized: for fusion rings): The regular element is an eigenvector of left multiplication.
-  [Manual](../TensorCategory/FPdim.md#The-regular-element), [`TensorCategory.MultifusionRing.sum_N_fpdim`](@lean)
-* **Definition 3.3.12** (partially formalized: for Grothendieck rings of fusion categories): The Frobenius–Perron dimension of a fusion category.
-  [Manual](../TensorCategory/FPdim.md#The-Frobenius–Perron-dimension-of-a-fusion-category), [`TensorCategory.fpdimCat`](@lean)
-* **Definition 4.1.1** (formalized): Multifusion and fusion categories.
-  [Manual](../TensorCategory/Fusion.md#Fusion-categories-over-algebraically-closed-fields), [`TensorCategory.isWeakFusion_iff_isFusion`](@lean)
-* **Example 4.1.2** (partially formalized: only the category Vec): Finite-dimensional vector spaces form a fusion category.
-  [Manual](../TensorCategory/Fusion.md#Fusion-and-weak-fusion-categories), [`TensorCategory.Vec.isFusion`](@lean)
-* **Section 4.5** (partially formalized: for fusion categories): The Frobenius–Perron dimension of an object of a ring category with left duals, defined through its class in $\operatorname{Gr}(\mathcal C)$.
-  [Manual](../TensorCategory/FPdim.md#The-Frobenius–Perron-dimension-of-a-fusion-category), [`TensorCategory.fpdim`](@lean)
-* **Definition 4.5.2** (partially formalized: for multifusion categories): The Grothendieck ring $\operatorname{Gr}(\mathcal C)$ with the multiplication $X_iX_j=\sum_k[X_i\otimes X_j:X_k]X_k$.
-  [Manual](../TensorCategory/GrothendieckRing.md#The-Grothendieck-ring-of-a-multifusion-category), [`TensorCategory.grothendieckRing`](@lean), [`TensorCategory.toElem_tensor`](@lean)
-* **Definition 4.7.1** (formalized): Left and right traces.
-  [Manual](../TensorCategory/Pivotal.md#Traces-and-dimensions), [`TensorCategory.qtrace`](@lean), [`TensorCategory.leftTrace`](@lean), [`TensorCategory.rightTrace`](@lean)
-* **Proposition 4.7.3 (1), (4)** (partially formalized: for traces of a pivotal structure with canonical unit component): Cyclicity of traces, and $\operatorname{Tr}^R(f)=\operatorname{Tr}^L(f^*)$, for traces with respect to a pivotal structure.
-  [Manual](../TensorCategory/Pivotal.md#Properties-of-traces), [`TensorCategory.leftTrace_comp`](@lean), [`TensorCategory.rightTrace_comp`](@lean), [`TensorCategory.rightTrace_eq_leftTrace_dual`](@lean), [`TensorCategory.rightDim_eq_leftDim_dual`](@lean)
-* **Proposition 4.7.3 (2)** (partially formalized: for traces with respect to a pivotal structure): $\operatorname{Tr}^L(a\oplus b)=\operatorname{Tr}^L(a)+\operatorname{Tr}^L(b)$.
-  [Manual](../TensorCategory/Pivotal.md#Dimensions-in-pivotal-fusion-categories), [`TensorCategory.leftTrace_biproduct`](@lean)
-* **Proposition 4.7.3 (3)** (formalized with correction): Multiplicativity of traces.
-  [Manual](../TensorCategory/Pivotal.md#Properties-of-traces), [`TensorCategory.leftTrace_tensor`](@lean)
-* **Definition 4.7.7** (formalized): Pivotal structures.
-  [Manual](../TensorCategory/Pivotal.md#Pivotal-structures), [`TensorCategory.doubleDualTensorHom`](@lean), [`TensorCategory.PivotalCategory`](@lean)
-* **Exercise 4.7.9** (partially formalized: only the first claim, for a pivotal structure canonical at the unit): $a_{X^*}=(a_X^*)^{-1}$ if $a_{\mathbf 1}$ is canonical.
-  [Manual](../TensorCategory/Pivotal.md#Properties-of-traces), [`TensorCategory.pivot_dual`](@lean)
-* **Example 4.7.10** (partially formalized: only the category Vec): The canonical pivotal structure on finite-dimensional vector spaces.
-  [Manual](../TensorCategory/Pivotal.md#The-pivotal-category-of-vector-spaces), [`TensorCategory.Vec.rightAdjointMate_eq`](@lean), [`TensorCategory.Vec.pivotIso`](@lean)
-* **Definition 4.7.11** (formalized): Left and right dimensions.
-  [Manual](../TensorCategory/Pivotal.md#Traces-and-dimensions), [`TensorCategory.leftDim`](@lean), [`TensorCategory.rightDim`](@lean)
-* **Proposition 4.7.12** (partially formalized: for pivotal fusion categories): The dimension is a character of the Grothendieck ring.
-  [Manual](../TensorCategory/Pivotal.md#Dimensions-in-pivotal-fusion-categories), [`TensorCategory.dim`](@lean), [`TensorCategory.dim_tensor`](@lean), [`TensorCategory.dim_unit`](@lean), [`TensorCategory.dimHom`](@lean), [`TensorCategory.dimHom_toElem`](@lean)
-* **Corollary 4.7.13** (partially formalized: for pivotal fusion categories): The dimensions of objects of a pivotal finite tensor category are algebraic integers.
-  [Manual](../TensorCategory/Pivotal.md#Dimensions-in-pivotal-fusion-categories), [`TensorCategory.isIntegral_dim`](@lean)
-* **Definition 4.7.14** (formalized): Spherical structures.
-  [Manual](../TensorCategory/Pivotal.md#Spherical-structures), [`TensorCategory.IsSpherical`](@lean)
-* **Theorem 4.7.15** (partially formalized: for fusion categories): In a spherical category left and right traces agree.
-  [Manual](../TensorCategory/Pivotal.md#Spherical-structures), [`TensorCategory.leftTrace_eq_rightTrace`](@lean)
-* **Proposition 4.8.1** (partially formalized: only the second claim, for simple objects of multifusion categories): $X^{**}\cong X$ for simple $X$.
-  [Manual](../TensorCategory/GrothendieckRing.md#Double-duals-of-simple-objects), [`TensorCategory.nonempty_iso_dual_dual`](@lean)
-* **Proposition 4.8.4** (partially formalized: the left trace of the pivotal structure of a pivotal fusion category): The traces of an isomorphism $V\to V^{**}$, for a simple object $V$, are nonzero.
-  [Manual](../TensorCategory/Pivotal.md#Dimensions-in-pivotal-fusion-categories), [`TensorCategory.leftDim_ne_zero`](@lean)
-* **Proposition 4.9.1** (partially formalized: the last claim, for multifusion categories): The Grothendieck ring of a multifusion category is a multifusion ring.
-  [Manual](../TensorCategory/GrothendieckRing.md#The-Grothendieck-ring-of-a-multifusion-category), [`TensorCategory.grothendieckRing`](@lean), [`TensorCategory.isUnital_grothendieckRing`](@lean), [`TensorCategory.toElem`](@lean), [`TensorCategory.toElem_tensor`](@lean), [`TensorCategory.toElem_unit`](@lean)
-* **Section 4.16** (formalized): Fusion categories over an arbitrary field.
-  [Manual](../TensorCategory/Fusion.md#Fusion-and-weak-fusion-categories), [`TensorCategory.IsWeakMultifusion`](@lean), [`TensorCategory.IsWeakFusion`](@lean)
-* **Section 7.13** (formalized): $\mathcal Z(\mathcal C)$ is rigid.
-  [Manual](../TensorCategory/Center.md#Duals-in-the-center), [`TensorCategory.Center.dualHalfBraiding`](@lean), [`TensorCategory.Center.leftHalfBraiding`](@lean), [`TensorCategory.Center.rigidCategory`](@lean)
-* **Definition 7.13.1** (formalized): The Drinfeld center $\mathcal Z(\mathcal C)$.
-  [Manual](../TensorCategory/Center.md#Half-braidings-and-the-center), [`TensorCategory.Center.halfBraiding_hexagon`](@lean)
-* **Exercise 7.13.6** (formalized): A pivotal structure on $\mathcal C$ gives a pivotal structure on $\mathcal Z(\mathcal C)$.
-  [Manual](../TensorCategory/Center.md#The-pivotal-structure-of-the-center), [`TensorCategory.Center.pivot_comm`](@lean), [`TensorCategory.Center.pivotalCategory`](@lean)
-* **Exercise 7.13.7** (partially formalized: that it is abelian, and $\operatorname{End}(\mathbf 1)=k$ for fusion categories): The center of an indecomposable multitensor category is a tensor category.
-  [Manual](../TensorCategory/Center.md#Linear-and-abelian-structure), [`TensorCategory.Center.linear`](@lean), [`TensorCategory.Center.monoidalLinear`](@lean), [`TensorCategory.Center.abelian`](@lean), [`TensorCategory.Center.faithful_forget`](@lean), [`TensorCategory.Center.linear_forget`](@lean), [`TensorCategory.Center.preservesFiniteLimits_forget`](@lean), [`TensorCategory.Center.preservesFiniteColimits_forget`](@lean)
-* **Definition 7.21.3** (partially formalized: for pivotal fusion categories): The dimension $\dim(\mathcal C)=\sum_i\dim(X_i)\dim(X_i^*)$ of a pivotal fusion category.
-  [Manual](../TensorCategory/CenterSemisimple.md#Setting), [`TensorCategory.Center.globalDim`](@lean)
-* **Theorem 7.21.12** (partially formalized: the first claim, for pivotal fusion categories over any field of characteristic zero): $\dim(\mathcal C)\neq0$ for a fusion category over an algebraically closed field of characteristic zero.
-  [Manual](../TensorCategory/CenterSemisimple.md#The-dimension-in-characteristic-zero), [`TensorCategory.fusionMatrix`](@lean), [`TensorCategory.fusionMatrix_eigen`](@lean), [`TensorCategory.fusionMatrix_dual`](@lean), [`TensorCategory.squaredNorm_pos`](@lean), [`TensorCategory.globalDim_ne_zero`](@lean), [`TensorCategory.isWeakFusion_center_of_charZero`](@lean)
-* **Proposition 7.21.14** (partially formalized: only the first claim, for pivotal fusion categories): Each $|X|^2$ is totally positive, and $\dim(\mathcal C)-1$ is totally nonnegative.
-  [Manual](../TensorCategory/CenterSemisimple.md#The-dimension-in-characteristic-zero), [`TensorCategory.squaredNorm_pos`](@lean)
-* **Example 8.2.4** (partially formalized: only the presentation by generators and relations): The braid group $B_n$ is generated by $\sigma_1,\dots,\sigma_{n-1}$ subject to the braid relations.
-  [Manual](../TensorCategory/BraidGroup.md#The-braid-group), [`TensorCategory.BraidGroup`](@lean)
-* **Remark 8.2.5** (partially formalized: only the action of $B_n$ on $X^{\otimes n}$, also for non-strict categories): The action of the braid group on tensor powers.
-  [Manual](../TensorCategory/BraidGroup.md#The-action-on-tensor-powers), [`TensorCategory.tensorPow`](@lean), [`TensorCategory.braidGenerator`](@lean), [`TensorCategory.braidAction`](@lean), [`TensorCategory.braidRepresentation`](@lean)
-* **Proposition 8.5.1** (formalized): The braiding of $\mathcal Z(\mathcal C)$.
-  [Manual](../TensorCategory/Center.md#Half-braidings-and-the-center), [`TensorCategory.Center.braiding_hom_f`](@lean)
-* **Definition 8.10.1** (formalized): Twists and ribbon structures.
-  [Manual](../TensorCategory/Ribbon.md#Twists-and-ribbon-structures), [`TensorCategory.TwistStructure`](@lean), [`TensorCategory.RibbonStructure`](@lean)
-* **Definition 8.13.1** (formalized): Pre-modular categories.
-  [Manual](../TensorCategory/Ribbon.md#Twists-and-ribbon-structures), [`TensorCategory.TwistStructure`](@lean), [`TensorCategory.RibbonStructure`](@lean)
-* **Definition 8.13.2** (formalized): The S-matrix of a braided pivotal fusion category.
-  [Manual](../TensorCategory/Modular.md#Modular-and-weak-modular-categories), [`TensorCategory.sMatrix`](@lean)
-* **Definition 8.13.4** (formalized): Modular categories.
-  [Manual](../TensorCategory/Modular.md#Modular-and-weak-modular-categories), [`TensorCategory.IsModular`](@lean)
-* **Theorem 8.18.1** (partially formalized: only in determinant form, for objects with scalar twists): The formula of Anderson, Moore and Vafa.
-  [Manual](../TensorCategory/Ribbon.md#The-formula-of-Anderson,-Moore-and-Vafa), [`TensorCategory.anderson_moore_vafa`](@lean)
-* **Corollary 8.18.2 (i)** (partially formalized: without the bound on the order, over any field): Vafa's theorem: the twists of the simple objects are roots of unity.
-  [Manual](../TensorCategory/Ribbon.md#Vafa's-theorem), [`TensorCategory.vafa`](@lean)
-* **Definition 8.20.1** (formalized): Objects that centralize each other; transparent objects centralize every object.
-  [Manual](../TensorCategory/ModularCenter.md#Transparent-objects), [`TensorCategory.IsTransparent`](@lean)
-* **Theorem 8.20.7** (partially formalized: this consequence, for braided pivotal fusion categories with nondegenerate trace pairing): A nondegenerate braided fusion category has no transparent simple objects other than $\mathbf 1$.
-  [Manual](../TensorCategory/ModularCenter.md#Transparent-objects), [`TensorCategory.iso_unit_of_isTransparent`](@lean)
-* **Proposition 8.20.12** (partially formalized: the bijection on simple objects, for split braided pivotal fusion categories with nondegenerate trace pairing and $\dim(\mathcal C)\neq0$): The functor $\mathcal C\boxtimes\mathcal C^{\mathrm{rev}}\to\mathcal Z(\mathcal C)$ of a nondegenerate category is bijective on simple objects.
-  [Manual](../TensorCategory/ModularCenter.md#The-center-of-a-nondegenerate-category), [`TensorCategory.ModularCenter.obj`](@lean), [`TensorCategory.ModularCenter.center_simples`](@lean), [`TensorCategory.ModularCenter.center_simples_of_isModular`](@lean), [`TensorCategory.ModularCenter.center_simples_of_charZero`](@lean)
-* **Section 9.2** (formalized more generally: in any characteristic): The induction functor $I$ is right adjoint to the forgetful functor $F$.
-  [Manual](../TensorCategory/CenterInduction.md#Induction-is-right-adjoint-to-the-forgetful-functor), [`TensorCategory.Induction.inductionFunctor`](@lean), [`TensorCategory.Induction.adjEquiv`](@lean), [`TensorCategory.Induction.adjunction`](@lean), [`TensorCategory.Induction.adjunction_homEquiv_symm_apply`](@lean)
-* **Proposition 9.2.2** (formalized more generally: in any characteristic): $F(I(V))=\bigoplus_j(X_j\otimes V)\otimes X_j^*$.
-  [Manual](../TensorCategory/CenterInduction.md#The-induced-objects), [`TensorCategory.Induction.induced`](@lean)
-* **Theorem 9.3.2** (partially formalized: for pivotal fusion categories, as weak fusion categories over any field of characteristic zero): The center of a fusion category is a fusion category.
-  [Manual](../TensorCategory/CenterSemisimple.md#The-dimension-in-characteristic-zero), [`TensorCategory.isWeakFusion_center_of_charZero`](@lean)
+**Definition 1.5.1.** Semisimple categories.\
+Status: Formalized\
+Manual: [Fusion categories › Semisimple and split categories](../TensorCategory/Fusion.md#Semisimple-and-split-categories)\
+Lean: [`TensorCategory.IsSemisimple`](@lean)
+
+**Remark 2.4.9.** If the unit isomorphisms of two monoidal functors are identities, the component at $\mathbf 1$ of a morphism of monoidal functors between them is the identity.\
+Status: Partially formalized (for pivotal structures, when $\operatorname{End}(\mathbf 1)=k$)\
+Manual: [Pivotal and spherical categories › Dimensions in pivotal fusion categories](../TensorCategory/Pivotal.md#Dimensions-in-pivotal-fusion-categories)\
+Lean: [`TensorCategory.pivot_unit`](@lean), [`TensorCategory.pivot_unit_of_isScalar`](@lean)
+
+**Definition 2.10.1.** Left duals.\
+Status: Formalized\
+Manual: [Duals › Left duals](../TensorCategory/Duals.md#Left-duals)\
+Lean: [`TensorCategory.leftDual`](@lean), [`TensorCategory.ev`](@lean), [`TensorCategory.coev`](@lean)
+
+**Definition 2.10.2.** Right duals.\
+Status: Formalized\
+Manual: [Duals › Right duals](../TensorCategory/Duals.md#Right-duals)\
+Lean: [`TensorCategory.rightDual`](@lean), [`TensorCategory.rightEv`](@lean), [`TensorCategory.rightCoev`](@lean)
+
+**Definition 2.10.11.** Rigid monoidal categories.\
+Status: Formalized\
+Manual: [Duals › Right duals](../TensorCategory/Duals.md#Right-duals)\
+Lean: [`CategoryTheory.RigidCategory`](@lean)
+
+**Definition 2.11.1.** Invertible objects.\
+Status: Formalized\
+Manual: [Computing the simple objects of the center › Center-generating lists from invertible objects](../TensorCategory/CenterSimples.md#Center-generating-lists-from-invertible-objects)\
+Lean: [`TensorCategory.CenterAlgorithm.IsInvertible`](@lean)
+
+**Definitions 3.1.1, 3.1.3 and 3.1.7.** Multifusion and fusion rings.\
+Status: Formalized\
+Manual: [The Grothendieck ring › Multifusion rings](../TensorCategory/GrothendieckRing.md#Multifusion-rings)\
+Lean: [`TensorCategory.MultifusionRing`](@lean), [`TensorCategory.MultifusionRing.Elem`](@lean), [`TensorCategory.MultifusionRing.IsUnital`](@lean)
+
+**Proposition 3.1.4.** In a multifusion ring every $u_i$ is $0$ or $1$.\
+Status: Partially formalized (for multifusion rings)\
+Manual: [The Grothendieck ring › The unit and the cyclic symmetry](../TensorCategory/GrothendieckRing.md#The-unit-and-the-cyclic-symmetry)\
+Lean: [`TensorCategory.MultifusionRing.unit_eq`](@lean)
+
+**Proposition 3.1.6.** $N_{ij}^{k^*}$ is invariant under cyclic permutations.\
+Status: Partially formalized (for multifusion rings)\
+Manual: [The Grothendieck ring › The unit and the cyclic symmetry](../TensorCategory/GrothendieckRing.md#The-unit-and-the-cyclic-symmetry)\
+Lean: [`TensorCategory.MultifusionRing.N_cyclic`](@lean)
+
+**Theorem 3.2.1.** The Frobenius–Perron theorem.\
+Status: Partially formalized (a variant for symmetric matrices)\
+Manual: [Frobenius–Perron dimension › The Frobenius–Perron theorem for symmetric matrices](../TensorCategory/FPdim.md#The-Frobenius–Perron-theorem-for-symmetric-matrices)\
+Lean: [`Matrix.exists_pos_eigenvector_of_isSymm`](@lean), [`Matrix.eq_smul_of_mulVec_eq`](@lean), [`Matrix.eigenvalue_eq_of_nonneg`](@lean)
+
+**Definition 3.3.3.** The Frobenius–Perron dimension.\
+Status: Partially formalized (for fusion rings)\
+Manual: [Frobenius–Perron dimension › The Frobenius–Perron dimension of a fusion ring](../TensorCategory/FPdim.md#The-Frobenius–Perron-dimension-of-a-fusion-ring)\
+Lean: [`TensorCategory.MultifusionRing.fpdim`](@lean), [`TensorCategory.MultifusionRing.exists_pos_eigenvector_leftMat`](@lean), [`TensorCategory.MultifusionRing.norm_le_fpdim`](@lean)
+
+**Proposition 3.3.4.** $\operatorname{FPdim}(b_i)\ge1$ is an algebraic integer.\
+Status: Partially formalized (for fusion rings and fusion categories)\
+Manual: [Frobenius–Perron dimension › Bounds and integrality](../TensorCategory/FPdim.md#Bounds-and-integrality)\
+Lean: [`TensorCategory.MultifusionRing.one_le_fpdim`](@lean), [`TensorCategory.MultifusionRing.isIntegral_fpdim`](@lean)
+
+**Proposition 3.3.6.** $\operatorname{FPdim}$ is the unique ring homomorphism to $\mathbb R$ that is nonnegative on the basis.\
+Status: Partially formalized ((1) and (3), for fusion rings)\
+Manual: [Frobenius–Perron dimension › The Frobenius–Perron dimension of a fusion ring](../TensorCategory/FPdim.md#The-Frobenius–Perron-dimension-of-a-fusion-ring)\
+Lean: [`TensorCategory.MultifusionRing.fpdimHom`](@lean), [`TensorCategory.MultifusionRing.eq_fpdimHom`](@lean)
+
+**Proposition 3.3.9.** $\operatorname{FPdim}(b_{i^*})=\operatorname{FPdim}(b_i)$.\
+Status: Partially formalized (for fusion rings and fusion categories)\
+Manual: [Frobenius–Perron dimension › Bounds and integrality](../TensorCategory/FPdim.md#Bounds-and-integrality)\
+Lean: [`TensorCategory.MultifusionRing.fpdim_dual`](@lean)
+
+**Corollary 3.3.10.** If $\operatorname{FPdim}(b_i)=1$, then $b_ib_{i^*}=1$, for fusion rings.\
+Status: Partially formalized (only that the dual is a right inverse)\
+Manual: [Frobenius–Perron dimension › The regular element](../TensorCategory/FPdim.md#The-regular-element)\
+Lean: [`TensorCategory.MultifusionRing.N_self_dual_of_fpdim_eq_one`](@lean)
+
+**Proposition 3.3.11.** The regular element is an eigenvector of left multiplication.\
+Status: Partially formalized (for fusion rings)\
+Manual: [Frobenius–Perron dimension › The regular element](../TensorCategory/FPdim.md#The-regular-element)\
+Lean: [`TensorCategory.MultifusionRing.sum_N_fpdim`](@lean)
+
+**Definition 3.3.12.** The Frobenius–Perron dimension of a fusion category.\
+Status: Partially formalized (for Grothendieck rings of fusion categories)\
+Manual: [Frobenius–Perron dimension › The Frobenius–Perron dimension of a fusion category](../TensorCategory/FPdim.md#The-Frobenius–Perron-dimension-of-a-fusion-category)\
+Lean: [`TensorCategory.fpdimCat`](@lean)
+
+**Definition 4.1.1.** Multifusion and fusion categories.\
+Status: Formalized\
+Manual: [Fusion categories › Fusion categories over algebraically closed fields](../TensorCategory/Fusion.md#Fusion-categories-over-algebraically-closed-fields)\
+Lean: [`TensorCategory.isWeakFusion_iff_isFusion`](@lean)
+
+**Example 4.1.2.** Finite-dimensional vector spaces form a fusion category.\
+Status: Partially formalized (only the category Vec)\
+Manual: [Fusion categories › Fusion and weak fusion categories](../TensorCategory/Fusion.md#Fusion-and-weak-fusion-categories)\
+Lean: [`TensorCategory.Vec.isFusion`](@lean)
+
+**Section 4.5.** The Frobenius–Perron dimension of an object of a ring category with left duals, defined through its class in $\operatorname{Gr}(\mathcal C)$.\
+Status: Partially formalized (for fusion categories)\
+Manual: [Frobenius–Perron dimension › The Frobenius–Perron dimension of a fusion category](../TensorCategory/FPdim.md#The-Frobenius–Perron-dimension-of-a-fusion-category)\
+Lean: [`TensorCategory.fpdim`](@lean)
+
+**Definition 4.5.2.** The Grothendieck ring $\operatorname{Gr}(\mathcal C)$ with the multiplication $X_iX_j=\sum_k[X_i\otimes X_j:X_k]X_k$.\
+Status: Partially formalized (for multifusion categories)\
+Manual: [The Grothendieck ring › The Grothendieck ring of a multifusion category](../TensorCategory/GrothendieckRing.md#The-Grothendieck-ring-of-a-multifusion-category)\
+Lean: [`TensorCategory.grothendieckRing`](@lean), [`TensorCategory.toElem_tensor`](@lean)
+
+**Definition 4.7.1.** Left and right traces.\
+Status: Formalized\
+Manual: [Pivotal and spherical categories › Traces and dimensions](../TensorCategory/Pivotal.md#Traces-and-dimensions)\
+Lean: [`TensorCategory.qtrace`](@lean), [`TensorCategory.leftTrace`](@lean), [`TensorCategory.rightTrace`](@lean)
+
+**Proposition 4.7.3 (1), (4).** Cyclicity of traces, and $\operatorname{Tr}^R(f)=\operatorname{Tr}^L(f^*)$, for traces with respect to a pivotal structure.\
+Status: Partially formalized (for traces of a pivotal structure with canonical unit component)\
+Manual: [Pivotal and spherical categories › Properties of traces](../TensorCategory/Pivotal.md#Properties-of-traces)\
+Lean: [`TensorCategory.leftTrace_comp`](@lean), [`TensorCategory.rightTrace_comp`](@lean), [`TensorCategory.rightTrace_eq_leftTrace_dual`](@lean), [`TensorCategory.rightDim_eq_leftDim_dual`](@lean)
+
+**Proposition 4.7.3 (2).** $\operatorname{Tr}^L(a\oplus b)=\operatorname{Tr}^L(a)+\operatorname{Tr}^L(b)$.\
+Status: Partially formalized (for traces with respect to a pivotal structure)\
+Manual: [Pivotal and spherical categories › Dimensions in pivotal fusion categories](../TensorCategory/Pivotal.md#Dimensions-in-pivotal-fusion-categories)\
+Lean: [`TensorCategory.leftTrace_biproduct`](@lean)
+
+**Proposition 4.7.3 (3).** Multiplicativity of traces.\
+Status: Formalized with correction (see the [correction](#correction-proposition-4.7.3-3))\
+Manual: [Pivotal and spherical categories › Properties of traces](../TensorCategory/Pivotal.md#Properties-of-traces)\
+Lean: [`TensorCategory.leftTrace_tensor`](@lean)
+
+**Definition 4.7.7.** Pivotal structures.\
+Status: Formalized\
+Manual: [Pivotal and spherical categories › Pivotal structures](../TensorCategory/Pivotal.md#Pivotal-structures)\
+Lean: [`TensorCategory.doubleDualTensorHom`](@lean), [`TensorCategory.PivotalCategory`](@lean)
+
+**Exercise 4.7.9.** $a_{X^*}=(a_X^*)^{-1}$ if $a_{\mathbf 1}$ is canonical.\
+Status: Partially formalized (only the first claim, for a pivotal structure canonical at the unit)\
+Manual: [Pivotal and spherical categories › Properties of traces](../TensorCategory/Pivotal.md#Properties-of-traces)\
+Lean: [`TensorCategory.pivot_dual`](@lean)
+
+**Example 4.7.10.** The canonical pivotal structure on finite-dimensional vector spaces.\
+Status: Partially formalized (only the category Vec)\
+Manual: [Pivotal and spherical categories › The pivotal category of vector spaces](../TensorCategory/Pivotal.md#The-pivotal-category-of-vector-spaces)\
+Lean: [`TensorCategory.Vec.rightAdjointMate_eq`](@lean), [`TensorCategory.Vec.pivotIso`](@lean)
+
+**Definition 4.7.11.** Left and right dimensions.\
+Status: Formalized\
+Manual: [Pivotal and spherical categories › Traces and dimensions](../TensorCategory/Pivotal.md#Traces-and-dimensions)\
+Lean: [`TensorCategory.leftDim`](@lean), [`TensorCategory.rightDim`](@lean)
+
+**Proposition 4.7.12.** The dimension is a character of the Grothendieck ring.\
+Status: Partially formalized (for pivotal fusion categories)\
+Manual: [Pivotal and spherical categories › Dimensions in pivotal fusion categories](../TensorCategory/Pivotal.md#Dimensions-in-pivotal-fusion-categories)\
+Lean: [`TensorCategory.dim`](@lean), [`TensorCategory.dim_tensor`](@lean), [`TensorCategory.dim_unit`](@lean), [`TensorCategory.dimHom`](@lean), [`TensorCategory.dimHom_toElem`](@lean)
+
+**Corollary 4.7.13.** The dimensions of objects of a pivotal finite tensor category are algebraic integers.\
+Status: Partially formalized (for pivotal fusion categories)\
+Manual: [Pivotal and spherical categories › Dimensions in pivotal fusion categories](../TensorCategory/Pivotal.md#Dimensions-in-pivotal-fusion-categories)\
+Lean: [`TensorCategory.isIntegral_dim`](@lean)
+
+**Definition 4.7.14.** Spherical structures.\
+Status: Formalized\
+Manual: [Pivotal and spherical categories › Spherical structures](../TensorCategory/Pivotal.md#Spherical-structures)\
+Lean: [`TensorCategory.IsSpherical`](@lean)
+
+**Theorem 4.7.15.** In a spherical category left and right traces agree.\
+Status: Partially formalized (for fusion categories)\
+Manual: [Pivotal and spherical categories › Spherical structures](../TensorCategory/Pivotal.md#Spherical-structures)\
+Lean: [`TensorCategory.leftTrace_eq_rightTrace`](@lean)
+
+**Proposition 4.8.1.** $X^{**}\cong X$ for simple $X$.\
+Status: Partially formalized (only the second claim, for simple objects of multifusion categories)\
+Manual: [The Grothendieck ring › Double duals of simple objects](../TensorCategory/GrothendieckRing.md#Double-duals-of-simple-objects)\
+Lean: [`TensorCategory.nonempty_iso_dual_dual`](@lean)
+
+**Proposition 4.8.4.** The traces of an isomorphism $V\to V^{**}$, for a simple object $V$, are nonzero.\
+Status: Partially formalized (the left trace of the pivotal structure of a pivotal fusion category)\
+Manual: [Pivotal and spherical categories › Dimensions in pivotal fusion categories](../TensorCategory/Pivotal.md#Dimensions-in-pivotal-fusion-categories)\
+Lean: [`TensorCategory.leftDim_ne_zero`](@lean)
+
+**Proposition 4.9.1.** The Grothendieck ring of a multifusion category is a multifusion ring.\
+Status: Partially formalized (the last claim, for multifusion categories)\
+Manual: [The Grothendieck ring › The Grothendieck ring of a multifusion category](../TensorCategory/GrothendieckRing.md#The-Grothendieck-ring-of-a-multifusion-category)\
+Lean: [`TensorCategory.grothendieckRing`](@lean), [`TensorCategory.isUnital_grothendieckRing`](@lean), [`TensorCategory.toElem`](@lean), [`TensorCategory.toElem_tensor`](@lean), [`TensorCategory.toElem_unit`](@lean)
+
+**Section 4.16.** Fusion categories over an arbitrary field.\
+Status: Formalized\
+Manual: [Fusion categories › Fusion and weak fusion categories](../TensorCategory/Fusion.md#Fusion-and-weak-fusion-categories)\
+Lean: [`TensorCategory.IsWeakMultifusion`](@lean), [`TensorCategory.IsWeakFusion`](@lean)
+
+**Section 7.13.** $\mathcal Z(\mathcal C)$ is rigid.\
+Status: Formalized\
+Manual: [The Drinfeld center › Duals in the center](../TensorCategory/Center.md#Duals-in-the-center)\
+Lean: [`TensorCategory.Center.dualHalfBraiding`](@lean), [`TensorCategory.Center.leftHalfBraiding`](@lean), [`TensorCategory.Center.rigidCategory`](@lean)
+
+**Definition 7.13.1.** The Drinfeld center $\mathcal Z(\mathcal C)$.\
+Status: Formalized\
+Manual: [The Drinfeld center › Half-braidings and the center](../TensorCategory/Center.md#Half-braidings-and-the-center)\
+Lean: [`TensorCategory.Center.halfBraiding_hexagon`](@lean)
+
+**Exercise 7.13.6.** A pivotal structure on $\mathcal C$ gives a pivotal structure on $\mathcal Z(\mathcal C)$.\
+Status: Formalized\
+Manual: [The Drinfeld center › The pivotal structure of the center](../TensorCategory/Center.md#The-pivotal-structure-of-the-center)\
+Lean: [`TensorCategory.Center.pivot_comm`](@lean), [`TensorCategory.Center.pivotalCategory`](@lean)
+
+**Exercise 7.13.7.** The center of an indecomposable multitensor category is a tensor category.\
+Status: Partially formalized (that it is abelian, and $\operatorname{End}(\mathbf 1)=k$ for fusion categories)\
+Manual: [The Drinfeld center › Linear and abelian structure](../TensorCategory/Center.md#Linear-and-abelian-structure)\
+Lean: [`TensorCategory.Center.linear`](@lean), [`TensorCategory.Center.monoidalLinear`](@lean), [`TensorCategory.Center.abelian`](@lean), [`TensorCategory.Center.faithful_forget`](@lean), [`TensorCategory.Center.linear_forget`](@lean), [`TensorCategory.Center.preservesFiniteLimits_forget`](@lean), [`TensorCategory.Center.preservesFiniteColimits_forget`](@lean)
+
+**Definition 7.21.3.** The dimension $\dim(\mathcal C)=\sum_i\dim(X_i)\dim(X_i^*)$ of a pivotal fusion category.\
+Status: Partially formalized (for pivotal fusion categories)\
+Manual: [Semisimplicity of the center › Setting](../TensorCategory/CenterSemisimple.md#Setting)\
+Lean: [`TensorCategory.Center.globalDim`](@lean)
+
+**Theorem 7.21.12.** $\dim(\mathcal C)\neq0$ for a fusion category over an algebraically closed field of characteristic zero.\
+Status: Partially formalized (the first claim, for pivotal fusion categories over any field of characteristic zero)\
+Manual: [Semisimplicity of the center › The dimension in characteristic zero](../TensorCategory/CenterSemisimple.md#The-dimension-in-characteristic-zero)\
+Lean: [`TensorCategory.fusionMatrix`](@lean), [`TensorCategory.fusionMatrix_eigen`](@lean), [`TensorCategory.fusionMatrix_dual`](@lean), [`TensorCategory.squaredNorm_pos`](@lean), [`TensorCategory.globalDim_ne_zero`](@lean), [`TensorCategory.isWeakFusion_center_of_charZero`](@lean)
+
+**Proposition 7.21.14.** Each $|X|^2$ is totally positive, and $\dim(\mathcal C)-1$ is totally nonnegative.\
+Status: Partially formalized (only the first claim, for pivotal fusion categories)\
+Manual: [Semisimplicity of the center › The dimension in characteristic zero](../TensorCategory/CenterSemisimple.md#The-dimension-in-characteristic-zero)\
+Lean: [`TensorCategory.squaredNorm_pos`](@lean)
+
+**Example 8.2.4.** The braid group $B_n$ is generated by $\sigma_1,\dots,\sigma_{n-1}$ subject to the braid relations.\
+Status: Partially formalized (only the presentation by generators and relations)\
+Manual: [Braid group actions › The braid group](../TensorCategory/BraidGroup.md#The-braid-group)\
+Lean: [`TensorCategory.BraidGroup`](@lean)
+
+**Remark 8.2.5.** The action of the braid group on tensor powers.\
+Status: Partially formalized (only the action of $B_n$ on $X^{\otimes n}$, also for non-strict categories)\
+Manual: [Braid group actions › The action on tensor powers](../TensorCategory/BraidGroup.md#The-action-on-tensor-powers)\
+Lean: [`TensorCategory.tensorPow`](@lean), [`TensorCategory.braidGenerator`](@lean), [`TensorCategory.braidAction`](@lean), [`TensorCategory.braidRepresentation`](@lean)
+
+**Proposition 8.5.1.** The braiding of $\mathcal Z(\mathcal C)$.\
+Status: Formalized\
+Manual: [The Drinfeld center › Half-braidings and the center](../TensorCategory/Center.md#Half-braidings-and-the-center)\
+Lean: [`TensorCategory.Center.braiding_hom_f`](@lean)
+
+**Definition 8.10.1.** Twists and ribbon structures.\
+Status: Formalized\
+Manual: [Ribbon categories › Twists and ribbon structures](../TensorCategory/Ribbon.md#Twists-and-ribbon-structures)\
+Lean: [`TensorCategory.TwistStructure`](@lean), [`TensorCategory.RibbonStructure`](@lean)
+
+**Definition 8.13.1.** Pre-modular categories.\
+Status: Formalized\
+Manual: [Ribbon categories › Twists and ribbon structures](../TensorCategory/Ribbon.md#Twists-and-ribbon-structures)\
+Lean: [`TensorCategory.TwistStructure`](@lean), [`TensorCategory.RibbonStructure`](@lean)
+
+**Definition 8.13.2.** The S-matrix of a braided pivotal fusion category.\
+Status: Formalized\
+Manual: [Modular categories › Modular and weak modular categories](../TensorCategory/Modular.md#Modular-and-weak-modular-categories)\
+Lean: [`TensorCategory.sMatrix`](@lean)
+
+**Definition 8.13.4.** Modular categories.\
+Status: Formalized\
+Manual: [Modular categories › Modular and weak modular categories](../TensorCategory/Modular.md#Modular-and-weak-modular-categories)\
+Lean: [`TensorCategory.IsModular`](@lean)
+
+**Theorem 8.18.1.** The formula of Anderson, Moore and Vafa.\
+Status: Partially formalized (only in determinant form, for objects with scalar twists)\
+Manual: [Ribbon categories › The formula of Anderson, Moore and Vafa](../TensorCategory/Ribbon.md#The-formula-of-Anderson,-Moore-and-Vafa)\
+Lean: [`TensorCategory.anderson_moore_vafa`](@lean)
+
+**Corollary 8.18.2 (i).** Vafa's theorem: the twists of the simple objects are roots of unity.\
+Status: Partially formalized (without the bound on the order, over any field)\
+Manual: [Ribbon categories › Vafa's theorem](../TensorCategory/Ribbon.md#Vafa's-theorem)\
+Lean: [`TensorCategory.vafa`](@lean)
+
+**Definition 8.20.1.** Objects that centralize each other; transparent objects centralize every object.\
+Status: Formalized\
+Manual: [Modularity of centers › Transparent objects](../TensorCategory/ModularCenter.md#Transparent-objects)\
+Lean: [`TensorCategory.IsTransparent`](@lean)
+
+**Theorem 8.20.7.** A nondegenerate braided fusion category has no transparent simple objects other than $\mathbf 1$.\
+Status: Partially formalized (this consequence, for braided pivotal fusion categories with nondegenerate trace pairing)\
+Manual: [Modularity of centers › Transparent objects](../TensorCategory/ModularCenter.md#Transparent-objects)\
+Lean: [`TensorCategory.iso_unit_of_isTransparent`](@lean)
+
+**Proposition 8.20.12.** The functor $\mathcal C\boxtimes\mathcal C^{\mathrm{rev}}\to\mathcal Z(\mathcal C)$ of a nondegenerate category is bijective on simple objects.\
+Status: Partially formalized (the bijection on simple objects, for split braided pivotal fusion categories with nondegenerate trace pairing and $\dim(\mathcal C)\neq0$)\
+Manual: [Modularity of centers › The center of a nondegenerate category](../TensorCategory/ModularCenter.md#The-center-of-a-nondegenerate-category)\
+Lean: [`TensorCategory.ModularCenter.obj`](@lean), [`TensorCategory.ModularCenter.center_simples`](@lean), [`TensorCategory.ModularCenter.center_simples_of_isModular`](@lean), [`TensorCategory.ModularCenter.center_simples_of_charZero`](@lean)
+
+**Section 9.2.** The induction functor $I$ is right adjoint to the forgetful functor $F$.\
+Status: Formalized more generally (in any characteristic)\
+Manual: [The induction functor › Induction is right adjoint to the forgetful functor](../TensorCategory/CenterInduction.md#Induction-is-right-adjoint-to-the-forgetful-functor)\
+Lean: [`TensorCategory.Induction.inductionFunctor`](@lean), [`TensorCategory.Induction.adjEquiv`](@lean), [`TensorCategory.Induction.adjunction`](@lean), [`TensorCategory.Induction.adjunction_homEquiv_symm_apply`](@lean)
+
+**Proposition 9.2.2.** $F(I(V))=\bigoplus_j(X_j\otimes V)\otimes X_j^*$.\
+Status: Formalized more generally (in any characteristic)\
+Manual: [The induction functor › The induced objects](../TensorCategory/CenterInduction.md#The-induced-objects)\
+Lean: [`TensorCategory.Induction.induced`](@lean)
+
+**Theorem 9.3.2.** The center of a fusion category is a fusion category.\
+Status: Partially formalized (for pivotal fusion categories, as weak fusion categories over any field of characteristic zero)\
+Manual: [Semisimplicity of the center › The dimension in characteristic zero](../TensorCategory/CenterSemisimple.md#The-dimension-in-characteristic-zero)\
+Lean: [`TensorCategory.isWeakFusion_center_of_charZero`](@lean)
 
 ```correction
 item: Proposition 4.7.3 (3)
@@ -195,21 +371,6 @@ Lean: [`TensorCategory.MultifusionRing.one_le_fpdim`](@lean).
 ```
 
 ```comment
-item: Section 4.16
-
-EGNO define multifusion and fusion categories over an algebraically closed field
-[EGNO; Definition 4.1.1](@cite) and use the same wording over an arbitrary field. There a fusion
-category over $k$ need not be split: the endomorphism ring of a simple object may be larger than
-$k$. The manual calls such a category a weak fusion category, and its fusion categories are split,
-see [Fusion categories](../TensorCategory/Fusion.md). For example, the real representations of
-$\mathbb Z/3$ form a weak fusion category over $\mathbb R$ that is not split, since the
-two-dimensional rotation representation is simple with endomorphism ring $\mathbb C$. The example
-is not formalized. Over an algebraically closed field the two notions agree.
-
-Lean: [`TensorCategory.IsWeakFusion`](@lean), [`TensorCategory.isWeakFusion_iff_isFusion`](@lean).
-```
-
-```comment
 item: Proposition 4.7.3 (4)
 
 EGNO state $\operatorname{Tr}^L(ac)=\operatorname{Tr}^L(c^{**}a)$ and
@@ -241,17 +402,18 @@ that is, the left dimension of $V$.
 ```
 
 ```comment
-item: Definition 7.13.1
+item: Section 4.16
 
-In EGNO an object of the center $\mathcal Z(\mathcal C)$ is a pair $(Z,\gamma)$ of an object $Z$ and
-natural isomorphisms $\gamma_X\colon X\otimes Z\to Z\otimes X$. The manual, Mathlib,
-TensorCategories.jl and [maurer2024computing](@citet) use the inverses
-$Z\otimes X\to X\otimes Z$ as half-braidings, see [The Drinfeld center](../TensorCategory/Center.md#Half-braidings-and-the-center). Under
-this identification the braiding of $\mathcal Z(\mathcal C)$ in [EGNO; Proposition 8.5.1](@cite)
-is the reverse of the braiding of the manual, which is given by the half-braiding of the first
-factor.
+EGNO define multifusion and fusion categories over an algebraically closed field
+[EGNO; Definition 4.1.1](@cite) and use the same wording over an arbitrary field. There a fusion
+category over $k$ need not be split: the endomorphism ring of a simple object may be larger than
+$k$. The manual calls such a category a weak fusion category, and its fusion categories are split,
+see [Fusion categories](../TensorCategory/Fusion.md). For example, the real representations of
+$\mathbb Z/3$ form a weak fusion category over $\mathbb R$ that is not split, since the
+two-dimensional rotation representation is simple with endomorphism ring $\mathbb C$. The example
+is not formalized. Over an algebraically closed field the two notions agree.
 
-Lean: [`TensorCategory.Center.halfBraiding_hexagon`](@lean), [`TensorCategory.Center.braiding_hom_f`](@lean).
+Lean: [`TensorCategory.IsWeakFusion`](@lean), [`TensorCategory.isWeakFusion_iff_isFusion`](@lean).
 ```
 
 ```comment
@@ -264,6 +426,20 @@ In the convention of the manual, its value at $U^*$ is the dual of the half-brai
 $U$.
 
 Lean: [`TensorCategory.Center.dualHalfBraiding`](@lean), [`TensorCategory.Center.dualσ_rightDual`](@lean).
+```
+
+```comment
+item: Definition 7.13.1
+
+In EGNO an object of the center $\mathcal Z(\mathcal C)$ is a pair $(Z,\gamma)$ of an object $Z$ and
+natural isomorphisms $\gamma_X\colon X\otimes Z\to Z\otimes X$. The manual, Mathlib,
+TensorCategories.jl and [maurer2024computing](@citet) use the inverses
+$Z\otimes X\to X\otimes Z$ as half-braidings, see [The Drinfeld center](../TensorCategory/Center.md#Half-braidings-and-the-center). Under
+this identification the braiding of $\mathcal Z(\mathcal C)$ in [EGNO; Proposition 8.5.1](@cite)
+is the reverse of the braiding of the manual, which is given by the half-braiding of the first
+factor.
+
+Lean: [`TensorCategory.Center.halfBraiding_hexagon`](@lean), [`TensorCategory.Center.braiding_hom_f`](@lean).
 ```
 
 ```comment

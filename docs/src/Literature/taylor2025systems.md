@@ -9,12 +9,20 @@ and relates the two.
 
 ## Results
 
-* **Definition 4.13, Theorem 4.14** (formalized): The groups $G(D_m,C_\ell,\psi_r)$ under the conditions of Theorem 4.14 are Waldron's groups $G_m(a,b,n)$ of the list, and conversely.
-  [Manual](../CohenImprimitive.md#Groups-of-rank-two-with-dicyclic-K), [`SymplecticReflectionGroup.taylorPairs`](@lean), [`SymplecticReflectionGroup.mem_taylorPairs_iff`](@lean), [`SymplecticReflectionGroup.taylor_params`](@lean), [`SymplecticReflectionGroup.exists_taylor_param`](@lean), [`SymplecticReflectionGroup.mem_taylorPairs_sub_iff`](@lean), [`SymplecticReflectionGroup.taylorPairs_twelve`](@lean)
-* **Theorem 7.7** (formalized): For odd $m$, the groups $G(D_m,C_2,\psi_1)$ and $G(D_{2m},1,\psi_{2m-1})$ are conjugate in $\operatorname{U}_2(\mathbb H)$.
-  [Manual](../CohenClassification.md#Non-conjugacy), [`SymplecticReflectionGroup.conj_dicPairs_odd`](@lean)
-* **Theorem 7.9** (partially formalized: only that the three groups are imprimitive): The primitive complex reflection groups $C_4\boxdot O$, $C_4\boxdot_2O$ and $C_4\boxdot I$ are, as quaternionic groups, conjugate to $G(O,C_2,1)$, $G(O,1,\beta)$ and $G(I,C_2,1)$.
-  [Manual](../CohenPrimitive.md#The-groups-E(H)), [`SymplecticReflectionGroup.exists_det_sq_ne_one`](@lean)
+**Definition 4.13, Theorem 4.14.** The groups $G(D_m,C_\ell,\psi_r)$ under the conditions of Theorem 4.14 are Waldron's groups $G_m(a,b,n)$ of the list, and conversely.\
+Status: Formalized\
+Manual: [Imprimitive symplectic reflection groups › Groups of rank two with dicyclic K](../CohenImprimitive.md#Groups-of-rank-two-with-dicyclic-K)\
+Lean: [`SymplecticReflectionGroup.taylorPairs`](@lean), [`SymplecticReflectionGroup.mem_taylorPairs_iff`](@lean), [`SymplecticReflectionGroup.taylor_params`](@lean), [`SymplecticReflectionGroup.exists_taylor_param`](@lean), [`SymplecticReflectionGroup.mem_taylorPairs_sub_iff`](@lean), [`SymplecticReflectionGroup.taylorPairs_twelve`](@lean)
+
+**Theorem 7.7.** For odd $m$, the groups $G(D_m,C_2,\psi_1)$ and $G(D_{2m},1,\psi_{2m-1})$ are conjugate in $\operatorname{U}_2(\mathbb H)$.\
+Status: Formalized\
+Manual: [The Cohen classification › Non-conjugacy](../CohenClassification.md#Non-conjugacy)\
+Lean: [`SymplecticReflectionGroup.conj_dicPairs_odd`](@lean)
+
+**Theorem 7.9.** The primitive complex reflection groups $C_4\boxdot O$, $C_4\boxdot_2O$ and $C_4\boxdot I$ are, as quaternionic groups, conjugate to $G(O,C_2,1)$, $G(O,1,\beta)$ and $G(I,C_2,1)$.\
+Status: Partially formalized (only that the three groups are imprimitive)\
+Manual: [Primitive symplectic reflection groups › The groups E(H)](../CohenPrimitive.md#The-groups-E(H))\
+Lean: [`SymplecticReflectionGroup.exists_det_sq_ne_one`](@lean)
 
 ```comment
 item: Theorem 4.14

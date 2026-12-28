@@ -6,10 +6,15 @@ Galois automorphisms of irreducible reflection groups; see
 
 ## Results
 
-* **Section 1** (formalized): The Galois automorphisms of a reflection group: the automorphisms $\varphi$ with $\chi\circ\varphi=\gamma\circ\chi$ for the reflection character $\chi$ and an automorphism $\gamma$ of the character field.
-  [Manual](../ReflectionRepresentations.md#Galois-automorphisms), [`ComplexReflectionGroup.galoisAut`](@lean)
-* **Theorem 1.3** (partially formalized: with Galois automorphisms in place of reflection-preserving ones): Every element of the Galois group of the character field is induced by an automorphism of the group, and the Galois automorphisms modulo the character-preserving ones form a group isomorphic to the Galois group.
-  [Manual](../ReflectionRepresentations.md#Galois-automorphisms), [`ComplexReflectionGroup.exists_mulEquiv_charValue`](@lean), [`ComplexReflectionGroup.galoisAutQuotientEquiv`](@lean)
+**Section 1.** The Galois automorphisms of a reflection group: the automorphisms $\varphi$ with $\chi\circ\varphi=\gamma\circ\chi$ for the reflection character $\chi$ and an automorphism $\gamma$ of the character field.\
+Status: Formalized\
+Manual: [Reflection representations › Galois automorphisms](../ReflectionRepresentations.md#Galois-automorphisms)\
+Lean: [`ComplexReflectionGroup.galoisAut`](@lean)
+
+**Theorem 1.3.** Every element of the Galois group of the character field is induced by an automorphism of the group, and the Galois automorphisms modulo the character-preserving ones form a group isomorphic to the Galois group.\
+Status: Partially formalized (with Galois automorphisms in place of reflection-preserving ones)\
+Manual: [Reflection representations › Galois automorphisms](../ReflectionRepresentations.md#Galois-automorphisms)\
+Lean: [`ComplexReflectionGroup.exists_mulEquiv_charValue`](@lean), [`ComplexReflectionGroup.galoisAutQuotientEquiv`](@lean)
 
 ```comment
 item: Theorem 1.3

@@ -7,7 +7,12 @@ under monoidal functors are formalized, see
 
 ## Results
 
-* **Section 1** (formalized): The duality transformation of a monoidal functor, and monoidal functors preserving the pivotal structure.
-  [Manual](../TensorCategory/Pivotal.md#Pivotal-functors), [`TensorCategory.mapExactPairing`](@lean), [`TensorCategory.dualityIso`](@lean), [`TensorCategory.IsPivotalFunctor`](@lean)
-* **Lemma 6.1** (partially formalized: the case of pivotal functors): Monoidal functors preserve traces up to the duality transformation.
-  [Manual](../TensorCategory/Pivotal.md#Monoidal-functors-preserve-traces), [`TensorCategory.map_qtrace`](@lean), [`TensorCategory.IsPivotalFunctorAt.map_leftTrace`](@lean)
+**Section 1.** The duality transformation of a monoidal functor, and monoidal functors preserving the pivotal structure.\
+Status: Formalized\
+Manual: [Pivotal and spherical categories › Pivotal functors](../TensorCategory/Pivotal.md#Pivotal-functors)\
+Lean: [`TensorCategory.mapExactPairing`](@lean), [`TensorCategory.dualityIso`](@lean), [`TensorCategory.IsPivotalFunctor`](@lean)
+
+**Lemma 6.1.** Monoidal functors preserve traces up to the duality transformation.\
+Status: Partially formalized (the case of pivotal functors)\
+Manual: [Pivotal and spherical categories › Monoidal functors preserve traces](../TensorCategory/Pivotal.md#Monoidal-functors-preserve-traces)\
+Lean: [`TensorCategory.map_qtrace`](@lean), [`TensorCategory.IsPivotalFunctorAt.map_leftTrace`](@lean)

@@ -5,8 +5,10 @@ objects by linear algebra. The formalized version is on [Skeletal data](../Tenso
 
 ## Results
 
-* **Section 2** (formalized): A split semisimple tensor category gives triangular spaces with tetrahedral transformations satisfying the pentagon equation; such data define a monoidal category, and the category is monoidally equivalent to the one built from its data.
-  [Manual](../TensorCategory/Skeletal.md#Split-semisimple-categories), [`TensorCategory.skeletalData_spec`](@lean), [`TensorCategory.SkeletalData.Cat.instMonoidalCategory`](@lean), [`TensorCategory.skeletalFunctor`](@lean), [`TensorCategory.skeletalFunctor_monoidal`](@lean), [`TensorCategory.skeletalFunctor_linear`](@lean), [`TensorCategory.skeletalFunctor_isEquivalence`](@lean), [`TensorCategory.skeletalEquivalence`](@lean)
+**Section 2.** A split semisimple tensor category gives triangular spaces with tetrahedral transformations satisfying the pentagon equation; such data define a monoidal category, and the category is monoidally equivalent to the one built from its data.\
+Status: Formalized\
+Manual: [Skeletal data › Split semisimple categories](../TensorCategory/Skeletal.md#Split-semisimple-categories)\
+Lean: [`TensorCategory.skeletalData_spec`](@lean), [`TensorCategory.SkeletalData.Cat.instMonoidalCategory`](@lean), [`TensorCategory.skeletalFunctor`](@lean), [`TensorCategory.skeletalFunctor_monoidal`](@lean), [`TensorCategory.skeletalFunctor_linear`](@lean), [`TensorCategory.skeletalFunctor_isEquivalence`](@lean), [`TensorCategory.skeletalEquivalence`](@lean)
 
 ```comment
 item: Section 2

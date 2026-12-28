@@ -117,12 +117,18 @@ end
 
 # The literature part of the manual has a hand-written page `src/Literature/<key>.md` for each
 # source, `<key>` a key of `references.bib`. It has a title, an introduction, a section "Results"
-# with one list item for each formalized result,
+# with one paragraph for each formalized result, its lines ended by a backslash (a line break):
 #
-#     * **Corollary 1.16** (formalized): The formula for a unitary reflection in terms of a root.
-#       [Manual](../ShephardTodd.md), [`ComplexReflectionGroup.exists_root`](@lean)
+#     **Theorem 1.27.** The decomposition of a unitary reflection group into irreducible ones.\
+#     Status: Partially formalized (without the uniqueness of the summands)\
+#     Manual: [The Shephard–Todd classification › Decomposition into irreducible groups](../ShephardTodd.md#Decomposition-into-irreducible-groups)\
+#     Lean: [`ComplexReflectionGroup.decomposition`](@lean)
 #
-# and blocks for the corrections to the source and the comments on it:
+# The words in parentheses after the status say how the formalization differs from the source;
+# for the status "Formalized with correction" they link to the correction on the same page, as in
+# `(see the [correction](#correction-theorem-8.54-ii))`. The link text after "Manual" names the
+# page and the section of the manual that states the result. Then follow blocks for the
+# corrections to the source and the comments on it:
 #
 #     ```correction
 #     item: Theorem 8.54 (ii)
@@ -136,14 +142,14 @@ end
 # (optional for a comment on the source as a whole), `status` says whether the correct statement
 # is formalized, the optional `attribution` says who found an error or where it is noted, and the
 # text after the blank line is the correction (what the source says, the correct statement, and
-# why) or the comment. An optional key `sort` (for instance `4.3.1`) orders the notes; by default
-# they are ordered by the numbers in `item`. The blocks are collected into the sections
-# "Corrections" and "Comments" at the end of the page, each with the anchor `correction-<item>`
-# or `comment-<item>` for links from topic pages.
+# why) or the comment. The blocks are collected into the sections "Corrections" and "Comments"
+# at the end of the page, each with the anchor `correction-<item>` or `comment-<item>` for links
+# from topic pages. Results, corrections and comments are written in the order of the source, and
+# the page shows them in this order.
 #
-# The build checks that every item of the results has a status and a Lean declaration, and that
-# every link from a topic page to a correction or comment names an existing anchor. Topic pages
-# contain no such blocks.
+# The build checks the form of every result, that a result formalized with correction links to a
+# correction, and that every link to a correction or comment, from a topic page or within the
+# page of the source, names an existing anchor. Topic pages contain no such blocks.
 
 const ENTRY = r"^```(correction|comment)\n(.*?)^```$"ms
 const RESULT_STATUS = ["formalized more generally", "partially formalized",
@@ -154,29 +160,8 @@ struct Note
     kind::String      # correction or comment
     item::String
     status::String
-    sort::Vector{Int}
     body::String
     attribution::String
-end
-
-# Items are ordered by their first number ("Theorem 8.54 (ii)" by 8.54), items with a Roman number
-# only ("Table II") after all others, by that number, and items without a number last.
-function roman(s)
-    values = Dict('I' => 1, 'V' => 5, 'X' => 10, 'L' => 50, 'C' => 100)
-    n = 0
-    for (i, c) in enumerate(s)
-        v = values[c]
-        n += i < length(s) && values[s[i+1]] > v ? -v : v
-    end
-    return n
-end
-
-function sort_key(item, fields=Dict{String,String}())
-    haskey(fields, "sort") && return parse.(Int, split(fields["sort"], '.'))
-    m = match(r"\d+(?:\.\d+)*", item)
-    m === nothing || return parse.(Int, split(m.match, '.'))
-    r = match(r"\b([IVXLC]+)\b", item)
-    return r === nothing ? [typemax(Int)] : [typemax(Int) - 1000 + roman(r[1])]
 end
 
 function parse_note(kind, text, page)
@@ -189,7 +174,7 @@ function parse_note(kind, text, page)
         m[1] == "lean" && error("$page: write Lean names in the text as [`Name`](@lean)")
         fields[m[1]] = strip(m[2])
     end
-    unknown = setdiff(keys(fields), ("item", "status", "attribution", "sort"))
+    unknown = setdiff(keys(fields), ("item", "status", "attribution"))
     isempty(unknown) || error("$page: unknown fields $(collect(unknown)) in a $kind block")
     status = get(fields, "status", "")
     if kind == "correction"
@@ -200,31 +185,32 @@ function parse_note(kind, text, page)
         isempty(status) || error("$page: a comment block has no status")
     end
     item = get(fields, "item", "")
-    return Note(kind, item, status, sort_key(item, fields), strip(body),
-                get(fields, "attribution", ""))
+    return Note(kind, item, status, strip(body), get(fields, "attribution", ""))
 end
 
-# The items of the section "Results": the numbering, the status and its words for each, after
-# checking that each has a status and a Lean declaration.
+# The results of the section "Results": the numbering, the status and its words for each, after
+# checking their form.
 function results(text, page)
     m = match(r"^## Results\n(.*?)(?=^## |\z)"ms, text)
-    m === nothing && return Tuple{String,String}[]
+    m === nothing && return Tuple{String,String,String}[]
+    statuses = join(uppercasefirst.(RESULT_STATUS), "|")
+    form = Regex("^\\*\\*(.+?)\\.\\*\\* .+\\\\\nStatus: ($statuses)(?: \\((.+)\\))?\\\\\n" *
+                 "Manual: \\[.+\\]\\(.+\\)\\\\\nLean: (.+)\\z")
     items = Tuple{String,String,String}[]
-    for b in split(m[1], r"\n(?=\* )")
-        b = strip(b)
-        startswith(b, "* ") || continue
-        r = match(Regex("^\\* \\*\\*(.+?)\\*\\* \\((" * join(RESULT_STATUS, "|") *
-                        ")(?:: (.*?))?\\): "), b)
-        r === nothing && error("$page: a result needs the form * **<item>** (<status>): …, " *
-                               "with one of the statuses $RESULT_STATUS:\n$b")
-        occursin(LINK, b) || error("$page: no Lean declaration for $(r[1])")
-        push!(items, (r[1], r[2], something(r[3], "")))
+    for b in split(strip(replace(m[1], ENTRY => "")), r"\n\n+"; keepempty=false)
+        r = match(form, b)
+        r === nothing && error("$page: a result needs the four lines **<item>.** …, Status: " *
+                               "<status> (…), Manual: […](…) and Lean: …, with one of the " *
+                               "statuses $(uppercasefirst.(RESULT_STATUS)):\n$b")
+        occursin(LINK, r[4]) || error("$page: no Lean declaration for $(r[1])")
+        status = lowercase(r[2])
+        words = something(r[3], "")
+        status == "formalized with correction" && !occursin("](#correction-", words) &&
+            error("$page: $(r[1]) is formalized with correction, but links to no correction")
+        push!(items, (r[1], status, words))
     end
     return items
 end
-
-# The numbers and tables named in an item, to match results with their corrections.
-numbering(s) = Set(m.match for m in eachmatch(r"\d+(?:\.\d+)*|Table [IVX]+", s))
 
 authors(bib, key) = [DocumenterCitations.tex_to_markdown(a.last) for a in bib.entries[key].authors]
 
@@ -247,11 +233,9 @@ function literature_page(text, notes)
     io = IOBuffer()
     print(io, rstrip(replace(text, r"\n*^```(?:correction|comment)\n.*?^```$\n?"ms => "\n")), "\n")
     ids = String[]
-    order = n -> (n.sort, n.item)
     for (name, kind) in (("Corrections", "correction"), ("Comments", "comment"))
         ns = filter(n -> n.kind == kind, notes)
         isempty(ns) && continue
-        sort!(ns; by=kind == "comment" ? (n -> (!isempty(n.item), order(n))) : order)
         print(io, "\n## $name\n")
         for n in ns
             body = n.body
@@ -302,13 +286,10 @@ function expand_literature(dst, bib)
         text = read(file, String)
         notes = [parse_note(m[1], m[2], page) for m in eachmatch(ENTRY, text)]
         items = results(text, page)
-        for (item, status, words) in items
-            status == "formalized with correction" || continue
-            ns = numbering(item * " " * words)
-            any(n -> n.kind == "correction" && !isdisjoint(ns, numbering(n.item)), notes) ||
-                @warn "$page: no correction for $item, formalized with correction"
-        end
         out, anchors[key] = literature_page(text, notes)
+        for m in eachmatch(r"\]\(#((?:correction|comment)-[^)]*)\)", text)
+            m[1] in anchors[key] || error("$page: no $(m[1]) on this page")
+        end
         chmod(file, 0o644)
         write(file, out)
         counts[key] = (length(items), count(n -> n.kind == "correction", notes),
