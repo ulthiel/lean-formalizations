@@ -30,15 +30,15 @@ a left and a right dual. Being (weak, multi-) fusion is a property of this struc
   category satisfies `End(𝟙) = k` but need not be split. This is our weak fusion category; for us a
   fusion category is split. The real representations of a cyclic group of order three form a
   category that is weak fusion but not fusion.
-* [MT, Section 2.1] and [S, Definition 2.9] only require that `𝟙` is simple. Then `End(𝟙)` is a
+* [MT, Section 2.1] and [San25, Definition 2.9] only require that `𝟙` is simple. Then `End(𝟙)` is a
   division algebra, by Eckmann–Hilton a field, which may be larger than `k`. We require
   `End(𝟙) = k`, as EGNO and [BV, Section 1G] do. [MT, Section 5.3] use `End(𝟙) = k` for weak fusion categories in (5.3). Sanford's choice
-  admits examples such as the category of `(ℂ, ℂ)`-bimodules over `ℝ` [S, Example 2.13], but then
-  scalar extension and Deligne products of fusion categories are in general only multifusion.
+  admits examples such as the category of `(ℂ, ℂ)`-bimodules over `ℝ` [San25, Example 2.13], but
+  then scalar extension and Deligne products of fusion categories are in general only multifusion.
 * Splitness of a multifusion category is a condition on simple objects. In general, `𝟙` is not
   simple and not scalar in a multifusion category.
 * Over an imperfect field some authors require in addition that the category is separable, see
-  [S, Definition 2.9]. We do not.
+  [San25, Definition 2.9]. We do not.
 * Duals are chosen as part of `RigidCategory`. In EGNO they are only required to exist. This is no
   restriction, since duals are unique up to unique isomorphism.
 * Unit constraints are arbitrary. TensorCategories.jl works with categories in which
@@ -52,8 +52,8 @@ a left and a right dual. Being (weak, multi-) fusion is a property of this struc
   (2013), 1–30.
 * [EGNO] P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor categories*, AMS, 2015.
 * [MT] F. Mäurer, U. Thiel, *Computing the center of a fusion category*, arXiv:2406.13438.
-* [S] S. Sanford, *Fusion categories over non-algebraically closed fields*, J. Algebra 663 (2025),
-  316–351.
+* [San25] S. Sanford, *Fusion categories over non-algebraically closed fields*, J. Algebra 663
+  (2025), 316–351.
 -/
 
 @[expose] public noncomputable section

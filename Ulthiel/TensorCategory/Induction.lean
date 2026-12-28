@@ -61,7 +61,7 @@ define `I` as a right adjoint and do not give the half-braiding; MT call `I` a t
 write down the other adjunction. The half-braidings in EGNO are inverse to ours, see
 `Ulthiel.TensorCategory.Center`.
 
-[BV, Theorem 2.1] show that `I` is left adjoint to `F` for every pivotal fusion category, and
+[BV, Section 2] show that `I` is left adjoint to `F` for every pivotal fusion category, and
 [MT, (4.4)] give the bijection `Hom_C(V, F(Y)) ⟶ Hom_{Z(C)}(I(V), Y)` explicitly, with weights
 `dim_R(X_i)`. We do not use this formula. Our proof needs the semisimplicity of `Z(C)`, hence the
 assumption `dim(C) ≠ 0`.

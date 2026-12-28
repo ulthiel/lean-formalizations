@@ -23,7 +23,7 @@ The arguments are our own.
 
 ## References
 
-* [B] P. Bonderson, *Non-Abelian anyons and interferometry*, PhD thesis, Caltech, 2007.
+* [Bon07] P. Bonderson, *Non-Abelian anyons and interferometry*, PhD thesis, Caltech, 2007.
 -/
 
 @[expose] public noncomputable section
@@ -441,7 +441,7 @@ theorem catBasis_Rmat : letI := braided R hR; (catBasis D).Rmat = R := by
 
 include hR in
 /-- Braiding with the unit label is trivial: every braiding of skeletal data as in the theorem on
-the category of skeletal data has `R^{1b}_b = R^{a1}_a = 1` [B, Eq. (2.59)]. -/
+the category of skeletal data has `R^{1b}_b = R^{a1}_a = 1` [Bon07, Eq. (2.59)]. -/
 theorem R_unit (a : ι) :
     (∀ μ ν, R D.unit a a μ ν = 1) ∧ ∀ μ ν, R a D.unit a μ ν = 1 := by
   let := braided R hR

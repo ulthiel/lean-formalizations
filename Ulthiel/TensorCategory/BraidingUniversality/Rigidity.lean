@@ -15,11 +15,11 @@ Let `X` be a self-dual object, given by an exact pairing of `X` with itself, and
 such that every simple object is a retract of `U`. Then every endomorphism of `U ⊗ X ⊗ X` is a sum of
 endomorphisms of the form `(a ⊗ X) E (a' ⊗ X)`, where `a` and `a'` are endomorphisms of `U ⊗ X` and `E` is
 the composition of the evaluation and the coevaluation on the last two factors (`exists_eq_sum_capCup`). This
-is the step from `n` to `n + 1` strands in the proof of [Thi, Lemma 2.1].
+is the step from `n` to `n + 1` strands in the proof of [Thi26, Lemma 2.1].
 
 ## Reference
 
-* [Thi] U. Thiel, *Braiding universality in the Haagerup center*, preprint, 2026.
+* [Thi26] U. Thiel, *Braiding universality in the Haagerup center*, preprint, 2026.
 -/
 
 @[expose] public noncomputable section

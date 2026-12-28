@@ -22,13 +22,13 @@ element for `S`. In these bases, `h ▷ X` acts by the block diagonal matrices o
 For a braided category, `rp X P n` is `P ⊗ X ⊗ ⋯ ⊗ X` with `n` factors `X`, bracketed to the left, and
 `gen X P n i` is the braiding of the factors `i + 1` and `i + 2` of `X`; these generators satisfy the braid
 relations (`braid_gen`) and are unitary in a unitary braided category (`dag_gen`). The tensor powers start with an
-arbitrary object `P`, since the induction in the proof of [Thi, Theorem 1.2] adds one factor at a time. For
+arbitrary object `P`, since the induction in the proof of [Thi26, Theorem 1.2] adds one factor at a time. For
 `P = 𝟙` they give the action of the braid group on `X^{⊗ n}` (compare `TensorCategory.braidAction`, which uses
 tensor powers starting with `X`).
 
 ## Reference
 
-* [Thi] U. Thiel, *Braiding universality in the Haagerup center*, preprint, 2026.
+* [Thi26] U. Thiel, *Braiding universality in the Haagerup center*, preprint, 2026.
 -/
 
 @[expose] public noncomputable section

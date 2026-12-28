@@ -13,7 +13,7 @@ public import Mathlib.Analysis.Matrix.Order
 /-!
 # Braided equivalences
 
-[Thi, Lemma 2.6]: the hypotheses of [Thi, Theorem 1.2] can be checked in a braided category `D` without a unitary
+[Thi26, Lemma 2.6]: the hypotheses of [Thi26, Theorem 1.2] can be checked in a braided category `D` without a unitary
 structure which is equivalent to a unitary braided fusion category `C`.
 
 Let `F : D ⥤ C` be a `ℂ`-linear braided monoidal equivalence and `X` an object of `D`. For an isomorphism
@@ -25,15 +25,15 @@ representations `V_X(T, n)`, `End(V_X(T, n))` and `𝔰𝔩(V_X(T, n))` of the b
 (`exists_braid_invariant_compl`, `exists_conj_invariant_compl`, `exists_conj_invariant_compl_sl`). This is
 part (1) of the lemma.
 
-The hypotheses of [Thi, Lemma 2.5] and condition (2) of [Thi, Theorem 1.2] involve the dagger.
+The hypotheses of [Thi26, Lemma 2.5] and condition (2) of [Thi26, Theorem 1.2] involve the dagger.
 `StartHypothesesNoDagger` is condition (1') of the lemma, a version without it, and `ConnectedNoDagger` is a form of
 condition (2') without projections; condition (3) is `FourStrands`, which does not involve the dagger. `hypotheses_of_equivalence_of_connectedNoDagger`
-is part (2) of the lemma with condition (2') in the form `ConnectedNoDagger`; the lemma in the form of [Thi] is
+is part (2) of the lemma with condition (2') in the form `ConnectedNoDagger`; the lemma in the form of [Thi26] is
 `hypotheses_of_equivalence`.
 
 ## Reference
 
-* [Thi] U. Thiel, *Braiding universality in the Haagerup center*, preprint, 2026.
+* [Thi26] U. Thiel, *Braiding universality in the Haagerup center*, preprint, 2026.
 -/
 
 @[expose] public noncomputable section
@@ -185,11 +185,11 @@ theorem conjEnd_eq_conjBy [Dagger D] (T : D) {P : D} (h : P ⟶ P) : conjEnd T h
 
 variable [MonoidalCategory D] [BraidedCategory D]
 
-/-- The hypotheses of [Thi, Lemma 2.5] for a simple object `S`, without a dagger, with `V = Hom(S, X^{⊗ 3})`: the
+/-- The hypotheses of [Thi26, Lemma 2.5] for a simple object `S`, without a dagger, with `V = Hom(S, X^{⊗ 3})`: the
 image of the braid group on three strands in `PGL(V)` is infinite, the representation `𝔰𝔩(V)` is irreducible,
 and there is no nonzero morphism from `𝔰𝔩(V)` to `End(Hom(T, X^{⊗ 3}))` for the simple objects `T` which are
 not isomorphic to `S`. The braid group acts on `End(V)` by conjugation; the action of a braid `h` is
-`conjBy S h h'`, where `h'` is the inverse of `h`. This is condition (1') of [Thi, Lemma 2.6] without the condition
+`conjBy S h h'`, where `h'` is the inverse of `h`. This is condition (1') of [Thi26, Lemma 2.6] without the condition
 on the dimension. -/
 structure StartHypothesesNoDagger (X S : D) : Prop where
   infinite : ((fun h => Submodule.span ℂ {Linear.rightComp ℂ S h}) '' {h | IsBraid X 1 h}).Infinite
@@ -203,9 +203,9 @@ structure StartHypothesesNoDagger (X S : D) : Prop where
       φ (conjBy S h h' Z) = conjBy T h h' (φ Z)) →
     ∀ Z, LinearMap.trace ℂ _ Z = 0 → φ Z = 0
 
-/-- A form of condition (2') of [Thi, Lemma 2.6] for `S` and `T` without projections: there are morphisms
+/-- A form of condition (2') of [Thi26, Lemma 2.6] for `S` and `T` without projections: there are morphisms
 `g : T → S ⊗ X`, `p : S ⊗ X → T`, `f : S → X^{⊗ 3}` and `q : X^{⊗ 3} → S` such that
-`p ∘ (q ⊗ id_X) ∘ σ_3 ∘ (f ⊗ id_X) ∘ g` is nonzero. [Thi] states condition (2') as: `T` occurs in `S ⊗ X`, and
+`p ∘ (q ⊗ id_X) ∘ σ_3 ∘ (f ⊗ id_X) ∘ g` is nonzero. [Thi26] states condition (2') as: `T` occurs in `S ⊗ X`, and
 `π_S σ_3` is nonzero on `V(S, 3)`. In a semisimple category both conditions are equivalent, see
 `connectedNoDagger_iff_branchProj`. -/
 def ConnectedNoDagger (X S T : D) : Prop :=
@@ -268,7 +268,7 @@ theorem homTransport_whiskerRight (e₁ : F.obj A ≅ A') (e₂ : F.obj B ≅ B'
     Category.assoc, comp_whiskerRight]
   rw [← Functor.OplaxMonoidal.δ_natural_left_assoc, Functor.Monoidal.μ_δ_assoc]
 
-/-- **[Thi, Lemma 2.6 (1)], compatibility with the branching.** The transport of `(f ⊗ id_X) ∘ g`, for
+/-- **[Thi26, Lemma 2.6 (1)], compatibility with the branching.** The transport of `(f ⊗ id_X) ∘ g`, for
 `g : T → S ⊗ X` and `f : S → X^{⊗ n}`, is `(f' ⊗ id_{F(X)}) ∘ g'` for the transports `f'` of `f` and
 `g'` of `g`. -/
 theorem homTransport_branch {T S : D} {T' S' : C} (e_T : F.obj T ≅ T') (e_S : F.obj S ≅ S') (X : D) (n : ℕ)
@@ -277,7 +277,7 @@ theorem homTransport_branch {T S : D} {T' S' : C} (e_T : F.obj T ≅ T') (e_S : 
       homTransport F e_T (tensorIso F e_S X) g ≫ homTransport F e_S (tensorPowIso F X n) f ▷ F.obj X := by
   rw [homTransport_comp F e_T (tensorIso F e_S X), tensorPowIso_succ, homTransport_whiskerRight]
 
-/-- **[Thi, Lemma 2.6 (1)].** For the transport `f ↦ f' = J_n ∘ F(f) ∘ e⁻¹` from `Hom(T, X^{⊗ n})` to
+/-- **[Thi26, Lemma 2.6 (1)].** For the transport `f ↦ f' = J_n ∘ F(f) ∘ e⁻¹` from `Hom(T, X^{⊗ n})` to
 `Hom(T', F(X)^{⊗ n})` and every endomorphism `h` of `X^{⊗ n}`, the transport of `h ∘ f` is `h' ∘ f'`, where
 `h' = J_n ∘ F(h) ∘ J_n⁻¹` (`mapEnd`). Here, `n = n' + 2`. -/
 theorem homTransport_braid {T : D} {T' : C} (e : F.obj T ≅ T') (X : D) (n : ℕ)
@@ -286,7 +286,7 @@ theorem homTransport_braid {T : D} {T' : C} (e : F.obj T ≅ T') (X : D) (n : �
       homTransport F e (tensorPowIso F X (n + 2)) f ≫ mapEnd F (tensorPowIso F X (n + 2)) h :=
   homTransport_comp_end F _ _ f h
 
-/-- **[Thi, Lemma 2.6 (1)].** The transport `Hom(T, X^{⊗ n}) ≅ Hom(T', F(X)^{⊗ n})` maps the action of the braid
+/-- **[Thi26, Lemma 2.6 (1)].** The transport `Hom(T, X^{⊗ n}) ≅ Hom(T', F(X)^{⊗ n})` maps the action of the braid
 generator `σ_i` on `V_X(T, n)` to its action on `V_{F(X)}(T', n)`, so it is an isomorphism of representations
 of the braid group. Here, `n = n' + 2`. -/
 theorem homTransport_gen {T : D} {T' : C} (e : F.obj T ≅ T') (X : D) (n : ℕ) (i : Fin (n + 1))
@@ -352,7 +352,7 @@ theorem simple_objPreimage (T' : C) [Simple T'] : Simple (F.objPreimage T') := b
   have : Simple (F.obj (F.objPreimage T')) := Simple.of_iso (F.objObjPreimageIso T')
   exact (simple_obj_iff F _).mp this
 
-/-- Condition (1') of [Thi, Lemma 2.6] for `S` gives the hypotheses of [Thi, Lemma 2.5] for every object `S'` isomorphic
+/-- Condition (1') of [Thi26, Lemma 2.6] for `S` gives the hypotheses of [Thi26, Lemma 2.5] for every object `S'` isomorphic
 to `F(S)`. -/
 theorem startHypotheses_of_noDagger {X S : D} {S' : C} (e : F.obj S ≅ S')
     (hS : StartHypothesesNoDagger X S) : StartHypotheses (F.obj X) S' where
@@ -421,7 +421,7 @@ theorem startHypotheses_of_noDagger {X S : D} {S' : C} (e : F.obj S ≅ S')
     simp only [φ, LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.apply_symm_apply, ΨS] at h0
     exact (LinearEquiv.map_eq_zero_iff _).mp h0
 
-/-- Condition (3') of [Thi, Lemma 2.6] gives condition (3) of [Thi, Theorem 1.2] for `F(X)`. -/
+/-- Condition (3') of [Thi26, Lemma 2.6] gives condition (3) of [Thi26, Theorem 1.2] for `F(X)`. -/
 theorem fourStrands_map {X : D} (h4 : FourStrands X) : FourStrands (F.obj X) where
   irreducible T' hT' U hU := by
     let eT := F.objObjPreimageIso T'
@@ -477,7 +477,7 @@ theorem connectedNoDagger_map {X S T : D} {S' T' : C} (eS : F.obj S ≅ S') (eT 
   exact (LinearEquiv.map_ne_zero_iff _).mpr hne
 
 /-- In a unitary category, if `T` occurs at most once in `S ⊗ X`, `ConnectedNoDagger X S T` gives condition (2) of
-[Thi, Theorem 1.2]. -/
+[Thi26, Theorem 1.2]. -/
 theorem connected_of_noDagger {X S T : C} [FiniteDimensional ℂ (T ⟶ S ⊗ X)]
     (hN : Module.finrank ℂ (T ⟶ S ⊗ X) ≤ 1) (h : ConnectedNoDagger X S T) : Connected X S T := by
   obtain ⟨g, p, f, q, hne⟩ := h
@@ -512,14 +512,14 @@ theorem selfDual_map {X : D} (hself : Nonempty (X ≅ Xᘁ)) : Nonempty (F.obj X
 
 variable [IsFusion ℂ C]
 
-/-- [Thi, Lemma 2.6 (2)] with condition (2') in the form `ConnectedNoDagger`. Let `F : D ⥤ C` be a `ℂ`-linear
+/-- [Thi26, Lemma 2.6 (2)] with condition (2') in the form `ConnectedNoDagger`. Let `F : D ⥤ C` be a `ℂ`-linear
 braided monoidal equivalence from a braided rigid category `D` to a unitary braided fusion category `C`, and let `X`
 be a self-dual simple object of `D`. Suppose that every simple object of `D` occurs in `X^{⊗ 3}` and at most once in
 `S ⊗ X` for every simple object `S`, and let `𝒮` be a set of simple objects of `D` such that:
 1. (1') every `S ∈ 𝒮` satisfies `3 ≤ dim V(S, 3)` and `StartHypothesesNoDagger X S`;
 2. for every simple object `T` there is `S ∈ 𝒮` with `ConnectedNoDagger X S T`;
 3. (3') `FourStrands X`.
-Then `F(X)` and the set `F(𝒮)` of the objects `F(S)`, `S ∈ 𝒮`, satisfy the hypotheses of [Thi, Theorem 1.2]
+Then `F(X)` and the set `F(𝒮)` of the objects `F(S)`, `S ∈ 𝒮`, satisfy the hypotheses of [Thi26, Theorem 1.2]
 (`sUnitary_subset_braidClosure`): `F(X)` is simple and self-dual, every simple object occurs in `F(X)^{⊗ 3}` and at most
 once in `S ⊗ F(X)` for every simple object `S`, the objects of `F(𝒮)` are simple and satisfy condition (1),
 condition (3) holds, and condition (2) holds with `F(𝒮)`. The lemma itself is `hypotheses_of_equivalence`. -/
@@ -640,7 +640,7 @@ variable {C : Type u} [Category.{v} C] [Abelian C] [Linear ℂ C] [MonoidalCateg
   (F : D ⥤ C) [F.Braided] [F.Additive] [F.Linear ℂ] [F.IsEquivalence]
 
 include F in
-/-- **[Thi, Lemma 2.6 (1)], semisimplicity of `V(T, n)`.** Let `T` be a simple object of `D`. If `U ≤ W` are
+/-- **[Thi26, Lemma 2.6 (1)], semisimplicity of `V(T, n)`.** Let `T` be a simple object of `D`. If `U ≤ W` are
 subspaces of `V(T, n) = Hom(T, X^{⊗ n})` which are invariant under the braid group on `n` strands, then `U` has
 an invariant complement in `W`. Here, `n = n' + 2`. -/
 theorem exists_braid_invariant_compl {X T : D} [Simple T] (n : ℕ)
@@ -674,7 +674,7 @@ theorem exists_braid_invariant_compl {X T : D} [Simple T] (n : ℕ)
   exact ⟨U', h1, h2, h3, fun h hh f hf => h4 _ ⟨h, hh, rfl⟩ f hf⟩
 
 include F in
-/-- **[Thi, Lemma 2.6 (1)], semisimplicity of `End(V(T, n))`.** Let `T` be a simple object of `D`. The braid group
+/-- **[Thi26, Lemma 2.6 (1)], semisimplicity of `End(V(T, n))`.** Let `T` be a simple object of `D`. The braid group
 acts on `End(V(T, n))` by conjugation, where a braid `h` with inverse `h'` acts by `conjBy T h h'`. If `U ≤ W`
 are invariant subspaces of `End(V(T, n))`, then `U` has an invariant complement in `W`. Here, `n = n' + 2`. -/
 theorem exists_conj_invariant_compl {X T : D} [Simple T] (n : ℕ)
@@ -727,7 +727,7 @@ theorem exists_conj_invariant_compl {X T : D} [Simple T] (n : ℕ)
   exact ⟨U', h1, h2, h3, fun h h' hh hh' Z hZ => h4 _ ⟨h, h', hh, hh', rfl⟩ Z hZ⟩
 
 include F in
-/-- **[Thi, Lemma 2.6 (1)], semisimplicity of `𝔰𝔩(V(T, n))`.** Let `T` be a simple object of `D`. Every subspace `U`
+/-- **[Thi26, Lemma 2.6 (1)], semisimplicity of `𝔰𝔩(V(T, n))`.** Let `T` be a simple object of `D`. Every subspace `U`
 of `𝔰𝔩(V(T, n))` which is invariant under conjugation by the braid group has an invariant complement in
 `𝔰𝔩(V(T, n))`. Here, `n = n' + 2`. -/
 theorem exists_conj_invariant_compl_sl {X T : D} [Simple T] (n : ℕ)

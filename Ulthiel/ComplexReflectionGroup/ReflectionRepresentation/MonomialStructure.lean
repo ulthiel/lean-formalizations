@@ -26,7 +26,7 @@ is its own centralizer in `G(m, p, n)` for the parameters of the list
 (`ComplexReflectionGroup.mem_diagonalPart_of_commute`).
 
 These facts are used to show that groups `G(m, p, n)` with different parameters are not
-isomorphic as abstract groups. The order of `G(m, p, n)` is [LT, Lemma 2.8]; the rest is
+isomorphic as abstract groups. The order of `G(m, p, n)` is [LT, §2.2]; the rest is
 standard, and the proofs are our own.
 
 ## Reference
@@ -251,7 +251,7 @@ theorem card_diagonalPart [Nonempty ι] (hm : 0 < m) (hpm : p ∣ m) :
   rw [← card_diagEntries hm hpm]
   exact (Nat.card_congr (Equiv.ofBijective _ (diagOfEntries_bijective b hm))).symm
 
-/-- **The order of `G(m, p, n)`** is `n! · mⁿ / p` [LT, Lemma 2.8]. -/
+/-- **The order of `G(m, p, n)`** is `n! · mⁿ / p` [LT, §2.2]. -/
 theorem card_monomialGroup [Nonempty ι] (hm : 0 < m) (hpm : p ∣ m) :
     Nat.card (monomialGroup b m p) = (Fintype.card ι).factorial * (m ^ Fintype.card ι / p) := by
   rw [← Subgroup.card_mul_index (diagonalPart b m p), card_diagonalPart b hm hpm, mul_comm,

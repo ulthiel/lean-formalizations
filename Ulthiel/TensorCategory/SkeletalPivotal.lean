@@ -25,10 +25,10 @@ the right: closing one tensor factor at a time reduces both to endomorphisms of 
 `closeL_comp`). This is the argument behind [FG, Lemma 3.7] and needs no pivotal structure.
 
 For a pivotal structure, its P-symbols `p_a` (`pSymbol`) satisfy the pivotal equations of
-[V, Definition 2.2.1] (`pSymbol_eq_vercleyen`). The normalizations `p_1 = 1` and
-`p_{a'} = p_a⁻¹` [V, Eqs. (2.15), (2.16)] follow from these equations at `(1, 1, 1)` and
+[Ver24, Definition 2.2.1] (`pSymbol_eq_vercleyen`). The normalizations `p_1 = 1` and
+`p_{a'} = p_a⁻¹` [Ver24, Eqs. (2.15), (2.16)] follow from these equations at `(1, 1, 1)` and
 `(a, a', 1)` (`IsPSolution.unit`, `IsPSolution.dual`), and the left dimensions are
-`p_a / [F^{aa'a}_a]_{11}` [V, Eq. (2.18)] (`leftDim_eq`).
+`p_a / [F^{aa'a}_a]_{11}` [Ver24, Eq. (2.18)] (`leftDim_eq`).
 
 Conversely, every solution with nonzero `p_a` comes from exactly one pivotal structure, provided
 every object is a sum of the `X_a` (`pivotalEquiv`). The pivotal structure is `p_a` times the
@@ -39,18 +39,18 @@ is `SkeletalData.Cat.pivotalEquiv`.
 TensorCategories.jl uses these results to certify the P-symbols it has computed
 (`SkeletalData.Cat.pivotalEquiv`, `FusionBasis.functor_isPivotalFunctor`).
 
-The pivotal structure is spherical if and only if `d_a = d_{a'}` for all labels [V, Definition
+The pivotal structure is spherical if and only if `d_a = d_{a'}` for all labels [Ver24, Definition
 2.2.1], that is, `p_a² = [F^{aa'a}_a]_{11} / [F^{a'aa'}_{a'}]_{11}` (`isSpherical_iff`,
 `isSpherical_iff_sq`). Here spherical means `dim X = dim X*` for all objects [EGNO, Definition
 4.7.14]; the left dimension is additive, so the labels suffice.
 
-A change of basis `u` multiplies `p_a` by `u^{aa'}_1 / u^{a'a}_1` [V, Eq. (2.19)]
+A change of basis `u` multiplies `p_a` by `u^{aa'}_1 / u^{a'a}_1` [Ver24, Eq. (2.19)]
 (`pSymbol_rebase`). The proof uses that `p_a / [F^{aa'a}_a]_{11}` is the left dimension of `X_a`
 and computes the change of `[F^{aa'a}_a]_{11}`.
 
 ## References
 
-* [V] G. Vercleyen, *On low-rank multiplicity-free fusion categories*, PhD thesis, Maynooth
+* [Ver24] G. Vercleyen, *On low-rank multiplicity-free fusion categories*, PhD thesis, Maynooth
   University, 2024, arXiv:2405.20075.
 * [EGNO] P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor categories*, AMS, 2015.
 * [FG] J. Fuchs, T. Grøsfjeld, *Tetrahedral symmetry of 6j-symbols in fusion categories*,
@@ -717,8 +717,8 @@ theorem Dmat_sq (a b c : ι) (α β : Fin (N a b c)) :
     rw [h0, dm, pm_smul, pm_smul, zero_smul, scal_zero, mul_zero]
 
 variable (B ε) in
-/-- The sum `∑_{μ,κ} F^{abc'}_1 F^{bc'a}_1 F^{c'ab}_1` of [V, Eq. (2.17)], with the entry `(α, β)`
-in place of the diagonal entry `(i, i)`. -/
+/-- The sum `∑_{μ,κ} F^{abc'}_1 F^{bc'a}_1 F^{c'ab}_1` of [Ver24, Eq. (2.17)], with the entry `(α,
+β)` in place of the diagonal entry `(i, i)`. -/
 def Fsum (a b c : ι) (α β : Fin (N a b c)) : K :=
   ∑ μ : Fin (N b (B.dualL hD c) (B.dualL hD a)),
     ∑ κ : Fin (N (B.dualL hD c) a (B.dualL hD b)),
@@ -972,7 +972,7 @@ theorem pSymbol_ne_zero (a : ι) : pSymbol hD hB a ≠ 0 := by
   have := congrArg B.scal h1
   simp at this
 
-/-- **The pivotal equation [V, Eq. (2.17)]**, as an identity of matrices:
+/-- **The pivotal equation [Ver24, Eq. (2.17)]**, as an identity of matrices:
 `p_c / (p_a p_b) δ_{αβ} = ∑_{μ,κ} F^{abc'}_1 F^{bc'a}_1 F^{c'ab}_1`. -/
 theorem pSymbol_eq_vercleyen (a b c : ι) (α β : Fin (N a b c)) :
     (if α = β then pSymbol hD hB c / (pSymbol hD hB a * pSymbol hD hB b) else 0) =
@@ -999,7 +999,7 @@ theorem pSymbol_eq_vercleyen (a b c : ι) (α β : Fin (N a b c)) :
   · rw [hr]; field_simp
   · simp
 
-/-- The left dimension of `X_a` is `p_a / [F^{aa'a}_a]_{11}` [V, Eq. (2.18)]. -/
+/-- The left dimension of `X_a` is `p_a / [F^{aa'a}_a]_{11}` [Ver24, Eq. (2.18)]. -/
 theorem leftDim_eq (a : ι) :
     leftDim C (X a) = (pSymbol hD hB a / B.phiL ε hD a) • 𝟙 (𝟙_ C) := by
   have hq : qtrace ((pSymbol hD hB a) • kappa (pairL hD hB a) (pairR hD hB a)) =
@@ -1223,13 +1223,13 @@ theorem isPSolution_of_vercleyen (hr0 : ∀ a, r a ≠ 0)
   · exact key
   · simp
 
-/-- Every solution of the pivotal equations has `p_1 = 1` [V, Eq. (2.15)]. -/
+/-- Every solution of the pivotal equations has `p_1 = 1` [Ver24, Eq. (2.15)]. -/
 theorem IsPSolution.unit (hr0 : ∀ a, r a ≠ 0) (hr : IsPSolution hD hB r) : r o = 1 := by
   have h := hr o o o (B.uL ε o) (B.uL ε o)
   rw [ite_eq_left rfl, Dmat_unit, mul_one] at h
   exact mul_left_cancel₀ (hr0 o) (h.trans (mul_one _).symm)
 
-/-- Every solution of the pivotal equations has `p_a p_{a'} = 1` [V, Eq. (2.16)]. -/
+/-- Every solution of the pivotal equations has `p_a p_{a'} = 1` [Ver24, Eq. (2.16)]. -/
 theorem IsPSolution.dual (hr0 : ∀ a, r a ≠ 0) (hr : IsPSolution hD hB r) (a : ι) :
     r a * r (B.dualL hD a) = 1 := by
   have h := hr a (B.dualL hD a) o (B.iL hD a) (B.iL hD a)
@@ -1239,18 +1239,18 @@ theorem IsPSolution.dual (hr0 : ∀ a, r a ≠ 0) (hr : IsPSolution hD hB r) (a 
 theorem isPSolution_pSymbol [PivotalCategory C] : IsPSolution hD hB (pSymbol hD hB) :=
   pSymbol_eq_Dmat hD hB
 
-/-- `p_1 = 1` [V, Eq. (2.15)]. -/
+/-- `p_1 = 1` [Ver24, Eq. (2.15)]. -/
 theorem pSymbol_unit [PivotalCategory C] : pSymbol hD hB o = 1 :=
   (isPSolution_pSymbol hD hB).unit hD hB (pSymbol_ne_zero hD hB)
 
-/-- `p_{a'} = p_a⁻¹` [V, Eq. (2.16)]. -/
+/-- `p_{a'} = p_a⁻¹` [Ver24, Eq. (2.16)]. -/
 theorem pSymbol_dualL [PivotalCategory C] (a : ι) :
     pSymbol hD hB (B.dualL hD a) = (pSymbol hD hB a)⁻¹ :=
   eq_inv_of_mul_eq_one_right ((isPSolution_pSymbol hD hB).dual hD hB (pSymbol_ne_zero hD hB) a)
 
 /-- **Pivotal structures and P-symbols.** If every object is a sum of the `X_a`, the pivotal
 structures on `C` correspond bijectively to the solutions of the pivotal equations
-[V, Definition 2.2.1, Eq. (2.17)] with nonzero `p_a`, by taking P-symbols. -/
+[Ver24, Definition 2.2.1, Eq. (2.17)] with nonzero `p_a`, by taking P-symbols. -/
 noncomputable def pivotalEquiv : PivotalCategory C ≃
     {r : ι → K // (∀ a, r a ≠ 0) ∧ ∀ a b c (α β : Fin (N a b c)),
       (if α = β then r c / (r a * r b) else 0) = B.Fsum hD a b c α β} where
@@ -1313,7 +1313,7 @@ variable (hdec : ∀ Y : C, ∃ (n : ℕ) (a : Fin n → ι) (p : ∀ m, Y ⟶ X
 include hdec in
 /-- **Sphericality.** If every object is a sum of the `X_a`, the pivotal structure is spherical
 (`dim X = dim X*` for all `X` [EGNO, Definition 4.7.14]) if and only if `d_a = d_{a'}` for all
-labels, where `d_a = p_a / [F^{aa'a}_a]_{11}` [V, Definition 2.2.1]. -/
+labels, where `d_a = p_a / [F^{aa'a}_a]_{11}` [Ver24, Definition 2.2.1]. -/
 theorem isSpherical_iff :
     (∀ Y : C, leftDim C Y = leftDim C Yᘁ) ↔
       ∀ a, pSymbol hD hB a / B.phiL ε hD a =
@@ -1430,7 +1430,7 @@ theorem phiL_rebase (u : Gauge K N) {ε' : X o ≅ 𝟙_ C} (hD' : ((B.rebase u)
   exact key _ hd _ _ _ _
 
 include hB in
-/-- **P-symbols and change of basis [V, Eq. (2.19)].** A change of basis `u` between normalized
+/-- **P-symbols and change of basis [Ver24, Eq. (2.19)].** A change of basis `u` between normalized
 bases multiplies `p_a` by `u^{aa'}_1 / u^{a'a}_1`. -/
 theorem pSymbol_rebase (u : Gauge K N) {ε' : X o ≅ 𝟙_ C} (hD' : ((B.rebase u).data o).IsRigid)
     (hB' : (B.rebase u).IsNormalized ε') (a : ι) :
@@ -1476,7 +1476,7 @@ theorem catBasis_isRigid (hD : D.IsRigid) : ((catBasis D).data D.unit).IsRigid :
 
 /-- **Pivotal structures on the category of skeletal data.** For rigid skeletal data `D`, the
 pivotal structures on `Cat(D)` correspond bijectively to the solutions of the pivotal equations
-[V, Definition 2.2.1] with nonzero `p_a`. The F-matrices of the basis are those of `D`
+[Ver24, Definition 2.2.1] with nonzero `p_a`. The F-matrices of the basis are those of `D`
 (`catBasis_Fmat`). -/
 noncomputable def pivotalEquiv (hD : D.IsRigid) :
     letI := rigidCategory hD

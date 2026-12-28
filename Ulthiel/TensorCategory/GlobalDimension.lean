@@ -74,7 +74,7 @@ section LinearAlgebra
 open Matrix ComplexOrder
 
 /-- If `v ≠ 0` is an eigenvector of a matrix `A` with natural entries for `a` and of `Aᵗ` for `b`,
-then `a * b` is a non-negative real number [EGNO, Remark 7.21.1]. -/
+then `a * b` is a non-negative real number, as in the proof of [EGNO, Theorem 7.21.12]. -/
 theorem nonneg_of_eigen {ι : Type*} [Fintype ι] (A : Matrix ι ι ℕ) {v : ι → ℂ} (hv : v ≠ 0)
     {a b : ℂ} (ha : A.map (Nat.cast : ℕ → ℂ) *ᵥ v = a • v)
     (hb : (A.map (Nat.cast : ℕ → ℂ))ᵀ *ᵥ v = b • v) : 0 ≤ a * b := by

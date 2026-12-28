@@ -19,12 +19,12 @@ contains all `e i j` with `i ≠ j`. If the associative algebra with unit genera
 elements of `𝔩` is all of `A`, then `𝔩` contains `e i i * Z * e j j`, `e i i * Z * f` and `f * Z * e i i`
 for all `Z` and all `i ≠ j` (`Corner.row_mem_of_top`).
 
-This replaces the representation theory of `𝔰𝔩(W)` in the proof of [Thi, Lemma 2.3], see
+This replaces the representation theory of `𝔰𝔩(W)` in the proof of [Thi26, Lemma 2.3], see
 `UnitaryGroup.SUFam_subset_of_derivedAlgebra_eq_top`. The argument with matrix units is our own.
 
 ## Reference
 
-* [Thi] U. Thiel, *Braiding universality in the Haagerup center*, preprint, 2026.
+* [Thi26] U. Thiel, *Braiding universality in the Haagerup center*, preprint, 2026.
 -/
 
 @[expose] public section

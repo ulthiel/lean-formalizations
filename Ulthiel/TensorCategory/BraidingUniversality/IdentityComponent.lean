@@ -17,11 +17,11 @@ on `V(T, n)` by composition. `SUnitary P` is the set of unitary endomorphisms of
 one on all spaces `Hom(T, P)`, for simple `T`; in a basis given by representatives of the simple objects it is the
 product of the special unitary groups `SU(V(T, n))` (`SUnitary_eq`). We show that the identity component of
 `braidClosure X n` can be computed in coordinates (`connectedComponentIn_braidClosure_eq_specialUnitary`), as
-needed for [Thi, Theorem 1.2].
+needed for [Thi26, Theorem 1.2].
 
 ## Reference
 
-* [Thi] U. Thiel, *Braiding universality in the Haagerup center*, preprint, 2026.
+* [Thi26] U. Thiel, *Braiding universality in the Haagerup center*, preprint, 2026.
 -/
 
 @[expose] public noncomputable section

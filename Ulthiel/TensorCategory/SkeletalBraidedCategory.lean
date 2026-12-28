@@ -14,7 +14,7 @@ public import Mathlib.CategoryTheory.Monoidal.Braided.Basic
 
 R-matrices satisfying the hexagon equations define a braiding on the category of skeletal data.
 The braiding `X ⊗ Y → Y ⊗ X` maps the index `(x, y, μ)` with `x ∈ X_a`, `y ∈ Y_b` and `μ` a basis
-vector of `Hom(X_c, X_a ⊗ X_b)` to `∑_ν R^{ab}_c(μ, ν) (y, x, ν)` [B, Eq. (2.54)].
+vector of `Hom(X_c, X_a ⊗ X_b)` to `∑_ν R^{ab}_c(μ, ν) (y, x, ν)` [Bon07, Eq. (2.54)].
 
 The hexagon axiom is checked as the pentagon axiom: the indices of the six bracketings of `X`, `Y`,
 `Z` are brought into a common normal form (labels `a, b, c`, an element of `X_a × Y_b × Z_c`, and a
@@ -26,7 +26,7 @@ TensorCategories.jl uses this to certify that computed R-symbols define a braidi
 
 ## References
 
-* [B] P. Bonderson, *Non-Abelian anyons and interferometry*, PhD thesis, Caltech, 2007.
+* [Bon07] P. Bonderson, *Non-Abelian anyons and interferometry*, PhD thesis, Caltech, 2007.
 -/
 
 @[expose] public noncomputable section
@@ -67,7 +67,7 @@ def eS : (tensorObj D Y X).V c ≃ Σ p : ι × ι, (X.V p.1 × Y.V p.2) × Fin 
 
 variable (R : D.RSymbols)
 
-/-- The matrix of the braiding `X ⊗ Y → Y ⊗ X` at `c` [B, Eq. (2.54)]. -/
+/-- The matrix of the braiding `X ⊗ Y → Y ⊗ X` at `c` [Bon07, Eq. (2.54)]. -/
 def brMat : Matrix ((tensorObj D Y X).V c) ((tensorObj D X Y).V c) K :=
   (blockDiagonal' fun p : ι × ι =>
     (1 : Matrix (X.V p.1 × Y.V p.2) _ K) ⊗ₖ (R p.1 p.2 c)ᵀ).submatrix (eS X Y c) (eT X Y c)
@@ -343,7 +343,7 @@ theorem hexagon_reverse_brIso (hR : D.IsBraiding R) (X Y Z : D.Cat) :
   exact h'
 
 /-- R-matrices satisfying the hexagon equations define a braiding on the category of skeletal
-data [B, Section 2.3]. -/
+data [Bon07, Section 2.3]. -/
 @[instance_reducible]
 def braided (hR : D.IsBraiding R) : BraidedCategory D.Cat where
   braiding := brIso R hR.invertible

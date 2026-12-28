@@ -27,7 +27,7 @@ For an object `Z`, a family of morphisms `γ i : Z ⊗ X i ⟶ X i ⊗ Z` comes 
 * `γ i₀` is given by the unitors,
 
 provided every object of `C` has a left dual. The half-braiding is then unique
-(`halfBraidingEquiv`). This is [MT, Lemma 3.1], after [Mü, Lemma 3.3]. It lets the certificate of
+(`halfBraidingEquiv`). This is [MT, Lemma 3.1], after [Mü03, Lemma 3.3]. It lets the certificate of
 `Ulthiel.TensorCategory.CenterCertificate` take half-braidings as computed: by their values on the
 simple objects.
 
@@ -48,17 +48,17 @@ objects, with `γ(𝟙) = id_Z`, which presupposes that the unitors are identiti
 every object decomposes through the family and has a left dual. [MT, (3.3)] checks the hexagon on a
 basis of each `Hom(X k, X i ⊗ X j)`; this suffices by linearity (`hexagonFamily_of_span`).
 
-[Mü, Lemma 3.3] works in a strict semisimple monoidal category over an algebraically closed field
+[Mü03, Lemma 3.3] works in a strict semisimple monoidal category over an algebraically closed field
 and has no unit condition: families satisfying the hexagon correspond to natural families satisfying
 the braid relation. Its proof uses that the endomorphisms of a simple object are scalars, which
 gives the naturality on the simple objects. We obtain this naturality from the hexagon and the unit
 condition instead (`naturality_family`). Invertibility follows from rigidity as in
-[Mü, Lemma 3.2].
+[Mü03, Lemma 3.2].
 
 ## References
 
 * [MT] F. Mäurer, U. Thiel, *Computing the center of a fusion category*, arXiv:2406.13438.
-* [Mü] M. Müger, *From subfactors to categories and topology II*, J. Pure Appl. Algebra 180
+* [Mü03] M. Müger, *From subfactors to categories and topology II*, J. Pure Appl. Algebra 180
   (2003), 159–219.
 -/
 

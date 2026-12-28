@@ -18,11 +18,11 @@ matrices and its identity component is contained in them, then the determinants 
 have finite order (`exists_det_pow_eq_one`). Conversely, if the determinants of all elements of `G` have a
 common finite order, then the identity component of `G` is contained in the families of special unitary
 matrices (`component_subset`), which form a connected set (`isPreconnected_SUFam`). These facts give the form
-of [Thi, Theorem 1.2] with identity components.
+of [Thi26, Theorem 1.2] with identity components.
 
 ## Reference
 
-* [Thi] U. Thiel, *Braiding universality in the Haagerup center*, preprint, 2026.
+* [Thi26] U. Thiel, *Braiding universality in the Haagerup center*, preprint, 2026.
 -/
 
 @[expose] public noncomputable section

@@ -28,7 +28,7 @@ consists of `1` and the reflections with fixed hyperplane `H`
 (`InvariantTheory.exists_reflection_orderOf`). A generator has order `e_H`, so `ψ_H^{e_H - 1}`
 divides the Jacobian by [LT, Lemma 9.7]. Distinct hyperplanes give non-associated prime linear
 forms, hence the product divides the Jacobian. Both have degree `∑ (dᵢ - 1)`, the number of
-reflections [LT, Theorem 3.25], so the quotient is a non-zero constant.
+reflections [LT, Theorem 4.14 (ii)], so the quotient is a non-zero constant.
 
 ## References
 

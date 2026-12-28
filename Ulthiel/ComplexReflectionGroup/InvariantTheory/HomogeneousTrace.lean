@@ -24,7 +24,7 @@ A matrix `A` acts on the space `S_k` of homogeneous polynomials of degree `k` by
 (`InvariantTheory.charpolyRev_mul_traceSeries`). For diagonal `A` this is the product of the
 geometric series `∏ᵢ (1 - aᵢ t)⁻¹`, whose coefficient of `tᵏ` is the trace of `A` on the monomials
 of degree `k`; the general case follows by diagonalization. This is the main step in Molien's
-formula [LT, Lemma 3.27].
+formula [LT, Lemma 4.6].
 
 ## References
 

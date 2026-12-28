@@ -21,7 +21,7 @@ obtained from a category is in `Ulthiel.TensorCategory.SkeletalBasis`. TensorCat
 fusion category by such data, and the files on skeletal data give the checks by which it certifies
 the data it computes (`certify`).
 
-We index the matrices as Bonderson [B, Eq. (2.6)]. For labels `a, b, c, d`, a *left path* is a
+We index the matrices as Bonderson [Bon07, Eq. (2.6)]. For labels `a, b, c, d`, a *left path* is a
 triple `(e, α, β)` with `α` a basis vector of `Hom(X_e, X_a ⊗ X_b)` and `β` one of
 `Hom(X_d, X_e ⊗ X_c)`; it stands for a basis vector of `Hom(X_d, (X_a ⊗ X_b) ⊗ X_c)`. A
 *right path* is a triple `(f, μ, ν)` with `μ` a basis vector of `Hom(X_f, X_b ⊗ X_c)` and `ν` one
@@ -32,12 +32,12 @@ right paths; the associativity constraint maps the left path `u` to `∑_v F^{ab
 
 * [TY, Section 2] work with the spaces `Hom(X_a ⊗ X_b, X_c)` and the maps between them induced by
   the associativity constraint, without choosing bases.
-* In [B, Eq. (2.9)] several multiplicity indices stand in slots of the wrong type for the indexing
-  of Eq. (2.6). `SkeletalData.Pentagon` is the corrected equation.
+* In [Bon07, Eq. (2.9)] several multiplicity indices stand in slots of the wrong type for the
+  indexing of Eq. (2.6). `SkeletalData.Pentagon` is the corrected equation.
 
 ## References
 
-* [B] P. Bonderson, *Non-Abelian anyons and interferometry*, PhD thesis, Caltech, 2007.
+* [Bon07] P. Bonderson, *Non-Abelian anyons and interferometry*, PhD thesis, Caltech, 2007.
 * [TY] D. Tambara, S. Yamagami, *Tensor categories with fusion rules of self-duality for finite
   abelian groups*, J. Algebra 209 (1998), 692–707.
 -/
@@ -53,12 +53,12 @@ universe u w
 variable {ι : Type u} [Fintype ι] [DecidableEq ι]
 
 /-- Left paths for `(a, b, c, d)`: an intermediate label `e`, an index for `Hom(X_e, X_a ⊗ X_b)`
-and an index for `Hom(X_d, X_e ⊗ X_c)` [B, Eq. (2.6)]. -/
+and an index for `Hom(X_d, X_e ⊗ X_c)` [Bon07, Eq. (2.6)]. -/
 abbrev LeftPath (N : ι → ι → ι → ℕ) (a b c d : ι) : Type u :=
   Σ e : ι, Fin (N a b e) × Fin (N e c d)
 
 /-- Right paths for `(a, b, c, d)`: an intermediate label `f`, an index for `Hom(X_f, X_b ⊗ X_c)`
-and an index for `Hom(X_d, X_a ⊗ X_f)` [B, Eq. (2.6)]. -/
+and an index for `Hom(X_d, X_a ⊗ X_f)` [Bon07, Eq. (2.6)]. -/
 abbrev RightPath (N : ι → ι → ι → ℕ) (a b c d : ι) : Type u :=
   Σ f : ι, Fin (N b c f) × Fin (N a f d)
 
@@ -69,14 +69,14 @@ structure SkeletalData (K : Type w) [Field K] (ι : Type u) [Fintype ι] [Decida
   unit : ι
   /-- The multiplicity of `X_c` in `X_a ⊗ X_b`. -/
   N : ι → ι → ι → ℕ
-  /-- The F-matrices [B, Eq. (2.6)]. -/
+  /-- The F-matrices [Bon07, Eq. (2.6)]. -/
   F : ∀ a b c d : ι, Matrix (LeftPath N a b c d) (RightPath N a b c d) K
 
 namespace SkeletalData
 
 variable {K : Type w} [Field K] (D : SkeletalData K ι)
 
-/-- The pentagon equation [B, Eq. (2.9)], [TY, Section 2]. On the left the tree
+/-- The pentagon equation [Bon07, Eq. (2.9)], [TY, Section 2]. On the left the tree
 `(((ab)_f c)_g d)_e` is moved to `(a (b (cd)_l)_k)_e` along two F-moves, on the right along three.
 -/
 def Pentagon : Prop :=
@@ -88,9 +88,9 @@ def Pentagon : Prop :=
           D.F b c d k ⟨h, ψ, ρ⟩ ⟨l, ν, μ⟩
 
 open Classical in
-/-- The unit label is normalized [B, pp. 13, 15]: `X_1 ⊗ X_b` and `X_b ⊗ X_1` contain only `X_b`,
-once, and the F-matrices `F^{abc}_d` with `a`, `b` or `c` the unit label are trivial. In these
-cases the intermediate labels of the paths are forced, and the entry is `1` exactly if the
+/-- The unit label is normalized [Bon07, pp. 13, 15]: `X_1 ⊗ X_b` and `X_b ⊗ X_1` contain only
+`X_b`, once, and the F-matrices `F^{abc}_d` with `a`, `b` or `c` the unit label are trivial. In
+these cases the intermediate labels of the paths are forced, and the entry is `1` exactly if the
 remaining indices agree. -/
 structure UnitNormalized : Prop where
   N_unit_left : ∀ b c, D.N D.unit b c = if b = c then 1 else 0
@@ -212,12 +212,12 @@ variable (D : SkeletalData K ι)
 
 /-- R-matrices for skeletal data: `R^{ab}_c` has rows indexed by a basis of `Hom(X_c, X_a ⊗ X_b)`
 and columns by a basis of `Hom(X_c, X_b ⊗ X_a)`; the braiding maps the basis vector `μ` to
-`∑_ν R^{ab}_c(μ, ν) · ν` [B, Eq. (2.54)]. -/
+`∑_ν R^{ab}_c(μ, ν) · ν` [Bon07, Eq. (2.54)]. -/
 abbrev RSymbols (D : SkeletalData K ι) : Type _ :=
   ∀ a b c : ι, Matrix (Fin (D.N a b c)) (Fin (D.N b a c)) K
 
-/-- The hexagon equation [B, Eq. (2.57)]: braiding `X_c` past `X_a ⊗ X_b` in one step agrees with
-braiding it past `X_a` and then past `X_b`. -/
+/-- The hexagon equation [Bon07, Eq. (2.57)]: braiding `X_c` past `X_a ⊗ X_b` in one step agrees
+with braiding it past `X_a` and then past `X_b`. -/
 def Hexagon (R : D.RSymbols) : Prop :=
   ∀ (a b c d e g : ι) (α : Fin (D.N c a e)) (β : Fin (D.N e b d)) (γ : Fin (D.N a g d))
     (ν : Fin (D.N b c g)),
@@ -242,7 +242,7 @@ noncomputable def Rinv (R : D.RSymbols) (a b c : ι) :
 noncomputable def reverseR (R : D.RSymbols) : D.RSymbols := fun a b c => D.Rinv R b a c
 
 /-- R-matrices defining a braiding: they are invertible and satisfy the hexagon equation together
-with the R-matrices of the reverse braiding [B, Eqs. (2.57), (2.58)]. -/
+with the R-matrices of the reverse braiding [Bon07, Eqs. (2.57), (2.58)]. -/
 structure IsBraiding (R : D.RSymbols) : Prop where
   hexagon : D.Hexagon R
   invertible : D.RInvertible R
@@ -296,7 +296,7 @@ theorem BraidedGaugeEquivalent.congr_right {D : SkeletalData K ι} {R : D.RSymbo
 
 /-- Rigidity of skeletal data: every label `a` has a dual label `a'` with
 `N_{aa'}^1 = N_{a'a}^1 = 1` such that the entries of `F^{aa'a}_a` and `F^{a'aa'}_{a'}` at the unit
-labels are nonzero [B, p. 13 and Eq. (2.11)]. -/
+labels are nonzero [Bon07, p. 13 and Eq. (2.11)]. -/
 def IsRigid (D : SkeletalData K ι) : Prop :=
   ∀ a, ∃ a', D.N a a' D.unit = 1 ∧ D.N a' a D.unit = 1 ∧
     (∀ x y, x.1 = D.unit → y.1 = D.unit → D.F a a' a a x y ≠ 0) ∧
