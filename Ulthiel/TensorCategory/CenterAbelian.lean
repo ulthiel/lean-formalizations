@@ -95,13 +95,19 @@ section Exact
 variable {C : Type u} [Category.{v} C] [Abelian C] [MonoidalCategory C] [MonoidalPreadditive C]
   [RigidCategory C]
 
-instance (U : C) : PreservesLimits (tensorLeft U) :=
+/-- **Tensoring is exact.** `U ⊗ -` preserves limits. With the next three instances, this
+generalizes [EGNO, Proposition 4.2.1] to rigid abelian monoidal categories with additive tensor
+product. -/
+instance preservesLimits_tensorLeft (U : C) : PreservesLimits (tensorLeft U) :=
   (tensorLeftAdjunction U Uᘁ).rightAdjoint_preservesLimits
-instance (U : C) : PreservesLimits (tensorRight U) :=
+/-- `- ⊗ U` preserves limits, see `preservesLimits_tensorLeft`. -/
+instance preservesLimits_tensorRight (U : C) : PreservesLimits (tensorRight U) :=
   (tensorRightAdjunction (ᘁU) U).rightAdjoint_preservesLimits
-instance (U : C) : PreservesColimits (tensorLeft U) :=
+/-- `U ⊗ -` preserves colimits, see `preservesLimits_tensorLeft`. -/
+instance preservesColimits_tensorLeft (U : C) : PreservesColimits (tensorLeft U) :=
   (tensorLeftAdjunction (ᘁU) U).leftAdjoint_preservesColimits
-instance (U : C) : PreservesColimits (tensorRight U) :=
+/-- `- ⊗ U` preserves colimits, see `preservesLimits_tensorLeft`. -/
+instance preservesColimits_tensorRight (U : C) : PreservesColimits (tensorRight U) :=
   (tensorRightAdjunction U Uᘁ).leftAdjoint_preservesColimits
 
 instance mono_whiskerLeft (U : C) {X Y : C} (f : X ⟶ Y) [Mono f] : Mono (U ◁ f) :=

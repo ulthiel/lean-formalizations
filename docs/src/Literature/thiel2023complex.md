@@ -38,6 +38,11 @@ Status: Formalized\
 Manual: [Reflection representations › Reflection representations of an abstract group](../ReflectionRepresentations.md#Reflection-representations-of-an-abstract-group)\
 Lean: [`ComplexReflectionGroup.AreEquivalent`](@lean)
 
+**Remark 2.35.** Equivalent faithful representations differ by a linear isomorphism and an isomorphism of the groups.\
+Status: Formalized\
+Manual: [Reflection representations › Reflection representations of an abstract group](../ReflectionRepresentations.md#Reflection-representations-of-an-abstract-group)\
+Lean: [`ComplexReflectionGroup.areEquivalent_iff_exists_mulEquiv`](@lean)
+
 **Definition 2.36.** A subgroup of $\operatorname{GL}(V)$ is irreducible if $0$ and $V$ are the only invariant subspaces.\
 Status: Formalized\
 Manual: [The Shephard–Todd classification › Setting](../ShephardTodd.md#Setting)\

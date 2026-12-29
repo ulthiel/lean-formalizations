@@ -183,15 +183,23 @@ $f\rho_1(G_1)f^{-1}=\rho_2(G_2)$ [thiel2023complex; Definition 2.34](@cite). An 
 reflection character* of $G$ is the character of an irreducible reflection representation on a
 nonzero space.
 
-For representations of the same group, equivalence means $f\rho_1(g)f^{-1}=\rho_2(\varphi(g))$ for
-an automorphism $\varphi$ of $G$, which is weaker than isomorphism. For example, the characters
-$g\mapsto\zeta^k$ of a cyclic group of order $m$, $k$ prime to $m$, are pairwise non-isomorphic
-but equivalent reflection representations.
-
 ```lean-decl
 ComplexReflectionGroup.IsReflectionRepresentation
 ComplexReflectionGroup.AreEquivalent
 ComplexReflectionGroup.IsIrreducibleReflectionCharacter
+```
+
+**Proposition.** Two faithful representations $\rho_1$, $\rho_2$ of groups $G_1$, $G_2$ are
+equivalent if and only if $f\rho_1(g)f^{-1}=\rho_2(\varphi(g))$ for all $g\in G_1$, for a linear
+isomorphism $f$ and a group isomorphism $\varphi\colon G_1\to G_2$.
+
+This is [thiel2023complex; Remark 2.35](@cite). For representations of the same group, $\varphi$ is
+an automorphism of $G$, so equivalence is weaker than isomorphism. For example, the characters
+$g\mapsto\zeta^k$ of a cyclic group of order $m$, $k$ prime to $m$, are pairwise non-isomorphic
+but equivalent reflection representations.
+
+```lean-decl
+ComplexReflectionGroup.areEquivalent_iff_exists_mulEquiv
 ```
 
 ## Uniqueness of irreducible reflection representations

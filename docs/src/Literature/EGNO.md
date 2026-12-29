@@ -106,6 +106,11 @@ Status: Partially formalized (only the category Vec)\
 Manual: [Fusion categories › Fusion and weak fusion categories](../TensorCategory/Fusion.md#Fusion-and-weak-fusion-categories)\
 Lean: [`TensorCategory.Vec.isFusion`](@lean)
 
+**Proposition 4.2.1.** The tensor product of a multitensor category is exact in both factors.\
+Status: Formalized more generally (for rigid abelian monoidal categories with additive tensor product)\
+Manual: [The Drinfeld center › Linear and abelian structure](../TensorCategory/Center.md#Linear-and-abelian-structure)\
+Lean: [`TensorCategory.preservesLimits_tensorLeft`](@lean), [`TensorCategory.preservesLimits_tensorRight`](@lean), [`TensorCategory.preservesColimits_tensorLeft`](@lean), [`TensorCategory.preservesColimits_tensorRight`](@lean)
+
 **Section 4.5.** The Frobenius–Perron dimension of an object of a ring category with left duals, defined through its class in $\operatorname{Gr}(\mathcal C)$.\
 Status: Partially formalized (for fusion categories)\
 Manual: [Frobenius–Perron dimension › The Frobenius–Perron dimension of a fusion category](../TensorCategory/FPdim.md#The-Frobenius–Perron-dimension-of-a-fusion-category)\
