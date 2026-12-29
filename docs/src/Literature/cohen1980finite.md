@@ -29,7 +29,7 @@ Manual: [The Cohen classification › Irreducibility over the complex numbers](.
 Lean: [`SymplecticReflectionGroup.isIrreducible_iff`](@lean)
 
 **Proposition 1.2 (ii), (iii).** The members of a system of imprimitivity of the complexification are pairwise orthogonal, and $(Jx\mid y)=0$ for $x$, $y$ in the same member.\
-Status: Formalized more generally ((ii) for every irreducible unitary group, (iii) for every system of imprimitivity whose members are not $J$-stable)\
+Status: Formalized more generally (part (ii) for every irreducible unitary group, part (iii) for every system of imprimitivity whose members are not $J$-stable)\
 Manual: [Primitive symplectic reflection groups › Systems of imprimitivity over the complex numbers](../CohenPrimitive.md#Systems-of-imprimitivity-over-the-complex-numbers)\
 Lean: [`SymplecticReflectionGroup.isOrtho_of_isIrreducible`](@lean), [`SymplecticReflectionGroup.inner_map_eq_zero_of_mem`](@lean)
 
@@ -79,7 +79,7 @@ Manual: [Imprimitive symplectic reflection groups › Conjugacy of groups of ran
 Lean: [`SymplecticReflectionGroup.conj_cohenGroup_cases`](@lean)
 
 **Lemma 2.4.** Conjugacy criteria for the groups $G(K,H,\alpha)$.\
-Status: Partially formalized ((iii) only for $H\not\subseteq\{\pm1\}$)\
+Status: Partially formalized (part (iii) only for $H\not\subseteq\{\pm1\}$)\
 Manual: [Imprimitive symplectic reflection groups › Conjugacy of groups of rank two](../CohenImprimitive.md#Conjugacy-of-groups-of-rank-two)\
 Lean: [`SymplecticReflectionGroup.exists_conj_cohenGroup`](@lean), [`SymplecticReflectionGroup.exists_conj_cohenGroup_twist`](@lean), [`SymplecticReflectionGroup.conj_pairGroup_cases`](@lean)
 
@@ -147,6 +147,11 @@ Lean: [`SymplecticReflectionGroup.finrank_le_two`](@lean)
 Status: Partially formalized (for members of dimension $2$)\
 Manual: [Primitive symplectic reflection groups › Systems of imprimitivity over the complex numbers](../CohenPrimitive.md#Systems-of-imprimitivity-over-the-complex-numbers)\
 Lean: [`SymplecticReflectionGroup.apply_eq_of_map_ne`](@lean)
+
+**Lemma 3.5 (iii).** For a system of imprimitivity of four lines, $G$ contains reflections of order $2$.\
+Status: Partially formalized (that no element of $G$ permutes three of four lines cyclically, for a system of four lines with the least number of members)\
+Manual: [Primitive symplectic reflection groups › Primitive groups that are imprimitive over the complex numbers](../CohenPrimitive.md#Primitive-groups-that-are-imprimitive-over-the-complex-numbers)\
+Lean: [`SymplecticReflectionGroup.false_of_cycle_of_ncard_eq_four`](@lean)
 
 **Theorem 3.6.** A primitive proper group with imprimitive complexification has rank $2$ and is a group $E(H)$ of Lemma 3.3.\
 Status: Formalized more generally (an iff, without three groups H for which E(H) is imprimitive)\
@@ -360,7 +365,7 @@ Lean: [`SymplecticReflectionGroup.graphPairsD`](@lean), [`SymplecticReflectionGr
 ```correction
 item: Theorem 2.6, Table I
 status: formalized
-attribution: Found by Waldron [waldron2025elementary; (5.43), Example 5.3](@cite) and Taylor [taylor2025systems; Table 5](@cite).
+attribution: Found by Waldron [waldron2025elementary; Equation (5.43), Example 5.3](@cite) and Taylor [taylor2025systems; Table 5](@cite).
 
 Table I misses the groups $G_m(a,b,ab)$ with $ab$ odd and $1<ab<m$. Here $G_m(a,b,r)$ is Waldron's
 group, indexed as on [The Cohen classification](../CohenClassification.md) by the exponent $r$ of
@@ -536,7 +541,7 @@ space, with no condition on its order. A symplectic reflection
 [etingof2002symplectic; Definition 1.2](@cite) has finite order in addition. Every element of a
 finite group has finite order, so the reflection groups are the same. The formalized reflection
 groups consist of unitary maps; every finite group preserves a unitary inner product
-[cohen1980finite; §1](@cite).
+[cohen1980finite; Section 1](@cite).
 ```
 
 ```comment

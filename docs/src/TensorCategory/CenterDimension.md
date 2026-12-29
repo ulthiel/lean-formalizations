@@ -58,7 +58,7 @@ property. If $\mathcal D$ is pivotal and has a coend, its *dimension* is
 $\dim(\mathcal D)=\dim(C)$.
 
 This is [bruguieres2013center; Sections 3C and 3D](@cite) and
-[maurer2024computing; (2.3)](@cite).
+[maurer2024computing; Equation (2.3)](@cite).
 
 **Proposition.** Let $\mathcal D$ be a semisimple rigid category with finitely many simple
 objects $X_i$ and finite-dimensional morphism spaces, for instance a weak fusion category.
@@ -72,7 +72,7 @@ objects $X_i$ and finite-dimensional morphism spaces, for instance a weak fusion
    the image of the coend of $\mathcal D$ is a coend of $\mathcal D\boxtimes K$. Hence the
    dimension of $\mathcal D\boxtimes K$ is the image of that of $\mathcal D$.
 
-For split $\mathcal D$, part 1 is [maurer2024computing; (2.2) and (2.4)](@cite) with the coend
+For split $\mathcal D$, part 1 is [maurer2024computing; Equations (2.2) and (2.4)](@cite) with the coend
 of $(X,Y)\mapsto X^*\otimes Y$; see the [comment](../Literature/maurer2024computing.md#comment-equation-2.2).
 
 ```lean-decl

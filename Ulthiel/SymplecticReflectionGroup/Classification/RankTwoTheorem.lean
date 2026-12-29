@@ -41,7 +41,7 @@ namespace SymplecticReflectionGroup
 
 /-- **The corrected list of Cohen's Table I** [Coh80, Theorem 2.6, Table I], as groups of pairs:
 * `G_m(a, b, r)` for `m ≥ 2`, `a ≤ b`, `a, b ∣ m`, `gcd(a, b) = 1`, and `r = 2ab`, or `r = ab`
-  with `ab` odd, except `G_m(1, m, 2m)` [Wal25, (5.34)];
+  with `ab` odd, except `G_m(1, m, 2m)` [Wal25, Equation (5.34)];
 * `(D_m, H, inversion)` for `m ≥ 2` and `C_m ⊆ H ⊆ D_m`, `H ⊄ C_{2m}`;
 * `G(T, C₂, c_{o₀})`, `G(T, D₂, inversion)`, `G(T, T, 1)`;
 * `G(O, C₂, 1)`, `G(O, D₂, 1)`, `G(O, T, 1)`, `G(O, O, 1)`;
@@ -111,8 +111,8 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V] {J : Quate
   {e₁ e₂ : V} (hfr : J.IsFrame ![e₁, e₂])
 
 include hfr in
-/-- **Irreducibility of `G(A)`** [Coh80, 2.1]. If `L` generates the finite first projection `K`
-of `A` and `K ≠ C₁, C₂`, then `G(A)` is symplectically irreducible. -/
+/-- **Irreducibility of `G(A)`** [Coh80, Notation 2.1]. If `L` generates the finite first projection
+`K` of `A` and `K ≠ C₁, C₂`, then `G(A)` is symplectically irreducible. -/
 theorem isSymplecticallyIrreducible_pairGroup {A : Subgroup (ℍˣ × ℍˣ)} (hA : ∀ p ∈ A, p.swap ∈ A)
     {K : Subgroup ℍˣ} [Finite K] (hfst : A.map (MonoidHom.fst ℍˣ ℍˣ) = K)
     (hgen : K ≤ Subgroup.closure {x | (x, x⁻¹) ∈ A}) (hK : ∃ x ∈ K, x ≠ 1 ∧ x ≠ -1) :

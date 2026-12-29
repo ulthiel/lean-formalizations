@@ -830,7 +830,7 @@ theorem isTraceSpherical_iff_isSpherical [IsFusion k C] : IsTraceSpherical C ↔
 variable [BraidedCategory C]
 
 /-- The S-matrix `S_ij = Tr(c_{X_j,X_i} c_{X_i,X_j})` of a braided pivotal fusion category
-[EGNO, Definition 8.13.2], [MT, (2.5)]. -/
+[EGNO, Definition 8.13.2], [MT, Equation (2.5)]. -/
 def sMatrix [IsFusion k C] : Matrix (SimpleClass C) (SimpleClass C) k :=
   fun i j => toScalar k (pairHom (𝟙 i.rep) (𝟙 j.rep))
 

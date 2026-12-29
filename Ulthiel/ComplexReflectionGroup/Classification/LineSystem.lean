@@ -411,7 +411,7 @@ noncomputable def lineReflectionGroup (L : Set (Submodule ℂ V)) : Subgroup (V 
   Subgroup.closure (lineReflection '' L)
 
 /-- The lines spanned by the roots of the reflections of `G`: for a reflection `r`, the line
-spanned by its roots is the image of `1 - r` [LT, §7.1]. -/
+spanned by its roots is the image of `1 - r` [LT, Chapter 7, after Definition 7.1]. -/
 def rootLines (G : Subgroup (V ≃ₗᵢ[ℂ] V)) : Set (Submodule ℂ V) :=
   {ℓ | ∃ r ∈ G, IsReflection (linMap r) ∧ LinearMap.range (1 - linMap r) = ℓ}
 

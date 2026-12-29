@@ -39,9 +39,9 @@ for all labels and indices for which both sides are defined. They are *normalize
 if $N_{1b}^c=N_{b1}^c=\delta_{bc}$ and $F^{abc}_d$ is the identity matrix whenever $a$, $b$ or
 $c$ is the unit label.
 
-The indexing is that of [bonderson2007nonabelian; Eq. (2.6)](@cite), the normalization that of
+The indexing is that of [bonderson2007nonabelian; Equation (2.6)](@cite), the normalization that of
 [bonderson2007nonabelian; pp. 13, 15](@cite). The pentagon equation corrects
-[bonderson2007nonabelian; Eq. (2.9)](@cite); see the
+[bonderson2007nonabelian; Equation (2.9)](@cite); see the
 [correction](../Literature/bonderson2007nonabelian.md#correction-equation-2.9).
 
 ```lean-decl
@@ -91,7 +91,7 @@ the basis is defined by
 
 Fusion bases replace the basis-free description of [tambara1998tensor; Section 2](@cite); see the
 [comment](../Literature/tambara1998tensor.md#comment-section-2). The F-matrix is that of
-[bonderson2007nonabelian; Eq. (2.6)](@cite). Then $N_{ab}^c=\dim\operatorname{Hom}(X_c,X_a\otimes X_b)$.
+[bonderson2007nonabelian; Equation (2.6)](@cite). Then $N_{ab}^c=\dim\operatorname{Hom}(X_c,X_a\otimes X_b)$.
 
 ```lean-decl
 TensorCategory.FusionBasis

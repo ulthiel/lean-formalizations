@@ -90,7 +90,7 @@ $S_{ij}=\operatorname{Tr}(c_{X_j,X_i}c_{X_i,X_j})$, and $\mathcal C$ is *modular
 spherical and its S-matrix is invertible. A braided pivotal weak fusion category is *weak modular*
 if it is trace spherical and its trace pairing is nondegenerate.
 
-The S-matrix is [EGNO; Definition 8.13.2](@cite) and [maurer2024computing; (2.5)](@cite),
+The S-matrix is [EGNO; Definition 8.13.2](@cite) and [maurer2024computing; Equation (2.5)](@cite),
 modularity [EGNO; Definition 8.13.4](@cite). Weak modularity replaces the modularity of weak
 fusion categories in [maurer2024computing; Section 2.4](@cite); see the
 [comment](../Literature/maurer2024computing.md#comment-section-2.4) and the

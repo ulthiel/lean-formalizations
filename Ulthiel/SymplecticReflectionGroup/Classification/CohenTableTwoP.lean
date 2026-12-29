@@ -38,7 +38,7 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V] {J : Quate
 /-! ### Cohen's reflections as matrices
 
 In our coordinates `u = x̄` (`cconj`), Cohen's reflection `s_{x,η}(y) = y - x (1 - η)(x | y)/(x | x)`
-[Coh80, 1.5] becomes `w ↦ w - ⟨w, u⟩ (1 - η̄) u / |u|²`, whose matrix is `cmat u η`. -/
+[Coh80, Definition 1.5] becomes `w ↦ w - ⟨w, u⟩ (1 - η̄) u / |u|²`, whose matrix is `cmat u η`. -/
 
 /-- `|u|² = |u₀|² + |u₁|²`. -/
 def nsq (u : Fin 2 → ℍ) : ℝ := normSq (u 0) + normSq (u 1)

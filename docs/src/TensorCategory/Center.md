@@ -29,7 +29,7 @@ $f\colon X\to Y$ with
 $\delta_U\circ(f\otimes\operatorname{id}_U)=(\operatorname{id}_U\otimes f)\circ\gamma_U$ for all
 $U$. The braiding of $(X,\gamma)$ and $(Y,\delta)$ is $\gamma_Y$.
 
-The half-braidings are those of [maurer2024computing; (1.3)](@cite) and of TensorCategories.jl.
+The half-braidings are those of [maurer2024computing; Equation (1.3)](@cite) and of TensorCategories.jl.
 
 !!! note "Difference to EGNO"
     The half-braidings are the inverses of those of [EGNO; Definition 7.13.1](@cite), and the

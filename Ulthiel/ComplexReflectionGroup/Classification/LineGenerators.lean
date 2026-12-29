@@ -220,7 +220,7 @@ section Matrices
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
 /-- The matrix of the reflection with root `a` and eigenvalue `ζ` on `a`:
-`1 - (1 - ζ) / ‖a‖² · a a*` [LT, (1.18)]. -/
+`1 - (1 - ζ) / ‖a‖² · a a*` [LT, Equation (1.18)]. -/
 noncomputable def reflMat (a : EuclideanSpace ℂ ι) (ζ : ℂ) : Matrix ι ι ℂ :=
   1 - ((1 - ζ) / ((‖a‖ : ℂ) ^ 2)) • Matrix.vecMulVec (fun k => a k) (fun l => starRingEnd ℂ (a l))
 

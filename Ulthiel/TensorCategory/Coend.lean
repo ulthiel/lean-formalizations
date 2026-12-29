@@ -14,13 +14,13 @@ public import Mathlib.CategoryTheory.Limits.Shapes.End
 
 Let `C` be a rigid monoidal category. The coend of `C` is the coend of the functor
 `(X, Y) ↦ X* ⊗ Y : Cᵒᵖ × C ⥤ C` [BV, Section 3C], [MT, Section 2.2]. If `C` is pivotal and has a
-coend, its dimension is the left dimension of the coend [BV, Section 3D], [MT, (2.3)].
+coend, its dimension is the left dimension of the coend [BV, Section 3D], [MT, Equation (2.3)].
 
-For a fusion category, `⨁ᵢ Xᵢ* ⊗ Xᵢ` over the simple objects is a coend [MT, (2.2)], so the
+For a fusion category, `⨁ᵢ Xᵢ* ⊗ Xᵢ` over the simple objects is a coend [MT, Equation (2.2)], so the
 dimension is `∑ᵢ dim(Xᵢ) dim(Xᵢ*)` (`coendDim_eq_globalDim`), the dimension used so far
-[EGNO, Definition 7.21.3], [MT, (2.4)]. For a weak fusion category, `⨁ᵢ Xᵢ* ⊗_{End(Xᵢ)} Xᵢ` is a
-coend (`Weak.hasCoend`). This is how the dimension of a center that is not split is defined, see
-`Ulthiel.TensorCategory.CoendCenter`.
+[EGNO, Definition 7.21.3], [MT, Equation (2.4)]. For a weak fusion category, `⨁ᵢ Xᵢ* ⊗_{End(Xᵢ)} Xᵢ`
+is a coend (`Weak.hasCoend`). This is how the dimension of a center that is not split is defined,
+see `Ulthiel.TensorCategory.CoendCenter`.
 
 ## Main definitions
 
@@ -100,7 +100,7 @@ variable [PivotalCategory C]
 
 variable (C) in
 /-- The dimension of a pivotal category with a coend: the left dimension of the coend
-[BV, Section 3D], [MT, (2.3)]. -/
+[BV, Section 3D], [MT, Equation (2.3)]. -/
 def coendDim [HasCoend (dualTensor C)] : 𝟙_ C ⟶ 𝟙_ C := leftDim C (coend (dualTensor C))
 
 /-- The dimension can be computed from any coend. -/
@@ -184,7 +184,7 @@ theorem πE_condition (E : Cowedge (dualTensor C)) {X Y : C} (f : X ⟶ Y) :
     fᘁ ▷ X ≫ πE E X = (Yᘁ : C) ◁ f ≫ πE E Y :=
   cowedge_condition E f
 
-/-- For a fusion category, `⨁ᵢ Xᵢ* ⊗ Xᵢ` is a coend [MT, (2.2)], [BV, Section 3C]. -/
+/-- For a fusion category, `⨁ᵢ Xᵢ* ⊗ Xᵢ` is a coend [MT, Equation (2.2)], [BV, Section 3C]. -/
 def isColimitCowedge : IsColimit (cowedge k (C := C)) :=
   Multicofork.IsColimit.mk _
     (fun E => biproduct.desc fun i : SimpleClass C => πE E i.rep)
@@ -215,7 +215,8 @@ theorem hasCoend : HasCoend (dualTensor C) := ⟨⟨⟨_, isColimitCowedge k⟩�
 
 variable [PivotalCategory C]
 
-/-- For a fusion category, the dimension of the coend is `∑ᵢ dim(Xᵢ) dim(Xᵢ*)` [MT, (2.4)]. -/
+/-- For a fusion category, the dimension of the coend is `∑ᵢ dim(Xᵢ) dim(Xᵢ*)`
+[MT, Equation (2.4)]. -/
 theorem coendDim_eq_globalDim [HasCoend (dualTensor C)] :
     coendDim C = Center.globalDim (k := k) (C := C) • 𝟙 (𝟙_ C) := by
   rw [coendDim_eq _ (isColimitCowedge k), ← toScalar_eq_iff]

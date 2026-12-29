@@ -54,7 +54,7 @@ status: formalized
 The pentagon equation (2.9) is stated as
 $\sum_\delta F^{fcd}_e[(g,\beta,\gamma),(l,\delta,\nu)]F^{abl}_e[(f,\alpha,\delta),(k,\lambda,\mu)]
 =\sum_{h,\sigma,\psi,\rho}F^{abc}_g[(f,\alpha,\beta),(h,\sigma,\psi)]F^{ahd}_e[(g,\sigma,\gamma),(k,\lambda,\rho)]
-F^{bcd}_k[(h,\psi,\rho),(l,\mu,\nu)]$. With the indexing of Eq. (2.6), $\delta$ is then both a
+F^{bcd}_k[(h,\psi,\rho),(l,\mu,\nu)]$. With the indexing of Equation (2.6), $\delta$ is then both a
 vertex $c\otimes d\to l$ and a vertex $f\otimes l\to e$, and similarly $\lambda$, $\mu$, $\nu$,
 $\sigma$, $\psi$ and $\rho$ get two different types. The correct equation is
 $\sum_\delta F^{fcd}_e[(g,\beta,\gamma),(l,\nu,\delta)]F^{abl}_e[(f,\alpha,\delta),(k,\lambda,\mu)]
@@ -75,7 +75,7 @@ status: formalized
 The hexagon equation (2.57) is stated as
 $\sum_{\lambda,\gamma}[R^{ca}_e]_{\alpha\lambda}F^{acb}_d[(e,\lambda,\beta),(g,\mu,\gamma)][R^{cb}_g]_{\gamma\nu}
 =\sum_{f,\sigma,\delta,\psi}F^{cab}_d[(e,\alpha,\beta),(f,\sigma,\delta)][R^{cf}_d]_{\sigma\psi}
-F^{abc}_d[(f,\delta,\psi),(g,\mu,\nu)]$. With the indexing of Eq. (2.6), $\gamma$ is then both a
+F^{abc}_d[(f,\delta,\psi),(g,\mu,\nu)]$. With the indexing of Equation (2.6), $\gamma$ is then both a
 vertex $a\otimes g\to d$ and a vertex $c\otimes b\to g$, $\sigma$ both $a\otimes b\to f$ and
 $c\otimes f\to d$, $\delta$ both $c\otimes f\to d$ and $a\otimes b\to f$, and $\mu$ is
 $c\otimes b\to g$ on the left and $b\otimes c\to g$ on the right. The correct equation is
@@ -84,7 +84,7 @@ $\sum_{\lambda,\mu}[R^{ca}_e]_{\alpha\lambda}F^{acb}_d[(e,\lambda,\beta),(g,\mu,
 F^{abc}_d[(f,\sigma,\psi),(g,\nu,\gamma)]$, with $\lambda\colon a\otimes c\to e$,
 $\mu\colon c\otimes b\to g$, $\nu\colon b\otimes c\to g$, $\gamma\colon a\otimes g\to d$,
 $\sigma\colon a\otimes b\to f$, $\delta\colon c\otimes f\to d$ and $\psi\colon f\otimes c\to d$.
-Eq. (2.58) has the same indices with $R$ replaced by the inverse matrices and needs the same
+Equation (2.58) has the same indices with $R$ replaced by the inverse matrices and needs the same
 correction. These are the hexagon equations of
 [Rigidity, pivotal structures and braidings](../TensorCategory/SkeletalStructures.md#R-symbols-and-the-hexagon-equation),
 which the R-symbols of a fusion basis satisfy.

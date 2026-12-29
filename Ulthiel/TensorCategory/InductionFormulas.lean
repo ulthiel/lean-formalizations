@@ -15,17 +15,17 @@ public import Ulthiel.TensorCategory.PartialTrace
 
 Let `C` be a pivotal fusion category with simple objects `X_i`, `F : Z(C) ⥤ C` the forgetful
 functor and `I` the induction functor, with `F(I(V)) = ⨁ᵢ (Xᵢ ⊗ V) ⊗ Xᵢ*`. We prove the explicit
-formulas of [MT, (4.4)–(4.7)] for the two adjunction bijections. With them [MT, Algorithm 3]
-computes morphisms between induced objects and other objects of the center.
+formulas of [MT, Equations (4.4)–(4.7)] for the two adjunction bijections. With them
+[MT, Algorithm 3] computes morphisms between induced objects and other objects of the center.
 
 * `F ⊣ I`: the morphism `Z ⟶ I(V)` attached to `f : F(Z) ⟶ V` has the components
-  `σᵢ(f) = (1 ⊗ coev) ≫ a⁻¹ ≫ (γ(Xᵢ) ⊗ 1) ≫ (1 ⊗ f ⊗ 1)` [MT, (4.6), (4.7)]
+  `σᵢ(f) = (1 ⊗ coev) ≫ a⁻¹ ≫ (γ(Xᵢ) ⊗ 1) ≫ (1 ⊗ f ⊗ 1)` [MT, Equations (4.6), (4.7)]
   (`adjunction_homEquiv_f`).
 * `I ⊣ F`: the morphism `I(V) ⟶ Z` attached to `f : V ⟶ F(Z)` is `∑ᵢ dim(Xᵢ*) φᵢ(f) ∘ pᵢ` with
-  `φᵢ(f) = (1 ⊗ f ⊗ 1) ≫ (γ(Xᵢ)⁻¹ ⊗ 1) ≫ a ≫ (1 ⊗ ev_{Xᵢ*} ∘ (ψ_{Xᵢ} ⊗ 1))` [MT, (4.4), (4.5)]
-  (`adjunctionLeft_homEquiv_symm_f`). The weights are the right dimensions `dim(Xᵢ*)`; this
-  morphism is `dim(C)` times the average [MT, Lemma 4.5] of `f` composed with the projection onto
-  the summand at `𝟙`.
+  `φᵢ(f) = (1 ⊗ f ⊗ 1) ≫ (γ(Xᵢ)⁻¹ ⊗ 1) ≫ a ≫ (1 ⊗ ev_{Xᵢ*} ∘ (ψ_{Xᵢ} ⊗ 1))`
+  [MT, Equations (4.4), (4.5)] (`adjunctionLeft_homEquiv_symm_f`). The weights are the right
+  dimensions `dim(Xᵢ*)`; this morphism is `dim(C)` times the average [MT, Lemma 4.5] of `f` composed
+  with the projection onto the summand at `𝟙`.
 
 ## Reference
 
@@ -58,7 +58,8 @@ section Right
 
 variable {Z : C} (γ : HalfBraiding Z) (V : C)
 
-/-- The component `σᵢ(f) : Z ⟶ (Xᵢ ⊗ V) ⊗ Xᵢ*` of [MT, (4.7)], for an object `A` in place of `Xᵢ`. -/
+/-- The component `σᵢ(f) : Z ⟶ (Xᵢ ⊗ V) ⊗ Xᵢ*` of [MT, Equation (4.7)], for an object `A` in place
+of `Xᵢ`. -/
 def sigmaMT (A : C) (f : Z ⟶ V) : Z ⟶ (A ⊗ V) ⊗ Aᵛ :=
   (ρ_ Z).inv ≫ Z ◁ η_ A Aᵛ ≫ (α_ Z A Aᵛ).inv ≫ (γ.β A).hom ▷ Aᵛ ≫ (A ◁ f) ▷ Aᵛ
 
@@ -71,7 +72,7 @@ theorem pre_eq (A : C) :
         (α_ A Z Aᵛ).inv := by rw [h]
     _ = _ := by monoidal
 
-/-- `psi` is the component `σᵢ` of [MT, (4.7)]. -/
+/-- `psi` is the component `σᵢ` of [MT, Equation (4.7)]. -/
 theorem psi_eq_sigmaMT (A : C) (f : Z ⟶ V) : psi γ V A f = sigmaMT γ V A f := by
   rw [psi, pre_eq, sigmaMT]
   simp only [Category.assoc]
@@ -79,7 +80,7 @@ theorem psi_eq_sigmaMT (A : C) (f : Z ⟶ V) : psi γ V A f = sigmaMT γ V A f :
 variable [Simple (𝟙_ C)]
 
 /-- The bijection `Hom_C(F(Z), V) ≅ Hom_{Z(C)}(Z, I(V))` of the adjunction `F ⊣ I` is
-`f ↦ ∑ᵢ ιᵢ ∘ σᵢ(f)` [MT, (4.6), (4.7)]. -/
+`f ↦ ∑ᵢ ιᵢ ∘ σᵢ(f)` [MT, Equations (4.6), (4.7)]. -/
 theorem adjunction_homEquiv_f (Zc : CategoryTheory.Center C) (f : Zc.1 ⟶ V) :
     (((adjunction k).homEquiv Zc V) f).f =
       ∑ j : SimpleClass C, sigmaMT Zc.2 V j.rep f ≫ biproduct.ι (summand V) j := by
@@ -132,7 +133,7 @@ theorem loop_unit {X Y : C} (γ : HalfBraiding X) (δ : HalfBraiding Y) (g : X �
   simp
 
 variable (V) in
-/-- The morphism `φᵢ(f) : (Xᵢ ⊗ V) ⊗ Xᵢ* ⟶ Y` of [MT, (4.5)], for an object `A` in place of
+/-- The morphism `φᵢ(f) : (Xᵢ ⊗ V) ⊗ Xᵢ* ⟶ Y` of [MT, Equation (4.5)], for an object `A` in place of
 `Xᵢ`. -/
 def phiMT {Y : C} (δ : HalfBraiding Y) (A : C) (f : V ⟶ Y) : (A ⊗ V) ⊗ Aᵛ ⟶ Y :=
   (A ◁ f) ▷ Aᵛ ≫ (δ.β A).inv ▷ Aᵛ ≫ (α_ Y A Aᵛ).hom ≫ Y ◁ pev A ≫ (ρ_ Y).hom
@@ -258,7 +259,7 @@ theorem phiMT_unitClass {Y : C} (δ : HalfBraiding Y) (f : V ⟶ Y) :
 
 variable (k) in
 /-- The bijection `Hom_C(V, F(Z)) ≅ Hom_{Z(C)}(I(V), Z)` of the adjunction `I ⊣ F` is
-`f ↦ ∑ᵢ dim(Xᵢ*) φᵢ(f) ∘ pᵢ` [MT, (4.4), (4.5)]. -/
+`f ↦ ∑ᵢ dim(Xᵢ*) φᵢ(f) ∘ pᵢ` [MT, Equations (4.4), (4.5)]. -/
 theorem adjunctionLeft_homEquiv_symm_f (hD : Center.globalDim (k := k) (C := C) ≠ 0)
     (Zc : CategoryTheory.Center C) (f : V ⟶ Zc.1) :
     (((adjunctionLeft k hD).homEquiv V Zc).symm f).f =

@@ -180,7 +180,7 @@ unitary reflection group.
 The proof is our own. For $A_n$ the primitivity is
 [lehrer2009unitary; Example 2.11 (ii)](@cite); see also the
 [correction](Literature/thiel2023complex.md#correction-proposition-2.48-theorem-2.50-1) to
-[thiel2023complex](@cite). [lehrer2009unitary; §7.6, §8.5](@cite) define the exceptional systems
+[thiel2023complex](@cite). [lehrer2009unitary; Sections 7.6 and 8.5](@cite) define the exceptional systems
 by lists of vectors and take their properties from computation; see the
 [comment](Literature/lehrer2009unitary.md#comment-section-7.6).
 
@@ -238,7 +238,7 @@ type $t$ has type $t$. In particular, for an orthonormal family $g$ and
 $\lambda=-\frac12(1+i\sqrt7)$, the line system $J_3^{(4)}(g,\lambda)$ is
 $J_3^{(4)}(g',\bar\lambda)$ for another orthonormal family $g'$.
 
-The proof is our own. [lehrer2009unitary; §7.6.2](@cite) show the equivalence of $J_3^{(4)}$
+The proof is our own. [lehrer2009unitary; Section 7.6.2](@cite) show the equivalence of $J_3^{(4)}$
 and its conjugate by an explicit unitary matrix.
 
 ```lean-decl

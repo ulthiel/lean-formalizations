@@ -11,8 +11,8 @@ public import Ulthiel.ComplexReflectionGroup.Classification.FourGenerators
 /-!
 # Generating reflections of `W(H₃)`, `W(J₃^{(5)})` and `W(H₄)`
 
-The roots are those of [LT, §7.6.3 and Theorems 8.10, 8.15] in the standard basis. Their lines
-lie in a known `5`-system `M` (the lines of the lattice of `J₃^{(5)}`, resp. of `H₄`). The
+The roots are those of [LT, §7.6.3 and proofs of Theorems 8.10, 8.15] in the standard basis. Their
+lines lie in a known `5`-system `M` (the lines of the lattice of `J₃^{(5)}`, resp. of `H₄`). The
 star-closure `N` of the lines of the roots in `M` is then an indecomposable `5`-system spanning
 the space, and the classification of `5`-systems (`fiveSystem_classification`) identifies `N`:
 dimension and reality leave only `H₃`, `J₃^{(5)}` or `H₄`. Since `N` is the star-closure of the
@@ -211,7 +211,7 @@ theorem sSup_h3 {S : Set (Submodule ℂ (EuclideanSpace ℂ (Fin 3)))}
     Set (EuclideanSpace ℂ (Fin 3)))) fun i => Submodule.subset_span (key i)]
   exact Submodule.span_le.mpr subset_rfl
 
-/-- The roots `e₁, (1, τ, τ⁻¹), e₀` of `H₃` [LT, Theorem 8.10]. -/
+/-- The roots `e₁, (1, τ, τ⁻¹), e₀` of `H₃` [LT, proof of Theorem 8.10]. -/
 noncomputable def h3Roots : Set (EuclideanSpace ℂ (Fin 3)) := {stdVec 3 1, h1Vec, stdVec 3 0}
 
 theorem image_h3Roots : (fun a => ℂ ∙ a) '' h3Roots = {ℂ ∙ stdVec 3 1, ℂ ∙ h1Vec, ℂ ∙ stdVec 3 0} := by
@@ -525,7 +525,8 @@ theorem h4_line_mem {v : EuclideanSpace ℂ (Fin 4)} {c : ℂ} (hc : c ≠ 0)
   rw [← Submodule.span_singleton_smul_eq (IsUnit.mk0 c hc)]
   exact ⟨_, ⟨hv, hvv⟩, rfl⟩
 
-/-- The roots `e₁, (1, τ, τ⁻¹, 0), e₀, (1, 1, 1, 1)` of `H₄` [LT, §7.6.3 and Theorem 8.15]. -/
+/-- The roots `e₁, (1, τ, τ⁻¹, 0), e₀, (1, 1, 1, 1)` of `H₄`
+[LT, §7.6.3 and proof of Theorem 8.15]. -/
 noncomputable def h4Roots : Set (EuclideanSpace ℂ (Fin 4)) :=
   {stdVec 4 1, h4Vec, stdVec 4 0, onesVec}
 

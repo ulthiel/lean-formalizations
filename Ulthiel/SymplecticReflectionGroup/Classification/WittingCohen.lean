@@ -14,9 +14,9 @@ public import Mathlib.Algebra.Quaternion
 
 Cohen [Coh80] works in `ℍ²` with scalars acting on the right, the inner product
 `(x | y) = x̄₁ y₁ + x̄₂ y₂`, and the reflections `s_{a,ξ}(x) = x - a (1 - ξ) (a | x)` for
-`(a | a) = 1` [Coh80, 1.5]. Writing a quaternion as `x + j w` with `x, w ∈ ℂ = ℝ + ℝ i` identifies
-`ℍ²` with `ℂ⁴` (`Witting.hvec`). Under this identification right multiplication by `j` is `J`
-(`Witting.hvec_mul_j`), right multiplication by a complex number is scalar multiplication
+`(a | a) = 1` [Coh80, Definition 1.5]. Writing a quaternion as `x + j w` with `x, w ∈ ℂ = ℝ + ℝ i`
+identifies `ℍ²` with `ℂ⁴` (`Witting.hvec`). Under this identification right multiplication by `j` is
+`J` (`Witting.hvec_mul_j`), right multiplication by a complex number is scalar multiplication
 (`Witting.hvec_mul_complex`), and `s_{a,ξ}` for complex `ξ` is the reflection `crefl ξ` of the
 coordinate model (`Witting.hvec_cohenRefl`).
 
@@ -65,7 +65,8 @@ def rmul (v : ℍ[ℝ] × ℍ[ℝ]) (q : ℍ[ℝ]) : ℍ[ℝ] × ℍ[ℝ] := (v.
 /-- Cohen's inner product `(x | y) = x̄₁ y₁ + x̄₂ y₂`. -/
 def cohenInner (x y : ℍ[ℝ] × ℍ[ℝ]) : ℍ[ℝ] := star x.1 * y.1 + star x.2 * y.2
 
-/-- Cohen's reflection `s_{a,ξ}(x) = x - a (1 - ξ) (a | x)` [Coh80, 1.5], for `(a | a) = 1`. -/
+/-- Cohen's reflection `s_{a,ξ}(x) = x - a (1 - ξ) (a | x)` [Coh80, Definition 1.5], for
+`(a | a) = 1`. -/
 def cohenRefl (a : ℍ[ℝ] × ℍ[ℝ]) (ξ : ℍ[ℝ]) (x : ℍ[ℝ] × ℍ[ℝ]) : ℍ[ℝ] × ℍ[ℝ] :=
   (x.1 - a.1 * ((1 - ξ) * cohenInner a x), x.2 - a.2 * ((1 - ξ) * cohenInner a x))
 

@@ -42,6 +42,11 @@ Status: Partially formalized (for the other groups, non-conjugacy instead of non
 Manual: [The Cohen classification › Non-conjugacy](../CohenClassification.md#Non-conjugacy)\
 Lean: [`SymplecticReflectionGroup.cohen_classification`](@lean), [`SymplecticReflectionGroup.conj_dicPairs_odd`](@lean)
 
+**Equation (5.43).** The groups $G_m(a,b,r)$ missing in Cohen's Table I.\
+Status: Partially formalized (that these groups are proper symplectic reflection groups, without the comparison with Table I)\
+Manual: [Imprimitive symplectic reflection groups › Groups of rank two with dicyclic K](../CohenImprimitive.md#Groups-of-rank-two-with-dicyclic-K)\
+Lean: [`SymplecticReflectionGroup.dicPairs_proper`](@lean)
+
 ```correction
 item: Theorem 5.2
 status: formalized

@@ -11,7 +11,7 @@ public import Mathlib.CategoryTheory.Monoidal.Center
 /-!
 # Conventions for the center
 
-Mathlib's Drinfeld center `Center C` has the conventions of [MT, (1.2)--(1.4)] and of
+Mathlib's Drinfeld center `Center C` has the conventions of [MT, Equations (1.2)--(1.4)] and of
 TensorCategories.jl: a half-braiding of `X` is a family of isomorphisms
 `γ U : X ⊗ U ⟶ U ⊗ X`, and the braiding of `(X, γ)` and `(Y, δ)` is `γ Y`.
 
@@ -37,8 +37,8 @@ namespace TensorCategory.Center
 
 variable {C : Type u} [Category.{v} C] [MonoidalCategory C]
 
-/-- The hexagon [MT, (1.3)] for a half-braiding. Half-braidings are the inverses of those of
-[EGNO, Definition 7.13.1]. -/
+/-- The hexagon [MT, Equation (1.3)] for a half-braiding. Half-braidings are the inverses of those
+of [EGNO, Definition 7.13.1]. -/
 theorem halfBraiding_hexagon {X : C} (γ : HalfBraiding X) (Y Z : C) :
     (α_ X Y Z).hom ≫ (γ.β (Y ⊗ Z)).hom ≫ (α_ Y Z X).hom =
       (γ.β Y).hom ▷ Z ≫ (α_ Y X Z).hom ≫ Y ◁ (γ.β Z).hom := by

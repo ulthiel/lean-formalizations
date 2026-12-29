@@ -31,7 +31,7 @@ second.
 ## References
 
 * [LT] G. I. Lehrer, D. E. Taylor, *Unitary reflection groups*, Cambridge University Press,
-  2009, Theorem 3.25.
+  2009, Proposition 3.25.
 -/
 
 @[expose] public section

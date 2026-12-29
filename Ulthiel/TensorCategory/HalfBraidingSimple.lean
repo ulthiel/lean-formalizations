@@ -45,8 +45,9 @@ family is determined by its values on the `X i`.
 
 [MT, Lemma 3.1] is stated for a fusion category and a set of representatives `X i` of the simple
 objects, with `γ(𝟙) = id_Z`, which presupposes that the unitors are identities. We only use that
-every object decomposes through the family and has a left dual. [MT, (3.3)] checks the hexagon on a
-basis of each `Hom(X k, X i ⊗ X j)`; this suffices by linearity (`hexagonFamily_of_span`).
+every object decomposes through the family and has a left dual. [MT, Equation (3.3)] checks the
+hexagon on a basis of each `Hom(X k, X i ⊗ X j)`; this suffices by linearity
+(`hexagonFamily_of_span`).
 
 [Mü03, Lemma 3.3] works in a strict semisimple monoidal category over an algebraically closed field
 and has no unit condition: families satisfying the hexagon correspond to natural families satisfying
@@ -135,7 +136,7 @@ section Span
 variable (R : Type*) [CommRing R] [Linear R C] [MonoidalLinear R C]
 
 /-- Both sides of the hexagon (3.2) are linear in `t`, so it suffices to check it on a spanning set
-of each `Hom(X k, X i ⊗ X j)`, as in [MT, (3.3)]. -/
+of each `Hom(X k, X i ⊗ X j)`, as in [MT, Equation (3.3)]. -/
 theorem hexagonFamily_of_span (B : ∀ i j l, Set (X l ⟶ X i ⊗ X j))
     (hB : ∀ i j l, Submodule.span R (B i j l) = ⊤)
     (h : ∀ i j l, ∀ t ∈ B i j l, Z ◁ t ≫ (α_ Z (X i) (X j)).inv ≫ γ i ▷ X j ≫

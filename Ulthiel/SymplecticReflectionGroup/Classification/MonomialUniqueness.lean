@@ -137,7 +137,7 @@ theorem card_admissible [Finite K] [Nonempty ι] (hHK : H ≤ K) (hKH : ⁅K, K�
 variable {e : ι → V} (he : J.IsFrame e)
 include he
 
-/-- **The order of `G_n(K, H)`** [Coh80, 2.8]: `|G_n(K, H)| = n! |H| |K|^(n-1)`. -/
+/-- **The order of `G_n(K, H)`** [Coh80, Notation 2.8]: `|G_n(K, H)| = n! |H| |K|^(n-1)`. -/
 theorem card_monomialGroup [Finite K] [Nonempty ι] (hHK : H ≤ K) (hKH : ⁅K, K⁆ ≤ H) :
     Nat.card (monomialGroup J e K H) =
       (Fintype.card ι).factorial * (Nat.card H * Nat.card K ^ (Fintype.card ι - 1)) := by

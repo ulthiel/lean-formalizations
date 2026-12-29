@@ -13,7 +13,7 @@ Manual: [Invariants of finite reflection groups › The degrees](../InvariantThe
 Lean: [`InvariantTheory.ncard_scalars_eq_gcd`](@lean)
 
 **Lemma 15.28.** The groups $G(m,p,n)$ with parameters of the Shephard–Todd list are pairwise non-isomorphic as abstract groups.\
-Status: Partially formalized ((b) and the uniqueness part, for the parameters of the Shephard–Todd list)\
+Status: Partially formalized (part (b) and the uniqueness part, for the parameters of the Shephard–Todd list)\
 Manual: [Reflection representations › Groups G(m,p,n) with different parameters](../ReflectionRepresentations.md#Groups-G(m,p,n)-with-different-parameters)\
 Lean: [`ComplexReflectionGroup.monomial_params_eq_of_mulEquiv`](@lean), [`ComplexReflectionGroup.monomialGroup_two_one_eq`](@lean)
 
@@ -36,7 +36,7 @@ Lean: [`ComplexReflectionGroup.stClass_eq_of_mulEquiv`](@lean), [`ComplexReflect
 item: Lemma 15.28
 
 For the statement that there are no further isomorphisms, the thesis refers to
-[geck2006reflection; §1.13](@cite). The formalized proof is our own. The diagonal subgroup of
+[geck2006reflection; Section 1.13](@cite). The formalized proof is our own. The diagonal subgroup of
 $G(m,p,n)$ is its own centralizer and, apart from five parameters whose groups have pairwise
 distinct orders, contains every abelian normal subgroup. So an isomorphism maps it onto the
 diagonal subgroup of the other group, and the parameters can be read off from its exponent and

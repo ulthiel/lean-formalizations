@@ -157,8 +157,18 @@ Status: Formalized\
 Manual: [Invariants of finite reflection groups › The degrees](../InvariantTheory.md#The-degrees)\
 Lean: [`InvariantTheory.degree_formulas`](@lean), [`ComplexReflectionGroup.exists_degrees`](@lean), [`InvariantTheory.exists_basicInvariants_degrees`](@lean)
 
+**Theorem 5.12.** The finite subgroups of $\mathbb H^\times$ up to conjugacy: cyclic, binary dihedral, binary tetrahedral, binary octahedral and binary icosahedral groups.\
+Status: Formalized\
+Manual: [The Cohen classification › Groups of rank one](../CohenClassification.md#Groups-of-rank-one)\
+Lean: [`SymplecticReflectionGroup.cohen_finite_subgroup`](@lean)
+
+**Theorem 5.14.** The finite subgroups of $\operatorname{SU}_2(\mathbb C)$ up to conjugacy: cyclic, binary dihedral, binary tetrahedral, binary octahedral and binary icosahedral groups.\
+Status: Partially formalized (only the primitive subgroups, up to scalars)\
+Manual: [Finite primitive unitary groups › Primitive groups of rank two](../PrimitiveUnitaryGroups.md#Primitive-groups-of-rank-two)\
+Lean: [`UnitaryGroup.primitive_rankTwo`](@lean)
+
 **Theorem 6.1.** The primitive groups of rank $2$ are normal subgroups of $C_{12}\circ T$, $C_{24}\circ O$ or $C_{60}\circ I$.\
-Status: Partially formalized (the type, with G S equal to the model group)\
+Status: Partially formalized (the type, with $GS$ equal to the model group)\
 Manual: [Finite primitive unitary groups › Primitive groups of rank two](../PrimitiveUnitaryGroups.md#Primitive-groups-of-rank-two)\
 Lean: [`UnitaryGroup.primitive_rankTwo`](@lean)
 
@@ -351,6 +361,11 @@ Lean: [`ComplexReflectionGroup.exists_isKSystem_rootLines`](@lean)
 Status: Formalized\
 Manual: [Line systems › The indecomposable 5-systems](../ShephardToddLineSystems.md#The-indecomposable-5-systems)\
 Lean: [`ComplexReflectionGroup.exists_fiveStar`](@lean), [`ComplexReflectionGroup.eq_star`](@lean)
+
+**Lemma 8.8.** The star-closure in $\mathbb C^3$ of a $5$-star $D_2^{(5)}$ and a line $\ell$ is equivalent to $H_3$ if and only if $\ell$ is orthogonal to a line of the star.\
+Status: Partially formalized (only that a star-closed set containing the star and such a line contains an $H_3$ through the star)\
+Manual: [Line systems › The indecomposable 5-systems](../ShephardToddLineSystems.md#The-indecomposable-5-systems)\
+Lean: [`ComplexReflectionGroup.classify_root`](@lean), [`ComplexReflectionGroup.zLines_mem`](@lean)
 
 **Lemma 8.9.** The inner products of a root with the lines of a $5$-star.\
 Status: Partially formalized (the inner products of a root with the lines of the star)\

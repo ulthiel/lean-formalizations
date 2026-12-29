@@ -24,14 +24,14 @@ Let `X` be an object of a braided monoidal category. Its left-bracketed tensor p
 `P_n = P_{n-1} ⊗ X`. The generator `σ_i` acts on `P_n` by the crossing `γ_i` of the factors `i` and `i+1`: for
 `i < n - 1` it is `γ_i ⊗ id_X` with `γ_i` on `P_{n-1}`, and `γ_{n-1}` is `a⁻¹ ∘ (id ⊗ c_{X,X}) ∘ a` with the
 associator `a = a_{P_{n-2},X,X}` (and `c_{X,X}` for `n = 2`). In Lean, `γ_i` is `braidGenerator X n (i - 1)`.
-These morphisms satisfy the braid relations by the Yang–Baxter equation [EGNO, (8.6)], see `braidAction`. For a
+These morphisms satisfy the braid relations by the Yang–Baxter equation [EGNO, Equation (8.6)], see `braidAction`. For a
 strict category this is the action of [EGNO, Remark 8.2.5]. A product `σ_{i₁} ⋯ σ_{iₖ}` acts by
 `γ_{i₁} ∘ ⋯ ∘ γ_{iₖ}`, hence `B_n` acts on `Hom(T, P_n)` by postcomposition, see `braidRepresentation`.
 
 For a twist `θ` [EGNO, Definition 8.10.1], the full twist `(σ_1 ⋯ σ_{n-1})^n` acts on `P_n` by
 `θ_{P_n} ∘ (θ_X^{-1})^{⊗n}`, see `braidAction_fullTwist`. The proof is by induction on `n`. In `B_n`,
 `(σ_1 ⋯ σ_{n-1})^n = (σ_1 ⋯ σ_{n-2})^{n-1} σ_{n-1} ⋯ σ_1 σ_1 ⋯ σ_{n-1}`, and `σ_{n-1} ⋯ σ_1 σ_1 ⋯ σ_{n-1}` acts
-on `P_n = P_{n-1} ⊗ X` by `c_{X,P_{n-1}} ∘ c_{P_{n-1},X}`, so that [EGNO, (8.32)] applies. If the twists of `T`
+on `P_n = P_{n-1} ⊗ X` by `c_{X,P_{n-1}} ∘ c_{P_{n-1},X}`, so that [EGNO, Equation (8.32)] applies. If the twists of `T`
 and `X` are scalars `t` and `x`, the full twist acts on `Hom(T, P_n)` by the scalar `t x^{-n}`, see
 `fullTwist_smul`. This holds for simple `T` and `X` if the category is split. The computation of
 the full twist is our own.

@@ -24,7 +24,7 @@ $N_{aa'}^1=N_{a'a}^1=1$ such that the entries of $F^{aa'a}_a$ and $F^{a'aa'}_{a'
 and right paths through the unit label are nonzero.
 
 This is the condition behind the conjugate charges and the quantum dimension
-$d_a=|[F^{a\bar aa}_a]_{11}|^{-1}$ of [bonderson2007nonabelian; p. 13, Eq. (2.11)](@cite).
+$d_a=|[F^{a\bar aa}_a]_{11}|^{-1}$ of [bonderson2007nonabelian; p. 13, Equation (2.11)](@cite).
 
 **Theorem.**
 
@@ -84,7 +84,7 @@ the sum over $\mu\in\{1,\dots,N_{bc'}^{a'}\}$ and $\kappa\in\{1,\dots,N_{c'a}^{b
 P-symbols are the pivotal coefficients of [vercleyen2024low; Definition 2.2.1](@cite), as
 nonzero elements of $K$; see the
 [comment](../Literature/vercleyen2024low.md#comment-definition-2.2.1). The matrix $M^{ab}_c$ is
-the sum of [vercleyen2024low; Eq. (2.17)](@cite).
+the sum of [vercleyen2024low; Equation (2.17)](@cite).
 
 ```lean-decl
 TensorCategory.FusionBasis.pSymbol
@@ -112,7 +112,7 @@ The P-symbols of pivotal structures are the solutions of equations in the F-matr
 
 Part 1 is a skeletal form of [fuchs2023tetrahedral; Lemma 3.7 (ii)](@cite), with its proof; see
 the [comment](../Literature/fuchs2023tetrahedral.md#comment-lemma-3.7-iii).
-Part 2 is [vercleyen2024low; Definition 2.2.1, Eqs. (2.15)–(2.18)](@cite), with the pivotal
+Part 2 is [vercleyen2024low; Definition 2.2.1, Equations (2.15)–(2.18)](@cite), with the pivotal
 equations for all entries.
 
 ```lean-decl
@@ -155,7 +155,7 @@ $B$ as above.
    $p_a\,u^{aa'}_1/u^{a'a}_1$.
 
 Part 1 is the sphericality condition of [vercleyen2024low; Definition 2.2.1](@cite), part 2
-[vercleyen2024low; Eq. (2.19)](@cite).
+[vercleyen2024low; Equation (2.19)](@cite).
 
 ```lean-decl
 TensorCategory.FusionBasis.isSpherical_iff
@@ -193,8 +193,8 @@ reverse R-symbols $\bar R^{ab}_c=(R^{ba}_c)^{-1}$ satisfy the hexagon equation. 
 transformation $u$ acts on the R-symbols by
 $R^{ab}_c\mapsto(u^{ab}_c)^{\mathsf T}R^{ab}_c\,((u^{ba}_c)^{-1})^{\mathsf T}$.
 
-The R-symbols are those of [bonderson2007nonabelian; Eq. (2.54)](@cite). The hexagon equations
-correct [bonderson2007nonabelian; Eqs. (2.57), (2.58)](@cite); see the
+The R-symbols are those of [bonderson2007nonabelian; Equation (2.54)](@cite). The hexagon equations
+correct [bonderson2007nonabelian; Equations (2.57) and (2.58)](@cite); see the
 [correction](../Literature/bonderson2007nonabelian.md#correction-equations-2.57-and-2.58).
 
 ```lean-decl
@@ -213,7 +213,7 @@ The R-symbols of a braided category are braidings of its skeletal data, unique u
 2. If $B'$ is a fusion basis on objects $Y_i\cong X_i$, then the F- and R-symbols of $B$ and $B'$
    differ by the same gauge transformation.
 
-Part 1 is [bonderson2007nonabelian; Eqs. (2.57), (2.58)](@cite) in corrected form.
+Part 1 is [bonderson2007nonabelian; Equations (2.57) and (2.58)](@cite) in corrected form.
 
 ```lean-decl
 TensorCategory.FusionBasis.Rmat
@@ -274,7 +274,7 @@ by $\sigma$ into the second data and the R-symbols $R^{\sigma(a)\sigma(b)}_{\sig
    categories are equivalent by a $K$-linear braided monoidal equivalence if and only if their
    skeletal data and R-symbols are equivalent.
 
-Part 1 is [bonderson2007nonabelian; Eq. (2.59)](@cite); parts 2 and 3 are our own.
+Part 1 is [bonderson2007nonabelian; Equation (2.59)](@cite); parts 2 and 3 are our own.
 
 ```lean-decl
 TensorCategory.SkeletalData.BraidedEquivalent

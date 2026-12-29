@@ -20,7 +20,7 @@ morphism spaces
 $\operatorname{Hom}_{\mathcal C\otimes K}(X,Y)=K\otimes_k\operatorname{Hom}_{\mathcal C}(X,Y)$,
 with composition $(a\otimes f)(b\otimes g)=ab\otimes fg$.
 
-This is [maurer2024computing; (5.1)](@cite). The category $\mathcal C\otimes K$ is $K$-linear, and
+This is [maurer2024computing; Equation (5.1)](@cite). The category $\mathcal C\otimes K$ is $K$-linear, and
 $f\mapsto1\otimes f$ is an additive functor $\mathcal C\to\mathcal C\otimes K$. If $\mathcal C$
 has finite biproducts, so has $\mathcal C\otimes K$. If $\mathcal C$ is monoidal with
 $k$-bilinear tensor product, so is $\mathcal C\otimes K$, with the same tensor product of objects

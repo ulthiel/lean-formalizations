@@ -138,7 +138,7 @@ This is [waldron2025elementary; Theorems 5.1 and 5.2](@cite) and the case $K=D_m
 [cohen1980finite; Theorem 2.6](@cite), where Table I misses groups; see the
 [correction](Literature/waldron2025elementary.md#correction-theorem-5.2) and the
 [corrections](Literature/cohen1980finite.md#correction-theorem-2.6-table-i) to Table I. The
-conjugacy of $G_m(a,b,r)$ and $G_m(b,a,r)$ is [waldron2025elementary; (5.27)](@cite).
+conjugacy of $G_m(a,b,r)$ and $G_m(b,a,r)$ is [waldron2025elementary; Equation (5.27)](@cite).
 
 ```lean-decl
 SymplecticReflectionGroup.classification_cohenD

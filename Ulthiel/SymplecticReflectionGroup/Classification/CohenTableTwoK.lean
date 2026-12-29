@@ -15,8 +15,8 @@ public import Ulthiel.SymplecticReflectionGroup.Classification.CohenTableTwoP2
 # The groups `K` of Cohen's Table II
 
 For a root `a` of a quaternionic reflection group `G`, Cohen's group `K_a` consists of the unit
-quaternions `λ` with `aλ ∈ Ga` [Coh80, 1.7]; Table II lists `K = K_a` for each root system. In
-our coordinates, where quaternions act from the left, this is the group of units `λ` with
+quaternions `λ` with `aλ ∈ Ga` [Coh80, Notation 1.7]; Table II lists `K = K_a` for each root system.
+In our coordinates, where quaternions act from the left, this is the group of units `λ` with
 `λ a ∈ G a`; conjugating the coordinates maps Cohen's group to this one, since `K_a` is stable
 under `λ ↦ λ̄ = λ⁻¹`.
 
@@ -29,8 +29,8 @@ For `R` and the root `e₀`, pairs of reflections multiply `e₀` by `±i, ±j, 
 commute, so `K` is neither cyclic nor dicyclic and has order divisible by `5`; it is therefore a
 binary icosahedral group.
 
-By [Coh80, 1.8] `K_{ga} = K_a` for `g ∈ G` and `K_{λa} = λ K_a λ⁻¹`. The root lines of `R` and of
-`T` form one orbit of the group, so `K_a` is binary icosahedral for every root `a`
+By [Coh80, Corollary 1.8] `K_{ga} = K_a` for `g ∈ G` and `K_{λa} = λ K_a λ⁻¹`. The root lines of `R`
+and of `T` form one orbit of the group, so `K_a` is binary icosahedral for every root `a`
 (`unitStab_rSet_conj`, `unitStab_tSet_conj`).
 
 The files `CohenTableTwoK*` check the column `K` of Cohen's table. The groups `K_a` are also
@@ -50,8 +50,8 @@ namespace SymplecticReflectionGroup
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V] {J : QuaternionicStructure V}
 
-/-- Cohen's group `K_a` [Coh80, 1.7] in our convention: the units `λ` with `λ a = g a` for an
-element `g ∈ G` commuting with `J`. -/
+/-- Cohen's group `K_a` [Coh80, Notation 1.7] in our convention: the units `λ` with `λ a = g a` for
+an element `g ∈ G` commuting with `J`. -/
 noncomputable def unitStab (J : QuaternionicStructure V) (G : Subgroup (V ≃ₗᵢ[ℂ] V)) (a : V) :
     Subgroup ℍˣ where
   carrier := {u | ∃ g ∈ G, (∀ x, J (g x) = g (J x)) ∧ g a = J.qsmul (u : ℍ) a}
@@ -86,7 +86,7 @@ theorem qsmul_right_injective {a : V} (ha : a ≠ 0) {p q : ℍ} (h : J.qsmul p 
   · exact sub_eq_zero.mp (norm_eq_zero.mp h1)
   · exact absurd (norm_eq_zero.mp h1) ha
 
-/-- `K_a` is finite for a finite group and `a ≠ 0` [Coh80, 1.8]. -/
+/-- `K_a` is finite for a finite group and `a ≠ 0` [Coh80, Corollary 1.8]. -/
 theorem finite_unitStab {G : Subgroup (V ≃ₗᵢ[ℂ] V)} [Finite G] {a : V} (ha : a ≠ 0) :
     Finite (unitStab J G a) := by
   classical
@@ -119,7 +119,7 @@ theorem unitStab_le_map {G : Subgroup (V ≃ₗᵢ[ℂ] V)} {g : V ≃ₗᵢ[ℂ
     commJ_mul (commJ_mul hgJ hhJ) (commJ_inv hgJ), ?_⟩
   simp only [LinearIsometryEquiv.coe_mul, Function.comp_apply, h2, hha, J.map_qsmul g hgJ]
 
-/-- [Coh80, 1.8 (ii)]: `K_{ga} = K_a` for `g ∈ G`. -/
+/-- [Coh80, Corollary 1.8 (ii)]: `K_{ga} = K_a` for `g ∈ G`. -/
 theorem unitStab_map {G : Subgroup (V ≃ₗᵢ[ℂ] V)} {g : V ≃ₗᵢ[ℂ] V} (hg : g ∈ G)
     (hgJ : ∀ x, J (g x) = g (J x)) (a : V) : unitStab J G (g a) = unitStab J G a := by
   refine le_antisymm ?_ (unitStab_le_map hg hgJ a)
@@ -135,7 +135,7 @@ theorem map_conj_unitStab_le (G : Subgroup (V ≃ₗᵢ[ℂ] V)) (m : ℍˣ) (a 
   rw [J.map_qsmul h hhJ, hha, ← mul_qsmul, ← mul_qsmul, mul_assoc, mul_assoc,
     ← Units.val_mul m⁻¹ m, inv_mul_cancel, Units.val_one, mul_one]
 
-/-- [Coh80, 1.8 (iii)] in our convention: `K_{λa} = λ K_a λ⁻¹`. -/
+/-- [Coh80, Corollary 1.8 (iii)] in our convention: `K_{λa} = λ K_a λ⁻¹`. -/
 theorem unitStab_qsmul (G : Subgroup (V ≃ₗᵢ[ℂ] V)) (m : ℍˣ) (a : V) :
     unitStab J G (J.qsmul (m : ℍ) a) = (unitStab J G a).map (MulAut.conj m).toMonoidHom := by
   refine le_antisymm ?_ (map_conj_unitStab_le G m a)
@@ -170,7 +170,7 @@ theorem LineOrbit.map {G : Subgroup (V ≃ₗᵢ[ℂ] V)} {e v : V} (h : LineOrb
   exact ⟨g * g', G.mul_mem hg hg', commJ_mul hgJ hg'J, μ, by
     rw [J.map_qsmul g hgJ]; rfl⟩
 
-/-- `K` is the same, up to conjugacy, along the orbit of a line [Coh80, 1.8]. -/
+/-- `K` is the same, up to conjugacy, along the orbit of a line [Coh80, Corollary 1.8]. -/
 theorem LineOrbit.unitStab {G : Subgroup (V ≃ₗᵢ[ℂ] V)} {e v : V} (h : LineOrbit J G e v)
     (hv : v ≠ 0) : ∃ m : ℍˣ, unitStab J G v = (unitStab J G e).map (MulAut.conj m).toMonoidHom := by
   obtain ⟨g, hg, hgJ, μ, rfl⟩ := h

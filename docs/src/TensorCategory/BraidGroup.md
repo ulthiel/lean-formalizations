@@ -61,7 +61,7 @@ TensorCategory.braidRepresentation
 ```
 
 *Idea of the proof.* The relation $\gamma_i\gamma_{i+1}\gamma_i=\gamma_{i+1}\gamma_i\gamma_{i+1}$
-follows from the Yang–Baxter equation [EGNO; (8.6)](@cite) on $(X\otimes X)\otimes X$, tensored
+follows from the Yang–Baxter equation [EGNO; Equation (8.6)](@cite) on $(X\otimes X)\otimes X$, tensored
 with $P_{i-1}$ and with identities. The other relation follows from the naturality of the
 associator.
 

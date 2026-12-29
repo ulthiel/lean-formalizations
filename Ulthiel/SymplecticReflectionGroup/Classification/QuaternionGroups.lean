@@ -802,8 +802,9 @@ theorem cohenI_not_conj (r : ℍˣ) (m : ℕ) :
   not_conj_of_sq_ne σu_mem_cohenI (cohenI.mul_mem (cohenI.mul_mem iu_mem_cohenI σu_mem_cohenI)
     (cohenI.inv_mem iu_mem_cohenI)) cohenI_sq_ne r m
 
-/-- **Finite subgroups of the quaternions** [Coh80, Example 1.1]. Every finite subgroup of `ℍˣ`
-is conjugate to one of Cohen's groups `C_m`, `D_m`, `T`, `O`, `I`. The groups `T`, `O`, `I` have
+/-- **Finite subgroups of the quaternions** [Coh80, Example 1.1], [LT, Theorem 5.12]. Every
+finite subgroup of `ℍˣ` is conjugate to one of Cohen's groups `C_m`, `D_m`, `T`, `O`, `I`; [LT]
+write `D_{2m}` for `D_m`. The groups `T`, `O`, `I` have
 orders `24`, `48`, `120` (`card_cohenT`, `card_cohenO`, `card_cohenI`) and are not conjugate to
 some `C_m` or `D_m`. -/
 theorem cohen_finite_subgroup (K : Subgroup ℍˣ) [Finite K] :

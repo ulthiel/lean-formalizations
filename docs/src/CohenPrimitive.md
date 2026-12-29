@@ -110,7 +110,7 @@ SymplecticReflectionGroup.exists_eq_cohenH
    a Lagrangian plane $W$, so $V$ has rank $2$.
 2. **The determinant condition.** For a symplectic reflection $s\in G$ with $sW=JW$ and $g\in G$
    preserving $W$, the element $sg^{-1}sg$ acts on $W$ as the scalar $\det(g|_W)$
-   [cohen1980finite; proof of Lemma 3.3](@cite), [waldron2026imprimitive; (2.9)](@cite). Two such
+   [cohen1980finite; proof of Lemma 3.3](@cite), [waldron2026imprimitive; Equation (2.9)](@cite). Two such
    reflections agree on $W$ up to a scalar [waldron2026imprimitive; Lemma 2.1 (ii)](@cite). So
    the restriction $H$ of the stabilizer of $W$ contains the scalar $\det h$ for every $h\in H$,
    and $G=E(H)$.

@@ -18,7 +18,8 @@ lines of `D_n^{(k)}` and the coordinate lines.
 
 The systems are built from a maximal `D_m^{(4)}` or `B_m^{(2)}` and described by orthonormal
 families and pattern lines `⟨∑ ζ i f i⟩`, instead of a chain of extensions from a star as in [LT].
-The extension steps follow [LT, Lemmas 7.32–7.35, Theorems 7.36, 7.39, 7.40].
+The extension steps follow the proofs of
+[LT, Lemmas 7.32–7.35 and Theorems 7.36, 7.39 and 7.40].
 
 ## Reference
 
@@ -903,8 +904,9 @@ theorem eq_or_eq_neg_of_sq_eq {z c : ℂ} (h : z ^ 2 = c ^ 2) : z = c ∨ z = -c
   · left; linear_combination h
   · right; linear_combination h
 
-/-- [LT, Theorems 7.39, 7.40, Corollaries 7.38, 7.41] A `4`-system containing `D_4^{(4)}` whose
-lines lie in `B_4^{(4)}` or are pattern lines is `D_4^{(4)}`, `B_4^{(4)}`, `N_4` or `O_4`. -/
+/-- [LT, proofs of Theorems 7.39, 7.40 and Corollaries 7.38, 7.41] A `4`-system containing
+`D_4^{(4)}` whose lines lie in `B_4^{(4)}` or are pattern lines is `D_4^{(4)}`, `B_4^{(4)}`, `N_4`
+or `O_4`. -/
 theorem eq_of_lines_dFour_four (hf : Orthonormal ℂ f) {L : Set (Submodule ℂ V)}
     (hL : IsKSystem 4 L) (hDL : dLines f 4 ⊆ L)
     (hlines : ∀ ℓ ∈ L, ℓ ∈ bLines f 4 ∨
@@ -995,8 +997,9 @@ end CaseA
 
 section CaseATheorem
 
-/-- [LT, Theorems 7.39, 7.40, 7.42] An indecomposable `4`-system containing `D_3^{(4)}` is
-`D_m^{(4)}`, `B_m^{(4)}` (`m ≥ 3`), `N_4` or `O_4`, given by their models. -/
+/-- [LT, Theorem 7.39 and proof of Theorem 7.40] An indecomposable `4`-system containing
+`D_3^{(4)}` is `D_m^{(4)}`, `B_m^{(4)}` (`m ≥ 3`), `N_4` or `O_4`, given by their models; part of
+[LT, Theorem 7.42]. -/
 theorem fourSystem_dFour {L : Set (Submodule ℂ V)} (hL : IsKSystem 4 L)
     (hind : ¬ IsDecomposable L) (h3 : HasDLines 4 L 3) :
     (∃ m, 3 ≤ m ∧ ∃ g : Fin m → V, Orthonormal ℂ g ∧ L = dLines g 4) ∨

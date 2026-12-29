@@ -8,10 +8,25 @@ algorithms by the
 
 ## Results
 
+**Equation (1.2).** A half-braiding of $X$ is a family of isomorphisms $\gamma_X(Y)\colon X\otimes Y\to Y\otimes X$, natural in $Y$.\
+Status: Formalized\
+Manual: [The Drinfeld center › Half-braidings and the center](../TensorCategory/Center.md#Half-braidings-and-the-center)\
+Lean: [`CategoryTheory.HalfBraiding`](@lean)
+
 **Equation (1.3).** A half-braiding $\gamma_X$ satisfies $a_{Y,Z,X}\circ\gamma_X(Y\otimes Z)\circ a_{X,Y,Z}=(\mathrm{id}_Y\otimes\gamma_X(Z))\circ a_{Y,X,Z}\circ(\gamma_X(Y)\otimes\mathrm{id}_Z)$.\
 Status: Formalized\
 Manual: [The Drinfeld center › Half-braidings and the center](../TensorCategory/Center.md#Half-braidings-and-the-center)\
 Lean: [`TensorCategory.Center.halfBraiding_hexagon`](@lean)
+
+**Equation (1.4).** A morphism of the center is a morphism of the underlying objects that commutes with the half-braidings.\
+Status: Formalized\
+Manual: [The Drinfeld center › Half-braidings and the center](../TensorCategory/Center.md#Half-braidings-and-the-center)\
+Lean: [`CategoryTheory.Center.Hom`](@lean)
+
+**Section 1, after Equation (1.4).** The half-braidings define the braiding of $\mathcal Z(\mathcal C)$.\
+Status: Formalized\
+Manual: [The Drinfeld center › Half-braidings and the center](../TensorCategory/Center.md#Half-braidings-and-the-center)\
+Lean: [`TensorCategory.Center.braiding_hom_f`](@lean)
 
 **Section 2.1.** Split categories and (weak) fusion categories.\
 Status: Formalized with correction (see the [correction](#correction-section-2.1))\
@@ -26,7 +41,7 @@ Lean: [`TensorCategory.Weak.isColimitCowedge`](@lean), [`TensorCategory.Weak.has
 **Section 2.4.** Modular categories.\
 Status: Formalized with correction (see the [correction](#correction-section-2.4))\
 Manual: [Modular categories › Modular and weak modular categories](../TensorCategory/Modular.md#Modular-and-weak-modular-categories)\
-Lean: [`TensorCategory.IsWeakModular`](@lean), [`TensorCategory.isNondegenerate_iff_det_sMatrix_ne_zero`](@lean), [`TensorCategory.isWeakModular_iff_isModular`](@lean)
+Lean: [`TensorCategory.sMatrix`](@lean), [`TensorCategory.IsWeakModular`](@lean), [`TensorCategory.isNondegenerate_iff_det_sMatrix_ne_zero`](@lean), [`TensorCategory.isWeakModular_iff_isModular`](@lean)
 
 **Section 2.5.** $\dim(\mathcal C)\neq0$ in characteristic zero.\
 Status: Formalized\
@@ -98,6 +113,11 @@ Status: Formalized more generally (without pivotal structure or condition on the
 Manual: [Computing the simple objects of the center › Center-generating lists from invertible objects](../TensorCategory/CenterSimples.md#Center-generating-lists-from-invertible-objects)\
 Lean: [`TensorCategory.CenterAlgorithm.inducedIsoOfConj`](@lean), [`TensorCategory.CenterAlgorithm.isCenterGenerating_of_conj`](@lean)
 
+**Section 4.2, after Lemma 4.4.** Representatives of the orbits of the simple objects under conjugation by invertible objects form a set of center-generating simples.\
+Status: Formalized more generally (without pivotal structure or condition on the dimension)\
+Manual: [Computing the simple objects of the center › Center-generating lists from invertible objects](../TensorCategory/CenterSimples.md#Center-generating-lists-from-invertible-objects)\
+Lean: [`TensorCategory.CenterAlgorithm.isCenterGenerating_of_conj`](@lean)
+
 **Algorithm 2.** Computes the simple objects of $\mathcal Z(\mathcal C)$ from a center-generating list.\
 Status: Formalized more generally (without pivotal structure or condition on the dimension)\
 Manual: [Computing the simple objects of the center › Algorithms for the simple objects](../TensorCategory/CenterSimples.md#Algorithms-for-the-simple-objects)\
@@ -116,7 +136,7 @@ Lean: [`TensorCategory.Center.average`](@lean), [`TensorCategory.Center.average_
 **Section 5.1.** The scalar extension $\mathcal D\boxtimes K=\operatorname{Kar}(\mathcal D\otimes K)$ of a weak fusion category $\mathcal D$, and that non-isomorphic simple objects of a fusion category remain non-isomorphic, which is in the section on pivotal structures.\
 Status: Formalized with correction (see the [correction](#correction-section-5.1))\
 Manual: [Scalar extension › Non-split categories over a perfect field](../TensorCategory/ScalarExtension.md#Non-split-categories-over-a-perfect-field)\
-Lean: [`TensorCategory.ExtendScalars.IsRegular`](@lean), [`TensorCategory.ScalarExt.isWeakFusion_of_perfectField`](@lean), [`TensorCategory.ScalarExt.isFusion_of_isSplit`](@lean), [`TensorCategory.ScalarExt.isFusion_of_perfectField_of_isAlgClosed`](@lean), [`TensorCategory.ScalarExt.simpleClassMap_bijective`](@lean)
+Lean: [`TensorCategory.ExtendScalars`](@lean), [`TensorCategory.ExtendScalars.IsRegular`](@lean), [`TensorCategory.ScalarExt.isWeakFusion_of_perfectField`](@lean), [`TensorCategory.ScalarExt.isFusion_of_isSplit`](@lean), [`TensorCategory.ScalarExt.isFusion_of_perfectField_of_isAlgClosed`](@lean), [`TensorCategory.ScalarExt.simpleClassMap_bijective`](@lean)
 
 **Algorithm 4.** The category in which Algorithm 4 computes: $\mathcal Z(\mathcal C)\boxtimes K$ is equivalent to $\mathcal Z(\mathcal C\boxtimes K)$, and $\mathcal C\boxtimes K$ is pivotal with $\dim(\mathcal C\boxtimes K)=\dim(\mathcal C)$. The paper does not discuss this.\
 Status: Partially formalized (the facts about $\mathcal Z(\mathcal C)\boxtimes K$ the algorithm relies on)\

@@ -26,6 +26,11 @@ Status: Formalized\
 Manual: [Duals › Right duals](../TensorCategory/Duals.md#Right-duals)\
 Lean: [`TensorCategory.rightDual`](@lean), [`TensorCategory.rightEv`](@lean), [`TensorCategory.rightCoev`](@lean)
 
+**Proposition 2.10.8.** The natural adjunction isomorphisms between morphism spaces given by a left or a right dual.\
+Status: Formalized\
+Manual: [The Grothendieck ring › Double duals of simple objects](../TensorCategory/GrothendieckRing.md#Double-duals-of-simple-objects)\
+Lean: [`CategoryTheory.tensorLeftHomEquiv`](@lean), [`CategoryTheory.tensorRightHomEquiv`](@lean), [`TensorCategory.tensorLeftHomLinearEquiv`](@lean), [`TensorCategory.tensorRightHomLinearEquiv`](@lean)
+
 **Definition 2.10.11.** Rigid monoidal categories.\
 Status: Formalized\
 Manual: [Duals › Right duals](../TensorCategory/Duals.md#Right-duals)\
@@ -67,7 +72,7 @@ Manual: [Frobenius–Perron dimension › Bounds and integrality](../TensorCateg
 Lean: [`TensorCategory.MultifusionRing.one_le_fpdim`](@lean), [`TensorCategory.MultifusionRing.isIntegral_fpdim`](@lean)
 
 **Proposition 3.3.6.** $\operatorname{FPdim}$ is the unique ring homomorphism to $\mathbb R$ that is nonnegative on the basis.\
-Status: Partially formalized ((1) and (3), for fusion rings)\
+Status: Partially formalized (parts (1) and (3), for fusion rings)\
 Manual: [Frobenius–Perron dimension › The Frobenius–Perron dimension of a fusion ring](../TensorCategory/FPdim.md#The-Frobenius–Perron-dimension-of-a-fusion-ring)\
 Lean: [`TensorCategory.MultifusionRing.fpdimHom`](@lean), [`TensorCategory.MultifusionRing.eq_fpdimHom`](@lean)
 

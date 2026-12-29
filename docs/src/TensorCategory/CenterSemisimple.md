@@ -13,7 +13,7 @@ Let $\mathcal C$ be a [pivotal fusion category](Pivotal.md#Dimensions-in-pivotal
 over a field $k$ with simple objects $X_1,\dots,X_n$ up to isomorphism, and let $\dim(X)\in k$ be
 the left dimension of an object $X$. The *dimension* of $\mathcal C$ is
 $\dim(\mathcal C)=\sum_i\dim(X_i)\dim(X_i^*)$
-[EGNO; Definition 7.21.3](@cite), [maurer2024computing; (2.4)](@cite).
+[EGNO; Definition 7.21.3](@cite), [maurer2024computing; Equation (2.4)](@cite).
 
 ```lean-decl
 TensorCategory.Center.globalDim

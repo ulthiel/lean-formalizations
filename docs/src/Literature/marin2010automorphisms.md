@@ -22,7 +22,7 @@ item: Theorem 1.3
 Marin and Michel state the theorem for the group of automorphisms of an irreducible reflection
 group that preserve the reflections. The formalization has the group of Galois automorphisms in
 its place: the automorphisms $\varphi$ with $\chi\circ\varphi=\gamma\circ\chi$ for an
-automorphism $\gamma$ of the character field [marin2010automorphisms; §1](@cite). By
+automorphism $\gamma$ of the character field [marin2010automorphisms; Section 1](@cite). By
 [marin2010automorphisms; Theorem 1.2](@cite) the two groups agree; this is not formalized.
 Marin and Michel prove the theorem case by case. The formalized proof derives it from the
 uniqueness of irreducible reflection representations up to automorphisms,

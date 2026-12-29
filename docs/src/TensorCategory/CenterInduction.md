@@ -27,8 +27,8 @@ $\operatorname{Hom}(X_i,W\otimes X_j)$ and $g$ corresponds to the dual basis of
 $\operatorname{Hom}(W\otimes X_j,X_i)$ under
 $\operatorname{Hom}(W\otimes X_j,X_i)\cong\operatorname{Hom}(X_i^*\otimes W,X_j^*)$.
 
-The object is that of [EGNO; Proposition 9.2.2](@cite) and [maurer2024computing; (4.2)](@cite),
-the half-braiding that of [maurer2024computing; (4.3)](@cite). The sum does not depend on the
+The object is that of [EGNO; Proposition 9.2.2](@cite) and [maurer2024computing; Equation (4.2)](@cite),
+the half-braiding that of [maurer2024computing; Equation (4.3)](@cite). The sum does not depend on the
 bases, and the bases may come from any decomposition of $W\otimes X_j$ into simple objects.
 
 ```lean-decl
@@ -153,7 +153,7 @@ be built from $f$, $\gamma_{X_i}^{-1}$, the associator and the pivotal evaluatio
    $\operatorname{Hom}_{\mathcal C}(V,Z)\to\operatorname{Hom}_{\mathcal Z(\mathcal C)}(I(V),Z)$ of
    $I\dashv F$ is $f\mapsto\sum_i\dim(X_i^*)\,\varphi_i(f)\circ p_i$.
 
-These are [maurer2024computing; (4.6), (4.7) and (4.4), (4.5)](@cite).
+These are [maurer2024computing; Equations (4.6), (4.7) and (4.4), (4.5)](@cite).
 
 ```lean-decl
 TensorCategory.Induction.adjunction_homEquiv_f

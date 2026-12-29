@@ -1308,8 +1308,8 @@ theorem linMap_restrict_extend (h : W ≃ₗᵢ[ℂ] W) (hgW : ∀ x ∈ W, exte
     rw [LinearMap.restrict_apply]
     exact extend_apply_of_mem hW hW h x.2)
 
-/-- **Conjugation by `s`** ([Coh80, §3]; [Wal26b, (2.9)]): `s h s = det(h)⁻¹ h`. If `H` contains
-the scalar `det h` for every `h ∈ H`, then conjugation by `s` maps the extension of `H` to
+/-- **Conjugation by `s`** ([Coh80, §3]; [Wal26b, Equation (2.9)]): `s h s = det(h)⁻¹ h`. If `H`
+contains the scalar `det h` for every `h ∈ H`, then conjugation by `s` maps the extension of `H` to
 itself. -/
 theorem IsCohenSwap.conj_mem {H : Subgroup (W ≃ₗᵢ[ℂ] W)}
     (hdet : ∀ h ∈ H, ∃ k ∈ H, ∀ v, k v = LinearMap.det (linMap h) • v) {h : W ≃ₗᵢ[ℂ] W}
