@@ -16,12 +16,12 @@ modulo scalars is infinite. If the space of matrices of trace zero for `S` is ir
 and does not occur in the spaces of matrices for the other indices, then the Lie algebra of `G` contains all
 matrices of trace zero for `S`, extended by zero (`single_mem_of_irreducible`).
 
-This is the first claim of [Thi, Lemma 2.5], `𝔰𝔩(V(S, 3)) ⊆ 𝔩_3`. [Thi] proves it with the decomposition of
+This is the first claim of [Thi26, Lemma 2.5], `𝔰𝔩(V(S, 3)) ⊆ 𝔩_3`. [Thi26] proves it with the decomposition of
 `A_3` into irreducible representations of the braid group; here it is proved with matrix units.
 
 ## Reference
 
-* [Thi] U. Thiel, *Braiding universality in the Haagerup center*, preprint, 2026.
+* [Thi26] U. Thiel, *Braiding universality in the Haagerup center*, preprint, 2026.
 -/
 
 @[expose] public noncomputable section

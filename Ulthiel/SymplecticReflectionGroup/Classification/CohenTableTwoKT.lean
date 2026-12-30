@@ -16,16 +16,16 @@ public import Ulthiel.SymplecticReflectionGroup.Classification.QuaternionNormal
 /-!
 # The rows of Cohen's Table II with `K = T`
 
-For the systems `S₁`, `S₂`, `S₃` and `U` the group `K_a` of a root `a` [Coh80, 1.7] is the binary
-tetrahedral group `T`.
+For the systems `S₁`, `S₂`, `S₃` and `U` the group `K_a` of a root `a` [Coh80, Notation 1.7] is the
+binary tetrahedral group `T`.
 
 * Upper bound: the group maps the integral unit vectors (`intUnits`) into themselves, so for
   `λ ∈ K_{e₀}` the vector `λ e₀` is integral and `2λ` is a Hurwitz quaternion; a unit quaternion
   with this property lies in `T`.
 * Lower bound: for unit roots `a, b` with `|⟨a, b⟩|² = 1/4` the product `s_b s_a` maps `b` to
   `-2⟨a, b⟩ a`. Closed walks along such pairs, starting at `e₀`, give `i`, `j` and `ω` in `K_{e₀}`.
-* All roots: the same pairs connect every root line to the line of `e₀`, and by [Coh80, 1.8]
-  `K` is constant up to conjugacy along an orbit.
+* All roots: the same pairs connect every root line to the line of `e₀`, and by
+  [Coh80, Corollary 1.8] `K` is constant up to conjugacy along an orbit.
 
 This checks four entries of the column `K` of Cohen's table (`CohenTableTwoK`). The computations
 are our own.

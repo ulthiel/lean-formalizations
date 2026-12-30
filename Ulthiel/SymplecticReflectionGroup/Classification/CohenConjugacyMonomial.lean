@@ -16,9 +16,9 @@ abelian, a conjugate of `K` consists of complex numbers (`isComplex_monomialGrou
 do not commute, they generate `ℍ` as an `ℝ`-algebra, and `aba⁻¹b⁻¹ ∈ H` is not `1`, so
 `not_isComplex_monomialGroup_of_mem` applies.
 
-This is part of [Coh80, 2.8]. It separates the complex monomial groups from the proper ones in the
-classification up to conjugacy (`SymplecticReflectionGroup.cohen_classification`). The arguments
-are our own.
+This is part of [Coh80, Notation 2.8]. It separates the complex monomial groups from the proper ones
+in the classification up to conjugacy (`SymplecticReflectionGroup.cohen_classification`). The
+arguments are our own.
 
 ## References
 
@@ -159,7 +159,7 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V] {J : Quate
 include he
 
 /-- **`G_n(K, H)` is complex if and only if `K` is abelian** (`n ≥ 2`, `[K, K] ≤ H ≤ K`)
-[Coh80, 2.8]. -/
+[Coh80, Notation 2.8]. -/
 theorem isComplex_monomialGroup_iff [Finite K] (hn : 2 ≤ Fintype.card ι) (hHK : H ≤ K)
     (hKH : ⁅K, K⁆ ≤ H) :
     IsComplex J (linMaps (monomialGroup J e K H : Set (V ≃ₗᵢ[ℂ] V))) ↔

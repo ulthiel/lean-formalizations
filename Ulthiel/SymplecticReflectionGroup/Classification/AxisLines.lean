@@ -313,7 +313,7 @@ theorem false_of_fiveSystem (hS : sSup L = ⊤) (hK : IsKSystem 5 L) (hind : ¬ 
 let the lines `ℂ y` form an indecomposable system. Then this system is `A₅` (given by a simplex
 family of `6` vectors), `D₅` or `B₅` (given by an orthonormal basis).
 
-By [LT, Theorems 7.31, 7.39, 7.40, 8.19], read through `threeSystem_real`, `fourSystem_bTwo` and
+By [LT, Theorems 7.31, 7.42, 8.17], read through `threeSystem_real`, `fourSystem_bTwo` and
 `fiveSystem_noD3`: the systems containing `D_3^{(k)}`, `k = 3, 4, 5`, are not real, and the other
 models have rank different from `5`. -/
 theorem axLines_classification (hY : IsAxisSystem Y) (hspan : span ℝ Y = ⊤)

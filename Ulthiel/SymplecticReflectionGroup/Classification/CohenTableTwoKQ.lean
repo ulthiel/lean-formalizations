@@ -12,8 +12,8 @@ public import Ulthiel.SymplecticReflectionGroup.Classification.MonomialUniquenes
 /-!
 # The row `Q` of Cohen's Table II: `K = D₃`
 
-For the system `Q` the group `K_a` of a root `a` [Coh80, 1.7] is Cohen's dicyclic group `D₃` of
-order `12` [Coh80, Table II].
+For the system `Q` the group `K_a` of a root `a` [Coh80, Notation 1.7] is Cohen's dicyclic group
+`D₃` of order `12` [Coh80, Table II].
 
 * Upper bound: `λ e₀` is integral over the order `qOrder` of `Q`; the vector `(1/2, 1/2, y)` of the
   base then gives `λ ∈ qOrder`, and `qOrder` has exactly `12` units.

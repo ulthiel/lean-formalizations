@@ -14,12 +14,12 @@ public import Ulthiel.TensorCategory.BraidingUniversality.Branching
 `Br X P n h` says that `h` is a linear combination of braids on `P ⊗ X^{⊗ (n + 2)}`. Let `X` be self-dual
 and suppose that every simple object is a retract of the tensor powers `X^{⊗ (n + 3)}`. If the braids on four
 strands span the endomorphism algebra of `X^{⊗ 4}`, then the analogous statement holds for all higher tensor
-powers (`forall_br_of_forall_br_two`). This is [Thi, Lemma 2.1]; the step from `n` to `n + 1` is the rigidity
+powers (`forall_br_of_forall_br_two`). This is [Thi26, Lemma 2.1]; the step from `n` to `n + 1` is the rigidity
 argument of `Ulthiel.TensorCategory.BraidingUniversality.Rigidity`.
 
 ## Reference
 
-* [Thi] U. Thiel, *Braiding universality in the Haagerup center*, preprint, 2026.
+* [Thi26] U. Thiel, *Braiding universality in the Haagerup center*, preprint, 2026.
 -/
 
 @[expose] public noncomputable section
@@ -237,7 +237,7 @@ theorem Br.of_last_four : ∀ (n : ℕ) {h : rp X (rp X (𝟙_ C) n) 4 ⟶ rp X 
   | add _ _ hf hg => exact Br.add hf hg
   | smul c _ hf => exact Br.smul c hf
 
-/-- **[Thi, Lemma 2.1].** If the braids on four strands span `End(X^{⊗ 4})`, then the braids on `n` strands span
+/-- **[Thi26, Lemma 2.1].** If the braids on four strands span `End(X^{⊗ 4})`, then the braids on `n` strands span
 `End(X^{⊗ n})` for all `n ≥ 4`. -/
 theorem forall_br_of_forall_br_two [TensorCategory.IsSemisimple C] [ExactPairing X X]
     (hocc : ∀ n, ∀ S : C, Simple S → Nonempty (Retract S (rp X (𝟙_ C) (n + 3))))

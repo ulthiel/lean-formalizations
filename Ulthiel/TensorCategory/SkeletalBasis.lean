@@ -17,13 +17,13 @@ A *fusion basis* of a linear monoidal category consists of objects `X_i` with `E
 `Hom(X_i, X_j) = 0` for `i ≠ j`, and of morphisms `s_μ : X_c → X_a ⊗ X_b`,
 `p_μ : X_a ⊗ X_b → X_c` with `s_μ ≫ p_ν = δ_{μν}` and `∑ p_μ ≫ s_μ = 𝟙` [TY, Section 2]. The
 F-matrices of the basis are the coefficients of the associativity constraint on the trees built from
-the `s_μ` [B, Eq. (2.6)]. They satisfy the pentagon equation and are invertible. With them,
+the `s_μ` [Bon07, Eq. (2.6)]. They satisfy the pentagon equation and are invertible. With them,
 `Ulthiel.TensorCategory.SkeletalEquivalence` shows that skeletal data computed by
 TensorCategories.jl describe a given category. The proofs are our own.
 
 ## References
 
-* [B] P. Bonderson, *Non-Abelian anyons and interferometry*, PhD thesis, Caltech, 2007.
+* [Bon07] P. Bonderson, *Non-Abelian anyons and interferometry*, PhD thesis, Caltech, 2007.
 * [TY] D. Tambara, S. Yamagami, *Tensor categories with fusion rules of self-duality for finite
   abelian groups*, J. Algebra 209 (1998), 692–707.
 -/
@@ -255,7 +255,7 @@ theorem Rtree_Rproj (a b c d : ι) (y y' : RightPath N a b c d) :
 /-! ### The skeletal data -/
 
 /-- The F-matrix entry for a left path `x` and a right path `y`: the scalar of
-`Ltree x ≫ α ≫ Rproj y` [B, Eq. (2.6)]. -/
+`Ltree x ≫ α ≫ Rproj y` [Bon07, Eq. (2.6)]. -/
 def Fmat (a b c d : ι) : Matrix (LeftPath N a b c d) (RightPath N a b c d) K :=
   fun x y => B.scal (B.Ltree a b c d x ≫ (α_ (X a) (X b) (X c)).hom ≫ B.Rproj a b c d y)
 
@@ -734,7 +734,7 @@ def luIso (b : ι) : X b ≅ X o ⊗ X b := (λ_ (X b)).symm ≪≫ whiskerRight
 def ruIso (a : ι) : X a ≅ X a ⊗ X o := (ρ_ (X a)).symm ≪≫ whiskerLeftIso (X a) ε.symm
 
 /-- A fusion basis is normalized at the unit if the inclusions `X_b → X_1 ⊗ X_b` and
-`X_a → X_a ⊗ X_1` are the unit constraints [B, pp. 13, 15]. -/
+`X_a → X_a ⊗ X_1` are the unit constraints [Bon07, pp. 13, 15]. -/
 structure IsNormalized : Prop where
   s_left : ∀ b (μ : Fin (N o b b)), B.s o b b μ = (luIso ε b).hom
   s_right : ∀ a (μ : Fin (N a o a)), B.s a o a μ = (ruIso ε a).hom
@@ -1055,7 +1055,7 @@ def skeletalData : SkeletalData K (SimpleClass C) :=
 
 /-- The skeletal data of a split semisimple category with simple unit and finitely many simple
 objects satisfy the pentagon equation, have invertible F-matrices and are normalized at the unit
-[TY, Section 2], [B, Eqs. (2.6), (2.9)]. -/
+[TY, Section 2], [Bon07, Eqs. (2.6), (2.9)]. -/
 theorem skeletalData_spec :
     (skeletalData K C).Pentagon ∧ (skeletalData K C).FInvertible ∧
       (skeletalData K C).UnitNormalized :=

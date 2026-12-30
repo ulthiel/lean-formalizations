@@ -19,9 +19,9 @@ Let `C` be an abelian `ℂ`-linear rigid fusion category with a dagger structure
 monoidal structure is unitary (`UnitaryMonoidal`). The duals are not required to be compatible with
 the dagger. A half-braiding `γ` on an object `X` of `C` is unitary if every component
 `γ_U : X ⊗ U ≅ U ⊗ X` is unitary. The unitary center `Z₁*(C)` is the full subcategory of the center
-`Z(C)` on the objects with unitary half-braiding [Müger 2003, Definition 6.1]. The dagger of `C`
-restricts to it [Müger 2003, Lemma 6.2], and the inclusion `Z₁*(C) ⥤ Z(C)` is an equivalence
-[Müger 2003, Theorem 6.4].
+`Z(C)` on the objects with unitary half-braiding [Mü03, Definition 6.1]. The dagger of `C`
+restricts to it [Mü03, Lemma 6.2], and the inclusion `Z₁*(C) ⥤ Z(C)` is an equivalence
+[Mü03, Theorem 6.4].
 
 * `unitaryCenter C` is the property of objects of `Center C` with unitary half-braiding, and
   `UnitaryCenter C` is its full subcategory. It is closed under the tensor product and contains
@@ -48,7 +48,7 @@ restricts to it [Müger 2003, Lemma 6.2], and the inclusion `Z₁*(C) ⥤ Z(C)` 
 
 ## Reference
 
-* [Müger 2003] M. Müger, *From subfactors to categories and topology II: The quantum double of
+* [Mü03] M. Müger, *From subfactors to categories and topology II: The quantum double of
   tensor categories and subfactors*, J. Pure Appl. Algebra 180 (2003), 159–219.
 -/
 
@@ -80,7 +80,7 @@ theorem UnitaryMonoidal.dag_leftUnitor_inv (P : C) : dag (λ_ P).inv = (λ_ P).h
 theorem UnitaryMonoidal.dag_rightUnitor_inv (P : C) : dag (ρ_ P).inv = (ρ_ P).hom :=
   dag_iso_inv _ (dag_rightUnitor P)
 
-/-- A half-braiding is unitary if all its components are unitary [Müger 2003, Definition 6.1]. -/
+/-- A half-braiding is unitary if all its components are unitary [Mü03, Definition 6.1]. -/
 def IsUnitaryHalfBraiding {X : C} (γ : HalfBraiding X) : Prop :=
   ∀ U : C, dag (γ.β U).hom = (γ.β U).inv
 
@@ -530,7 +530,7 @@ theorem isUnitary_transportHalfBraiding {X : C} (γ : HalfBraiding X) (g : X ≅
 
 /-- Every object of the center of a unitary fusion category is isomorphic to an object with the
 same underlying object and a unitary half-braiding. This is the essential surjectivity in
-[Müger 2003, Theorem 6.4]. -/
+[Mü03, Theorem 6.4]. -/
 theorem exists_iso_isUnitaryHalfBraiding (Z : CategoryTheory.Center C) :
     ∃ γ : HalfBraiding Z.1, IsUnitaryHalfBraiding γ ∧ Nonempty (Z ≅ ⟨Z.1, γ⟩) := by
   have : IsSemisimple C := (IsFusion.toIsWeakFusion (k := ℂ) (C := C)).toIsSemisimple
@@ -561,7 +561,7 @@ theorem dag_tensor_halfBraiding {X Y U : C} (a : X ⊗ U ≅ U ⊗ X) (b : Y ⊗
   simp only [Dagger.dag_comp, dag_associator, dag_associator_inv, dag_whiskerLeft,
     dag_whiskerRight, ha, hb, Category.assoc]
 
-/-- The objects of the center with unitary half-braiding [Müger 2003, Definition 6.1]. -/
+/-- The objects of the center with unitary half-braiding [Mü03, Definition 6.1]. -/
 def unitaryCenter : ObjectProperty (CategoryTheory.Center C) := fun Z => IsUnitaryHalfBraiding Z.2
 
 instance : ObjectProperty.IsMonoidal (unitaryCenter C) where
@@ -575,13 +575,13 @@ instance : ObjectProperty.IsMonoidal (unitaryCenter C) where
     exact dag_tensor_halfBraiding C _ _ (hZ U) (hW U)
 
 /-- The unitary center `Z₁*(C)`, the full braided monoidal subcategory of the center on the objects
-with unitary half-braiding [Müger 2003, Definition 6.1]. -/
+with unitary half-braiding [Mü03, Definition 6.1]. -/
 abbrev UnitaryCenter : Type _ := ObjectProperty.FullSubcategory (unitaryCenter C)
 
 variable {C}
 
 /-- The dagger of a morphism of central objects with unitary half-braidings is a morphism of
-central objects [Müger 2003, Lemma 6.2]. -/
+central objects [Mü03, Lemma 6.2]. -/
 theorem dag_comm {Z W : CategoryTheory.Center C} (hZ : IsUnitaryHalfBraiding Z.2)
     (hW : IsUnitaryHalfBraiding W.2) (f : Z ⟶ W) (U : C) :
     dag f.f ▷ U ≫ (Z.2.β U).hom = (W.2.β U).hom ≫ U ◁ dag f.f := by
@@ -592,7 +592,7 @@ theorem dag_comm {Z W : CategoryTheory.Center C} (hZ : IsUnitaryHalfBraiding Z.2
 
 namespace UnitaryCenter
 
-/-- The dagger of a morphism of the unitary center [Müger 2003, Lemma 6.2]. -/
+/-- The dagger of a morphism of the unitary center [Mü03, Lemma 6.2]. -/
 def dag {Z W : UnitaryCenter C} (f : Z ⟶ W) : W ⟶ Z :=
   ObjectProperty.homMk ⟨Dagger.dag f.hom.f, dag_comm Z.property W.property f.hom⟩
 
@@ -650,7 +650,7 @@ instance essSurj_unitaryCenter_ι : (ObjectProperty.ι (unitaryCenter C)).EssSur
     exact ⟨⟨⟨Z.1, γ⟩, hγ⟩, ⟨e.symm⟩⟩
 
 /-- The inclusion `Z₁*(C) ⥤ Z(C)` of the unitary center into the center of a unitary fusion
-category is an equivalence [Müger 2003, Theorem 6.4]. Mathlib makes the inclusion of a full
+category is an equivalence [Mü03, Theorem 6.4]. Mathlib makes the inclusion of a full
 monoidal subcategory a braided monoidal functor, so it is a braided monoidal equivalence. -/
 instance isEquivalence_unitaryCenter_ι : (ObjectProperty.ι (unitaryCenter C)).IsEquivalence where
 
@@ -700,7 +700,7 @@ theorem UnitaryCenter.pos {T P : UnitaryCenter C} [Simple T] (f : T ⟶ P) (hf :
   congr 1
   rw [Complex.ofReal_div, ← hcd, mul_div_cancel_right₀ _ he0]
 
-/-- The dagger structure of the unitary center [Müger 2003, Lemma 6.2]. -/
+/-- The dagger structure of the unitary center [Mü03, Lemma 6.2]. -/
 instance dagger_unitaryCenter : Dagger (UnitaryCenter C) where
   dag := UnitaryCenter.dag
   dag_dag := UnitaryCenter.dag_dag

@@ -11,8 +11,8 @@ public import Ulthiel.ComplexReflectionGroup.Classification.ThreeSystems
 /-!
 # The indecomposable `3`-systems without `D_3^{(3)}`
 
-The classification of the indecomposable `3`-systems that contain no `D_3^{(3)}`
-[LT, Theorems 7.28, 7.29, 7.31]. The systems without `D_4^{(2)}` are the systems `A_n`; we
+The classification of the indecomposable `3`-systems that contain no `D_3^{(3)}`, part of
+[LT, Theorem 7.31]. The systems without `D_4^{(2)}` are the systems `A_n`; we
 describe `A_n` by a *simplex family* `b 0, …, b n` with `(b i, b j) = δ_ij - 1/(n+1)`, so that no
 room outside the span of the system is needed.
 
@@ -20,7 +20,7 @@ The file also proves the complete list of the indecomposable finite `3`-systems
 (`threeSystem_classification`), which enters the classification of Shephard and Todd in
 `FirstList`. As in `ThreeSystems`, the systems are built from a maximal subsystem, here
 `D_m^{(2)}` or `A_n`, instead of a chain of extensions from a star as in [LT]; the extension steps
-follow [LT, Theorems 7.21, 7.28, 7.29].
+follow the proofs of [LT, Theorems 7.21, 7.28 and 7.29].
 
 ## Reference
 
@@ -553,8 +553,8 @@ theorem aExtension_core (hb : IsSimplex b) (hL : IsKSystem 3 L) (hAL : dLines b 
       (by simp [Fin.ext_iff]) (by simp [Fin.ext_iff]) (by simp [Fin.ext_iff])
       fun S hS => hall S (by rw [hS, h])
 
-/-- [LT, Theorem 7.28] Let `L` be a `3`-system containing `A_n` and a root `x` with `⟨x⟩ ∉ A_n`,
-not orthogonal to `A_n`. Then `L` contains `A_{n+1}`, `D_4^{(2)}` or `D_3^{(3)}`. -/
+/-- [LT, proof of Theorem 7.28] Let `L` be a `3`-system containing `A_n` and a root `x` with
+`⟨x⟩ ∉ A_n`, not orthogonal to `A_n`. Then `L` contains `A_{n+1}`, `D_4^{(2)}` or `D_3^{(3)}`. -/
 theorem aLines_extension (hb : IsSimplex b) (hL : IsKSystem 3 L) (hAL : dLines b 1 ⊆ L)
     {x : V} (hx2 : inner ℂ x x = (2 : ℂ)) (hxL : ℂ ∙ x ∈ L) (hxA : ℂ ∙ x ∉ dLines b 1)
     {p q : Fin (n + 1)} (hpq : inner ℂ (b p) x ≠ inner ℂ (b q) x) :
@@ -692,8 +692,8 @@ theorem hasALines_two {L : Set (Submodule ℂ V)} (hL : IsKSystem 3 L) : HasALin
       | (show ℂ ∙ (b 2 - b 0) ∈ L
          rw [show b 2 - b 0 = -(a + c) by simp only [hbdef]; simp; module]; exact hneg _ hacL)
 
-/-- [LT, Theorems 7.28, 7.31] An indecomposable `3`-system without `D_3^{(3)}` and without
-`D_4^{(2)}` is `A_n` for some `n ≥ 2`. -/
+/-- [LT, proof of Theorem 7.28] An indecomposable `3`-system without `D_3^{(3)}` and without
+`D_4^{(2)}` is `A_n` for some `n ≥ 2`; part of [LT, Theorem 7.31]. -/
 theorem threeSystem_A {L : Set (Submodule ℂ V)} (hL : IsKSystem 3 L) (hind : ¬ IsDecomposable L)
     (h3 : ¬ HasDLines 3 L 3) (h4 : ¬ HasDLines 2 L 4) :
     ∃ n, 2 ≤ n ∧ ∃ b : Fin (n + 1) → V, IsSimplex b ∧ L = dLines b 1 := by
@@ -1408,8 +1408,9 @@ theorem exists_root_not_isOrtho_dPlus {n : ℕ} (hn : 0 < n) {f : Fin n → V} (
     rw [inner_sub_right, inner_smul_right, hx, hfh, zero_sub, neg_ne_zero]
     exact mul_ne_zero hhx (by norm_num)
 
-/-- [LT, Theorems 7.28, 7.29] If `m = 5, 6, 8` is maximal with `D_m^{(2)} ⊆ L`, `L` has no
-`D_3^{(3)}`, and the lines of `D_m + ℤ(½ ∑ f i + w)` lie in `L`, then `L` is this line system. -/
+/-- [LT, proofs of Theorems 7.28 and 7.29] If `m = 5, 6, 8` is maximal with `D_m^{(2)} ⊆ L`,
+`L` has no `D_3^{(3)}`, and the lines of `D_m + ℤ(½ ∑ f i + w)` lie in `L`, then `L` is this line
+system. -/
 theorem eq_latticeLines_dPlusLattice_of_max {n : ℕ} (hn : n = 5 ∨ n = 6 ∨ n = 8)
     {f : Fin n → V} (hf : Orthonormal ℂ f) {w : V} (hfw : ∀ i, inner ℂ (f i) w = 0)
     (hw : inner ℂ w w = ((8 - Fintype.card (Fin n) : ℝ) / 4 : ℝ)) {L : Set (Submodule ℂ V)}
@@ -1624,8 +1625,8 @@ theorem hasDLines_three_of_dThetaLattice {n : ℕ} (hn : 3 ≤ n) {f : Fin n →
     · simp [add_smul, Finset.sum_add_distrib, Pi.single_apply, ite_smul, sub_eq_add_neg]
   exact hasDLines_three_of_dTheta hf₃ hw₃f hw₃w hj hl hjl (isStarClosed_latticeLines hΛ) hD hhN
 
-/-- [LT, Theorems 7.21, 7.28, 7.29] The indecomposable `3`-systems without `D_3^{(3)}`, for a
-maximal `D_m^{(2)}`, `m ≥ 4`. -/
+/-- [LT, Theorem 7.21 and proofs of Theorems 7.28 and 7.29] The indecomposable `3`-systems
+without `D_3^{(3)}`, for a maximal `D_m^{(2)}`, `m ≥ 4`; part of [LT, Theorem 7.31]. -/
 theorem threeSystem_D_of_max {m : ℕ} (hm4 : 4 ≤ m) {g : Fin m → V} (hg : Orthonormal ℂ g)
     {L : Set (Submodule ℂ V)} (hL : IsKSystem 3 L) (hind : ¬ IsDecomposable L) (hfin : L.Finite)
     (h3 : ¬ HasDLines 3 L 3) (hDL : dLines g 2 ⊆ L) (hmax : ∀ k, m < k → ¬ HasDLines 2 L k) :
@@ -1677,9 +1678,9 @@ theorem threeSystem_D_of_max {m : ℕ} (hm4 : 4 ≤ m) {g : Fin m → V} (hg : O
   · exfalso
     exact h3 ((hasDLines_three_of_dThetaLattice (by omega) hg hε hw hww).mono (hM₁lat ▸ hM₁L))
 
-/-- [LT, Theorems 7.28, 7.29, 7.31] An indecomposable finite `3`-system without `D_3^{(3)}` is
-`A_n` (`n ≥ 2`), `D_m^{(2)}` (`m ≥ 4`), or the line system of `D_n + ℤ(½ ∑ f i + w)` for
-`n = 5, 6, 8` (`E_6`, `E_7`, `E_8`). -/
+/-- [LT, proofs of Theorems 7.28 and 7.29] An indecomposable finite `3`-system without
+`D_3^{(3)}` is `A_n` (`n ≥ 2`), `D_m^{(2)}` (`m ≥ 4`), or the line system of
+`D_n + ℤ(½ ∑ f i + w)` for `n = 5, 6, 8` (`E_6`, `E_7`, `E_8`); part of [LT, Theorem 7.31]. -/
 theorem threeSystem_real {L : Set (Submodule ℂ V)} (hL : IsKSystem 3 L)
     (hind : ¬ IsDecomposable L) (hfin : L.Finite) (h3 : ¬ HasDLines 3 L 3) :
     (∃ n, 2 ≤ n ∧ ∃ b : Fin (n + 1) → V, IsSimplex b ∧ L = dLines b 1) ∨

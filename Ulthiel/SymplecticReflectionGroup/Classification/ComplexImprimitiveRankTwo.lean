@@ -24,7 +24,7 @@ part of [Coh80, Lemma 3.3]:
 In Cohen's notation, where `G` is the complexification `E(H)` and `H` is the group of
 restrictions to `W` of the elements of `G` stabilizing `W`, the second statement is the condition
 `det(h) 1 ∈ H` for `h ∈ H`. In Waldron's notation it is the identity `g^s = det(g)⁻¹ g`
-[Wal26b, (2.9)].
+[Wal26b, Equation (2.9)].
 
 Both statements serve the description of the groups `E(H)` in `ComplexImprimitiveGroups`.
 
@@ -268,9 +268,9 @@ theorem apply_eq_det_smul_of (hdim : finrank ℂ W = 2) {s : V ≃ₗᵢ[ℂ] V}
   have : g⁻¹ (s (g x)) = d • s x := sub_eq_zero.mp hu
   rw [this, map_smul, hss]
 
-/-- **The determinant condition** ([Coh80, proof of Lemma 3.3]; [Wal26b, (2.9)]). Let `s ∈ G` be
-a symplectic reflection with `s W = J W`, and let `g ∈ G` map `W` into itself, with restriction
-`h` to `W`. Then `s g⁻¹ s g` acts on `W` as the scalar `det h`.
+/-- **The determinant condition** ([Coh80, proof of Lemma 3.3]; [Wal26b, Equation (2.9)]). Let
+`s ∈ G` be a symplectic reflection with `s W = J W`, and let `g ∈ G` map `W` into itself, with
+restriction `h` to `W`. Then `s g⁻¹ s g` acts on `W` as the scalar `det h`.
 
 The form `β(x, y) = ⟪J (s x), y⟫` on `W` is bilinear and alternating, so
 `β(h x, h y) = det h · β(x, y)`. Since `G` preserves the symplectic form, this says that

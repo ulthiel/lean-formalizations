@@ -17,11 +17,11 @@ We consider families of matrices with the bilinear form given by the sum of the 
 subspace which is stable under the adjoint has a complement with respect to this form. It follows that a
 subalgebra with unit which is stable under the adjoint consists of all families of matrices if only the
 scalars commute with it (`eq_top_of_intertwines`). This standard density argument is used in the proof of
-[Thi, Theorem 1.2] to show that the braids span the endomorphism algebras.
+[Thi26, Theorem 1.2] to show that the braids span the endomorphism algebras.
 
 ## Reference
 
-* [Thi] U. Thiel, *Braiding universality in the Haagerup center*, preprint, 2026.
+* [Thi26] U. Thiel, *Braiding universality in the Haagerup center*, preprint, 2026.
 -/
 
 @[expose] public noncomputable section

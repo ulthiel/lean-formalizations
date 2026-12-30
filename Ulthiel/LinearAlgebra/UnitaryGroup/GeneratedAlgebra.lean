@@ -15,12 +15,12 @@ Let `G` be a closed group of families of unitary block matrices which spans the 
 and whose Lie algebra contains the block diagonal matrices of trace zero for a set of blocks. If every
 family has such a block for which the generators have a nonzero diagonal block, then the commutators of
 elements of the complexified Lie algebra generate all families of matrices (`derivedAlgebra_eq_top`). This
-is [Thi, Lemma 2.2] for four strands; the case of more strands is
+is [Thi26, Lemma 2.2] for four strands; the case of more strands is
 `TensorCategory.BraidingUniversality.BraidTower.derivedAlgebra_eq_top`.
 
 ## Reference
 
-* [Thi] U. Thiel, *Braiding universality in the Haagerup center*, preprint, 2026.
+* [Thi26] U. Thiel, *Braiding universality in the Haagerup center*, preprint, 2026.
 -/
 
 @[expose] public noncomputable section
@@ -195,7 +195,7 @@ theorem Intertwines.smul_one {𝓔 : Set (Fam (Blocks adj k))} {T : ι} (c : ℂ
   simp
 
 open scoped ComplexOrder in
-/-- **The generated algebra.** This gives [Thi, Lemma 2.2] for four strands. -/
+/-- **The generated algebra.** This gives [Thi26, Lemma 2.2] for four strands. -/
 theorem derivedAlgebra_eq_top (G : ClosedUnitaryGroup (Fam (Blocks adj k)))
     (gens : Set (Fam (Blocks adj k))) (hgens : gens ⊆ G.carrier)
     (hgen : G.carrier ⊆ closure (Submonoid.closure (gens ∪ star gens) : Set (Fam (Blocks adj k))))

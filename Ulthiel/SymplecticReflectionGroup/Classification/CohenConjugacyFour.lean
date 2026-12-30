@@ -540,7 +540,7 @@ omit [FiniteDimensional ℂ V] in
 theorem neg_mem_o3Model : LinearIsometryEquiv.neg ℂ ∈ o3Model h hV hv :=
   ⟨fun x => by simp, by rw [rho_qmat_neg, h.rho_refl hV]; exact id_mem_a5Group hv⟩
 
-/-- **The order of `O₃` is `1440`** ([Coh80, Table II]). -/
+/-- **The order of `O₃` is `1440`** ([Coh80, Table III]). -/
 theorem card_o3Model : Nat.card (o3Model h hV hv) = 1440 := by
   have hrange : (piHom hv h hV).range = ⊤ := by
     refine eq_top_iff.mpr fun π _ => ?_

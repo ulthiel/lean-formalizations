@@ -14,7 +14,7 @@ public import Ulthiel.ComplexReflectionGroup.Classification.LineSystem
 We determine the `2`- and `3`-systems of dimension at most three [LT, Theorem 7.18]: a single
 line; two orthogonal lines or a star; three orthogonal lines, a line orthogonal to a star,
 `D_3^{(2)}` or `D_3^{(3)}`. The second part concerns the Goethals–Seidel decomposition
-[LT, (7.14)]: the roots of [LT, Lemma 7.19 (i)–(iii)] (`goethalsSeidel_roots`).
+[LT, Equation (7.14)]: the roots of [LT, Lemma 7.19 (i)–(iii)] (`goethalsSeidel_roots`).
 
 [LT] use these results to classify the `3`-systems (proofs of Theorems 7.21, 7.22 and 7.31). The
 classification in `ThreeSystems` and `RealThreeSystems` starts instead from a maximal subsystem
@@ -635,9 +635,9 @@ section GoethalsSeidel
 /-! ### The Goethals–Seidel decomposition
 
 Let `a`, `b` be roots with `(a, a) = (b, b) = 2` and `(a, b) = -1`, and `c = -a - b`. In the
-notation of [LT, (7.14)], `Γ_a` consists of the roots `x` with `(a, x) = 0` and `(b, x) ≠ 0`,
-scaled so that `(b, x) = 1`. (In [LT] the form is linear in the first argument; in Lean it is
-linear in the second, so `(u, v)` of [LT] is `inner ℂ v u`.) -/
+notation of [LT, Equation (7.14)], `Γ_a` consists of the roots `x` with `(a, x) = 0` and
+`(b, x) ≠ 0`, scaled so that `(b, x) = 1`. (In [LT] the form is linear in the first argument; in
+Lean it is linear in the second, so `(u, v)` of [LT] is `inner ℂ v u`.) -/
 
 /-- A root of `μ² - μ + 1` (that is, `-ω` or `-ω²`) satisfies `μ̄ = 1 - μ`. -/
 theorem conj_eq_one_sub_of_sq_sub_add_one {μ : ℂ} (h : μ ^ 2 - μ + 1 = 0) :

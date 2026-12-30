@@ -12,7 +12,7 @@ public import Ulthiel.SymplecticReflectionGroup.Classification.ClassificationHig
 /-!
 # The groups `H_a` of Cohen's Table II
 
-For a root `a`, Cohen's group `H_a = {λ : s_{a,λ} ∈ G}` [Coh80, 1.7] consists of the unit
+For a root `a`, Cohen's group `H_a = {λ : s_{a,λ} ∈ G}` [Coh80, Notation 1.7] consists of the unit
 quaternions `λ` such that the reflection with root `a` and eigenvalue `λ` lies in `G`. In our
 convention (left scalars) these are the `λ` with `g a = λ a` for an element `g ∈ G` fixing the
 quaternionic orthogonal complement of `a` pointwise; so `H_a` is the group `K_a` of the subgroup
@@ -60,9 +60,9 @@ def fixOrth (G : Subgroup (V ≃ₗᵢ[ℂ] V)) (a : V) : Subgroup (V ≃ₗᵢ[
     rw [inv_mul_cancel]; rfl⟩
 
 variable (J) in
-/-- Cohen's group `H_a = {λ : s_{a,λ} ∈ G}` [Coh80, 1.7], in our convention: the units `λ` with
-`g a = λ a` for some `g ∈ G` commuting with `J` and fixing the quaternionic orthogonal complement
-of `a` pointwise. -/
+/-- Cohen's group `H_a = {λ : s_{a,λ} ∈ G}` [Coh80, Notation 1.7], in our convention: the units `λ`
+with `g a = λ a` for some `g ∈ G` commuting with `J` and fixing the quaternionic orthogonal
+complement of `a` pointwise. -/
 noncomputable def reflStab (G : Subgroup (V ≃ₗᵢ[ℂ] V)) (a : V) : Subgroup ℍˣ :=
   unitStab J (fixOrth J G a) a
 
@@ -81,7 +81,7 @@ theorem fixOrth_qsmul (G : Subgroup (V ≃ₗᵢ[ℂ] V)) {m : ℍ} (hm : m ≠ 
   simp only [fixOrth, Subgroup.mem_mk, Submonoid.mem_mk, Subsemigroup.mem_mk, Set.mem_ofPred_eq,
     key]
 
-/-- [Coh80, 1.8 (iii)] in our convention: `H_{λa} = λ H_a λ⁻¹`. -/
+/-- [Coh80, Corollary 1.8 (iii)] in our convention: `H_{λa} = λ H_a λ⁻¹`. -/
 theorem reflStab_qsmul (G : Subgroup (V ≃ₗᵢ[ℂ] V)) (m : ℍˣ) (a : V) :
     reflStab J G (J.qsmul (m : ℍ) a) = (reflStab J G a).map (MulAut.conj m).toMonoidHom := by
   rw [reflStab, fixOrth_qsmul G m.ne_zero, unitStab_qsmul]; rfl
@@ -102,7 +102,7 @@ theorem reflStab_le_map {G : Subgroup (V ≃ₗᵢ[ℂ] V)} {g : V ≃ₗᵢ[ℂ
   · show g (h (g⁻¹ (g a))) = _
     rw [h2, hha, J.map_qsmul g hgJ]
 
-/-- [Coh80, 1.8 (ii)]: `H_{ga} = H_a`. -/
+/-- [Coh80, Corollary 1.8 (ii)]: `H_{ga} = H_a`. -/
 theorem reflStab_map {G : Subgroup (V ≃ₗᵢ[ℂ] V)} {g : V ≃ₗᵢ[ℂ] V} (hg : g ∈ G)
     (hgJ : ∀ x, J (g x) = g (J x)) (a : V) : reflStab J G (g a) = reflStab J G a := by
   refine le_antisymm ?_ (reflStab_le_map hg hgJ a)

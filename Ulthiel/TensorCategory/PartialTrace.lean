@@ -13,8 +13,8 @@ public import Ulthiel.TensorCategory.Pivotal
 
 Let `C` be a rigid monoidal category with a pivotal structure. We define the pivotal evaluation
 `A ⊗ A* ⟶ 𝟙` and coevaluation `𝟙 ⟶ A* ⊗ A`, and the right partial trace `ptr g : X ⟶ Y` of a
-morphism `g : X ⊗ A ⟶ Y ⊗ A`. Partial traces are natural, cyclic, and the trace of a morphism of
-`X ⊗ A` is the trace of its partial trace [EGNO, Section 4.7].
+morphism `g : X ⊗ A ⟶ Y ⊗ A`. Partial traces are natural, cyclic, and the trace `Tr^L(a f)`
+[EGNO, Definition 4.7.1] of an endomorphism `f` of `X ⊗ A` is the trace of its partial trace.
 
 Partial traces enter the averaging operator of `Ulthiel.TensorCategory.CenterSemisimple` and the
 study of the radical of the trace pairing in `Ulthiel.TensorCategory.Modular`. The proofs are our

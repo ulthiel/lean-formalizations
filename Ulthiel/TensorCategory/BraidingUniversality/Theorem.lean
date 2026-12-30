@@ -17,19 +17,19 @@ public import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
 /-!
 # Braiding universality
 
-Let `X` be a self-dual simple object of a unitary braided fusion category. [Thi, Theorem 1.2] is a criterion,
+Let `X` be a self-dual simple object of a unitary braided fusion category. [Thi26, Theorem 1.2] is a criterion,
 in terms of the braid groups on three and four strands, for the closures `G_{X,n}` of the images of the braid
 groups to contain the special unitary groups `SU(V(T, n))` of the spaces `V(T, n) = Hom(T, X^{⊗ n})`
 independently, for all `n ≥ 4`. The theorem has two forms: `sUnitary_subset_braidClosure` states that `G_{X,n}`
 contains `∏_T SU(V(T, n))`, and `connectedComponentIn_braidClosure_eq` that the identity component of `G_{X,n}` is
 equal to it. The conditions of the theorem are `StartCondition`, `Connected` and `FourStrands`.
 
-[Thi, Lemma 2.5] (`mem_braidClosureThree_of_startHypotheses`) is a criterion for condition (1) of the theorem
+[Thi26, Lemma 2.5] (`mem_braidClosureThree_of_startHypotheses`) is a criterion for condition (1) of the theorem
 in terms of the representations of the braid group on three strands (`StartHypotheses`).
 
 ## Reference
 
-* [Thi] U. Thiel, *Braiding universality in the Haagerup center*, preprint, 2026.
+* [Thi26] U. Thiel, *Braiding universality in the Haagerup center*, preprint, 2026.
 -/
 
 @[expose] public noncomputable section
@@ -105,7 +105,7 @@ variable [MonoidalCategory C] [MonoidalPreadditive C] [MonoidalLinear ℂ C]
 
 /-! ### The assumptions -/
 
-/-- The hypotheses of [Thi, Lemma 2.5] for a simple object `S`, with `V = Hom(S, X^{⊗ 3})`: the image of the braid group
+/-- The hypotheses of [Thi26, Lemma 2.5] for a simple object `S`, with `V = Hom(S, X^{⊗ 3})`: the image of the braid group
 in `PU(V)` is infinite, the representation `𝔰𝔩(V)` is irreducible, and there is no nonzero morphism from `𝔰𝔩(V)`
 to `End(Hom(T, X^{⊗ 3}))` for the simple objects `T` which are not isomorphic to `S`. -/
 structure StartHypotheses (X S : C) : Prop where
@@ -118,7 +118,7 @@ structure StartHypotheses (X S : C) : Prop where
     (∀ h, IsBraid X 1 h → ∀ Z, LinearMap.trace ℂ _ Z = 0 → φ (conjEnd S h Z) = conjEnd T h (φ Z)) →
     ∀ Z, LinearMap.trace ℂ _ Z = 0 → φ Z = 0
 
-/-- Condition (3) (Separation) of [Thi, Theorem 1.2]: the spaces `V(T, 4) = Hom(T, X^{⊗ 4})` are irreducible and pairwise
+/-- Condition (3) (Separation) of [Thi26, Theorem 1.2]: the spaces `V(T, 4) = Hom(T, X^{⊗ 4})` are irreducible and pairwise
 non-isomorphic as representations of the braid group on four strands. -/
 structure FourStrands (X : C) : Prop where
   irreducible : ∀ T : C, Simple T → ∀ U : Submodule ℂ (T ⟶ rp X (𝟙_ C) 4),
@@ -126,7 +126,7 @@ structure FourStrands (X : C) : Prop where
   nonisomorphic : ∀ T R : C, Simple T → Simple R → IsEmpty (T ≅ R) →
     ∀ e : (R ⟶ rp X (𝟙_ C) 4) ≃ₗ[ℂ] (T ⟶ rp X (𝟙_ C) 4), ¬∀ h, IsBraid X 2 h → ∀ f, e (f ≫ h) = e f ≫ h
 
-/-- Condition (2) (Connection) of [Thi, Theorem 1.2] for `S` and `T`: there is a morphism `g : T → S ⊗ X` such that, for the
+/-- Condition (2) (Connection) of [Thi26, Theorem 1.2] for `S` and `T`: there is a morphism `g : T → S ⊗ X` such that, for the
 map `V(S, 3) → V(T, 4)`, `f ↦ g ≫ (f ▷ X)`, the image of `V(S, 3)` under `σ_3` is not orthogonal to `V(S, 3)`. In
 particular, `g ≠ 0`, so `T` occurs in `S ⊗ X`. -/
 def Connected (X S T : C) : Prop :=
@@ -138,7 +138,7 @@ variable (X) in
 def braidClosureThree : Set (rp X (𝟙_ C) 3 ⟶ rp X (𝟙_ C) 3) :=
   closure {h | IsBraid X 1 h}
 
-/-- Condition (1) (Start) of [Thi, Theorem 1.2] for a simple object `S`: the space `V(S, 3) = Hom(S, X^{⊗ 3})` is of
+/-- Condition (1) (Start) of [Thi26, Theorem 1.2] for a simple object `S`: the space `V(S, 3) = Hom(S, X^{⊗ 3})` is of
 dimension at least three, and `G_{X,3}` contains `SU(V(S, 3))`, acting trivially on `V(T, 3)` for all simple
 objects `T` which are not isomorphic to `S`. -/
 structure StartCondition (X S : C) : Prop where
@@ -407,13 +407,14 @@ theorem single_mem_threeGroup (B : ONB 𝒮 (rp X (𝟙_ C) 3) k) {S : ι} (hS :
     exact (LinearEquiv.map_eq_zero_iff _).mp h
 
 variable [TensorCategory.IsSemisimple C] in
-/-- **[Thi, Lemma 2.5].** Let `S` be one of the representatives of the simple objects. Suppose that the image of the braid
+/-- **[Thi26, Lemma 2.5].** Let `S` be one of the representatives of the simple objects. Suppose that the image of the braid
 group on three strands in `PU(V(S, 3))` is infinite, that the representation `𝔰𝔩(V(S, 3))` is irreducible, and
 that it does not occur in `End(V(T, 3))` for any `T ≠ S`. Then `G_{X,3}` contains `SU(V(S, 3))`, acting trivially
 on `V(T, 3)` for all simple objects `T` which are not isomorphic to `S`.
 
-[Thi] proves the first claim of the lemma, `𝔰𝔩(V(S, 3)) ⊆ 𝔩_3`, with the decomposition of `A_3` into
-irreducible representations of the braid group; here it is proved with matrix units (`single_mem_of_irreducible`). -/
+[Thi26] proves the first claim of the lemma, `𝔰𝔩(V(S, 3)) ⊆ 𝔩_3`, with the decomposition of `A_3`
+into irreducible representations of the braid group; here it is proved with matrix units
+(`single_mem_of_irreducible`). -/
 theorem mem_braidClosureThree_of_startHypotheses (hfin : ∀ X Y : C, FiniteDimensional ℂ (X ⟶ Y)) {S : ι}
     (hS : StartHypotheses X (𝒮.S S)) (u : rp X (𝟙_ C) 3 ⟶ rp X (𝟙_ C) 3) (h1 : u ≫ dag u = 𝟙 _)
     (h2 : dag u ≫ u = 𝟙 _) (hdet : LinearMap.det (Linear.rightComp ℂ (𝒮.S S) u) = 1)
@@ -463,7 +464,7 @@ theorem mem_braidClosureThree_of_startHypotheses (hfin : ∀ X Y : C, FiniteDime
   exact hexp
 
 variable [TensorCategory.IsSemisimple C] in
-/-- The hypotheses of [Thi, Lemma 2.5], together with `dim V(S, 3) ≥ 3`, give condition (1) of [Thi, Theorem 1.2] for `S`. -/
+/-- The hypotheses of [Thi26, Lemma 2.5], together with `dim V(S, 3) ≥ 3`, give condition (1) of [Thi26, Theorem 1.2] for `S`. -/
 theorem startCondition_of_startHypotheses (hfin : ∀ X Y : C, FiniteDimensional ℂ (X ⟶ Y)) {S : ι}
     (hdim : 3 ≤ Module.finrank ℂ (𝒮.S S ⟶ rp X (𝟙_ C) 3)) (hS : StartHypotheses X (𝒮.S S)) :
     StartCondition X (𝒮.S S) :=
@@ -774,7 +775,7 @@ theorem exists_tower [IsFusion ℂ C] (X : C) [Simple X] (hself : Nonempty (X �
   · exact (tower g (extend g B)).SUFam_subset hcard hadj
       (tower_span hfin g (extend g B) hocc' hcard hbase) hbase
 
-/-- Under the hypotheses of [Thi, Theorem 1.2], for all `n ≥ 4`, the closure `G_{X,n}` of the image of the braid group on
+/-- Under the hypotheses of [Thi26, Theorem 1.2], for all `n ≥ 4`, the closure `G_{X,n}` of the image of the braid group on
 `n` strands contains all unitary endomorphisms of `X^{⊗ n}` which act with determinant one on the spaces
 `V(T, n) = Hom(T, X^{⊗ n})`. -/
 theorem sUnitary_subset_braidClosure [IsFusion ℂ C] (X : C) [Simple X] (hself : Nonempty (X ≅ Xᘁ))
@@ -837,7 +838,7 @@ theorem det_rightComp_endPow (T : C) {P : C} (u : P ⟶ P) (N : ℕ) :
       rw [Category.assoc]
     rw [this, LinearMap.det_comp, ih, pow_succ, mul_comm]
 
-/-- **[Thi, Theorem 1.2].** Let `X` be a self-dual simple object of a unitary braided fusion category. Suppose that every simple
+/-- **[Thi26, Theorem 1.2].** Let `X` be a self-dual simple object of a unitary braided fusion category. Suppose that every simple
 object occurs in `X^{⊗ 3}`, and that every simple object occurs at most once in `S ⊗ X` for every simple object `S`.
 Suppose moreover that there is a set `𝒥` of simple objects such that:
 1. (Start) every `S ∈ 𝒥` satisfies `StartCondition X S`;

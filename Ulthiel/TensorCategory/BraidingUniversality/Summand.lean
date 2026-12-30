@@ -21,17 +21,17 @@ complement `summandCompl X S T`, spanned by the same morphisms for the simple ob
 (`isCompl_summand`), and `summandProj X S T` is the projection to `summand X S T` along it. If `T` occurs at
 most once in `S ⊗ X`, then `summand X S T` is the image of `V(S, 3)` under `f ↦ (f ⊗ id_X) ∘ g` for a nonzero
 `g : T → S ⊗ X` (`summand_eq_range`), and this map is injective (`branchMap_injective`). This is the decomposition
-`V(T, 4) ≅ ⊕ V(S', 3)` of [Thi, Lemma 2.6], and `branchProj` is its projection `π_S : V(T, 4) → V(S, 3)`.
+`V(T, 4) ≅ ⊕ V(S', 3)` of [Thi26, Lemma 2.6], and `branchProj` is its projection `π_S : V(T, 4) → V(S, 3)`.
 
-Condition (2') of [Thi, Lemma 2.6] says that `T` occurs in `S ⊗ X` and that `π_S σ_3` is nonzero on `V(S, 3)`.
+Condition (2') of [Thi26, Lemma 2.6] says that `T` occurs in `S ⊗ X` and that `π_S σ_3` is nonzero on `V(S, 3)`.
 It is equivalent to `ConnectedNoDagger X S T` (`connectedNoDagger_iff`, `connectedNoDagger_iff_branchProj`). The
 proof uses the projection of `X^{⊗ 3}` to the sum of its simple summands isomorphic to `S`; it is our own.
-`hypotheses_of_equivalence` is [Thi, Lemma 2.6 (2)], and `sUnitary_subset_braidClosure_of_equivalence` and
-`connectedComponentIn_braidClosure_eq_of_equivalence` combine it with [Thi, Theorem 1.2].
+`hypotheses_of_equivalence` is [Thi26, Lemma 2.6 (2)], and `sUnitary_subset_braidClosure_of_equivalence` and
+`connectedComponentIn_braidClosure_eq_of_equivalence` combine it with [Thi26, Theorem 1.2].
 
 ## Reference
 
-* [Thi] U. Thiel, *Braiding universality in the Haagerup center*, preprint, 2026.
+* [Thi26] U. Thiel, *Braiding universality in the Haagerup center*, preprint, 2026.
 -/
 
 @[expose] public noncomputable section
@@ -225,7 +225,7 @@ theorem branchMap_injective {S T : D} (hS : Simple S) {g : T ⟶ S ⊗ X} (hg : 
     rw [Category.assoc, ← comp_whiskerRight, ha, id_whiskerRight, Category.comp_id]
   rw [e1, show g ≫ f ▷ X = 0 from hf, zero_comp]
 
-/-- The projection `π_S : V(T, 4) → V(S, 3)` of [Thi, Lemma 2.6], for a nonzero `g : T → S ⊗ X` when `T` occurs at
+/-- The projection `π_S : V(T, 4) → V(S, 3)` of [Thi26, Lemma 2.6], for a nonzero `g : T → S ⊗ X` when `T` occurs at
 most once in `S ⊗ X`. `V(T, 4)` is the direct sum of the images of the spaces `V(S', 3)` under
 `f ↦ (f ⊗ id_X) ∘ g'` for nonzero `g' : T → S' ⊗ X`, and `π_S` is the projection to the image of `V(S, 3)` along the
 others, followed by the inverse of `f ↦ (f ⊗ id_X) ∘ g`. -/
@@ -239,7 +239,7 @@ def branchProj {S T : D} (hS : Simple S) {g : T ⟶ S ⊗ X} (hg : g ≠ 0)
 
 variable [BraidedCategory D]
 
-/-- Condition (2') of [Thi, Lemma 2.6] in the form of the paper is equivalent to `ConnectedNoDagger X S T`: `T`
+/-- Condition (2') of [Thi26, Lemma 2.6] in the form of the paper is equivalent to `ConnectedNoDagger X S T`: `T`
 occurs in `S ⊗ X`, and `π_S σ_3` is nonzero on the summand of `S` in `V(T, 4)`. -/
 theorem connectedNoDagger_iff {X S T : D} [Simple S] [Simple T] :
     ConnectedNoDagger X S T ↔ (∃ g : T ⟶ S ⊗ X, g ≠ 0) ∧
@@ -288,7 +288,7 @@ theorem connectedNoDagger_iff {X S T : D} [Simple S] [Simple T] :
       exact hcon ⟨g, p, f, q, h0⟩
     exact hle hw
 
-/-- **Condition (2') of [Thi, Lemma 2.6].** If `T` occurs in `S ⊗ X` exactly once, with nonzero `g : T → S ⊗ X`,
+/-- **Condition (2') of [Thi26, Lemma 2.6].** If `T` occurs in `S ⊗ X` exactly once, with nonzero `g : T → S ⊗ X`,
 then `ConnectedNoDagger X S T` holds if and only if `π_S σ_3` is nonzero on `V(S, 3)`. -/
 theorem connectedNoDagger_iff_branchProj {X S T : D} [Simple S] [Simple T] {g : T ⟶ S ⊗ X} (hg : g ≠ 0)
     (hN : Module.finrank ℂ (T ⟶ S ⊗ X) ≤ 1) [FiniteDimensional ℂ (T ⟶ S ⊗ X)] :
@@ -330,7 +330,7 @@ variable {C : Type u} [Category.{v} C] [Abelian C] [Linear ℂ C] [MonoidalCateg
   [BraidedCategory D] [RigidCategory D] [IsFusion ℂ D]
   (F : D ⥤ C) [F.Braided] [F.Additive] [F.Linear ℂ] [F.IsEquivalence]
 
-/-- **[Thi, Lemma 2.6 (2)].** Let `F : D ⥤ C` be a `ℂ`-linear braided monoidal equivalence from a braided fusion
+/-- **[Thi26, Lemma 2.6 (2)].** Let `F : D ⥤ C` be a `ℂ`-linear braided monoidal equivalence from a braided fusion
 category `D` over `ℂ` to a unitary braided fusion category `C`, and let `X` be a self-dual simple object of `D`.
 Suppose that every simple object of `D` occurs in `X^{⊗ 3}` and at most once in `S ⊗ X` for every simple object `S`,
 and let `𝒮` be a set of simple objects of `D` such that:
@@ -339,7 +339,7 @@ and let `𝒮` be a set of simple objects of `D` such that:
    `g : T → S ⊗ X`, and `π_S σ_3` is nonzero on `V(S, 3)`, where `π_S` is `branchProj` and `V(S, 3)` is embedded
    into `V(T, 4)` by `f ↦ (f ⊗ id_X) ∘ g`;
 3. (3') `FourStrands X`.
-Then `F(X)` and the set `F(𝒮)` of the objects `F(S)`, `S ∈ 𝒮`, satisfy the hypotheses of [Thi, Theorem 1.2]
+Then `F(X)` and the set `F(𝒮)` of the objects `F(S)`, `S ∈ 𝒮`, satisfy the hypotheses of [Thi26, Theorem 1.2]
 (`sUnitary_subset_braidClosure`): `F(X)` is simple and self-dual, every simple object occurs in `F(X)^{⊗ 3}` and at
 most once in `S ⊗ F(X)` for every simple object `S`, the objects of `F(𝒮)` are simple and satisfy condition (1),
 condition (3) holds, and condition (2) holds with `F(𝒮)`. -/
@@ -364,7 +364,7 @@ theorem hypotheses_of_equivalence (X : D) [Simple X] (hself : Nonempty (X ≅ X�
   have := h𝒮simple S hS
   exact ⟨S, hS, (connectedNoDagger_iff_branchProj hg (hN S T inferInstance hT)).mpr h⟩
 
-/-- **[Thi, Lemma 2.6] together with [Thi, Theorem 1.2].** Under the hypotheses of `hypotheses_of_equivalence`, for
+/-- **[Thi26, Lemma 2.6] together with [Thi26, Theorem 1.2].** Under the hypotheses of `hypotheses_of_equivalence`, for
 all `n ≥ 4`, the closure `G_{F(X),n}` of the image of the braid group on `n` strands contains all unitary
 endomorphisms of `F(X)^{⊗ n}` which act with determinant one on the spaces `V(T, n) = Hom(T, F(X)^{⊗ n})`.
 Here, `n = n' + 4`. -/
@@ -382,7 +382,7 @@ theorem sUnitary_subset_braidClosure_of_equivalence (X : D) [Simple X] (hself : 
     hypotheses_of_equivalence F X hself hN hocc 𝒮 h𝒮simple h3 hconn h4
   exact sUnitary_subset_braidClosure (F.obj X) hselfC hNC hoccC _ hsimpleC h3C h4C hconnC n
 
-/-- **[Thi, Lemma 2.6] together with [Thi, Theorem 1.2], identity component.** Under the hypotheses of
+/-- **[Thi26, Lemma 2.6] together with [Thi26, Theorem 1.2], identity component.** Under the hypotheses of
 `hypotheses_of_equivalence`, for all `n ≥ 4`, the identity component of `G_{F(X),n}` consists of the unitary
 endomorphisms of `F(X)^{⊗ n}` which act with determinant one on all spaces `V(T, n)`. Here, `n = n' + 4`. -/
 theorem connectedComponentIn_braidClosure_eq_of_equivalence (X : D) [Simple X] (hself : Nonempty (X ≅ Xᘁ))

@@ -73,8 +73,15 @@ makedocs(
             ],
         ],
         "Reflection groups" => [
+            "Finite primitive unitary groups" => "PrimitiveUnitaryGroups.md",
             "Complex reflection groups" => [
-                "The Shephard–Todd classification" => "ShephardTodd.md",
+                "The Shephard–Todd classification" => [
+                    "The Shephard–Todd classification" => "ShephardTodd.md",
+                    "Primitive groups of rank two" => "ShephardToddRankTwo.md",
+                    "Line systems" => "ShephardToddLineSystems.md",
+                    "Primitive groups of rank at least three" => "ShephardToddHigherRank.md",
+                ],
+                "Invariants of finite reflection groups" => "InvariantTheory.md",
                 "Reflection representations" => "ReflectionRepresentations.md",
             ],
             "The Cohen classification" => [

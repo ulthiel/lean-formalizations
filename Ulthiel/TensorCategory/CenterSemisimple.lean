@@ -52,8 +52,8 @@ correct: the weights have to be the right dimensions `dim(Xᵢ*)`. In both versi
 applied to the identity of a central object, is `dim(Xᵢ)` times the identity. Hence, with the
 weights `dim(Xᵢ)`, `E(id) = id` fails for the pivotal structure on `Vec_{ℤ/3}` with dimensions `1, ζ, ζ²` (`ζ` a primitive third root of unity):
 then `∑ᵢ dim(Xᵢ)² = 1 + ζ² + ζ⁴ = 0`, while `dim(C) = 3`. The right dimensions agree with the
-weights `dim_R(Xᵢ)` of [MT, (4.4)] and with [BV, Section 2]. That the center has only finitely many
-simple objects is not shown here.
+weights `dim_R(Xᵢ)` of [MT, Equation (4.4)] and with [BV, Section 2]. That the center has only
+finitely many simple objects is not shown here.
 
 ## References
 
@@ -413,7 +413,7 @@ variable (k : Type*) [Field k] [Abelian C] [Linear k C] [MonoidalPreadditive C]
 
 variable (C) in
 /-- The dimension `dim(C) = ∑ dim(X_i) dim(X_i*)` of a pivotal fusion category
-[EGNO, Definition 7.21.3], [MT, (2.4)]. -/
+[EGNO, Definition 7.21.3], [MT, Equation (2.4)]. -/
 def globalDim : k := ∑ i : SimpleClass C, dim k C i.rep * dim k C i.repᘁ
 
 /-- The loop of the identity is the dimension. -/

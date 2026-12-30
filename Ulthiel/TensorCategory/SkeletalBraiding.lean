@@ -14,16 +14,16 @@ public import Ulthiel.TensorCategory.SkeletalEquivalence
 
 The R-matrix `R^{ab}_c` of a fusion basis of a braided category is the matrix of the braiding
 `X_a ⊗ X_b → X_b ⊗ X_a` on the inclusions: `s^{ab}_μ ≫ β = ∑_ν R^{ab}_c(μ, ν) s^{ba}_ν`
-[B, Eq. (2.54)]. The R-matrices satisfy the hexagon equation [B, Eq. (2.57)], and the R-matrices of
-the reverse braiding, which are the inverses `(R^{ba}_c)⁻¹`, satisfy it as well [B, Eq. (2.58)].
-Changing the basis changes the R-matrices by the gauge transformation. The equivalence of a split
-semisimple category with the category of its skeletal data is braided for the braiding defined by
-the R-matrices. TensorCategories.jl uses this to certify the R-symbols it has computed for a braided
-category (`FusionBasis.functorBraided`). The proofs are our own.
+[Bon07, Eq. (2.54)]. The R-matrices satisfy the hexagon equation [Bon07, Eq. (2.57)], and the
+R-matrices of the reverse braiding, which are the inverses `(R^{ba}_c)⁻¹`, satisfy it as well
+[Bon07, Eq. (2.58)]. Changing the basis changes the R-matrices by the gauge transformation. The
+equivalence of a split semisimple category with the category of its skeletal data is braided for the
+braiding defined by the R-matrices. TensorCategories.jl uses this to certify the R-symbols it has
+computed for a braided category (`FusionBasis.functorBraided`). The proofs are our own.
 
 ## References
 
-* [B] P. Bonderson, *Non-Abelian anyons and interferometry*, PhD thesis, Caltech, 2007.
+* [Bon07] P. Bonderson, *Non-Abelian anyons and interferometry*, PhD thesis, Caltech, 2007.
 -/
 
 @[expose] public noncomputable section
@@ -51,7 +51,7 @@ section Braided
 variable [BraidedCategory C]
 
 /-- The R-matrix `R^{ab}_c`: the entry `(μ, ν)` is the scalar of `s^{ab}_μ ≫ β ≫ p^{ba}_ν`
-[B, Eq. (2.54)]. -/
+[Bon07, Eq. (2.54)]. -/
 def Rmat (a b c : ι) : Matrix (Fin (N a b c)) (Fin (N b a c)) K :=
   fun μ ν => B.scal (B.s a b c μ ≫ (β_ (X a) (X b)).hom ≫ B.p b a c ν)
 
@@ -95,7 +95,7 @@ theorem scal_Rtree_whisker_braiding_ne (a b c d g g' : ι) (h : g' ≠ g) (μ : 
     Category.assoc, B.eq_zero_of_ne h (B.s c b g' μ ≫ _), MonoidalPreadditive.whiskerLeft_zero,
     Limits.zero_comp, Limits.comp_zero, B.scal_zero]
 
-/-- The R-matrices of a fusion basis satisfy the hexagon equation [B, Eq. (2.57)]. -/
+/-- The R-matrices of a fusion basis satisfy the hexagon equation [Bon07, Eq. (2.57)]. -/
 theorem Rmat_hexagon (o : ι) : (B.data o).Hexagon B.Rmat := by
   intro a b c d e g α β γ ν
   have H := congrArg (fun φ => B.scal (B.Ltree c a b d ⟨e, α, β⟩ ≫ φ ≫ B.Rproj a b c d ⟨g, ν, γ⟩))
@@ -174,12 +174,12 @@ theorem reverseR_Rmat (o : ι) : (B.data o).reverseR B.Rmat = B.RmatRev := by
         rw [B.Rmat_mul_RmatRev, Matrix.mul_one]
     _ = B.RmatRev a b c := by rw [← Matrix.mul_assoc, h2, Matrix.one_mul]
 
-/-- The R-matrices of the reverse braiding satisfy the hexagon equation [B, Eq. (2.58)]. -/
+/-- The R-matrices of the reverse braiding satisfy the hexagon equation [Bon07, Eq. (2.58)]. -/
 theorem reverseR_hexagon (o : ι) : (B.data o).Hexagon ((B.data o).reverseR B.Rmat) := by
   rw [B.reverseR_Rmat]
   exact @Rmat_hexagon K _ C _ _ _ _ _ _ ι _ _ X N B (reverseBraiding C) o
 
-/-- The R-matrices of a fusion basis define a braiding [B, Eqs. (2.54), (2.57), (2.58)]. -/
+/-- The R-matrices of a fusion basis define a braiding [Bon07, Eqs. (2.54), (2.57), (2.58)]. -/
 theorem Rmat_isBraiding (o : ι) : (B.data o).IsBraiding B.Rmat :=
   ⟨B.Rmat_hexagon o, B.Rmat_invertible o, B.reverseR_hexagon o⟩
 
@@ -196,7 +196,7 @@ theorem Rmat_eq_gaugeR (B' : FusionBasis K X N) : B'.Rmat = gaugeR (B.change B')
   rw [← B.rebase_Rmat, B.rebase_change]
 
 /-- For a fusion basis normalized at the unit, braiding with the unit object is trivial:
-`R^{1b}_b = 1` [B, Eq. (2.59)]. -/
+`R^{1b}_b = 1` [Bon07, Eq. (2.59)]. -/
 theorem IsNormalized.Rmat_left {o : ι} {ε : X o ≅ 𝟙_ C} (hB : B.IsNormalized ε) (b : ι)
     (μ : Fin (N o b b)) (ν : Fin (N b o b)) : B.Rmat o b b μ ν = 1 := by
   rw [Rmat, hB.s_left, hB.p_right]
@@ -206,7 +206,7 @@ theorem IsNormalized.Rmat_left {o : ι} {ε : X o ≅ 𝟙_ C} (hB : B.IsNormali
   rw [BraidedCategory.braiding_naturality_left_assoc, ← whiskerLeft_comp_assoc, Iso.inv_hom_id,
     whiskerLeft_id, Category.id_comp, leftUnitor_inv_braiding_assoc, Iso.inv_hom_id]
 
-/-- For a fusion basis normalized at the unit, `R^{a1}_a = 1` [B, Eq. (2.59)]. -/
+/-- For a fusion basis normalized at the unit, `R^{a1}_a = 1` [Bon07, Eq. (2.59)]. -/
 theorem IsNormalized.Rmat_right {o : ι} {ε : X o ≅ 𝟙_ C} (hB : B.IsNormalized ε) (a : ι)
     (μ : Fin (N a o a)) (ν : Fin (N o a a)) : B.Rmat a o a μ ν = 1 := by
   rw [Rmat, hB.s_right, hB.p_left]
@@ -327,11 +327,11 @@ def skeletalR : (skeletalData K C).RSymbols :=
   ((FusionBasis.ofSimpleClasses K C).normalize (repIso (𝟙_ C))).Rmat
 
 /-- The R-matrices of a braided split semisimple category define a braiding of its skeletal data
-[B, Eqs. (2.54), (2.57), (2.58)]. -/
+[Bon07, Eqs. (2.54), (2.57), (2.58)]. -/
 theorem skeletalR_isBraiding : (skeletalData K C).IsBraiding (skeletalR K C) :=
   FusionBasis.Rmat_isBraiding _ _
 
-/-- Braiding with the unit object is trivial: `R^{1b}_b = R^{a1}_a = 1` [B, Eq. (2.59)]. -/
+/-- Braiding with the unit object is trivial: `R^{1b}_b = R^{a1}_a = 1` [Bon07, Eq. (2.59)]. -/
 theorem skeletalR_unit (a : SimpleClass C) :
     (∀ μ ν, skeletalR K C (skeletalData K C).unit a a μ ν = 1) ∧
       ∀ μ ν, skeletalR K C a (skeletalData K C).unit a μ ν = 1 :=

@@ -19,11 +19,11 @@ public import Mathlib.Tactic
 
 `SU n` is the set of special unitary matrices. A skew-Hermitian matrix of trace zero has a special unitary
 exponential (`exp_mem_SU`), and every special unitary matrix is of this form (`exists_exp_of_mem_SU`). These
-standard facts are used in the proof of [Thi, Theorem 1.2] in `Ulthiel.TensorCategory.BraidingUniversality`.
+standard facts are used in the proof of [Thi26, Theorem 1.2] in `Ulthiel.TensorCategory.BraidingUniversality`.
 
 ## Reference
 
-* [Thi] U. Thiel, *Braiding universality in the Haagerup center*, preprint, 2026.
+* [Thi26] U. Thiel, *Braiding universality in the Haagerup center*, preprint, 2026.
 -/
 
 @[expose] public noncomputable section

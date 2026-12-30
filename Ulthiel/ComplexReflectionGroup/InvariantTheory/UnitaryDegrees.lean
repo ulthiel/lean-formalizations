@@ -17,7 +17,7 @@ public import Ulthiel.LinearAlgebra.UnitaryGroup.RankTwo
 Let `G` be a unitary reflection group in a space `V` of dimension `n ≥ 1`. There are positive
 integers `d₁, …, dₙ`, the degrees of `G`, with `∏ dᵢ = |G|`, `∑ (dᵢ - 1) = N`, the number of
 reflections in `G`, and such that the number of scalars in `G` is `gcd(d₁, …, dₙ)`
-(`ComplexReflectionGroup.exists_degrees`, [LT, Theorems 3.20, 3.25 and Corollary 3.24]).
+(`ComplexReflectionGroup.exists_degrees`, [LT, Theorem 3.20, Proposition 3.25 and Corollary 3.24]).
 
 We obtain this from the matrix versions `InvariantTheory.exists_basicInvariants_degrees` and
 `InvariantTheory.ncard_scalars_eq_gcd` by passing to the matrices `ComplexReflectionGroup.toGL`.

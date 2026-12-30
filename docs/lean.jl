@@ -1,19 +1,20 @@
-# The manual refers to Lean declarations by blocks
+# The manual refers to Lean declarations in two ways. A block
 #
 #     ```lean-decl
 #     TensorCategory.IsFusion
 #     ```
 #
-# with one name in each line. Every block is replaced by links to the source
-# and the Lean text of the declarations. A declaration of this repository links to
-# the commit of the build, one of a dependency such as Mathlib to the revision in
-# `lake-manifest.json`. The build fails if a declaration does not exist or
-# depends on axioms other than the standard ones.
+# with one name in each line is replaced by links to the source and the Lean text of the
+# declarations. A link [`TensorCategory.IsFusion`](@lean) is replaced by a link to the source. A
+# declaration of this repository links to the commit of the build, one of a dependency such as
+# Mathlib to the revision in `lake-manifest.json`. The build fails if a declaration does not exist
+# or depends on axioms other than the standard ones.
 
 const ROOT = dirname(@__DIR__)
 const REPO = "https://github.com/ulthiel/lean-formalizations"
 const AXIOMS = ["propext", "Classical.choice", "Quot.sound"]
 const BLOCK = r"^```lean-decl\n(.*?)^```$"ms
+const LINK = r"\[`([^`]+)`\]\(@lean\)"
 
 struct Declaration
     name::String
@@ -33,10 +34,12 @@ function packages()
             for p in (m.match for m in eachmatch(r"\{[^{}]*\}", json))]
 end
 
-function block_names(text)
-    return [strip(l) for m in eachmatch(BLOCK, text) for l in split(m[1], '\n'; keepempty=false)]
-end
+block_names(text) =
+    [strip(l) for m in eachmatch(BLOCK, text) for l in split(m[1], '\n'; keepempty=false)]
 
+link_names(text) = [m[1] for m in eachmatch(LINK, text)]
+
+# The query prints a line with the module, the lines and the axioms of each declaration.
 function lean_query(names)
     list = join(("``" * n for n in names), ", ")
     return """
@@ -44,10 +47,11 @@ function lean_query(names)
     import Lean
     open Lean in
     #eval show CoreM Unit from do
-      for n in [$list] do
+      let env ← getEnv
+      for n in (#[$list] : Array Name) do
         let some r ← findDeclarationRanges? n | throwError "no source for {n}"
-        let some i := (← getEnv).getModuleIdxFor? n | throwError "no module for {n}"
-        let m := (← getEnv).header.moduleNames[i.toNat]!
+        let some i := env.getModuleIdxFor? n | throwError "no module for {n}"
+        let m := env.header.moduleNames[i.toNat]!
         let ax := " ".intercalate ((← collectAxioms n).toList.map toString)
         IO.println s!"@@ {n} {m} {r.range.pos.line} {r.range.endPos.line} {ax}"
     """
@@ -71,6 +75,7 @@ function statement(text)
 end
 
 function load_declarations(names)
+    isempty(names) && return Dict{String,Declaration}()
     mktempdir() do dir
         query = joinpath(dir, "query.lean")
         write(query, lean_query(names))
@@ -110,112 +115,101 @@ function render(names, decls, ref)
     return "Lean: $links\n\n!!! details \"Lean source\"\n$indented\n"
 end
 
-# The manual records what is formalized from a source, and the corrections to it, by blocks
+# The literature part of the manual has a hand-written page `src/Literature/<key>.md` for each
+# source, `<key>` a key of `references.bib`. It has a title, an introduction, a section "Results"
+# with one paragraph for each formalized result, its lines ended by a backslash (a line break):
 #
-#     ```result
-#     source: lehrer2009unitary
-#     item: Theorem 8.3
+#     **Theorem 1.27.** The decomposition of a unitary reflection group into irreducible ones.\
+#     Status: Partially formalized (without the uniqueness of the summands)\
+#     Manual: [The Shephard–Todd classification › Decomposition into irreducible groups](../ShephardTodd.md#Decomposition-into-irreducible-groups)\
+#     Lean: [`ComplexReflectionGroup.decomposition`](@lean)
+#
+# The words in parentheses after the status say how the formalization differs from the source;
+# for the status "Formalized with correction" they link to the correction on the same page, as in
+# `(see the [correction](#correction-theorem-8.54-ii))`. The link text after "Manual" names the
+# page and the section of the manual that states the result. Then follow blocks for the
+# corrections to the source and the comments on it:
+#
+#     ```correction
+#     item: Theorem 8.54 (ii)
 #     status: formalized
-#     lean: ComplexReflectionGroup.orderOf_isReflection
+#     attribution: Noted by ...
 #
-#     Every reflection in a primitive group of rank at least 2 has order 2, 3, 4 or 5.
+#     The source gives |W(E₇)| = 2 902 040; the correct order is 2 903 040 ...
 #     ```
 #
-# and ```correction blocks of the same form. The key `source` is a key of `references.bib`,
-# `item` the numbering in the source, and the text after the blank line a short description,
-# respectively the correction: what the source says, the correct statement, and why. An optional
-# key `sort` (for instance `4.3.1`) orders the entries of a source; by default they are ordered
-# by the first number in `item`.
+# and ```comment``` blocks of the same form, without status. `item` is the numbering in the source
+# (optional for a comment on the source as a whole), `status` says whether the correct statement
+# is formalized, the optional `attribution` says who found an error or where it is noted, and the
+# text after the blank line is the correction (what the source says, the correct statement, and
+# why) or the comment. The blocks are collected into the sections "Corrections" and "Comments"
+# at the end of the page, each with the anchor `correction-<item>` or `comment-<item>` for links
+# from topic pages. Results, corrections and comments are written in the order of the source, and
+# the page shows them in this order.
 #
-# A result block also has one line `lean: <name>` for each Lean declaration that formalizes the
-# result; there must be at least one. The block is placed at the start of the statement on the
-# topic page. There it is replaced by an invisible anchor, and a correction block by a note.
-#
-# Every source with a formalized result or a correction gets a page `Literature/<source>.md`. It
-# lists the results, one entry for each result block, with the item, the description, the status,
-# the Lean declarations (linked to their source at the commit of the build) and a link to the
-# anchor on the topic page; then the corrections, linked to the section of the topic page. A
-# hand-written page `src/Literature/<source>.md` with a title and an introduction is extended by
-# these lists. The placeholder block ```literature-overview``` is replaced by a table of all
-# sources.
+# The build checks the form of every result, that a result formalized with correction links to a
+# correction, and that every link to a correction or comment, from a topic page or within the
+# page of the source, names an existing anchor. Topic pages contain no such blocks.
 
-const ENTRY = r"^```(result|correction)\n(.*?)^```$"ms
-const RESULT_STATUS = ["formalized", "formalized with correction", "formalized with changes"]
+const ENTRY = r"^```(correction|comment)\n(.*?)^```$"ms
+const RESULT_STATUS = ["formalized more generally", "partially formalized",
+                       "formalized with correction", "formalized"]
 const CORRECTION_STATUS = ["formalized", "not formalized"]
 
-struct Entry
-    kind::String
-    source::String
+struct Note
+    kind::String      # correction or comment
     item::String
     status::String
-    sort::Vector{Int}
     body::String
-    page::String      # path relative to the source directory
-    title::String     # title of the page
-    section::String   # heading of the enclosing section
-    names::Vector{String}  # for a result, the declarations in its lean lines
-    id::String        # for a result, the anchor on the topic page
-    at::Int           # for a result, the position of the anchor in the text of the topic page
+    attribution::String
 end
 
-function parse_entry(kind, text, page, title, section, id, at)
-    head, body = occursin("\n\n", text) ? split(text, "\n\n"; limit=2) : (text, "")
+function parse_note(kind, text, page)
+    head, body = startswith(text, "\n") ? ("", text[2:end]) :
+                 occursin("\n\n", text) ? split(text, "\n\n"; limit=2) : (text, "")
     fields = Dict{String,String}()
-    names = String[]
     for line in split(head, '\n'; keepempty=false)
         m = match(r"^(\w+):\s*(.*)$", line)
         m === nothing && error("$page: malformed line in a $kind block: $line")
-        m[1] == "lean" ? push!(names, strip(m[2])) : (fields[m[1]] = strip(m[2]))
+        m[1] == "lean" && error("$page: write Lean names in the text as [`Name`](@lean)")
+        fields[m[1]] = strip(m[2])
     end
-    for key in ("source", "item", "status")
-        haskey(fields, key) || error("$page: $kind block without $key")
+    unknown = setdiff(keys(fields), ("item", "status", "attribution"))
+    isempty(unknown) || error("$page: unknown fields $(collect(unknown)) in a $kind block")
+    status = get(fields, "status", "")
+    if kind == "correction"
+        haskey(fields, "item") || error("$page: correction block without item")
+        status in CORRECTION_STATUS || error("$page: a correction needs the status " *
+                                             "formalized or not formalized")
+    else
+        isempty(status) || error("$page: a comment block has no status")
     end
-    allowed = kind == "result" ? RESULT_STATUS : CORRECTION_STATUS
-    fields["status"] in allowed || error("$page: unknown status \"$(fields["status"])\"")
-    kind == "result" && isempty(names) &&
-        error("$page: the result block of $(fields["source"]), $(fields["item"]) has no lean line")
-    kind == "correction" && !isempty(names) && error("$page: a correction block has a lean line")
-    numbers = haskey(fields, "sort") ? fields["sort"] :
-              something(match(r"\d+(?:\.\d+)*", fields["item"]), (match = "0",)).match
-    sort = parse.(Int, split(numbers, '.'))
-    return Entry(kind, fields["source"], fields["item"], fields["status"], sort, strip(body),
-                 page, title, section, names, id, at)
+    item = get(fields, "item", "")
+    return Note(kind, item, status, strip(body), get(fields, "attribution", ""))
 end
 
-field(text, key) = (m = match(Regex("^$key:\\s*(.*)\$", "m"), text); m === nothing ? "?" : strip(m[1]))
-
-# The entries of a page, in order, with the title of the page, the enclosing section and, for a
-# result, an anchor unique on the page.
-function page_entries(text, page)
-    entries = Entry[]
-    ids = Set{String}()
-    title = section = ""
-    pos = 1
-    for m in eachmatch(ENTRY, text)
-        for line in split(text[pos:prevind(text, m.offset)], '\n')
-            h = match(r"^(#+)\s+(.*?)\s*$", line)
-            h === nothing && continue
-            length(h[1]) == 1 ? (title = section = h[2]) : (section = h[2])
-        end
-        pos = m.offset + ncodeunits(m.match)
-        # A result block placed directly before a heading belongs to the section of that heading.
-        rest = replace(text[pos:end], r"\A(?:\s*```(?:result|correction)\n.*?^```$)*\s*"ms => "")
-        h = match(r"\A(#+)\s+(.*?)\s*$"m, rest)
-        t, s = h === nothing || m[1] != "result" ? (title, section) : length(h[1]) == 1 ? (h[2], h[2]) : (title, h[2])
-        id = ""
-        if m[1] == "result"
-            base = lowercase(field(m[2], "source") * "-" *
-                             replace(field(m[2], "item"), r"[^A-Za-z0-9.]+" => "-"))
-            id = base = strip(base, '-')
-            k = 1
-            while id in ids
-                id = "$base-$(k += 1)"
-            end
-            push!(ids, id)
-        end
-        push!(entries, parse_entry(m[1], m[2], page, t, s, id, m.offset))
+# The results of the section "Results": the numbering, the status and its words for each, after
+# checking their form.
+function results(text, page)
+    m = match(r"^## Results\n(.*?)(?=^## |\z)"ms, text)
+    m === nothing && return Tuple{String,String,String}[]
+    statuses = join(uppercasefirst.(RESULT_STATUS), "|")
+    form = Regex("^\\*\\*(.+?)\\.\\*\\* .+\\\\\nStatus: ($statuses)(?: \\((.+)\\))?\\\\\n" *
+                 "Manual: \\[.+\\]\\(.+\\)\\\\\nLean: (.+)\\z")
+    items = Tuple{String,String,String}[]
+    for b in split(strip(replace(m[1], ENTRY => "")), r"\n\n+"; keepempty=false)
+        r = match(form, b)
+        r === nothing && error("$page: a result needs the four lines **<item>.** …, Status: " *
+                               "<status> (…), Manual: […](…) and Lean: …, with one of the " *
+                               "statuses $(uppercasefirst.(RESULT_STATUS)):\n$b")
+        occursin(LINK, r[4]) || error("$page: no Lean declaration for $(r[1])")
+        status = lowercase(r[2])
+        words = something(r[3], "")
+        status == "formalized with correction" && !occursin("](#correction-", words) &&
+            error("$page: $(r[1]) is formalized with correction, but links to no correction")
+        push!(items, (r[1], status, words))
     end
-    return entries
+    return items
 end
 
 authors(bib, key) = [DocumenterCitations.tex_to_markdown(a.last) for a in bib.entries[key].authors]
@@ -227,134 +221,92 @@ end
 
 label(bib, key) = "$(short_name(bib, key)) ($(bib.entries[key].date.year))"
 
-# Documenter writes a backslash of inline math in a heading as two backslashes in the anchor.
-slug(heading) = replace(Documenter.slugify(heading), "\\" => "%5C%5C")
-
-anchor(e::Entry) = e.page * (e.section == e.title ? "" : "#" * slug(e.section))
-
-# A relative link target written on the page `from`, rewritten for the page `to`.
-function retarget(target, from, to)
-    occursin(r"^(\w+:|@)", target) && return target
-    path, frag = occursin('#', target) ? split(target, '#'; limit=2) : (target, "")
-    file = isempty(path) ? from : normpath(joinpath(dirname(from), path))
-    new = relpath(file, isempty(dirname(to)) ? "." : dirname(to))
-    return new * (isempty(frag) ? "" : "#" * frag)
-end
-
-relink(text, from, to) =
-    replace(text, r"\]\(([^)\s]+)\)" => s -> "](" * retarget(s[3:end-1], from, to) * ")")
-
 indent(text) = join((isempty(l) ? l : "    " * l for l in split(text, '\n')), "\n")
 
-function render_correction(e::Entry, bib)
-    note = e.status == "not formalized" ? "\n\nThe correct statement is not formalized." : ""
-    return "!!! note \"Correction to $(short_name(bib, e.source)), $(e.item)\"\n" *
-           indent(e.body * note) * "\n"
-end
+# The anchor of a correction or comment: `correction-lemma-4.5`, `comment-definition-7.13.1`,
+# `comment-general`; a second note with the same item gets the suffix `-2`, and so on.
+note_anchor(n::Note) = n.kind * "-" *
+    (isempty(n.item) ? "general" : strip(replace(lowercase(n.item), r"[^a-z0-9.]+" => "-"), '-'))
 
-function literature_page(key, entries, bib, intro, decls, ref)
-    page = "Literature/$key.md"
-    heading(e) = e.title * (e.section == e.title ? "" : ": " * e.section)
-    link(e) = "[$(heading(e))]($(retarget(anchor(e), "", page)))"
-    order = e -> (e.sort, e.item)
-    results = sort(filter(e -> e.kind == "result", entries); by=order)
-    corrections = sort(filter(e -> e.kind == "correction", entries); by=order)
+# The page of a source with its notes collected at the end, and the anchors of the notes.
+function literature_page(text, notes)
     io = IOBuffer()
-    if intro === nothing
-        title = replace(DocumenterCitations.tex_to_markdown(bib.entries[key].title), r"[{}]" => "")
-        print(io, "# $title\n\nThis page lists the results of [$key](@citet) that are formalized and ",
-              "the corrections to it.\n")
-    else
-        print(io, rstrip(intro), "\n")
-    end
-    if !isempty(results)
-        print(io, "\n## Results\n\n")
-        for e in results
-            body = join(split(relink(e.body, e.page, page), '\n'), "\n  ")
-            lean = join((source_link(decls[n], ref) for n in e.names), ", ")
-            print(io, "* **$(e.item)**. ", body, "\n",
-                  "  * Status: $(e.status)\n",
-                  "  * Lean: ", lean, "\n",
-                  "  * Manual: [$(heading(e))]($(retarget(e.page * "#" * e.id, "", page)))\n")
-        end
-    end
-    if !isempty(corrections)
-        print(io, "\n## Corrections\n")
-        for e in corrections
-            note = e.status == "not formalized" ? " The correct statement is not formalized." : ""
-            print(io, "\n!!! note \"$(e.item)\"\n",
-                  indent(relink(e.body, e.page, page) * note * "\n\n" * link(e)), "\n")
-        end
-    end
-    return String(take!(io))
-end
-
-function overview_table(sources, bylabel, bib)
-    io = IOBuffer()
-    print(io, "| Source | Results | Corrections |\n|:--|--:|--:|\n")
-    for key in sources
-        es = bylabel[key]
-        n(f) = count(f, es)
-        print(io, "| [$(label(bib, key))](Literature/$key.md) | ",
-              n(e -> e.kind == "result"), " | ",
-              n(e -> e.kind == "correction"), " |\n")
-    end
-    return String(take!(io))
-end
-
-# Collect the result and correction blocks of the pages in `dst`, render them, and write the pages
-# of the sources. Returns the pairs of labels and paths of the pages of the sources.
-function expand_literature(dst, bib, decls, ref)
-    lit = joinpath(dst, "Literature")
-    pages = [relpath(joinpath(r, f), dst) for (r, _, fs) in walkdir(dst) for f in fs
-             if endswith(f, ".md") && !startswith(relpath(joinpath(r, f), dst), "Literature/")]
-    entries = Entry[]
-    for p in pages
-        file = joinpath(dst, p)
-        text = read(file, String)
-        es = page_entries(text, p)
-        append!(entries, es)
-        # Replace the blocks and insert the anchors, from the end of the text.
-        edits = Tuple{Int,Int,String}[]
-        for (e, m) in zip(es, eachmatch(ENTRY, text))
-            stop = m.offset + ncodeunits(m.match) - 1
-            if e.kind == "result"
-                push!(edits, (m.offset, stop, "```@raw html\n<a id=\"$(e.id)\"></a>\n```"))
-            else
-                push!(edits, (m.offset, stop, render_correction(e, bib)))
+    print(io, rstrip(replace(text, r"\n*^```(?:correction|comment)\n.*?^```$\n?"ms => "\n")), "\n")
+    ids = String[]
+    for (name, kind) in (("Corrections", "correction"), ("Comments", "comment"))
+        ns = filter(n -> n.kind == kind, notes)
+        isempty(ns) && continue
+        print(io, "\n## $name\n")
+        for n in ns
+            body = n.body
+            isempty(n.attribution) || (body *= "\n\n" * n.attribution)
+            n.status == "not formalized" && (body *= "\n\nThe correct statement is not formalized.")
+            id = note_anchor(n)
+            k = 1
+            while id in ids
+                id = note_anchor(n) * "-$(k += 1)"
             end
+            push!(ids, id)
+            title = isempty(n.item) ? "General" : n.item
+            print(io, "\n```@raw html\n<a id=\"$id\"></a>\n```\n\n!!! note \"$title\"\n",
+                  indent(body), "\n")
         end
-        for (a, b, s) in sort(edits; by=x -> (x[1], x[2]), rev=true)
-            text = text[1:a-1] * s * text[b+1:end]
+    end
+    return String(take!(io)), Set(ids)
+end
+
+function overview_table(sources, counts, bib)
+    io = IOBuffer()
+    print(io, "| Source | Results | Corrections | Comments |\n|:--|--:|--:|--:|\n")
+    for key in sources
+        r, c, m = counts[key]
+        print(io, "| [$(label(bib, key))](Literature/$key.md) | $r | $c | $m |\n")
+    end
+    return String(take!(io))
+end
+
+# Render the pages of the sources in `dst/Literature`, check the links to their notes, and fill
+# in the overview. Returns the pairs of labels and paths of the pages of the sources.
+function expand_literature(dst, bib)
+    lit = joinpath(dst, "Literature")
+    topics = [relpath(joinpath(r, f), dst) for (r, _, fs) in walkdir(dst) for f in fs
+              if endswith(f, ".md") && !startswith(relpath(joinpath(r, f), dst), "Literature/")]
+    texts = [p => read(joinpath(dst, p), String) for p in topics]
+    for (p, text) in texts
+        occursin(r"^```(result|correction|comment)\n"m, text) &&
+            error("$p: corrections and comments belong on the page of the source")
+    end
+    anchors = Dict{String,Set{String}}()
+    counts = Dict{String,NTuple{3,Int}}()
+    isdir(lit) && for f in readdir(lit)
+        endswith(f, ".md") || continue
+        key, page = f[1:end-3], "Literature/$f"
+        haskey(bib.entries, key) || error("$page: unknown source $key")
+        file = joinpath(lit, f)
+        text = read(file, String)
+        notes = [parse_note(m[1], m[2], page) for m in eachmatch(ENTRY, text)]
+        items = results(text, page)
+        out, anchors[key] = literature_page(text, notes)
+        for m in eachmatch(r"\]\(#((?:correction|comment)-[^)]*)\)", text)
+            m[1] in anchors[key] || error("$page: no $(m[1]) on this page")
         end
         chmod(file, 0o644)
-        write(file, text)
+        write(file, out)
+        counts[key] = (length(items), count(n -> n.kind == "correction", notes),
+                       count(n -> n.kind == "comment", notes))
     end
-    for e in entries
-        haskey(bib.entries, e.source) || error("$(e.page): unknown source $(e.source)")
-        if e.kind == "result" && e.status == "formalized with correction"
-            any(c -> c.kind == "correction" && c.source == e.source && c.item == e.item, entries) ||
-                error("$(e.page): no correction to $(e.source), $(e.item)")
-        end
+    # Links from topic pages to a correction or comment must name an existing anchor.
+    for (p, text) in texts,
+        m in eachmatch(r"Literature/([^/)#]+)\.md#((?:correction|comment)-[^)]*)\)", text)
+        m[2] in get(anchors, m[1], Set{String}()) || error("$p: no $(m[2]) on the page of $(m[1])")
     end
-    bysource = Dict{String,Vector{Entry}}()
-    for e in entries
-        push!(get!(bysource, e.source, Entry[]), e)
-    end
-    sources = sort(collect(keys(bysource)); by=k -> label(bib, k))
-    mkpath(lit)
-    for key in sources
-        file = joinpath(lit, "$key.md")
-        intro = isfile(file) ? read(file, String) : nothing
-        isfile(file) && chmod(file, 0o644)
-        write(file, literature_page(key, bysource[key], bib, intro, decls, ref))
-    end
-    for p in pages
+    sources = sort(collect(keys(counts)); by=k -> label(bib, k))
+    for (p, _) in texts
         file = joinpath(dst, p)
         text = read(file, String)
         occursin("```literature-overview", text) || continue
         write(file, replace(text, r"^```literature-overview\n```$"m =>
-                                  overview_table(sources, bysource, bib)))
+                                  overview_table(sources, counts, bib)))
     end
     return [label(bib, k) => "Literature/$k.md" for k in sources]
 end
@@ -395,23 +347,24 @@ function inline_leading_math(text)
     return String(take!(out))[1:end-1]
 end
 
-# Copy the pages from `src` to `dst` and expand the blocks.
+# Copy the pages from `src` to `dst` and expand the blocks and links.
 function expand_pages(src, dst, bib)
     rm(dst; force=true, recursive=true)
     cp(src, dst)
-    pages = [joinpath(r, f) for (r, _, fs) in walkdir(dst) for f in fs if endswith(f, ".md")]
-    lean_lines(text) = [strip(m[1]) for b in eachmatch(ENTRY, text) for m in eachmatch(r"^lean:\s*(.*)$"m, b.match)]
-    names = unique(String.(reduce(vcat, (vcat(block_names(t), lean_lines(t))
-                                         for t in (read(p, String) for p in pages)); init=String[])))
+    mds() = [joinpath(r, f) for (r, _, fs) in walkdir(dst) for f in fs if endswith(f, ".md")]
+    texts = [read(p, String) for p in mds()]
+    names = unique(String.(reduce(vcat, (vcat(block_names(t), link_names(t)) for t in texts);
+                                  init=String[])))
     decls = load_declarations(names)
     ref = readchomp(Cmd(`git rev-parse HEAD`; dir=ROOT))
-    literature = expand_literature(dst, bib, decls, ref)
-    pages = [joinpath(r, f) for (r, _, fs) in walkdir(dst) for f in fs if endswith(f, ".md")]
-    for p in pages
+    literature = expand_literature(dst, bib)
+    for p in mds()
         text = read(p, String)
         chmod(p, 0o644)
         text = inline_leading_math(text)
-        write(p, replace(text, BLOCK => s -> render(block_names(s), decls, ref)))
+        text = replace(text, BLOCK => s -> render(block_names(s), decls, ref))
+        text = replace(text, LINK => s -> source_link(decls[match(LINK, s)[1]], ref))
+        write(p, text)
     end
-    return length(names), literature
+    return length(decls), literature
 end

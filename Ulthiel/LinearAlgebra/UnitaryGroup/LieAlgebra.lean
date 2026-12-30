@@ -21,12 +21,12 @@ Let `𝔸` be a finite-dimensional C*-algebra and let `G` be a closed group of u
 (`ClosedUnitaryGroup`). The Lie algebra of `G` is the set of skew-adjoint `Z` such that `exp (t • Z) ∈ G` for all
 real `t` (`lieAlgebra`). It is a real Lie algebra stable under conjugation by `G`; closure under sums follows from
 the Lie product formula (`tendsto_lie_product`). `lieAlgebraC` is its complexification. This is the standard Lie
-algebra of a closed linear group, needed for the proof of [Thi, Theorem 1.2], where `G` is the closure of the image
+algebra of a closed linear group, needed for the proof of [Thi26, Theorem 1.2], where `G` is the closure of the image
 of a braid group.
 
 ## Reference
 
-* [Thi] U. Thiel, *Braiding universality in the Haagerup center*, preprint, 2026.
+* [Thi26] U. Thiel, *Braiding universality in the Haagerup center*, preprint, 2026.
 -/
 
 @[expose] public noncomputable section

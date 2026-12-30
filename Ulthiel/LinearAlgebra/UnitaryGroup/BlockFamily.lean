@@ -24,12 +24,12 @@ of `𝔩` consists of all families of block matrices, and that `𝔩` contains t
 belonging to matrices of trace zero for a set of `S` which meets every block decomposition. Then `G`
 contains all families of special unitary matrices (`SUFam_subset_of_derivedAlgebra_eq_top`).
 
-This is [Thi, Lemma 2.3] together with its consequence for the group. [Thi] proves the lemma with the
+This is [Thi26, Lemma 2.3] together with its consequence for the group. [Thi26] proves the lemma with the
 representation of `𝔰𝔩(W)` on `End(V_j)`; here it is proved with matrix units (`Ulthiel.LinearAlgebra.UnitaryGroup.Corner`).
 
 ## Reference
 
-* [Thi] U. Thiel, *Braiding universality in the Haagerup center*, preprint, 2026.
+* [Thi26] U. Thiel, *Braiding universality in the Haagerup center*, preprint, 2026.
 -/
 
 @[expose] public noncomputable section
@@ -418,8 +418,8 @@ theorem single_mul_unit_zero (S : ι) (a b : k S) {T : ι} (x y : Blocks adj k T
     · rw [Matrix.single_apply, ite_eq_right (fun h => hw h.2.symm), zero_mul]
   · rw [Pi.single_eq_of_ne hR]; simp
 
-/-- **The special unitary groups.** This contains [Thi, Lemma 2.3] together with its consequence for the group.
-[Thi] proves the lemma with the representation of `𝔰𝔩(W)` on `End(V_j)`; here it is proved with matrix units, see
+/-- **The special unitary groups.** This contains [Thi26, Lemma 2.3] together with its consequence for the group.
+[Thi26] proves the lemma with the representation of `𝔰𝔩(W)` on `End(V_j)`; here it is proved with matrix units, see
 `Corner`. -/
 theorem SUFam_subset_of_derivedAlgebra_eq_top (G : ClosedUnitaryGroup (Fam (Blocks adj k))) (𝒮 : Set ι)
     (h3 : ∀ S ∈ 𝒮, 3 ≤ Fintype.card (k S))

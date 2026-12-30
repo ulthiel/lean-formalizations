@@ -20,8 +20,8 @@ the same for all roots; it separates the groups `Q` (`K = D₃`) and `R` (`K = I
 
 This serves the non-conjugacy of the groups primitive over `ℂ`
 (`SymplecticReflectionGroup.CohenPrimType.eq_of_conj`) in the classification up to conjugacy
-(`SymplecticReflectionGroup.cohen_classification`). The groups `K_a` are those of [Coh80, 1.7]; the
-argument is our own.
+(`SymplecticReflectionGroup.cohen_classification`). The groups `K_a` are those of
+[Coh80, Notation 1.7]; the argument is our own.
 
 ## References
 

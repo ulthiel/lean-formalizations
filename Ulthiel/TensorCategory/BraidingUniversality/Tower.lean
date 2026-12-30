@@ -20,17 +20,17 @@ multiplicity-free branching (`BraidTower`). This is the situation of the spaces 
 paths. Suppose that the representations are irreducible and pairwise non-isomorphic, i.e., that the braids
 span the space of all families of matrices. If the closure of the image contains all special unitary groups
 independently for `n = 0`, then this holds for all `n` (`BraidTower.SUFam_subset`). The induction step uses
-[Thi, Lemma 2.2] for `n + 5` strands (`BraidTower.derivedAlgebra_eq_top`) and [Thi, Lemma 2.3].
+[Thi26, Lemma 2.2] for `n + 5` strands (`BraidTower.derivedAlgebra_eq_top`) and [Thi26, Lemma 2.3].
 
 The determinants of the generators then have finite order for all `n` if they have for `n = 0`, so the
 identity components of the closures are the families of special unitary matrices
 (`BraidTower.connectedComponentIn_eq`).
 
-This is the induction in the proof of [Thi, Theorem 1.2].
+This is the induction in the proof of [Thi26, Theorem 1.2].
 
 ## Reference
 
-* [Thi] U. Thiel, *Braiding universality in the Haagerup center*, preprint, 2026.
+* [Thi26] U. Thiel, *Braiding universality in the Haagerup center*, preprint, 2026.
 -/
 
 @[expose] public noncomputable section
@@ -175,7 +175,7 @@ theorem embed_mem (n : ℕ) {Z : Fam (Paths adj k n)} (hZ : Z ∈ (B.G n).carrie
   exact map_mem_closure (continuous_blockMap adj (Paths adj k n)) hZ hmap
 
 /-- If the closure for `n + 4` strands contains all special unitary groups, then the commutators of the Lie
-algebra for `n + 5` strands generate all families of matrices. This gives [Thi, Lemma 2.2] for `n + 5` strands. -/
+algebra for `n + 5` strands generate all families of matrices. This gives [Thi26, Lemma 2.2] for `n + 5` strands. -/
 theorem derivedAlgebra_eq_top (n : ℕ) (h3 : ∀ S, 3 ≤ Fintype.card (Paths adj k n S))
     (hspan : Submodule.span ℂ (B.G (n + 1)).carrier = ⊤)
     (hL : ∀ S, ∀ a b : Paths adj k n S, a ≠ b →

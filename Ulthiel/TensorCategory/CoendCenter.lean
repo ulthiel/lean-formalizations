@@ -15,7 +15,7 @@ public import Ulthiel.TensorCategory.ScalarExtensionCenterEquiv
 # The dimension of the center via the coend
 
 Let `C` be a spherical fusion category over a perfect field `k` with `dim(C) ≠ 0`. With the
-dimension defined by the coend [BV, Section 3D], [MT, (2.3)], `dim(Z(C)) = dim(C)²`
+dimension defined by the coend [BV, Section 3D], [MT, Equation (2.3)], `dim(Z(C)) = dim(C)²`
 [BV, Theorem 2.1], [MT, Theorem 2.1], also if `Z(C)` is not split (`coendDim_center`). The
 reduction to the split case by scalar extension, below, is our own.
 

@@ -17,8 +17,8 @@ public import Ulthiel.TensorCategory.SplitMono
 Let `C` be a fusion category over a field `k`. The forgetful functor `F : Z(C) ⟶ C` has a right
 adjoint `I`, the induction functor [EGNO, Section 9.2]. Its underlying object is
 `F(I(V)) = ⨁_j (X_j ⊗ V) ⊗ X_j*`, the sum over the simple objects up to isomorphism
-[EGNO, Proposition 9.2.2]. We define `I(V)` with the explicit half-braiding of [MT, (4.3)]: the
-component from the summand `i` to the summand `j` at `W` is `∑ (f ⊗ id_V) ⊗ g`, where `f` runs
+[EGNO, Proposition 9.2.2]. We define `I(V)` with the explicit half-braiding of [MT, Equation (4.3)]:
+the component from the summand `i` to the summand `j` at `W` is `∑ (f ⊗ id_V) ⊗ g`, where `f` runs
 through a basis of `Hom(X_i, W ⊗ X_j)` and `g` corresponds to the dual basis of
 `Hom(W ⊗ X_j, X_i)` under `Hom(W ⊗ X_j, X_i) ≅ Hom(X_i* ⊗ W, X_j*)`. Dual bases are given by
 decompositions of `W ⊗ X_j` into simple objects (`Decomp`); the half-braiding does not depend on the
@@ -56,15 +56,15 @@ semisimple:
 
 ## Comparison with the literature
 
-[MT, (4.3)] is stated with explicit associators, as here, and refers to [BV, Section 2]. EGNO
-define `I` as a right adjoint and do not give the half-braiding; MT call `I` a two-sided adjoint and
-write down the other adjunction. The half-braidings in EGNO are inverse to ours, see
+[MT, Equation (4.3)] is stated with explicit associators, as here, and refers to [BV, Section 2].
+EGNO define `I` as a right adjoint and do not give the half-braiding; MT call `I` a two-sided
+adjoint and write down the other adjunction. The half-braidings in EGNO are inverse to ours, see
 `Ulthiel.TensorCategory.Center`.
 
-[BV, Theorem 2.1] show that `I` is left adjoint to `F` for every pivotal fusion category, and
-[MT, (4.4)] give the bijection `Hom_C(V, F(Y)) ⟶ Hom_{Z(C)}(I(V), Y)` explicitly, with weights
-`dim_R(X_i)`. We do not use this formula. Our proof needs the semisimplicity of `Z(C)`, hence the
-assumption `dim(C) ≠ 0`.
+[BV, Section 2] show that `I` is left adjoint to `F` for every pivotal fusion category, and
+[MT, Equation (4.4)] give the bijection `Hom_C(V, F(Y)) ⟶ Hom_{Z(C)}(I(V), Y)` explicitly, with
+weights `dim_R(X_i)`. We do not use this formula. Our proof needs the semisimplicity of `Z(C)`,
+hence the assumption `dim(C) ≠ 0`.
 
 ## References
 
@@ -339,7 +339,7 @@ theorem comp_tensor (W W' : C) (i l : SimpleClass C) :
 abbrev obj : C := ⨁ fun j : SimpleClass C => summand V j
 
 variable (k) in
-/-- The half-braiding of the induced object at `W` [MT, (4.3)]. -/
+/-- The half-braiding of the induced object at `W` [MT, Equation (4.3)]. -/
 def σ (W : C) : obj V ⊗ W ⟶ W ⊗ obj V :=
   ∑ i, ∑ j, biproduct.π (summand V) i ▷ W ≫ comp k V W i j ≫ W ◁ biproduct.ι (summand V) j
 
@@ -418,7 +418,7 @@ theorem σ_tensor (W W' : C) : σ k V (W ⊗ W') =
     associator_inv_naturality_left_assoc, associator_inv_naturality_right]
 
 variable (k) in
-/-- The half-braiding of the induced object [MT, (4.3)]. -/
+/-- The half-braiding of the induced object [MT, Equation (4.3)]. -/
 @[simps]
 def halfBraiding : HalfBraiding (obj V) where
   β W :=
@@ -430,11 +430,11 @@ def halfBraiding : HalfBraiding (obj V) where
   naturality := σ_naturality V
 
 variable (k) in
-/-- The induced object `I(V)` in the center [EGNO, Section 9.2], [MT, (4.2), (4.3)]. -/
+/-- The induced object `I(V)` in the center [EGNO, Section 9.2], [MT, Equations (4.2), (4.3)]. -/
 def induced : CategoryTheory.Center C := ⟨obj V, halfBraiding k V⟩
 
 /-- The components of the half-braiding of `I(V)` at `W`, for an arbitrary decomposition of
-`W ⊗ X_j` into simple objects [MT, (4.3)]. -/
+`W ⊗ X_j` into simple objects [MT, Equation (4.3)]. -/
 theorem induced_halfBraiding_component (W : C) (i j : SimpleClass C) (D : Decomp (W ⊗ j.rep)) :
     biproduct.ι (summand V) i ▷ W ≫ ((induced k V).2.β W).hom ≫ W ◁ biproduct.π (summand V) j =
       ∑ a, comp' V (D.v i a) (D.u i a) := by
@@ -1291,8 +1291,8 @@ theorem res_bijective (hD : Center.globalDim (k := k) (C := C) ≠ 0)
     (res_injective k V Y)
 
 variable (k) in
-/-- Induction is left adjoint to the forgetful functor [BV, Section 2], [MT, (4.4)], here for
-`dim(C) ≠ 0` and with a different proof. -/
+/-- Induction is left adjoint to the forgetful functor [BV, Section 2], [MT, Equation (4.4)], here
+for `dim(C) ≠ 0` and with a different proof. -/
 def adjunctionLeft (hD : Center.globalDim (k := k) (C := C) ≠ 0) :
     inductionFunctor k ⊣ CategoryTheory.Center.forget C :=
   Adjunction.mkOfHomEquiv

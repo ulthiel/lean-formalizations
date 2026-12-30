@@ -15,7 +15,7 @@ For `n = 1` the monomial group `G_1(K, K)` is the rank-one group `Q(K)`, and for
 monomial group `G_2(K, H)` is the group `G(A)` of the pairs `(x, y) ∈ K × K` with `x y ∈ H`.
 Waldron's groups `G_m(1, 1, r)` [Wal25, Theorems 5.1, 5.2] are the groups `G_2(D_m, C_{2m/r})`.
 
-The case `n = 2` is the remark in [Coh80, 2.8] that `G_2(K, H)` is one of the groups
+The case `n = 2` is the remark in [Coh80, Notation 2.8] that `G_2(K, H)` is one of the groups
 `G(K, H, α)`. These identifications place the groups of rank one and two in the list
 (`CohenList`). The arguments are our own.
 

@@ -19,11 +19,11 @@ in the sense of `BraidTower` (`tower`). `IsBraid X n h` says that `h` is a braid
 generators and their inverses, and `braidClosure X n` is the closure `G_{X, n + 4}` of the set of braids on
 `n + 4` strands in `End(X^{⊗ (n + 4)})`. In coordinates it is the closed group of the tower
 (`mem_braidClosure_iff`). We also show that the braids span the endomorphism algebras for all numbers of strands
-if they do for four strands (`tower_span`, using [Thi, Lemma 2.1]). These are the objects of [Thi, Theorem 1.2].
+if they do for four strands (`tower_span`, using [Thi26, Lemma 2.1]). These are the objects of [Thi26, Theorem 1.2].
 
 ## Reference
 
-* [Thi] U. Thiel, *Braiding universality in the Haagerup center*, preprint, 2026.
+* [Thi26] U. Thiel, *Braiding universality in the Haagerup center*, preprint, 2026.
 -/
 
 @[expose] public noncomputable section

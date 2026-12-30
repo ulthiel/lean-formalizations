@@ -31,7 +31,7 @@ TensorCategories.jl uses these results to certify that computed skeletal data ar
 
 ## References
 
-* [B] P. Bonderson, *Non-Abelian anyons and interferometry*, PhD thesis, Caltech, 2007.
+* [Bon07] P. Bonderson, *Non-Abelian anyons and interferometry*, PhD thesis, Caltech, 2007.
 -/
 
 @[expose] public noncomputable section

@@ -18,11 +18,11 @@ representatives of the simple objects with scalar endomorphisms. The dagger make
 spaces, and in a semisimple category with finite-dimensional morphism spaces they have orthonormal bases which
 together decompose the identity of `P` (`ONB`, `exists_onb`). Such a basis identifies the endomorphism algebra
 of `P` with a product of matrix algebras (`ONB.matEquiv`), under which the dagger becomes the conjugate transpose
-(`ONB.mat_dag`). This is the setting of [Thi, Section 2.1]; the facts are standard.
+(`ONB.mat_dag`). This is the setting of [Thi26, Section 2.1]; the facts are standard.
 
 ## Reference
 
-* [Thi] U. Thiel, *Braiding universality in the Haagerup center*, preprint, 2026.
+* [Thi26] U. Thiel, *Braiding universality in the Haagerup center*, preprint, 2026.
 -/
 
 @[expose] public noncomputable section

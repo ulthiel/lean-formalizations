@@ -13,7 +13,7 @@ public import Ulthiel.SymplecticReflectionGroup.Classification.Imprimitive
 
 Let `e₁, e₂` be a quaternionic frame of `V`, so that `V` has quaternionic dimension `2`. For a
 finite group `K` of unit quaternions, a normal subgroup `H` of `K` and an endomorphism `α` of
-`K / H` with `α ∘ α = 1`, Cohen's group `G(K, H, α)` [Coh80, 2.1] consists of the unitary
+`K / H` with `α ∘ α = 1`, Cohen's group `G(K, H, α)` [Coh80, Notation 2.1] consists of the unitary
 transformations commuting with `J` which act as `e₁ ↦ x e₁, e₂ ↦ y e₂` or as
 `e₁ ↦ y e₂, e₂ ↦ x e₁` with `x, y ∈ K` and `y H = α (x H)` (`SymplecticReflectionGroup.cohenGroup`).
 Let `L_α = {x ∈ K : α (x H) = x⁻¹ H}` (`SymplecticReflectionGroup.reflSystem`).
@@ -35,7 +35,8 @@ are the diagonal elements `diag(a, b)` with exactly one of `a, b` equal to `1`
 Conversely, `G(K, H, α)` has order `2 |K| |H|` (`SymplecticReflectionGroup.card_cohenGroup`), and
 it is a symplectic reflection group if `L_α` generates `K`
 (`SymplecticReflectionGroup.isSymplecticReflectionGroup_cohenGroup`), irreducible if moreover
-`K ≠ C₁, C₂` (`SymplecticReflectionGroup.isSymplecticallyIrreducible_cohenGroup`) [Coh80, 2.1].
+`K ≠ C₁, C₂` (`SymplecticReflectionGroup.isSymplecticallyIrreducible_cohenGroup`)
+[Coh80, Notation 2.1].
 
 Replacing the frame `e₁, e₂` by `r e₁, s e₂` replaces the pairs `(x, y)` by `(r x r⁻¹, s y s⁻¹)`,
 provided `(r⁻¹ s, s⁻¹ r) ∈ A` (`SymplecticReflectionGroup.pairGroup_scale`). This gives Cohen's
@@ -412,14 +413,14 @@ theorem swap_mem_cohenPairs {α : K ⧸ H.subgroupOf K →* K ⧸ H.subgroupOf K
   change (QuotientGroup.mk ⟨p.1, hp1⟩ : K ⧸ H.subgroupOf K) = α (QuotientGroup.mk ⟨p.2, hp2⟩)
   rw [hp, hα]
 
-/-- Cohen's group `G(K, H, α)` [Coh80, 2.1] for `H ⊴ K` and an automorphism `α` of `K / H` of
-order at most `2`: the unitary transformations commuting with `J` which act as
+/-- Cohen's group `G(K, H, α)` [Coh80, Notation 2.1] for `H ⊴ K` and an automorphism `α` of `K / H`
+of order at most `2`: the unitary transformations commuting with `J` which act as
 `e₁ ↦ x e₁, e₂ ↦ y e₂` or as `e₁ ↦ y e₂, e₂ ↦ x e₁` with `x, y ∈ K` and `y H = α (x H)`. -/
 def cohenGroup (e₁ e₂ : V) (α : K ⧸ H.subgroupOf K →* K ⧸ H.subgroupOf K)
     (hα : ∀ q, α (α q) = q) : Subgroup (V ≃ₗᵢ[ℂ] V) :=
   pairGroup J e₁ e₂ (cohenPairs K H α) (swap_mem_cohenPairs hα)
 
-/-- Cohen's set `L_α = {x ∈ K : α (x H) = x⁻¹ H}` [Coh80, 2.1]; the antidiagonal symplectic
+/-- Cohen's set `L_α = {x ∈ K : α (x H) = x⁻¹ H}` [Coh80, Notation 2.1]; the antidiagonal symplectic
 reflections of `G(K, H, α)` are the maps `e₁ ↦ x e₂, e₂ ↦ x⁻¹ e₁` with `x⁻¹ ∈ L_α`. -/
 def reflSystem (α : K ⧸ H.subgroupOf K →* K ⧸ H.subgroupOf K) : Set K :=
   {x | α (QuotientGroup.mk x) = QuotientGroup.mk x⁻¹}
@@ -696,7 +697,7 @@ theorem exists_cohenElems (p : cohenPairs K H α) :
   · simpa using hfr.map_apply hf' 1
 
 omit [FiniteDimensional ℂ V] in
-/-- **Order of `G(K, H, α)`** [Coh80, 2.1]: `|G(K, H, α)| = 2 |K| |H|`. -/
+/-- **Order of `G(K, H, α)`** [Coh80, Notation 2.1]: `|G(K, H, α)| = 2 |K| |H|`. -/
 theorem card_cohenGroup (hHK : H ≤ K) (hα : ∀ q, α (α q) = q) :
     Finite (cohenGroup J K H e₁ e₂ α hα) ∧
       Nat.card (cohenGroup J K H e₁ e₂ α hα) = 2 * (Nat.card K * Nat.card H) := by
@@ -743,7 +744,8 @@ theorem card_cohenGroup (hHK : H ≤ K) (hα : ∀ q, α (α q) = q) :
   rw [← Nat.card_eq_of_bijective Φ hbij, Nat.card_prod, card_cohenPairs hHK,
     show Nat.card Bool = 2 by simp, mul_comm]
 
-/-- **`G(K, H, α)` is a symplectic reflection group if `L_α` generates `K`** [Coh80, 2.1]. -/
+/-- **`G(K, H, α)` is a symplectic reflection group if `L_α` generates `K`**
+[Coh80, Notation 2.1]. -/
 theorem isSymplecticReflectionGroup_cohenGroup (hHK : H ≤ K)
     (hα : ∀ q, α (α q) = q) (hgen : Subgroup.closure (reflSystem K H α) = ⊤) :
     IsSymplecticReflectionGroup J (cohenGroup J K H e₁ e₂ α hα) := by
@@ -876,8 +878,8 @@ private theorem eq_one_or_neg_of_mul_self {q : ℍ} (h : q * q = 1) : q = 1 ∨ 
   · exact Or.inr (eq_neg_of_add_eq_zero_left h)
 
 omit [FiniteDimensional ℂ V] in
-/-- **Irreducibility of `G(K, H, α)`** [Coh80, 2.1]. If `L_α` generates `K` and `K ≠ C₁, C₂`,
-then `G(K, H, α)` is symplectically irreducible. -/
+/-- **Irreducibility of `G(K, H, α)`** [Coh80, Notation 2.1]. If `L_α` generates `K` and
+`K ≠ C₁, C₂`, then `G(K, H, α)` is symplectically irreducible. -/
 theorem isSymplecticallyIrreducible_cohenGroup (hα : ∀ q, α (α q) = q)
     (hgen : Subgroup.closure (reflSystem K H α) = ⊤) (hK : ∃ x ∈ K, x ≠ 1 ∧ x ≠ -1) :
     IsSymplecticallyIrreducible J (linMaps (cohenGroup J K H e₁ e₂ α hα : Set (V ≃ₗᵢ[ℂ] V))) := by

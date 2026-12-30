@@ -27,7 +27,7 @@ Traces and dimensions enter the dimension of a fusion category, the S-matrix and
   canonical isomorphism `(X ⊗ Y)* ≅ Y* ⊗ X*`, see `doubleDualTensorHom`.
 * As in TensorCategories.jl, the traces are defined for endomorphisms `f : X ⟶ X`:
   the left trace is `ev_{X*} ∘ (a_X f ⊗ id) ∘ coev_X`, which is `Tr^L(a_X f)` of
-  [EGNO, (4.8)], and the right trace is `ev_X ∘ (id ⊗ f a_X⁻¹) ∘ coev_{X*}`.
+  [EGNO, Equation (4.8)], and the right trace is `ev_X ∘ (id ⊗ f a_X⁻¹) ∘ coev_{X*}`.
 
 ## Main results
 

@@ -40,7 +40,7 @@ theorem ReflGen.trans' {B B' : Set (Fin k → ℍ)} (h : ∀ b ∈ B, ReflGen B'
   | lsmul q hq _ ih => exact .lsmul q hq ih
   | refl _ _ iha ihc => exact .refl iha ihc
 
-/-- `ω = (-1 + i + j + k)/2` [Coh80, 1.1]. -/
+/-- `ω = (-1 + i + j + k)/2` [Coh80, Example 1.1]. -/
 noncomputable def cohenOmega : ℍ := ⟨-1 / 2, 1 / 2, 1 / 2, 1 / 2⟩
 
 /-- The printed vectors `(0, 1, ω, ω, 1)`, `(0, 1, ωⁱ, ωᵏ, i)`, `(0, 1, ωʲ, ωⁱ, j)` and

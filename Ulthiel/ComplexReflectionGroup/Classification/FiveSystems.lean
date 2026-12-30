@@ -22,7 +22,8 @@ of `L` (`fiveSystem_dFive`). Otherwise all lines are described in a `5`-star fra
 lines of an `H₃` through the star are given by a unit vector `u ⟂ e₀, e₁` (`zA`, `zB`), and two such
 directions have inner product `1`, `cos 72°`, `cos 144°`, `κ₀` or `κ̄₀` (`kappa_cases`). This replaces
 the group-theoretic arguments of [LT, Corollary 8.14, Theorem 8.15, Corollary 8.16]. [LT] leave
-the proof of Theorem 8.17 as an exercise; apart from Lemma 8.9, the arguments are our own.
+the proof of Theorem 8.17 as an exercise. Apart from [LT, §8.4, Lemma 8.9] and
+[LT, proofs of Lemmas 8.8 and 8.9 and Theorem 8.10], the arguments are our own.
 
 ## Reference
 
@@ -641,8 +642,8 @@ end DFive
 
 section DFiveMax
 
-/-- [LT, Theorem 8.10] If `m ≥ 3` is maximal with `D_m^{(5)} ⊆ L` for an indecomposable
-`5`-system `L`, then `L = D_m^{(5)}`. -/
+/-- [LT, proof of Theorem 8.10] If `m ≥ 3` is maximal with `D_m^{(5)} ⊆ L` for an
+indecomposable `5`-system `L`, then `L = D_m^{(5)}`. -/
 theorem eq_dLines_of_max_dFive {m : ℕ} (hm : 3 ≤ m) {f : Fin m → V} (hf : Orthonormal ℂ f)
     {L : Set (Submodule ℂ V)} (hL : IsKSystem 5 L) (hind : ¬ IsDecomposable L)
     (hDL : dLines f 5 ⊆ L) (hmax : ∀ k, m < k → ¬ HasDLines 5 L k) : L = dLines f 5 := by
@@ -706,8 +707,8 @@ theorem eq_dLines_of_max_dFive {m : ℕ} (hm : 3 ≤ m) {f : Fin m → V} (hf : 
       exact hf.ne_zero _ this⟩
   exact le_antisymm (fun ℓ hℓ => hstep ℓ hℓ (hall ℓ hℓ)) hDL
 
-/-- [LT, Theorem 8.10] An indecomposable `5`-system containing `D_3^{(5)}` is `D_m^{(5)}` for
-some `m ≥ 3`. -/
+/-- [LT, proof of Theorem 8.10] An indecomposable `5`-system containing `D_3^{(5)}` is
+`D_m^{(5)}` for some `m ≥ 3`; part of [LT, Theorem 8.17]. -/
 theorem fiveSystem_dFive {L : Set (Submodule ℂ V)} (hL : IsKSystem 5 L)
     (hind : ¬ IsDecomposable L) (h3 : HasDLines 5 L 3) :
     ∃ m, 3 ≤ m ∧ ∃ g : Fin m → V, Orthonormal ℂ g ∧ L = dLines g 5 := by
@@ -2469,8 +2470,8 @@ theorem reflect_dir_ne {L : Set (Submodule ℂ V)} (hL : IsKSystem 5 L) {u y : V
   · exact h''
   · rw [h'', inner_zero_left] at hy2; norm_num at hy2
 
-/-- [LT, Lemma 8.8 and Theorem 8.10] Case `H₃`: if `u` is the only direction of an `H₃ ⊆ L`
-through the star, then `L = H₃(u)`. -/
+/-- [LT, proofs of Lemma 8.8 and Theorem 8.10] Case `H₃`: if `u` is the only direction of an
+`H₃ ⊆ L` through the star, then `L = H₃(u)`. -/
 theorem eq_h3Lines (h : IsStarFrame e0 e1) {L : Set (Submodule ℂ V)} (hL : IsKSystem 5 L)
     (hind : ¬ IsDecomposable L) (hσ : ∀ k, ℂ ∙ (e0 - zeta5 ^ k • e1) ∈ L)
     (hnoD : ¬ HasDLines 5 L 3) {u : V} (hu : InU L e0 e1 u)
@@ -2537,7 +2538,7 @@ theorem dirs_J3 (h : IsStarFrame e0 e1) {L : Set (Submodule ℂ V)} (hL : IsKSys
       rw [hval] at e' <;> have := congrArg Complex.re e' <;>
       simp [kappa0, sq, Complex.mul_re] at this <;> nlinarith
 
-/-- [LT, Theorem 8.10 and Corollary 8.14] Case `J₃`: `L = J₃^{(5)}(u)`. -/
+/-- [LT, proof of Theorem 8.10; replaces LT, Corollary 8.14] Case `J₃`: `L = J₃^{(5)}(u)`. -/
 theorem eq_j3Lines (h : IsStarFrame e0 e1) {L : Set (Submodule ℂ V)} (hL : IsKSystem 5 L)
     (hind : ¬ IsDecomposable L) (hσ : ∀ k, ℂ ∙ (e0 - zeta5 ^ k • e1) ∈ L)
     (hnoD : ¬ HasDLines 5 L 3) {u : V} (hu : InU L e0 e1 u) (hk : InU L e0 e1 (kappa0 • u))
@@ -2885,8 +2886,8 @@ theorem eq_star (h : IsStarFrame e0 e1) {L : Set (Submodule ℂ V)} (hL : IsKSys
   · obtain ⟨u₁, -, hu₁, -⟩ := P_root_mem h hL hσ hnoD hy2 hℓ hP
     exact absurd hu₁ (hnoU u₁)
 
-/-- [LT, Theorems 8.10, 8.15, 8.17] An indecomposable `5`-system without `D_3^{(5)}` is, for a
-`5`-star frame `e₀, e₁`, the star `D_2^{(5)}`, `H₃`, `J₃^{(5)}` or `H₄`. -/
+/-- An indecomposable `5`-system without `D_3^{(5)}` is, for a `5`-star frame `e₀, e₁`, the star
+`D_2^{(5)}`, `H₃`, `J₃^{(5)}` or `H₄`; part of [LT, Theorem 8.17]. -/
 theorem fiveSystem_noD3 {L : Set (Submodule ℂ V)} (hL : IsKSystem 5 L) (hind : ¬ IsDecomposable L)
     (hnoD : ¬ HasDLines 5 L 3) :
     ∃ e0 e1 : V, IsStarFrame e0 e1 ∧ (L = dLines ![e0, e1] 5 ∨
@@ -2935,7 +2936,7 @@ theorem fiveSystem_noD3 {L : Set (Submodule ℂ V)} (hL : IsKSystem 5 L) (hind :
   · exact absurd e (hJ u' hu').1
   · exact absurd e (hJ u' hu').2
 
-/-- [LT, Theorems 8.10–8.17] Classification of the indecomposable `5`-systems: `D_m^{(5)}`,
+/-- [LT, Theorem 8.17] Classification of the indecomposable `5`-systems: `D_m^{(5)}`,
 `m ≥ 3`, or, for a `5`-star frame, `D_2^{(5)}`, `H₃`, `J₃^{(5)}` or `H₄`. -/
 theorem fiveSystem_classification {L : Set (Submodule ℂ V)} (hL : IsKSystem 5 L)
     (hind : ¬ IsDecomposable L) :

@@ -22,7 +22,7 @@ public import Mathlib.CategoryTheory.Monoidal.Braided.Basic
 
 Let `k ⊆ K` be fields and `C` a `k`-linear category. The category `C ⊗ K` has the objects of `C`
 and the morphism spaces `Hom_{C ⊗ K}(X, Y) = K ⊗_k Hom_C(X, Y)`, with composition
-`(a ⊗ f) ≫ (b ⊗ g) = ab ⊗ (f ≫ g)` [MT, (5.1)]. It is `K`-linear. If `C` is monoidal with
+`(a ⊗ f) ≫ (b ⊗ g) = ab ⊗ (f ≫ g)` [MT, Equation (5.1)]. It is `K`-linear. If `C` is monoidal with
 `k`-bilinear tensor product, then so is `C ⊗ K` (with `K`-bilinear tensor product), with the same
 tensor product of objects and the associators and unitors `1 ⊗ α`, `1 ⊗ λ`, `1 ⊗ ρ`. If `C` is
 rigid, then so is `C ⊗ K`, with the same duals.

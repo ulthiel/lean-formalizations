@@ -985,7 +985,7 @@ theorem eq_of_eqOn_of_sup_eq_top (hsup : W ⊔ J.mapSubmodule W = ⊤) {A B : V 
   rw [hAadd, hBadd, h a ha, e, hAneg, hBneg, ← hA, ← hB, h _ hb']
 
 /-- **Three groups of Cohen's list do not occur** ([Tay26, Theorem 7.9]; [Wal26b, Lemma 2.4];
-correction to [Coh80, Lemma 3.3]). In the situation of `exists_detChar_restrictGroup`, some element
+correction to [Coh80, Lemma 3.2]). In the situation of `exists_detChar_restrictGroup`, some element
 of `H` has determinant different from `±1`. Otherwise every `g ∈ G` commutes or anticommutes with a
 reflection `s` interchanging `W` and `J W` (`s g s = det(g|_W)⁻¹ g`), and the eigenspaces of `s`
 form a system of imprimitivity of `J`-stable subspaces. -/
@@ -1308,8 +1308,8 @@ theorem linMap_restrict_extend (h : W ≃ₗᵢ[ℂ] W) (hgW : ∀ x ∈ W, exte
     rw [LinearMap.restrict_apply]
     exact extend_apply_of_mem hW hW h x.2)
 
-/-- **Conjugation by `s`** ([Coh80, §3]; [Wal26b, (2.9)]): `s h s = det(h)⁻¹ h`. If `H` contains
-the scalar `det h` for every `h ∈ H`, then conjugation by `s` maps the extension of `H` to
+/-- **Conjugation by `s`** ([Coh80, §3]; [Wal26b, Equation (2.9)]): `s h s = det(h)⁻¹ h`. If `H`
+contains the scalar `det h` for every `h ∈ H`, then conjugation by `s` maps the extension of `H` to
 itself. -/
 theorem IsCohenSwap.conj_mem {H : Subgroup (W ≃ₗᵢ[ℂ] W)}
     (hdet : ∀ h ∈ H, ∃ k ∈ H, ∀ v, k v = LinearMap.det (linMap h) • v) {h : W ≃ₗᵢ[ℂ] W}
@@ -1568,7 +1568,7 @@ theorem IsCohenSwap.isIrreducible_cohenE {H : Subgroup (W ≃ₗᵢ[ℂ] W)}
   exact absurd (isImprimitive_of_map_eq EW hbot htop hEW) hH
 
 omit hu₁ hu₂ hn₁ hn₂ h₁₂ hs in
-/-- **`E(H)` is primitive over the quaternions** ([Coh80, Theorem 3.6]; [Wal26b, Lemma 2.4]) if `H`
+/-- **`E(H)` is primitive over the quaternions** ([Coh80, Lemma 3.2]; [Wal26b, Lemma 2.4]) if `H`
 is primitive and some `h ∈ H` has a non-real scalar square `c`. A system of imprimitivity of
 `J`-stable subspaces consists of two planes `L₁, L₂`, fixed by `h²`; hence `L_i` is the sum of
 the lines `L_i ∩ W` and `L_i ∩ J W`, and `{L₁ ∩ W, L₂ ∩ W}` is a system of imprimitivity of `H`. -/

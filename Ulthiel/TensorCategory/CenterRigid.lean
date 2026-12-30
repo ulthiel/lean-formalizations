@@ -24,7 +24,7 @@ built from the coevaluation of `X`, the inverse `γ_U⁻¹` and the evaluation o
 This expression does not involve a dual of `U`. Its inverse does: a family
 `σ U : K ⊗ U ⟶ U ⊗ K` which is natural, satisfies the hexagon and is unital is automatically
 invertible at every `U` with a left dual, with an explicit inverse built from `σ` at that dual,
-see `lax_hom_inv` and [Müger 2003, Lemma 3.2]. For the left dual `ᘁX` the formula gives the
+see `lax_hom_inv` and [Mü03, Lemma 3.2]. For the left dual `ᘁX` the formula gives the
 inverse direction `U ⊗ ᘁX ⟶ ᘁX ⊗ U`, see `dualτ`, and the mirror image of the same argument
 applies. The invertibility criterion `lax_hom_inv` is also used for the half-braidings of induced
 objects (`Ulthiel.TensorCategory.Induction`) and of families given on simple objects
@@ -51,7 +51,7 @@ EGNO's left dual.
 ## References
 
 * [EGNO] P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor categories*, AMS, 2015.
-* [Müger 2003] M. Müger, *From subfactors to categories and topology II: The quantum double of
+* [Mü03] M. Müger, *From subfactors to categories and topology II: The quantum double of
   tensor categories and subfactors*, J. Pure Appl. Algebra 180 (2003), 159–219.
 -/
 
@@ -79,7 +79,7 @@ def laxInv (U : C) [HasLeftDual U] : U ⊗ K ⟶ K ⊗ U :=
 
 include hnat hmon hunit in
 /-- A natural, monoidal and unital family `σ U : K ⊗ U ⟶ U ⊗ K` is invertible at every `U` with
-a left dual. Generalizes [Müger 2003, Lemma 3.2], which assumes a strict monoidal category. -/
+a left dual. Generalizes [Mü03, Lemma 3.2], which assumes a strict monoidal category. -/
 theorem lax_hom_inv (U : C) [HasLeftDual U] : σ U ≫ laxInv σ U = 𝟙 _ := by
   set V := ᘁU
   have hm : σ (U ⊗ V) = 𝟙 _ ⊗≫ σ U ▷ V ⊗≫ U ◁ σ V ⊗≫ 𝟙 _ := by rw [hmon]; monoidal
