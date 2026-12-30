@@ -10,6 +10,7 @@ module
 public import Ulthiel.CategoryTheory.KaroubiExtension
 public import Ulthiel.CategoryTheory.RegularAbelian
 public import Ulthiel.RingTheory.SemisimpleBaseChange
+public import Ulthiel.RepresentationTheory.FieldOfDefinition
 public import Ulthiel.LinearAlgebra.FiniteOrder
 public import Ulthiel.LinearAlgebra.FiniteOrderTrace
 public import Ulthiel.LinearAlgebra.Irreducible
@@ -110,6 +111,7 @@ public import Ulthiel.ComplexReflectionGroup.ReflectionRepresentation.TypeOrders
 public import Ulthiel.ComplexReflectionGroup.ReflectionRepresentation.PrimitiveIsomorphism
 public import Ulthiel.ComplexReflectionGroup.ReflectionRepresentation.Uniqueness
 public import Ulthiel.ComplexReflectionGroup.ReflectionRepresentation.GaloisAutomorphism
+public import Ulthiel.ComplexReflectionGroup.ReflectionRepresentation.FieldOfDefinition
 public import Ulthiel.SymplecticReflectionGroup.Classification.Basic
 public import Ulthiel.SymplecticReflectionGroup.Classification.Complex
 public import Ulthiel.SymplecticReflectionGroup.Classification.Decomposition
