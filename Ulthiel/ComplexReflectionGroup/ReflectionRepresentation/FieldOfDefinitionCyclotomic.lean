@@ -240,8 +240,8 @@ theorem zetaT_mem_closure (n : ℕ) : zetaT n ∈ Subfield.closure {zetaT n} :=
 
 /-! ### `G₂₉` -/
 
-/-- **The field of definition of `G₂₉` is `ℚ(i)`**, in the model of the classification. Its ring
-of integers `ℤ[i]` is the ring of definition given in [LT, Table D.2]. -/
+/-- **The field of definition of `G₂₉` is `ℚ(i)`**, in the model of the classification. Its ring of
+integers `ℤ[i]` is the ring of definition given in [LT, Table D.2], see `ringOfDefinition_n4`. -/
 theorem fieldOfDefinition_n4 :
     fieldOfDefinition (Subgroup.closure {g | eucMatrix g ∈ stMats (.prim .N4) 4}) =
       Subfield.closure {zetaT 4} := by
@@ -271,8 +271,8 @@ theorem fieldOfDefinition_n4 :
 
 /-! ### `G₃₁` -/
 
-/-- **The field of definition of `G₃₁` is `ℚ(i)`**, in the model of the classification. Its ring
-of integers `ℤ[i]` is the ring of definition given in [LT, Table D.2]. -/
+/-- **The field of definition of `G₃₁` is `ℚ(i)`**, in the model of the classification. Its ring of
+integers `ℤ[i]` is the ring of definition given in [LT, Table D.2], see `ringOfDefinition_o4`. -/
 theorem fieldOfDefinition_o4 :
     fieldOfDefinition (Subgroup.closure {g | eucMatrix g ∈ stMats (.prim .O4) 4}) =
       Subfield.closure {zetaT 4} := by
@@ -306,8 +306,8 @@ theorem fieldOfDefinition_o4 :
 theorem omega_mem_closure : omega ∈ Subfield.closure {zetaT 3} :=
   zetaT_three_eq_omega ▸ zetaT_mem_closure 3
 
-/-- **The field of definition of `G₃₃` is `ℚ(ω)`**, in the model of the classification. Its ring
-of integers `ℤ[ω]` is the ring of definition given in [LT, Table D.2]. -/
+/-- **The field of definition of `G₃₃` is `ℚ(ω)`**, in the model of the classification. Its ring of
+integers `ℤ[ω]` is the ring of definition given in [LT, Table D.2], see `ringOfDefinition_k5`. -/
 theorem fieldOfDefinition_k5 :
     fieldOfDefinition (Subgroup.closure {g | eucMatrix g ∈ stMats (.prim .K5) 5}) =
       Subfield.closure {zetaT 3} := by
@@ -346,8 +346,8 @@ theorem fieldOfDefinition_k5 :
     rw [zetaT_three_eq_omega, show omega = 1 + omega - 1 by ring]
     exact sub_mem hv (one_mem _)
 
-/-- **The field of definition of `G₃₄` is `ℚ(ω)`**, in the model of the classification. Its ring
-of integers `ℤ[ω]` is the ring of definition given in [LT, Table D.2]. -/
+/-- **The field of definition of `G₃₄` is `ℚ(ω)`**, in the model of the classification. Its ring of
+integers `ℤ[ω]` is the ring of definition given in [LT, Table D.2], see `ringOfDefinition_k6`. -/
 theorem fieldOfDefinition_k6 :
     fieldOfDefinition (Subgroup.closure {g | eucMatrix g ∈ stMats (.prim .K6) 6}) =
       Subfield.closure {zetaT 3} := by
@@ -522,8 +522,8 @@ theorem zetaT_twentyFour : zetaT 24 = zetaT 8 ^ 3 * zetaT 3 ^ 2 := by
 
 /-! ### `G₁₃` -/
 
-/-- **The field of definition of `G₁₃` is `ℚ(ζ₈)`**, in the model of the classification. Its ring
-of integers `ℤ[ζ₈]` is the ring of definition given in [LT, Table D.1]. -/
+/-- **The field of definition of `G₁₃` is `ℚ(ζ₈)`**, in the model of the classification. Its ring of
+integers `ℤ[ζ₈]` is the ring of definition given in [LT, Table D.1], see `ringOfDefinition_g13`. -/
 theorem fieldOfDefinition_g13 :
     fieldOfDefinition (Subgroup.closure {g | eucMatrix g ∈ stMats (.rankTwo 13) 2}) =
       Subfield.closure {zetaT 8} := by
@@ -582,7 +582,8 @@ theorem fieldOfDefinition_g13 :
 /-! ### `G₁₁` and `G₁₅` -/
 
 /-- **The field of definition of `G₁₁` is `ℚ(ζ₂₄)`**, in the model of the classification. Its ring
-of integers `ℤ[ζ₈, ω]` is the ring of definition given in [LT, Table D.1]. -/
+of integers `ℤ[ζ₈, ω]` is the ring of definition given in [LT, Table D.1], see
+`ringOfDefinition_g11`. -/
 theorem fieldOfDefinition_g11 :
     fieldOfDefinition (Subgroup.closure {g | eucMatrix g ∈ stMats (.rankTwo 11) 2}) =
       Subfield.closure {zetaT 24} := by
@@ -638,7 +639,8 @@ theorem fieldOfDefinition_g11 :
     exact mul_mem (pow_mem (inv_mem hoCF) 3) (pow_mem hωF 2)
 
 /-- **The field of definition of `G₁₅` is `ℚ(ζ₂₄)`**, in the model of the classification. Its ring
-of integers `ℤ[ζ₈, ω]` is the ring of definition given in [LT, Table D.1]. -/
+of integers `ℤ[ζ₈, ω]` is the ring of definition given in [LT, Table D.1], see
+`ringOfDefinition_g15`. -/
 theorem fieldOfDefinition_g15 :
     fieldOfDefinition (Subgroup.closure {g | eucMatrix g ∈ stMats (.rankTwo 15) 2}) =
       Subfield.closure {zetaT 24} := by
@@ -704,8 +706,8 @@ theorem fieldOfDefinition_g15 :
 
 /-! ### `G₇` -/
 
-/-- **The field of definition of `G₇` is `ℚ(ζ₁₂)`**, in the model of the classification. Its ring
-of integers `ℤ[i, ω]` is the ring of definition given in [LT, Table D.1]. -/
+/-- **The field of definition of `G₇` is `ℚ(ζ₁₂)`**, in the model of the classification. Its ring of
+integers `ℤ[i, ω]` is the ring of definition given in [LT, Table D.1], see `ringOfDefinition_g7`. -/
 theorem fieldOfDefinition_g7 :
     fieldOfDefinition (Subgroup.closure {g | eucMatrix g ∈ stMats (.rankTwo 7) 2}) =
       Subfield.closure {zetaT 12} := by

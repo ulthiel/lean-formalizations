@@ -90,7 +90,8 @@ end Conjugation
 /-! ### `G₂₄` -/
 
 /-- **The field of definition of `G₂₄` is `ℚ(λ)`**, where `λ = -(1 + √-7)/2`, in the model of the
-classification. Its ring of integers `ℤ[λ]` is the ring of definition given in [LT, Table D.2]. -/
+classification. Its ring of integers `ℤ[λ]` is the ring of definition given in [LT, Table D.2], see
+`ringOfDefinition_j34`. -/
 theorem fieldOfDefinition_j34 :
     fieldOfDefinition (Subgroup.closure {g | eucMatrix g ∈ stMats (.prim .J34) 3}) =
       Subfield.closure {lam} := by
@@ -119,8 +120,8 @@ theorem fieldOfDefinition_j34 :
 /-! ### `G₂₇` -/
 
 /-- **The field of definition of `G₂₇` is `ℚ(ω, τ)`**, where `τ = (1 + √5)/2`, in the model of the
-classification. Its ring of integers `ℤ[ω, τ]` is the ring of definition given in
-[LT, Table D.2]. -/
+classification. Its ring of integers `ℤ[ω, τ]` is the ring of definition given in [LT, Table D.2],
+see `ringOfDefinition_j35`. -/
 theorem fieldOfDefinition_j35 :
     fieldOfDefinition (Subgroup.closure {g | eucMatrix g ∈ stMats (.prim .J35) 3}) =
       Subfield.closure {omega, tau} := by
@@ -308,8 +309,9 @@ theorem rk2R₂_five_inv : (rk2R₂ 5)⁻¹ =
 
 /-! ### `G₁₂` -/
 
-/-- **The field of definition of `G₁₂` is `ℚ(√-2)`**, in the model of the classification. Its
-ring of integers `ℤ[√-2]` is the ring of definition given in [LT, Table D.1]. -/
+/-- **The field of definition of `G₁₂` is `ℚ(√-2)`**, in the model of the classification. Its ring
+of integers `ℤ[√-2]` is the ring of definition given in [LT, Table D.1], see
+`ringOfDefinition_g12`. -/
 theorem fieldOfDefinition_g12 :
     fieldOfDefinition (Subgroup.closure {g | eucMatrix g ∈ stMats (.rankTwo 12) 2}) =
       Subfield.closure {Complex.I * ((√2 : ℝ) : ℂ)} := by
@@ -354,9 +356,9 @@ theorem fieldOfDefinition_g12 :
 /-! ### `G₂₂` -/
 
 set_option maxHeartbeats 1000000 in
-/-- **The field of definition of `G₂₂` is `ℚ(i, τ)`**, where `τ = (1 + √5)/2`, in the model of
-the classification. Its ring of integers `ℤ[i, τ]` is the ring of definition given in
-[LT, Table D.1]. -/
+/-- **The field of definition of `G₂₂` is `ℚ(i, τ)`**, where `τ = (1 + √5)/2`, in the model of the
+classification. Its ring of integers `ℤ[i, τ]` is the ring of definition given in [LT, Table D.1],
+see `ringOfDefinition_g22`. -/
 theorem fieldOfDefinition_g22 :
     fieldOfDefinition (Subgroup.closure {g | eucMatrix g ∈ stMats (.rankTwo 22) 2}) =
       Subfield.closure {Complex.I, tau} := by
@@ -421,9 +423,9 @@ theorem fieldOfDefinition_g22 :
 /-! ### `G₂₀` -/
 
 set_option maxHeartbeats 1000000 in
-/-- **The field of definition of `G₂₀` is `ℚ(ω, τ)`**, where `τ = (1 + √5)/2`, in the model of
-the classification. Its ring of integers `ℤ[ω, τ]` is the ring of definition given in
-[LT, Table D.1]. -/
+/-- **The field of definition of `G₂₀` is `ℚ(ω, τ)`**, where `τ = (1 + √5)/2`, in the model of the
+classification. Its ring of integers `ℤ[ω, τ]` is the ring of definition given in [LT, Table D.1],
+see `ringOfDefinition_g20`. -/
 theorem fieldOfDefinition_g20 :
     fieldOfDefinition (Subgroup.closure {g | eucMatrix g ∈ stMats (.rankTwo 20) 2}) =
       Subfield.closure {omega, tau} := by
