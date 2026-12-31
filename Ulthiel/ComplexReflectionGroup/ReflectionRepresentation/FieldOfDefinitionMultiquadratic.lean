@@ -242,7 +242,7 @@ theorem sqrt_two_pow_of_two_le {n : ℕ} (hn : 2 ≤ n) :
 /-- Brings a polynomial expression in `ζ₅`, `τ`, `i`, `ζ₃` and `√2` to the normal form in which
 each of them occurs with exponent at most `1`, using `ζ₅² = (τ - 1) ζ₅ - 1`, `τ² = τ + 1`,
 `i² = -1`, `ζ₃² = -1 - ζ₃` and `√2² = 2`. -/
-local macro "cyc_norm" : tactic => `(tactic| (
+scoped macro "cyc_norm" : tactic => `(tactic| (
     ring_nf
     repeat (
       simp (disch := norm_num) only [zetaT_pow_of_le, zetaT_five_pow_of_two_le,
@@ -251,7 +251,7 @@ local macro "cyc_norm" : tactic => `(tactic| (
       ring_nf)))
 
 /-- `cyc_norm` in the hypothesis `h`. -/
-local macro "cyc_norm_at" h:ident : tactic => `(tactic| (
+scoped macro "cyc_norm_at" h:ident : tactic => `(tactic| (
     ring_nf at $h:ident
     repeat (
       simp (disch := norm_num) only [zetaT_pow_of_le, zetaT_five_pow_of_two_le,
@@ -261,7 +261,7 @@ local macro "cyc_norm_at" h:ident : tactic => `(tactic| (
 
 /-- Proves an equation of `2 × 2` matrices given by their entries, entry by entry, with
 `cyc_norm`. -/
-local macro "mat_eq" : tactic => `(tactic| (ext a b; fin_cases a <;> fin_cases b <;>
+scoped macro "mat_eq" : tactic => `(tactic| (ext a b; fin_cases a <;> fin_cases b <;>
     simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.smul_apply, smul_eq_mul,
       Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.empty_val', Matrix.cons_val_fin_one, Fin.mk_one, Fin.zero_eta, Fin.isValue] <;>
@@ -270,7 +270,7 @@ local macro "mat_eq" : tactic => `(tactic| (ext a b; fin_cases a <;> fin_cases b
 set_option hygiene false in
 /-- Proves that the entry at `a`, `b` of an explicit `2 × 2` matrix lies in a subfield, from
 hypotheses that the generators of the subfield lie in it. -/
-local macro "entry_mem" : tactic => `(tactic| (fin_cases a <;> fin_cases b <;>
+scoped macro "entry_mem" : tactic => `(tactic| (fin_cases a <;> fin_cases b <;>
     simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.empty_val', Matrix.cons_val_fin_one, Fin.mk_one, Fin.zero_eta, Fin.isValue] <;>
     repeat' (first | assumption | apply add_mem | apply sub_mem | apply mul_mem |
@@ -278,11 +278,11 @@ local macro "entry_mem" : tactic => `(tactic| (fin_cases a <;> fin_cases b <;>
       exact ofNat_mem _ _)))
 
 /-- Proves that a matrix belongs to the generators `rk2Mats k`. -/
-local macro "mem_rk2Mats" : tactic => `(tactic|
+scoped macro "mem_rk2Mats" : tactic => `(tactic|
     simp only [rk2Mats, Set.mem_insert_iff, Set.mem_singleton_iff, true_or, or_true])
 
 /-- Rewrites the matrix of a trace of a word in the generators to its entries. -/
-local macro "trace_entries" h:ident : tactic => `(tactic| (simp only [Matrix.trace_fin_two,
+scoped macro "trace_entries" h:ident : tactic => `(tactic| (simp only [Matrix.trace_fin_two,
     Matrix.mul_apply, Fin.sum_univ_two, Matrix.smul_apply, smul_eq_mul,
     Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.empty_val', Matrix.cons_val_fin_one, Fin.mk_one, Fin.zero_eta, Fin.isValue] at $h:ident))
