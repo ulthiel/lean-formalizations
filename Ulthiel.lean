@@ -14,6 +14,7 @@ public import Ulthiel.RepresentationTheory.FieldOfDefinition
 public import Ulthiel.RepresentationTheory.IntegralModel
 public import Ulthiel.NumberTheory.CyclotomicPID
 public import Ulthiel.ComplexReflectionGroup.ReflectionRepresentation.FieldOfDefinitionCyclotomic
+public import Ulthiel.ComplexReflectionGroup.ReflectionRepresentation.FieldOfDefinitionMultiquadratic
 public import Ulthiel.ComplexReflectionGroup.ReflectionRepresentation.RingOfDefinitionCyclotomic
 public import Ulthiel.NumberTheory.QuadraticPID
 public import Ulthiel.LinearAlgebra.FiniteOrder
