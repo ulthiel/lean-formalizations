@@ -198,7 +198,7 @@ theorem lineReflection_apply_sub_lineReflection [FiniteDimensional ℂ V] {a b :
 variable (m : ℕ)
 
 /-- The roots `e_i - e_{i+1}`, `i = 0, …, m`, and `(1, …, 1, 2 - √(m + 3))` of the matrix model
-of `A_{m+1}`, indexed by `Option (Fin (m + 1))`. -/
+of `A_{m+2}`, indexed by `Option (Fin (m + 1))`. -/
 noncomputable def aRoot : Option (Fin (m + 1)) → EuclideanSpace ℂ (Fin (m + 2))
   | none => WithLp.toLp 2 fun k => if k = Fin.last (m + 1) then 2 - rtA m else 1
   | some i => stdVec (m + 2) i.castSucc - stdVec (m + 2) i.succ
@@ -232,7 +232,7 @@ theorem inner_aRoot_some_none {i : Fin (m + 1)} (h : i ≠ Fin.last m) :
     Fin.ext_iff, Fin.val_castSucc, Fin.val_succ, Fin.val_last]
   split_ifs <;> first | omega | simp
 
-/-- **The model of `A_{m+1}` is defined over its ring of definition**: its roots form a path. -/
+/-- **The model of `A_{m+2}` is defined over its ring of definition**: its roots form a path. -/
 theorem isDefinedOverRingOfDefinition_aMats (hm : 2 ≤ m) :
     IsDefinedOverRingOfDefinition (Subgroup.closure {g | eucMatrix g ∈ aMats m}) := by
   have hspec := isPrimGroup_spec (isPrimGroup_a m) (fun _ => by
