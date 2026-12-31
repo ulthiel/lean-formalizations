@@ -154,20 +154,24 @@ theorem two_le_inertiaDeg_of_sq_eq {p : ℕ} (hp : p.Prime) {P : Ideal (𝓞 K)}
   push_cast at this
   exact this
 
+omit [NumberField K] in
 /-- If `x² = a + b x` and this equation has no rational solution, then `ℚ(x)` has degree `2`. -/
-theorem finrank_adjoin_eq_two {x : K} {a b : ℚ}
+theorem finrank_adjoin_eq_two [CharZero K] {x : K} {a b : ℚ}
     (hx : x ^ 2 = a + b * x) (hns : ∀ q : ℚ, q ^ 2 ≠ a + b * q) :
     finrank ℚ ℚ⟮x⟯ = 2 := by
-  have hint : IsIntegral ℚ x := .of_finite ℚ x
+  have hm : (Polynomial.C 1 * Polynomial.X ^ 2 + Polynomial.C (-b) * Polynomial.X +
+      Polynomial.C (-a)).Monic :=
+    (Polynomial.leadingCoeff_quadratic (R := ℚ) (b := -b) (c := -a) one_ne_zero)
+  have hroot : Polynomial.aeval x
+      (Polynomial.C 1 * Polynomial.X ^ 2 + Polynomial.C (-b) * Polynomial.X +
+        Polynomial.C (-a)) = 0 := by
+    simp [hx]
+  have hint : IsIntegral ℚ x := ⟨_, hm, by rwa [← Polynomial.aeval_def]⟩
   rw [IntermediateField.adjoin.finrank hint]
   have hle : (minpoly ℚ x).natDegree ≤ 2 := by
     have hq := Polynomial.natDegree_quadratic (R := ℚ) (a := 1) (b := -b) (c := -a) one_ne_zero
-    have hm : (Polynomial.C 1 * Polynomial.X ^ 2 + Polynomial.C (-b) * Polynomial.X +
-        Polynomial.C (-a)).Monic :=
-      (Polynomial.leadingCoeff_quadratic (R := ℚ) (b := -b) (c := -a) one_ne_zero)
     rw [← hq]
-    refine Polynomial.natDegree_le_natDegree (minpoly.min ℚ x hm ?_)
-    simp [hx]
+    exact Polynomial.natDegree_le_natDegree (minpoly.min ℚ x hm hroot)
   have h0 := minpoly.natDegree_pos hint
   have h1 : (minpoly ℚ x).natDegree ≠ 1 := by
     rw [ne_eq, minpoly.natDegree_eq_one_iff]
@@ -177,8 +181,9 @@ theorem finrank_adjoin_eq_two {x : K} {a b : ℚ}
     simpa using hx
   omega
 
+omit [NumberField K] in
 /-- If `x² = a + b x` and `b² + 4a` is not a square in `ℚ`, then `ℚ(x)` has degree `2`. -/
-theorem finrank_adjoin_eq_two_of_not_isSquare {a b : ℤ}
+theorem finrank_adjoin_eq_two_of_not_isSquare [CharZero K] {a b : ℤ}
     (hD : ¬ IsSquare (QuadraticAlgebra.discr (a : ℚ) (b : ℚ))) {x : K}
     (hx : x ^ 2 = a + b * x) : finrank ℚ ℚ⟮x⟯ = 2 := by
   have hns : ∀ q : ℚ, q ^ 2 ≠ a + b * q := fun q hq =>

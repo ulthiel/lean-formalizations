@@ -16,6 +16,7 @@ public import Ulthiel.NumberTheory.CyclotomicPID
 public import Ulthiel.ComplexReflectionGroup.ReflectionRepresentation.FieldOfDefinitionCyclotomic
 public import Ulthiel.ComplexReflectionGroup.ReflectionRepresentation.FieldOfDefinitionMultiquadratic
 public import Ulthiel.ComplexReflectionGroup.ReflectionRepresentation.RingOfDefinitionCyclotomic
+public import Ulthiel.ComplexReflectionGroup.ReflectionRepresentation.RingOfDefinitionPrimitive
 public import Ulthiel.NumberTheory.QuadraticPID
 public import Ulthiel.LinearAlgebra.FiniteOrder
 public import Ulthiel.LinearAlgebra.FiniteOrderTrace
