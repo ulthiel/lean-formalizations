@@ -32,6 +32,10 @@ Each equality consists of two bounds.
 * The field of definition contains the traces of short words in the generators (rank two) and
   the cyclic product of three roots (`G₂₄` and `G₂₇`), and these generate the field.
 
+The same normal form shows that the generator `R₂` of the model of `G₁₆` is a word in the
+generators of the model of `G₁₉` (`rk2R₂_five_eq_mul`); this is used for the ring of definition of
+`G₁₉`.
+
 The arguments are our own.
 
 ## Reference
@@ -471,5 +475,14 @@ theorem fieldOfDefinition_g20 :
     rcases hx with rfl | rfl
     · exact zetaT_three_eq_omega ▸ hωF
     · exact hτF
+
+
+/-- The generator `R₂` of the model of `G₁₆` is a word in the generators of the model of `G₁₉`:
+with `B = -(ω² ζ₅⁴) R₁ R₂`, `B R₁ B B = R₂`. -/
+theorem rk2R₂_five_eq_mul :
+    (-(zetaT 3 ^ 2 * zetaT 5 ^ 4)) • (rk2R₁ 5 * rk2R₂ 5) * rk2R₁ 5 *
+        ((-(zetaT 3 ^ 2 * zetaT 5 ^ 4)) • (rk2R₁ 5 * rk2R₂ 5)) *
+        ((-(zetaT 3 ^ 2 * zetaT 5 ^ 4)) • (rk2R₁ 5 * rk2R₂ 5)) = rk2R₂ 5 := by
+  rw [rk2R₁_eq, rk2R₂_five]; mat_eq
 
 end ComplexReflectionGroup
