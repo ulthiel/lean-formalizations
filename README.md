@@ -15,9 +15,6 @@ parts of it.
 The whole library depends only on the standard axioms of Lean and Mathlib: propositional
 extensionality (`propext`), the axiom of choice (`Classical.choice`) and the soundness of
 quotients (`Quot.sound`). The library contains no `sorry` (a placeholder for a missing proof).
-Every pull request and every push to `master` checks this with `scripts/CheckAxioms.lean`, which
-lists the axioms of every declaration of the library, and checks with `scripts/check-imports.sh`
-that `Ulthiel.lean` imports every file, so that `lake build` compiles all of them.
 
 The following commands build the library and the manual. The first downloads the compiled files
 of Mathlib; without it, `lake build` compiles Mathlib from source, which takes hours. The second
