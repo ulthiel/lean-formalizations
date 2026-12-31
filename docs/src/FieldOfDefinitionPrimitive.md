@@ -1,13 +1,12 @@
 # Fields of definition of the primitive groups
 
-The lattice argument for
+This subpage of [Fields and rings of definition](FieldOfDefinition.md) determines the field and
+the ring of definition of every primitive group other than $W(A_n)$. The rings agree with those in
+[lehrer2009unitary; Table D.1](@cite) and [lehrer2009unitary; Table D.2](@cite). The lattice
+argument for
 [Primitive groups with a principal ring of definition](FieldOfDefinition.md#Primitive-groups-with-a-principal-ring-of-definition)
-needs that the ring of definition is a principal ideal domain. This subpage of
-[Fields and rings of definition](FieldOfDefinition.md) carries out that step: it determines the
-field and the ring of definition of thirteen primitive groups, bounds the field for nine more, and
-shows that the rings of integers of the fields that occur have class number one. The rings agree
-with those in [lehrer2009unitary; Table D.1](@cite) and [lehrer2009unitary; Table D.2](@cite).
-The proofs are our own.
+needs that the ring of definition is a principal ideal domain; the page shows that this holds for
+the groups treated there. The proofs are our own.
 
 ## Setting
 
@@ -46,68 +45,79 @@ $r_c$ is a multiple of the cyclic product of the three roots.
 
 | Group | $\mathbb Q(G)$ | Group | $\mathbb Q(G)$ |
 |:------|:---------------|:------|:---------------|
+| $G_4$ | $\mathbb Q(\omega)$ | $G_{21}$ | $\mathbb Q(i,\omega,\tau)$ |
+| $G_5$ | $\mathbb Q(\omega)$ | $G_{22}$ | $\mathbb Q(i,\tau)$ |
+| $G_6$ | $\mathbb Q(\zeta_{12})$ | $G_{23}=W(H_3)$ | $\mathbb Q(\tau)$ |
 | $G_7$ | $\mathbb Q(\zeta_{12})$ | $G_{24}=W(J_3^{(4)})$ | $\mathbb Q(\lambda)$ |
-| $G_{11}$ | $\mathbb Q(\zeta_{24})$ | $G_{27}=W(J_3^{(5)})$ | $\mathbb Q(\omega,\tau)$ |
+| $G_8$ | $\mathbb Q(i)$ | $G_{25}=W(L_3)$ | $\mathbb Q(\omega)$ |
+| $G_9$ | $\mathbb Q(\zeta_8)$ | $G_{26}=W(M_3)$ | $\mathbb Q(\omega)$ |
+| $G_{10}$ | $\mathbb Q(\zeta_{12})$ | $G_{27}=W(J_3^{(5)})$ | $\mathbb Q(\omega,\tau)$ |
+| $G_{11}$ | $\mathbb Q(\zeta_{24})$ | $G_{28}=W(F_4)$ | $\mathbb Q$ |
 | $G_{12}$ | $\mathbb Q(\sqrt{-2})$ | $G_{29}=W(N_4)$ | $\mathbb Q(i)$ |
-| $G_{13}$ | $\mathbb Q(\zeta_8)$ | $G_{31}=W(O_4)$ | $\mathbb Q(i)$ |
-| $G_{15}$ | $\mathbb Q(\zeta_{24})$ | $G_{33}=W(K_5)$ | $\mathbb Q(\omega)$ |
-| $G_{20}$ | $\mathbb Q(\omega,\tau)$ | $G_{34}=W(K_6)$ | $\mathbb Q(\omega)$ |
-| $G_{22}$ | $\mathbb Q(i,\tau)$ | | |
-
-The fields of definition of $W(E_6)$, $W(E_7)$, $W(E_8)$ and $W(F_4)$ are $\mathbb Q$; those of
-$W(H_3)$ and $W(H_4)$ lie in $\mathbb Q(\tau)$, and those of $W(L_3)$, $W(M_3)$ and $W(L_4)$ lie
-in $\mathbb Q(\omega)$.
+| $G_{13}$ | $\mathbb Q(\zeta_8)$ | $G_{30}=W(H_4)$ | $\mathbb Q(\tau)$ |
+| $G_{14}$ | $\mathbb Q(\omega,\sqrt{-2})$ | $G_{31}=W(O_4)$ | $\mathbb Q(i)$ |
+| $G_{15}$ | $\mathbb Q(\zeta_{24})$ | $G_{32}=W(L_4)$ | $\mathbb Q(\omega)$ |
+| $G_{16}$ | $\mathbb Q(\zeta_5)$ | $G_{33}=W(K_5)$ | $\mathbb Q(\omega)$ |
+| $G_{17}$ | $\mathbb Q(\zeta_{20})$ | $G_{34}=W(K_6)$ | $\mathbb Q(\omega)$ |
+| $G_{18}$ | $\mathbb Q(\zeta_{15})$ | $G_{35}=W(E_6)$ | $\mathbb Q$ |
+| $G_{19}$ | $\mathbb Q(\zeta_{60})$ | $G_{36}=W(E_7)$ | $\mathbb Q$ |
+| $G_{20}$ | $\mathbb Q(\omega,\tau)$ | $G_{37}=W(E_8)$ | $\mathbb Q$ |
 
 The proof is our own.
 
 ```lean-decl
 ComplexReflectionGroup.fieldOfDefinition_g7
-ComplexReflectionGroup.fieldOfDefinition_j34
-ComplexReflectionGroup.fieldOfDefinition_e6_le
+ComplexReflectionGroup.fieldOfDefinition_g21
+ComplexReflectionGroup.fieldOfDefinition_h3
 ```
 
 *Idea of the proof.* For the upper bounds, the generators of the matrix model have entries in the
 field after conjugation by a suitable matrix. Mostly this is a diagonal matrix; for $G_{12}$,
 $G_{20}$ and $G_{22}$ its columns are a vector and its image under a generator, whose span over
-the field is invariant under the group. For the lower bounds,
-the traces of products of at most three generators generate the field for the groups of rank $2$,
-and one cyclic product of three roots for the others.
+the field is invariant under the group, and $G_{14}$ and $G_{21}$ use the matrices of $G_{12}$ and
+$G_{20}$. For the lower bounds, the traces of products of at most three generators generate the
+field for the groups of rank $2$; for the others, one cyclic product of three roots or the trace
+of a reflection of order $3$ does.
 
 ## The rings of definition
 
-The ring of definition is the ring of integers of the field of definition, so for the thirteen
-groups above it is the ring of integers of a known number field.
+The ring of definition is the ring of integers of the field of definition, so it is determined by
+the table above.
 
-**Theorem.** The matrix models of the following groups have the given rings of definition.
+**Theorem.** The matrix models of the groups in the table above have the rings of definition
+given by their fields of definition as follows.
 
-| Group | $\mathbb Z(G)$ | Group | $\mathbb Z(G)$ |
-|:------|:---------------|:------|:---------------|
-| $G_7$ | $\mathbb Z[i,\omega]$ | $G_{24}=W(J_3^{(4)})$ | $\mathbb Z[\lambda]$ |
-| $G_{11}$ | $\mathbb Z[\zeta_8,\omega]$ | $G_{27}=W(J_3^{(5)})$ | $\mathbb Z[\omega,\tau]$ |
-| $G_{12}$ | $\mathbb Z[\sqrt{-2}]$ | $G_{29}=W(N_4)$ | $\mathbb Z[i]$ |
-| $G_{13}$ | $\mathbb Z[\zeta_8]$ | $G_{31}=W(O_4)$ | $\mathbb Z[i]$ |
-| $G_{15}$ | $\mathbb Z[\zeta_8,\omega]$ | $G_{33}=W(K_5)$ | $\mathbb Z[\omega]$ |
-| $G_{20}$ | $\mathbb Z[\omega,\tau]$ | $G_{34}=W(K_6)$ | $\mathbb Z[\omega]$ |
-| $G_{22}$ | $\mathbb Z[i,\tau]$ | | |
+| $\mathbb Q(G)$ | $\mathbb Z(G)$ | $\mathbb Q(G)$ | $\mathbb Z(G)$ |
+|:---------------|:---------------|:---------------|:---------------|
+| $\mathbb Q$ | $\mathbb Z$ | $\mathbb Q(\zeta_{12})$ | $\mathbb Z[i,\omega]$ |
+| $\mathbb Q(i)$ | $\mathbb Z[i]$ | $\mathbb Q(\zeta_{15})$ | $\mathbb Z[\omega,\zeta_5]$ |
+| $\mathbb Q(\omega)$ | $\mathbb Z[\omega]$ | $\mathbb Q(\zeta_{20})$ | $\mathbb Z[i,\zeta_5]$ |
+| $\mathbb Q(\tau)$ | $\mathbb Z[\tau]$ | $\mathbb Q(\zeta_{24})$ | $\mathbb Z[\zeta_8,\omega]$ |
+| $\mathbb Q(\lambda)$ | $\mathbb Z[\lambda]$ | $\mathbb Q(\zeta_{60})$ | $\mathbb Z[i,\omega,\zeta_5]$ |
+| $\mathbb Q(\sqrt{-2})$ | $\mathbb Z[\sqrt{-2}]$ | $\mathbb Q(i,\tau)$ | $\mathbb Z[i,\tau]$ |
+| $\mathbb Q(\zeta_5)$ | $\mathbb Z[\zeta_5]$ | $\mathbb Q(\omega,\tau)$ | $\mathbb Z[\omega,\tau]$ |
+| $\mathbb Q(\zeta_8)$ | $\mathbb Z[\zeta_8]$ | $\mathbb Q(\omega,\sqrt{-2})$ | $\mathbb Z[\omega,\sqrt{-2}]$ |
+| | | $\mathbb Q(i,\omega,\tau)$ | $\mathbb Z[i,\omega,\tau]$ |
 
 These are the rings of definition in [lehrer2009unitary; Table D.1](@cite) and
 [lehrer2009unitary; Table D.2](@cite). The proof is our own.
 
 ```lean-decl
 ComplexReflectionGroup.ringOfDefinition_g7
-ComplexReflectionGroup.ringOfDefinition_g22
-NumberField.adjoin_pair_eq_top_of_isCoprime
+ComplexReflectionGroup.ringOfDefinition_g21
+NumberField.adjoin_triple_eq_top_of_isCoprime
 ```
 
 *Idea of the proof.* The ring of integers of $\mathbb Q(\zeta_n)$ is $\mathbb Z[\zeta_n]$, by
-Mathlib, and $\mathbb Z[\zeta_{12}]=\mathbb Z[i,\omega]$ and
-$\mathbb Z[\zeta_{24}]=\mathbb Z[\zeta_8,\omega]$, since $\zeta_{12}=i^3\omega$ and
-$\zeta_{24}=\zeta_8^3\omega^2$. If $\alpha^2=a+b\alpha$ and $b^2+4a$ is a fundamental
-discriminant, the ring of integers of $\mathbb Q(\alpha)$ is $\mathbb Z[\alpha]$; this gives
-$\sqrt{-2}$ and $\lambda$, with discriminants $-8$ and $-7$. In $\mathbb Q(i,\tau)$ and
-$\mathbb Q(\omega,\tau)$ the quadratic subfields $\mathbb Q(i)$ or $\mathbb Q(\omega)$ and
-$\mathbb Q(\tau)$ have coprime discriminants, so their rings of integers generate the ring of
-integers of the compositum.
+Mathlib, and the identities $\zeta_{12}=i^3\omega$, $\zeta_{15}=\omega^2\zeta_5^2$,
+$\zeta_{20}=i\zeta_5^4$, $\zeta_{24}=\zeta_8^3\omega^2$ and $\zeta_{60}=i^3\omega^2\zeta_5^3$ give the
+other generators. If $\alpha^2=a+b\alpha$ and $b^2+4a$ is a fundamental discriminant, the ring of
+integers of $\mathbb Q(\alpha)$ is $\mathbb Z[\alpha]$; this gives $i$, $\omega$, $\tau$,
+$\sqrt{-2}$ and $\lambda$, with discriminants $-4$, $-3$, $5$, $-8$ and $-7$. In
+$\mathbb Q(i,\tau)$, $\mathbb Q(\omega,\tau)$ and $\mathbb Q(\omega,\sqrt{-2})$ the two quadratic
+subfields have coprime discriminants, so their rings of integers generate the ring of integers of
+the compositum. The same argument applies to $\mathbb Q(i,\omega)$, of discriminant $144$, and
+$\mathbb Q(\tau)$ in $\mathbb Q(i,\omega,\tau)$.
 
 ## Class number one
 

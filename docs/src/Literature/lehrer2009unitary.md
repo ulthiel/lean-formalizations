@@ -545,14 +545,14 @@ Manual: [Invariants of finite reflection groups › Steinberg's theorem](../Inva
 Lean: [`InvariantTheory.exists_basicInvariants_eigen`](@lean)
 
 **Table D.1.** The primitive reflection groups of rank $2$ and their rings of definition.\
-Status: Partially formalized (the rings of definition of $G_7$, $G_{11}$, $G_{12}$, $G_{13}$, $G_{15}$, $G_{20}$, $G_{22}$)\
+Status: Partially formalized (the rings of definition)\
 Manual: [Fields of definition of the primitive groups › The rings of definition](../FieldOfDefinitionPrimitive.md#The-rings-of-definition)\
-Lean: [`ComplexReflectionGroup.ringOfDefinition_g7`](@lean), [`ComplexReflectionGroup.ringOfDefinition_g12`](@lean), [`ComplexReflectionGroup.ringOfDefinition_g20`](@lean)
+Lean: [`ComplexReflectionGroup.ringOfDefinition_g4`](@lean), [`ComplexReflectionGroup.ringOfDefinition_g14`](@lean), [`ComplexReflectionGroup.ringOfDefinition_g21`](@lean)
 
 **Table D.2.** Data of the line systems: $36$, $63$, $120$, $60$, $45$, $126$, $40$, $60$ lines for $E_6$, $E_7$, $E_8$, $H_4$, $K_5$, $K_6$, $N_4$, $O_4$, and the rings of definition.\
-Status: Partially formalized (the order $(n+1)!$ of $W(A_n)$, the numbers of lines of $E_6$, $E_7$, $E_8$, $H_4$, $K_5$, $K_6$, $N_4$, $O_4$, and the rings of definition of $G_{24}$, $G_{27}$, $G_{29}$, $G_{31}$, $G_{33}$, $G_{34}$)\
+Status: Partially formalized (the order $(n+1)!$ of $W(A_n)$, the numbers of lines of $E_6$, $E_7$, $E_8$, $H_4$, $K_5$, $K_6$, $N_4$, $O_4$, and the rings of definition of all groups other than $W(A_n)$)\
 Manual: [Reflection representations › Orders of the primitive groups](../ReflectionRepresentations.md#Orders-of-the-primitive-groups), [Fields of definition of the primitive groups › The rings of definition](../FieldOfDefinitionPrimitive.md#The-rings-of-definition)\
-Lean: [`ComplexReflectionGroup.card_aGroup`](@lean), [`ComplexReflectionGroup.ncard_e8`](@lean), [`ComplexReflectionGroup.ncard_k6`](@lean), [`ComplexReflectionGroup.ringOfDefinition_j34`](@lean)
+Lean: [`ComplexReflectionGroup.card_aGroup`](@lean), [`ComplexReflectionGroup.ncard_e8`](@lean), [`ComplexReflectionGroup.ncard_k6`](@lean), [`ComplexReflectionGroup.ringOfDefinition_h3`](@lean), [`ComplexReflectionGroup.ringOfDefinition_e8`](@lean)
 
 ```correction
 item: Proposition 2.10
