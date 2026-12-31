@@ -550,9 +550,9 @@ Manual: [Fields of definition of the primitive groups › The rings of definitio
 Lean: [`ComplexReflectionGroup.ringOfDefinition_g4`](@lean), [`ComplexReflectionGroup.ringOfDefinition_g14`](@lean), [`ComplexReflectionGroup.ringOfDefinition_g21`](@lean)
 
 **Table D.2.** Data of the line systems: $36$, $63$, $120$, $60$, $45$, $126$, $40$, $60$ lines for $E_6$, $E_7$, $E_8$, $H_4$, $K_5$, $K_6$, $N_4$, $O_4$, and the rings of definition.\
-Status: Partially formalized (the order $(n+1)!$ of $W(A_n)$, the numbers of lines of $E_6$, $E_7$, $E_8$, $H_4$, $K_5$, $K_6$, $N_4$, $O_4$, and the rings of definition of all groups other than $W(A_n)$)\
+Status: Partially formalized (the order $(n+1)!$ of $W(A_n)$, the numbers of lines of $E_6$, $E_7$, $E_8$, $H_4$, $K_5$, $K_6$, $N_4$, $O_4$, and the rings of definition)\
 Manual: [Reflection representations › Orders of the primitive groups](../ReflectionRepresentations.md#Orders-of-the-primitive-groups), [Fields of definition of the primitive groups › The rings of definition](../FieldOfDefinitionPrimitive.md#The-rings-of-definition)\
-Lean: [`ComplexReflectionGroup.card_aGroup`](@lean), [`ComplexReflectionGroup.ncard_e8`](@lean), [`ComplexReflectionGroup.ncard_k6`](@lean), [`ComplexReflectionGroup.ringOfDefinition_h3`](@lean), [`ComplexReflectionGroup.ringOfDefinition_e8`](@lean)
+Lean: [`ComplexReflectionGroup.card_aGroup`](@lean), [`ComplexReflectionGroup.ncard_e8`](@lean), [`ComplexReflectionGroup.ncard_k6`](@lean), [`ComplexReflectionGroup.ringOfDefinition_a`](@lean), [`ComplexReflectionGroup.ringOfDefinition_h3`](@lean)
 
 ```correction
 item: Proposition 2.10

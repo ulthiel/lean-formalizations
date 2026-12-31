@@ -1,7 +1,7 @@
 # Fields of definition of the primitive groups
 
 This subpage of [Fields and rings of definition](FieldOfDefinition.md) determines the field and
-the ring of definition of every primitive group other than $W(A_n)$. The rings agree with those in
+the ring of definition of every primitive group. The rings agree with those in
 [lehrer2009unitary; Table D.1](@cite) and [lehrer2009unitary; Table D.2](@cite). The lattice
 argument for
 [Primitive groups with a principal ring of definition](FieldOfDefinition.md#Primitive-groups-with-a-principal-ring-of-definition)
@@ -41,7 +41,8 @@ $r_c$ is a multiple of the cyclic product of the three roots.
 
 ## The fields of definition
 
-**Theorem.** The matrix models of the following groups have the given fields of definition.
+**Theorem.** The matrix models of the following groups have the given fields of definition; the
+matrix models of the groups $W(A_n)$, $n\ge4$, have the field of definition $\mathbb Q$.
 
 | Group | $\mathbb Q(G)$ | Group | $\mathbb Q(G)$ |
 |:------|:---------------|:------|:---------------|
@@ -68,7 +69,7 @@ The proof is our own.
 ```lean-decl
 ComplexReflectionGroup.fieldOfDefinition_g7
 ComplexReflectionGroup.fieldOfDefinition_g21
-ComplexReflectionGroup.fieldOfDefinition_h3
+ComplexReflectionGroup.fieldOfDefinition_a
 ```
 
 *Idea of the proof.* For the upper bounds, the generators of the matrix model have entries in the
@@ -77,7 +78,9 @@ $G_{20}$ and $G_{22}$ its columns are a vector and its image under a generator, 
 the field is invariant under the group, and $G_{14}$ and $G_{21}$ use the matrices of $G_{12}$ and
 $G_{20}$. For the lower bounds, the traces of products of at most three generators generate the
 field for the groups of rank $2$; for the others, one cyclic product of three roots or the trace
-of a reflection of order $3$ does.
+of a reflection of order $3$ does. For $W(A_n)$, the roots of the matrix model, with the last one
+rescaled, have norm $\sqrt2$ and integral inner products, so the generators have integral matrices
+in the basis of roots.
 
 ## The rings of definition
 

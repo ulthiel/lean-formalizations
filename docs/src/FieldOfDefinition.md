@@ -14,7 +14,7 @@ a principal ideal domain, and otherwise arguments of our own. The subpage
 [Unitary models](FieldOfDefinitionUnitary.md) asks whether the matrices over a field can be chosen
 unitary, and the subpage
 [Fields of definition of the primitive groups](FieldOfDefinitionPrimitive.md) determines
-$\mathbb Q(G)$ and $\mathbb Z(G)$ for all primitive groups other than $W(A_n)$.
+$\mathbb Q(G)$ and $\mathbb Z(G)$ for all primitive groups.
 
 ## Setting
 
