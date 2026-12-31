@@ -43,7 +43,7 @@ theorem matsTo_sub_two (F : (d : ℕ) → Set (Matrix (Fin (d + 2)) (Fin (d + 2)
     matsTo (j + 2) (F (j + 2 - 2)) = F j :=
   matsTo_self (F j)
 
-/-- The reflection matrices of the roots `aRoots m` of `A_{m+1}`. -/
+/-- The reflection matrices of the roots `aRoots m` of `A_{m+2}`. -/
 noncomputable def aMats (m : ℕ) : Set (Matrix (Fin (m + 2)) (Fin (m + 2)) ℂ) :=
   (fun a => reflMat a (-1)) '' aRoots m
 

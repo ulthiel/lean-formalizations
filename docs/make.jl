@@ -83,6 +83,11 @@ makedocs(
                 ],
                 "Invariants of finite reflection groups" => "InvariantTheory.md",
                 "Reflection representations" => "ReflectionRepresentations.md",
+                "Fields and rings of definition" => [
+                    "Fields and rings of definition" => "FieldOfDefinition.md",
+                    "Unitary models" => "FieldOfDefinitionUnitary.md",
+                    "Fields of definition of the primitive groups" => "FieldOfDefinitionPrimitive.md",
+                ],
             ],
             "The Cohen classification" => [
                 "The Cohen classification" => "CohenClassification.md",
