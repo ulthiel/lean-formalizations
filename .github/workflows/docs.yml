@@ -45,7 +45,10 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v4
+      - run: scripts/check-imports.sh
       - uses: leanprover/lean-action@v1
+      # The axioms of all declarations of the library, from the compiled files of the build.
+      - run: lake env lean scripts/CheckAxioms.lean
       - uses: julia-actions/setup-julia@v2
         with:
           version: '1'
