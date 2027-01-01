@@ -24,7 +24,12 @@ are defined in `Classification/CohenList.lean`, which also gives their sources.
   `(4 cos²(b π/m) - 4, 4 cos²(a π/m) - 4)` (`IsQRTypeOf.hasQuaternionAlgebra_dic_of_eq`).
 * Of the six groups `sporadicPairs`, five have `(-1, -1)`, over `ℚ`, `ℚ(√2)` or `ℚ(√5)`, and one
   has the algebra `(-2, -5)` over `ℚ`. Its pairs consist of an element of the binary icosahedral
-  group and its conjugate under `√5 ↦ -√5`, so that the traces are rational.
+  group and its conjugate under `√5 ↦ -√5`, so that the traces are rational. This group is the
+  group `SL₂(5) : 2` over the quaternion algebra ramified at `5` and `∞` of [Neb98, Theorem 12.1].
+
+## Reference
+
+* [Neb98] G. Nebe, *Finite quaternionic matrix groups*, Representation Theory 2 (1998), 106–223.
 -/
 
 @[expose] public section
@@ -541,7 +546,8 @@ theorem mem_ring_galPairs {q : ℍ} (a b c d : ℚ)
   rw [h]; ext <;> simp [toQuat, sub_eq_add_neg]
 
 /-- The group given by the pairs `(I, C₁, α)` has the trace field `ℚ` and the quaternion algebra
-`(-2, -5)`. -/
+`(-2, -5)`. It is the group `SL₂(5) : 2` of [Neb98, Theorem 12.1], where the algebra is described as
+the quaternion algebra over `ℚ` ramified at `5` and `∞`. -/
 theorem IsQRTypeOf.hasQuaternionAlgebra_pairs_three (h : IsQRTypeOf J G (.pairs 3)) :
     HasQuaternionAlgebra G 2 ⊥ (-2) (-5) := by
   have hτ : (QRType.pairs 3).Valid := trivial

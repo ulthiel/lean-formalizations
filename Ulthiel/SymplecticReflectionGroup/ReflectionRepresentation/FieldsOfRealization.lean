@@ -18,9 +18,9 @@ Let `ρ` be an irreducible symplectic reflection representation of a finite grou
 `K` be its character field. Every field over which `ρ` can be written by matrices contains `K`, but
 `K` itself is not such a field, since it is real and `ρ` is not
 (`SymplecticFieldOfDefinition.lean`). The `K`-algebra spanned by the image of `ρ` is the algebra of
-`n × n` matrices over a quaternion algebra `D` with center `K`
-(`QuaternionAlgebraOfDefinition.lean`). Here we describe the fields over which `ρ` can be written in
-terms of `D`. We show:
+`n × n` matrices over a quaternion algebra `D` with center `K`, a case of the theorem of Brauer and
+Speiser [Neb98, Section 3] (`QuaternionAlgebraOfDefinition.lean`). Here we describe the fields over
+which `ρ` can be written in terms of `D`. We show:
 
 * `ρ` can be written over a subfield `E` of `ℂ` if and only if `E` contains `K` and `D` splits over
   `E` (`SymplecticReflectionGroup.exists_basis_toMatrix_mem_iff_isSplit`);
@@ -37,6 +37,10 @@ The first, second and last statement are standard facts on splitting fields of c
 algebras. They hold for every representation of a group whose image spans a matrix algebra over a
 quaternion algebra, and the first and last are stated in this generality. The proof of the third is
 our own.
+
+## Reference
+
+* [Neb98] G. Nebe, *Finite quaternionic matrix groups*, Representation Theory 2 (1998), 106–223.
 -/
 
 @[expose] public section
