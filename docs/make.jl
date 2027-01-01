@@ -89,10 +89,18 @@ makedocs(
                     "Fields of definition of the primitive groups" => "FieldOfDefinitionPrimitive.md",
                 ],
             ],
-            "The Cohen classification" => [
-                "The Cohen classification" => "CohenClassification.md",
-                "Imprimitive groups" => "CohenImprimitive.md",
-                "Primitive groups" => "CohenPrimitive.md",
+            "Symplectic reflection groups" => [
+                "The Cohen classification" => [
+                    "The Cohen classification" => "CohenClassification.md",
+                    "Imprimitive groups" => "CohenImprimitive.md",
+                    "Primitive groups" => "CohenPrimitive.md",
+                ],
+                "Symplectic reflection representations" => "SymplecticReflectionRepresentations.md",
+                "Fields of definition and quaternion algebras" => [
+                    "Fields of definition and quaternion algebras" => "SymplecticFieldOfDefinition.md",
+                    "The quaternion algebras of the groups" => "SymplecticQuaternionAlgebras.md",
+                    "Realization over maximal orders" => "SymplecticMaximalOrders.md",
+                ],
             ],
         ],
         "Literature" => ["Overview" => "Literature.md", literature...],

@@ -4,7 +4,9 @@
 classification is formalized, with existence and non-conjugacy of all groups; it is stated on
 [The Cohen classification](../CohenClassification.md), and its proof is on
 [Imprimitive symplectic reflection groups](../CohenImprimitive.md) and
-[Primitive symplectic reflection groups](../CohenPrimitive.md).
+[Primitive symplectic reflection groups](../CohenPrimitive.md). That groups of different types are
+not isomorphic, up to two exceptions, is on
+[Symplectic reflection representations](../SymplecticReflectionRepresentations.md).
 
 ## Results
 
@@ -233,10 +235,10 @@ Status: Formalized\
 Manual: [Primitive symplectic reflection groups › The root data of Table II](../CohenPrimitive.md#The-root-data-of-Table-II)\
 Lean: [`SymplecticReflectionGroup.reflClosure_cohenU`](@lean)
 
-**Table III (O₃).** $W(O_3)$ has order $1440$.\
-Status: Partially formalized (only the order)\
-Manual: [Primitive symplectic reflection groups › The thirteen groups primitive over the complex numbers](../CohenPrimitive.md#The-thirteen-groups-primitive-over-the-complex-numbers)\
-Lean: [`SymplecticReflectionGroup.OrderThree.card_o3Model`](@lean)
+**Table III.** The orders and the structure of the thirteen groups; $W(O_1)$ is a double cover of the alternating group of degree five.\
+Status: Partially formalized (the orders of the six groups of rank two, and that $W(O_1)$ is isomorphic to the binary icosahedral group)\
+Manual: [Symplectic reflection representations › Groups with central abelian normal subgroups](../SymplecticReflectionRepresentations.md#Groups-with-central-abelian-normal-subgroups)\
+Lean: [`SymplecticReflectionGroup.IsCohenPrimitiveOf.card_four`](@lean), [`SymplecticReflectionGroup.IsQRTypeOf.nonempty_mulEquiv_ico`](@lean)
 
 ```correction
 item: Example 1.1, Theorems 2.6, 2.9, 3.6 and 4.2
@@ -569,8 +571,9 @@ is conjugate to one of thirteen groups, that these are symplectic reflection gro
 $\mathbb C$, and that they are pairwise non-conjugate. The groups are given by models of the
 formalization; the reflections in the root lines of Table II, with the corrections to the rows
 $O_1$, $O_3$ and $T$, generate these models in explicit frames. Of the data of Table III, the
-order of $W(O_3)$ is formalized. The proof does not use the classifications of primitive complex
-linear groups by Huffman, Wales and Blichfeldt on which Cohen relies; it follows the proof of the
-Shephard–Todd classification in [lehrer2009unitary](@cite), see
+orders of the groups of rank two and the structure of $W(O_1)$ are formalized. The proof does not
+use the classifications of primitive complex linear groups by Huffman, Wales and Blichfeldt on which
+Cohen relies; it follows the proof of the Shephard–Todd classification in
+[lehrer2009unitary](@cite), see
 [Primitive symplectic reflection groups](../CohenPrimitive.md#The-thirteen-groups-primitive-over-the-complex-numbers).
 ```

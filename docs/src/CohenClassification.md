@@ -220,6 +220,9 @@ This is the classification of
 SymplecticReflectionGroup.cohen_compact
 ```
 
+Groups of different types and the same rank are not even isomorphic as abstract groups; see
+[Symplectic reflection representations](SymplecticReflectionRepresentations.md#Isomorphic-groups-and-types).
+
 ## Idea of the proof
 
 ![Structure of the proof](assets/cohen-proof.svg)
