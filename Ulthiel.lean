@@ -22,6 +22,7 @@ public import Ulthiel.ComplexReflectionGroup.ReflectionRepresentation.RingOfDefi
 public import Ulthiel.ComplexReflectionGroup.ReflectionRepresentation.RingOfDefinitionPrimitiveRings
 public import Ulthiel.NumberTheory.QuadraticPID
 public import Ulthiel.NumberTheory.QuadraticRingOfIntegers
+public import Ulthiel.LinearAlgebra.DefiniteQuaternionAlgebra
 public import Ulthiel.LinearAlgebra.FiniteOrder
 public import Ulthiel.LinearAlgebra.FiniteOrderTrace
 public import Ulthiel.LinearAlgebra.Irreducible
@@ -315,6 +316,11 @@ public import Ulthiel.SymplecticReflectionGroup.ReflectionRepresentation.Symplec
 public import Ulthiel.SymplecticReflectionGroup.ReflectionRepresentation.SymmetricCube
 public import Ulthiel.SymplecticReflectionGroup.ReflectionRepresentation.ExceptionalIsomorphisms
 public import Ulthiel.SymplecticReflectionGroup.ReflectionRepresentation.Uniqueness
+public import Ulthiel.SymplecticReflectionGroup.ReflectionRepresentation.CharacterAlgebra
+public import Ulthiel.SymplecticReflectionGroup.ReflectionRepresentation.EntryRing
+public import Ulthiel.SymplecticReflectionGroup.ReflectionRepresentation.QuaternionAlgebraOfDefinition
+public import Ulthiel.SymplecticReflectionGroup.ReflectionRepresentation.FieldOfDefinitionComplex
+public import Ulthiel.SymplecticReflectionGroup.ReflectionRepresentation.SymplecticFieldOfDefinition
 public import Ulthiel.TensorCategory.BraidGroup
 public import Ulthiel.TensorCategory.Center
 public import Ulthiel.TensorCategory.CenterAbelian
