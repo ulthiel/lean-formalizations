@@ -512,17 +512,16 @@ theorem two_mul_zetaT_re {n : ℕ} (hn : 0 < n) : 2 * (zetaT (2 * n)).re = cosR 
 
 /-! ### From the type to the group -/
 
-/-- A group of a type `E(H)` is the group `E(H)` for some Lagrangian plane and some orthonormal
-basis of it. -/
+/-- A group of a type `E(H)` is conjugate by an isometry to the group `E(H)` for some Lagrangian
+plane, some orthonormal basis of it and some reflection `s`. -/
 theorem IsQRTypeOf.exists_cohenE {t n : ℕ} {tw : Bool} (hτ : (QRType.groupE t n tw).Valid)
     (h : IsQRTypeOf J G (.groupE t n tw)) :
     ∃ (W : Submodule ℂ V) (hW : IsLagrangian J W) (_ : finrank ℂ W = 2) (f₁ f₂ : W)
       (_ : ‖f₁‖ = 1) (_ : ‖f₂‖ = 1) (_ : ⟪f₁, f₂⟫_ℂ = 0) (s : V ≃ₗᵢ[ℂ] V)
       (_ : IsCohenSwap J s (f₁ : V) f₂),
       IsQRTypeOf J (cohenE hW (cohenH f₁ f₂ t n tw) s) (.groupE t n tw) ∧
-      ∀ (K : Subfield ℂ) (α β : K),
-        HasQuaternionAlgebra (cohenE hW (cohenH f₁ f₂ t n tw) s) 2 K α β →
-        HasQuaternionAlgebra G 2 K α β := by
+      ∃ w : V ≃ₗᵢ[ℂ] V,
+        G.map (MulAut.conj w).toMonoidHom = cohenE hW (cohenH f₁ f₂ t n tw) s := by
   obtain ⟨hV, h⟩ := h
   have h0 : IsCohenEOf J G t n tw := h
   obtain ⟨W, hW, hdim, f₁, f₂, hf₁, hf₂, hf₁₂, -⟩ := h
@@ -530,9 +529,9 @@ theorem IsQRTypeOf.exists_cohenE {t n : ℕ} {tw : Bool} (hτ : (QRType.groupE t
   have h1 : IsCohenEOf J (cohenE hW (cohenH f₁ f₂ t n tw) s) t n tw :=
     ⟨W, hW, hdim, f₁, f₂, hf₁, hf₂, hf₁₂, f₁, f₂, f₁.2, f₂.2,
       hf₁, hf₂, hf₁₂, s, hs, hτ.1, hτ.2, rfl⟩
-  refine ⟨W, hW, hdim, f₁, f₂, hf₁, hf₂, hf₁₂, s, hs, ⟨hV, h1⟩, fun K α β h2 => ?_⟩
+  refine ⟨W, hW, hdim, f₁, f₂, hf₁, hf₂, hf₁₂, s, hs, ⟨hV, h1⟩, ?_⟩
   obtain ⟨w, -, hw⟩ := h0.exists_conj h1
-  exact HasQuaternionAlgebra.of_map_conj w (hw ▸ h2)
+  exact ⟨w, hw⟩
 
 omit [FiniteDimensional ℂ V] in
 theorem ActsAs.triple {D : Subring ℍ} {e₁ e₂ : V} {d y : ℂ} {r : ℝ} {a b c : ℍ}
@@ -595,8 +594,8 @@ theorem IsQRTypeOf.hasQuaternionAlgebra_groupE {t n : ℕ} {tw : Bool}
     (hgen : ∀ F : Subfield ℂ, cosR n 1 ∈ realField F →
       2 * ((z * zetaT t).re + z.re) ∈ realField F → K ≤ F) :
     HasQuaternionAlgebra G 2 K α β := by
-  obtain ⟨W, hW, hdim, f₁, f₂, hf₁, hf₂, hf₁₂, s, hs, h', hred⟩ := h.exists_cohenE hτ
-  refine hred K α β ?_
+  obtain ⟨W, hW, hdim, f₁, f₂, hf₁, hf₂, hf₁₂, s, hs, h', w, hw⟩ := h.exists_cohenE hτ
+  refine HasQuaternionAlgebra.of_map_conj w (hw ▸ ?_)
   have := h'.nontrivial hτ
   have hirr := h'.isIrreducible hτ trivial
   have := h'.finite hτ
