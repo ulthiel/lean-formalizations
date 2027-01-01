@@ -222,6 +222,8 @@ SymplecticReflectionGroup.cohen_compact
 
 Groups of different types and the same rank are not even isomorphic as abstract groups; see
 [Symplectic reflection representations](SymplecticReflectionRepresentations.md#Isomorphic-groups-and-types).
+The fields over which the groups can be written by matrices are determined on the page
+[Fields of definition and quaternion algebras](SymplecticFieldOfDefinition.md).
 
 ## Idea of the proof
 

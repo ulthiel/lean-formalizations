@@ -100,6 +100,7 @@ makedocs(
                     "Fields of definition and quaternion algebras" => "SymplecticFieldOfDefinition.md",
                     "The quaternion algebras of the groups" => "SymplecticQuaternionAlgebras.md",
                     "Realization over maximal orders" => "SymplecticMaximalOrders.md",
+                    "Realization over rings of integers" => "SymplecticRingsOfIntegers.md",
                 ],
             ],
         ],

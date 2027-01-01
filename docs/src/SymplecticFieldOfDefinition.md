@@ -10,9 +10,11 @@ character values suffices. If it is irreducible, its image spans a matrix algebr
 algebra, a case of the theorem of Brauer and Speiser [nebe1998finite; Section 3](@cite), and the
 fields are those over which this algebra splits. In particular, there is no smallest one. The proofs
 are our own. The subpage [The quaternion algebras of the groups](SymplecticQuaternionAlgebras.md)
-determines the field and the algebra for every group of the Cohen list, and the subpage
-[Realization over maximal orders](SymplecticMaximalOrders.md) replaces the field of definition by the
-quaternion algebra and its ring of integers by a maximal order.
+determines the field and the algebra for every group of the Cohen list. Two further subpages ask for
+integral matrices: the subpage [Realization over maximal orders](SymplecticMaximalOrders.md) for
+matrices over a maximal order of the quaternion algebra, and the subpage
+[Realization over rings of integers](SymplecticRingsOfIntegers.md) for matrices over the ring of
+integers of the character field or of a quadratic extension of it.
 
 ## Setting
 
@@ -132,7 +134,9 @@ SymplecticReflectionGroup.nonempty_algEquiv_of_mem_range
 ```
 
 By part 2, $\rho$ can be written over a quadratic extension of $K$, for instance over
-$K(\sqrt\alpha)$.
+$K(\sqrt\alpha)$. For a suitable quadratic extension, the matrices can be chosen over its ring of
+integers; see
+[Representations over rings of integers](SymplecticRingsOfIntegers.md#Representations-over-rings-of-integers).
 
 *Idea of the proof.* If $\rho$ can be written over $E$, then the $E$-algebra spanned by $\rho(G)$ is
 both the algebra of $2n\times2n$ matrices over $E$ and the algebra of $n\times n$ matrices over

@@ -37,6 +37,16 @@ Manual: [Realization over maximal orders › Lattices over Euclidean orders](../
 Lean: [`Subring.hasPrincipalLeftIdeals_of_norm`](@lean)
 
 ```comment
+item: Paragraph 11.3.1
+
+The book shows that every rational quaternion has a Hurwitz quaternion at distance less than $1$, which
+gives the division with remainder in the Hurwitz order. In the formalization this is a step in the proof
+that every finite group with character field $\mathbb Q$ and quaternion algebra $(-1,-1)$ can be written
+over a maximal order; see
+[Euclidean orders for five quaternion algebras](../SymplecticMaximalOrders.md#Euclidean-orders-for-five-quaternion-algebras).
+```
+
+```comment
 item: Paragraphs 11.5.4 and 11.5.7
 
 The book shows that the binary octahedral group and the binary icosahedral group generate maximal

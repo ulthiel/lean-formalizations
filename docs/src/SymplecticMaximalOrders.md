@@ -8,7 +8,8 @@ group that is irreducible over $\mathbb C$ cannot be written over its character 
 quaternion algebra $D$, where maximal orders take the place of the ring of integers. The main result
 is that every such group can be written by matrices over a maximal order of $D$. It is our own; its
 proof uses Euclidean orders in quaternion algebras, for which the source is
-[voight2021quaternion](@cite).
+[voight2021quaternion](@cite). Matrices over the ring of integers of a field over which $D$ splits are
+the subject of the page [Realization over rings of integers](SymplecticRingsOfIntegers.md).
 
 ## Setting
 
