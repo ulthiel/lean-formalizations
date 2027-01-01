@@ -173,7 +173,7 @@ theorem IsOrder.isNoetherian_traceDual [NoZeroDivisors A] [Nontrivial A] {O : Su
   exact LinearMap.congr_fun h1 y
 
 /-- Every order in a division algebra over `ℚ` is contained in a maximal order. This is a special
-case of [Voi21, 10.4.2], where the algebra is separable. -/
+case of [Voi21, Paragraph 10.4.2], where the algebra is separable. -/
 theorem IsOrder.exists_isMaximalOrder [NoZeroDivisors A] [Nontrivial A] {O : Subring A}
     (h : O.IsOrder) : ∃ M : Subring A, M.IsMaximalOrder ∧ O ≤ M := by
   have := h.isNoetherian_traceDual

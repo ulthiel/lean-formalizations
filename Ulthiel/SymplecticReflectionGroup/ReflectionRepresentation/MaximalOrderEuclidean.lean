@@ -190,7 +190,7 @@ theorem HasQuaternionAlgebra.isDefinedOverMaximalOrder_of_euclidean_rat [Finite 
 theorem exists_int_sub_sq_le (r : ℝ) : ∃ k : ℤ, |r - k| ≤ 1 / 2 := ⟨round r, abs_sub_round r⟩
 
 /-- Every finite group with trace field `ℚ` and quaternion algebra `(-1, -1)` is realized over a
-maximal order. The Euclidean order is the ring of Hurwitz quaternions [Voi21, 11.3.1]. -/
+maximal order. The Euclidean order is the ring of Hurwitz quaternions [Voi21, Paragraph 11.3.1]. -/
 theorem HasQuaternionAlgebra.isDefinedOverMaximalOrder_hurwitz [Finite G] {n : ℕ}
     (h : HasQuaternionAlgebra G n ⊥ (-1) (-1)) : IsDefinedOverMaximalOrder G n ⊥ (-1) (-1) := by
   let O := Subring.closure ((fun x : ℍˣ => (x : ℍ)) '' cohenT)
