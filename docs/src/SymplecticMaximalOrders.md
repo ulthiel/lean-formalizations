@@ -151,8 +151,8 @@ The result is our own.
 
 ```lean-decl
 SymplecticReflectionGroup.isDefinedOverMaximalOrder_of_entries
-SymplecticReflectionGroup.IsQRTypeOf.isDefinedOverMaximalOrder_of_monomial
-SymplecticReflectionGroup.IsQRTypeOf.isDefinedOverMaximalOrder_of_transformsIn
+SymplecticReflectionGroup.IsQRTypeOf.hasIntegralForms_of_monomial
+SymplecticReflectionGroup.IsQRTypeOf.hasIntegralForms_of_transformsIn
 ```
 
 *Idea of the proof.* The ring of the entries is a finitely generated $\mathbb Z$-module, so it lies in a

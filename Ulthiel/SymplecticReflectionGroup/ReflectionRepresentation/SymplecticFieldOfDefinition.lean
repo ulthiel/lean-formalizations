@@ -166,6 +166,31 @@ theorem toMatrix_map_symm_unitaryRep {ι : Type*} [Fintype ι] [DecidableEq ι]
   rw [LinearMap.toMatrix_apply, LinearMap.toMatrix_apply]
   rfl
 
+/-- If `ρ` is not irreducible, the group `unitaryRep ρ e he` is complex. -/
+theorem isComplex_unitaryRep {J : QuaternionicStructure (EuclideanSpace ℂ (Fin n))}
+    (hGJ : ∀ g ∈ (unitaryRep ρ e he).range, ∀ x, J (g x) = g (J x))
+    (hsirr : IsSymplecticallyIrreducible J (linMaps ((unitaryRep ρ e he).range : Set _)))
+    (hirr : ¬ IsIrreducible (Set.range ρ)) :
+    IsComplex J (linMaps ((unitaryRep ρ e he).range : Set _)) := by
+  by_contra h
+  have h1 := isIrreducible_of_not_isComplex (by
+    rintro _ ⟨g, hg, rfl⟩; exact hGJ g hg) hsirr h
+  refine hirr fun E hE => ?_
+  let e₁ : V →ₗ[ℂ] EuclideanSpace ℂ (Fin n) := e
+  have h2 : ∀ f ∈ linMaps ((unitaryRep ρ e he).range : Set _),
+      (E.map e₁).map f ≤ E.map e₁ := by
+    rintro _ ⟨_, ⟨g, rfl⟩, rfl⟩ _ ⟨_, ⟨x, hx, rfl⟩, rfl⟩
+    exact ⟨ρ g x, hE _ ⟨g, rfl⟩ ⟨x, hx, rfl⟩, by simp [unitaryRep_apply, e₁]⟩
+  rcases h1 _ h2 with h3 | h3
+  · exact Or.inl (Submodule.map_injective_of_injective (f := e₁) e.injective
+      (h3.trans (Submodule.map_bot _).symm))
+  · right
+    rw [eq_top_iff]
+    intro x _
+    have : e x ∈ E.map e₁ := h3 ▸ Submodule.mem_top
+    obtain ⟨y, hy, hxy⟩ := this
+    exact e.injective hxy ▸ hy
+
 end Transport
 
 namespace IsSymplecticReflectionRepresentation
@@ -220,25 +245,7 @@ theorem exists_basis_toMatrix_mem_charField (hρ : IsSymplecticReflectionReprese
     exact hirr fun E _ => Or.inl (Subsingleton.elim _ _)
   have : Nontrivial (EuclideanSpace ℂ (Fin (finrank ℂ V))) := e.symm.toEquiv.nontrivial
   have hsirr' := isSymplecticallyIrreducible_unitaryRep he hJ hsirr
-  have hc : IsComplex J (linMaps ((unitaryRep ρ e he).range : Set _)) := by
-    by_contra h
-    have h1 := isIrreducible_of_not_isComplex (by
-      rintro _ ⟨g, hg, rfl⟩; exact hG.2.1 g hg) hsirr' h
-    refine hirr fun E hE => ?_
-    let e₁ : V →ₗ[ℂ] EuclideanSpace ℂ (Fin (finrank ℂ V)) := e
-    have h2 : ∀ f ∈ linMaps ((unitaryRep ρ e he).range : Set _),
-        (E.map e₁).map f ≤ E.map e₁ := by
-      rintro _ ⟨_, ⟨g, rfl⟩, rfl⟩ _ ⟨_, ⟨x, hx, rfl⟩, rfl⟩
-      exact ⟨ρ g x, hE _ ⟨g, rfl⟩ ⟨x, hx, rfl⟩, by simp [unitaryRep_apply, e₁]⟩
-    rcases h1 _ h2 with h3 | h3
-    · exact Or.inl (Submodule.map_injective_of_injective (f := e₁) e.injective
-        (h3.trans (Submodule.map_bot _).symm))
-    · right
-      rw [eq_top_iff]
-      intro x _
-      have : e x ∈ E.map e₁ := h3 ▸ Submodule.mem_top
-      obtain ⟨y, hy, hxy⟩ := this
-      exact e.injective hxy ▸ hy
+  have hc := isComplex_unitaryRep he hG.2.1 hsirr' hirr
   obtain ⟨b, hb, hbω⟩ := hG.exists_basis_of_isComplex hsirr' hc
     (fun x hx => hρ.im_eq_zero_of_mem_charField hx) (trace_mem_charField_unitaryRep he)
   have hn : finrank ℂ (EuclideanSpace ℂ (Fin (finrank ℂ V))) = finrank ℂ V :=

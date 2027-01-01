@@ -178,6 +178,15 @@ theorem isSplit_iff_exists_norm_eq_zero (h2 : (2 : F) ≠ 0) (hα : α ≠ 0) (h
       (LinearMap.injective_iff_surjective_of_finrank_eq_finrank (f := ψ.toLinearMap) hf).mp hψ⟩
     exact ⟨e.trans (LinearMap.toMatrixAlgEquiv (finBasisOfFinrankEq F (R q) hR))⟩
 
+/-- A quaternion algebra `(α, β)` over a field of characteristic not `2` is split if `α` is a
+square.
+-/
+theorem isSplit_of_sq_eq (h2 : (2 : F) ≠ 0) (hα : α ≠ 0) (hβ : β ≠ 0) {z : F} (hz : z ^ 2 = α) :
+    IsSplit F α β := by
+  rw [isSplit_iff_exists_norm_eq_zero h2 hα hβ]
+  exact ⟨⟨z, 1, 0, 0⟩, fun h => one_ne_zero (congrArg QuaternionAlgebra.imI h),
+    by simp [norm, ← hz]⟩
+
 /-- **Quadratic splitting fields.** Let `K` be a field of characteristic not `2`, and let `(α, β)`
 with `α, β ≠ 0` be a quaternion algebra over `K` without nonzero elements of norm `0`. Let
 `L = K + K z` be a quadratic extension of `K` with `z² = c ∈ K` and `z ∉ K`. Then `(α, β)` splits

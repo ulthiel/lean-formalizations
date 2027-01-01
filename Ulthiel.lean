@@ -12,6 +12,7 @@ public import Ulthiel.CategoryTheory.RegularAbelian
 public import Ulthiel.RingTheory.SemisimpleBaseChange
 public import Ulthiel.RepresentationTheory.FieldOfDefinition
 public import Ulthiel.RepresentationTheory.IntegralModel
+public import Ulthiel.RepresentationTheory.SubfieldIntegers
 public import Ulthiel.NumberTheory.CyclotomicPID
 public import Ulthiel.ComplexReflectionGroup.ReflectionRepresentation.FieldOfDefinitionCyclotomic
 public import Ulthiel.ComplexReflectionGroup.ReflectionRepresentation.FieldOfDefinitionMultiquadratic
@@ -342,6 +343,8 @@ public import Ulthiel.RingTheory.MaximalOrder
 public import Ulthiel.RingTheory.EuclideanOrder
 public import Ulthiel.RingTheory.HammingLattice
 public import Ulthiel.SymplecticReflectionGroup.ReflectionRepresentation.MaximalOrderCriterion
+public import Ulthiel.SymplecticReflectionGroup.ReflectionRepresentation.QuadraticIntegers
+public import Ulthiel.SymplecticReflectionGroup.ReflectionRepresentation.QuadraticIntegersClassNumber
 public import Ulthiel.SymplecticReflectionGroup.ReflectionRepresentation.MaximalOrderMonomial
 public import Ulthiel.SymplecticReflectionGroup.ReflectionRepresentation.MaximalOrderCohenE
 public import Ulthiel.SymplecticReflectionGroup.ReflectionRepresentation.MaximalOrderCohenETwisted
@@ -352,6 +355,8 @@ public import Ulthiel.SymplecticReflectionGroup.ReflectionRepresentation.Maximal
 public import Ulthiel.SymplecticReflectionGroup.ReflectionRepresentation.MaximalOrderFive
 public import Ulthiel.SymplecticReflectionGroup.ReflectionRepresentation.MaximalOrderOThree
 public import Ulthiel.SymplecticReflectionGroup.ReflectionRepresentation.MaximalOrder
+public import Ulthiel.SymplecticReflectionGroup.ReflectionRepresentation.ComplexRealIntegers
+public import Ulthiel.SymplecticReflectionGroup.ReflectionRepresentation.RealizationOverIntegers
 public import Ulthiel.TensorCategory.BraidGroup
 public import Ulthiel.TensorCategory.Center
 public import Ulthiel.TensorCategory.CenterAbelian

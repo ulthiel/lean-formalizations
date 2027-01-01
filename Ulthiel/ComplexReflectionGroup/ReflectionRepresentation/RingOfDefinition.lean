@@ -7,7 +7,7 @@ Written with Claude Code (claude-opus-5-5).
 module
 
 public import Ulthiel.ComplexReflectionGroup.ReflectionRepresentation.FieldOfDefinition
-public import Ulthiel.RepresentationTheory.IntegralModel
+public import Ulthiel.RepresentationTheory.SubfieldIntegers
 public import Mathlib.RepresentationTheory.Character
 public import Mathlib.LinearAlgebra.Dimension.OrzechProperty
 
@@ -42,7 +42,7 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V]
 /-- The *ring of definition* of a group `G` of unitary transformations: the algebraic integers in
 the field of definition of `G` [LT, Definition 1.42]. -/
 noncomputable def ringOfDefinition (G : Subgroup (V ≃ₗᵢ[ℂ] V)) : Subring ℂ :=
-  (fieldOfDefinition G).toSubring ⊓ (integralClosure ℤ ℂ).toSubring
+  (fieldOfDefinition G).integers
 
 theorem mem_ringOfDefinition {G : Subgroup (V ≃ₗᵢ[ℂ] V)} {x : ℂ} :
     x ∈ ringOfDefinition G ↔ x ∈ fieldOfDefinition G ∧ IsIntegral ℤ x :=
@@ -138,13 +138,9 @@ theorem trace_mem_ringOfDefinition_of_mem_closure [Finite G] {f : End ℂ V}
 
 /-- Every element of the field of definition of a finite group `G` is algebraic over `ℤ`. -/
 theorem isAlgebraic_of_mem_fieldOfDefinition [Finite G] {x : ℂ}
-    (hx : x ∈ fieldOfDefinition G) : IsAlgebraic ℤ x := by
-  rw [IsFractionRing.isAlgebraic_iff ℤ ℚ ℂ]
-  have hle : fieldOfDefinition G ≤ (algebraicClosure ℚ ℂ).toSubfield := by
-    refine Subfield.closure_le.mpr ?_
-    rintro _ ⟨g, rfl⟩
-    exact mem_algebraicClosure_iff.mpr (trace_mem_ringOfDefinition g.2).2.tower_top.isAlgebraic
-  exact mem_algebraicClosure_iff.mp (hle hx)
+    (hx : x ∈ fieldOfDefinition G) : IsAlgebraic ℤ x :=
+  Subfield.isAlgebraic_of_mem_closure
+    (by rintro _ ⟨g, rfl⟩; exact (trace_mem_ringOfDefinition g.2).2.isAlgebraic) hx
 
 end Traces
 
@@ -163,33 +159,11 @@ theorem exists_basis_toMatrix_mem_ringOfDefinition_of_isPrincipalIdealRing [Fini
     ∃ B : Basis (Fin (finrank ℂ V)) ℂ V, ∀ g ∈ G, ∀ i j,
       LinearMap.toMatrix B B (linMap g) i j ∈ ringOfDefinition G := by
   obtain ⟨b, hb⟩ := exists_basis_toMatrix_mem_fieldOfDefinition hG
-  have : Fintype G := Fintype.ofFinite G
-  -- A common denominator `d` of the matrix entries in the basis `b`.
-  have hden : ∀ (g : G) (i j : Fin (finrank ℂ V)), ∃ n : ℤ, n ≠ 0 ∧
-      IsIntegral ℤ ((n : ℂ) * LinearMap.toMatrix b b (linMap g.1) i j) := by
-    intro g i j
-    obtain ⟨n, hn, h⟩ :=
-      (isAlgebraic_of_mem_fieldOfDefinition (hb g g.2 i j)).exists_integral_multiple
-    exact ⟨n, hn, by rwa [zsmul_eq_mul] at h⟩
-  choose N hN0 hNint using hden
-  let d : ℤ := ∏ g, ∏ i, ∏ j, N g i j
-  have hd0 : (d : ℂ) ≠ 0 := by
-    simp only [d, Int.cast_prod, ne_eq, Finset.prod_eq_zero_iff, Finset.mem_univ, true_and,
-      Int.cast_eq_zero, not_exists]
-    exact fun g i j => hN0 g i j
-  obtain ⟨C, hC⟩ := Representation.exists_basis_toMatrix_mem_of_isPrincipalIdealRing
-    (ringOfDefinition G) (linMapHom.comp G.subtype) b hd0 (fun g i j => by
-      obtain ⟨k, hk⟩ : N g i j ∣ d :=
-        (Finset.dvd_prod_of_mem (fun j => N g i j) (Finset.mem_univ j)).trans
-          ((Finset.dvd_prod_of_mem (fun i => ∏ j, N g i j) (Finset.mem_univ i)).trans
-            (Finset.dvd_prod_of_mem (fun g => ∏ i, ∏ j, N g i j) (Finset.mem_univ g)))
-      refine ⟨mul_mem (intCast_mem _ d) (hb g g.2 i j), ?_⟩
-      have hk' : (d : ℂ) * LinearMap.toMatrix b b (linMap g.1) i j =
-          (k : ℂ) * ((N g i j : ℂ) * LinearMap.toMatrix b b (linMap g.1) i j) := by
-        rw [hk, Int.cast_mul]; ring
-      change IsIntegral ℤ ((d : ℂ) * LinearMap.toMatrix b b (linMap g.1) i j)
-      rw [hk']
-      exact (isIntegral_algebraMap (x := k)).mul (hNint g i j))
+  have : IsPrincipalIdealRing (fieldOfDefinition G).integers :=
+    ‹IsPrincipalIdealRing (ringOfDefinition G)›
+  obtain ⟨C, hC⟩ := Representation.exists_basis_toMatrix_mem_integers
+    (fun _ => isAlgebraic_of_mem_fieldOfDefinition) (linMapHom.comp G.subtype) b
+    fun g i j => hb g g.2 i j
   exact ⟨C, fun g hg i j => hC ⟨g, hg⟩ i j⟩
 
 end PrincipalIdealDomain

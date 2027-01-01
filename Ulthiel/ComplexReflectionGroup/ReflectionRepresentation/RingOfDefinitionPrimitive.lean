@@ -168,11 +168,10 @@ theorem isPrincipalIdealRing_adjoin_omega : IsPrincipalIdealRing (𝓞 ℚ⟮ome
   have := IsCyclotomicExtension.numberField {3} ℚ ℚ⟮zetaT 3⟯
   exact IsCyclotomicExtension.Rat.three_pid _
 
-/-- If the field of definition of `G` is `ℚ(√-2)`, its ring of definition is a principal ideal
-domain. -/
-theorem isPrincipalIdealRing_ringOfDefinition_of_eq_closure_sqrt_neg_two
-    (h : fieldOfDefinition G = Subfield.closure {Complex.I * ((√2 : ℝ) : ℂ)}) :
-    IsPrincipalIdealRing (ringOfDefinition G) := by
+/-- The ring of integers of `ℚ(√-2)` is a principal ideal domain. -/
+theorem isPrincipalIdealRing_integers_of_eq_closure_sqrt_neg_two {E : Subfield ℂ}
+    (h : E = Subfield.closure {Complex.I * ((√2 : ℝ) : ℂ)}) :
+    IsPrincipalIdealRing E.integers := by
   set x := Complex.I * ((√2 : ℝ) : ℂ)
   have hx : x ^ 2 = -2 := by
     simp only [x, mul_pow, Complex.I_sq, ← Complex.ofReal_pow, Real.sq_sqrt zero_le_two]
@@ -183,7 +182,14 @@ theorem isPrincipalIdealRing_ringOfDefinition_of_eq_closure_sqrt_neg_two
   have : NumberField ℚ⟮x⟯ := { to_finiteDimensional := Module.finite_of_finrank_eq_succ hK }
   have : IsPrincipalIdealRing (𝓞 ℚ⟮x⟯) :=
     isPrincipalIdealRing_of_sq_eq_neg_two hK (x := AdjoinSimple.gen ℚ x) (by push_val; exact hx)
-  exact isPrincipalIdealRing_ringOfDefinition_of_eq_closure (S := {x}) h
+  exact isPrincipalIdealRing_integers_of_eq_closure (S := {x}) h
+
+/-- If the field of definition of `G` is `ℚ(√-2)`, its ring of definition is a principal ideal
+domain. -/
+theorem isPrincipalIdealRing_ringOfDefinition_of_eq_closure_sqrt_neg_two
+    (h : fieldOfDefinition G = Subfield.closure {Complex.I * ((√2 : ℝ) : ℂ)}) :
+    IsPrincipalIdealRing (ringOfDefinition G) :=
+  isPrincipalIdealRing_integers_of_eq_closure_sqrt_neg_two h
 
 /-- If the field of definition of `G` is `ℚ(λ)` with `λ = -(1 + √-7)/2`, its ring of definition
 is a principal ideal domain. -/
@@ -199,11 +205,9 @@ theorem isPrincipalIdealRing_ringOfDefinition_of_eq_closure_lam
       (by push_val; linear_combination 4 * lam_sq)
   exact isPrincipalIdealRing_ringOfDefinition_of_eq_closure (S := {lam}) h
 
-/-- If the field of definition of `G` is `ℚ(i, τ)`, its ring of definition is a principal ideal
-domain. -/
-theorem isPrincipalIdealRing_ringOfDefinition_of_eq_closure_I_tau
-    (h : fieldOfDefinition G = Subfield.closure {Complex.I, tau}) :
-    IsPrincipalIdealRing (ringOfDefinition G) := by
+/-- The ring of integers of `ℚ(i, τ)` is a principal ideal domain. -/
+theorem isPrincipalIdealRing_integers_of_eq_closure_I_tau {E : Subfield ℂ}
+    (h : E = Subfield.closure {Complex.I, tau}) : IsPrincipalIdealRing E.integers := by
   have hK : finrank ℚ ℚ⟮Complex.I, tau⟯ = 4 :=
     finrank_adjoin_pair_tau (a := -1) (b := 0) (by rw [Complex.I_sq]; push_cast; ring) (by simp)
   have : NumberField ℚ⟮Complex.I, tau⟯ :=
@@ -212,7 +216,14 @@ theorem isPrincipalIdealRing_ringOfDefinition_of_eq_closure_I_tau
     isPrincipalIdealRing_of_sq_eq_neg_one_of_sq_eq_five hK
       (x := AdjoinPair.gen₁ ℚ Complex.I tau) (y := 2 * AdjoinPair.gen₂ ℚ Complex.I tau - 1)
       (by push_val; exact Complex.I_sq) (by push_val; linear_combination 4 * tau_sq)
-  exact isPrincipalIdealRing_ringOfDefinition_of_eq_closure h
+  exact isPrincipalIdealRing_integers_of_eq_closure h
+
+/-- If the field of definition of `G` is `ℚ(i, τ)`, its ring of definition is a principal ideal
+domain. -/
+theorem isPrincipalIdealRing_ringOfDefinition_of_eq_closure_I_tau
+    (h : fieldOfDefinition G = Subfield.closure {Complex.I, tau}) :
+    IsPrincipalIdealRing (ringOfDefinition G) :=
+  isPrincipalIdealRing_integers_of_eq_closure_I_tau h
 
 /-- If the field of definition of `G` is `ℚ(ω, τ)`, its ring of definition is a principal ideal
 domain. -/
