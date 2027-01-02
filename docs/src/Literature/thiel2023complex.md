@@ -1,9 +1,11 @@
 # Complex and symplectic reflection groups
 
 The formalization covers definitions and results of Section 2 of the lecture notes
-[thiel2023complex](@citet) on complex reflection groups, and results of Section 3 on invariants;
-see [The Shephard–Todd classification](../ShephardTodd.md),
-[Reflection representations](../ReflectionRepresentations.md) and
+[thiel2023complex](@citet) on complex reflection groups, and the definition of symplectic reflection
+groups and results on invariants of Section 3; see
+[The Shephard–Todd classification](../ShephardTodd.md),
+[Reflection representations](../ReflectionRepresentations.md),
+[Symplectic reflection representations](../SymplecticReflectionRepresentations.md) and
 [Invariants of finite reflection groups](../InvariantTheory.md).
 
 ## Results
@@ -93,6 +95,11 @@ Status: Formalized\
 Manual: [Reflection representations › Uniqueness of irreducible reflection representations](../ReflectionRepresentations.md#Uniqueness-of-irreducible-reflection-representations)\
 Lean: [`ComplexReflectionGroup.exists_linearEquiv_mulEquiv_of_isReflectionRepresentation`](@lean), [`ComplexReflectionGroup.areEquivalent_of_isReflectionRepresentation`](@lean)
 
+**Definition 3.5.** Symplectic reflections and symplectic reflection groups for a complex vector space with a symplectic form.\
+Status: Formalized\
+Manual: [Symplectic reflection representations › Setting](../SymplecticReflectionRepresentations.md#Setting)\
+Lean: [`SymplecticReflectionGroup.IsSymplecticReflection`](@lean), [`SymplecticReflectionGroup.IsSymplecticReflectionRepresentation`](@lean)
+
 **Proposition 3.8.** The extension $\mathbb C[V]^G\subseteq\mathbb C[V]$ is integral, and $\mathbb C[V]^G$ is a finitely generated $\mathbb C$-algebra.\
 Status: Partially formalized (only the integrality)\
 Manual: [Invariants of finite reflection groups › Integrality](../InvariantTheory.md#Integrality)\
@@ -126,4 +133,14 @@ Lean: [`ComplexReflectionGroup.isPrimitive_aLines`](@lean).
 The notes define reflection groups as finite subgroups of $\mathrm{GL}(V)$. The formalization
 works with finite subgroups of the unitary group of a hermitian space; by
 [thiel2023complex; Lemma 2.2](@cite) this is no restriction.
+```
+
+```comment
+item: Corollary 2.56
+
+For symplectic reflection representations, the analogous statement holds for representations of the
+same dimension. Without this condition, it fails exactly for the binary tetrahedral and the binary
+icosahedral group, which have symplectically irreducible symplectic reflection representations of
+dimension $2$ and $4$; see
+[Uniqueness of symplectic reflection representations](../SymplecticReflectionRepresentations.md#Uniqueness-of-symplectic-reflection-representations).
 ```
